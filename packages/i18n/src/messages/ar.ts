@@ -33,6 +33,7 @@ export const ar = {
   "contact.sent": "وصلت رسالتك، جزاك الله خيرًا.",
   "contact.failed": "تعذّر الإرسال الآن. تواصل معنا عبر واتساب.",
   "nav.skip": "تخطَّ إلى المحتوى",
+  "nav.back": "رجوع",
   "nav.menu": "القائمة",
   "nav.breadcrumbs": "مسار التنقل",
   "lang.switch": "English",

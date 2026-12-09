@@ -287,8 +287,8 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
     block-size: 140%;
     z-index: -1;
     background:
-      radial-gradient(40% 45% at 70% 30%, color-mix(in srgb, var(--color-primary) 28%, transparent), transparent 70%),
-      radial-gradient(35% 40% at 25% 20%, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 70%);
+      radial-gradient(40% 45% at 70% 30%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 70%),
+      radial-gradient(35% 40% at 25% 20%, color-mix(in srgb, var(--color-accent) 7%, transparent), transparent 70%);
     filter: blur(10px);
   }
   .hero::after {
@@ -296,7 +296,7 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image: radial-gradient(color-mix(in srgb, var(--color-text) 10%, transparent) 1px, transparent 1px);
+    background-image: radial-gradient(color-mix(in srgb, var(--color-text) 6%, transparent) 1px, transparent 1px);
     background-size: 22px 22px;
     mask-image: radial-gradient(70% 60% at 50% 30%, #000, transparent);
   }
@@ -320,15 +320,12 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
     font-size: var(--text-sm);
   }
   .hero h1 {
-    font-size: clamp(2.1rem, 7vw, 3.6rem);
-    font-weight: 800;
+    font-size: clamp(1.9rem, 6.5vw, 3rem);
+    font-weight: 700;
     line-height: 1.25;
     margin: var(--space-2) 0 0;
     letter-spacing: -0.01em;
-    background: linear-gradient(180deg, var(--color-text), color-mix(in srgb, var(--color-text) 70%, var(--color-primary)));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--color-text);
   }
   .sub {
     color: var(--color-text-muted);
@@ -400,7 +397,7 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
     inline-size: 2.9rem;
     block-size: 2.9rem;
     border-radius: var(--radius-md);
-    background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 30%, transparent), color-mix(in srgb, var(--color-primary) 8%, transparent));
+    background: color-mix(in srgb, var(--color-primary) 13%, transparent);
     color: var(--color-link);
   }
   .now-icon :global(svg),
@@ -464,7 +461,7 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
     inline-size: 3.4rem;
     block-size: 3.4rem;
     border-radius: 1.1rem;
-    border: 1px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
   }
   .pillar {
     display: flex;

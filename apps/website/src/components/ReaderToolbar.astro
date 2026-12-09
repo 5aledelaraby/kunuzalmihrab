@@ -193,16 +193,6 @@ const canTranslate = policy.translation && translation !== null;
   import "../scripts/recitation-picker";
   import "../scripts/qcom-reader";
   import "../scripts/memorize";
-  // Close an open panel when tapping outside it (or pressing Escape).
-  document.addEventListener("click", (e) => {
-    const inside = (e.target as Element | null)?.closest("details.qc-panel");
-    document.querySelectorAll<HTMLDetailsElement>("details.qc-panel[open]").forEach((d) => {
-      if (d !== inside && !(inside && d.contains(inside))) d.open = false;
-    });
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") document.querySelectorAll<HTMLDetailsElement>("details.qc-panel[open]").forEach((d) => (d.open = false));
-  });
 </script>
 
 <style>
@@ -278,6 +268,25 @@ const canTranslate = policy.translation && translation !== null;
     backdrop-filter: none;
     z-index: 60;
   }
+  .qc-pop :global(.sheet-close) {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+    display: grid;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: 50%;
+    border: 0;
+    background: color-mix(in srgb, var(--color-text) 9%, transparent);
+    color: var(--color-text);
+    font-size: 1rem;
+    cursor: pointer;
+    z-index: 1;
+  }
+  .qc-pop :global(.sheet-close:hover) {
+    background: color-mix(in srgb, var(--color-text) 16%, transparent);
+  }
   /* On phones the panels open as a sheet at the bottom of the screen, over a dimmed page. */
   @media (max-width: 40rem) {
     .qc-pop {
@@ -289,6 +298,16 @@ const canTranslate = policy.translation && translation !== null;
       border-radius: 1.4rem 1.4rem 0 0;
       padding-block-end: calc(var(--space-5) + env(safe-area-inset-bottom));
       box-shadow: 0 -16px 50px rgb(0 0 0 / 0.45);
+    }
+    /* A small handle, as on phone sheets. */
+    .qc-pop::before {
+      content: "";
+      display: block;
+      inline-size: 2.5rem;
+      block-size: 0.3rem;
+      margin: -0.25rem auto var(--space-3);
+      border-radius: 1rem;
+      background: color-mix(in srgb, var(--color-text) 20%, transparent);
     }
     .qc-panel[open] > summary::after {
       content: "";

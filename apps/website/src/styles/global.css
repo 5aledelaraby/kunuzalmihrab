@@ -642,11 +642,9 @@ h3 {
 }
 a.card:hover,
 button.card:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--color-primary) 45%, transparent);
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--color-primary) 18%, transparent),
-    0 14px 34px color-mix(in srgb, var(--color-primary) 14%, transparent);
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--color-surface-alt) 85%, transparent);
 }
 .btn {
   font-weight: 600;
@@ -661,14 +659,9 @@ button.card:hover {
   transform: scale(0.97);
 }
 .btn-primary {
-  background: linear-gradient(
-    135deg,
-    var(--color-primary),
-    color-mix(in srgb, var(--color-primary) 72%, #9af7da)
-  );
+  background: var(--color-primary);
   border-color: transparent;
   color: var(--color-on-primary);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-primary) 30%, transparent);
 }
 .btn-glass {
   background: color-mix(in srgb, var(--color-text) 6%, transparent);
@@ -709,7 +702,6 @@ button.card:hover {
 }
 .surah-head h1 {
   color: var(--color-accent);
-  text-shadow: 0 0 28px color-mix(in srgb, var(--color-accent) 25%, transparent);
 }
 /* Reading tools: compact chips. */
 .toolbar {

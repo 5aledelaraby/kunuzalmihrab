@@ -32,6 +32,7 @@ export const en: Record<MessageKey, string> = {
   "contact.sent": "Your message arrived. Thank you!",
   "contact.failed": "Sending failed right now. Please reach us on WhatsApp.",
   "nav.skip": "Skip to content",
+  "nav.back": "Back",
   "nav.menu": "Menu",
   "nav.breadcrumbs": "Breadcrumbs",
   "lang.switch": "العربية",
