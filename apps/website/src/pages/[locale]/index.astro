@@ -54,6 +54,24 @@ const quick = [
       {quick.map((q) => <li><a class="card quick" href={q.href}>{q.label}</a></li>)}
     </ul>
 
+    <h2>{t(locale, "home.tools")}</h2>
+    <ul class="grid plain">
+      {
+        [
+          ["/prayer-times", "🕌", "nav.prayer"],
+          ["/hadith", "📚", "nav.hadith"],
+          ["/adhkar", "📿", "nav.adhkar"],
+          ["/qibla", "🧭", "nav.qibla"],
+        ].map(([href, icon, key]) => (
+          <li>
+            <a class="card quick" href={`/${locale}${href}`}>
+              <span aria-hidden="true">{icon}</span> {t(locale, key as Parameters<typeof t>[1])}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
     <h2>{t(locale, "home.pillars")}</h2>
     <ul class="grid plain pillars">
       {

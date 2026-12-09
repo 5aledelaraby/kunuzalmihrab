@@ -1,0 +1,174 @@
+---
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Base from "../../layouts/Base.astro";
+import { assertLocale, localePaths } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const L = ar
+  ? {
+      title: "الأذكار والسبحة",
+      intro: "عدّاد للأذكار اليومية وسبحة إلكترونية، يُحفظ تقدّمك على جهازك.",
+      adhkar: "أذكار اليوم",
+      ref: "المصدر",
+      times: "العدد",
+      tasbih: "السبحة الإلكترونية",
+      tap: "اضغط للتسبيح",
+      target: "الهدف",
+      open: "مفتوح",
+      today: "اليوم",
+      reset: "تصفير",
+    }
+  : {
+      title: "Adhkar & tasbih",
+      intro: "A counter for daily adhkar and a digital tasbih; your progress stays on your device.",
+      adhkar: "Today's adhkar",
+      ref: "Source",
+      times: "Times",
+      tasbih: "Digital tasbih",
+      tap: "Tap to count",
+      target: "Target",
+      open: "Open",
+      today: "Today",
+      reset: "Reset",
+    };
+// From the owner's list (2026-12-10). The third reference states both narrations' counts.
+const adhkar = [
+  {
+    id: "asbahna",
+    text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+    count: 1,
+    ref: "صحيح مسلم",
+  },
+  { id: "subhan", text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", count: 100, ref: "صحيح مسلم" },
+  {
+    id: "istighfar",
+    text: "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.",
+    count: 100,
+    ref: "صحيح البخاري (أكثر من سبعين مرة)، وصحيح مسلم (مائة مرة)",
+  },
+];
+const phrases = ["سُبْحَانَ اللَّهِ", "الْحَمْدُ لِلَّهِ", "اللَّهُ أَكْبَرُ", "لَا إِلَهَ إِلَّا اللَّهُ", "أَسْتَغْفِرُ اللَّهَ"];
+---
+
+<Base locale={locale} title={L.title} path="/adhkar" description={L.intro}>
+  <div class="reading">
+    <Breadcrumbs locale={locale} items={[{ name: L.title, href: `/${locale}/adhkar` }]} />
+    <h1>{L.title}</h1>
+    <p class="lead">{L.intro}</p>
+
+    <h2>{L.adhkar}</h2>
+    <ul class="adhkar">
+      {
+        adhkar.map((d) => (
+          <li class="card">
+            <p class="dhikr" lang="ar" dir="rtl">{d.text}</p>
+            <div class="row">
+              <span class="muted small">
+                {L.ref}: <span lang="ar">{d.ref}</span>
+              </span>
+              <button type="button" class="btn btn-primary count" data-dhikr={d.id} data-max={d.count}>
+                <span data-n>0</span> / {d.count}
+              </button>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>{L.tasbih}</h2>
+    <section class="tasbih card" data-tasbih>
+      <div class="row">
+        <select class="input" data-phrase lang="ar" aria-label={L.tasbih}>
+          {phrases.map((p) => <option value={p}>{p}</option>)}
+        </select>
+        <select class="input" data-target aria-label={L.target}>
+          <option value="33">{L.target}: 33</option>
+          <option value="100">{L.target}: 100</option>
+          <option value="0">{L.open}</option>
+        </select>
+      </div>
+      <p class="phrase" lang="ar" data-current></p>
+      <button type="button" class="bead" data-tap>
+        <span class="n" data-count>0</span>
+        <span class="small">{L.tap}</span>
+      </button>
+      <p class="muted small" data-stats data-today={L.today}></p>
+      <button type="button" class="btn" data-reset>{L.reset}</button>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import "../../scripts/tools/adhkar";
+</script>
+
+<style>
+  .adhkar {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .dhikr {
+    font-family: var(--font-quran, inherit);
+    font-size: var(--text-lg);
+    line-height: 2;
+    margin: 0 0 var(--space-2);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: space-between;
+  }
+  .count {
+    font-variant-numeric: tabular-nums;
+    min-inline-size: 6.5rem;
+  }
+  .count[data-done] {
+    background: var(--color-success, #1f7a4d);
+  }
+  .tasbih {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: center;
+    text-align: center;
+  }
+  .tasbih .row {
+    inline-size: 100%;
+  }
+  .tasbih .row .input {
+    flex: 1 1 9rem;
+  }
+  .phrase {
+    margin: 0;
+    font-size: var(--text-2xl, 1.75rem);
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+  .bead {
+    inline-size: 10rem;
+    block-size: 10rem;
+    border-radius: 50%;
+    border: 4px solid var(--color-accent);
+    background: var(--color-band);
+    color: var(--color-on-band);
+    display: grid;
+    place-content: center;
+    gap: var(--space-1);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+  }
+  .bead:active {
+    transform: scale(0.97);
+  }
+  .bead .n {
+    font-size: 2.5rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

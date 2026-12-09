@@ -75,6 +75,11 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
                         <span class="label">{t(locale, "quran.listenFromAyah")}</span>
                       </button>
                     )}
+                    {policy.quranText && (
+                      <button type="button" class="btn" data-tafsir={a.key} aria-expanded="false">
+                        <span class="label">{t(locale, "quran.tafsir")}</span>
+                      </button>
+                    )}
                     <a class="btn" href={`#${verseAnchor(a)}`} aria-label={`${t(locale, "quran.ayah")} ${a.key}`}>
                       {a.key}
                     </a>
@@ -106,6 +111,7 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
 
 <script>
   import "../scripts/follow-along";
+  import "../scripts/tafsir";
 </script>
 
 <style>
