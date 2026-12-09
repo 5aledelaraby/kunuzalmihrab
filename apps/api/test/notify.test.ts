@@ -1,0 +1,105 @@
+/** Telegram visit notifications (src/notify.ts), with Telegram mocked. */
+import { describe, expect, it, vi } from "vitest";
+import { deviceOf, handleNotify, placeOf } from "../src/notify";
+
+const catalog = {
+  surahs: [{ n: 36, ar: "يس" }],
+  recitations: [{ id: 123, reciterAr: "مشاري العفاسي", surahs: [36] }],
+};
+const env = {
+  ASSETS: { fetch: async () => Response.json(catalog) },
+  TELEGRAM_BOT_TOKEN: "TOKEN",
+  TELEGRAM_CHAT_ID: "42",
+};
+const IPHONE =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1";
+
+function send(body: unknown, opts: { origin?: string; ip?: string; env?: object } = {}) {
+  const upstream = vi.fn(async (_input: Request | string, _init?: RequestInit) => new Response("{}"));
+  const waits: Promise<unknown>[] = [];
+  const req = new Request("https://kunuzalmihrab.com/t", {
+    method: "POST",
+    body: typeof body === "string" ? body : JSON.stringify(body),
+    headers: {
+      "user-agent": IPHONE,
+      origin: opts.origin ?? "https://kunuzalmihrab.com",
+      "cf-connecting-ip": opts.ip ?? `198.51.100.${Math.floor(Math.random() * 250)}`,
+    },
+  });
+  Object.defineProperty(req, "cf", { value: { city: "Cairo", country: "EG", region: "Cairo" } });
+  const res = handleNotify(
+    req,
+    (opts.env ?? env) as typeof env,
+    { waitUntil: (p) => waits.push(p) },
+    upstream,
+  );
+  return { res, upstream, waits };
+}
+const textOf = (upstream: { mock: { calls: unknown[][] } }) =>
+  JSON.parse((upstream.mock.calls[0]?.[1] as RequestInit).body as string) as {
+    text: string;
+    chat_id: string;
+  };
+
+describe("visit notifications", () => {
+  it("sends a visit with place, device, referrer host and page, never the IP", async () => {
+    const { res, upstream, waits } = send(
+      { e: "visit", p: "/ar/quran/36", r: "https://www.google.com/search?q=x" },
+      { ip: "203.0.113.7" },
+    );
+    expect((await res).status).toBe(204);
+    await Promise.all(waits);
+    expect(upstream.mock.calls[0]?.[0]).toBe("https://api.telegram.org/botTOKEN/sendMessage");
+    const msg = textOf(upstream);
+    expect(msg.chat_id).toBe("42");
+    expect(msg.text).toContain("Cairo");
+    expect(msg.text).toContain("iPhone/iPad");
+    expect(msg.text).toContain("google.com");
+    expect(msg.text).toContain("/ar/quran/36");
+    expect(msg.text).not.toContain("203.0.113.7");
+    expect(msg.text).not.toContain("search?q");
+  });
+
+  it("names the surah and reciter from the catalogue for plays and downloads", async () => {
+    const { res, upstream, waits } = send({ e: "play", s: 36, rid: 123 });
+    await res;
+    await Promise.all(waits);
+    expect(textOf(upstream).text).toContain("سورة يس — مشاري العفاسي");
+  });
+
+  it("ignores bad input, other origins and missing configuration", async () => {
+    for (const body of [
+      { e: "visit", p: "<b>x</b>" },
+      { e: "play", s: 999, rid: 123 },
+      { e: "play", s: 36, rid: 1 },
+      { e: "x" },
+      "not json",
+    ]) {
+      const { res, upstream } = send(body);
+      expect((await res).status).toBe(204);
+      expect(upstream).not.toHaveBeenCalled();
+    }
+    expect((await send({ e: "visit", p: "/ar" }, { origin: "https://evil.example" }).res).status).toBe(403);
+    const unconfigured = send({ e: "visit", p: "/ar" }, { env: { ASSETS: env.ASSETS } });
+    expect((await unconfigured.res).status).toBe(204);
+    expect(unconfigured.upstream).not.toHaveBeenCalled();
+    expect((await send("x".repeat(5000)).res).status).toBe(413);
+  });
+
+  it("limits how often one client can trigger messages", async () => {
+    let sent = 0;
+    for (let i = 0; i < 25; i++) {
+      const { res, upstream, waits } = send({ e: "visit", p: "/ar" }, { ip: "192.0.2.1" });
+      await res;
+      await Promise.all(waits);
+      sent += upstream.mock.calls.length;
+    }
+    expect(sent).toBe(20);
+  });
+
+  it("describes devices and places in Arabic", () => {
+    expect(deviceOf(IPHONE)).toBe("📱 موبايل · iPhone/iPad · Safari");
+    expect(placeOf({ city: "Hanoi", country: "VN" })).toMatch(/Hanoi، /);
+    expect(placeOf({})).toBe("غير معروف");
+  });
+});

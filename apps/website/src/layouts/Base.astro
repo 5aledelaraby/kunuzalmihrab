@@ -143,5 +143,9 @@ const pageJsonLd = webPageJsonLd({ url: canonical, name: fullTitle, description:
       }
       document.addEventListener("astro:page-load", initTheme);
     </script>
+    <script>
+      import { notifyVisit } from "../lib/notify";
+      notifyVisit();
+    </script>
   </body>
 </html>

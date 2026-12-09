@@ -14,6 +14,7 @@ export const ar = {
   "nav.library": "مكتبتي",
   "nav.encyclopedia": "الموسوعة",
   "nav.sources": "المصادر",
+  "nav.privacy": "الخصوصية",
   "nav.skip": "تخطَّ إلى المحتوى",
   "nav.menu": "القائمة",
   "nav.breadcrumbs": "مسار التنقل",
