@@ -126,9 +126,12 @@ export const en: Record<MessageKey, string> = {
   "encyclopedia.title": "Islamic Encyclopedia",
   "encyclopedia.intro":
     "The structure of the encyclopedia. Sections marked “Planned” have no published content yet, and none will be published before verification and scholarly review.",
+  "encyclopedia.introPublic": "The encyclopedia sections available now; new sections are added over time.",
   "sources.title": "Sources and provenance",
   "sources.intro":
     "Every text in Kunuz Al Mihrab is attributed to its source. This is the list of sources in use and the licence verification status of each.",
+  "sources.introPublic":
+    "Every text in Kunuz Al Mihrab is attributed to its source. These are the sources in use.",
   "sources.provider": "Provider",
   "sources.retrieved": "Retrieved",
   "sources.license": "Licence status",

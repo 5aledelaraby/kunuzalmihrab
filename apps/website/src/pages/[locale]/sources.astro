@@ -3,7 +3,7 @@ import { t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { manifest, recitersManifest } from "../../lib/data";
-import { assertLocale, localePaths } from "../../lib/site";
+import { PUBLIC_SITE, assertLocale, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -14,11 +14,11 @@ const datasets = [
 const date = (iso: string) => new Date(iso).toLocaleDateString(locale === "ar" ? "ar-EG" : "en-GB", { year: "numeric", month: "long", day: "numeric" });
 ---
 
-<Base locale={locale} title={t(locale, "sources.title")} path="/sources" description={t(locale, "sources.intro")}>
+<Base locale={locale} title={t(locale, "sources.title")} path="/sources" description={t(locale, PUBLIC_SITE ? "sources.introPublic" : "sources.intro")}>
   <div class="container">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "sources.title"), href: `/${locale}/sources` }]} />
     <h1>{t(locale, "sources.title")}</h1>
-    <p class="lead">{t(locale, "sources.intro")}</p>
+    <p class="lead">{t(locale, PUBLIC_SITE ? "sources.introPublic" : "sources.intro")}</p>
     {
       datasets.map((d) => (
         <section>
@@ -29,8 +29,8 @@ const date = (iso: string) => new Date(iso).toLocaleDateString(locale === "ar" ?
                 <tr>
                   <th scope="col">{t(locale, "sources.title.col")}</th>
                   <th scope="col">{t(locale, "sources.retrieved")}</th>
-                  <th scope="col">{t(locale, "sources.license")}</th>
-                  <th scope="col">{t(locale, "sources.note")}</th>
+                  {!PUBLIC_SITE && <th scope="col">{t(locale, "sources.license")}</th>}
+                  {!PUBLIC_SITE && <th scope="col">{t(locale, "sources.note")}</th>}
                 </tr>
               </thead>
               <tbody>
@@ -38,13 +38,15 @@ const date = (iso: string) => new Date(iso).toLocaleDateString(locale === "ar" ?
                   <tr>
                     <td>
                       {s.url ? <a href={s.url}>{locale === "ar" && s.titleAr ? s.titleAr : s.title}</a> : s.title}
-                      <div class="muted small" dir="ltr">{s.id}</div>
+                      {!PUBLIC_SITE && <div class="muted small" dir="ltr">{s.id}</div>}
                     </td>
                     <td>{date(s.retrievedAt)}</td>
-                    <td>
-                      <span class="badge">{t(locale, `sources.license.${s.licenseStatus}`)}</span>
-                    </td>
-                    <td class="small" dir="ltr" lang="en">{s.licenseNote}</td>
+                    {!PUBLIC_SITE && (
+                      <td>
+                        <span class="badge">{t(locale, `sources.license.${s.licenseStatus}`)}</span>
+                      </td>
+                    )}
+                    {!PUBLIC_SITE && <td class="small" dir="ltr" lang="en">{s.licenseNote}</td>}
                   </tr>
                 ))}
               </tbody>
@@ -53,6 +55,9 @@ const date = (iso: string) => new Date(iso).toLocaleDateString(locale === "ar" ?
         </section>
       ))
     }
+    {
+      !PUBLIC_SITE && (
+        <>
     <section>
       <h2>{t(locale, "sources.crossChecks")}</h2>
       <ul>
@@ -82,6 +87,9 @@ const date = (iso: string) => new Date(iso).toLocaleDateString(locale === "ar" ?
         ))
       }
     </section>
+        </>
+      )
+    }
   </div>
 </Base>
 

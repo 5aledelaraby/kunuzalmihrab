@@ -1,5 +1,6 @@
 ---
 import { t, type Locale } from "@mihrab/i18n";
+import { PUBLIC_SITE } from "../lib/site";
 
 interface Props {
   locale: Locale;
@@ -10,13 +11,23 @@ const { locale } = Astro.props;
 <footer class="site-footer">
   <div class="container">
     <p class="dedication">{t(locale, "footer.dedication")}</p>
-    <p class="muted links">
-      <a href={`/${locale}/sources`}>{t(locale, "nav.sources")}</a>
-      <span aria-hidden="true">·</span>
-      <a href={`/${locale}/encyclopedia`}>{t(locale, "nav.encyclopedia")}</a>
-      <span aria-hidden="true">·</span>
-      <span>{t(locale, "footer.data")}</span>
-    </p>
+    {
+      // Owner decision 2026-12-10: no sources link or data credits on the public site's footer.
+      // The sources page itself stays at /sources.
+      PUBLIC_SITE ? (
+        <p class="muted links">
+          <a href={`/${locale}/encyclopedia`}>{t(locale, "nav.encyclopedia")}</a>
+        </p>
+      ) : (
+        <p class="muted links">
+          <a href={`/${locale}/sources`}>{t(locale, "nav.sources")}</a>
+          <span aria-hidden="true">·</span>
+          <a href={`/${locale}/encyclopedia`}>{t(locale, "nav.encyclopedia")}</a>
+          <span aria-hidden="true">·</span>
+          <span>{t(locale, "footer.data")}</span>
+        </p>
+      )
+    }
   </div>
 </footer>
 

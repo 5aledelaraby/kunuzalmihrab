@@ -68,6 +68,21 @@ export const policy = {
   },
 };
 
+/**
+ * Owner decision 2026-12-10: the public site shows only what visitors can use. Section statuses,
+ * planned sections and internal source details (licence status, notes, cross-checks, review
+ * items) appear in development and the private preview, not on kunuzalmihrab.com.
+ */
+export const PUBLIC_SITE = ENVIRONMENT === "production";
+
+/** Sections to show: everything outside production, only built sections (not "planned") in it. */
+export function visibleSections<T extends { status: string; children?: T[] }>(nodes: readonly T[]): T[] {
+  if (!PUBLIC_SITE) return [...nodes];
+  return nodes
+    .filter((n) => n.status !== "planned")
+    .map((n) => (n.children ? { ...n, children: visibleSections(n.children) } : n));
+}
+
 export const localePaths = () => LOCALES.map((locale) => ({ params: { locale } }));
 
 export function assertLocale(value: string | undefined): Locale {

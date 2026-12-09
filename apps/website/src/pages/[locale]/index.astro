@@ -4,7 +4,7 @@ import { taxonomy } from "@mihrab/content/taxonomy";
 import { organizationJsonLd, websiteJsonLd } from "@mihrab/seo";
 import Logo from "../../components/Logo.astro";
 import Base from "../../layouts/Base.astro";
-import { SITE_URL, assertLocale, localePaths, policy } from "../../lib/site";
+import { PUBLIC_SITE, SITE_URL, assertLocale, localePaths, policy, visibleSections } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -57,17 +57,17 @@ const quick = [
     <h2>{t(locale, "home.pillars")}</h2>
     <ul class="grid plain pillars">
       {
-        taxonomy.pillars.map((p) => (
+        visibleSections(taxonomy.pillars).map((p) => (
           <li>
             {p.href ? (
               <a class="card pillar" href={`/${locale}${p.href}`}>
                 <span>{locale === "ar" ? p.ar : p.en}</span>
-                <span class="badge" data-status={p.status}>{t(locale, `status.${p.status}`)}</span>
+                {!PUBLIC_SITE && <span class="badge" data-status={p.status}>{t(locale, `status.${p.status}`)}</span>}
               </a>
             ) : (
               <div class="card pillar">
                 <span>{locale === "ar" ? p.ar : p.en}</span>
-                <span class="badge" data-status={p.status}>{t(locale, `status.${p.status}`)}</span>
+                {!PUBLIC_SITE && <span class="badge" data-status={p.status}>{t(locale, `status.${p.status}`)}</span>}
               </div>
             )}
           </li>
