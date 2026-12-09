@@ -4,7 +4,9 @@
  * behind Cloudflare Access) and wrangler.production.jsonc (https://kunuzalmihrab.com).
  *   www.kunuzalmihrab.com/… → https://kunuzalmihrab.com/… (301, path and query kept)
  *   /                      → /ar (301; Arabic is the default locale)
+ *   /audio-timing/…, /offline-audio/… → follow-along timing and offline audio (src/audio-proxy.ts)
  */
+import { handleAudioRoute, isAudioRoute } from "./audio-proxy";
 import api, { type Env } from "./index";
 
 interface SiteEnv extends Env {
@@ -26,6 +28,7 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     if (url.pathname === "/v1" || url.pathname.startsWith("/v1/")) return api.fetch(request, env, ctx);
+    if (request.method === "GET" && isAudioRoute(url.pathname)) return handleAudioRoute(request, env);
     return env.ASSETS.fetch(request);
   },
 } satisfies ExportedHandler<SiteEnv>;

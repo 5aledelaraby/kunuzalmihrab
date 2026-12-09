@@ -185,3 +185,47 @@ test.describe("search suggestions (API)", () => {
     );
   });
 });
+
+test.describe("follow along and offline audio", () => {
+  const tone = Buffer.from(
+    // 1 second of silence as MP3 is not needed: the audio element only has to report progress.
+    "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+    "base64",
+  );
+  const timing = {
+    recitation: 0,
+    surah: 1,
+    ayahs: Array.from({ length: 7 }, (_, i) => ({ ayah: i + 1, start: i * 400, end: (i + 1) * 400 })),
+  };
+
+  test("highlights the ayah being recited and offers a download", async ({ page }) => {
+    await page.route("**/audio-timing/**", (r) => r.fulfill({ json: timing }));
+    await page.route("https://*.mp3quran.net/**", (r) =>
+      r.fulfill({ body: tone, contentType: "audio/mpeg" }),
+    );
+    await page.route("**/offline-audio/**", (r) =>
+      r.fulfill({
+        body: tone,
+        headers: { "content-type": "audio/mpeg", "content-length": String(tone.length) },
+      }),
+    );
+    await page.goto("/ar/quran/1");
+    // Drive the follow-along directly: the player sends the same event while playing.
+    await page.evaluate(() =>
+      window.dispatchEvent(
+        new CustomEvent("kunuz:audio-time", { detail: { recitationId: 123, surah: 1, ms: 1000 } }),
+      ),
+    );
+    await expect(page.locator(".ayah.is-reciting")).toHaveAttribute("id", "v1-3");
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("kunuz:audio-time", { detail: null })));
+    await expect(page.locator(".ayah.is-reciting")).toHaveCount(0);
+
+    const download = page.locator("[data-offline-download]");
+    await expect(download).toBeVisible();
+    await download.click();
+    await expect(page.locator("[data-offline-remove]")).toBeVisible();
+    await expect(download).toContainText("متاحة بدون إنترنت");
+    await page.locator("[data-offline-remove]").click();
+    await expect(page.locator("[data-offline-remove]")).toBeHidden();
+  });
+});

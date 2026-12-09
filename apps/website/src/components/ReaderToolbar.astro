@@ -1,6 +1,6 @@
 ---
 import { t, type Locale } from "@mihrab/i18n";
-import { translation } from "../lib/data";
+import { defaultRecitation, translation } from "../lib/data";
 import { policy } from "../lib/site";
 import Icon from "./Icon.astro";
 
@@ -20,6 +20,24 @@ const canTranslate = policy.translation && translation !== null;
         <Icon name="play" />
         {t(locale, "quran.listen")}
       </button>
+    )
+  }
+  {
+    playSurah !== undefined && policy.reciters && (
+      <span class="group offline" data-offline-surah={playSurah} data-default-recitation={defaultRecitation.id} hidden>
+        <button
+          type="button"
+          class="btn"
+          data-offline-download
+          data-label={t(locale, "audio.download")}
+          data-label-busy={t(locale, "audio.downloading")}
+          data-label-done={t(locale, "audio.downloaded")}
+          data-label-failed={t(locale, "audio.downloadFailed")}
+        >
+          {t(locale, "audio.download")}
+        </button>
+        <button type="button" class="btn" data-offline-remove hidden>{t(locale, "audio.removeDownload")}</button>
+      </span>
     )
   }
   <span class="group" role="group" aria-label={t(locale, "reader.fontSize")}>
@@ -42,12 +60,18 @@ const canTranslate = policy.translation && translation !== null;
 
 <script>
   import "../scripts/reader";
+  import "../scripts/offline-download";
 </script>
 
 <style>
   .group {
     display: inline-flex;
     gap: var(--space-1);
+  }
+  /* .group and .btn set a display, which would otherwise override the hidden attribute. */
+  .offline[hidden],
+  .offline [hidden] {
+    display: none;
   }
   .toolbar .btn {
     min-block-size: 2.5rem;

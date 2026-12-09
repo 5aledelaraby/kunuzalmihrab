@@ -22,7 +22,7 @@ function securityHeaders() {
           "style-src 'self' 'unsafe-inline'",
           "font-src 'self'",
           "img-src 'self' data:",
-          "media-src https://*.mp3quran.net",
+          "media-src 'self' https://*.mp3quran.net",
           `connect-src 'self' ${api}`,
           "object-src 'none'",
           "base-uri 'self'",
