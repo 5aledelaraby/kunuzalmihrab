@@ -98,6 +98,30 @@ describe("QuranComProvider", () => {
   it("leaves no tag behind from nested or broken markup", () => {
     for (const input of ["<<b>script>alert(1)", "<scr<i>ipt>x", "a <sup>1</sup>> b"])
       expect(stripTranslationMarkup(input)).not.toMatch(/[<>]/);
+    expect(stripTranslationMarkup("<<b>script>alert(1)")).toBe("scriptalert(1)");
+    expect(stripTranslationMarkup("a < b")).toBe("a b");
+  });
+
+  it("tidies spaces exactly like the regexes it replaced", () => {
+    const alphabet = ["a", "b", " ", " ", "\n", "\t", "\u00a0", ",", ".", "!", "?"];
+    let seed = 7;
+    const next = () => (seed = (seed * 1103515245 + 12345) % 2 ** 31);
+    for (let n = 0; n < 2000; n++) {
+      const text = Array.from({ length: next() % 16 }, () => alphabet[next() % alphabet.length]).join("");
+      const expected = text
+        .replace(/\s+([,.;:!?])/g, "$1")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+      expect(stripTranslationMarkup(text), JSON.stringify(text)).toBe(expected);
+    }
+  });
+
+  it("stays fast on long runs of brackets or spaces", () => {
+    const start = performance.now();
+    stripTranslationMarkup("<".repeat(100_000));
+    stripTranslationMarkup("<sup>".repeat(50_000));
+    stripTranslationMarkup(`a${" ".repeat(100_000)}b`);
+    expect(performance.now() - start).toBeLessThan(1000);
   });
 });
 

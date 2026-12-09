@@ -15,6 +15,10 @@ describe("urls", () => {
       "https://mihrab.example/ar/quran/2",
     );
     expect(localizedUrl("https://mihrab.example", "en", "")).toBe("https://mihrab.example/en");
+    expect(localizedUrl("https://mihrab.example///", "en", "")).toBe("https://mihrab.example/en");
+    const start = performance.now();
+    localizedUrl(`${"/".repeat(100_000)}x`, "ar", "");
+    expect(performance.now() - start).toBeLessThan(1000);
   });
 
   it("adds every locale and x-default as alternates", () => {

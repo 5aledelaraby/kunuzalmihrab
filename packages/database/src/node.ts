@@ -114,6 +114,28 @@ export function migrationSafetyIssues(files = migrationFiles()): string[] {
   return issues;
 }
 
+/**
+ * Remove every "CREATE TRIGGER … END;" block. Searches resume where the last block ended
+ * and stop at the first trigger with no END after it, so the cost stays linear.
+ */
+function stripTriggerBlocks(sql: string): string {
+  const start = /CREATE\s+TRIGGER/gi;
+  const end = /\bEND\s*;/gi;
+  let out = "";
+  let from = 0;
+  for (;;) {
+    start.lastIndex = from;
+    const s = start.exec(sql);
+    if (!s) break;
+    end.lastIndex = s.index + s[0].length;
+    const e = end.exec(sql);
+    if (!e) break;
+    out += sql.slice(from, s.index);
+    from = e.index + e[0].length;
+  }
+  return out + sql.slice(from);
+}
+
 /** Tables whose rows are protected by triggers; migrations must never write to them. */
 export const PROTECTED_TABLES = [
   "ayah_texts",
@@ -140,7 +162,7 @@ function protectionIssues(f: { name: string; sql: string }): string[] {
     if (!new RegExp(`CREATE\\s+TRIGGER\\s+(?:IF\\s+NOT\\s+EXISTS\\s+)?${name}\\b`, "i").test(sql))
       issues.push(`${f.name}: DROP TRIGGER ${name} without re-creating it in the same migration`);
   }
-  const body = sql.replace(/CREATE\s+TRIGGER[\s\S]*?\bEND\s*;/gi, "");
+  const body = stripTriggerBlocks(sql);
   for (const t of PROTECTED_TABLES)
     if (
       new RegExp(

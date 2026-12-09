@@ -7,7 +7,12 @@ export interface Alternate {
   href: string;
 }
 
-const trimSlash = (s: string) => s.replace(/\/+$/, "");
+/** Drop trailing slashes. A plain loop: the regex /\/+$/ is quadratic on long runs of "/". */
+const trimSlash = (s: string) => {
+  let end = s.length;
+  while (end > 0 && s[end - 1] === "/") end--;
+  return s.slice(0, end);
+};
 
 /** Path without locale prefix, e.g. "/quran/2" → "https://site/ar/quran/2". "" means the locale home. */
 export function localizedUrl(site: string, locale: string, path: string): string {
