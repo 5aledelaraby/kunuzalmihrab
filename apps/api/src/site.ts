@@ -10,6 +10,7 @@
 import { handleAudioRoute, isAudioRoute } from "./audio-proxy";
 import api, { type Env } from "./index";
 import { handleNotify } from "./notify";
+import { runWatch } from "./watch";
 
 interface SiteEnv extends Env {
   ASSETS: Fetcher;
@@ -34,6 +35,19 @@ export default {
     if (url.pathname === "/v1" || url.pathname.startsWith("/v1/")) return api.fetch(request, env, ctx);
     if (request.method === "GET" && isAudioRoute(url.pathname)) return handleAudioRoute(request, env);
     if (url.pathname === "/t") return handleNotify(request, env, ctx);
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    if (res.status !== 404) return res;
+    // A missing page must not be cached (a cached 404 can outlive the fix on phones).
+    const missing = new Response(res.body, res);
+    missing.headers.set("cache-control", "no-store");
+    return missing;
+  },
+  /** Hourly site watch (production only: the cron is set in wrangler.production.jsonc). */
+  async scheduled(_event, env, ctx) {
+    ctx.waitUntil(
+      runWatch(env, new Date()).catch((err: unknown) =>
+        console.error(JSON.stringify({ level: "error", route: "watch", error: String(err) })),
+      ),
+    );
   },
 } satisfies ExportedHandler<SiteEnv>;

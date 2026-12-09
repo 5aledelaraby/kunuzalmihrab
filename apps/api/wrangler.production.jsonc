@@ -9,7 +9,11 @@
   "name": "kunuz-al-mihrab",
   "main": "src/site.ts",
   "compatibility_date": "2026-12-01",
-  "compatibility_flags": ["nodejs_compat"],
+  // global_fetch_strictly_public: the hourly watch opens the live site over the public internet.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // No *.workers.dev address and no preview links: they would be extra, indexable copies of the site.
+  "workers_dev": false,
+  "preview_urls": false,
   "observability": { "enabled": true },
   "assets": {
     "directory": "../website/dist",
@@ -33,6 +37,8 @@
       "migrations_dir": "../../packages/database/migrations",
     },
   ],
+  // Hourly site watch (src/watch.ts), at minute 17.
+  "triggers": { "crons": ["17 * * * *"] },
   "routes": [
     { "pattern": "kunuzalmihrab.com", "custom_domain": true },
     { "pattern": "www.kunuzalmihrab.com", "custom_domain": true },

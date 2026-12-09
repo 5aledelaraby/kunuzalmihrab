@@ -8,7 +8,7 @@ const PUBLIC_HOST = "kunuzalmihrab.com";
 const sent = new Set<string>();
 
 export function notify(event: Event): void {
-  if (typeof location === "undefined" || location.hostname !== PUBLIC_HOST) return;
+  if (typeof location === "undefined" || location.hostname !== PUBLIC_HOST || navigator.webdriver) return;
   const key = JSON.stringify(event);
   if (event.e !== "visit" && sent.has(key)) return; // one message per surah per page session
   sent.add(key);

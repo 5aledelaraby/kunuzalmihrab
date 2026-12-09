@@ -111,6 +111,8 @@ jobs:
 
       - name: Telegram notifications (only when TELEGRAM_BOT_TOKEN is set)
         if: env.TELEGRAM_BOT_TOKEN != ''
+        # The site is already live here; a Telegram problem must not skip the checks below.
+        continue-on-error: true
         working-directory: apps/api
         run: |
           chat="$TELEGRAM_CHAT_ID"
@@ -153,3 +155,9 @@ jobs:
           curl -fsS "$SITE/robots.txt" | grep -q "Sitemap: $SITE/sitemap-index.xml" || fail "robots.txt is wrong"
           curl -fsSI "$SITE/ar" | grep -qi "content-security-policy" || fail "security headers missing"
           echo "live site checks passed"
+
+      - name: Open every page and file of the live site
+        run: python3 tools/verify/crawl.py "$SITE"
+
+      - name: Tell search engines about the update (IndexNow)
+        run: node apps/website/scripts/indexnow.mjs || echo "::warning::IndexNow did not accept the update; it will be retried on the next deploy"
