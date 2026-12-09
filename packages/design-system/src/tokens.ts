@@ -80,15 +80,15 @@ export const typography = {
   /** Quran text needs a Quranic typeface; see ADR-0004. */
   fontQuran: '"Amiri Quran", "Amiri", "Noto Naskh Arabic", serif',
   scale: {
-    xs: "0.8125rem",
-    sm: "0.9375rem",
-    md: "1.0625rem",
-    lg: "1.25rem",
-    xl: "1.5rem",
-    "2xl": "2rem",
-    "3xl": "2.75rem",
+    xs: "0.75rem",
+    sm: "0.875rem",
+    md: "1rem",
+    lg: "1.125rem",
+    xl: "1.375rem",
+    "2xl": "1.75rem",
+    "3xl": "2.25rem",
   },
-  leading: { tight: "1.3", normal: "1.7", quran: "2.35" },
+  leading: { tight: "1.3", normal: "1.65", quran: "2.3" },
 } as const;
 
 export const space = {

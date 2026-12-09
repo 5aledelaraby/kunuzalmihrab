@@ -33,37 +33,6 @@ const canTranslate = policy.translation && translation !== null;
     )
   }
   {
-    playSurah !== undefined && policy.reciters && (
-      <span class="group offline" data-offline-surah={playSurah} data-default-recitation={defaultRecitation.id} hidden>
-        <button
-          type="button"
-          class="btn"
-          data-offline-download
-          data-label={t(locale, "audio.download")}
-          data-label-busy={t(locale, "audio.downloading")}
-          data-label-done={t(locale, "audio.downloaded")}
-          data-label-failed={t(locale, "audio.downloadFailed")}
-        >
-          {t(locale, "audio.download")}
-        </button>
-        <button type="button" class="btn" data-offline-remove hidden>{t(locale, "audio.removeDownload")}</button>
-        <button
-          type="button"
-          class="btn"
-          data-offline-all
-          title={t(locale, "audio.downloadAllNote")}
-          data-label={t(locale, "audio.downloadAll")}
-          data-label-busy={t(locale, "audio.downloadAllProgress")}
-          data-label-done={t(locale, "audio.downloadAllDone")}
-          data-label-stop={t(locale, "audio.stop")}
-          data-note={t(locale, "audio.downloadAllNote")}
-        >
-          {t(locale, "audio.downloadAll")}
-        </button>
-      </span>
-    )
-  }
-  {
     playSurah !== undefined && ayahCount !== undefined && policy.reciters && (
       <details class="qc-panel memo-panel" data-memo data-surah={playSurah} data-count={ayahCount}>
         <summary class="btn">{t(locale, "memo.title")}</summary>
@@ -111,14 +80,39 @@ const canTranslate = policy.translation && translation !== null;
       </details>
     )
   }
+  <details class="qc-panel settings-panel" data-settings>
+    <summary class="btn">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L14.9 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.4 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.9h4l.4-2.9c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12.9 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"></path></svg>
+      {t(locale, "reader.settings")}
+    </summary>
+    <div class="qc-pop card settings-sheet">
+      <div class="set-row">
+        <span class="set-label">{t(locale, "reader.fontSize")}</span>
   <span class="group" role="group" aria-label={t(locale, "reader.fontSize")}>
     <button type="button" class="btn btn-icon" data-font="-0.1" aria-label={t(locale, "reader.smaller")} title={t(locale, "reader.smaller")}>أ-</button>
     <button type="button" class="btn btn-icon" data-font="0.1" aria-label={t(locale, "reader.larger")} title={t(locale, "reader.larger")}>أ+</button>
   </span>
+      </div>
+      <div class="set-row">
+        <span class="set-label">{t(locale, "reader.script")}</span>
   <span class="group" role="group" aria-label={t(locale, "reader.script")}>
     <button type="button" class="btn" data-reader-script="uthmani" aria-pressed="true">{t(locale, "reader.uthmani")}</button>
     <button type="button" class="btn" data-reader-script="simple" aria-pressed="false">{t(locale, "reader.simple")}</button>
   </span>
+      </div>
+      <div class="set-row">
+        <span class="set-label">{t(locale, "reader.mode")}</span>
+  {
+    canTranslate && (
+      <span class="group" role="group" aria-label={t(locale, "reader.mode")}>
+        <button type="button" class="btn" data-reader-mode="translation" aria-pressed="true">{t(locale, "reader.modeTranslation")}</button>
+        <button type="button" class="btn" data-reader-mode="arabic" aria-pressed="false">{t(locale, "reader.modeArabic")}</button>
+      </span>
+    )
+  }
+      </div>
+      <div class="set-row">
+        <span class="set-label">{t(locale, "reader.extras")}</span>
   {
     policy.quranText && (
       <span class="group qc" role="group">
@@ -131,9 +125,38 @@ const canTranslate = policy.translation && translation !== null;
         </details>
         <button type="button" class="btn" data-qc-toggle="wbw" aria-pressed="false">{t(locale, "reader.wbw")}</button>
         <button type="button" class="btn" data-qc-toggle="tajweed" aria-pressed="false">{t(locale, "reader.tajweed")}</button>
-        {playSurah !== undefined && (
-          <button type="button" class="btn" data-qc-info={playSurah} aria-expanded="false">{t(locale, "reader.surahInfo")}</button>
-        )}
+      </span>
+    )
+  }
+      </div>
+  {
+    playSurah !== undefined && policy.reciters && (
+      <span class="group offline" data-offline-surah={playSurah} data-default-recitation={defaultRecitation.id} hidden>
+        <button
+          type="button"
+          class="btn"
+          data-offline-download
+          data-label={t(locale, "audio.download")}
+          data-label-busy={t(locale, "audio.downloading")}
+          data-label-done={t(locale, "audio.downloaded")}
+          data-label-failed={t(locale, "audio.downloadFailed")}
+        >
+          {t(locale, "audio.download")}
+        </button>
+        <button type="button" class="btn" data-offline-remove hidden>{t(locale, "audio.removeDownload")}</button>
+        <button
+          type="button"
+          class="btn"
+          data-offline-all
+          title={t(locale, "audio.downloadAllNote")}
+          data-label={t(locale, "audio.downloadAll")}
+          data-label-busy={t(locale, "audio.downloadAllProgress")}
+          data-label-done={t(locale, "audio.downloadAllDone")}
+          data-label-stop={t(locale, "audio.stop")}
+          data-note={t(locale, "audio.downloadAllNote")}
+        >
+          {t(locale, "audio.downloadAll")}
+        </button>
       </span>
     )
   }
@@ -145,12 +168,13 @@ const canTranslate = policy.translation && translation !== null;
     data-loading={t(locale, "reader.extrasLoading")}
     data-failed={t(locale, "reader.extrasFailed")}
     data-word={t(locale, "reader.hearWord")}></span>
+    </div>
+  </details>
   {
-    canTranslate && (
-      <span class="group" role="group" aria-label={t(locale, "reader.mode")}>
-        <button type="button" class="btn" data-reader-mode="translation" aria-pressed="true">{t(locale, "reader.modeTranslation")}</button>
-        <button type="button" class="btn" data-reader-mode="arabic" aria-pressed="false">{t(locale, "reader.modeArabic")}</button>
-      </span>
+    playSurah !== undefined && policy.quranText && (
+      <button type="button" class="btn" data-qc-info={playSurah} aria-expanded="false">
+        {t(locale, "reader.surahInfo")}
+      </button>
     )
   }
 </div>
@@ -169,9 +193,62 @@ const canTranslate = policy.translation && translation !== null;
   import "../scripts/recitation-picker";
   import "../scripts/qcom-reader";
   import "../scripts/memorize";
+  // Close an open panel when tapping outside it (or pressing Escape).
+  document.addEventListener("click", (e) => {
+    const inside = (e.target as Element | null)?.closest("details.qc-panel");
+    document.querySelectorAll<HTMLDetailsElement>("details.qc-panel[open]").forEach((d) => {
+      if (d !== inside && !(inside && d.contains(inside))) d.open = false;
+    });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") document.querySelectorAll<HTMLDetailsElement>("details.qc-panel[open]").forEach((d) => (d.open = false));
+  });
 </script>
 
 <style>
+  /* Settings panel (like quran.com's settings drawer): labelled rows; nested panels open inline. */
+  .settings-panel > summary :global(svg),
+  .settings-panel > summary svg {
+    inline-size: 1.1em;
+    block-size: 1.1em;
+  }
+  .settings-sheet {
+    display: grid;
+    gap: var(--space-3);
+    inline-size: min(24rem, 92vw);
+    max-block-size: 72vh;
+  }
+  .set-row {
+    display: grid;
+    gap: var(--space-2);
+    padding-block-end: var(--space-3);
+    border-block-end: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  }
+  .set-label {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-text-muted);
+    letter-spacing: 0.02em;
+  }
+  .set-row .group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: var(--space-2);
+  }
+  .settings-sheet .qc-pop {
+    position: static;
+    inline-size: auto;
+    max-block-size: 40vh;
+    box-shadow: none;
+    margin-block-start: var(--space-2);
+    backdrop-filter: none;
+  }
+  .settings-sheet .offline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
   .group {
     display: inline-flex;
     gap: var(--space-1);
@@ -196,15 +273,32 @@ const canTranslate = policy.translation && translation !== null;
     max-block-size: 60vh;
     overflow: auto;
   }
-  /* On phones the panels open as a sheet near the bottom of the screen, above the player. */
+  .qc-pop {
+    background: var(--color-surface);
+    backdrop-filter: none;
+    z-index: 60;
+  }
+  /* On phones the panels open as a sheet at the bottom of the screen, over a dimmed page. */
   @media (max-width: 40rem) {
     .qc-pop {
       position: fixed;
-      inset-inline: 0.75rem;
-      inset-block: auto 6rem;
+      inset-inline: 0;
+      inset-block: auto 0;
       inline-size: auto;
-      max-block-size: 65vh;
-      box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
+      max-block-size: 78vh;
+      border-radius: 1.4rem 1.4rem 0 0;
+      padding-block-end: calc(var(--space-5) + env(safe-area-inset-bottom));
+      box-shadow: 0 -16px 50px rgb(0 0 0 / 0.45);
+    }
+    .qc-panel[open] > summary::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgb(0 0 0 / 0.5);
+    }
+    .settings-sheet {
+      inline-size: auto;
     }
   }
   .qc-pop :global(fieldset) {

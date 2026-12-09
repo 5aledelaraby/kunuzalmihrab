@@ -85,7 +85,8 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
                       </button>
                     )}
                     {policy.quranText && (
-                      <button type="button" class="btn" data-tafsir={a.key} aria-expanded="false">
+                      <button type="button" class="btn" data-tafsir={a.key} aria-expanded="false" title={t(locale, "quran.tafsir")}>
+                        <Icon name="book" />
                         <span class="label">{t(locale, "quran.tafsir")}</span>
                       </button>
                     )}

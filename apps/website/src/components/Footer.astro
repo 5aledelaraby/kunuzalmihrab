@@ -12,6 +12,7 @@ const { locale } = Astro.props;
 <footer class="site-footer">
   <div class="container">
     <p class="owner">{t(locale, "footer.owner")}</p>
+    <p class="rights">{t(locale, "footer.rights")}</p>
     <p class="contact-line">
       {t(locale, "footer.whatsapp")}: <a href={OWNER.whatsappLink} rel="noopener" target="_blank" dir="ltr">{OWNER.whatsappDisplay}</a>
     </p>
@@ -51,6 +52,11 @@ const { locale } = Astro.props;
     margin-block: var(--space-2) 0;
     font-weight: 600;
     letter-spacing: 0.01em;
+  }
+  .rights {
+    margin: var(--space-1) 0 0;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
   }
   .contact-line {
     margin-block: var(--space-1) var(--space-2);
