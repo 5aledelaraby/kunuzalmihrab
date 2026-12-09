@@ -9,8 +9,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "db:local:reset": "rm -rf .wrangler/state && wrangler d1 migrations apply DB --local && for f in ../../packages/database/seed/*.sql; do wrangler d1 execute DB --local --file \"$f\" > /dev/null || exit 1; done && echo 'local D1 ready'",
-    "deploy:staging": "echo 'Requires owner approval (Master prompt rule 20). Run: wrangler deploy --env staging' && exit 1",
-    "deploy:production": "echo 'Requires owner approval (Master prompt rule 20). Run: wrangler deploy --env production' && exit 1"
+    "deploy:staging": "echo 'Deployed by GitHub Actions: Deploy private preview (needs the owner)' && exit 1",
+    "deploy:production": "echo 'Deployed by GitHub Actions: Deploy production (needs the owner)' && exit 1"
   },
   "dependencies": {
     "@mihrab/content": "workspace:*",

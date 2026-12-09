@@ -3,9 +3,10 @@
   // MUST sit behind a Cloudflare Access application that admits only the owner: the deploy
   // workflow refuses to deploy when it finds none. Not indexed (robots noindex, staging build).
   // The database id is filled in by .github/workflows/deploy-preview.yml at deploy time.
+  // Serves the website and the API under /v1 from one Worker (src/site.ts).
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "kunuz-al-mihrab-preview",
-  "main": "src/preview.ts",
+  "main": "src/site.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },

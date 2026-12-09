@@ -4,11 +4,18 @@ import { manifest, recitersManifest } from "./data";
 /** Build environment. Production builds show only content whose licence is verified. */
 export const ENVIRONMENT = (process.env.MIHRAB_ENV ?? "development") as
   "development" | "staging" | "production";
+/**
+ * Owner decision 2026-12-09: production shows licence-pending content without scholarly review.
+ * Set by .github/workflows/deploy-production.yml; without it production stays verified-only.
+ */
+export const PUBLISH_PENDING = ENVIRONMENT === "production" && process.env.MIHRAB_PUBLISH_PENDING === "true";
 export const ALLOW_UNVERIFIED =
-  ENVIRONMENT !== "production" && process.env.MIHRAB_ALLOW_UNVERIFIED !== "false";
+  (ENVIRONMENT !== "production" || PUBLISH_PENDING) && process.env.MIHRAB_ALLOW_UNVERIFIED !== "false";
 export const SITE_URL: string = import.meta.env.SITE ?? "http://localhost:4321";
 export const API_URL: string =
   process.env.PUBLIC_API_URL ?? import.meta.env.PUBLIC_API_URL ?? "http://localhost:8787";
+/** What the browser calls: same-origin paths ("/v1/…") when the API is served with the site. */
+export const BROWSER_API_URL: string = new URL(API_URL).origin === new URL(SITE_URL).origin ? "" : API_URL;
 
 const statusOf = (id: string) =>
   [...manifest.sources, ...recitersManifest.sources].find((s) => s.id === id)?.licenseStatus ?? "unknown";
@@ -25,7 +32,7 @@ const displayable = (id: string) => {
  * Fails closed: no answer from the API means no Quran text in the build.
  */
 async function reviewedEditions(): Promise<ReadonlySet<string> | "all"> {
-  if (ENVIRONMENT !== "production") return "all";
+  if (ENVIRONMENT !== "production" || PUBLISH_PENDING) return "all";
   try {
     const res = await fetch(`${API_URL}/v1/quran/editions`);
     if (!res.ok) return new Set();
@@ -55,6 +62,10 @@ export const policy = {
   includesPending:
     [...manifest.sources, ...recitersManifest.sources].some((s) => s.licenseStatus !== "verified") &&
     ALLOW_UNVERIFIED,
+  /** The pending-licence banner is for development and the private preview, not the public site. */
+  get pendingBanner() {
+    return this.includesPending && !PUBLISH_PENDING;
+  },
 };
 
 export const localePaths = () => LOCALES.map((locale) => ({ params: { locale } }));

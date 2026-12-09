@@ -1,0 +1,40 @@
+{
+  // Production: https://kunuzalmihrab.com (www redirects to it). One Worker serves the website
+  // and the API under /v1 (src/site.ts). Deployed only by .github/workflows/deploy-production.yml.
+  // Owner decision 2026-12-09: licence-pending content is shown without scholarly review
+  // (ALLOW_UNVERIFIED_LICENSES + PUBLISH_PENDING_IN_PRODUCTION). Set both to "false" to go back
+  // to verified-and-reviewed only.
+  // The database id is filled in by the deploy workflow.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "kunuz-al-mihrab",
+  "main": "src/site.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "../website/dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true,
+  },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "ALLOW_UNVERIFIED_LICENSES": "true",
+    "PUBLISH_PENDING_IN_PRODUCTION": "true",
+    "ALLOWED_ORIGINS": "https://kunuzalmihrab.com",
+    "APP_VERSION": "0.1.0",
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kunuz-al-mihrab-production",
+      "database_id": "00000000-0000-0000-0000-00000000beef",
+      "migrations_dir": "../../packages/database/migrations",
+    },
+  ],
+  "routes": [
+    { "pattern": "kunuzalmihrab.com", "custom_domain": true },
+    { "pattern": "www.kunuzalmihrab.com", "custom_domain": true },
+  ],
+}

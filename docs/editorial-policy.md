@@ -2,6 +2,8 @@
 
 Rules come from the MIHRAB brief (§5, §6, §11, §19). Anything marked **PROPOSED** is an implementation choice awaiting the owner's approval.
 
+**Owner decision 2026-12-09:** the public site (kunuzalmihrab.com) shows the current Quran text, translation and recitations without waiting for scholarly review or licence verification. The review workflow below still exists and still governs what counts as "reviewed"; production simply does not wait for it. See [DOMAIN_CONFIGURATION.md](DOMAIN_CONFIGURATION.md) for the switches.
+
 ## Rules (from the brief)
 
 - Never invent religious information, fabricate citations, or publish unverified religious material.

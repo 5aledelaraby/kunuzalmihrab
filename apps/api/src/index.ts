@@ -7,6 +7,7 @@ export interface Env {
   RATE_LIMITER?: RateLimiter;
   ENVIRONMENT: string;
   ALLOW_UNVERIFIED_LICENSES?: string;
+  PUBLISH_PENDING_IN_PRODUCTION?: string;
   ALLOWED_ORIGINS?: string;
   APP_VERSION?: string;
 }

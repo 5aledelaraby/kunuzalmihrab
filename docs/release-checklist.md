@@ -15,11 +15,10 @@ Production releases need the owner's explicit approval (brief rule 20).
 
 ## Deploy (after approval)
 
-1. `wrangler d1 migrations apply DB --env staging --remote` → seed if data changed.
-2. `wrangler deploy --env staging` (API) and deploy the website build to staging.
-3. Smoke test staging: `/v1/health`, a surah page, search, audio playback, `/sources`.
-4. Repeat for production with `--env production`; build the website with `MIHRAB_ENV=production SITE_URL=https://<domain> PUBLIC_API_URL=https://api.<domain>`.
-5. Verify production: health, licence mode `verified_only`, robots allows indexing, sitemap reachable.
+1. GitHub → Actions → **Deploy private preview** → Run workflow (staging.kunuzalmihrab.com, behind Cloudflare Access).
+2. Smoke test the preview: `/v1/health`, a surah page, search, audio playback, `/sources`.
+3. GitHub → Actions → **Deploy production** → Run workflow. It runs the full check, builds, checks the build, migrates and (when empty) seeds the production database, deploys, then checks the live site.
+4. Verify production: health, a surah page, search, robots allows indexing, sitemap reachable.
 
 ## After
 

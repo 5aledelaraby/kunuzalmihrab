@@ -1,30 +1,14 @@
 {
-  // Kunuz Al Mihrab website: Astro static build served by Cloudflare Workers Static Assets.
-  // Deployment needs the owner's approval (Master prompt rule 20); production is deployed only
-  // by .github/workflows/deploy-production.yml, which checks the build before it deploys.
-  // Domain: kunuzalmihrab.com is canonical; www.kunuzalmihrab.com redirects to it (worker.ts).
+  // Serves the built site (dist/) locally on the Workers runtime, with the same routing and
+  // _headers as the live site: used by `pnpm preview` and the browser tests.
+  // Deployments go through the site Worker in apps/api (wrangler.preview.jsonc and
+  // wrangler.production.jsonc), which serves this build together with the API under /v1.
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "kunuz-al-mihrab-website",
-  "main": "worker.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": true,
-  },
-  "env": {
-    "staging": {
-      "name": "kunuz-al-mihrab-website-staging",
-      "routes": [{ "pattern": "staging.kunuzalmihrab.com", "custom_domain": true }],
-    },
-    "production": {
-      "name": "kunuz-al-mihrab-website-production",
-      "routes": [
-        { "pattern": "kunuzalmihrab.com", "custom_domain": true },
-        { "pattern": "www.kunuzalmihrab.com", "custom_domain": true },
-      ],
-    },
   },
 }
