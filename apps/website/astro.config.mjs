@@ -29,8 +29,10 @@ function securityHeaders() {
           "frame-ancestors 'none'",
           "form-action 'self'",
         ].join("; ");
+        // Only production may be indexed; every other build also says so in a header.
+        const robots = process.env.MIHRAB_ENV === "production" ? "" : "\n  X-Robots-Tag: noindex, nofollow";
         const headers = `/*
-  Content-Security-Policy: ${csp}
+  Content-Security-Policy: ${csp}${robots}
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

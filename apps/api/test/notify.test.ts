@@ -123,6 +123,19 @@ describe("visit notifications", () => {
     expect(sent).toBe(20);
   });
 
+  it("sends nothing for crawlers and automated browsers", async () => {
+    for (const ua of ["Googlebot/2.1", "Mozilla/5.0 HeadlessChrome/120", "facebookexternalhit/1.1", ""]) {
+      const req = new Request("https://kunuzalmihrab.com/t", {
+        method: "POST",
+        body: JSON.stringify({ e: "visit", p: "/ar" }),
+        headers: { "user-agent": ua },
+      });
+      const upstream = vi.fn(async (_i: Request | string, _init?: RequestInit) => new Response("{}"));
+      expect((await handleNotify(req, env, { waitUntil: () => undefined }, upstream)).status).toBe(204);
+      expect(upstream).not.toHaveBeenCalled();
+    }
+  });
+
   it("describes devices and places in Arabic", () => {
     expect(deviceOf(IPHONE)).toBe("📱 موبايل · iPhone/iPad · Safari");
     expect(placeOf({ city: "Hanoi", country: "VN" })).toMatch(/Hanoi، /);

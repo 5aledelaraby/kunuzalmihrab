@@ -34,6 +34,13 @@ const recent = new Map<string, { minute: number; count: number }>();
 
 const noContent = () => new Response(null, { status: 204 });
 
+/** Crawlers, previews and automated browsers send nothing (they are not visitors). */
+export const isBot = (ua: string) =>
+  !ua ||
+  /bot|crawl|spider|slurp|preview|facebookexternalhit|headless|lighthouse|pagespeed|monitor|curl|wget|python/i.test(
+    ua,
+  );
+
 /** Small per-isolate limit so a single client cannot flood the chat. The key is not stored elsewhere. */
 function allowed(key: string, now = Date.now()): boolean {
   const minute = Math.floor(now / 60_000);
@@ -176,6 +183,7 @@ export async function handleNotify(
   const origin = request.headers.get("origin");
   const self = new URL(request.url).origin;
   if (origin && origin !== self) return new Response(null, { status: 403 });
+  if (isBot(request.headers.get("user-agent") ?? "")) return noContent();
   const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
   if (!allowed(ip)) return noContent();
   const raw = await request.text();
