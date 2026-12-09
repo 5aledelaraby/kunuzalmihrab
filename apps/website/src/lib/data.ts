@@ -2,7 +2,7 @@
  * Build-time data access. Pages read the verified datasets in data/ (checksummed and
  * validated on load), so the static site never contains text that failed integrity checks.
  */
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { loadRecitersDataset } from "@mihrab/audio/node";
 import type { Reciter } from "@mihrab/audio/dataset";
@@ -32,6 +32,17 @@ export const ayahs: Ayah[] = quran.ayahs;
 export const manifest = quran.manifest;
 export const recitersManifest = reciterData.manifest;
 export const translation = quran.translations.find((t) => t.id === "en-saheeh") ?? null;
+
+/** Al-Muyassar tafsir (King Fahd Complex), shown under each ayah on the Arabic site. */
+function loadMuyassar(): { name: string; verses: Record<string, string> } | null {
+  const file = join(DATA, "quran", "tafsir-ar-muyassar.json");
+  if (!existsSync(file)) return null;
+  const data = JSON.parse(readFileSync(file, "utf8")) as { name: string; verses: Record<string, string> };
+  const missing = quran.ayahs.filter((a) => !data.verses[a.key]).length;
+  if (missing > 0) throw new Error(`Tafsir al-Muyassar is missing ${missing} ayahs; refusing to build.`);
+  return data;
+}
+export const muyassar = loadMuyassar();
 
 export const surah = (n: number): Surah => {
   const s = surahs[n - 1];

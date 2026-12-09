@@ -593,3 +593,20 @@ html[dir="rtl"] .breadcrumbs li:not(:last-child)::after {
   font-size: var(--text-sm);
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
 }
+
+/* Tafsir al-Muyassar under each ayah (Arabic site). */
+.ayah-tafsir {
+  direction: rtl;
+  font-family: var(--font-arabic);
+  font-size: var(--text-base);
+  line-height: 2;
+  color: var(--color-text);
+  text-align: start;
+}
+.ayah-tafsir .by {
+  display: block;
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 700;
+  color: var(--color-link);
+  margin-block-end: 0.15rem;
+}

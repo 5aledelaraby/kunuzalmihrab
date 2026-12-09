@@ -118,6 +118,7 @@ export const en: Record<MessageKey, string> = {
   "reader.fontSize": "Font size",
   "reader.smaller": "Smaller text",
   "reader.larger": "Larger text",
+  "quran.muyassar": "Al-Muyassar tafsir",
   "reader.mode": "Reading mode",
   "reader.modeArabic": "Arabic only",
   "reader.modeTranslation": "With translation",

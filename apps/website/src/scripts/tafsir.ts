@@ -22,10 +22,12 @@ const KEY = "kunuz:v1:tafsir";
 const chosen = (): number => {
   try {
     const v = Number(localStorage.getItem(KEY));
-    return TAFSIRS.some((t) => t.id === v) ? v : 16;
+    if (TAFSIRS.some((t) => t.id === v)) return v;
   } catch {
-    return 16;
+    // fall through to the default
   }
+  // Arabic pages already show al-Muyassar under each ayah, so the button opens al-Sa'di first.
+  return document.documentElement.lang === "ar" ? 91 : 16;
 };
 
 async function load(box: HTMLElement, key: string, id: number) {

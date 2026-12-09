@@ -1,7 +1,7 @@
 ---
 import { formatNumber, t, type Locale } from "@mihrab/i18n";
 import { divisionMarkers, groupBySurah, verseAnchor, type Ayah } from "@mihrab/quran";
-import { ayahs as allAyahs, bismillah, surah as surahOf, translation } from "../lib/data";
+import { ayahs as allAyahs, bismillah, muyassar, surah as surahOf, translation } from "../lib/data";
 import { PUBLIC_SITE, policy } from "../lib/site";
 import Icon from "./Icon.astro";
 
@@ -17,6 +17,8 @@ const previous = first ? allAyahs[allAyahs.findIndex((a) => a.key === first.key)
 const markers = divisionMarkers(ayahs, previous);
 const groups = groupBySurah(ayahs);
 const showTranslation = policy.translation && translation !== null;
+// Owner request 2026-12-10: on the Arabic site the tafsir al-Muyassar replaces the English translation.
+const showTafsir = locale === "ar" && policy.quranText && muyassar !== null;
 const n = (v: number) => formatNumber(locale, v);
 const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
 ---
@@ -42,7 +44,8 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
           )}
           {g.ayahs.map((a) => {
             const m = markers.get(a.key);
-            const tr = showTranslation ? translation?.verses[a.key] : undefined;
+            const tr = !showTafsir && showTranslation ? translation?.verses[a.key] : undefined;
+            const tf = showTafsir ? muyassar?.verses[a.key] : undefined;
             const ref = `${s.nameArabic} ${formatNumber("ar", a.ayah)} — ${a.key}`;
             return (
               <>
@@ -66,6 +69,12 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
                   {tr && (
                     <p class="ayah-translation" lang="en" dir="ltr">
                       {tr}
+                    </p>
+                  )}
+                  {tf && (
+                    <p class="ayah-translation ayah-tafsir" lang="ar" dir="rtl">
+                      <span class="by">{t(locale, "quran.muyassar")}</span>
+                      {tf}
                     </p>
                   )}
                   <div class="ayah-tools">
