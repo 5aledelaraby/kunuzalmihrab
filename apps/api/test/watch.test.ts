@@ -6,15 +6,8 @@ function memoryDb() {
   const rows = new Map<string, string>();
   return {
     rows,
-    prepare: (sql: string) => ({
-      bind: (...v: unknown[]) => ({
-        run: async () => void rows.set(String(v[0]), String(v[1])),
-        first: async <T>() =>
-          sql.startsWith("SELECT") && rows.has(String(v[0]))
-            ? ({ value: rows.get(String(v[0])) } as T)
-            : null,
-      }),
-    }),
+    get: async (k: string) => rows.get(k) ?? null,
+    put: async (k: string, v: string) => void rows.set(k, v),
   };
 }
 function site(healthy: boolean) {
@@ -33,7 +26,7 @@ function site(healthy: boolean) {
 
 describe("site watch", () => {
   const env = (db: ReturnType<typeof memoryDb>) => ({
-    DB: db,
+    WATCH: db,
     TELEGRAM_BOT_TOKEN: "T",
     TELEGRAM_CHAT_ID: "1",
   });
@@ -64,7 +57,7 @@ describe("site watch", () => {
 
   it("does nothing without the Telegram bot", async () => {
     const s = site(false);
-    expect(await runWatch({ DB: memoryDb() }, new Date(), s.upstream)).toBe("none");
+    expect(await runWatch({ WATCH: memoryDb() }, new Date(), s.upstream)).toBe("none");
     expect(s.upstream).not.toHaveBeenCalled();
   });
 });
