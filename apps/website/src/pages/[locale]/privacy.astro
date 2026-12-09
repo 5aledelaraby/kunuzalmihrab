@@ -7,19 +7,10 @@ import { assertLocale, localePaths } from "../../lib/site";
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
+// Owner decision 2026-12-10: only this line on the privacy page.
 const points = ar
-  ? [
-      "لا يحتاج الموقع إلى حساب، ولا توجد فيه إعلانات.",
-      "العلامات وسجلّ القراءة وإعدادات القراءة والسور المحمّلة تُحفظ على جهازك فقط.",
-      "لتحسين الموقع نطّلع على إحصاءات استخدام عامة بلا أسماء، مثل الدولة ونوع الجهاز والسور الأكثر استماعًا.",
-      "رسائل صفحة التواصل تصل إلى صاحب الموقع بما تكتبه فيها فقط (والاسم ووسيلة التواصل إن أضفتهما).",
-    ]
-  : [
-      "The site needs no account and has no advertising.",
-      "Bookmarks, reading history, reading settings and downloaded surahs are stored on your device only.",
-      "To improve the site we collect general usage statistics without names or IP addresses, such as country, device type, and the most visited pages and most played surahs.",
-      "Messages from the contact page reach the site's owner with only what you write (and your name and contact, if you add them).",
-    ];
+  ? ["لا يحتاج الموقع إلى حساب، ولا توجد فيه إعلانات."]
+  : ["The site needs no account and has no advertising."];
 ---
 
 <Base locale={locale} title={t(locale, "nav.privacy")} path="/privacy" description={points[0]}>
