@@ -37,7 +37,8 @@
       "migrations_dir": "../../packages/database/migrations",
     },
   ],
-  // Hourly site watch (src/watch.ts), at minute 17.
+  // Hourly site watch (src/watch.ts), at minute 17; its state is kept in this KV namespace.
+  "kv_namespaces": [{ "binding": "WATCH", "id": "6cebf9817b03489fa2e7433525d43075" }],
   "triggers": { "crons": ["17 * * * *"] },
   "routes": [
     { "pattern": "kunuzalmihrab.com", "custom_domain": true },

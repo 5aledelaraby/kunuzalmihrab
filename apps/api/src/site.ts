@@ -16,6 +16,8 @@ interface SiteEnv extends Env {
   ASSETS: Fetcher;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
+  /** Site watch state (production only). */
+  WATCH?: KVNamespace;
 }
 
 const CANONICAL_HOST = "kunuzalmihrab.com";
