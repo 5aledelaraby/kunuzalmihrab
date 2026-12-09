@@ -64,6 +64,23 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [showQueue, setShowQueue] = useState(false);
+  // Phones: a small player by default; tap to open the full controls (Back closes them again).
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    if (!expanded) return;
+    history.pushState({ ...(history.state as object | null), kunuzPanel: true }, "");
+    const onPop = (e: PopStateEvent) => {
+      e.stopImmediatePropagation();
+      setExpanded(false);
+      setShowQueue(false);
+    };
+    window.addEventListener("popstate", onPop, { capture: true, once: true });
+    return () => window.removeEventListener("popstate", onPop, { capture: true });
+  }, [expanded]);
+  const collapse = () => {
+    if ((history.state as { kunuzPanel?: boolean } | null)?.kunuzPanel) history.back();
+    else setExpanded(false);
+  };
   const [toast, setToast] = useState<string | null>(null);
   const [online, setOnline] = useState(true);
 
@@ -455,7 +472,17 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
         </div>
       )}
       {track && (
-        <section className="player" aria-label={L("player.region")} data-status={state.status}>
+        <section
+          className="player"
+          aria-label={L("player.region")}
+          data-status={state.status}
+          data-expanded={expanded ? "true" : "false"}
+        >
+          <div
+            className="player-progress"
+            aria-hidden="true"
+            style={{ inlineSize: `${duration > 0 ? Math.min(100, (time / duration) * 100) : 0}%` }}
+          />
           {showQueue && (
             <div className="player-panel">
               <label className="panel-row">
@@ -501,6 +528,31 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
                   📖 {L("player.read")}
                 </span>
               </a>
+              <span className="player-mini">
+                <button
+                  type="button"
+                  className="pbtn play"
+                  aria-label={playing ? L("player.pause") : L("player.play")}
+                  onClick={() => dispatch({ type: playing ? "pause" : "play" })}
+                >
+                  <Svg d={playing ? ICON.pause : ICON.play} />
+                </button>
+                <button
+                  type="button"
+                  className="pbtn"
+                  aria-label={L(expanded ? "player.less" : "player.more")}
+                  aria-expanded={expanded}
+                  onClick={() => (expanded ? collapse() : setExpanded(true))}
+                >
+                  <Svg
+                    d={
+                      expanded
+                        ? "M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"
+                        : "M7.4 15.4 12 10.8l4.6 4.6L18 14l-6-6-6 6z"
+                    }
+                  />
+                </button>
+              </span>
               <span className="player-status" aria-live="polite">
                 {statusText}
                 {state.status === "error" && (

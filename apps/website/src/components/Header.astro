@@ -131,6 +131,12 @@ const links = [
     color: var(--color-text);
     border-color: color-mix(in srgb, var(--color-text) 16%, transparent);
   }
+  /* On phones the bottom tab bar replaces this menu. */
+  @media (max-width: 48rem) {
+    .main-nav {
+      display: none;
+    }
+  }
   .main-nav ul {
     display: flex;
     gap: var(--space-1);

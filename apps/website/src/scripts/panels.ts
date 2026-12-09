@@ -42,6 +42,10 @@ document.addEventListener(
   (e) => {
     const d = e.target as HTMLElement;
     if (!d.matches?.(PANEL) || d.parentElement?.closest(PANEL)) return;
+    document.documentElement.classList.toggle(
+      "sheet-open",
+      openPanels().length > 0 && matchMedia("(max-width: 48rem)").matches,
+    );
     const open = (d as HTMLDetailsElement).open;
     if (open && !(history.state as { kunuzPanel?: boolean } | null)?.kunuzPanel) {
       history.pushState({ ...(history.state as object | null), kunuzPanel: true }, "");
@@ -81,4 +85,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeAll();
 });
-document.addEventListener("astro:page-load", addCloseButtons);
+document.addEventListener("astro:page-load", () => {
+  document.documentElement.classList.remove("sheet-open");
+  addCloseButtons();
+});

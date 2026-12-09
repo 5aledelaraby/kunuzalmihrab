@@ -841,3 +841,93 @@ a.surah-card:hover .surah-num::before {
 a.surah-card:hover .surah-num {
   color: var(--color-on-primary);
 }
+
+/* ===== Phones first (most visitors use Android or iPhone) ===== */
+:root {
+  --tabbar-h: 0px;
+}
+@media (max-width: 48rem) {
+  :root {
+    --tabbar-h: calc(3.6rem + env(safe-area-inset-bottom));
+  }
+  body {
+    padding-block-end: calc(var(--tabbar-h) + 6.5rem);
+  }
+}
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a,
+summary,
+input,
+select,
+label {
+  touch-action: manipulation;
+}
+/* iPhone zooms into any field under 16px when it is focused. */
+@media (max-width: 48rem) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+/* Panels that open as sheets: the page behind does not scroll. */
+html.sheet-open,
+html.sheet-open body {
+  overflow: hidden;
+}
+.qc-pop {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+/* The "More" sheet of the tab bar opens like the reading settings sheet. */
+@media (max-width: 48rem) {
+  .tab-more > .qc-pop {
+    position: fixed;
+    inset-inline: 0;
+    inset-block: auto 0;
+    z-index: 60;
+    max-block-size: 75vh;
+    overflow: auto;
+    border-radius: 1.4rem 1.4rem 0 0;
+    background: var(--color-surface);
+    padding: var(--space-4) var(--space-4) calc(var(--tabbar-h) + var(--space-3));
+    padding-block-start: 3.5rem;
+    box-shadow: 0 -16px 50px rgb(0 0 0 / 0.45);
+  }
+  .tab-more > .qc-pop::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline: 0;
+    display: block;
+    inline-size: 2.5rem;
+    block-size: 0.3rem;
+    margin: -0.25rem auto var(--space-3);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--color-text) 20%, transparent);
+  }
+  .tab-more[open] > summary::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgb(0 0 0 / 0.5);
+  }
+  .tab-more .sheet-close {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+    display: grid;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: 50%;
+    border: 0;
+    background: color-mix(in srgb, var(--color-text) 9%, transparent);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+}

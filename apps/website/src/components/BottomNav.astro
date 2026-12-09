@@ -1,0 +1,158 @@
+---
+/**
+ * Phone navigation (most visitors use Android or iPhone): a bottom tab bar like an app, with the
+ * main sections and a "More" sheet for the rest. Hidden on wider screens, where the header menu shows.
+ */
+import { t, type Locale } from "@mihrab/i18n";
+import Icon from "./Icon.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+type Key = Parameters<typeof t>[1];
+const current = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
+const tabs: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key; exact?: boolean }[] = [
+  { href: `/${locale}`, icon: "home", label: "nav.home", exact: true },
+  { href: `/${locale}/quran`, icon: "book", label: "nav.quran" },
+  { href: `/${locale}/reciters`, icon: "mic", label: "nav.reciters" },
+  { href: `/${locale}/prayer-times`, icon: "clock", label: "nav.prayerShort" },
+];
+const more: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key }[] = [
+  { href: `/${locale}/adhkar`, icon: "beads", label: "nav.adhkar" },
+  { href: `/${locale}/hadith`, icon: "scroll", label: "nav.hadith" },
+  { href: `/${locale}/qibla`, icon: "compass", label: "nav.qibla" },
+  { href: `/${locale}/search`, icon: "search", label: "nav.search" },
+  { href: `/${locale}/library`, icon: "library", label: "nav.library" },
+  { href: `/${locale}/encyclopedia`, icon: "sparkle", label: "nav.encyclopedia" },
+  { href: `/${locale}/contact`, icon: "heart", label: "nav.contact" },
+];
+const active = (href: string, exact?: boolean) => (exact ? current === href : current === href || current.startsWith(`${href}/`));
+const moreActive = more.some((m) => active(m.href));
+---
+
+<nav class="tabbar" aria-label={t(locale, "nav.menu")}>
+  {
+    tabs.map((tab) => (
+      <a href={tab.href} class="tab" aria-current={active(tab.href, tab.exact) ? "page" : undefined}>
+        <Icon name={tab.icon} />
+        <span>{t(locale, tab.label)}</span>
+      </a>
+    ))
+  }
+  <details class="qc-panel tab-more">
+    <summary class="tab" aria-current={moreActive ? "page" : undefined}>
+      <Icon name="dots" />
+      <span>{t(locale, "nav.more")}</span>
+    </summary>
+    <div class="qc-pop card more-sheet">
+      <ul>
+        {
+          more.map((m) => (
+            <li>
+              <a href={m.href} aria-current={active(m.href) ? "page" : undefined}>
+                <span class="mi">
+                  <Icon name={m.icon} />
+                </span>
+                {t(locale, m.label)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </details>
+</nav>
+
+<script>
+  // Close the "More" sheet after choosing a page.
+  document.addEventListener("click", (e) => {
+    const link = (e.target as Element | null)?.closest(".more-sheet a");
+    if (link) link.closest<HTMLDetailsElement>("details")?.removeAttribute("open");
+  });
+</script>
+
+<style>
+  .tabbar {
+    display: none;
+  }
+  @media (max-width: 48rem) {
+    .tabbar {
+      position: fixed;
+      inset-inline: 0;
+      inset-block-end: 0;
+      z-index: 45;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding-block-end: env(safe-area-inset-bottom);
+      background: var(--color-bg);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border-block-start: 1px solid color-mix(in srgb, var(--color-text) 9%, transparent);
+    }
+  }
+  .tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    min-block-size: 3.6rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tab::-webkit-details-marker {
+    display: none;
+  }
+  .tab :global(svg) {
+    inline-size: 1.4rem;
+    block-size: 1.4rem;
+  }
+  .tab[aria-current="page"] {
+    color: var(--color-link);
+  }
+  .tab[aria-current="page"] :global(svg) {
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-primary) 25%, transparent));
+  }
+  .tab-more {
+    display: contents;
+  }
+  .more-sheet ul {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-2) 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-2);
+  }
+  .more-sheet a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-block-size: 3.25rem;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--color-text) 5%, transparent);
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+  .more-sheet a[aria-current="page"] {
+    background: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  }
+  .mi {
+    display: grid;
+    place-items: center;
+    color: var(--color-link);
+  }
+  .mi :global(svg) {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+</style>
