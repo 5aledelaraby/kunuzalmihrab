@@ -2,7 +2,7 @@
 import { formatNumber, t, type Locale } from "@mihrab/i18n";
 import { divisionMarkers, groupBySurah, verseAnchor, type Ayah } from "@mihrab/quran";
 import { ayahs as allAyahs, bismillah, surah as surahOf, translation } from "../lib/data";
-import { policy } from "../lib/site";
+import { PUBLIC_SITE, policy } from "../lib/site";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -60,7 +60,7 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
                   </p>
                   {a.sajdah !== null && (
                     <p class="sajdah" title={t(locale, "quran.sajdahNote")}>
-                      ۩ {t(locale, "quran.sajdah")} <a href={`/${locale}/sources#review`}>*</a>
+                      ۩ {t(locale, "quran.sajdah")} {!PUBLIC_SITE && <a href={`/${locale}/sources#review`}>*</a>}
                     </p>
                   )}
                   {tr && (
@@ -97,6 +97,10 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
     })
   }
 </div>
+
+<script>
+  import "../scripts/follow-along";
+</script>
 
 <style>
   .surah-divider {

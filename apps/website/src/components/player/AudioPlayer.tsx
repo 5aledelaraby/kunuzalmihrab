@@ -13,6 +13,7 @@ import {
 import { formatDuration } from "@mihrab/i18n";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { loadCatalog, type Catalog, type CatalogRecitation } from "../../lib/catalog";
+import { isDownloaded, offlineAudioUrl } from "../../lib/offline-audio";
 import { KEYS, pushCapped, read, write, type RecentAudio } from "../../lib/storage";
 import "./player.css";
 
@@ -87,6 +88,11 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
           surahs: rec.surahs,
         },
         surahName,
+      ).map((t) =>
+        // A surah saved on this device plays from the saved copy first (works offline).
+        isDownloaded(t.recitationId, t.surah)
+          ? { ...t, urls: [offlineAudioUrl(t.recitationId, t.surah), ...t.urls] }
+          : t,
       ),
     [locale, surahName],
   );
@@ -387,7 +393,17 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
         onPause={() => stateRef.current.status === "playing" && dispatch({ type: "pause" })}
         onEnded={() => dispatch({ type: "ended" })}
         onError={onError}
-        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+        onTimeUpdate={(e) => {
+          const at = e.currentTarget.currentTime;
+          setTime(at);
+          // Lets reading pages follow along with the recitation (scripts/follow-along.ts).
+          const t = currentTrack(stateRef.current);
+          window.dispatchEvent(
+            new CustomEvent("kunuz:audio-time", {
+              detail: t ? { recitationId: t.recitationId, surah: t.surah, ms: Math.round(at * 1000) } : null,
+            }),
+          );
+        }}
         onDurationChange={(e) => setDuration(e.currentTarget.duration)}
         onLoadedMetadata={onLoadedMetadata}
         data-testid="audio"
@@ -548,6 +564,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
                     audioRef.current?.pause();
                     write(KEYS.player, null);
                     dispatch({ type: "load", tracks: [] });
+                    window.dispatchEvent(new CustomEvent("kunuz:audio-time", { detail: null }));
                   }}
                 >
                   <Svg d={ICON.close} />
