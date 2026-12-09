@@ -20,7 +20,7 @@ export const en: Record<MessageKey, string> = {
   "nav.qibla": "Qibla",
   "home.tools": "Daily tools",
   "nav.contact": "Contact & suggestions",
-  "footer.owner": "Owner: Khaled Elaraby",
+  "footer.owner": "© 2026 Kunuz Al Mihrab — Founded by Khaled Elaraby",
   "footer.whatsapp": "WhatsApp",
   "contact.intro":
     "We would love to hear your suggestions and feedback. Write here and it goes straight to the site's owner, or reach us on WhatsApp.",
