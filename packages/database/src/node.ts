@@ -72,13 +72,27 @@ export function createMigratedDatabase(): SqlDatabase & { raw: DatabaseSync } {
 }
 
 /**
+ * Remove SQL line comments ("--" to the end of the line), keeping those for which keep()
+ * is true. Scans each line once, so its cost stays linear however many "--" a line holds.
+ */
+function stripLineComments(sql: string, keep: (comment: string) => boolean = () => false): string {
+  return sql
+    .split("\n")
+    .map((line) => {
+      const at = line.indexOf("--");
+      return at < 0 || keep(line.slice(at)) ? line : line.slice(0, at);
+    })
+    .join("\n");
+}
+
+/**
  * Migration safety control: a migration containing destructive statements must declare
  * "-- mihrab:destructive guarded" and guard every DROP with an emptiness check.
  */
 export function migrationSafetyIssues(files = migrationFiles()): string[] {
   const issues: string[] = [];
   for (const f of files) {
-    const sql = f.sql.replace(/--.*$/gm, (c) => (c.startsWith("-- mihrab:") ? c : ""));
+    const sql = stripLineComments(f.sql, (c) => c.startsWith("-- mihrab:"));
     const destructive = /\b(DROP\s+TABLE|DROP\s+COLUMN|DELETE\s+FROM|ALTER\s+TABLE\s+\w+\s+RENAME)\b/i.test(
       sql.replace(/DROP TABLE _migration_guard/g, ""),
     );
@@ -120,7 +134,7 @@ export const PROTECTED_TABLES = [
  */
 function protectionIssues(f: { name: string; sql: string }): string[] {
   const issues: string[] = [];
-  const sql = f.sql.replace(/--.*$/gm, "");
+  const sql = stripLineComments(f.sql);
   for (const m of sql.matchAll(/DROP\s+TRIGGER\s+(?:IF\s+EXISTS\s+)?(\w+)/gi)) {
     const name = m[1]!;
     if (!new RegExp(`CREATE\\s+TRIGGER\\s+(?:IF\\s+NOT\\s+EXISTS\\s+)?${name}\\b`, "i").test(sql))

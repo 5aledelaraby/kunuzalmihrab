@@ -81,6 +81,8 @@ export function stripTranslationMarkup(text: string): string {
   return text
     .replace(/<sup[^>]*>.*?<\/sup>/gs, "")
     .replace(/<[^>]+>/g, "")
+    // Nested or broken markup such as "<<b>script>" can leave a tag behind; drop any stray brackets.
+    .replace(/[<>]/g, "")
     .replace(/\s+([,.;:!?])/g, "$1")
     .replace(/\s{2,}/g, " ")
     .trim();

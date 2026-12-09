@@ -94,6 +94,11 @@ describe("QuranComProvider", () => {
       ),
     ).toBe("In the name of Allāh, the Entirely Merciful.");
   });
+
+  it("leaves no tag behind from nested or broken markup", () => {
+    for (const input of ["<<b>script>alert(1)", "<scr<i>ipt>x", "a <sup>1</sup>> b"])
+      expect(stripTranslationMarkup(input)).not.toMatch(/[<>]/);
+  });
 });
 
 describe("Mp3QuranProvider", () => {

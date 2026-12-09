@@ -56,6 +56,13 @@ describe("migration safety", () => {
       ]).join(),
     ).toMatch(/DELETE/);
   });
+
+  it("ignores destructive words inside comments and stays fast on long comment lines", () => {
+    expect(migrationSafetyIssues([{ name: "9996_ok.sql", sql: "SELECT 1; -- DROP TABLE ayahs;" }])).toEqual([]);
+    const start = performance.now();
+    migrationSafetyIssues([{ name: "9995_ok.sql", sql: `SELECT 1; ${"--".repeat(50_000)}` }]);
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
 });
 
 describe("entity registry", () => {
