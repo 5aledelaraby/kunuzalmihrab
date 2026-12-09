@@ -4,7 +4,7 @@
  * reported to the console instead of breaking the page. Synced storage arrives with
  * accounts (docs/backlog.md).
  */
-const PREFIX = "mihrab:v1:";
+const PREFIX = "kunuz:v1:";
 
 export const KEYS = {
   bookmarks: "bookmarks",
@@ -25,7 +25,7 @@ export function read<T>(key: Key, fallback: T): T {
     const raw = globalThis.localStorage?.getItem(PREFIX + key);
     return raw === null || raw === undefined ? fallback : (JSON.parse(raw) as T);
   } catch (err) {
-    console.warn(`[mihrab] could not read ${key} from storage`, err);
+    console.warn(`[kunuz-al-mihrab] could not read ${key} from storage`, err);
     return fallback;
   }
 }
@@ -33,9 +33,9 @@ export function read<T>(key: Key, fallback: T): T {
 export function write(key: Key, value: unknown): void {
   try {
     globalThis.localStorage?.setItem(PREFIX + key, JSON.stringify(value));
-    window.dispatchEvent(new CustomEvent("mihrab:storage", { detail: { key } }));
+    window.dispatchEvent(new CustomEvent("kunuz:storage", { detail: { key } }));
   } catch (err) {
-    console.warn(`[mihrab] could not save ${key} to storage`, err);
+    console.warn(`[kunuz-al-mihrab] could not save ${key} to storage`, err);
   }
 }
 

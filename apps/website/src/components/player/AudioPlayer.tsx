@@ -103,7 +103,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
       try {
         catalog = await loadCatalog(catalogUrl);
       } catch (err) {
-        console.error("[mihrab] audio catalogue unavailable", err);
+        console.error("[kunuz-al-mihrab] audio catalogue unavailable", err);
         flash(L("player.error"));
         return;
       }
@@ -173,7 +173,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
           autoplay: false,
         });
       })
-      .catch((err: unknown) => console.warn("[mihrab] could not restore player", err));
+      .catch((err: unknown) => console.warn("[kunuz-al-mihrab] could not restore player", err));
   }, []);
 
   // Drive the <audio> element from state.
@@ -194,7 +194,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
       a.play().catch((err: unknown) => {
         if (err instanceof DOMException && err.name === "NotAllowedError") dispatch({ type: "pause" });
         else if (!(err instanceof DOMException && err.name === "AbortError"))
-          console.warn("[mihrab] play() rejected", err);
+          console.warn("[kunuz-al-mihrab] play() rejected", err);
       });
     } else if (state.status === "paused") {
       if (a.src !== url) a.src = url;
@@ -266,7 +266,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
     navigator.mediaSession.metadata = new MediaMetadata({
       title: track.title,
       artist: track.subtitle,
-      album: labels["player.region"] ?? "Kunuz al-Mihrab",
+      album: labels["player.region"] ?? "Kunuz Al Mihrab",
     });
     const ms = navigator.mediaSession;
     const handlers: [MediaSessionAction, MediaSessionActionHandler][] = [
@@ -285,7 +285,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
       try {
         ms.setActionHandler(action, h);
       } catch (err) {
-        console.info(`[mihrab] media session action ${action} unsupported`, err);
+        console.info(`[kunuz-al-mihrab] media session action ${action} unsupported`, err);
       }
     }
   }, [track, labels]);

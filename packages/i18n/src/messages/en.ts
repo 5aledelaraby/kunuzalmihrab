@@ -2,8 +2,9 @@ import type { MessageKey } from "./ar";
 
 /** English interface strings. Must define every key that Arabic defines (enforced by the type). */
 export const en: Record<MessageKey, string> = {
-  "brand.name": "Kunuz al-Mihrab",
-  "brand.tagline": "The Holy Quran in your hands",
+  "brand.name": "Kunuz Al Mihrab",
+  "brand.tagline": "Treasures of knowledge and guidance in your hands",
+  "brand.description": "A comprehensive Quranic and Islamic knowledge platform.",
   "brand.descriptor": "Quran · Recitation · Radio · Knowledge · Reflection",
   "nav.home": "Home",
   "nav.quran": "The Holy Quran",
@@ -20,7 +21,7 @@ export const en: Record<MessageKey, string> = {
   "home.continue": "Continue reading",
   "home.continueEmpty": "Start reading from Al-Fatihah",
   "home.explore": "Explore",
-  "home.pillars": "Kunuz al-Mihrab sections",
+  "home.pillars": "Kunuz Al Mihrab sections",
   "home.quickQuran": "Browse all 114 surahs",
   "home.quickJuz": "Juz and Hizb",
   "home.quickPage": "Read by page",
@@ -127,7 +128,7 @@ export const en: Record<MessageKey, string> = {
     "The structure of the encyclopedia. Sections marked “Planned” have no published content yet, and none will be published before verification and scholarly review.",
   "sources.title": "Sources and provenance",
   "sources.intro":
-    "Every text in Kunuz al-Mihrab is attributed to its source. This is the list of sources in use and the licence verification status of each.",
+    "Every text in Kunuz Al Mihrab is attributed to its source. This is the list of sources in use and the licence verification status of each.",
   "sources.provider": "Provider",
   "sources.retrieved": "Retrieved",
   "sources.license": "Licence status",
@@ -146,6 +147,7 @@ export const en: Record<MessageKey, string> = {
   "quran.hizbQuarters": "Hizb and quarters",
   "reciters.setDefault": "Make default reciter",
   "reciters.setDefaultDone": "Set as your default reciter",
+  "search.unavailable": "Search opens once the licence of the texts is verified and they are reviewed.",
   "reciters.unavailable":
     "The reciter directory is not shown in this build until its source's terms are verified.",
   "reciters.audioNote": "Recitations stream directly from MP3Quran.net servers.",

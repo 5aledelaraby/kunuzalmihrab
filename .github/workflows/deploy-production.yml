@@ -1,0 +1,99 @@
+name: Deploy production
+
+# Manual only: each run is the owner's decision (Master prompt rule 20).
+# Deploys the website to https://kunuzalmihrab.com (www redirects to it). It is a production
+# build: Quran text, translation, recitations and search appear only after their licence is
+# verified AND they pass editorial and scholarly review. With no reviewed edition the build
+# shows none of them. That is intended; this workflow never relaxes it. No API or database is
+# deployed here, so no licence-pending data leaves the repository.
+#
+# Repository secrets (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN   Account: Workers Scripts: Edit, Account Settings: Read;
+#                          zone kunuzalmihrab.com: Workers Routes: Edit, DNS: Edit, Zone: Read
+#   CLOUDFLARE_ACCOUNT_ID
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      SITE: https://kunuzalmihrab.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Cloudflare secrets are present
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID" \
+            || { echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID as repository secrets"; exit 1; }
+
+      - name: Full check (types, lint, tests, data gates)
+        run: pnpm check
+
+      - name: Build the website (production)
+        run: pnpm --filter @mihrab/website build
+        env:
+          MIHRAB_ENV: production
+          SITE_URL: ${{ env.SITE }}
+          PUBLIC_API_URL: ${{ env.SITE }}
+
+      - name: Check the build before it goes out
+        working-directory: apps/website/dist
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          test -f ar.html && test -f en.html && test -f 404.html || fail "main pages missing"
+          grep -q "كنوز المحراب" ar.html || fail "Arabic brand name missing"
+          grep -q "Kunuz Al Mihrab" en.html || fail "English brand name missing"
+          grep -q 'rel="canonical" href="https://kunuzalmihrab.com/ar"' ar.html || fail "canonical URL is not the production domain"
+          grep -q "Sitemap: https://kunuzalmihrab.com/sitemap-index.xml" robots.txt || fail "robots.txt does not point to the production sitemap"
+          for f in favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png manifest.webmanifest brand/og-ar.png brand/og-en.png; do
+            test -s "$f" || fail "missing $f"
+          done
+          # Unreviewed Quran text must not ship: a few words from the opening of Al-Fatihah
+          # and Al-Baqarah in both scripts, and the translation's opening.
+          if grep -rlE "ٱلْحَمْدُ|الْحَمْدُ|ٱلْكِتَٰبُ|الْكِتَابُ|Entirely Merciful" . ; then
+            fail "Quran text or translation found in a production build without review"
+          fi
+          echo "build checks passed"
+
+      - name: Deploy
+        working-directory: apps/website
+        run: pnpm exec wrangler deploy --env production
+
+      - name: Check the live site
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          for i in $(seq 1 18); do
+            code=$(curl -s -o /tmp/ar.html -w '%{http_code}' "$SITE/ar" || true)
+            [ "$code" = 200 ] && grep -q "كنوز المحراب" /tmp/ar.html && break
+            echo "waiting for $SITE/ar (HTTP $code)"; sleep 10
+          done
+          [ "$code" = 200 ] || fail "$SITE/ar answered HTTP $code"
+          grep -q "كنوز المحراب" /tmp/ar.html || fail "$SITE/ar does not show the brand"
+          curl -fsS "$SITE/en" | grep -q "Kunuz Al Mihrab" || fail "$SITE/en does not show the brand"
+          root=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$SITE/")
+          [ "$root" = "301 $SITE/ar" ] || fail "/ should redirect 301 to /ar, got: $root"
+          www=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://www.kunuzalmihrab.com/en?x=1" || true)
+          [ "$www" = "301 $SITE/en?x=1" ] || echo "::warning::www did not redirect yet (got: $www); DNS for www may still be propagating"
+          http=$(curl -s -o /dev/null -w '%{http_code}' "http://kunuzalmihrab.com/ar" || true)
+          case "$http" in 301|308) ;; *) echo "::warning::http:// answered $http; turn on Always Use HTTPS in Cloudflare (SSL/TLS > Edge Certificates)";; esac
+          curl -fsS "$SITE/robots.txt" | grep -q "Sitemap: $SITE/sitemap-index.xml" || fail "robots.txt is wrong"
+          curl -fsSI "$SITE/ar" | grep -qi "content-security-policy" || fail "security headers missing"
+          echo "live site checks passed"

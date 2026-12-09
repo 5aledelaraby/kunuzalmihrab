@@ -4,6 +4,8 @@ import {
   breadcrumbJsonLd,
   jsonLdScript,
   localizedUrl,
+  organizationJsonLd,
+  webPageJsonLd,
   robotsTxt,
   sitemapIndexXml,
   sitemapXml,
@@ -70,5 +72,30 @@ describe("sitemaps", () => {
     expect(robotsTxt("https://s", { allowIndexing: true, sitemap: "/sitemap-index.xml" })).toContain(
       "Sitemap: https://s/sitemap-index.xml",
     );
+  });
+});
+
+describe("organization and page schemas", () => {
+  it("describes the publisher and links each page to its site", () => {
+    expect(
+      organizationJsonLd({
+        url: "https://kunuzalmihrab.com",
+        name: "كنوز المحراب",
+        alternateName: "Kunuz Al Mihrab",
+        logo: "https://kunuzalmihrab.com/icon-512.png",
+      }),
+    ).toMatchObject({ "@type": "Organization", name: "كنوز المحراب", alternateName: "Kunuz Al Mihrab" });
+    expect(
+      webPageJsonLd({
+        url: "https://kunuzalmihrab.com/ar/sources",
+        name: "المصادر",
+        description: "d",
+        inLanguage: "ar",
+        site: "https://kunuzalmihrab.com/ar",
+      }),
+    ).toMatchObject({
+      "@type": "WebPage",
+      isPartOf: { "@type": "WebSite", url: "https://kunuzalmihrab.com/ar" },
+    });
   });
 });

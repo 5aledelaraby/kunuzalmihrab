@@ -27,9 +27,9 @@ export default function Library({ locale, labels, surahNames }: Props) {
     refresh();
     loadCatalog()
       .then(setCatalog)
-      .catch((err: unknown) => console.warn("[mihrab] catalogue unavailable for library", err));
-    window.addEventListener("mihrab:storage", refresh);
-    return () => window.removeEventListener("mihrab:storage", refresh);
+      .catch((err: unknown) => console.warn("[kunuz-al-mihrab] catalogue unavailable for library", err));
+    window.addEventListener("kunuz:storage", refresh);
+    return () => window.removeEventListener("kunuz:storage", refresh);
   }, []);
 
   const reciterName = (id: number) => {

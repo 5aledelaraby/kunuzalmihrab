@@ -27,7 +27,7 @@ describe("messages", () => {
   });
 
   it("interpolates variables", () => {
-    expect(t("en", "brand.name")).toBe("Kunuz al-Mihrab");
+    expect(t("en", "brand.name")).toBe("Kunuz Al Mihrab");
   });
 });
 

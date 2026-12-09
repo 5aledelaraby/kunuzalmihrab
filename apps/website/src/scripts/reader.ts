@@ -71,7 +71,7 @@ async function copyVerse(btn: HTMLButtonElement) {
       window.setTimeout(() => (label.textContent = before), 1800);
     }
   } catch (err) {
-    console.warn("[mihrab] clipboard unavailable", err);
+    console.warn("[kunuz-al-mihrab] clipboard unavailable", err);
   }
 }
 

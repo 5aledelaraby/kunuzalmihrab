@@ -1,5 +1,9 @@
 ---
-/** MIHRAB mark: a geometric mihrab arch containing the letter م (brand direction, §9). */
+/**
+ * Kunuz Al Mihrab mark: a geometric mihrab arch framing a faceted gem (the treasure of knowledge
+ * and guidance). Drawn without text so it renders the same everywhere. Source of truth for the
+ * files in public/brand (scripts/brand/wordmarks.py keeps the same shapes).
+ */
 interface Props {
   size?: number;
   title?: string;
@@ -17,7 +21,10 @@ const { size = 40, title } = Astro.props;
   aria-label={title}
 >
   <rect width="64" height="64" rx="14" fill="#123F35"></rect>
-  <path d="M15 56V31C15 19.5 22 11.5 32 6.5 42 11.5 49 19.5 49 31v25" fill="none" stroke="#D3B77A" stroke-width="3" stroke-linejoin="round"></path>
-  <path d="M21 56V32.5C21 24 25.5 18 32 14.2 38.5 18 43 24 43 32.5V56" fill="none" stroke="#D3B77A" stroke-width="1.6" opacity=".55"></path>
-  <text x="32" y="46" text-anchor="middle" font-family="'IBM Plex Sans Arabic','Noto Sans Arabic',sans-serif" font-size="22" font-weight="700" fill="#F6F2E9">م</text>
+  <path d="M14 55V30.5C14 19 21.5 11 32 6 42.5 11 50 19 50 30.5V55" fill="none" stroke="#D3B77A" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"></path>
+  <path d="M20.5 55V32C20.5 24.5 25 18.6 32 14.6 39 18.6 43.5 24.5 43.5 32v23" fill="none" stroke="#16866C" stroke-width="1.6" stroke-linejoin="round"></path>
+  <path d="M32 26 39.5 35 32 46.5 24.5 35Z" fill="#D3B77A"></path>
+  <path d="M32 26 39.5 35H24.5Z" fill="#F6F2E9" opacity=".85"></path>
+  <path d="M32 35V46.5" stroke="#123F35" stroke-width="1" opacity=".35"></path>
+  <path d="M11 55H53" stroke="#D3B77A" stroke-width="3.2" stroke-linecap="round"></path>
 </svg>

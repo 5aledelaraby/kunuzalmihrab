@@ -25,9 +25,9 @@ export function problem(
   const body: Problem = {
     type:
       status === 451
-        ? "urn:mihrab:problem:licence-unverified"
+        ? "urn:kunuz-al-mihrab:problem:licence-unverified"
         : status === 403 && title.startsWith("Not yet published")
-          ? "urn:mihrab:problem:review-pending"
+          ? "urn:kunuz-al-mihrab:problem:review-pending"
           : "about:blank",
     title,
     status,

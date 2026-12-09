@@ -67,7 +67,7 @@ Shows everything, licence-pending content included, to the owner only. One Worke
 site and the API (`/v1`) on one hostname (`apps/api/wrangler.preview.jsonc`), deployed by the
 manual workflow **Deploy private preview** (`.github/workflows/deploy-preview.yml`), which:
 runs `pnpm check`; refuses to deploy unless a Cloudflare Access application protects the
-hostname; creates the D1 database `kunuzalmihrab-preview` once, migrates it and seeds it only
+hostname; creates the D1 database `kunuz-al-mihrab-preview` once, migrates it and seeds it only
 when empty; deploys; then takes the preview down if it answers without a login.
 
 Owner setup, once:

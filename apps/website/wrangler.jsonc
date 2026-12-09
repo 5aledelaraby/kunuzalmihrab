@@ -1,24 +1,30 @@
 {
-  // Static website served from Cloudflare Workers Static Assets.
-  // Deployment needs the owner's approval (MIHRAB rule 20).
-  // Domain: kunuzalmihrab.com. www redirects to the apex with a Cloudflare redirect rule
-  // (docs/operations.md); staging stays out of search engines (robots noindex).
+  // Kunuz Al Mihrab website: Astro static build served by Cloudflare Workers Static Assets.
+  // Deployment needs the owner's approval (Master prompt rule 20); production is deployed only
+  // by .github/workflows/deploy-production.yml, which checks the build before it deploys.
+  // Domain: kunuzalmihrab.com is canonical; www.kunuzalmihrab.com redirects to it (worker.ts).
   "$schema": "../../node_modules/wrangler/config-schema.json",
-  "name": "mihrab-website",
+  "name": "kunuz-al-mihrab-website",
+  "main": "worker.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
+    "run_worker_first": true,
   },
   "env": {
     "staging": {
-      "name": "mihrab-website-staging",
+      "name": "kunuz-al-mihrab-website-staging",
       "routes": [{ "pattern": "staging.kunuzalmihrab.com", "custom_domain": true }],
     },
     "production": {
-      "name": "mihrab-website-production",
-      "routes": [{ "pattern": "kunuzalmihrab.com", "custom_domain": true }],
+      "name": "kunuz-al-mihrab-website-production",
+      "routes": [
+        { "pattern": "kunuzalmihrab.com", "custom_domain": true },
+        { "pattern": "www.kunuzalmihrab.com", "custom_domain": true },
+      ],
     },
   },
 }

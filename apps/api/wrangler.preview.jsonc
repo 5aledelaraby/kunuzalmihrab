@@ -4,7 +4,7 @@
   // workflow refuses to deploy when it finds none. Not indexed (robots noindex, staging build).
   // The database id is filled in by .github/workflows/deploy-preview.yml at deploy time.
   "$schema": "../../node_modules/wrangler/config-schema.json",
-  "name": "kunuzalmihrab-preview",
+  "name": "kunuz-al-mihrab-preview",
   "main": "src/preview.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
@@ -25,7 +25,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "kunuzalmihrab-preview",
+      "database_name": "kunuz-al-mihrab-preview",
       "database_id": "00000000-0000-0000-0000-00000000beef",
       "migrations_dir": "../../packages/database/migrations",
     },

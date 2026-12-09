@@ -1,5 +1,5 @@
 /**
- * MIHRAB design tokens — the single source of truth for colour, type, spacing and motion.
+ * Kunuz Al Mihrab design tokens — the single source of truth for colour, type, spacing and motion.
  * Brand direction: Deep Emerald #123F35, Jade #16866C, Warm Gold #D3B77A, Ivory #F6F2E9.
  * Semantic theme colours are checked for WCAG AA contrast in tests.
  */

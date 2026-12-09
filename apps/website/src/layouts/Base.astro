@@ -7,7 +7,7 @@ import "@fontsource/amiri-quran/400.css";
 import "../styles/global.css";
 import { tokensToCss } from "@mihrab/design-system";
 import { LOCALES, LOCALE_INFO, messagesFor, t, type Locale } from "@mihrab/i18n";
-import { alternates, jsonLdScript, localizedUrl } from "@mihrab/seo";
+import { alternates, jsonLdScript, localizedUrl, webPageJsonLd } from "@mihrab/seo";
 import { ClientRouter } from "astro:transitions";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
@@ -28,12 +28,14 @@ interface Props {
 const { locale, title, description, path, jsonLd = [], noindex = false } = Astro.props;
 const info = LOCALE_INFO[locale];
 const fullTitle = `${title} · ${t(locale, "brand.name")}`;
-const desc = description ?? `${t(locale, "brand.tagline")} — ${t(locale, "brand.descriptor")}`;
+const desc = description ?? t(locale, "brand.description");
 const canonical = localizedUrl(SITE_URL, locale, path);
 const alts = alternates(SITE_URL, LOCALES, path, "ar");
 const messages = messagesFor(locale);
 const playerLabels = Object.fromEntries(Object.entries(messages).filter(([k]) => k.startsWith("player.") || k.startsWith("quran.surah")));
 const robots = noindex || ENVIRONMENT !== "production" ? "noindex, nofollow" : "index, follow";
+const ogImage = `${SITE_URL.replace(/\/$/, "")}/brand/og-${locale}.png`;
+const pageJsonLd = webPageJsonLd({ url: canonical, name: fullTitle, description: desc, inLanguage: locale, site: `${SITE_URL.replace(/\/$/, "")}/${locale}` });
 ---
 
 <!doctype html>
@@ -53,9 +55,19 @@ const robots = noindex || ENVIRONMENT !== "production" ? "noindex, nofollow" : "
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={info.ogLocale} />
     {LOCALES.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={LOCALE_INFO[l].ogLocale} />)}
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t(locale, "brand.name")} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="application-name" content={t(locale, "brand.name")} />
+    <meta name="apple-mobile-web-app-title" content={t(locale, "brand.name")} />
     <meta name="theme-color" content="#123F35" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <style is:inline set:html={tokensToCss()}></style>
     <script is:inline>
@@ -63,14 +75,14 @@ const robots = noindex || ENVIRONMENT !== "production" ? "noindex, nofollow" : "
         function apply() {
           var d = document.documentElement;
           try {
-            var theme = JSON.parse(localStorage.getItem("mihrab:v1:theme") || "null");
+            var theme = JSON.parse(localStorage.getItem("kunuz:v1:theme") || "null");
             if (theme === "dark" || theme === "light") d.dataset.theme = theme;
-            var r = JSON.parse(localStorage.getItem("mihrab:v1:reader") || "{}") || {};
+            var r = JSON.parse(localStorage.getItem("kunuz:v1:reader") || "{}") || {};
             if (r.mode === "arabic" || r.mode === "translation") d.dataset.readerMode = r.mode;
             if (r.script === "simple" || r.script === "uthmani") d.dataset.script = r.script;
             if (typeof r.scale === "number" && r.scale >= 0.8 && r.scale <= 1.8) d.style.setProperty("--quran-scale", String(r.scale));
           } catch (e) {
-            console.warn("[mihrab] reader preferences unavailable", e);
+            console.warn("[kunuz-al-mihrab] reader preferences unavailable", e);
           }
         }
         apply();
@@ -78,7 +90,7 @@ const robots = noindex || ENVIRONMENT !== "production" ? "noindex, nofollow" : "
       })();
     </script>
     <ClientRouter />
-    {jsonLd.map((d) => <script type="application/ld+json" set:html={jsonLdScript(d)} />)}
+    {[pageJsonLd, ...jsonLd].map((d) => <script type="application/ld+json" set:html={jsonLdScript(d)} />)}
   </head>
   <body>
     <a class="skip-link" href="#content">{t(locale, "nav.skip")}</a>
@@ -92,7 +104,7 @@ const robots = noindex || ENVIRONMENT !== "production" ? "noindex, nofollow" : "
       policy.reciters && (
         <AudioPlayer
           client:load
-          transition:persist="mihrab-player"
+          transition:persist="kunuz-player"
           locale={locale}
           labels={playerLabels}
           catalogUrl="/data/catalog.json"

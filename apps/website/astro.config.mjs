@@ -11,7 +11,7 @@ const API_URL = process.env.PUBLIC_API_URL ?? "http://localhost:8787";
  */
 function securityHeaders() {
   return {
-    name: "mihrab-security-headers",
+    name: "kunuz-al-mihrab-security-headers",
     hooks: {
       /** @param {{ dir: URL }} options */
       "astro:build:done": ({ dir }) => {

@@ -1,10 +1,10 @@
 # Product vision
 
-**Public name (2026-12-09, owner): كنوز المحراب — Kunuz al-Mihrab, at <https://kunuzalmihrab.com>.** "MIHRAB" stays the internal code name (packages `@mihrab/*`, Worker and database names); visitors see only the public name. Tagline unchanged: «القرآن الكريم بين يديك».
+**كنوز المحراب — Kunuz Al Mihrab** · _كنوز العلم والهداية بين يديك_ · <https://kunuzalmihrab.com>
 
-**MIHRAB — مِحراب** · _القرآن الكريم بين يديك_ · QURAN · RECITATION · RADIO · KNOWLEDGE · REFLECTION
+The official and only public name since 2026-12-09 (owner). Earlier documents call the project MIHRAB; that name now survives only inside the code (see [NAMING_CONVENTIONS.md](NAMING_CONVENTIONS.md)).
 
-MIHRAB is a trusted, Arabic-first gateway to the Quran and Islamic knowledge: read the Mushaf, listen to the world's reciters, search across verified sources, and learn — with every text traceable to its source and every scholarly position attributed.
+Kunuz Al Mihrab is a trusted, Arabic-first gateway to the Quran and Islamic knowledge: read the Mushaf, listen to the world's reciters, search across verified sources, and learn — with every text traceable to its source and every scholarly position attributed.
 
 ## Who it serves
 
