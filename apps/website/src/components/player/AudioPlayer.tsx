@@ -13,6 +13,7 @@ import {
 import { formatDuration } from "@mihrab/i18n";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { loadCatalog, type Catalog, type CatalogRecitation } from "../../lib/catalog";
+import { notify } from "../../lib/notify";
 import { isDownloaded, offlineAudioUrl } from "../../lib/offline-audio";
 import { KEYS, pushCapped, read, write, type RecentAudio } from "../../lib/storage";
 import "./player.css";
@@ -323,6 +324,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
   const onPlaying = () => {
     dispatch({ type: "playing" });
     const t = currentTrack(stateRef.current);
+    if (t) notify({ e: "play", s: t.surah, rid: t.recitationId });
     if (t)
       pushCapped<RecentAudio>(
         KEYS.recent,

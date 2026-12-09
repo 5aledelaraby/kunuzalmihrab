@@ -13,6 +13,7 @@ export const en: Record<MessageKey, string> = {
   "nav.library": "My library",
   "nav.encyclopedia": "Encyclopedia",
   "nav.sources": "Sources",
+  "nav.privacy": "Privacy",
   "nav.skip": "Skip to content",
   "nav.menu": "Menu",
   "nav.breadcrumbs": "Breadcrumbs",

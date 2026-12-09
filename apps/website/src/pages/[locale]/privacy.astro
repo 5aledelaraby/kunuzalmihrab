@@ -1,0 +1,33 @@
+---
+import { t } from "@mihrab/i18n";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Base from "../../layouts/Base.astro";
+import { assertLocale, localePaths } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const points = ar
+  ? [
+      "لا يحتاج الموقع إلى حساب، ولا يستخدم ملفات تعريف الارتباط (Cookies) للإعلانات أو التتبّع.",
+      "العلامات وسجلّ القراءة وإعدادات القراءة والسور المحمّلة تُحفظ على جهازك فقط.",
+      "عند زيارتك يُسجَّل لإدارة الموقع: المدينة والدولة على وجه التقريب، ونوع الجهاز والمتصفح، والموقع الذي جئت منه، والصفحة التي فتحتها، والسور التي استمعت إليها أو حمّلتها. لا يُسجَّل عنوان IP ولا أي بيانات تعرّف بشخصك.",
+      "التلاوات تُبثّ من خوادم MP3Quran، فيصلها طلب التشغيل من جهازك.",
+    ]
+  : [
+      "The site needs no account and uses no cookies for advertising or tracking.",
+      "Bookmarks, reading history, reading settings and downloaded surahs are stored on your device only.",
+      "When you visit, the site records for its administrators: your approximate city and country, device and browser type, the site you came from, the page you opened, and the surahs you listened to or downloaded. No IP address or anything that identifies you is recorded.",
+      "Recitations stream from MP3Quran's servers, which receive the playback request from your device.",
+    ];
+---
+
+<Base locale={locale} title={t(locale, "nav.privacy")} path="/privacy" description={points[0]}>
+  <div class="reading">
+    <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.privacy"), href: `/${locale}/privacy` }]} />
+    <h1>{t(locale, "nav.privacy")}</h1>
+    <ul>
+      {points.map((p) => <li>{p}</li>)}
+    </ul>
+  </div>
+</Base>

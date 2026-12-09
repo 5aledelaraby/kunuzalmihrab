@@ -3,6 +3,7 @@
  * would use (the listener's chosen recitation, else the default) on this device.
  */
 import { loadCatalog } from "../lib/catalog";
+import { notify } from "../lib/notify";
 import {
   DOWNLOADS_EVENT,
   downloadSurah,
@@ -57,6 +58,7 @@ async function render(box: HTMLElement) {
       return;
     }
     busy.delete(key);
+    notify({ e: "download", s: surah, rid });
     void render(box);
   };
   rm.onclick = async () => {

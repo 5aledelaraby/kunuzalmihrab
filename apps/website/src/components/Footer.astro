@@ -17,12 +17,17 @@ const { locale } = Astro.props;
       PUBLIC_SITE ? (
         <p class="muted links">
           <a href={`/${locale}/encyclopedia`}>{t(locale, "nav.encyclopedia")}</a>
+          <span aria-hidden="true">·</span>
+          <a href={`/${locale}/privacy`}>{t(locale, "nav.privacy")}</a>
         </p>
       ) : (
         <p class="muted links">
           <a href={`/${locale}/sources`}>{t(locale, "nav.sources")}</a>
           <span aria-hidden="true">·</span>
           <a href={`/${locale}/encyclopedia`}>{t(locale, "nav.encyclopedia")}</a>
+          <span aria-hidden="true">·</span>
+          <span aria-hidden="true">·</span>
+          <a href={`/${locale}/privacy`}>{t(locale, "nav.privacy")}</a>
           <span aria-hidden="true">·</span>
           <span>{t(locale, "footer.data")}</span>
         </p>
