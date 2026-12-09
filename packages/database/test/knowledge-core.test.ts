@@ -38,7 +38,6 @@ describe("migration safety", () => {
       "0006_hadith.sql",
       "0007_search.sql",
       "0008_approval_tracks.sql",
-      "0009_visit_counts.sql",
     ]);
   });
 

@@ -12,7 +12,7 @@
  * map link to the approximate area), device, system, browser and screen, language, whether the
  * visitor is new or returning (visit number and days since the first visit, kept in their own
  * browser), where they came from, the pages they opened and how long the visit lasted, what they
- * listened to or downloaded, and daily/total visit counts (visit_counts, counts only).
+ * listened to or downloaded, and daily/total visit counts (one KV key, counts only).
  * Never the IP address. The only free text is what a visitor types into the contact form.
  * Sent only when TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set; otherwise /t does nothing.
  */
@@ -20,7 +20,8 @@
 type Fetcher = (input: Request | string, init?: RequestInit) => Promise<Response>;
 export interface NotifyEnv {
   ASSETS: { fetch: (r: Request) => Promise<Response> };
-  DB?: D1Database;
+  /** Small key-value store; holds one key with the daily visit totals (counts only). */
+  WATCH?: KVNamespace;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
 }
@@ -208,24 +209,31 @@ function today(now = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: OWNER_TZ }).format(now);
 }
 
-/** Counts this visit and returns the totals line (or null without the database). */
+/** Counts this visit and returns the totals line (or null without the store). One write per visit. */
+interface Stats {
+  days: Record<string, [number, number]>; // day -> [visits, new visitors], last 60 days
+  visits: number;
+  visitors: number;
+}
+const STATS_KEY = "visit-stats";
 async function countVisit(env: NotifyEnv, isNew: boolean): Promise<string | null> {
-  if (!env.DB) return null;
+  if (!env.WATCH) return null;
   try {
     const day = today();
-    await env.DB.prepare(
-      `INSERT INTO visit_counts (day, visits, new_visitors) VALUES (?1, 1, ?2)
-       ON CONFLICT(day) DO UPDATE SET visits = visits + 1, new_visitors = new_visitors + ?2`,
-    )
-      .bind(day, isNew ? 1 : 0)
-      .run();
-    const d = await env.DB.prepare("SELECT visits, new_visitors FROM visit_counts WHERE day = ?1")
-      .bind(day)
-      .first<{ visits: number; new_visitors: number }>();
-    const all = await env.DB.prepare(
-      "SELECT COALESCE(SUM(visits),0) AS visits, COALESCE(SUM(new_visitors),0) AS new_visitors FROM visit_counts",
-    ).first<{ visits: number; new_visitors: number }>();
-    return `📊 اليوم: ${num(d?.visits ?? 0)} زيارة (${num(d?.new_visitors ?? 0)} زائر جديد) · الإجمالي: ${num(all?.visits ?? 0)} زيارة من ${num(all?.new_visitors ?? 0)} زائر`;
+    const s = ((await env.WATCH.get(STATS_KEY, "json")) as Stats | null) ?? {
+      days: {},
+      visits: 0,
+      visitors: 0,
+    };
+    const d = s.days[day] ?? [0, 0];
+    d[0] += 1;
+    if (isNew) d[1] += 1;
+    s.days[day] = d;
+    s.visits += 1;
+    if (isNew) s.visitors += 1;
+    for (const k of Object.keys(s.days).sort().slice(0, -60)) delete s.days[k];
+    await env.WATCH.put(STATS_KEY, JSON.stringify(s));
+    return `📊 اليوم: ${num(d[0])} زيارة (${num(d[1])} زائر جديد) · الإجمالي: ${num(s.visits)} زيارة من ${num(s.visitors)} زائر`;
   } catch (err) {
     console.error(JSON.stringify({ level: "error", route: "notify", error: String(err) }));
     return null;

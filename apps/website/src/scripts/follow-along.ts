@@ -2,8 +2,11 @@
  * Follow along: while a surah plays, the ayah being recited is highlighted and kept in view on any
  * page that shows it (surah, juz and page views). Timing comes from /audio-timing/… (MP3Quran
  * ayat timing, for the recitations that have it); without timing nothing happens.
- * Scrolling by hand pauses the automatic scrolling for a few seconds.
+ * Scrolling by hand pauses the automatic scrolling for a few seconds. When the player moves on to
+ * the next surah while the reader is on the surah page being recited, the page follows to it.
  */
+import { navigate } from "astro:transitions/client";
+
 interface TimedAyah {
   ayah: number;
   start: number;
@@ -68,9 +71,17 @@ function show(surah: number, ayah: number) {
 }
 
 let latest = 0;
+let lastSurah: number | null = null;
 window.addEventListener("kunuz:audio-time", (e) => {
   const d = (e as CustomEvent<AudioTime | null>).detail;
   if (!d) return clear();
+  const onPage = /^\/(ar|en)\/quran\/(\d{1,3})$/.exec(location.pathname);
+  if (lastSurah !== null && d.surah !== lastSurah && onPage && Number(onPage[2]) === lastSurah) {
+    lastSurah = d.surah;
+    void navigate(`/${onPage[1]}/quran/${d.surah}`);
+    return;
+  }
+  lastSurah = d.surah;
   const tick = ++latest;
   void timingFor(d.recitationId, d.surah).then((ayahs) => {
     if (tick !== latest) return;
@@ -82,4 +93,13 @@ window.addEventListener("kunuz:audio-time", (e) => {
 
 for (const type of ["wheel", "touchmove", "keydown"] as const)
   window.addEventListener(type, () => (lastUserScroll = Date.now()), { passive: true });
-document.addEventListener("astro:after-swap", () => (currentId = null));
+// Arriving on a reading page (or tapping the player's title there): show the ayah being recited now.
+document.addEventListener("astro:after-swap", () => {
+  currentId = null;
+  lastUserScroll = 0;
+});
+window.addEventListener("kunuz:follow-now", () => {
+  lastUserScroll = 0;
+  const el = currentId ? document.getElementById(currentId) : null;
+  el?.scrollIntoView({ block: "center", behavior: "smooth" });
+});

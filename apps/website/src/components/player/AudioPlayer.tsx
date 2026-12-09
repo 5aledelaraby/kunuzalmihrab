@@ -483,10 +483,24 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
           )}
           <div className="player-inner">
             <div className="player-now">
-              <div className="player-titles">
+              <a
+                className="player-titles player-read"
+                href={`/${locale}/quran/${track.surah}`}
+                title={L("player.read")}
+                onClick={(e) => {
+                  // Already on that surah: just bring the ayah being recited into view.
+                  if (location.pathname === `/${locale}/quran/${track.surah}`) {
+                    e.preventDefault();
+                    window.dispatchEvent(new CustomEvent("kunuz:follow-now"));
+                  }
+                }}
+              >
                 <strong data-testid="player-title">{track.title}</strong>
                 <span>{track.subtitle}</span>
-              </div>
+                <span className="player-read-hint" aria-hidden="true">
+                  📖 {L("player.read")}
+                </span>
+              </a>
               <span className="player-status" aria-live="polite">
                 {statusText}
                 {state.status === "error" && (

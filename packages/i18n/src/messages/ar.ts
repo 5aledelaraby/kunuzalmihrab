@@ -160,6 +160,7 @@ export const ar = {
   "player.fromStart": "لا يتوفر توقيت الآيات لهذه التلاوة، فبدأت من أول السورة.",
   "player.offline": "لا يوجد اتصال بالإنترنت. سيُستأنف التشغيل عند عودته.",
   "player.retry": "إعادة المحاولة",
+  "player.read": "اقرأ مع التلاوة",
   "player.close": "إغلاق المشغّل",
   "library.title": "مكتبتي",
   "library.bookmarks": "الآيات المحفوظة",

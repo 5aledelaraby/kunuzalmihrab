@@ -160,6 +160,7 @@ export const en: Record<MessageKey, string> = {
     "Ayah timing is not available for this recitation, so it starts from the beginning of the surah.",
   "player.offline": "You are offline. Playback will resume when the connection returns.",
   "player.retry": "Retry",
+  "player.read": "Read along",
   "player.close": "Close player",
   "library.title": "My library",
   "library.bookmarks": "Bookmarked verses",
