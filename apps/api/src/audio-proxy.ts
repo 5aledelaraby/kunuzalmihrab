@@ -4,6 +4,8 @@
  *   GET /audio-timing/{recitationId}/{surah}.json
  *     When each ayah starts and ends in that recitation's surah file, from MP3Quran's
  *     ayat_timing API. The reading page uses it to highlight and scroll along with the audio.
+ *   GET /audio-timing/reads.json
+ *     The catalogue recitations that have ayah timing (the reciter picker marks them).
  *   GET /offline-audio/{recitationId}/{surah}.mp3
  *     The surah file, fetched from MP3Quran and served from this origin so the browser can
  *     save it for listening offline (the site's service worker keeps it).
@@ -35,7 +37,10 @@ const DAY = 86_400;
 const TIMING_PATH = /^\/audio-timing\/(\d{1,7})\/(\d{1,3})\.json$/;
 const AUDIO_PATH = /^\/offline-audio\/(\d{1,7})\/(\d{1,3})\.mp3$/;
 
-export const isAudioRoute = (pathname: string) => TIMING_PATH.test(pathname) || AUDIO_PATH.test(pathname);
+const READS_PATH = "/audio-timing/reads.json";
+
+export const isAudioRoute = (pathname: string) =>
+  pathname === READS_PATH || TIMING_PATH.test(pathname) || AUDIO_PATH.test(pathname);
 
 const json = (body: unknown, status = 200, maxAge = DAY) =>
   new Response(JSON.stringify(body), {
@@ -63,6 +68,23 @@ function surahFileUrl(server: string, surah: number): string | null {
 
 const sameFolder = (a: string, b: string) => a.replace(/\/+$/, "") === b.replace(/\/+$/, "");
 
+async function catalogRecitations(env: Env, request: Request): Promise<CatalogRecitation[]> {
+  const res = await env.ASSETS.fetch(new Request(new URL("/data/catalog.json", request.url)));
+  if (!res.ok) return [];
+  return ((await res.json()) as { recitations?: CatalogRecitation[] }).recitations ?? [];
+}
+
+async function timingReads(upstream: Fetcher): Promise<{ id: number; folder: string }[]> {
+  const res = await upstream(TIMING_READS_URL, {
+    cf: { cacheEverything: true, cacheTtl: DAY },
+  } as RequestInit);
+  if (!res.ok) throw new Error(`timing reads: HTTP ${res.status}`);
+  const reads = (await res.json()) as { id?: unknown; folder_url?: unknown }[];
+  return reads.flatMap((r) =>
+    typeof r.id === "number" && typeof r.folder_url === "string" ? [{ id: r.id, folder: r.folder_url }] : [],
+  );
+}
+
 async function catalogRecitation(
   env: Env,
   request: Request,
@@ -84,13 +106,7 @@ export async function fetchTiming(
   upstream: Fetcher,
 ): Promise<TimedAyah[] | null> {
   const cache = { cf: { cacheEverything: true, cacheTtl: DAY } } as RequestInit;
-  const readsRes = await upstream(TIMING_READS_URL, cache);
-  if (!readsRes.ok) throw new Error(`timing reads: HTTP ${readsRes.status}`);
-  const reads = (await readsRes.json()) as { id?: unknown; folder_url?: unknown }[];
-  const read = reads.find(
-    (r) =>
-      typeof r.folder_url === "string" && typeof r.id === "number" && sameFolder(r.folder_url, rec.server),
-  );
+  const read = (await timingReads(upstream)).find((r) => sameFolder(r.folder, rec.server));
   if (!read) return null;
   const res = await upstream(`${TIMING_URL}?surah=${surah}&read=${String(read.id)}`, cache);
   if (!res.ok) throw new Error(`timing: HTTP ${res.status}`);
@@ -116,6 +132,16 @@ export async function handleAudioRoute(
   upstream: Fetcher = fetch,
 ): Promise<Response> {
   const { pathname } = new URL(request.url);
+  if (pathname === READS_PATH) {
+    try {
+      const [recs, reads] = await Promise.all([catalogRecitations(env, request), timingReads(upstream)]);
+      const ids = recs.filter((r) => reads.some((x) => sameFolder(x.folder, r.server))).map((r) => r.id);
+      return json({ recitations: ids }, 200, DAY);
+    } catch (err) {
+      console.error(JSON.stringify({ level: "error", route: "audio-timing-reads", error: String(err) }));
+      return json({ title: "Timing unavailable", status: 502 }, 502);
+    }
+  }
   const timing = TIMING_PATH.exec(pathname);
   const audio = timing ? null : AUDIO_PATH.exec(pathname);
   const m = timing ?? audio;

@@ -1,0 +1,70 @@
+/**
+ * Reciter picker on surah pages. Lists the recitations that contain this surah, those with ayah
+ * follow-along first; the choice is remembered (the player and the download buttons use it).
+ * Changing it while this surah is playing switches the recitation straight away.
+ */
+import { loadCatalog, type CatalogRecitation } from "../lib/catalog";
+import { KEYS, read, write } from "../lib/storage";
+
+export const RECITATION_EVENT = "kunuz:recitation";
+let withTiming: Promise<Set<number>> | null = null;
+
+function timingIds(): Promise<Set<number>> {
+  withTiming ??= fetch("/audio-timing/reads.json")
+    .then((r) => (r.ok ? (r.json() as Promise<{ recitations: number[] }>) : { recitations: [] }))
+    .then((b) => new Set(b.recitations))
+    .catch(() => new Set<number>());
+  return withTiming;
+}
+
+function option(r: CatalogRecitation, ar: boolean, selected: number): HTMLOptionElement {
+  const o = document.createElement("option");
+  o.value = String(r.id);
+  const reciter = ar ? r.reciterAr : (r.reciterEn ?? r.reciterAr);
+  const style = ar ? r.nameAr : (r.nameEn ?? r.nameAr);
+  o.textContent = `${reciter} — ${style}`;
+  o.selected = r.id === selected;
+  return o;
+}
+
+async function init() {
+  const box = document.querySelector<HTMLElement>("[data-recitation-picker]");
+  const select = box?.querySelector("select");
+  if (!box || !select) return;
+  const surah = Number(box.dataset.surah);
+  const fallback = Number(box.dataset.defaultRecitation);
+  const ar = select.dataset.locale === "ar";
+  let catalog;
+  try {
+    catalog = await loadCatalog();
+  } catch {
+    return;
+  }
+  const recs = catalog.recitations.filter((r) => r.surahs.includes(surah));
+  const timed = await timingIds();
+  const chosen = read<number | null>(KEYS.recitation, null);
+  const selected = recs.some((r) => r.id === chosen) ? (chosen as number) : fallback;
+  const name = (r: CatalogRecitation) => (ar ? r.reciterAr : (r.reciterEn ?? r.reciterAr));
+  const sorted = [...recs].sort((a, b) => name(a).localeCompare(name(b), ar ? "ar" : "en"));
+  select.replaceChildren();
+  for (const [label, items] of [
+    [select.dataset.labelFollow ?? "", sorted.filter((r) => timed.has(r.id))],
+    [select.dataset.labelOther ?? "", sorted.filter((r) => !timed.has(r.id))],
+  ] as const) {
+    if (items.length === 0) continue;
+    const group = document.createElement("optgroup");
+    group.label = label;
+    for (const r of items) group.append(option(r, ar, selected));
+    select.append(group);
+  }
+  box.hidden = false;
+  select.onchange = () => {
+    const id = Number(select.value);
+    write(KEYS.recitation, id);
+    window.dispatchEvent(new CustomEvent(RECITATION_EVENT, { detail: id }));
+    const audio = document.querySelector<HTMLAudioElement>("audio");
+    if (audio && !audio.paused) document.querySelector<HTMLElement>(`[data-play-surah="${surah}"]`)?.click();
+  };
+}
+
+document.addEventListener("astro:page-load", () => void init());

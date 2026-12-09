@@ -16,6 +16,14 @@ const canTranslate = policy.translation && translation !== null;
 <div class="toolbar" role="toolbar" aria-label={t(locale, "reader.settings")}>
   {
     playSurah !== undefined && policy.reciters && (
+      <label class="picker" hidden data-recitation-picker data-surah={playSurah} data-default-recitation={defaultRecitation.id}>
+        <span class="visually-hidden">{t(locale, "audio.reciter")}</span>
+        <select class="input" data-label-follow={t(locale, "audio.followAlong")} data-label-other={t(locale, "audio.otherRecitations")} data-locale={locale}></select>
+      </label>
+    )
+  }
+  {
+    playSurah !== undefined && policy.reciters && (
       <button type="button" class="btn btn-primary" data-play-surah={playSurah}>
         <Icon name="play" />
         {t(locale, "quran.listen")}
@@ -37,6 +45,19 @@ const canTranslate = policy.translation && translation !== null;
           {t(locale, "audio.download")}
         </button>
         <button type="button" class="btn" data-offline-remove hidden>{t(locale, "audio.removeDownload")}</button>
+        <button
+          type="button"
+          class="btn"
+          data-offline-all
+          title={t(locale, "audio.downloadAllNote")}
+          data-label={t(locale, "audio.downloadAll")}
+          data-label-busy={t(locale, "audio.downloadAllProgress")}
+          data-label-done={t(locale, "audio.downloadAllDone")}
+          data-label-stop={t(locale, "audio.stop")}
+          data-note={t(locale, "audio.downloadAllNote")}
+        >
+          {t(locale, "audio.downloadAll")}
+        </button>
       </span>
     )
   }
@@ -61,6 +82,7 @@ const canTranslate = policy.translation && translation !== null;
 <script>
   import "../scripts/reader";
   import "../scripts/offline-download";
+  import "../scripts/recitation-picker";
 </script>
 
 <style>
@@ -69,6 +91,12 @@ const canTranslate = policy.translation && translation !== null;
     gap: var(--space-1);
   }
   /* .group and .btn set a display, which would otherwise override the hidden attribute. */
+  .picker select {
+    min-block-size: 2.5rem;
+    max-inline-size: 100%;
+    font-size: var(--text-sm);
+  }
+  .picker[hidden],
   .offline[hidden],
   .offline [hidden] {
     display: none;

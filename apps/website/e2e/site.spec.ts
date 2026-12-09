@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { ayahs } from "./helpers";
@@ -227,5 +228,56 @@ test.describe("follow along and offline audio", () => {
     await expect(download).toContainText("متاحة بدون إنترنت");
     await page.locator("[data-offline-remove]").click();
     await expect(page.locator("[data-offline-remove]")).toBeHidden();
+  });
+});
+
+test.describe("reciter picker and listening from an ayah", () => {
+  test("lists recitations with follow-along first and remembers the choice", async ({ page }) => {
+    await page.route("**/audio-timing/reads.json", (r) => r.fulfill({ json: { recitations: [123] } }));
+    await page.goto("/ar/quran/36");
+    const select = page.locator("[data-recitation-picker] select");
+    await expect(select).toBeVisible();
+    await expect(select.locator("optgroup").first()).toHaveAttribute("label", "مع تتبّع الآيات");
+    await expect(select.locator("optgroup").first().locator("option")).toHaveCount(1);
+    expect(await select.locator("option").count()).toBeGreaterThan(50);
+    const other = await select.locator("optgroup").nth(1).locator("option").first().getAttribute("value");
+    await select.selectOption(other ?? "");
+    await page.reload();
+    await expect(page.locator("[data-recitation-picker] select")).toHaveValue(other ?? "");
+  });
+
+  test("starts the surah at the chosen ayah when timing exists", async ({ page }) => {
+    const timing = {
+      recitation: 123,
+      surah: 1,
+      ayahs: Array.from({ length: 7 }, (_, i) => ({ ayah: i + 1, start: i * 4000, end: (i + 1) * 4000 })),
+    };
+    const tone = readFileSync(new URL("./fixtures/tone-30s.mp3", import.meta.url));
+    await page.route("**/audio-timing/123/1.json", (r) => r.fulfill({ json: timing }));
+    // Serve byte ranges like the real CDN, so the player can seek.
+    await page.route("https://*.mp3quran.net/**", (r) => {
+      const m = /bytes=(\d+)-(\d*)/.exec(r.request().headers()["range"] ?? "");
+      if (!m)
+        return r.fulfill({ body: tone, headers: { "content-type": "audio/mpeg", "accept-ranges": "bytes" } });
+      const start = Number(m[1]);
+      const end = m[2] ? Number(m[2]) : tone.length - 1;
+      return r.fulfill({
+        status: 206,
+        body: tone.subarray(start, end + 1),
+        headers: {
+          "content-type": "audio/mpeg",
+          "accept-ranges": "bytes",
+          "content-range": `bytes ${start}-${end}/${tone.length}`,
+        },
+      });
+    });
+    await page.goto("/ar/quran/1");
+    await page.locator('[data-play-ayah="1:4"]').click();
+    // Ayah 4 starts at 12 s in this timing.
+    await expect
+      .poll(() => page.getByTestId("audio").evaluate((a: HTMLAudioElement) => a.currentTime), {
+        timeout: 10_000,
+      })
+      .toBeGreaterThanOrEqual(12);
   });
 });

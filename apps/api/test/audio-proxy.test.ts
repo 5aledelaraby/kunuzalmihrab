@@ -39,6 +39,7 @@ describe("audio routes", () => {
   it("recognises only its own paths", () => {
     expect(isAudioRoute("/audio-timing/123/1.json")).toBe(true);
     expect(isAudioRoute("/offline-audio/123/2.mp3")).toBe(true);
+    expect(isAudioRoute("/audio-timing/reads.json")).toBe(true);
     expect(isAudioRoute("/offline-audio/../etc.mp3")).toBe(false);
     expect(isAudioRoute("/audio-timing/123/1.json/x")).toBe(false);
   });
@@ -78,6 +79,12 @@ describe("audio routes", () => {
     expect((await get("/offline-audio/123/0.mp3")).status).toBe(404);
     expect((await get("/offline-audio/7/1.mp3")).status).toBe(404);
     expect(upstream).not.toHaveBeenCalledWith(expect.stringContaining("evil.example.com"), expect.anything());
+  });
+
+  it("lists the catalogue recitations that have timing", async () => {
+    const res = await get("/audio-timing/reads.json");
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ recitations: [123] });
   });
 
   it("answers 404 when the recitation has no timing", async () => {
