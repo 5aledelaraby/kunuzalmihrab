@@ -1,0 +1,89 @@
+---
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Base from "../../layouts/Base.astro";
+import { assertLocale, localePaths } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const L = ar
+  ? {
+      title: "الأحاديث النبوية",
+      intro: "أحاديث نبوية مع شرحها ودرجتها وتخريجها، مرتبة حسب الموضوع.",
+      back: "→ رجوع",
+      more: "المزيد",
+      loading: "جارٍ التحميل…",
+      failed: "تعذّر التحميل الآن، حاول مرة أخرى.",
+      grade: "الدرجة",
+      source: "التخريج",
+      explanation: "الشرح",
+      lessons: "من فوائد الحديث",
+      reference: "المراجع",
+      credit: "المصدر: موسوعة الأحاديث النبوية (HadeethEnc.com)",
+    }
+  : {
+      title: "Hadith",
+      intro: "Prophetic hadith with explanation, grading and sources, arranged by topic.",
+      back: "← Back",
+      more: "More",
+      loading: "Loading…",
+      failed: "Could not load right now; please try again.",
+      grade: "Grade",
+      source: "Narrated in",
+      explanation: "Explanation",
+      lessons: "Lessons",
+      reference: "References",
+      credit: "Source: Encyclopedia of Translated Prophetic Hadiths (HadeethEnc.com)",
+    };
+---
+
+<Base locale={locale} title={L.title} path="/hadith" description={L.intro}>
+  <div class="reading">
+    <Breadcrumbs locale={locale} items={[{ name: L.title, href: `/${locale}/hadith` }]} />
+    <h1>{L.title}</h1>
+    <p class="lead">{L.intro}</p>
+    <div class="hadith" data-hadith data-lang={locale} data-l={JSON.stringify(L)}>
+      <p class="muted" data-status role="status" aria-live="polite">{L.loading}</p>
+      <div data-view></div>
+    </div>
+    <p class="muted small">{L.credit}</p>
+  </div>
+</Base>
+
+<script>
+  import "../../scripts/tools/hadith";
+</script>
+
+<style>
+  .hadith :global(.cats) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+  .hadith :global(.cats button),
+  .hadith :global(.list button) {
+    inline-size: 100%;
+    text-align: start;
+    justify-content: space-between;
+  }
+  .hadith :global(.list) {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+  .hadith :global(.text) {
+    font-size: var(--text-lg);
+    line-height: 2;
+  }
+  .hadith :global(.meta) {
+    color: var(--color-accent-text, var(--color-accent));
+    font-weight: 600;
+  }
+  .hadith :global(h2) {
+    font-size: var(--text-lg);
+    margin-block: var(--space-4) var(--space-2);
+  }
+</style>

@@ -281,3 +281,31 @@ test.describe("reciter picker and listening from an ayah", () => {
       .toBeGreaterThanOrEqual(12);
   });
 });
+
+test.describe("daily tools", () => {
+  test("adhkar counters and the tasbih count and remember", async ({ page }) => {
+    await page.goto("/ar/adhkar");
+    const first = page.locator("[data-dhikr]").first();
+    await first.click();
+    await expect(first).toHaveAttribute("data-done", "");
+    for (let i = 0; i < 3; i++) await page.locator("[data-tap]").click();
+    await expect(page.locator("[data-count]")).toHaveText("3");
+    await page.reload();
+    await expect(page.locator("[data-count]")).toHaveText("3");
+    await page.locator("[data-reset]").click();
+    await expect(page.locator("[data-count]")).toHaveText("0");
+  });
+
+  test("qibla bearing from the visitor's location", async ({ browser }) => {
+    const ctx = await browser.newContext({
+      geolocation: { latitude: 30.0444, longitude: 31.2357 },
+      permissions: ["geolocation"],
+    });
+    const page = await ctx.newPage();
+    await page.goto("/ar/qibla");
+    await page.locator("[data-locate]").click();
+    // Cairo → Kaaba is about 136°.
+    await expect(page.locator("[data-bearing]")).toContainText(/13[5-7]\.\d°/);
+    await ctx.close();
+  });
+});

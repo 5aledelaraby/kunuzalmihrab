@@ -12,9 +12,20 @@ const variants = (path: string): SitemapUrl[] =>
 
 export const SITEMAPS = {
   core: () =>
-    ["", "/quran", "/quran/juz", "/reciters", "/encyclopedia", "/sources", "/privacy", "/contact"].flatMap(
-      variants,
-    ),
+    [
+      "",
+      "/quran",
+      "/quran/juz",
+      "/reciters",
+      "/encyclopedia",
+      "/sources",
+      "/privacy",
+      "/contact",
+      "/prayer-times",
+      "/hadith",
+      "/adhkar",
+      "/qibla",
+    ].flatMap(variants),
   // Text pages are listed only when their text may be shown (no thin, empty pages in sitemaps).
   quran: () =>
     policy.quranText
