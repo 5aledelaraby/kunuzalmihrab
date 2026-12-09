@@ -1,20 +1,26 @@
 /**
  * Visit notifications to the owner's Telegram (owner request 2026-12-10).
  *
- *   POST /t   body: {"e":"visit","p":"/ar/quran/36","r":"https://www.google.com/…"}
+ *   POST /t   body: {"e":"visit","p":"/ar/quran/36","r":"https://www.google.com/…","n":3,"f":12,
+ *                    "sc":"390x844@3","lg":"ar-EG","m":"SM-S918B","pv":"14.0.0","app":1}
+ *                   {"e":"leave","d":245,"c":6,"pg":["/ar/quran/36", …]}
  *                   {"e":"play","s":36,"rid":123}   {"e":"download","s":36,"rid":123}
  *                   {"e":"message","n":"name","c":"contact","m":"suggestion"}  (the contact form)
  *
- * What a message holds: approximate city and country (from Cloudflare's network data), device and
- * browser family, the referring site's host name, the page path, and surah and reciter names looked
- * up in the site's own catalogue. Never the IP address. The only free text is what a visitor types
- * into the contact form, sent as plain text with lengths capped.
+ * What a message holds (owner request 2026-12-10, "every detail you can"): approximate place from
+ * Cloudflare's network data (city, region, postal area, country, network provider, local time, a
+ * map link to the approximate area), device, system, browser and screen, language, whether the
+ * visitor is new or returning (visit number and days since the first visit, kept in their own
+ * browser), where they came from, the pages they opened and how long the visit lasted, what they
+ * listened to or downloaded, and daily/total visit counts (visit_counts, counts only).
+ * Never the IP address. The only free text is what a visitor types into the contact form.
  * Sent only when TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set; otherwise /t does nothing.
  */
 
 type Fetcher = (input: Request | string, init?: RequestInit) => Promise<Response>;
 export interface NotifyEnv {
   ASSETS: { fetch: (r: Request) => Promise<Response> };
+  DB?: D1Database;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
 }
@@ -25,9 +31,19 @@ interface CatalogData {
   surahs?: { n: number; ar: string }[];
   recitations?: { id: number; reciterAr: string; surahs: number[] }[];
 }
-type Geo = { city?: string; country?: string; region?: string };
+type Geo = {
+  city?: string;
+  country?: string;
+  region?: string;
+  postalCode?: string;
+  timezone?: string;
+  latitude?: string;
+  longitude?: string;
+  asOrganization?: string;
+};
 
 const PATH = /^\/[a-z0-9/-]{0,120}$/;
+const OWNER_TZ = "Asia/Ho_Chi_Minh"; // the owner's day, for the daily counts
 const MAX_BODY = 2048;
 const PER_MINUTE = 20;
 const recent = new Map<string, { minute: number; count: number }>();
@@ -54,31 +70,53 @@ function allowed(key: string, now = Date.now()): boolean {
   return e.count <= PER_MINUTE;
 }
 
-export function deviceOf(ua: string): string {
-  const os = /iPhone|iPad/.test(ua)
-    ? "iPhone/iPad"
-    : /Android/.test(ua)
-      ? "Android"
-      : /Windows/.test(ua)
-        ? "Windows"
-        : /Mac OS X/.test(ua)
-          ? "Mac"
-          : /Linux/.test(ua)
-            ? "Linux"
-            : "؟";
+const ver = (m: RegExpMatchArray | null) => (m?.[1] ?? "").replace(/_/g, ".");
+
+export function deviceOf(ua: string, model?: string, platformVersion?: string): string {
+  const android = ua.match(/Android ([\d.]+)/);
+  const ios = ua.match(/(?:iPhone|CPU) OS ([\d_]+)/);
+  const os = /iPhone/.test(ua)
+    ? `iPhone · iOS ${ver(ios)}`
+    : /iPad/.test(ua)
+      ? `iPad · iPadOS ${ver(ios)}`
+      : android
+        ? `Android ${platformVersion?.split(".")[0] || ver(android)}`
+        : /Windows/.test(ua)
+          ? "Windows"
+          : /Mac OS X/.test(ua)
+            ? "Mac"
+            : /CrOS/.test(ua)
+              ? "ChromeOS"
+              : /Linux/.test(ua)
+                ? "Linux"
+                : "نظام غير معروف";
+  // Android browsers name the phone model in the user agent unless they hide it ("K").
+  const uaModel = ua.match(/Android [\d.]+; (?:[a-z]{2}-[a-z]{2}; )?([^;)]+?)(?: Build|\))/i)?.[1];
+  const phone = model || (uaModel && uaModel !== "K" ? uaModel : "");
   const browser = /Edg\//.test(ua)
-    ? "Edge"
+    ? `Edge ${ver(ua.match(/Edg\/(\d+)/))}`
     : /SamsungBrowser/.test(ua)
-      ? "Samsung"
-      : /CriOS|Chrome\//.test(ua)
-        ? "Chrome"
-        : /FxiOS|Firefox\//.test(ua)
-          ? "Firefox"
-          : /Safari\//.test(ua)
-            ? "Safari"
-            : "";
-  const mobile = /Mobi|iPhone|Android/.test(ua) ? "📱 موبايل" : "💻 كمبيوتر";
-  return [mobile, os, browser].filter(Boolean).join(" · ");
+      ? `Samsung Internet ${ver(ua.match(/SamsungBrowser\/(\d+)/))}`
+      : /OPR\//.test(ua)
+        ? "Opera"
+        : /FBAN|FBAV|FB_IAB/.test(ua)
+          ? "متصفح فيسبوك"
+          : /Instagram/.test(ua)
+            ? "متصفح إنستجرام"
+            : /CriOS|Chrome\//.test(ua)
+              ? `Chrome ${ver(ua.match(/(?:CriOS|Chrome)\/(\d+)/))}`
+              : /FxiOS|Firefox\//.test(ua)
+                ? `Firefox ${ver(ua.match(/(?:FxiOS|Firefox)\/(\d+)/))}`
+                : /Safari\//.test(ua)
+                  ? `Safari ${ver(ua.match(/Version\/(\d+)/))}`
+                  : "";
+  const kind =
+    /iPad|Tablet/.test(ua) || (/Android/.test(ua) && !/Mobile/.test(ua))
+      ? "📲 تابلت"
+      : /Mobi|iPhone|Android/.test(ua)
+        ? "📱 موبايل"
+        : "💻 كمبيوتر";
+  return [kind, os, phone, browser].filter(Boolean).join(" · ").trim();
 }
 
 export function placeOf(geo: Geo): string {
@@ -92,6 +130,106 @@ export function placeOf(geo: Geo): string {
     [geo.city, geo.region !== geo.city ? geo.region : undefined, country].filter(Boolean).join("، ") ||
     "غير معروف"
   );
+}
+
+/** Extra place lines: postal area, provider, local time, and a map link to the approximate area. */
+function placeDetails(geo: Geo, now = new Date()): string[] {
+  const lines: string[] = [];
+  const net = [
+    geo.postalCode ? `الرمز البريدي ${geo.postalCode}` : "",
+    geo.asOrganization ? `الشبكة: ${geo.asOrganization}` : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  if (net) lines.push(`🌐 ${net}`);
+  if (geo.timezone) {
+    try {
+      const t = new Intl.DateTimeFormat("ar-EG", { timeStyle: "short", timeZone: geo.timezone }).format(now);
+      lines.push(`🕒 الوقت عنده: ${t}`);
+    } catch {
+      // unknown zone
+    }
+  }
+  if (geo.latitude && geo.longitude) {
+    const lat = Number(geo.latitude).toFixed(2);
+    const lon = Number(geo.longitude).toFixed(2);
+    lines.push(`🗺️ المنطقة التقريبية: https://maps.google.com/?q=${lat},${lon}`);
+  }
+  return lines;
+}
+
+const num = (v: number) => v.toLocaleString("ar-EG");
+
+function durationOf(sec: number): string {
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  if (h) return `${num(h)} س ${num(m)} د`;
+  if (m) return `${num(m)} د ${num(s)} ث`;
+  return `${num(s)} ث`;
+}
+
+const AR_PAGES: Record<string, string> = {
+  "": "الرئيسية",
+  quran: "فهرس القرآن",
+  "prayer-times": "مواقيت الصلاة",
+  adhkar: "الأذكار",
+  hadith: "الأحاديث",
+  qibla: "القبلة",
+  search: "البحث",
+  reciters: "القرّاء",
+  library: "المكتبة",
+  encyclopedia: "الموسوعة",
+  contact: "التواصل",
+  privacy: "الخصوصية",
+  sources: "المصادر",
+};
+
+/** A readable name for a site path: "سورة يس", "مواقيت الصلاة"… (falls back to the path). */
+function pageName(path: string, c: CatalogData): string {
+  const m = /^\/(ar|en)(?:\/(.*))?$/.exec(path);
+  if (!m) return path;
+  const rest = m[2] ?? "";
+  const lang = m[1] === "en" ? " (EN)" : "";
+  const surah = /^quran\/(\d{1,3})$/.exec(rest);
+  if (surah) {
+    const name = c.surahs?.find((x) => x.n === Number(surah[1]))?.ar;
+    if (name) return `سورة ${name}${lang}`;
+  }
+  const juz = /^quran\/juz\/(\d+)$/.exec(rest);
+  if (juz) return `الجزء ${num(Number(juz[1]))}${lang}`;
+  const page = /^quran\/page\/(\d+)$/.exec(rest);
+  if (page) return `صفحة المصحف ${num(Number(page[1]))}${lang}`;
+  if (rest.startsWith("reciters/")) return `صفحة قارئ${lang}`;
+  return (AR_PAGES[rest] ?? path) + (AR_PAGES[rest] ? lang : "");
+}
+
+function today(now = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: OWNER_TZ }).format(now);
+}
+
+/** Counts this visit and returns the totals line (or null without the database). */
+async function countVisit(env: NotifyEnv, isNew: boolean): Promise<string | null> {
+  if (!env.DB) return null;
+  try {
+    const day = today();
+    await env.DB.prepare(
+      `INSERT INTO visit_counts (day, visits, new_visitors) VALUES (?1, 1, ?2)
+       ON CONFLICT(day) DO UPDATE SET visits = visits + 1, new_visitors = new_visitors + ?2`,
+    )
+      .bind(day, isNew ? 1 : 0)
+      .run();
+    const d = await env.DB.prepare("SELECT visits, new_visitors FROM visit_counts WHERE day = ?1")
+      .bind(day)
+      .first<{ visits: number; new_visitors: number }>();
+    const all = await env.DB.prepare(
+      "SELECT COALESCE(SUM(visits),0) AS visits, COALESCE(SUM(new_visitors),0) AS new_visitors FROM visit_counts",
+    ).first<{ visits: number; new_visitors: number }>();
+    return `📊 اليوم: ${num(d?.visits ?? 0)} زيارة (${num(d?.new_visitors ?? 0)} زائر جديد) · الإجمالي: ${num(all?.visits ?? 0)} زيارة من ${num(all?.new_visitors ?? 0)} زائر`;
+  } catch (err) {
+    console.error(JSON.stringify({ level: "error", route: "notify", error: String(err) }));
+    return null;
+  }
 }
 
 /** Visitor text: plain, no control characters, trimmed and capped. */
@@ -133,19 +271,61 @@ export async function messageFor(
 ): Promise<string | null> {
   const geo = ((request as unknown as { cf?: Geo }).cf ?? {}) as Geo;
   const where = `📍 ${placeOf(geo)}`;
-  const device = deviceOf(request.headers.get("user-agent") ?? "");
+  const ua = request.headers.get("user-agent") ?? "";
+  const device = deviceOf(ua);
   const host = new URL(request.url).hostname;
 
   if (body.e === "visit") {
     const path = typeof body.p === "string" && PATH.test(body.p) ? body.p : null;
     if (!path) return null;
     const from = referrerHost(body.r, host);
+    const n = Number(body.n);
+    const f = Number(body.f);
+    const visits = Number.isInteger(n) && n > 0 && n < 1e6 ? n : 1;
+    const isNew = visits === 1;
+    const days = Number.isInteger(f) && f >= 0 && f < 1e5 ? f : 0;
+    const who = isNew
+      ? "🆕 زائر جديد"
+      : `🔁 زائر عائد — الزيارة رقم ${num(visits)}${days ? ` (أول زيارة منذ ${num(days)} يوم)` : " (أول زيارة اليوم)"}`;
+    const model = clean(body.m, 40);
+    const pv = clean(body.pv, 20);
+    const sc =
+      typeof body.sc === "string" && /^\d{2,5}x\d{2,5}@[\d.]{1,4}$/.test(body.sc)
+        ? body.sc.replace("x", "×")
+        : "";
+    const lg = clean(body.lg, 20);
+    const extra = [sc ? `شاشة ${sc}` : "", lg ? `اللغة ${lg}` : "", body.app === 1 ? "من التطبيق المثبّت" : ""]
+      .filter(Boolean)
+      .join(" · ");
+    const c = await catalog(env, request);
+    const totals = await countVisit(env, isNew);
     return [
-      "👤 زائر جديد",
+      who,
+      where,
+      ...placeDetails(geo),
+      deviceOf(ua, model, pv),
+      extra ? `🖥️ ${extra}` : null,
+      `🔗 ${from ? `جاء من: ${from}` : "دخول مباشر"}`,
+      `📄 فتح: ${pageName(path, c)}`,
+      totals,
+    ]
+      .filter((x): x is string => Boolean(x))
+      .join("\n");
+  }
+  if (body.e === "leave") {
+    const d = Number(body.d);
+    const count = Number(body.c);
+    if (!Number.isFinite(d) || d < 1 || d > 86_400 || !Array.isArray(body.pg)) return null;
+    const c = await catalog(env, request);
+    const pages = (body.pg as unknown[])
+      .filter((p): p is string => typeof p === "string" && PATH.test(p))
+      .slice(-8)
+      .map((p) => `• ${pageName(p, c)}`);
+    return [
+      `⏱️ مدة الزيارة: ${durationOf(Math.round(d))}${Number.isInteger(count) && count > 0 ? ` · ${num(count)} صفحة` : ""}`,
+      ...pages,
       where,
       device,
-      `🔗 ${from ? `جاي من: ${from}` : "دخول مباشر"}`,
-      `📄 ${path}`,
     ].join("\n");
   }
   if (body.e === "message") {

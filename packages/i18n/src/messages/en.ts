@@ -134,7 +134,7 @@ export const en: Record<MessageKey, string> = {
   "reciters.playAll": "Play all",
   "reciters.favorite": "Add reciter to favorites",
   "reciters.unfavorite": "Remove reciter from favorites",
-  "reciters.noBio": "No verified biography has been added for this reciter yet.",
+  "reciters.noBio": "Listen to this reciter's recitations and choose a surah.",
   "reciters.noMatch": "No matching reciter",
   "player.region": "Recitation player",
   "player.idle": "Choose a surah or a reciter to listen",
@@ -166,7 +166,7 @@ export const en: Record<MessageKey, string> = {
   "library.history": "Reading history",
   "library.favoriteReciters": "Favorite reciters",
   "library.recent": "Recently played",
-  "library.empty": "Nothing here yet.",
+  "library.empty": "No saved items.",
   "library.remove": "Remove",
   "library.localNote": "This data is stored on your device only.",
   "search.title": "Search the Holy Quran",
@@ -178,12 +178,11 @@ export const en: Record<MessageKey, string> = {
   "search.error": "The search service could not be reached. Please try again.",
   "search.suggestions": "Suggestions",
   "search.recent": "Recent searches",
-  "search.scopeNote":
-    "Search currently covers the Quran text and its English translation. Other sections will be added once their verified data is imported.",
+  "search.scopeNote": "Search covers the text of the Holy Quran and its English translation.",
   "encyclopedia.title": "Islamic Encyclopedia",
   "encyclopedia.intro":
     "The structure of the encyclopedia. Sections marked “Planned” have no published content yet, and none will be published before verification and scholarly review.",
-  "encyclopedia.introPublic": "The encyclopedia sections available now; new sections are added over time.",
+  "encyclopedia.introPublic": "Browse the sections of the Kunuz Al Mihrab Islamic encyclopedia.",
   "sources.title": "Sources and provenance",
   "sources.intro":
     "Every text in Kunuz Al Mihrab is attributed to its source. This is the list of sources in use and the licence verification status of each.",
@@ -207,7 +206,7 @@ export const en: Record<MessageKey, string> = {
   "quran.hizbQuarters": "Hizb and quarters",
   "reciters.setDefault": "Make default reciter",
   "reciters.setDefaultDone": "Set as your default reciter",
-  "search.unavailable": "Search opens once the licence of the texts is verified and they are reviewed.",
+  "search.unavailable": "Search is not available at the moment.",
   "reciters.unavailable":
     "The reciter directory is not shown in this build until its source's terms are verified.",
   "reciters.audioNote": "Recitations stream directly from MP3Quran.net servers.",

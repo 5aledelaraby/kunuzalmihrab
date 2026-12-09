@@ -53,11 +53,47 @@ describe("visit notifications", () => {
     const msg = textOf(upstream);
     expect(msg.chat_id).toBe("42");
     expect(msg.text).toContain("Cairo");
-    expect(msg.text).toContain("iPhone/iPad");
+    expect(msg.text).toContain("iPhone · iOS 18.0");
     expect(msg.text).toContain("google.com");
-    expect(msg.text).toContain("/ar/quran/36");
+    expect(msg.text).toContain("سورة يس");
+    expect(msg.text).toContain("🆕 زائر جديد");
     expect(msg.text).not.toContain("203.0.113.7");
     expect(msg.text).not.toContain("search?q");
+  });
+
+  it("marks returning visitors and adds screen and language", async () => {
+    const { res, upstream, waits } = send({
+      e: "visit",
+      p: "/ar",
+      r: "",
+      n: 4,
+      f: 9,
+      sc: "390x844@3",
+      lg: "ar-EG",
+    });
+    await res;
+    await Promise.all(waits);
+    const text = textOf(upstream).text;
+    expect(text).toContain("الزيارة رقم ٤");
+    expect(text).toContain("منذ ٩ يوم");
+    expect(text).toContain("شاشة 390×844@3");
+    expect(text).toContain("دخول مباشر");
+  });
+
+  it("summarises a visit's length and pages", async () => {
+    const { res, upstream, waits } = send({
+      e: "leave",
+      d: 245,
+      c: 3,
+      pg: ["/ar/quran/36", "/ar/adhkar", "/bad path"],
+    });
+    await res;
+    await Promise.all(waits);
+    const text = textOf(upstream).text;
+    expect(text).toContain("مدة الزيارة: ٤ د ٥ ث");
+    expect(text).toContain("• سورة يس");
+    expect(text).toContain("• الأذكار");
+    expect(text).not.toContain("bad path");
   });
 
   it("names the surah and reciter from the catalogue for plays and downloads", async () => {
@@ -137,7 +173,12 @@ describe("visit notifications", () => {
   });
 
   it("describes devices and places in Arabic", () => {
-    expect(deviceOf(IPHONE)).toBe("📱 موبايل · iPhone/iPad · Safari");
+    expect(deviceOf(IPHONE)).toBe("📱 موبايل · iPhone · iOS 18.0 · Safari 18");
+    expect(
+      deviceOf(
+        "Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+      ),
+    ).toBe("📱 موبايل · Android 14 · SM-S918B · Chrome 131");
     expect(placeOf({ city: "Hanoi", country: "VN" })).toMatch(/Hanoi، /);
     expect(placeOf({})).toBe("غير معروف");
   });

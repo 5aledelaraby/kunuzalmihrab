@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --port 4321",
-    "build": "astro build",
+    "build": "astro build && node scripts/offline-manifest.mjs",
     "preview": "wrangler dev --port 4321",
     "typecheck": "astro check",
     "test:e2e": "playwright test"

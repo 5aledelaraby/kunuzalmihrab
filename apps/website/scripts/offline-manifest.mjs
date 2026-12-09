@@ -1,0 +1,53 @@
+/* global URL, console */
+// After `astro build`: lists what a visitor's browser saves in the background so the site and the
+// whole Quran open without internet (src/scripts/offline-warm.ts reads dist/offline-manifest.json).
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync, statSync, writeFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+
+const dist = new URL("../dist/", import.meta.url).pathname;
+const files = (dir) => (existsSync(join(dist, dir)) ? readdirSync(join(dist, dir)) : []);
+
+const assets = [
+  ...files("_astro")
+    .filter((f) => !f.endsWith(".map"))
+    .map((f) => `/_astro/${f}`),
+  ...files("brand").map((f) => `/brand/${f}`),
+  ...files("data")
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => `/data/${f}`),
+  "/manifest.webmanifest",
+  "/favicon.svg",
+  "/icon-192.png",
+].filter((p) => existsSync(join(dist, p)) && statSync(join(dist, p)).isFile());
+
+const TOOLS = [
+  "prayer-times",
+  "adhkar",
+  "hadith",
+  "qibla",
+  "search",
+  "reciters",
+  "library",
+  "encyclopedia",
+  "contact",
+];
+const pages = {};
+for (const l of ["ar", "en"]) {
+  const list = [`/${l}`, `/${l}/quran`];
+  for (let n = 1; n <= 114; n++) list.push(`/${l}/quran/${n}`);
+  for (const t of TOOLS) list.push(`/${l}/${t}`);
+  pages[l] = list.filter((p) => existsSync(join(dist, `${p}.html`)));
+}
+
+const hash = createHash("sha1");
+for (const p of [...assets, ...pages.ar, ...pages.en]) {
+  const f =
+    existsSync(join(dist, p)) && statSync(join(dist, p)).isFile() ? join(dist, p) : join(dist, `${p}.html`);
+  hash.update(p).update(readFileSync(f));
+}
+const version = hash.digest("hex").slice(0, 12);
+writeFileSync(join(dist, "offline-manifest.json"), JSON.stringify({ version, assets, pages }));
+console.log(
+  `offline manifest ${version}: ${assets.length} files, ${pages.ar.length} + ${pages.en.length} pages`,
+);
