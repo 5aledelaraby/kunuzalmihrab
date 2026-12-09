@@ -14,8 +14,21 @@ import { compareEditions } from "@mihrab/quran";
 import { editionTexts, loadQuranDataset } from "@mihrab/quran/node";
 import { QuranComProvider, stripTranslationMarkup } from "@mihrab/sources";
 
-const AUTH = "https://oauth2.quran.foundation/oauth2/token";
-const API = "https://apis.quran.foundation/content/api/v4";
+// New apps may hold pre-production ("prelive") credentials first; production is tried first.
+const ENVIRONMENTS = [
+  {
+    name: "production",
+    auth: "https://oauth2.quran.foundation/oauth2/token",
+    api: "https://apis.quran.foundation/content/api/v4",
+  },
+  {
+    name: "prelive",
+    auth: "https://prelive-oauth2.quran.foundation/oauth2/token",
+    api: "https://apis-prelive.quran.foundation/content/api/v4",
+  },
+] as const;
+let AUTH: string = ENVIRONMENTS[0].auth;
+let API: string = ENVIRONMENTS[0].api;
 const OLD_API = "https://api.quran.com/api/v4";
 const TRANSLATION = 20;
 
@@ -39,7 +52,20 @@ async function main() {
   const id = process.env.QF_CLIENT_ID;
   const secret = process.env.QF_CLIENT_SECRET;
   if (!id || !secret) throw new Error("QF_CLIENT_ID and QF_CLIENT_SECRET must be set");
-  let access = await token(id, secret);
+  let access = "";
+  for (const env of ENVIRONMENTS) {
+    AUTH = env.auth;
+    API = env.api;
+    try {
+      access = await token(id, secret);
+      console.log(`Quran Foundation ${env.name} credentials accepted.`);
+      break;
+    } catch (err) {
+      console.log(`Quran Foundation ${env.name}: ${String(err instanceof Error ? err.message : err)}`);
+    }
+  }
+  if (!access)
+    throw new Error("the credentials were not accepted by Quran Foundation (production or prelive)");
 
   // The existing Quran.com v4 client, pointed at the authenticated Quran Foundation API.
   const qf = new QuranComProvider({
