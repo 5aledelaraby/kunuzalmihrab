@@ -1,0 +1,85 @@
+---
+import { t } from "@mihrab/i18n";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Base from "../../layouts/Base.astro";
+import { OWNER } from "../../lib/owner";
+import { assertLocale, localePaths } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+---
+
+<Base locale={locale} title={t(locale, "nav.contact")} path="/contact" description={t(locale, "contact.intro")}>
+  <div class="reading">
+    <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.contact"), href: `/${locale}/contact` }]} />
+    <h1>{t(locale, "nav.contact")}</h1>
+    <p class="lead">{t(locale, "contact.intro")}</p>
+    <p>
+      <a class="btn btn-primary" href={OWNER.whatsappLink} rel="noopener" target="_blank">
+        {t(locale, "footer.whatsapp")}: <span dir="ltr">{OWNER.whatsappDisplay}</span>
+      </a>
+    </p>
+    <form class="contact card" data-contact data-sent={t(locale, "contact.sent")} data-failed={t(locale, "contact.failed")}>
+      <label>
+        <span>{t(locale, "contact.name")}</span>
+        <input class="input" name="n" maxlength="80" autocomplete="name" />
+      </label>
+      <label>
+        <span>{t(locale, "contact.reach")}</span>
+        <input class="input" name="c" maxlength="120" autocomplete="email" dir="auto" />
+      </label>
+      <label>
+        <span>{t(locale, "contact.message")}</span>
+        <textarea class="input" name="m" rows="6" maxlength="1000" required></textarea>
+      </label>
+      <button class="btn btn-primary" type="submit">{t(locale, "contact.send")}</button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</Base>
+
+<script>
+  function init() {
+    const form = document.querySelector<HTMLFormElement>("[data-contact]");
+    if (!form) return;
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>(".status");
+      const button = form.querySelector<HTMLButtonElement>("button[type=submit]");
+      const data = new FormData(form);
+      if (button) button.disabled = true;
+      let ok = false;
+      try {
+        const res = await fetch("/t?form", {
+          method: "POST",
+          headers: { "content-type": "text/plain" },
+          body: JSON.stringify({ e: "message", n: data.get("n"), c: data.get("c"), m: data.get("m") }),
+        });
+        ok = res.status === 204;
+      } catch {
+        ok = false;
+      }
+      if (status) status.textContent = (ok ? form.dataset.sent : form.dataset.failed) ?? "";
+      if (ok) form.reset();
+      if (button) button.disabled = false;
+    };
+  }
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .contact {
+    display: grid;
+    gap: var(--space-3);
+    margin-block-start: var(--space-4);
+  }
+  .contact label {
+    display: grid;
+    gap: var(--space-1);
+  }
+  textarea.input {
+    min-block-size: 8rem;
+    resize: vertical;
+    font: inherit;
+  }
+</style>
