@@ -14,6 +14,10 @@ permissions:
 jobs:
   secrets:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # gitleaks-action lists the pull request's commits through the API.
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
         with:
