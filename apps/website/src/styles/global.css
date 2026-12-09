@@ -259,13 +259,128 @@ a.card:hover {
   border-radius: var(--radius-md);
   line-height: 1.9;
 }
-.tafsir p {
+.tafsir-pick {
+  margin-block-end: var(--space-2);
+  max-inline-size: 100%;
+}
+.tafsir-body {
+  max-block-size: 60vh;
+  overflow: auto;
+}
+.tafsir-body p,
+.tafsir-body h3 {
+  margin: 0 0 var(--space-2);
+}
+.tafsir-body h3 {
+  font-size: var(--text-base);
+}
+
+/* Quran.com-style reading extras (scripts/qcom-reader.ts). */
+.ayah.show-tajweed .ayah-text,
+.ayah.show-wbw .ayah-text {
+  display: none;
+}
+.qc-tajweed {
+  font-family: var(--font-quran);
+  font-size: calc(1.85rem * var(--quran-scale, 1));
+  line-height: var(--leading-quran);
+  color: var(--color-quran-text);
   margin: 0;
 }
-.tafsir-title {
-  font-weight: 700;
+.tj-ham_wasl,
+.tj-slnt,
+.tj-laam_shamsiyah {
+  color: #9a9a9a;
+}
+.tj-madda_normal {
+  color: #537fff;
+}
+.tj-madda_permissible {
+  color: #4050ff;
+}
+.tj-madda_necessary {
+  color: #000ebc;
+}
+.tj-madda_obligatory {
+  color: #2144c1;
+}
+.tj-qalaqah {
+  color: #dd0008;
+}
+.tj-ikhfa_shafawi {
+  color: #d500b7;
+}
+.tj-ikhfa {
+  color: #9400a8;
+}
+.tj-idgham_shafawi {
+  color: #58b800;
+}
+.tj-iqlab {
+  color: #26bffd;
+}
+.tj-idgham_ghunnah {
+  color: #169777;
+}
+.tj-idgham_wo_ghunnah {
+  color: #169200;
+}
+.tj-idgham_mutajanisayn,
+.tj-idgham_mutaqaribayn {
+  color: #a1a1a1;
+}
+.tj-ghunnah {
+  color: #ff7e1e;
+}
+:root[data-theme="dark"] .tj-madda_necessary,
+:root[data-theme="dark"] .tj-madda_obligatory {
+  color: #7d8cff;
+}
+.qc-wbw {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-end: var(--space-2);
+}
+.qc-word {
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.qc-word:hover {
+  border-color: var(--color-accent);
+}
+.qc-word .w {
+  font-family: var(--font-quran);
+  font-size: calc(1.6rem * var(--quran-scale, 1));
+  line-height: 1.8;
+}
+.qc-word .t {
+  font-size: var(--text-xs, 0.75rem);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+.qc-word .g {
   font-size: var(--text-sm);
-  margin-block-end: var(--space-1) !important;
+}
+.qc-tr {
+  margin-block-start: var(--space-2);
+  padding-inline-start: var(--space-3);
+  border-inline-start: 2px solid var(--color-border);
+}
+.qc-tr p {
+  margin: 0;
+}
+.qc-tr .by {
+  font-size: var(--text-xs, 0.75rem);
+  color: var(--color-text-muted);
 }
 
 /* The ayah being recited (scripts/follow-along.ts). */

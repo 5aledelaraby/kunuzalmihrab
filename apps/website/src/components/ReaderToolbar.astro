@@ -70,6 +70,32 @@ const canTranslate = policy.translation && translation !== null;
     <button type="button" class="btn" data-reader-script="simple" aria-pressed="false">{t(locale, "reader.simple")}</button>
   </span>
   {
+    policy.quranText && (
+      <span class="group qc" role="group">
+        <details class="qc-panel" data-qc-translations>
+          <summary class="btn">{t(locale, "reader.translations")}</summary>
+          <div class="qc-pop card">
+            <p class="muted small">{t(locale, "reader.pickTranslations")}</p>
+            <div class="qc-list" data-list>{t(locale, "reader.extrasLoading")}</div>
+          </div>
+        </details>
+        <button type="button" class="btn" data-qc-toggle="wbw" aria-pressed="false">{t(locale, "reader.wbw")}</button>
+        <button type="button" class="btn" data-qc-toggle="tajweed" aria-pressed="false">{t(locale, "reader.tajweed")}</button>
+        {playSurah !== undefined && (
+          <button type="button" class="btn" data-qc-info={playSurah} aria-expanded="false">{t(locale, "reader.surahInfo")}</button>
+        )}
+      </span>
+    )
+  }
+  <span
+    class="muted small"
+    role="status"
+    aria-live="polite"
+    data-qc-status
+    data-loading={t(locale, "reader.extrasLoading")}
+    data-failed={t(locale, "reader.extrasFailed")}
+    data-word={t(locale, "reader.hearWord")}></span>
+  {
     canTranslate && (
       <span class="group" role="group" aria-label={t(locale, "reader.mode")}>
         <button type="button" class="btn" data-reader-mode="translation" aria-pressed="true">{t(locale, "reader.modeTranslation")}</button>
@@ -78,11 +104,20 @@ const canTranslate = policy.translation && translation !== null;
     )
   }
 </div>
+{
+  playSurah !== undefined && policy.quranText && (
+    <section class="qc-info card" data-qc-info-box hidden data-failed={t(locale, "reader.extrasFailed")}>
+      <h2>{t(locale, "reader.surahInfo")}</h2>
+      <div data-body lang="en" dir="ltr">{t(locale, "reader.extrasLoading")}</div>
+    </section>
+  )
+}
 
 <script>
   import "../scripts/reader";
   import "../scripts/offline-download";
   import "../scripts/recitation-picker";
+  import "../scripts/qcom-reader";
 </script>
 
 <style>
@@ -91,6 +126,41 @@ const canTranslate = policy.translation && translation !== null;
     gap: var(--space-1);
   }
   /* .group and .btn set a display, which would otherwise override the hidden attribute. */
+  .qc-panel {
+    position: relative;
+  }
+  .qc-panel > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .qc-panel > summary::-webkit-details-marker {
+    display: none;
+  }
+  .qc-pop {
+    position: absolute;
+    z-index: 20;
+    inset-block-start: calc(100% + 0.25rem);
+    inset-inline-start: 0;
+    inline-size: min(22rem, 90vw);
+    max-block-size: 60vh;
+    overflow: auto;
+  }
+  .qc-pop :global(fieldset) {
+    border: 0;
+    padding: 0;
+    margin: 0 0 var(--space-2);
+  }
+  .qc-pop :global(legend) {
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+  .qc-pop :global(label) {
+    display: block;
+    padding-block: 0.2rem;
+  }
+  .qc-info {
+    margin-block: var(--space-3);
+  }
   .picker select {
     min-block-size: 2.5rem;
     max-inline-size: 100%;
