@@ -60,7 +60,15 @@ const get = async (path: string, headers: Record<string, string> = {}) => {
 };
 
 describe("config", () => {
-  it("never allows unverified licences in production, whatever the variable says", () => {
+  it("allows licence-pending content in production only with both owner switches", () => {
+    const prod = (vars: Record<string, string>) =>
+      parseConfig({ ENVIRONMENT: "production", ...vars }).allowUnverified;
+    expect(prod({ ALLOW_UNVERIFIED_LICENSES: "true", PUBLISH_PENDING_IN_PRODUCTION: "true" })).toBe(true);
+    expect(prod({ PUBLISH_PENDING_IN_PRODUCTION: "true" })).toBe(false);
+    expect(prod({ ALLOW_UNVERIFIED_LICENSES: "false", PUBLISH_PENDING_IN_PRODUCTION: "true" })).toBe(false);
+  });
+
+  it("does not allow unverified licences in production from ALLOW_UNVERIFIED_LICENSES alone", () => {
     expect(
       parseConfig({ ENVIRONMENT: "production", ALLOW_UNVERIFIED_LICENSES: "true" }).allowUnverified,
     ).toBe(false);

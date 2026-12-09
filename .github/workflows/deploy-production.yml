@@ -1,14 +1,15 @@
 name: Deploy production
 
 # Manual only: each run is the owner's decision (Master prompt rule 20).
-# Deploys the website to https://kunuzalmihrab.com (www redirects to it). It is a production
-# build: Quran text, translation, recitations and search appear only after their licence is
-# verified AND they pass editorial and scholarly review. With no reviewed edition the build
-# shows none of them. That is intended; this workflow never relaxes it. No API or database is
-# deployed here, so no licence-pending data leaves the repository.
+# Deploys https://kunuzalmihrab.com (www redirects to it): one Worker serves the website and the
+# API under /v1 (apps/api/src/site.ts) with the production D1 database.
+#
+# Owner decision 2026-12-09: production shows licence-pending content (Quran text, translation,
+# recitations, search) without scholarly review. The switches are MIHRAB_PUBLISH_PENDING below
+# and ALLOW_UNVERIFIED_LICENSES + PUBLISH_PENDING_IN_PRODUCTION in apps/api/wrangler.production.jsonc.
 #
 # Repository secrets (Settings > Secrets and variables > Actions):
-#   CLOUDFLARE_API_TOKEN   Account: Workers Scripts: Edit, Account Settings: Read;
+#   CLOUDFLARE_API_TOKEN   Account: Workers Scripts: Edit, D1: Edit, Account Settings: Read;
 #                          zone kunuzalmihrab.com: Workers Routes: Edit, DNS: Edit, Zone: Read
 #   CLOUDFLARE_ACCOUNT_ID
 
@@ -25,11 +26,13 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       SITE: https://kunuzalmihrab.com
+      DB_NAME: kunuz-al-mihrab-production
+      CONFIG: wrangler.production.jsonc
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -48,9 +51,12 @@ jobs:
         run: pnpm check
 
       - name: Build the website (production)
-        run: pnpm --filter @mihrab/website build
+        run: |
+          pnpm db:seed:generate
+          pnpm --filter @mihrab/website build
         env:
           MIHRAB_ENV: production
+          MIHRAB_PUBLISH_PENDING: "true"
           SITE_URL: ${{ env.SITE }}
           PUBLIC_API_URL: ${{ env.SITE }}
 
@@ -62,38 +68,63 @@ jobs:
           grep -q "كنوز المحراب" ar.html || fail "Arabic brand name missing"
           grep -q "Kunuz Al Mihrab" en.html || fail "English brand name missing"
           grep -q 'rel="canonical" href="https://kunuzalmihrab.com/ar"' ar.html || fail "canonical URL is not the production domain"
+          grep -q 'content="index, follow"' ar.html || fail "production pages must be indexable"
           grep -q "Sitemap: https://kunuzalmihrab.com/sitemap-index.xml" robots.txt || fail "robots.txt does not point to the production sitemap"
           for f in favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png manifest.webmanifest brand/og-ar.png brand/og-en.png; do
             test -s "$f" || fail "missing $f"
           done
-          # Unreviewed Quran text must not ship: a few words from the opening of Al-Fatihah
-          # and Al-Baqarah in both scripts, and the translation's opening.
-          if grep -rlE "ٱلْحَمْدُ|الْحَمْدُ|ٱلْكِتَٰبُ|الْكِتَابُ|Entirely Merciful" . ; then
-            fail "Quran text or translation found in a production build without review"
-          fi
+          grep -q "ٱلْحَمْدُ" ar/quran/1.html || fail "Quran text missing from the surah pages"
+          grep -q "connect-src 'self' https://kunuzalmihrab.com" _headers || fail "CSP does not allow the production API"
           echo "build checks passed"
 
+      - name: Database (create once, migrate, seed only when empty)
+        working-directory: apps/api
+        run: |
+          find_id() { pnpm exec wrangler d1 list --json | jq -r --arg n "$DB_NAME" '.[] | select(.name == $n) | .uuid'; }
+          id=$(find_id)
+          if [ -z "$id" ]; then pnpm exec wrangler d1 create "$DB_NAME"; id=$(find_id); fi
+          test -n "$id" || { echo "::error::could not find or create $DB_NAME"; exit 1; }
+          sed -i "s/00000000-0000-0000-0000-00000000beef/$id/" "$CONFIG"
+          pnpm exec wrangler d1 migrations apply DB --remote --config "$CONFIG"
+          q() { pnpm exec wrangler d1 execute DB --remote --config "$CONFIG" --json --command "$1" | jq -r '.[0].results[0].n'; }
+          if [ "$(q "SELECT COUNT(*) AS n FROM ayahs")" = "0" ]; then
+            for f in ../../packages/database/seed/*.sql; do
+              pnpm exec wrangler d1 execute DB --remote --config "$CONFIG" --file "$f"
+            done
+          fi
+          editions=$(q "SELECT COUNT(*) AS n FROM quran_editions WHERE status = 'active'")
+          reciters=$(q "SELECT COUNT(*) AS n FROM reciters")
+          if [ "$editions" != "3" ] || [ "$reciters" = "0" ]; then
+            echo "::error::the production database is incomplete (active editions: $editions, reciters: $reciters)."
+            echo "::error::A seed may have stopped at the D1 free-plan daily write limit. Delete $DB_NAME in Cloudflare and rerun tomorrow, or upgrade the Workers plan."
+            exit 1
+          fi
+          echo "database complete: $editions active editions, $reciters reciters"
+
       - name: Deploy
-        working-directory: apps/website
-        run: pnpm exec wrangler deploy --env production
+        working-directory: apps/api
+        run: pnpm exec wrangler deploy --config "$CONFIG"
 
       - name: Check the live site
         run: |
           fail() { echo "::error::$1"; exit 1; }
-          for i in $(seq 1 18); do
+          for i in $(seq 1 30); do
             code=$(curl -s -o /tmp/ar.html -w '%{http_code}' "$SITE/ar" || true)
             [ "$code" = 200 ] && grep -q "كنوز المحراب" /tmp/ar.html && break
-            echo "waiting for $SITE/ar (HTTP $code)"; sleep 10
+            echo "waiting for $SITE/ar (HTTP $code; certificate and DNS can take a few minutes)"; sleep 10
           done
           [ "$code" = 200 ] || fail "$SITE/ar answered HTTP $code"
-          grep -q "كنوز المحراب" /tmp/ar.html || fail "$SITE/ar does not show the brand"
           curl -fsS "$SITE/en" | grep -q "Kunuz Al Mihrab" || fail "$SITE/en does not show the brand"
+          curl -fsS "$SITE/ar/quran/1" | grep -q "ٱلْحَمْدُ" || fail "surah page has no Quran text"
+          curl -fsS "$SITE/v1/health" | jq -e '.data.status == "ok" or .status == "ok" or .ok == true' > /dev/null || fail "API health check failed"
+          hits=$(curl -fsS "$SITE/v1/search?q=%D9%82%D9%84%20%D9%87%D9%88%20%D8%A7%D9%84%D9%84%D9%87%20%D8%A7%D8%AD%D8%AF" | jq -r '.data.total')
+          [ "${hits:-0}" -ge 1 ] || fail "search returned no results"
           root=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$SITE/")
           [ "$root" = "301 $SITE/ar" ] || fail "/ should redirect 301 to /ar, got: $root"
           www=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://www.kunuzalmihrab.com/en?x=1" || true)
-          [ "$www" = "301 $SITE/en?x=1" ] || echo "::warning::www did not redirect yet (got: $www); DNS for www may still be propagating"
+          [ "$www" = "301 $SITE/en?x=1" ] || echo "::warning::www did not redirect yet (got: $www); its DNS record may still be propagating"
           http=$(curl -s -o /dev/null -w '%{http_code}' "http://kunuzalmihrab.com/ar" || true)
-          case "$http" in 301|308) ;; *) echo "::warning::http:// answered $http; turn on Always Use HTTPS in Cloudflare (SSL/TLS > Edge Certificates)";; esac
+          case "$http" in 301|308) ;; *) echo "::warning::http:// answered $http; turn on Always Use HTTPS (SSL/TLS > Edge Certificates)";; esac
           curl -fsS "$SITE/robots.txt" | grep -q "Sitemap: $SITE/sitemap-index.xml" || fail "robots.txt is wrong"
           curl -fsSI "$SITE/ar" | grep -qi "content-security-policy" || fail "security headers missing"
           echo "live site checks passed"
