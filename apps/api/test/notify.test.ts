@@ -67,6 +67,32 @@ describe("visit notifications", () => {
     expect(textOf(upstream).text).toContain("سورة يس — مشاري العفاسي");
   });
 
+  it("forwards contact-form messages as plain text with lengths capped", async () => {
+    const { res, upstream, waits } = send({
+      e: "message",
+      n: "أحمد",
+      c: "+20 100",
+      m: `اقتراح\u202Eمفيد ${"x".repeat(1500)}`,
+    });
+    expect((await res).status).toBe(204);
+    await Promise.all(waits);
+    const text = textOf(upstream).text;
+    expect(text).toContain("💬 رسالة من صفحة التواصل");
+    expect(text).toContain("👤 أحمد");
+    expect(text).toContain("اقتراحمفيد");
+    expect(text.length).toBeLessThan(1300);
+    const empty = send({ e: "message", m: "   " });
+    await empty.res;
+    expect(empty.upstream).not.toHaveBeenCalled();
+  });
+
+  it("tells the contact form when messages cannot be delivered", async () => {
+    const req = new Request("https://kunuzalmihrab.com/t?form", { method: "POST", body: "{}" });
+    expect((await handleNotify(req, { ASSETS: env.ASSETS }, { waitUntil: () => undefined })).status).toBe(
+      503,
+    );
+  });
+
   it("ignores bad input, other origins and missing configuration", async () => {
     for (const body of [
       { e: "visit", p: "<b>x</b>" },

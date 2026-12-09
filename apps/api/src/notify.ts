@@ -3,10 +3,12 @@
  *
  *   POST /t   body: {"e":"visit","p":"/ar/quran/36","r":"https://www.google.com/…"}
  *                   {"e":"play","s":36,"rid":123}   {"e":"download","s":36,"rid":123}
+ *                   {"e":"message","n":"name","c":"contact","m":"suggestion"}  (the contact form)
  *
  * What a message holds: approximate city and country (from Cloudflare's network data), device and
  * browser family, the referring site's host name, the page path, and surah and reciter names looked
- * up in the site's own catalogue. Never the IP address, never free text from the visitor.
+ * up in the site's own catalogue. Never the IP address. The only free text is what a visitor types
+ * into the contact form, sent as plain text with lengths capped.
  * Sent only when TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set; otherwise /t does nothing.
  */
 
@@ -85,6 +87,18 @@ export function placeOf(geo: Geo): string {
   );
 }
 
+/** Visitor text: plain, no control characters, trimmed and capped. */
+function clean(v: unknown, max: number): string {
+  if (typeof v !== "string") return "";
+  return (
+    v
+      // eslint-disable-next-line no-control-regex -- removing control characters is the point
+      .replace(/[\u0000-\u0008\u000B-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g, "")
+      .trim()
+      .slice(0, max)
+  );
+}
+
 function referrerHost(r: unknown, selfHost: string): string | null {
   if (typeof r !== "string" || !r) return null;
   try {
@@ -127,6 +141,15 @@ export async function messageFor(
       `📄 ${path}`,
     ].join("\n");
   }
+  if (body.e === "message") {
+    const m = clean(body.m, 1000);
+    if (!m) return null;
+    const n = clean(body.n, 80);
+    const c = clean(body.c, 120);
+    return ["💬 رسالة من صفحة التواصل", n ? `👤 ${n}` : null, c ? `📞 ${c}` : null, "", m, "", where, device]
+      .filter((x) => x !== null)
+      .join("\n");
+  }
   if (body.e === "play" || body.e === "download") {
     const s = Number(body.s);
     const rid = Number(body.rid);
@@ -148,7 +171,8 @@ export async function handleNotify(
   upstream: Fetcher = fetch,
 ): Promise<Response> {
   if (request.method !== "POST") return new Response(null, { status: 405, headers: { allow: "POST" } });
-  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return noContent();
+  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID)
+    return new Response(null, { status: request.url.endsWith("?form") ? 503 : 204 });
   const origin = request.headers.get("origin");
   const self = new URL(request.url).origin;
   if (origin && origin !== self) return new Response(null, { status: 403 });

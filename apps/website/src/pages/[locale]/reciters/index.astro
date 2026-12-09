@@ -4,7 +4,7 @@ import { normalizeArabic } from "@mihrab/search";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Base from "../../../layouts/Base.astro";
 import { reciters, riwayahById, riwayat } from "../../../lib/data";
-import { assertLocale, localePaths, policy } from "../../../lib/site";
+import { PUBLIC_SITE, assertLocale, localePaths, policy } from "../../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -25,7 +25,7 @@ const rname = (id: number) => {
         <p class="notice">{t(locale, "reciters.unavailable")}</p>
       ) : (
         <>
-          <p class="muted">{t(locale, "reciters.audioNote")}</p>
+          {!PUBLIC_SITE && <p class="muted">{t(locale, "reciters.audioNote")}</p>}
           <div class="filters">
             <label class="visually-hidden" for="rq">{t(locale, "reciters.filter")}</label>
             <input id="rq" class="input" type="search" placeholder={t(locale, "reciters.filter")} autocomplete="off" />

@@ -1,5 +1,6 @@
 ---
 import { t, type Locale } from "@mihrab/i18n";
+import { OWNER } from "../lib/owner";
 import { PUBLIC_SITE } from "../lib/site";
 
 interface Props {
@@ -11,6 +12,11 @@ const { locale } = Astro.props;
 <footer class="site-footer">
   <div class="container">
     <p class="dedication">{t(locale, "footer.dedication")}</p>
+    <p class="owner">
+      {t(locale, "footer.owner")}
+      <span aria-hidden="true">·</span>
+      {t(locale, "footer.whatsapp")}: <a href={OWNER.whatsappLink} rel="noopener" target="_blank" dir="ltr">{OWNER.whatsappDisplay}</a>
+    </p>
     {
       // Owner decision 2026-12-10: no sources link or data credits on the public site's footer.
       // The sources page itself stays at /sources.
@@ -19,6 +25,8 @@ const { locale } = Astro.props;
           <a href={`/${locale}/encyclopedia`}>{t(locale, "nav.encyclopedia")}</a>
           <span aria-hidden="true">·</span>
           <a href={`/${locale}/privacy`}>{t(locale, "nav.privacy")}</a>
+          <span aria-hidden="true">·</span>
+          <a href={`/${locale}/contact`}>{t(locale, "nav.contact")}</a>
         </p>
       ) : (
         <p class="muted links">
@@ -46,6 +54,9 @@ const { locale } = Astro.props;
   .dedication {
     color: var(--color-link);
     font-weight: 600;
+  }
+  .owner {
+    margin-block: var(--space-2);
   }
   .links {
     display: flex;

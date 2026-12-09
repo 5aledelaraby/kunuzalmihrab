@@ -5,7 +5,7 @@ import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Icon from "../../../components/Icon.astro";
 import Base from "../../../layouts/Base.astro";
 import { reciterById, reciters, riwayahById, surah as surahOf } from "../../../lib/data";
-import { SITE_URL, assertLocale, policy } from "../../../lib/site";
+import { PUBLIC_SITE, SITE_URL, assertLocale, policy } from "../../../lib/site";
 
 export function getStaticPaths() {
   return LOCALES.flatMap((locale) => reciters.map((r) => ({ params: { locale, id: String(r.id) } })));
@@ -48,7 +48,7 @@ const description =
             </button>
           </header>
           <p class="muted">
-            {num(r.recitations.length)} · {num(total)} {t(locale, "reciters.surahsAvailable")} · {t(locale, "reciters.audioNote")}
+            {num(r.recitations.length)} · {num(total)} {t(locale, "reciters.surahsAvailable")}{!PUBLIC_SITE && ` · ${t(locale, "reciters.audioNote")}`}
           </p>
           <h2>{t(locale, "reciters.recitations")}</h2>
           {r.recitations.map((m) => (
