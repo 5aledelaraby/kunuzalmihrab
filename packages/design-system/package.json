@@ -1,0 +1,15 @@
+{
+  "name": "@mihrab/design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Design tokens (colors, type, spacing) and CSS variable generation",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {}
+}

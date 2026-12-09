@@ -1,0 +1,114 @@
+---
+import { formatNumber, t } from "@mihrab/i18n";
+import { normalizeArabic } from "@mihrab/search";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Base from "../../../layouts/Base.astro";
+import { reciters, riwayahById, riwayat } from "../../../lib/data";
+import { assertLocale, localePaths, policy } from "../../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const num = (v: number) => formatNumber(locale, v);
+const used = riwayat.filter((w) => reciters.some((r) => r.recitations.some((m) => m.riwayahId === w.id)));
+const rname = (id: number) => {
+  const w = riwayahById.get(id);
+  return locale === "ar" ? (w?.nameAr ?? "") : (w?.nameEn ?? w?.nameAr ?? "");
+};
+---
+
+<Base locale={locale} title={t(locale, "reciters.title")} path="/reciters" description={locale === "ar" ? `دليل ${num(reciters.length)} قارئاً للقرآن الكريم مع رواياتهم والسور المتاحة لكل تلاوة.` : `Directory of ${reciters.length} Quran reciters with their riwayat and the surahs available in each recitation.`}>
+  <div class="container">
+    <Breadcrumbs locale={locale} items={[{ name: t(locale, "reciters.title"), href: `/${locale}/reciters` }]} />
+    <h1>{t(locale, "reciters.title")}</h1>
+    {
+      !policy.reciters ? (
+        <p class="notice">{t(locale, "reciters.unavailable")}</p>
+      ) : (
+        <>
+          <p class="muted">{t(locale, "reciters.audioNote")}</p>
+          <div class="filters">
+            <label class="visually-hidden" for="rq">{t(locale, "reciters.filter")}</label>
+            <input id="rq" class="input" type="search" placeholder={t(locale, "reciters.filter")} autocomplete="off" />
+            <label class="visually-hidden" for="rw">{t(locale, "reciters.riwayah")}</label>
+            <select id="rw" class="input">
+              <option value="">{t(locale, "reciters.allRiwayat")}</option>
+              {used.map((w) => <option value={w.id}>{locale === "ar" ? w.nameAr : (w.nameEn ?? w.nameAr)}</option>)}
+            </select>
+          </div>
+          <p class="muted" aria-live="polite"><span id="rcount">{num(reciters.length)}</span> {t(locale, "reciters.count")}</p>
+          <ul class="grid plain" id="rlist">
+            {reciters.map((r) => (
+              <li data-search={normalizeArabic(`${r.nameAr} ${r.nameEn ?? ""}`)} data-riwayat={`,${[...new Set(r.recitations.map((m) => m.riwayahId))].join(",")},`}>
+                <a class="card reciter" href={`/${locale}/reciters/${r.id}`}>
+                  <strong lang="ar">{locale === "ar" ? r.nameAr : (r.nameEn ?? r.nameAr)}</strong>
+                  {locale === "en" && <span class="muted" lang="ar">{r.nameAr}</span>}
+                  <span class="riw">
+                    {[...new Set(r.recitations.map((m) => m.riwayahId))].map((id) => <span class="badge">{rname(id)}</span>)}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="muted" id="rnone" hidden>{t(locale, "reciters.noMatch")}</p>
+        </>
+      )
+    }
+  </div>
+</Base>
+
+<script>
+  import { normalizeArabic } from "@mihrab/search";
+  function init() {
+    const q = document.querySelector<HTMLInputElement>("#rq");
+    const w = document.querySelector<HTMLSelectElement>("#rw");
+    const count = document.querySelector<HTMLElement>("#rcount");
+    const none = document.querySelector<HTMLElement>("#rnone");
+    const items = [...document.querySelectorAll<HTMLLIElement>("#rlist > li")];
+    if (!q || !w || !count || !none) return;
+    const fmt = new Intl.NumberFormat(document.documentElement.lang === "ar" ? "ar-EG-u-nu-arab" : "en", { useGrouping: false });
+    const apply = () => {
+      const term = normalizeArabic(q.value);
+      const riw = w.value;
+      let shown = 0;
+      for (const li of items) {
+        const ok = (!term || (li.dataset.search ?? "").includes(term)) && (!riw || (li.dataset.riwayat ?? "").includes(`,${riw},`));
+        li.hidden = !ok;
+        if (ok) shown++;
+      }
+      count.textContent = fmt.format(shown);
+      none.hidden = shown > 0;
+    };
+    q.oninput = apply;
+    w.onchange = apply;
+  }
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr minmax(10rem, 16rem);
+    gap: var(--space-2);
+    margin-block-end: var(--space-2);
+  }
+  @media (max-width: 560px) {
+    .filters {
+      grid-template-columns: 1fr;
+    }
+  }
+  .plain {
+    list-style: none;
+    padding: 0;
+  }
+  .reciter {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    block-size: 100%;
+  }
+  .riw {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+</style>

@@ -1,0 +1,81 @@
+---
+import { t } from "@mihrab/i18n";
+import { taxonomy, type TaxonomyNode } from "@mihrab/content/taxonomy";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Base from "../../layouts/Base.astro";
+import { assertLocale, localePaths } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const label = (n: TaxonomyNode) => (locale === "ar" ? n.ar : n.en);
+---
+
+<Base locale={locale} title={t(locale, "encyclopedia.title")} path="/encyclopedia" description={t(locale, "encyclopedia.intro")}>
+  <div class="container">
+    <Breadcrumbs locale={locale} items={[{ name: t(locale, "encyclopedia.title"), href: `/${locale}/encyclopedia` }]} />
+    <h1>{t(locale, "encyclopedia.title")}</h1>
+    <p class="lead">{t(locale, "encyclopedia.intro")}</p>
+    <div class="tree">
+      {
+        taxonomy.pillars.map((p) => (
+          <details class="card" open={p.status !== "planned"}>
+            <summary>
+              <span>{label(p)}</span>
+              <span class="badge" data-status={p.status}>{t(locale, `status.${p.status}`)}</span>
+            </summary>
+            {p.href && (
+              <p class="open-link">
+                <a href={`/${locale}${p.href}`}>{label(p)} →</a>
+              </p>
+            )}
+            {p.children && (
+              <ul>
+                {p.children.map((c) => (
+                  <li>
+                    {c.href ? <a href={`/${locale}${c.href}`}>{label(c)}</a> : <span>{label(c)}</span>} <span class="badge" data-status={c.status}>{t(locale, `status.${c.status}`)}</span>
+                    {c.children && (
+                      <ul>
+                        {c.children.map((g) => (
+                          <li>
+                            {label(g)} <span class="badge" data-status={g.status}>{t(locale, `status.${g.status}`)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  .tree {
+    display: grid;
+    gap: var(--space-2);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    align-items: center;
+    cursor: pointer;
+    font-weight: 700;
+    min-block-size: var(--touch);
+  }
+  .open-link {
+    margin: var(--space-2) 0 0;
+    font-weight: 600;
+  }
+  ul {
+    margin: var(--space-2) 0;
+    padding-inline-start: var(--space-5);
+  }
+  li {
+    margin-block: var(--space-1);
+  }
+</style>

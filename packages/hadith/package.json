@@ -1,0 +1,18 @@
+{
+  "name": "@mihrab/hadith",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hadith domain model: collections, narrations, original matn, variants, isnad chains and attributed gradings",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "latest",
+    "@mihrab/knowledge-core": "workspace:*"
+  }
+}

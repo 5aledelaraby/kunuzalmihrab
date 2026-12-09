@@ -1,0 +1,172 @@
+{
+  "dataset": "quran",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T05:45:45.664Z",
+  "sources": [
+    {
+      "id": "quran-com-api-v4",
+      "kind": "api",
+      "title": "Quran.com API v4 — chapters, Uthmani and simple script, verse layout",
+      "titleAr": "واجهة Quran.com البرمجية — بيانات السور والنص العثماني والإملائي وتقسيم الآيات",
+      "url": "https://api.quran.com/api/v4",
+      "docsUrl": "https://api-docs.quran.com",
+      "retrievedAt": "2026-12-09T05:45:45.664Z",
+      "licenseStatus": "pending",
+      "licenseNote": "Public v4 endpoints used without a key. Quran.Foundation also offers an authenticated API; confirm which terms apply and the attribution required. The original publisher of each text and translation must be recorded before production."
+    },
+    {
+      "id": "quran-com-api-v4-translation-20",
+      "kind": "api",
+      "title": "Saheeh International English translation (via Quran.com resource 20)",
+      "author": "Saheeh International",
+      "url": "https://api.quran.com/api/v4/quran/translations/20",
+      "retrievedAt": "2026-12-09T05:45:45.664Z",
+      "licenseStatus": "pending",
+      "licenseNote": "Published translation under copyright. Its rights holder's permission/terms must be confirmed before production; until then shown only in development and staging."
+    },
+    {
+      "id": "alquran-cloud-api-v1",
+      "kind": "api",
+      "title": "AlQuran.cloud API v1 — metadata used for cross-checking only",
+      "url": "https://api.alquran.cloud/v1/meta",
+      "retrievedAt": "2026-12-09T05:45:45.664Z",
+      "licenseStatus": "pending",
+      "licenseNote": "Used only for cross-checking at import time; none of its text is stored."
+    }
+  ],
+  "editions": [
+    {
+      "id": "uthmani",
+      "kind": "script",
+      "language": "ar",
+      "field": "textUthmani",
+      "sourceId": "quran-com-api-v4",
+      "transforms": [],
+      "version": 1,
+      "script": "uthmani",
+      "orthography": "As provided by Quran.com (text_uthmani); the underlying printed mushaf edition is to be confirmed with the provider"
+    },
+    {
+      "id": "simple",
+      "kind": "script",
+      "language": "ar",
+      "field": "textSimple",
+      "sourceId": "quran-com-api-v4",
+      "transforms": [],
+      "version": 1,
+      "script": "imlaei-simple",
+      "orthography": "As provided by Quran.com (text_imlaei_simple)"
+    },
+    {
+      "id": "en-saheeh",
+      "kind": "translation",
+      "language": "en",
+      "field": "translation-en-saheeh.json",
+      "sourceId": "quran-com-api-v4-translation-20",
+      "transforms": [
+        "removed <sup foot_note> footnote markers and HTML tags",
+        "collapsed repeated whitespace"
+      ],
+      "version": 1,
+      "script": "latin",
+      "orthography": "English translation; footnote markers removed (see transforms)"
+    }
+  ],
+  "crossChecks": [
+    {
+      "name": "total verses",
+      "against": "alquran-cloud-api-v1",
+      "status": "passed",
+      "detail": "6236 vs 6236"
+    },
+    {
+      "name": "verses per surah",
+      "against": "alquran-cloud-api-v1",
+      "status": "passed",
+      "detail": "all 114 match"
+    },
+    {
+      "name": "juz start verses",
+      "against": "alquran-cloud-api-v1",
+      "status": "passed",
+      "detail": "30 starts compared"
+    },
+    {
+      "name": "sajdah verses",
+      "against": "alquran-cloud-api-v1",
+      "status": "needs_review",
+      "detail": "primary 14, other 15; only in other: 22:77; only in primary: -"
+    },
+    {
+      "name": "page count",
+      "against": "alquran-cloud-api-v1",
+      "status": "passed",
+      "detail": "604"
+    }
+  ],
+  "reviewItems": [
+    {
+      "topic": "sajdah-positions",
+      "note": "Providers list different prostration (sajdah) verses. Scholars and schools differ on their number; markers are shown attributed to the primary source until a qualified reviewer approves the presentation.",
+      "positions": [
+        {
+          "sourceId": "quran-com-api-v4",
+          "refs": [
+            "7:206",
+            "13:15",
+            "16:50",
+            "17:109",
+            "19:58",
+            "22:18",
+            "25:60",
+            "27:26",
+            "32:15",
+            "38:24",
+            "41:38",
+            "53:62",
+            "84:21",
+            "96:19"
+          ]
+        },
+        {
+          "sourceId": "alquran-cloud-api-v1",
+          "refs": [
+            "7:206",
+            "13:15",
+            "16:50",
+            "17:109",
+            "19:58",
+            "22:18",
+            "22:77",
+            "25:60",
+            "27:26",
+            "32:15",
+            "38:24",
+            "41:38",
+            "53:62",
+            "84:21",
+            "96:19"
+          ]
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "surahs.json",
+      "sha256": "69423d45a3e7930f08a635b1c27f752551890f44d66a0b2b25f9d4353155c426",
+      "records": 114
+    },
+    {
+      "path": "ayahs.json",
+      "sha256": "3c897e31d27ee10e6bddad996da914248d80e7ec49d185d8da0d930ed6cae39d",
+      "records": 6236
+    },
+    {
+      "path": "translation-en-saheeh.json",
+      "sha256": "3d9c0ff65b63fe6cb4fb38075846c652382932464d654912f3d79171f7a0222b",
+      "records": 6236
+    }
+  ],
+  "approvedBy": null
+}

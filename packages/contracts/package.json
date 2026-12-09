@@ -1,0 +1,17 @@
+{
+  "name": "@mihrab/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Versioned API response contracts (v1)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "latest"
+  }
+}

@@ -1,0 +1,56 @@
+---
+import { t, type Locale } from "@mihrab/i18n";
+import { translation } from "../lib/data";
+import { policy } from "../lib/site";
+import Icon from "./Icon.astro";
+
+interface Props {
+  locale: Locale;
+  /** Surah to play from (surah pages). */
+  playSurah?: number;
+}
+const { locale, playSurah } = Astro.props;
+const canTranslate = policy.translation && translation !== null;
+---
+
+<div class="toolbar" role="toolbar" aria-label={t(locale, "reader.settings")}>
+  {
+    playSurah !== undefined && policy.reciters && (
+      <button type="button" class="btn btn-primary" data-play-surah={playSurah}>
+        <Icon name="play" />
+        {t(locale, "quran.listen")}
+      </button>
+    )
+  }
+  <span class="group" role="group" aria-label={t(locale, "reader.fontSize")}>
+    <button type="button" class="btn btn-icon" data-font="-0.1" aria-label={t(locale, "reader.smaller")} title={t(locale, "reader.smaller")}>أ-</button>
+    <button type="button" class="btn btn-icon" data-font="0.1" aria-label={t(locale, "reader.larger")} title={t(locale, "reader.larger")}>أ+</button>
+  </span>
+  <span class="group" role="group" aria-label={t(locale, "reader.script")}>
+    <button type="button" class="btn" data-reader-script="uthmani" aria-pressed="true">{t(locale, "reader.uthmani")}</button>
+    <button type="button" class="btn" data-reader-script="simple" aria-pressed="false">{t(locale, "reader.simple")}</button>
+  </span>
+  {
+    canTranslate && (
+      <span class="group" role="group" aria-label={t(locale, "reader.mode")}>
+        <button type="button" class="btn" data-reader-mode="translation" aria-pressed="true">{t(locale, "reader.modeTranslation")}</button>
+        <button type="button" class="btn" data-reader-mode="arabic" aria-pressed="false">{t(locale, "reader.modeArabic")}</button>
+      </span>
+    )
+  }
+</div>
+
+<script>
+  import "../scripts/reader";
+</script>
+
+<style>
+  .group {
+    display: inline-flex;
+    gap: var(--space-1);
+  }
+  .toolbar .btn {
+    min-block-size: 2.5rem;
+    font-size: var(--text-sm);
+  }
+</style>

@@ -1,0 +1,53 @@
+import { describe, expect, it } from "vitest";
+import { brand, contrastRatio, themes, tokensToCss, type ThemeColors } from "../src";
+
+const AA_TEXT = 4.5;
+const AA_UI = 3;
+
+/** [foreground, background, minimum ratio] pairs that the UI actually uses. */
+const PAIRS: [keyof ThemeColors, keyof ThemeColors, number][] = [
+  ["text", "bg", AA_TEXT],
+  ["text", "surface", AA_TEXT],
+  ["text", "surfaceAlt", AA_TEXT],
+  ["textMuted", "bg", AA_TEXT],
+  ["textMuted", "surface", AA_TEXT],
+  ["link", "bg", AA_TEXT],
+  ["link", "surface", AA_TEXT],
+  ["onPrimary", "primary", AA_TEXT],
+  ["onBand", "band", AA_TEXT],
+  ["accent", "surface", AA_TEXT],
+  ["quranText", "bg", 7],
+  ["verseMarker", "bg", AA_UI],
+  ["focus", "bg", AA_UI],
+  ["danger", "surface", AA_TEXT],
+];
+
+describe("theme contrast (WCAG AA)", () => {
+  for (const [name, theme] of Object.entries(themes)) {
+    for (const [fg, bg, min] of PAIRS) {
+      it(`${name}: ${fg} on ${bg} ≥ ${min}`, () => {
+        expect(contrastRatio(theme[fg], theme[bg])).toBeGreaterThanOrEqual(min);
+      });
+    }
+  }
+});
+
+describe("brand", () => {
+  it("keeps the brand palette from the product brief", () => {
+    expect(brand).toEqual({ emerald: "#123F35", jade: "#16866C", gold: "#D3B77A", ivory: "#F6F2E9" });
+  });
+
+  it("gold on emerald is legible for the logo and header", () => {
+    expect(contrastRatio(brand.gold, brand.emerald)).toBeGreaterThanOrEqual(AA_TEXT);
+  });
+});
+
+describe("css output", () => {
+  it("emits light, explicit dark and system dark rules", () => {
+    const css = tokensToCss();
+    expect(css).toContain("--color-bg:#F6F2E9");
+    expect(css).toContain(":root[data-theme=dark]");
+    expect(css).toContain("prefers-color-scheme:dark");
+    expect(css).toContain("--font-quran:");
+  });
+});

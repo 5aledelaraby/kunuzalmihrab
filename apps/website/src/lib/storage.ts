@@ -1,0 +1,64 @@
+/**
+ * Typed, versioned localStorage for one person's conveniences (bookmarks, history,
+ * favourites, player resume). Never required for the site to work; failures are
+ * reported to the console instead of breaking the page. Synced storage arrives with
+ * accounts (docs/backlog.md).
+ */
+const PREFIX = "mihrab:v1:";
+
+export const KEYS = {
+  bookmarks: "bookmarks",
+  history: "history",
+  lastRead: "last-read",
+  favReciters: "fav-reciters",
+  recent: "recent-audio",
+  player: "player",
+  recitation: "recitation",
+  reader: "reader",
+  theme: "theme",
+  searches: "searches",
+} as const;
+type Key = (typeof KEYS)[keyof typeof KEYS];
+
+export function read<T>(key: Key, fallback: T): T {
+  try {
+    const raw = globalThis.localStorage?.getItem(PREFIX + key);
+    return raw === null || raw === undefined ? fallback : (JSON.parse(raw) as T);
+  } catch (err) {
+    console.warn(`[mihrab] could not read ${key} from storage`, err);
+    return fallback;
+  }
+}
+
+export function write(key: Key, value: unknown): void {
+  try {
+    globalThis.localStorage?.setItem(PREFIX + key, JSON.stringify(value));
+    window.dispatchEvent(new CustomEvent("mihrab:storage", { detail: { key } }));
+  } catch (err) {
+    console.warn(`[mihrab] could not save ${key} to storage`, err);
+  }
+}
+
+export interface Bookmark {
+  key: string;
+  at: number;
+}
+export interface HistoryEntry {
+  surah: number;
+  key: string;
+  url: string;
+  at: number;
+}
+export interface RecentAudio {
+  recitationId: number;
+  reciterId: number;
+  surah: number;
+  at: number;
+}
+
+/** Add or move an entry to the front of a capped list, de-duplicated by `same`. */
+export function pushCapped<T>(key: Key, item: T, same: (a: T, b: T) => boolean, cap: number): T[] {
+  const list = [item, ...read<T[]>(key, []).filter((x) => !same(x, item))].slice(0, cap);
+  write(key, list);
+  return list;
+}

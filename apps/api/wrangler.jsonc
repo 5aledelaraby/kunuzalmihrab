@@ -1,0 +1,65 @@
+{
+  // MIHRAB API Worker. Environments: development (default, local), staging, production.
+  // Domain: kunuzalmihrab.com (bought by the owner 2026-12-09). Routes take effect only on
+  // deploy, which needs the owner's approval, and need the zone to be on Cloudflare.
+  // IDs marked REPLACE_ME are created with `wrangler d1 create` once the Cloudflare
+  // account and domain exist — this needs the owner's approval (paid/production resources).
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "mihrab-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "vars": {
+    "ENVIRONMENT": "development",
+    "ALLOW_UNVERIFIED_LICENSES": "true",
+    "ALLOWED_ORIGINS": "http://localhost:4321,http://127.0.0.1:4321",
+    "APP_VERSION": "0.1.0",
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mihrab-dev",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../packages/database/migrations",
+    },
+  ],
+  "env": {
+    "staging": {
+      "name": "mihrab-api-staging",
+      "vars": {
+        "ENVIRONMENT": "staging",
+        "ALLOW_UNVERIFIED_LICENSES": "true",
+        "ALLOWED_ORIGINS": "https://staging.kunuzalmihrab.com",
+        "APP_VERSION": "0.1.0",
+      },
+      "routes": [{ "pattern": "staging-api.kunuzalmihrab.com", "custom_domain": true }],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "mihrab-staging",
+          "database_id": "REPLACE_ME",
+          "migrations_dir": "../../packages/database/migrations",
+        },
+      ],
+    },
+    "production": {
+      "name": "mihrab-api-production",
+      "vars": {
+        "ENVIRONMENT": "production",
+        "ALLOW_UNVERIFIED_LICENSES": "false",
+        "ALLOWED_ORIGINS": "https://kunuzalmihrab.com",
+        "APP_VERSION": "0.1.0",
+      },
+      "routes": [{ "pattern": "api.kunuzalmihrab.com", "custom_domain": true }],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "mihrab-production",
+          "database_id": "REPLACE_ME",
+          "migrations_dir": "../../packages/database/migrations",
+        },
+      ],
+    },
+  },
+}

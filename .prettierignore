@@ -1,0 +1,9 @@
+data/
+**/dist/
+**/.astro/
+**/.wrangler/
+**/seed/
+pnpm-lock.yaml
+**/*.astro
+**/test-results/
+**/playwright-report/

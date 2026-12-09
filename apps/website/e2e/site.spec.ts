@@ -1,0 +1,187 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+import { ayahs } from "./helpers";
+
+test.describe("layout, language and SEO", () => {
+  test("root redirects to Arabic, which is RTL", async ({ page }) => {
+    await page.goto("/");
+    await expect(page).toHaveURL(/\/ar$/);
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+    await expect(page).toHaveTitle(/كنوز المحراب/);
+  });
+
+  test("English is LTR and links to its Arabic alternate", async ({ page }) => {
+    await page.goto("/en/quran/2");
+    await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/en\/quran\/2$/);
+    await expect(page.locator('link[hreflang="ar"]')).toHaveAttribute("href", /\/ar\/quran\/2$/);
+    await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute("href", /\/ar\/quran\/2$/);
+    await expect(page.locator('script[type="application/ld+json"]').first()).toBeAttached();
+  });
+
+  test("non-production builds are not indexable", async ({ page, request }) => {
+    await page.goto("/ar");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
+  });
+
+  test("sitemaps are generated", async ({ request }) => {
+    const index = await (await request.get("/sitemap-index.xml")).text();
+    expect(index).toContain("sitemap-quran.xml");
+    const quran = await (await request.get("/sitemap-quran.xml")).text();
+    expect(quran).toContain("/ar/quran/114</loc>");
+    expect(quran).toContain('hreflang="en"');
+  });
+
+  test("language switch keeps the page", async ({ page }) => {
+    await page.goto("/ar/quran/18");
+    await page.locator('header a[hreflang="en"]').click();
+    await expect(page).toHaveURL(/\/en\/quran\/18$/);
+  });
+
+  test("unknown pages show the 404 page", async ({ page }) => {
+    const res = await page.goto("/ar/does-not-exist");
+    expect(res?.status()).toBe(404);
+    await expect(page.locator("h1")).toContainText("الصفحة غير موجودة");
+  });
+});
+
+test.describe("Quran reading", () => {
+  test("Al-Fatihah renders exactly the verified text", async ({ page }) => {
+    await page.goto("/ar/quran/1");
+    const rendered = await page.locator('.ayah-text[data-script="uthmani"] .t').allTextContents();
+    const expected = ayahs.filter((a) => a.surah === 1).map((a) => a.textUthmani);
+    expect(rendered).toEqual(expected);
+  });
+
+  test("bismillah comes from the dataset and is omitted for At-Tawbah", async ({ page }) => {
+    await page.goto("/ar/quran/2");
+    await expect(page.locator(".bismillah")).toHaveText(ayahs[0]!.textUthmani);
+    await page.goto("/ar/quran/9");
+    await expect(page.locator(".bismillah")).toHaveCount(0);
+  });
+
+  test("surah list filters by name without diacritics", async ({ page }) => {
+    await page.goto("/ar/quran");
+    await expect(page.locator("#surah-list > li:visible")).toHaveCount(114);
+    await page.fill("#surah-filter", "الكهف");
+    await expect(page.locator("#surah-list > li:visible")).toHaveCount(1);
+    await page.locator("#surah-list > li:visible a").click();
+    await expect(page).toHaveURL(/\/ar\/quran\/18$/);
+  });
+
+  test("mushaf page and juz navigation come from the data", async ({ page }) => {
+    await page.goto("/ar/quran/page/604");
+    await expect(page.locator(".surah-divider")).toHaveCount(3);
+    await page.goto("/ar/quran/juz/30");
+    await expect(page.locator("[data-verse]").last()).toHaveAttribute("data-verse", "114:6");
+    await page.locator('a[rel="prev"]').click();
+    await expect(page).toHaveURL(/\/juz\/29$/);
+  });
+
+  test("bookmarks persist and appear in the library", async ({ page }) => {
+    await page.goto("/ar/quran/2");
+    const btn = page.locator('[data-bookmark="2:255"]');
+    await btn.click();
+    await expect(btn).toHaveAttribute("aria-pressed", "true");
+    await page.reload();
+    await expect(page.locator('[data-bookmark="2:255"]')).toHaveAttribute("aria-pressed", "true");
+    await page.goto("/ar/library");
+    await expect(page.locator(".library")).toContainText("2:255");
+  });
+
+  test("reading settings change font size, mode and script", async ({ page }) => {
+    await page.goto("/en/quran/1");
+    await page.locator('[data-font="0.1"]').click();
+    await expect(page.locator("html")).toHaveAttribute("style", /--quran-scale: 1.1/);
+    await page.locator('[data-reader-mode="arabic"]').click();
+    await expect(page.locator(".ayah-translation").first()).toBeHidden();
+    await page.locator('[data-reader-script="simple"]').click();
+    await expect(page.locator('.ayah-text[data-script="simple"]').first()).toBeVisible();
+    await page.reload();
+    await expect(page.locator(".ayah-translation").first()).toBeHidden();
+  });
+});
+
+test.describe("reciters", () => {
+  test("directory filters by name and riwayah", async ({ page }) => {
+    await page.goto("/ar/reciters");
+    const all = await page.locator("#rlist > li:visible").count();
+    expect(all).toBeGreaterThan(100);
+    await page.fill("#rq", "العفاسي");
+    await expect(page.locator("#rlist > li:visible")).toHaveCount(1);
+    await page.fill("#rq", "");
+    await page.selectOption("#rw", { index: 2 });
+    expect(await page.locator("#rlist > li:visible").count()).toBeLessThan(all);
+  });
+
+  test("favourite reciter shows in the library", async ({ page }) => {
+    await page.goto("/ar/reciters/123");
+    await page.locator("[data-fav-reciter]").click();
+    await expect(page.locator("[data-fav-reciter]")).toHaveAttribute("aria-pressed", "true");
+    await page.goto("/ar/library");
+    await expect(page.locator(".library")).toContainText("العفاسي");
+  });
+});
+
+test.describe("search (API)", () => {
+  test("finds verses without diacritics and links to them", async ({ page }) => {
+    await page.goto("/ar/search");
+    await page.fill("#sq", "قل هو الله احد");
+    await page.locator(".search-form button[type=submit]").click();
+    await expect(page.getByTestId("result-count")).toBeVisible();
+    const first = page.locator(".results li").first();
+    await expect(first).toContainText("112:1");
+    await first.locator("a").click();
+    await expect(page).toHaveURL(/\/ar\/quran\/112#v112-1$/);
+  });
+
+  test("shows a clear error when the API is unreachable", async ({ page }) => {
+    await page.route("**/v1/search**", (r) => r.abort("connectionrefused"));
+    await page.goto("/en/search?q=mercy");
+    await expect(page.locator(".notice")).toContainText("could not be reached");
+  });
+});
+
+test.describe("accessibility and mobile", () => {
+  for (const path of [
+    "/ar",
+    "/ar/quran/1",
+    "/en/quran/2",
+    "/ar/reciters",
+    "/ar/reciters/123",
+    "/ar/quran/juz",
+    "/en/encyclopedia",
+    "/ar/sources",
+  ]) {
+    test(`no serious axe violations on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+      const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+      expect(serious.map((v) => `${v.id}: ${v.nodes.length} × ${v.nodes[0]?.target.join(" ")}`)).toEqual([]);
+    });
+
+    test(`no horizontal overflow on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(1);
+    });
+  }
+});
+
+test.describe("search suggestions (API)", () => {
+  test("suggest surahs and reciters despite typos", async ({ page }) => {
+    await page.goto("/en/search");
+    await page.fill("#sq", "albaqara");
+    const first = page.locator(".suggestions a").first();
+    await expect(first).toHaveAttribute("href", "/en/quran/2");
+    await page.fill("#sq", "مشارى العفاسى");
+    await expect(page.locator('.suggestions a[data-kind="reciter"]').first()).toHaveAttribute(
+      "href",
+      "/en/reciters/123",
+    );
+  });
+});

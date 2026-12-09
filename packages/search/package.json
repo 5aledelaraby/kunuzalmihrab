@@ -1,0 +1,15 @@
+{
+  "name": "@mihrab/search",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Arabic normalization, FTS query building and the provider-independent search interface",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {}
+}

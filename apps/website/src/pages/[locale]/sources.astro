@@ -1,0 +1,98 @@
+---
+import { t } from "@mihrab/i18n";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Base from "../../layouts/Base.astro";
+import { manifest, recitersManifest } from "../../lib/data";
+import { assertLocale, localePaths } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const datasets = [
+  { name: locale === "ar" ? "القرآن الكريم" : "Quran", sources: manifest.sources },
+  { name: locale === "ar" ? "القرّاء والتلاوات" : "Reciters", sources: recitersManifest.sources },
+];
+const date = (iso: string) => new Date(iso).toLocaleDateString(locale === "ar" ? "ar-EG" : "en-GB", { year: "numeric", month: "long", day: "numeric" });
+---
+
+<Base locale={locale} title={t(locale, "sources.title")} path="/sources" description={t(locale, "sources.intro")}>
+  <div class="container">
+    <Breadcrumbs locale={locale} items={[{ name: t(locale, "sources.title"), href: `/${locale}/sources` }]} />
+    <h1>{t(locale, "sources.title")}</h1>
+    <p class="lead">{t(locale, "sources.intro")}</p>
+    {
+      datasets.map((d) => (
+        <section>
+          <h2>{d.name}</h2>
+          <div class="scroll">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">{t(locale, "sources.title.col")}</th>
+                  <th scope="col">{t(locale, "sources.retrieved")}</th>
+                  <th scope="col">{t(locale, "sources.license")}</th>
+                  <th scope="col">{t(locale, "sources.note")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {d.sources.map((s) => (
+                  <tr>
+                    <td>
+                      {s.url ? <a href={s.url}>{locale === "ar" && s.titleAr ? s.titleAr : s.title}</a> : s.title}
+                      <div class="muted small" dir="ltr">{s.id}</div>
+                    </td>
+                    <td>{date(s.retrievedAt)}</td>
+                    <td>
+                      <span class="badge">{t(locale, `sources.license.${s.licenseStatus}`)}</span>
+                    </td>
+                    <td class="small" dir="ltr" lang="en">{s.licenseNote}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))
+    }
+    <section>
+      <h2>{t(locale, "sources.crossChecks")}</h2>
+      <ul>
+        {
+          manifest.crossChecks.map((c) => (
+            <li>
+              <span class="badge">{t(locale, `sources.${c.status}`)}</span> <span dir="ltr" lang="en">{c.name}: {c.detail}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <section id="review">
+      <h2>{t(locale, "sources.reviewItems")}</h2>
+      {
+        manifest.reviewItems.map((r) => (
+          <div class="card">
+            <p dir="ltr" lang="en"><strong>{r.topic}</strong> — {r.note}</p>
+            <ul dir="ltr">
+              {r.positions.map((p) => (
+                <li>
+                  <code>{p.sourceId}</code> ({p.refs.length}): {p.refs.join(" · ")}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+  </div>
+</Base>
+
+<style>
+  section {
+    margin-block-end: var(--space-6);
+  }
+  .scroll {
+    overflow-x: auto;
+  }
+  .small {
+    font-size: var(--text-xs);
+  }
+</style>

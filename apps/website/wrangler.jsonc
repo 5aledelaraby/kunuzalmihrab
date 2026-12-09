@@ -1,0 +1,24 @@
+{
+  // Static website served from Cloudflare Workers Static Assets.
+  // Deployment needs the owner's approval (MIHRAB rule 20).
+  // Domain: kunuzalmihrab.com. www redirects to the apex with a Cloudflare redirect rule
+  // (docs/operations.md); staging stays out of search engines (robots noindex).
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "mihrab-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  "env": {
+    "staging": {
+      "name": "mihrab-website-staging",
+      "routes": [{ "pattern": "staging.kunuzalmihrab.com", "custom_domain": true }],
+    },
+    "production": {
+      "name": "mihrab-website-production",
+      "routes": [{ "pattern": "kunuzalmihrab.com", "custom_domain": true }],
+    },
+  },
+}

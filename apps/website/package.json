@@ -1,0 +1,39 @@
+{
+  "name": "@mihrab/website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MIHRAB website — Astro (static) with React islands",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build",
+    "preview": "wrangler dev --port 4321",
+    "typecheck": "astro check",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/react": "latest",
+    "@fontsource-variable/inter": "latest",
+    "@fontsource/amiri-quran": "latest",
+    "@fontsource/ibm-plex-sans-arabic": "latest",
+    "@mihrab/audio": "workspace:*",
+    "@mihrab/content": "workspace:*",
+    "@mihrab/contracts": "workspace:*",
+    "@mihrab/design-system": "workspace:*",
+    "@mihrab/i18n": "workspace:*",
+    "@mihrab/quran": "workspace:*",
+    "@mihrab/search": "workspace:*",
+    "@mihrab/seo": "workspace:*",
+    "astro": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@astrojs/check": "latest",
+    "@axe-core/playwright": "latest",
+    "@playwright/test": "1.63.0",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "wrangler": "latest"
+  }
+}

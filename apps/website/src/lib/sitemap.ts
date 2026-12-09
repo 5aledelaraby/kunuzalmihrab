@@ -1,0 +1,25 @@
+import { LOCALES } from "@mihrab/i18n";
+import { alternates, localizedUrl, type SitemapUrl } from "@mihrab/seo";
+import { pageIndex, reciters, surahs } from "./data";
+import { SITE_URL, policy } from "./site";
+
+/** Every locale variant of a path, each listing all alternates (hreflang in sitemaps). */
+const variants = (path: string): SitemapUrl[] =>
+  LOCALES.map((l) => ({
+    loc: localizedUrl(SITE_URL, l, path),
+    alternates: alternates(SITE_URL, LOCALES, path, "ar"),
+  }));
+
+export const SITEMAPS = {
+  core: () => ["", "/quran", "/quran/juz", "/reciters", "/encyclopedia", "/sources"].flatMap(variants),
+  // Text pages are listed only when their text may be shown (no thin, empty pages in sitemaps).
+  quran: () =>
+    policy.quranText
+      ? [
+          ...surahs.flatMap((s) => variants(`/quran/${s.number}`)),
+          ...Array.from({ length: 30 }, (_, i) => variants(`/quran/juz/${i + 1}`)).flat(),
+          ...pageIndex.flatMap((p) => variants(`/quran/page/${p.number}`)),
+        ]
+      : [],
+  reciters: () => (policy.reciters ? reciters.flatMap((r) => variants(`/reciters/${r.id}`)) : []),
+} as const;
