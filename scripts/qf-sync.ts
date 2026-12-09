@@ -34,8 +34,17 @@ const TRANSLATION = 20;
 
 async function token(id: string, secret: string): Promise<string> {
   const basic = Buffer.from(`${id}:${secret}`).toString("base64");
-  // Older apps hold the "content" scope; newer ones hold granular scopes and ask for none.
-  for (const scope of ["content", null]) {
+  // Older apps hold the broad "content" scope; new server apps get invalid_scope for it and need
+  // granular scopes (Quran text and translations). Without a scope the token may carry none,
+  // which the Content API answers with 403.
+  const scopes = [
+    "content",
+    "content.quran.read content.translations.read content.metadata.read",
+    "content.quran.read content.translations.read",
+    "content.quran.read",
+    null,
+  ];
+  for (const scope of scopes) {
     const body = new URLSearchParams({ grant_type: "client_credentials", ...(scope ? { scope } : {}) });
     const res = await fetch(AUTH, {
       method: "POST",
@@ -67,6 +76,7 @@ async function main() {
   if (!access)
     throw new Error("the credentials were not accepted by Quran Foundation (production or prelive)");
 
+  let reported = false;
   // The existing Quran.com v4 client, pointed at the authenticated Quran Foundation API.
   const qf = new QuranComProvider({
     retries: 3,
@@ -81,6 +91,14 @@ async function main() {
       if (res.status === 401) {
         access = await token(id, secret); // tokens last an hour; re-request once
         res = await send();
+      }
+      if (!res.ok && !reported) {
+        // Show why once (the body is Quran Foundation's error message, never our credentials).
+        reported = true;
+        const text = await res.clone().text();
+        console.log(
+          `Quran Foundation answered HTTP ${res.status} for ${new URL(target).pathname}: ${text.slice(0, 300)}`,
+        );
       }
       return res;
     },
