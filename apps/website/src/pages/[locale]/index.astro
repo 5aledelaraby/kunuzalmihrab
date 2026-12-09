@@ -2,18 +2,26 @@
 import { t } from "@mihrab/i18n";
 import { taxonomy } from "@mihrab/content/taxonomy";
 import { organizationJsonLd, websiteJsonLd } from "@mihrab/seo";
-import Logo from "../../components/Logo.astro";
+import Icon from "../../components/Icon.astro";
+import Wordmark from "../../components/Wordmark.astro";
 import Base from "../../layouts/Base.astro";
+import { defaultRecitation, surahs } from "../../lib/data";
 import { PUBLIC_SITE, SITE_URL, assertLocale, localePaths, policy, visibleSections } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
-const quick = [
-  { href: `/${locale}/quran`, label: t(locale, "home.quickQuran") },
-  { href: `/${locale}/quran/juz`, label: t(locale, "home.quickJuz") },
-  { href: `/${locale}/quran/page/1`, label: t(locale, "home.quickPage") },
-  { href: `/${locale}/reciters`, label: t(locale, "home.quickReciters") },
+type Key = Parameters<typeof t>[1];
+const tiles: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key }[] = [
+  { href: "/quran", icon: "book", label: "nav.quran" },
+  { href: "/reciters", icon: "mic", label: "nav.reciters" },
+  { href: "/prayer-times", icon: "clock", label: "nav.prayer" },
+  { href: "/adhkar", icon: "beads", label: "nav.adhkar" },
+  { href: "/hadith", icon: "scroll", label: "nav.hadith" },
+  { href: "/qibla", icon: "compass", label: "nav.qibla" },
+  { href: "/quran/juz", icon: "grid", label: "home.quickJuz" },
+  { href: "/library", icon: "library", label: "nav.library" },
 ];
+const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple));
 ---
 
 <Base
@@ -26,17 +34,31 @@ const quick = [
   ]}
 >
   <section class="hero">
+    <div class="glow" aria-hidden="true"></div>
     <div class="container hero-inner">
-      <Logo size={88} />
-      <h1>{t(locale, "brand.name")}</h1>
-      <p class="tagline">{t(locale, "brand.tagline")}</p>
-      <p class="descriptor">{t(locale, "brand.descriptor")}</p>
+      <Wordmark height={76} title={t(locale, "brand.name")} />
+      <h1>{t(locale, "brand.tagline")}</h1>
+      <p class="sub">{t(locale, "brand.descriptor")}</p>
+      <div class="cta">
+        {
+          policy.reciters && (
+            <button type="button" class="btn btn-primary btn-lg" data-play-surah="1" data-hero-play>
+              <Icon name="play" />
+              <span data-hero-play-label>{t(locale, "home.listenNow")}</span>
+            </button>
+          )
+        }
+        <a class="btn btn-lg btn-glass" href={`/${locale}/quran`}>
+          <Icon name="book" />
+          {t(locale, "home.startReading")}
+        </a>
+      </div>
       {
         policy.search && (
           <form class="hero-search" action={`/${locale}/search`} method="get" role="search">
             <label class="visually-hidden" for="hero-q">{t(locale, "nav.search")}</label>
-            <input id="hero-q" class="input" name="q" type="search" placeholder={t(locale, "search.placeholder")} />
-            <button class="btn btn-primary" type="submit">{t(locale, "search.submit")}</button>
+            <Icon name="search" />
+            <input id="hero-q" name="q" type="search" placeholder={t(locale, "search.placeholder")} />
           </form>
         )
       }
@@ -44,47 +66,80 @@ const quick = [
   </section>
 
   <div class="container">
-    <a class="card continue" href={`/${locale}/quran/1`} data-continue>
-      <strong>{t(locale, "home.continue")}</strong>
-      <span class="muted" data-continue-label>{t(locale, "home.continueEmpty")}</span>
-    </a>
-
-    <h2>{t(locale, "home.explore")}</h2>
-    <ul class="grid plain">
-      {quick.map((q) => <li><a class="card quick" href={q.href}>{q.label}</a></li>)}
+    <h2 class="section-title">{t(locale, "home.forYou")}</h2>
+    <ul class="now plain">
+      <li>
+        <a class="card now-card" href={`/${locale}/quran/1`} data-continue>
+          <span class="now-icon"><Icon name="book" /></span>
+          <span class="now-text">
+            <strong>{t(locale, "home.continue")}</strong>
+            <span class="muted" data-continue-label>{t(locale, "home.continueEmpty")}</span>
+          </span>
+          <span class="go"><Icon name="chevron" /></span>
+        </a>
+      </li>
+      {
+        policy.reciters && (
+          <li>
+            <button type="button" class="card now-card" data-play-surah="1" data-resume>
+              <span class="now-icon"><Icon name="headphones" /></span>
+              <span class="now-text">
+                <strong>{t(locale, "home.resumeListening")}</strong>
+                <span class="muted" data-resume-label>{t(locale, "home.listenEmpty")}</span>
+              </span>
+              <span class="go"><Icon name="play" /></span>
+            </button>
+          </li>
+        )
+      }
+      <li>
+        <a class="card now-card" href={`/${locale}/prayer-times`} data-next-prayer>
+          <span class="now-icon"><Icon name="clock" /></span>
+          <span class="now-text">
+            <strong data-next-title>{t(locale, "home.nextPrayer")}</strong>
+            <span class="muted" data-next-label>{t(locale, "home.setPrayer")}</span>
+          </span>
+          <span class="go"><Icon name="chevron" /></span>
+        </a>
+      </li>
     </ul>
 
-    <h2>{t(locale, "home.tools")}</h2>
-    <ul class="grid plain">
+    <h2 class="section-title">{t(locale, "home.explore")}</h2>
+    <ul class="tiles plain">
       {
-        [
-          ["/prayer-times", "🕌", "nav.prayer"],
-          ["/hadith", "📚", "nav.hadith"],
-          ["/adhkar", "📿", "nav.adhkar"],
-          ["/qibla", "🧭", "nav.qibla"],
-        ].map(([href, icon, key]) => (
+        tiles.map((tile) => (
           <li>
-            <a class="card quick" href={`/${locale}${href}`}>
-              <span aria-hidden="true">{icon}</span> {t(locale, key as Parameters<typeof t>[1])}
+            <a class="tile" href={`/${locale}${tile.href}`}>
+              <span class="tile-icon">
+                <Icon name={tile.icon} />
+              </span>
+              <span>{t(locale, tile.label)}</span>
             </a>
           </li>
         ))
       }
     </ul>
 
-    <h2>{t(locale, "home.pillars")}</h2>
+    <h2 class="section-title">{t(locale, "home.pillars")}</h2>
     <ul class="grid plain pillars">
       {
         visibleSections(taxonomy.pillars).map((p) => (
           <li>
             {p.href ? (
               <a class="card pillar" href={`/${locale}${p.href}`}>
-                <span>{locale === "ar" ? p.ar : p.en}</span>
+                <span class="pillar-name">
+                  <Icon name="sparkle" />
+                  {locale === "ar" ? p.ar : p.en}
+                </span>
                 {!PUBLIC_SITE && <span class="badge" data-status={p.status}>{t(locale, `status.${p.status}`)}</span>}
+                <span class="go"><Icon name="chevron" /></span>
               </a>
             ) : (
               <div class="card pillar">
-                <span>{locale === "ar" ? p.ar : p.en}</span>
+                <span class="pillar-name">
+                  <Icon name="sparkle" />
+                  {locale === "ar" ? p.ar : p.en}
+                </span>
                 {!PUBLIC_SITE && <span class="badge" data-status={p.status}>{t(locale, `status.${p.status}`)}</span>}
               </div>
             )}
@@ -93,78 +148,323 @@ const quick = [
       }
     </ul>
   </div>
+  <script is:inline type="application/json" id="home-data" set:html={JSON.stringify({ names, rec: defaultRecitation.id, surah: t(locale, "quran.surah"), ayah: t(locale, "quran.ayah"), inTime: t(locale, "home.inTime") })} />
 </Base>
 
 <script>
   import { KEYS, read } from "../../lib/storage";
-  function init() {
+
+  interface HomeData {
+    names: string[];
+    rec: number;
+    surah: string;
+    ayah: string;
+    inTime: string;
+  }
+  const PRAYERS: Record<string, [string, string]> = {
+    Fajr: ["الفجر", "Fajr"],
+    Dhuhr: ["الظهر", "Dhuhr"],
+    Asr: ["العصر", "Asr"],
+    Maghrib: ["المغرب", "Maghrib"],
+    Isha: ["العشاء", "Isha"],
+  };
+
+  function data(): HomeData | null {
+    try {
+      return JSON.parse(document.getElementById("home-data")?.textContent ?? "null") as HomeData | null;
+    } catch {
+      return null;
+    }
+  }
+
+  function continueReading(d: HomeData, ar: boolean) {
     const link = document.querySelector<HTMLAnchorElement>("[data-continue]");
     const label = document.querySelector<HTMLElement>("[data-continue-label]");
     const last = read<{ key: string; url: string } | null>(KEYS.lastRead, null);
     if (!link || !label || !last) return;
-    const locale = document.documentElement.lang;
-    link.href = last.url.replace(/^\/(ar|en)\//, `/${locale}/`);
-    label.textContent = last.key;
+    link.href = last.url.replace(/^\/(ar|en)\//, `/${ar ? "ar" : "en"}/`);
+    const [s, a] = last.key.split(":").map(Number);
+    const name = s ? d.names[s - 1] : undefined;
+    const n = (v: number) => v.toLocaleString(ar ? "ar-EG" : "en");
+    label.textContent = name && a ? `${d.surah} ${name} · ${d.ayah} ${n(a)}` : last.key;
+  }
+
+  function resumeListening(d: HomeData) {
+    const saved = read<{ recitationId: number; surahs: number[]; index: number } | null>(KEYS.player, null);
+    const s = saved ? saved.surahs[saved.index] : undefined;
+    if (!saved || !s) return;
+    const name = d.names[s - 1];
+    for (const el of document.querySelectorAll<HTMLElement>("[data-resume],[data-hero-play]")) {
+      el.dataset.playSurah = String(s);
+      el.dataset.playRecitation = String(saved.recitationId);
+    }
+    const label = document.querySelector<HTMLElement>("[data-resume-label]");
+    if (label && name) label.textContent = `${d.surah} ${name}`;
+    const hero = document.querySelector<HTMLElement>("[data-hero-play-label]");
+    const resume = document.querySelector<HTMLElement>("[data-resume] strong");
+    if (hero && resume && name) hero.textContent = `${resume.textContent} · ${name}`;
+  }
+
+  async function nextPrayer(d: HomeData, ar: boolean) {
+    const box = document.querySelector<HTMLElement>("[data-next-prayer]");
+    const label = box?.querySelector<HTMLElement>("[data-next-label]");
+    if (!box || !label) return;
+    let saved: { place: { lat: number; lng: number } | { city: string; country: string }; method: number } | null =
+      null;
+    try {
+      saved = JSON.parse(localStorage.getItem("kunuz:v1:prayer") ?? "null");
+    } catch {
+      saved = null;
+    }
+    if (!saved) return;
+    const today = new Date();
+    const date = `${today.getDate()}-${today.getMonth() + 1}-${today.getFullYear()}`;
+    const CACHE = "kunuz:v1:prayer-today";
+    let timings: Record<string, string> | null = null;
+    try {
+      const c = JSON.parse(localStorage.getItem(CACHE) ?? "null") as { date: string; timings: Record<string, string> } | null;
+      if (c?.date === date) timings = c.timings;
+    } catch {
+      // fetch below
+    }
+    if (!timings) {
+      const p = saved.place;
+      const q =
+        "lat" in p
+          ? `timings/${date}?latitude=${p.lat}&longitude=${p.lng}&method=${saved.method}`
+          : `timingsByCity/${date}?city=${encodeURIComponent(p.city)}&country=${encodeURIComponent(p.country)}&method=${saved.method}`;
+      try {
+        const r = (await fetch(`https://api.aladhan.com/v1/${q}`).then((x) => x.json())) as {
+          data?: { timings: Record<string, string> };
+        };
+        timings = r.data?.timings ?? null;
+        if (timings) localStorage.setItem(CACHE, JSON.stringify({ date, timings }));
+      } catch {
+        return;
+      }
+    }
+    if (!timings) return;
+    const now = today.getHours() * 60 + today.getMinutes();
+    const toMin = (v: string) => {
+      const [h, m] = v.slice(0, 5).split(":").map(Number);
+      return (h ?? 0) * 60 + (m ?? 0);
+    };
+    const order = Object.keys(PRAYERS);
+    const next = order.find((k) => timings![k] && toMin(timings![k]!) > now) ?? "Fajr";
+    const at = timings[next]?.slice(0, 5) ?? "";
+    let diff = toMin(at) - now;
+    if (diff < 0) diff += 24 * 60;
+    const h = Math.floor(diff / 60);
+    const m = diff % 60;
+    const n = (v: number) => v.toLocaleString(ar ? "ar-EG" : "en");
+    const span = ar ? `${h ? `${n(h)} س ` : ""}${n(m)} د` : `${h ? `${h}h ` : ""}${m}m`;
+    const name = PRAYERS[next]?.[ar ? 0 : 1] ?? next;
+    label.textContent = `${name} ${at} — ${d.inTime} ${span}`;
+  }
+
+  function init() {
+    const d = data();
+    if (!d) return;
+    const ar = document.documentElement.lang === "ar";
+    continueReading(d, ar);
+    resumeListening(d);
+    void nextPrayer(d, ar);
   }
   document.addEventListener("astro:page-load", init);
 </script>
 
 <style>
   .hero {
-    background: var(--color-band);
-    color: var(--color-on-band);
-    padding-block: var(--space-7);
-    margin-block-end: var(--space-6);
-    border-block-start: 1px solid color-mix(in srgb, var(--color-on-band) 15%, transparent);
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3rem, 9vw, 6rem) clamp(2.5rem, 6vw, 4rem);
+    margin-block-end: var(--space-5);
+    isolation: isolate;
+  }
+  .glow {
+    position: absolute;
+    inset: -30% -10% auto;
+    block-size: 140%;
+    z-index: -1;
+    background:
+      radial-gradient(40% 45% at 70% 30%, color-mix(in srgb, var(--color-primary) 28%, transparent), transparent 70%),
+      radial-gradient(35% 40% at 25% 20%, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 70%);
+    filter: blur(10px);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(color-mix(in srgb, var(--color-text) 10%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(70% 60% at 50% 30%, #000, transparent);
   }
   .hero-inner {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
+    gap: var(--space-3);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
     gap: var(--space-2);
+    padding: 0.35rem 0.9rem 0.35rem 0.5rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+    background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+    color: var(--color-accent);
+    font-weight: 700;
+    font-size: var(--text-sm);
   }
   .hero h1 {
-    font-size: var(--text-3xl);
-    margin: var(--space-3) 0 0;
+    font-size: clamp(2.1rem, 7vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.25;
+    margin: var(--space-2) 0 0;
+    letter-spacing: -0.01em;
+    background: linear-gradient(180deg, var(--color-text), color-mix(in srgb, var(--color-text) 70%, var(--color-primary)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-  .tagline {
-    font-family: var(--font-quran);
-    font-size: var(--text-2xl);
+  .sub {
+    color: var(--color-text-muted);
+    font-size: var(--text-md);
     margin: 0;
-    color: #d3b77a;
   }
-  .descriptor {
-    letter-spacing: 0.08em;
-    font-size: var(--text-sm);
-    opacity: 0.9;
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-block-start: var(--space-3);
   }
   .hero-search {
     display: flex;
+    align-items: center;
     gap: var(--space-2);
-    inline-size: min(100%, 36rem);
-    margin-block-start: var(--space-3);
+    inline-size: min(100%, 34rem);
+    margin-block-start: var(--space-4);
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-pill);
+    border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+    background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+    backdrop-filter: blur(12px);
+    color: var(--color-text-muted);
   }
-  .hero-search .input {
+  .hero-search :global(svg) {
+    inline-size: 1.2rem;
+    flex: none;
+  }
+  .hero-search input {
+    flex: 1;
+    min-block-size: 3rem;
+    border: 0;
+    background: transparent;
     color: var(--color-text);
+    outline: none;
   }
-  .continue {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    margin-block-end: var(--space-6);
-    border-inline-start: 4px solid var(--color-primary);
+  .section-title {
+    font-size: var(--text-lg);
+    font-weight: 800;
+    margin-block: var(--space-6) var(--space-3);
   }
   .plain {
     list-style: none;
     padding: 0;
-    margin: 0 0 var(--space-6);
+    margin: 0;
   }
-  .quick {
-    font-weight: 700;
-    min-block-size: 4.5rem;
+  .now {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+  .now-card {
     display: flex;
     align-items: center;
+    gap: var(--space-3);
+    inline-size: 100%;
+    text-align: start;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+  }
+  .now-icon,
+  .tile-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 2.9rem;
+    block-size: 2.9rem;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 30%, transparent), color-mix(in srgb, var(--color-primary) 8%, transparent));
+    color: var(--color-link);
+  }
+  .now-icon :global(svg),
+  .tile-icon :global(svg) {
+    inline-size: 1.4rem;
+    block-size: 1.4rem;
+  }
+  .now-text {
+    display: grid;
+    gap: 0.1rem;
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .now-text .muted {
+    font-size: var(--text-sm);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .go {
+    color: var(--color-text-muted);
+    flex: none;
+  }
+  .go :global(svg) {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+  :global(html[dir="ltr"]) .go :global(svg) {
+    transform: scaleX(-1);
+  }
+  .tiles {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(4, 1fr);
+  }
+  @media (max-width: 40rem) {
+    .tiles {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-2);
+    }
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-1);
+    border-radius: var(--radius-lg);
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: var(--text-sm);
+    text-align: center;
+    transition: transform var(--motion-normal) var(--easing), background var(--motion-normal);
+  }
+  .tile:hover {
+    background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+    transform: translateY(-2px);
+  }
+  .tile-icon {
+    inline-size: 3.4rem;
+    block-size: 3.4rem;
+    border-radius: 1.1rem;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
   }
   .pillar {
     display: flex;
@@ -172,9 +472,18 @@ const quick = [
     align-items: center;
     gap: var(--space-2);
     block-size: 100%;
+    font-weight: 600;
+  }
+  .pillar-name {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .pillar-name :global(svg) {
+    inline-size: 1rem;
+    color: var(--color-accent);
   }
   div.pillar {
     color: var(--color-text-muted);
-    box-shadow: none;
   }
 </style>

@@ -34,42 +34,43 @@ export interface ThemeColors {
 
 export const themes: Record<"light" | "dark", ThemeColors> = {
   light: {
-    bg: brand.ivory,
-    surface: "#FFFDF8",
-    surfaceAlt: "#EDE6D6",
-    border: "#DDD3BD",
-    text: "#1A2A25",
-    textMuted: "#56645E",
-    link: "#0E6B55",
-    primary: "#0F6E58",
+    bg: "#F4F6F4",
+    surface: "#FFFFFF",
+    surfaceAlt: "#E9EFEC",
+    border: "#D8E1DC",
+    text: "#0E1A16",
+    textMuted: "#4F5F58",
+    link: "#0B7A5E",
+    primary: "#0C7C60",
     onPrimary: "#FFFFFF",
     accent: "#8A6A22",
-    band: brand.emerald,
-    onBand: brand.ivory,
+    band: "#0A1612",
+    onBand: "#F2F6F4",
     focus: "#B07D12",
     danger: "#A8322D",
     success: "#1C6B3F",
-    quranText: "#10231E",
+    quranText: "#0B1A15",
     verseMarker: "#8A6A22",
   },
+  /** The default look (owner choice 2026-12-10): dark, modern, emerald and gold accents. */
   dark: {
-    bg: "#0B1D18",
-    surface: "#112923",
-    surfaceAlt: "#16352D",
-    border: "#25463D",
-    text: "#EEE8DB",
-    textMuted: "#A8B8B1",
-    link: "#6FD3B6",
-    primary: "#4CC3A1",
-    onPrimary: "#062019",
-    accent: brand.gold,
-    band: "#0E2621",
-    onBand: brand.ivory,
-    focus: brand.gold,
+    bg: "#070F0D",
+    surface: "#0E1A16",
+    surfaceAlt: "#14241F",
+    border: "#21352E",
+    text: "#ECF3EF",
+    textMuted: "#9BB0A7",
+    link: "#4FE0B4",
+    primary: "#2ED3A2",
+    onPrimary: "#03130D",
+    accent: "#E6C47E",
+    band: "#070F0D",
+    onBand: "#ECF3EF",
+    focus: "#E6C47E",
     danger: "#F08A84",
     success: "#7ED6A2",
-    quranText: "#F4EFE3",
-    verseMarker: brand.gold,
+    quranText: "#F6F1E4",
+    verseMarker: "#E6C47E",
   },
 };
 
@@ -102,11 +103,11 @@ export const space = {
   "8": "4rem",
 } as const;
 
-export const radius = { sm: "6px", md: "10px", lg: "16px", pill: "999px" } as const;
+export const radius = { sm: "8px", md: "14px", lg: "22px", pill: "999px" } as const;
 export const shadow = {
-  sm: "0 1px 2px rgb(0 0 0 / 0.06)",
-  md: "0 4px 16px rgb(18 63 53 / 0.10)",
-  lg: "0 12px 32px rgb(0 0 0 / 0.18)",
+  sm: "0 1px 2px rgb(0 0 0 / 0.12)",
+  md: "0 8px 24px rgb(0 0 0 / 0.18)",
+  lg: "0 20px 50px rgb(0 0 0 / 0.35)",
 } as const;
 export const breakpoints = { sm: 480, md: 768, lg: 1024, xl: 1280 } as const;
 export const layout = { contentMax: "72rem", readingMax: "48rem", touchTarget: "44px" } as const;
@@ -121,8 +122,8 @@ function colorVars(c: ThemeColors): string {
 }
 
 /**
- * Emits CSS custom properties. Light is the default; dark applies with [data-theme=dark],
- * or with the OS preference unless the person explicitly chose light.
+ * Emits CSS custom properties. Dark is the default look; light applies only when the person
+ * chooses it ([data-theme=light]).
  */
 export function tokensToCss(): string {
   const scalar = [
@@ -138,8 +139,7 @@ export function tokensToCss(): string {
     `--motion-fast:${motion.fast};--motion-normal:${motion.normal};--easing:${motion.easing};`,
   ].join("");
   return [
-    `:root{${scalar}${colorVars(themes.light)}color-scheme:light}`,
-    `:root[data-theme=dark]{${colorVars(themes.dark)}color-scheme:dark}`,
-    `@media (prefers-color-scheme:dark){:root:not([data-theme=light]){${colorVars(themes.dark)}color-scheme:dark}}`,
+    `:root{${scalar}${colorVars(themes.dark)}color-scheme:dark}`,
+    `:root[data-theme=light]{${colorVars(themes.light)}color-scheme:light}`,
   ].join("\n");
 }

@@ -22,7 +22,7 @@ A mihrab arch in gold framing a faceted gem: the arch for the place of prayer an
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Home screen and web app manifest             |
 | `brand/og-ar.png`, `brand/og-en.png`                                            | Social sharing (1200 × 630)                  |
 
-`light` files go on light backgrounds, `dark` on dark ones. Text in the logo files is converted to outlines. To change them, edit `scripts/brand/wordmarks.py` (SVG) and run `scripts/brand/render-png.mjs` (PNG). Keep `apps/website/src/components/Logo.astro` the same shape.
+`light` files go on light backgrounds, `dark` on dark ones. Text in the logo files is converted to outlines. The logo is the wordmark «كنوز المحراب» in Reem Kufi Bold (SIL Open Font License) with a small emerald spark, gold on dark (redesign 2026-12-10). To change the logo, icons or share images, run `scripts/brand/build_brand.py` and copy its outputs into `apps/website/public`; the site header uses `apps/website/src/components/Wordmark.astro`, built from the same outlines.
 
 ## Colour
 

@@ -332,8 +332,8 @@ a.card:hover {
 .tj-ghunnah {
   color: #ff7e1e;
 }
-:root[data-theme="dark"] .tj-madda_necessary,
-:root[data-theme="dark"] .tj-madda_obligatory {
+:root:not([data-theme="light"]) .tj-madda_necessary,
+:root:not([data-theme="light"]) .tj-madda_obligatory {
   color: #7d8cff;
 }
 .qc-wbw {
@@ -609,4 +609,158 @@ html[dir="rtl"] .breadcrumbs li:not(:last-child)::after {
   font-weight: 700;
   color: var(--color-link);
   margin-block-end: 0.15rem;
+}
+
+/* ===== Modern skin (2026-12-10 redesign): dark glass, emerald glow, gold accents ===== */
+body {
+  background:
+    radial-gradient(
+      60rem 36rem at 85% -12%,
+      color-mix(in srgb, var(--color-primary) 10%, transparent),
+      transparent 65%
+    ),
+    radial-gradient(
+      48rem 30rem at -12% 8%,
+      color-mix(in srgb, var(--color-accent) 6%, transparent),
+      transparent 65%
+    ),
+    var(--color-bg);
+  background-attachment: fixed;
+}
+h1 {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+h2,
+h3 {
+  font-weight: 700;
+}
+.card {
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text) 9%, transparent);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--motion-normal) var(--easing),
+    border-color var(--motion-normal),
+    box-shadow var(--motion-normal);
+}
+a.card:hover,
+button.card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--color-primary) 45%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-primary) 18%, transparent),
+    0 14px 34px color-mix(in srgb, var(--color-primary) 14%, transparent);
+}
+.btn {
+  font-weight: 600;
+  border-color: color-mix(in srgb, var(--color-text) 13%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 75%, transparent);
+  transition:
+    background var(--motion-fast),
+    border-color var(--motion-fast),
+    transform var(--motion-fast);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-primary {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    color-mix(in srgb, var(--color-primary) 72%, #9af7da)
+  );
+  border-color: transparent;
+  color: var(--color-on-primary);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+.btn-glass {
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+  border-color: color-mix(in srgb, var(--color-text) 16%, transparent);
+  backdrop-filter: blur(10px);
+}
+.btn-lg {
+  min-block-size: 3.25rem;
+  padding-inline: var(--space-5);
+  font-size: var(--text-md);
+}
+.input {
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+  border-color: color-mix(in srgb, var(--color-text) 13%, transparent);
+}
+.input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 22%, transparent);
+}
+.surah-num {
+  border: 0;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-accent) 30%, transparent),
+    color-mix(in srgb, var(--color-accent) 8%, transparent)
+  );
+  color: var(--color-accent);
+  font-weight: 700;
+  border-radius: 0.9rem;
+}
+.ayah {
+  border-block-end-color: color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+.ayah.is-reciting {
+  background: color-mix(in srgb, var(--color-primary) 9%, transparent) !important;
+  box-shadow: inset 3px 0 0 var(--color-primary);
+}
+.surah-head h1 {
+  color: var(--color-accent);
+  text-shadow: 0 0 28px color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+/* Reading tools: compact chips. */
+.toolbar {
+  gap: var(--space-2);
+  justify-content: center;
+}
+.toolbar .btn {
+  white-space: nowrap;
+  min-block-size: 2.5rem;
+  padding: 0.35rem 0.95rem;
+  font-size: var(--text-sm);
+}
+.toolbar .btn-icon {
+  inline-size: 2.5rem;
+  padding: 0;
+}
+.toolbar .btn-primary {
+  min-block-size: 3rem;
+  padding-inline: var(--space-5);
+  font-size: var(--text-md);
+}
+@media (max-width: 40rem) {
+  .toolbar > .picker,
+  .toolbar > .btn-primary {
+    flex-basis: 100%;
+  }
+}
+::selection {
+  background: color-mix(in srgb, var(--color-primary) 35%, transparent);
+}
+* {
+  scrollbar-color: color-mix(in srgb, var(--color-text) 20%, transparent) transparent;
+}
+:root[data-theme="light"] {
+  --logo-top: #c99a45;
+  --logo-mid: #a97a2a;
+  --logo-bottom: #7e5a1c;
+}
+/* The header is sticky now; the reading tools scroll with the page. */
+.toolbar {
+  position: static;
+  background: transparent;
+  border: 0;
+}
+.toolbar [role="group"] {
+  flex-wrap: wrap;
+  justify-content: center;
 }
