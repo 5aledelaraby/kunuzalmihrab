@@ -76,14 +76,51 @@ export class QuranComProvider {
   }
 }
 
-/** Remove footnote markers (<sup foot_note=…>n</sup>) and any other tags from a translation string. */
+/**
+ * Remove footnote markers (<sup foot_note=…>n</sup>) and any other tags from a translation string.
+ * A single left-to-right scan: every "<…>" is dropped, text inside <sup>…</sup> is dropped, and a
+ * stray "<" or ">" is dropped too, so nested or broken markup cannot leave a tag behind.
+ */
 export function stripTranslationMarkup(text: string): string {
-  return text
-    .replace(/<sup[^>]*>.*?<\/sup>/gs, "")
-    .replace(/<[^>]+>/g, "")
-    // Nested or broken markup such as "<<b>script>" can leave a tag behind; drop any stray brackets.
-    .replace(/[<>]/g, "")
-    .replace(/\s+([,.;:!?])/g, "$1")
-    .replace(/\s{2,}/g, " ")
-    .trim();
+  let out = "";
+  let insideSup = 0;
+  let i = 0;
+  const lastClose = text.lastIndexOf(">");
+  while (i < text.length) {
+    const ch = text[i]!;
+    if (ch === "<") {
+      const close = i < lastClose ? text.indexOf(">", i) : -1;
+      if (close < 0) {
+        i++;
+        continue;
+      }
+      const tag = text.slice(i, close + 1);
+      if (/^<sup\b/i.test(tag)) insideSup++;
+      else if (/^<\/sup\s*>$/i.test(tag) && insideSup > 0) insideSup--;
+      i = close + 1;
+      continue;
+    }
+    if (ch !== ">" && insideSup === 0) out += ch;
+    i++;
+  }
+  return tidySpaces(out);
+}
+
+/**
+ * Same result as .replace(/\s+([,.;:!?])/g, "$1").replace(/\s{2,}/g, " ").trim(), in one pass:
+ * those regexes are quadratic on long runs of spaces.
+ */
+function tidySpaces(text: string): string {
+  let out = "";
+  let run = "";
+  for (const ch of text) {
+    if (/\s/.test(ch)) {
+      run += ch;
+      continue;
+    }
+    if (run && out && !",.;:!?".includes(ch)) out += run.length > 1 ? " " : run;
+    run = "";
+    out += ch;
+  }
+  return out;
 }

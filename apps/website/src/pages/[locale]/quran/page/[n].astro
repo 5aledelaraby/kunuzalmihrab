@@ -21,7 +21,7 @@ const surahNames = [...new Set(verses.map((v) => v.surah))].map((s) => (locale =
 const description = locale === "ar" ? `الصفحة ${num(n)} من المصحف — ${surahNames.join("، ")} — الجزء ${num(first?.juz ?? 1)}.` : `Mushaf page ${n} — ${surahNames.join(", ")} — juz ${first?.juz ?? 1}.`;
 ---
 
-<Base locale={locale} title={title} description={description} path={`/quran/page/${n}`}>
+<Base locale={locale} title={title} description={description} path={`/quran/page/${n}`} noindex={!policy.quranText}>
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: title, href: `/${locale}/quran/page/${n}` }]} />
     <header class="surah-head">

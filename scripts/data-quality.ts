@@ -347,7 +347,9 @@ writeFileSync(
     ``,
     `| | Check | Severity | Detail |`,
     `| --- | --- | --- | --- |`,
-    ...checks.map((c) => `| ${icon(c)} | ${c.title} | ${c.severity} | ${c.detail.replace(/[\\|]/g, "\\$&")} |`),
+    ...checks.map(
+      (c) => `| ${icon(c)} | ${c.title} | ${c.severity} | ${c.detail.replace(/[\\|]/g, "\\$&")} |`,
+    ),
     ``,
   ].join("\n"),
 );

@@ -4,7 +4,7 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import SearchApp from "../../components/search/SearchApp";
 import Base from "../../layouts/Base.astro";
 import { surahs } from "../../lib/data";
-import { API_URL, assertLocale, localePaths } from "../../lib/site";
+import { API_URL, assertLocale, localePaths, policy } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -16,7 +16,13 @@ const surahNames = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSim
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.search"), href: `/${locale}/search` }]} />
     <h1>{t(locale, "search.title")}</h1>
-    <SearchApp client:load locale={locale} apiUrl={API_URL} labels={labels} surahNames={surahNames} />
+    {
+      policy.search ? (
+        <SearchApp client:load locale={locale} apiUrl={API_URL} labels={labels} surahNames={surahNames} />
+      ) : (
+        <p class="notice">{t(locale, "search.unavailable")}</p>
+      )
+    }
   </div>
 </Base>
 

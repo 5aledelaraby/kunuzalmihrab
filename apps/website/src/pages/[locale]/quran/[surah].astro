@@ -34,6 +34,7 @@ const next = n < 114 ? surahOf(n + 1) : null;
   title={title}
   description={description}
   path={path}
+  noindex={!policy.quranText}
   jsonLd={[surahJsonLd({ url: `${SITE_URL}/${locale}${path}`, name: `سورة ${s.nameArabic}`, alternateName: `Surah ${s.nameSimple}`, position: n, inLanguage: locale, quranUrl: `${SITE_URL}/${locale}/quran` })]}
 >
   <div class="reading">

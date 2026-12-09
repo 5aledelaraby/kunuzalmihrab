@@ -28,7 +28,7 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       HOST: staging.kunuzalmihrab.com
-      DB_NAME: kunuzalmihrab-preview
+      DB_NAME: kunuz-al-mihrab-preview
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

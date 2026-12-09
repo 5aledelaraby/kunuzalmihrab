@@ -9,7 +9,7 @@ Ordered by priority. Each item lists its definition of done.
 ## Now (unblock production)
 
 1. **Verify source licences** (owner) — record terms and attribution for the four sources; flip `license_status` with reviewer and date. _Done when_ `pnpm data:verify` reports 0 unverified sources or replacements are imported.
-2. **Cloudflare setup** (owner approval) — account, domain (kunuzalmihrab.com bought 2026-12-09; addresses in docs/operations.md), D1 `mihrab-staging`/`mihrab-production`, rate-limit binding, replace the `REPLACE_ME` database ids. _Done when_ staging deploy passes smoke tests.
+2. **Cloudflare setup** (owner approval) — account, domain (kunuzalmihrab.com bought 2026-12-09; addresses in docs/operations.md), D1 `kunuz-al-mihrab-staging`/`kunuz-al-mihrab-production`, rate-limit binding, replace the `REPLACE_ME` database ids. _Done when_ staging deploy passes smoke tests.
 3. **CI on GitHub** — private repo (owner's account), run `.github/workflows/ci.yml`. _Done when_ green on main.
 4. **CSP hashes** for the inline pre-paint script; remove `'unsafe-inline'` for scripts.
 5. **Sajdah review** — reviewer decision recorded; UI updated accordingly.

@@ -1,10 +1,10 @@
 ---
 import { t } from "@mihrab/i18n";
 import { taxonomy } from "@mihrab/content/taxonomy";
-import { websiteJsonLd } from "@mihrab/seo";
+import { organizationJsonLd, websiteJsonLd } from "@mihrab/seo";
 import Logo from "../../components/Logo.astro";
 import Base from "../../layouts/Base.astro";
-import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
+import { SITE_URL, assertLocale, localePaths, policy } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -20,7 +20,10 @@ const quick = [
   locale={locale}
   title={t(locale, "brand.tagline")}
   path=""
-  jsonLd={[websiteJsonLd({ url: `${SITE_URL}/${locale}`, name: t(locale, "brand.name"), alternateName: t(locale === "ar" ? "en" : "ar", "brand.name"), inLanguage: locale, searchUrlTemplate: `${SITE_URL}/${locale}/search?q={q}` })]}
+  jsonLd={[
+    websiteJsonLd({ url: `${SITE_URL}/${locale}`, name: t(locale, "brand.name"), alternateName: t(locale === "ar" ? "en" : "ar", "brand.name"), inLanguage: locale, ...(policy.search ? { searchUrlTemplate: `${SITE_URL}/${locale}/search?q={q}` } : {}) }),
+    organizationJsonLd({ url: SITE_URL, name: t(locale, "brand.name"), alternateName: t(locale === "ar" ? "en" : "ar", "brand.name"), logo: `${SITE_URL.replace(/\/$/, "")}/icon-512.png` }),
+  ]}
 >
   <section class="hero">
     <div class="container hero-inner">
@@ -28,11 +31,15 @@ const quick = [
       <h1>{t(locale, "brand.name")}</h1>
       <p class="tagline">{t(locale, "brand.tagline")}</p>
       <p class="descriptor">{t(locale, "brand.descriptor")}</p>
-      <form class="hero-search" action={`/${locale}/search`} method="get" role="search">
-        <label class="visually-hidden" for="hero-q">{t(locale, "nav.search")}</label>
-        <input id="hero-q" class="input" name="q" type="search" placeholder={t(locale, "search.placeholder")} />
-        <button class="btn btn-primary" type="submit">{t(locale, "search.submit")}</button>
-      </form>
+      {
+        policy.search && (
+          <form class="hero-search" action={`/${locale}/search`} method="get" role="search">
+            <label class="visually-hidden" for="hero-q">{t(locale, "nav.search")}</label>
+            <input id="hero-q" class="input" name="q" type="search" placeholder={t(locale, "search.placeholder")} />
+            <button class="btn btn-primary" type="submit">{t(locale, "search.submit")}</button>
+          </form>
+        )
+      }
     </div>
   </section>
 

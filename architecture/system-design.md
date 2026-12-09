@@ -69,11 +69,11 @@ Quran text, surah metadata and the reciter directory change only when a new impo
 
 ## Environments
 
-| Environment | Website                                          | API                                              | Licence mode                       | Indexing  |
-| ----------- | ------------------------------------------------ | ------------------------------------------------ | ---------------------------------- | --------- |
-| development | `astro dev`/`preview`                            | `wrangler dev` + local D1                        | shows `pending` with banner        | `noindex` |
-| staging     | Workers static assets (`mihrab-website-staging`) | `mihrab-api-staging` + D1 `mihrab-staging`       | shows `pending` with banner        | `noindex` |
-| production  | `mihrab-website-production`                      | `mihrab-api-production` + D1 `mihrab-production` | **verified only** (forced in code) | `index`   |
+| Environment | Website                                                   | API                                                                | Licence mode                       | Indexing  |
+| ----------- | --------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------- | --------- |
+| development | `astro dev`/`preview`                                     | `wrangler dev` + local D1                                          | shows `pending` with banner        | `noindex` |
+| staging     | Workers static assets (`kunuz-al-mihrab-website-staging`) | `kunuz-al-mihrab-api-staging` + D1 `kunuz-al-mihrab-staging`       | shows `pending` with banner        | `noindex` |
+| production  | `kunuz-al-mihrab-website-production`                      | `kunuz-al-mihrab-api-production` + D1 `kunuz-al-mihrab-production` | **verified only** (forced in code) | `index`   |
 
 Staging and production resources are not created yet: they need a Cloudflare account, the domain, and the owner's approval (rule 20).
 

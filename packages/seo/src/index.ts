@@ -7,7 +7,12 @@ export interface Alternate {
   href: string;
 }
 
-const trimSlash = (s: string) => s.replace(/\/+$/, "");
+/** Drop trailing slashes. A plain loop: the regex /\/+$/ is quadratic on long runs of "/". */
+const trimSlash = (s: string) => {
+  let end = s.length;
+  while (end > 0 && s[end - 1] === "/") end--;
+  return s.slice(0, end);
+};
 
 /** Path without locale prefix, e.g. "/quran/2" → "https://site/ar/quran/2". "" means the locale home. */
 export function localizedUrl(site: string, locale: string, path: string): string {
@@ -68,6 +73,42 @@ export function websiteJsonLd(opts: {
           },
         }
       : {}),
+  };
+}
+
+/** The publisher behind the site: schema.org Organization. */
+export function organizationJsonLd(opts: {
+  url: string;
+  name: string;
+  alternateName?: string;
+  logo: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    url: opts.url,
+    name: opts.name,
+    ...(opts.alternateName ? { alternateName: opts.alternateName } : {}),
+    logo: opts.logo,
+  };
+}
+
+/** Any page: schema.org WebPage, linked to the WebSite it belongs to. */
+export function webPageJsonLd(opts: {
+  url: string;
+  name: string;
+  description: string;
+  inLanguage: string;
+  site: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    url: opts.url,
+    name: opts.name,
+    description: opts.description,
+    inLanguage: opts.inLanguage,
+    isPartOf: { "@type": "WebSite", url: opts.site },
   };
 }
 

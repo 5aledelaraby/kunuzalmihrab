@@ -47,6 +47,10 @@ export const policy = {
   quranText: displayable(uthmani?.sourceId ?? "") && passedReview(uthmani?.id),
   translation: displayable(translationEdition?.sourceId ?? "") && passedReview(translationEdition?.id),
   reciters: displayable(recitersManifest.sources[0]?.id ?? ""),
+  /** Search covers Quran text, translation and names; offered only when that text may be shown. */
+  get search() {
+    return this.quranText || this.translation;
+  },
   /** True when the page shows anything whose licence is not verified yet. */
   includesPending:
     [...manifest.sources, ...recitersManifest.sources].some((s) => s.licenseStatus !== "verified") &&

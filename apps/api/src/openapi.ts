@@ -155,7 +155,7 @@ export function openApiDocument(version: string) {
   return {
     openapi: "3.1.0",
     info: {
-      title: "Kunuz al-Mihrab API",
+      title: "Kunuz Al Mihrab API",
       version,
       description:
         "Public read-only API. Content whose source licence is not verified returns 451 in production. Automated checks verify structure, never religious authenticity.",

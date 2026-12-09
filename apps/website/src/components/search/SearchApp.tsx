@@ -38,7 +38,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
         .then((body) => setSuggestions(SuggestResponse.parse(body).data))
         .catch((err: unknown) => {
           if (!(err instanceof DOMException && err.name === "AbortError"))
-            console.warn("[mihrab] suggestions unavailable", err);
+            console.warn("[kunuz-al-mihrab] suggestions unavailable", err);
         });
     }, 250);
     return () => {
@@ -78,7 +78,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
       setRecent(pushCapped<string>(KEYS.searches, term, (a, b) => a === b, 8));
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") return;
-      console.error("[mihrab] search failed", err);
+      console.error("[kunuz-al-mihrab] search failed", err);
       setStatus("error");
     }
   }

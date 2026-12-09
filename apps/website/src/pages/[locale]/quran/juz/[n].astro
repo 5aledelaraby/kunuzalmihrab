@@ -21,7 +21,7 @@ const startName = info ? (locale === "ar" ? surahOf(info.start.surah).nameArabic
 const description = locale === "ar" ? `الجزء ${num(n)} من القرآن الكريم — يبدأ من سورة ${startName} الآية ${num(info?.start.ayah ?? 1)}.` : `Juz ${n} of the Holy Quran — starts at Surah ${startName}, verse ${info?.start.ayah ?? 1}.`;
 ---
 
-<Base locale={locale} title={title} description={description} path={`/quran/juz/${n}`}>
+<Base locale={locale} title={title} description={description} path={`/quran/juz/${n}`} noindex={!policy.quranText}>
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: t(locale, "quran.juzs"), href: `/${locale}/quran/juz` }, { name: title, href: `/${locale}/quran/juz/${n}` }]} />
     <header class="surah-head">

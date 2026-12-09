@@ -4,7 +4,8 @@
  */
 export const ar = {
   "brand.name": "كنوز المحراب",
-  "brand.tagline": "القرآن الكريم بين يديك",
+  "brand.tagline": "كنوز العلم والهداية بين يديك",
+  "brand.description": "منصة متكاملة للقرآن الكريم وعلومه والمعرفة الإسلامية والمكتبة والبحث العلمي.",
   "brand.descriptor": "قرآن · تلاوات · إذاعة · معرفة · تدبّر",
   "nav.home": "الرئيسية",
   "nav.quran": "القرآن الكريم",
@@ -147,6 +148,7 @@ export const ar = {
   "quran.hizbQuarters": "الأحزاب والأرباع",
   "reciters.setDefault": "اجعله القارئ الافتراضي",
   "reciters.setDefaultDone": "تم اختياره قارئاً افتراضياً",
+  "search.unavailable": "يُتاح البحث بعد التحقق من ترخيص النصوص ومراجعتها.",
   "reciters.unavailable": "لا يُعرض دليل القرّاء في هذه النسخة قبل التحقق من شروط استخدام مصدره.",
   "reciters.audioNote": "تُبثّ التلاوات مباشرة من خوادم MP3Quran.net.",
   "sources.crossChecks": "التحقق المتقاطع مع مصدر مستقل",

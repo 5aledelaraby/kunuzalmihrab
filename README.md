@@ -1,8 +1,8 @@
-# MIHRAB — مِحراب
+# كنوز المحراب — Kunuz Al Mihrab
 
-**القرآن الكريم بين يديك** · QURAN · RECITATION · RADIO · KNOWLEDGE · REFLECTION
+**كنوز العلم والهداية بين يديك** · <https://kunuzalmihrab.com>
 
-An Arabic-first, multilingual Islamic knowledge platform: the Quran with verified text and provenance, a reciter directory and persistent audio player, Arabic-aware search, and the foundation for a scholarly encyclopedia. Built on Cloudflare (static site + Workers API + D1).
+A comprehensive Quranic and Islamic knowledge platform, Arabic first and multilingual: the Quran with verified text and provenance, a reciter directory and persistent audio player, Arabic-aware search, and the foundation for a scholarly encyclopedia. Built on Cloudflare (static site + Workers API + D1).
 
 > صدقة جارية على روح جدّو — اللهم ارحمه واغفر له
 
@@ -18,6 +18,8 @@ An Arabic-first, multilingual Islamic knowledge platform: the Quran with verifie
 Since Addendum V2: a unified Knowledge Core (stable ids for 7,057 entities), multi-reference provenance, religious content governance (per-type review requirements, separation of duties, human-only approval, immutable decisions), a sacred text integrity layer (versioned editions, canonical lock, database-level immutability, comparison tool), the hadith data model, a reusable ingestion pipeline (preview, named approval, rollback), a typed knowledge graph API, typo-tolerant suggestions, OpenAPI, and data quality gates. Audit: [docs/addendum-v2-audit.md](docs/addendum-v2-audit.md).
 
 What exists, what is designed, and what is blocked: [docs/status.md](docs/status.md).
+
+Brand and naming: [docs/BRAND_GUIDELINES.md](docs/BRAND_GUIDELINES.md), [docs/NAMING_CONVENTIONS.md](docs/NAMING_CONVENTIONS.md), [docs/BRAND_MIGRATION.md](docs/BRAND_MIGRATION.md). Domain and deployment: [docs/DOMAIN_CONFIGURATION.md](docs/DOMAIN_CONFIGURATION.md). Overview: [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md).
 
 ## Quick start
 
