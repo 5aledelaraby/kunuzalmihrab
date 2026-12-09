@@ -1,0 +1,122 @@
+---
+import { formatNumber, t, type Locale } from "@mihrab/i18n";
+import { divisionMarkers, groupBySurah, verseAnchor, type Ayah } from "@mihrab/quran";
+import { ayahs as allAyahs, bismillah, surah as surahOf, translation } from "../lib/data";
+import { policy } from "../lib/site";
+import Icon from "./Icon.astro";
+
+interface Props {
+  locale: Locale;
+  ayahs: Ayah[];
+  /** Show a surah heading wherever a new surah starts (page and juz views). */
+  surahHeaders?: boolean;
+}
+const { locale, ayahs, surahHeaders = false } = Astro.props;
+const first = ayahs[0];
+const previous = first ? allAyahs[allAyahs.findIndex((a) => a.key === first.key) - 1] : undefined;
+const markers = divisionMarkers(ayahs, previous);
+const groups = groupBySurah(ayahs);
+const showTranslation = policy.translation && translation !== null;
+const n = (v: number) => formatNumber(locale, v);
+const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
+---
+
+<div class="verses" data-verses>
+  {
+    groups.map((g) => {
+      const s = surahOf(g.surah);
+      const startsSurah = g.ayahs[0]?.ayah === 1;
+      return (
+        <section aria-label={`${t(locale, "quran.surah")} ${locale === "ar" ? s.nameArabic : s.nameSimple}`}>
+          {surahHeaders && startsSurah && (
+            <h2 class="surah-divider">
+              <a href={`/${locale}/quran/${s.number}`}>
+                {t(locale, "quran.surah")} {locale === "ar" ? s.nameArabic : s.nameSimple}
+              </a>
+            </h2>
+          )}
+          {startsSurah && s.bismillahPre && (
+            <p class="bismillah" lang="ar" dir="rtl">
+              {bismillah}
+            </p>
+          )}
+          {g.ayahs.map((a) => {
+            const m = markers.get(a.key);
+            const tr = showTranslation ? translation?.verses[a.key] : undefined;
+            const ref = `${s.nameArabic} ${formatNumber("ar", a.ayah)} — ${a.key}`;
+            return (
+              <>
+                {m && (m.juz !== undefined || m.hizb !== undefined || m.rub !== undefined) && a.key !== "1:1" && (
+                  <p class="marker">
+                    {m.juz !== undefined ? `${t(locale, "quran.juz")} ${n(a.juz)}` : m.hizb !== undefined ? `${t(locale, "quran.hizb")} ${n(a.hizb)}` : `${quarterLabel(a.rub)} ${t(locale, "quran.hizb")} ${n(a.hizb)}`}
+                  </p>
+                )}
+                <article class="ayah" id={verseAnchor(a)} data-verse={a.key}>
+                  <p class="ayah-text" data-script="uthmani" lang="ar" dir="rtl">
+                    <span class="t">{a.textUthmani}</span> <span class="verse-no" aria-label={`${t("ar", "quran.ayah")} ${a.ayah}`}>﴿{formatNumber("ar", a.ayah)}﴾</span>
+                  </p>
+                  <p class="ayah-text" data-script="simple" lang="ar" dir="rtl">
+                    {a.textSimple} <span class="verse-no">﴿{formatNumber("ar", a.ayah)}﴾</span>
+                  </p>
+                  {a.sajdah !== null && (
+                    <p class="sajdah" title={t(locale, "quran.sajdahNote")}>
+                      ۩ {t(locale, "quran.sajdah")} <a href={`/${locale}/sources#review`}>*</a>
+                    </p>
+                  )}
+                  {tr && (
+                    <p class="ayah-translation" lang="en" dir="ltr">
+                      {tr}
+                    </p>
+                  )}
+                  <div class="ayah-tools">
+                    <a class="btn" href={`#${verseAnchor(a)}`} aria-label={`${t(locale, "quran.ayah")} ${a.key}`}>
+                      {a.key}
+                    </a>
+                    <button
+                      type="button"
+                      class="btn"
+                      data-bookmark={a.key}
+                      aria-pressed="false"
+                      data-label-on={t(locale, "quran.bookmarked")}
+                      data-label-off={t(locale, "quran.bookmark")}
+                    >
+                      <Icon name="bookmark" />
+                      <span class="label">{t(locale, "quran.bookmark")}</span>
+                    </button>
+                    <button type="button" class="btn" data-copy-ref={ref} data-done={t(locale, "quran.copied")}>
+                      <Icon name="copy" />
+                      <span class="label">{t(locale, "quran.copy")}</span>
+                    </button>
+                  </div>
+                </article>
+              </>
+            );
+          })}
+        </section>
+      );
+    })
+  }
+</div>
+
+<style>
+  .surah-divider {
+    text-align: center;
+    font-family: var(--font-quran);
+    font-weight: 400;
+    font-size: var(--text-2xl);
+    margin-block: var(--space-6) var(--space-2);
+    padding-block: var(--space-3);
+    border-block: 2px solid var(--color-verse-marker);
+  }
+  .surah-divider a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .ayah-tools .btn :global(svg) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  .ayah-tools .btn[aria-pressed="true"] {
+    color: var(--color-link);
+  }
+</style>

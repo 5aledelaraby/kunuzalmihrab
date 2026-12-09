@@ -1,0 +1,403 @@
+/* MIHRAB global styles. Colours, type and spacing come from @mihrab/design-system tokens
+   (injected as CSS variables in the base layout). Logical properties keep RTL and LTR symmetric. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 9rem;
+}
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-arabic);
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  padding-block-end: 9rem; /* room for the player bar */
+  text-rendering: optimizeLegibility;
+}
+:lang(en) body,
+html[lang="en"] body {
+  font-family: var(--font-latin), var(--font-arabic);
+}
+img,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+a {
+  color: var(--color-link);
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+h1,
+h2,
+h3 {
+  line-height: var(--leading-tight);
+  margin: 0 0 var(--space-3);
+}
+h1 {
+  font-size: var(--text-2xl);
+}
+h2 {
+  font-size: var(--text-xl);
+}
+p {
+  margin: 0 0 var(--space-4);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--space-3);
+  inset-block-start: -4rem;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  z-index: 100;
+}
+.skip-link:focus {
+  inset-block-start: var(--space-3);
+}
+
+.container {
+  inline-size: min(100% - 2rem, var(--content-max));
+  margin-inline: auto;
+}
+.reading {
+  inline-size: min(100% - 2rem, var(--reading-max));
+  margin-inline: auto;
+}
+main {
+  padding-block: var(--space-6);
+}
+main:has(> .hero) {
+  padding-block-start: 0;
+}
+.muted {
+  color: var(--color-text-muted);
+}
+.lead {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+}
+
+/* Buttons and controls */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: var(--touch);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition:
+    background var(--motion-fast) var(--easing),
+    border-color var(--motion-fast) var(--easing);
+}
+.btn:hover {
+  border-color: var(--color-primary);
+}
+.btn-primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+.btn-icon {
+  inline-size: var(--touch);
+  padding: 0;
+}
+.btn[aria-pressed="true"] {
+  background: var(--color-surface-alt);
+  border-color: var(--color-primary);
+  color: var(--color-link);
+}
+.btn svg {
+  inline-size: 1.25em;
+  block-size: 1.25em;
+}
+.input {
+  inline-size: 100%;
+  min-block-size: var(--touch);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+/* Cards and grids */
+.grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+.card {
+  display: block;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+}
+a.card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+.badge {
+  display: inline-block;
+  font-size: var(--text-xs);
+  padding: 0.1rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.badge[data-status="live"] {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+.badge[data-status="in_progress"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Surah list item */
+.surah-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.surah-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-verse-marker);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+.surah-card .names {
+  flex: 1;
+  min-inline-size: 0;
+}
+.surah-card .ar-name {
+  font-family: var(--font-quran);
+  font-size: var(--text-xl);
+  line-height: 1.4;
+}
+.surah-card .meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* Quran reading */
+.surah-head {
+  text-align: center;
+  padding-block: var(--space-5);
+  border-block-end: 1px solid var(--color-border);
+  margin-block-end: var(--space-4);
+}
+.surah-head h1 {
+  font-family: var(--font-quran);
+  font-weight: 400;
+  font-size: var(--text-3xl);
+}
+.bismillah {
+  font-family: var(--font-quran);
+  font-size: calc(var(--text-2xl) * var(--quran-scale, 1));
+  color: var(--color-quran-text);
+  text-align: center;
+  margin-block: var(--space-4);
+}
+.ayah {
+  padding-block: var(--space-4);
+  border-block-end: 1px solid var(--color-border);
+}
+.ayah:target {
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-md);
+}
+.ayah-text {
+  font-family: var(--font-quran);
+  font-size: calc(1.85rem * var(--quran-scale, 1));
+  line-height: var(--leading-quran);
+  color: var(--color-quran-text);
+  margin: 0;
+  direction: rtl;
+  text-align: right;
+}
+.ayah-text[data-script="simple"] {
+  display: none;
+}
+html[data-script="simple"] .ayah-text[data-script="uthmani"] {
+  display: none;
+}
+html[data-script="simple"] .ayah-text[data-script="simple"] {
+  display: block;
+}
+.verse-no {
+  color: var(--color-verse-marker);
+  font-size: 0.75em;
+  white-space: nowrap;
+  margin-inline: 0.15em;
+}
+.ayah-translation {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  direction: ltr;
+  text-align: left;
+  font-family: var(--font-latin);
+}
+html[data-reader-mode="arabic"] .ayah-translation {
+  display: none;
+}
+.ayah-tools {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block-start: var(--space-2);
+}
+.ayah-tools .btn {
+  min-block-size: 2.25rem;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-xs);
+}
+.marker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  margin-block: var(--space-3) 0;
+}
+.marker::before,
+.marker::after {
+  content: "";
+  flex: 1;
+  border-block-start: 1px dashed var(--color-border);
+}
+.sajdah {
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+}
+.toolbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-block-end: 1px solid var(--color-border);
+}
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block: var(--space-6);
+}
+.notice {
+  border: 1px solid var(--color-accent);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  margin-block-end: var(--space-4);
+}
+.dev-banner {
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  text-align: center;
+  padding: var(--space-1) var(--space-4);
+}
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+.breadcrumbs li:not(:last-child)::after {
+  content: "›";
+  margin-inline-start: var(--space-2);
+  color: var(--color-text-muted);
+}
+html[dir="rtl"] .breadcrumbs li:not(:last-child)::after {
+  content: "‹";
+}
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  text-align: start;
+  padding: var(--space-2) var(--space-3);
+  border-block-end: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 600px) {
+  /* On phones the reading toolbar scrolls away instead of covering the text. */
+  .toolbar {
+    position: static;
+  }
+  html {
+    scroll-padding-top: 1rem;
+  }
+}

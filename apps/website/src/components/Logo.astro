@@ -1,0 +1,23 @@
+---
+/** MIHRAB mark: a geometric mihrab arch containing the letter م (brand direction, §9). */
+interface Props {
+  size?: number;
+  title?: string;
+}
+const { size = 40, title } = Astro.props;
+---
+
+<svg
+  class="logo"
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  role={title ? "img" : undefined}
+  aria-hidden={title ? undefined : "true"}
+  aria-label={title}
+>
+  <rect width="64" height="64" rx="14" fill="#123F35"></rect>
+  <path d="M15 56V31C15 19.5 22 11.5 32 6.5 42 11.5 49 19.5 49 31v25" fill="none" stroke="#D3B77A" stroke-width="3" stroke-linejoin="round"></path>
+  <path d="M21 56V32.5C21 24 25.5 18 32 14.2 38.5 18 43 24 43 32.5V56" fill="none" stroke="#D3B77A" stroke-width="1.6" opacity=".55"></path>
+  <text x="32" y="46" text-anchor="middle" font-family="'IBM Plex Sans Arabic','Noto Sans Arabic',sans-serif" font-size="22" font-weight="700" fill="#F6F2E9">م</text>
+</svg>

@@ -1,0 +1,882 @@
+{
+ "version": 1,
+ "pillars": [
+  {
+   "slug": "quran",
+   "ar": "القرآن الكريم",
+   "en": "The Holy Quran",
+   "status": "in_progress",
+   "href": "/quran",
+   "children": [
+    {
+     "slug": "surahs",
+     "ar": "السور والآيات",
+     "en": "Surahs and verses",
+     "status": "live",
+     "href": "/quran"
+    },
+    {
+     "slug": "juz-hizb",
+     "ar": "الأجزاء والأحزاب والأرباع",
+     "en": "Juz, Hizb and quarters",
+     "status": "live",
+     "href": "/quran/juz"
+    },
+    {
+     "slug": "translations",
+     "ar": "ترجمات معاني القرآن",
+     "en": "Translations of the meanings",
+     "status": "in_progress"
+    }
+   ]
+  },
+  {
+   "slug": "recitations",
+   "ar": "التلاوات والمكتبة الصوتية",
+   "en": "Recitations and audio library",
+   "status": "in_progress",
+   "href": "/reciters",
+   "children": [
+    {
+     "slug": "reciters",
+     "ar": "دليل القرّاء",
+     "en": "Reciter directory",
+     "status": "live",
+     "href": "/reciters"
+    },
+    {
+     "slug": "playlists",
+     "ar": "قوائم التشغيل",
+     "en": "Playlists",
+     "status": "planned"
+    },
+    {
+     "slug": "verse-audio",
+     "ar": "التلاوة بالآية",
+     "en": "Verse-by-verse audio",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "slug": "radio",
+   "ar": "إذاعات القرآن والبث المباشر",
+   "en": "Quran radio and live broadcasts",
+   "status": "planned"
+  },
+  {
+   "slug": "mushaf",
+   "ar": "المصحف وتجربة القراءة",
+   "en": "Mushaf reading experience",
+   "status": "in_progress",
+   "href": "/quran/page/1",
+   "children": [
+    {
+     "slug": "pages",
+     "ar": "القراءة بالصفحات",
+     "en": "Read by page",
+     "status": "live",
+     "href": "/quran/page/1"
+    },
+    {
+     "slug": "mushaf-images",
+     "ar": "صفحات المصحف المصوَّرة",
+     "en": "Printed mushaf pages",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "slug": "quranic-sciences",
+   "ar": "التفسير وعلوم القرآن",
+   "en": "Tafsir and Quranic sciences",
+   "status": "planned",
+   "children": [
+    {
+     "slug": "tafsir",
+     "ar": "التفسير",
+     "en": "Tafsir",
+     "status": "planned"
+    },
+    {
+     "slug": "asbab-nuzul",
+     "ar": "أسباب النزول",
+     "en": "Asbab al-Nuzul",
+     "status": "planned"
+    },
+    {
+     "slug": "makki-madani",
+     "ar": "المكي والمدني",
+     "en": "Makki and Madani",
+     "status": "planned"
+    },
+    {
+     "slug": "vocabulary",
+     "ar": "مفردات القرآن",
+     "en": "Quranic vocabulary",
+     "status": "planned"
+    },
+    {
+     "slug": "grammar",
+     "ar": "إعراب القرآن",
+     "en": "Quranic grammar",
+     "status": "planned"
+    },
+    {
+     "slug": "rhetoric",
+     "ar": "بلاغة القرآن",
+     "en": "Quranic rhetoric",
+     "status": "planned"
+    },
+    {
+     "slug": "themes",
+     "ar": "موضوعات القرآن",
+     "en": "Quranic themes",
+     "status": "planned"
+    },
+    {
+     "slug": "stories",
+     "ar": "قصص القرآن",
+     "en": "Quranic stories",
+     "status": "planned"
+    },
+    {
+     "slug": "oaths",
+     "ar": "أقسام القرآن",
+     "en": "Quranic oaths",
+     "status": "planned"
+    },
+    {
+     "slug": "parables",
+     "ar": "أمثال القرآن",
+     "en": "Quranic parables",
+     "status": "planned"
+    },
+    {
+     "slug": "naskh",
+     "ar": "الناسخ والمنسوخ",
+     "en": "Nasikh and Mansukh",
+     "status": "planned"
+    },
+    {
+     "slug": "qiraat",
+     "ar": "القراءات",
+     "en": "Qira'at",
+     "status": "planned"
+    },
+    {
+     "slug": "waqf-ibtida",
+     "ar": "الوقف والابتداء",
+     "en": "Waqf and Ibtida",
+     "status": "planned"
+    },
+    {
+     "slug": "compilation",
+     "ar": "جمع القرآن وتاريخه",
+     "en": "Compilation and history of the Quran",
+     "status": "planned"
+    },
+    {
+     "slug": "manuscripts-editions",
+     "ar": "مخطوطات المصاحف وطبعاتها",
+     "en": "Quranic manuscripts and editions",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "slug": "hadith",
+   "ar": "موسوعة الحديث الشريف",
+   "en": "Hadith encyclopedia",
+   "status": "planned",
+   "children": [
+    {
+     "slug": "collections",
+     "ar": "كتب الحديث",
+     "en": "Hadith collections",
+     "status": "planned",
+     "children": [
+      {
+       "slug": "bukhari",
+       "ar": "صحيح البخاري",
+       "en": "Sahih al-Bukhari",
+       "status": "planned"
+      },
+      {
+       "slug": "muslim",
+       "ar": "صحيح مسلم",
+       "en": "Sahih Muslim",
+       "status": "planned"
+      },
+      {
+       "slug": "abu-dawud",
+       "ar": "سنن أبي داود",
+       "en": "Sunan Abi Dawud",
+       "status": "planned"
+      },
+      {
+       "slug": "tirmidhi",
+       "ar": "جامع الترمذي",
+       "en": "Jami' al-Tirmidhi",
+       "status": "planned"
+      },
+      {
+       "slug": "nasai",
+       "ar": "سنن النسائي",
+       "en": "Sunan al-Nasa'i",
+       "status": "planned"
+      },
+      {
+       "slug": "ibn-majah",
+       "ar": "سنن ابن ماجه",
+       "en": "Sunan Ibn Majah",
+       "status": "planned"
+      },
+      {
+       "slug": "muwatta",
+       "ar": "موطأ مالك",
+       "en": "Muwatta Malik",
+       "status": "planned"
+      },
+      {
+       "slug": "musnad-ahmad",
+       "ar": "مسند أحمد",
+       "en": "Musnad Ahmad",
+       "status": "planned"
+      }
+     ]
+    },
+    {
+     "slug": "narrators",
+     "ar": "الرواة وتراجمهم",
+     "en": "Narrators and biographies",
+     "status": "planned"
+    },
+    {
+     "slug": "gradings",
+     "ar": "أحكام العلماء على الأحاديث",
+     "en": "Hadith gradings and graders",
+     "status": "planned"
+    },
+    {
+     "slug": "sharh",
+     "ar": "شروح الحديث",
+     "en": "Hadith commentaries (Sharh)",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "slug": "hadith-sciences",
+   "ar": "علوم الحديث ومصطلحه",
+   "en": "Hadith sciences and terminology",
+   "status": "planned",
+   "children": [
+    {
+     "slug": "sahih",
+     "ar": "الصحيح",
+     "en": "Sahih",
+     "status": "planned"
+    },
+    {
+     "slug": "hasan",
+     "ar": "الحسن",
+     "en": "Hasan",
+     "status": "planned"
+    },
+    {
+     "slug": "daif",
+     "ar": "الضعيف",
+     "en": "Da'if",
+     "status": "planned"
+    },
+    {
+     "slug": "mawdu",
+     "ar": "الموضوع",
+     "en": "Mawdu'",
+     "status": "planned"
+    },
+    {
+     "slug": "mutawatir",
+     "ar": "المتواتر",
+     "en": "Mutawatir",
+     "status": "planned"
+    },
+    {
+     "slug": "ahad",
+     "ar": "الآحاد",
+     "en": "Ahad",
+     "status": "planned"
+    },
+    {
+     "slug": "mursal",
+     "ar": "المرسل",
+     "en": "Mursal",
+     "status": "planned"
+    },
+    {
+     "slug": "muallaq",
+     "ar": "المعلَّق",
+     "en": "Mu'allaq",
+     "status": "planned"
+    },
+    {
+     "slug": "mudal",
+     "ar": "المعضل",
+     "en": "Mu'dal",
+     "status": "planned"
+    },
+    {
+     "slug": "mudallas",
+     "ar": "المدلَّس",
+     "en": "Mudallas",
+     "status": "planned"
+    },
+    {
+     "slug": "jarh-tadil",
+     "ar": "الجرح والتعديل",
+     "en": "Jarh wa Ta'dil",
+     "status": "planned"
+    },
+    {
+     "slug": "ilal",
+     "ar": "علل الحديث",
+     "en": "Ilal al-Hadith",
+     "status": "planned"
+    },
+    {
+     "slug": "mustalah",
+     "ar": "مصطلح الحديث",
+     "en": "Mustalah al-Hadith",
+     "status": "planned"
+    },
+    {
+     "slug": "narrator-evaluation",
+     "ar": "نقد الرواة",
+     "en": "Narrator evaluation",
+     "status": "planned"
+    },
+    {
+     "slug": "methodology",
+     "ar": "منهج المحدّثين",
+     "en": "Hadith methodology",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "slug": "sunnah",
+   "ar": "السنة النبوية وسيرة النبي ﷺ",
+   "en": "The Prophet's Sunnah and biography",
+   "status": "planned"
+  },
+  {
+   "slug": "aqeedah",
+   "ar": "العقيدة",
+   "en": "Islamic creed (Aqeedah)",
+   "status": "planned",
+   "children": [
+    {
+     "slug": "foundations",
+     "ar": "أصول الإيمان",
+     "en": "Foundations of belief",
+     "status": "planned"
+    },
+    {
+     "slug": "tawheed",
+     "ar": "التوحيد",
+     "en": "Tawheed",
+     "status": "planned"
+    },
+    {
+     "slug": "names-attributes",
+     "ar": "الأسماء والصفات",
+     "en": "Names and Attributes",
+     "status": "planned"
+    },
+    {
+     "slug": "prophethood",
+     "ar": "النبوّة",
+     "en": "Prophethood",
+     "status": "planned"
+    },
+    {
+     "slug": "revelation",
+     "ar": "الوحي",
+     "en": "Revelation",
+     "status": "planned"
+    },
+    {
+     "slug": "angels",
+     "ar": "الملائكة",
+     "en": "Angels",
+     "status": "planned"
+    },
+    {
+     "slug": "qadar",
+     "ar": "القضاء والقدر",
+     "en": "Divine decree",
+     "status": "planned"
+    },
+    {
+     "slug": "last-day",
+     "ar": "اليوم الآخر",
+     "en": "The Last Day",
+     "status": "planned"
+    },
+    {
+     "slug": "iman-branches",
+     "ar": "الإيمان وشُعَبه",
+     "en": "Faith and its branches",
+     "status": "planned"
+    },
+    {
+     "slug": "classical-discussions",
+     "ar": "المباحث العقدية عند العلماء",
+     "en": "Classical scholarly discussions",
+     "status": "planned"
+    },
+    {
+     "slug": "terminology",
+     "ar": "مصطلحات ومفاهيم",
+     "en": "Terminology and definitions",
+     "status": "planned"
+    },
+    {
+     "slug": "schools",
+     "ar": "المدارس العقدية في التاريخ",
+     "en": "Historical schools and approaches",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "slug": "fiqh",
+   "ar": "الفقه الإسلامي",
+   "en": "Fiqh and Islamic jurisprudence",
+   "status": "planned",
+   "children": [
+    {
+     "slug": "taharah",
+     "ar": "الطهارة",
+     "en": "Taharah",
+     "status": "planned"
+    },
+    {
+     "slug": "wudu",
+     "ar": "الوضوء",
+     "en": "Wudu",
+     "status": "planned"
+    },
+    {
+     "slug": "ghusl",
+     "ar": "الغُسل",
+     "en": "Ghusl",
+     "status": "planned"
+    },
+    {
+     "slug": "tayammum",
+     "ar": "التيمّم",
+     "en": "Tayammum",
+     "status": "planned"
+    },
+    {
+     "slug": "salah",
+     "ar": "الصلاة",
+     "en": "Salah",
+     "status": "planned"
+    },
+    {
+     "slug": "jumuah",
+     "ar": "صلاة الجمعة",
+     "en": "Friday prayer",
+     "status": "planned"
+    },
+    {
+     "slug": "eid",
+     "ar": "صلاة العيدين",
+     "en": "Eid prayer",
+     "status": "planned"
+    },
+    {
+     "slug": "zakah",
+     "ar": "الزكاة",
+     "en": "Zakah",
+     "status": "planned"
+    },
+    {
+     "slug": "sawm",
+     "ar": "الصيام",
+     "en": "Sawm",
+     "status": "planned"
+    },
+    {
+     "slug": "hajj",
+     "ar": "الحج",
+     "en": "Hajj",
+     "status": "planned"
+    },
+    {
+     "slug": "umrah",
+     "ar": "العمرة",
+     "en": "Umrah",
+     "status": "planned"
+    },
+    {
+     "slug": "marriage",
+     "ar": "النكاح",
+     "en": "Marriage",
+     "status": "planned"
+    },
+    {
+     "slug": "divorce",
+     "ar": "الطلاق",
+     "en": "Divorce",
+     "status": "planned"
+    },
+    {
+     "slug": "family",
+     "ar": "الأسرة",
+     "en": "Family matters",
+     "status": "planned"
+    },
+    {
+     "slug": "transactions",
+     "ar": "المعاملات المالية",
+     "en": "Financial transactions",
+     "status": "planned"
+    },
+    {
+     "slug": "trade",
+     "ar": "البيوع والتجارة",
+     "en": "Trade",
+     "status": "planned"
+    },
+    {
+     "slug": "inheritance",
+     "ar": "المواريث",
+     "en": "Inheritance",
+     "status": "planned"
+    },
+    {
+     "slug": "food-drink",
+     "ar": "الأطعمة والأشربة",
+     "en": "Food and drink",
+     "status": "planned"
+    },
+    {
+     "slug": "oaths-vows",
+     "ar": "الأيمان والنذور",
+     "en": "Oaths and vows",
+     "status": "planned"
+    },
+    {
+     "slug": "funerals",
+     "ar": "الجنائز",
+     "en": "Funeral rulings",
+     "status": "planned"
+    },
+    {
+     "slug": "travel",
+     "ar": "أحكام السفر",
+     "en": "Travel rulings",
+     "status": "planned"
+    },
+    {
+     "slug": "contemporary",
+     "ar": "النوازل والمسائل المعاصرة",
+     "en": "Contemporary questions",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "slug": "madhahib",
+   "ar": "المذاهب الفقهية الأربعة",
+   "en": "The four Sunni schools",
+   "status": "planned",
+   "children": [
+    {
+     "slug": "hanafi",
+     "ar": "المذهب الحنفي",
+     "en": "Hanafi",
+     "status": "planned"
+    },
+    {
+     "slug": "maliki",
+     "ar": "المذهب المالكي",
+     "en": "Maliki",
+     "status": "planned"
+    },
+    {
+     "slug": "shafii",
+     "ar": "المذهب الشافعي",
+     "en": "Shafi'i",
+     "status": "planned"
+    },
+    {
+     "slug": "hanbali",
+     "ar": "المذهب الحنبلي",
+     "en": "Hanbali",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "slug": "worship",
+   "ar": "العبادات والإرشاد العملي",
+   "en": "Worship and practical guidance",
+   "status": "planned"
+  },
+  {
+   "slug": "history",
+   "ar": "السيرة والتاريخ الإسلامي",
+   "en": "Seerah and Islamic history",
+   "status": "planned",
+   "children": [
+    {
+     "slug": "prophet-life",
+     "ar": "حياة النبي ﷺ",
+     "en": "Life of the Prophet ﷺ",
+     "status": "planned"
+    },
+    {
+     "slug": "timeline",
+     "ar": "الخط الزمني للسيرة",
+     "en": "Seerah timeline",
+     "status": "planned"
+    },
+    {
+     "slug": "events",
+     "ar": "الأحداث الكبرى",
+     "en": "Major events",
+     "status": "planned"
+    },
+    {
+     "slug": "battles",
+     "ar": "الغزوات والسرايا",
+     "en": "Battles and expeditions",
+     "status": "planned"
+    },
+    {
+     "slug": "hijrah",
+     "ar": "الهجرة",
+     "en": "The Hijrah",
+     "status": "planned"
+    },
+    {
+     "slug": "madinah-period",
+     "ar": "العهد المدني",
+     "en": "The Madinah period",
+     "status": "planned"
+    },
+    {
+     "slug": "prophet-family",
+     "ar": "آل بيت النبي ﷺ",
+     "en": "Family of the Prophet ﷺ",
+     "status": "planned"
+    },
+    {
+     "slug": "rashidun",
+     "ar": "الخلافة الراشدة",
+     "en": "The Rashidun Caliphate",
+     "status": "planned"
+    },
+    {
+     "slug": "umayyad",
+     "ar": "العصر الأموي",
+     "en": "The Umayyad period",
+     "status": "planned"
+    },
+    {
+     "slug": "abbasid",
+     "ar": "العصر العباسي",
+     "en": "The Abbasid period",
+     "status": "planned"
+    },
+    {
+     "slug": "scholars",
+     "ar": "العلماء وتاريخ العلوم",
+     "en": "Scholars and intellectual history",
+     "status": "planned"
+    },
+    {
+     "slug": "cities",
+     "ar": "المدن والمواضع التاريخية",
+     "en": "Cities and historical places",
+     "status": "planned"
+    },
+    {
+     "slug": "heritage",
+     "ar": "المخطوطات والتراث",
+     "en": "Manuscripts and heritage",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "slug": "companions",
+   "ar": "الصحابة والأعلام",
+   "en": "Companions and notable personalities",
+   "status": "planned"
+  },
+  {
+   "slug": "prophets",
+   "ar": "الأنبياء والرسل",
+   "en": "Prophets and messengers",
+   "status": "planned"
+  },
+  {
+   "slug": "civilization",
+   "ar": "الحضارة والتراث الإسلامي",
+   "en": "Islamic civilization and heritage",
+   "status": "planned"
+  },
+  {
+   "slug": "arabic",
+   "ar": "اللغة العربية ومفردات القرآن",
+   "en": "Arabic language and Quranic vocabulary",
+   "status": "planned"
+  },
+  {
+   "slug": "hifz",
+   "ar": "الحفظ والمراجعة",
+   "en": "Memorization and revision",
+   "status": "planned"
+  },
+  {
+   "slug": "tajweed",
+   "ar": "التجويد وتعليم القرآن",
+   "en": "Tajweed and Quran learning",
+   "status": "planned"
+  },
+  {
+   "slug": "adhkar",
+   "ar": "الأذكار والأدعية",
+   "en": "Adhkar and supplications",
+   "status": "planned",
+   "children": [
+    {
+     "slug": "morning-evening",
+     "ar": "أذكار الصباح والمساء",
+     "en": "Morning and evening",
+     "status": "planned"
+    },
+    {
+     "slug": "after-prayer",
+     "ar": "أذكار بعد الصلاة",
+     "en": "After prayer",
+     "status": "planned"
+    },
+    {
+     "slug": "sleep",
+     "ar": "أذكار النوم",
+     "en": "Before sleep",
+     "status": "planned"
+    },
+    {
+     "slug": "waking",
+     "ar": "أذكار الاستيقاظ",
+     "en": "Upon waking",
+     "status": "planned"
+    },
+    {
+     "slug": "travel",
+     "ar": "أذكار السفر",
+     "en": "Travel",
+     "status": "planned"
+    },
+    {
+     "slug": "eating",
+     "ar": "آداب وأذكار الطعام والشراب",
+     "en": "Eating and drinking",
+     "status": "planned"
+    },
+    {
+     "slug": "hardship",
+     "ar": "الكرب والهم",
+     "en": "Anxiety and hardship",
+     "status": "planned"
+    },
+    {
+     "slug": "repentance",
+     "ar": "التوبة والاستغفار",
+     "en": "Repentance",
+     "status": "planned"
+    },
+    {
+     "slug": "protection",
+     "ar": "التحصين",
+     "en": "Protection",
+     "status": "planned"
+    },
+    {
+     "slug": "daily-life",
+     "ar": "أذكار اليوم والليلة",
+     "en": "Daily life",
+     "status": "planned"
+    },
+    {
+     "slug": "prophetic",
+     "ar": "الأدعية النبوية",
+     "en": "Prophetic supplications",
+     "status": "planned"
+    },
+    {
+     "slug": "quranic",
+     "ar": "الأدعية القرآنية",
+     "en": "Quranic supplications",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "slug": "hijri-calendar",
+   "ar": "التقويم الهجري",
+   "en": "Islamic calendar and Hijri dates",
+   "status": "planned"
+  },
+  {
+   "slug": "prayer-times",
+   "ar": "مواقيت الصلاة والقبلة",
+   "en": "Prayer times and Qibla",
+   "status": "planned"
+  },
+  {
+   "slug": "questions",
+   "ar": "أسئلة ومصادر تعليمية",
+   "en": "Islamic questions and resources",
+   "status": "planned"
+  },
+  {
+   "slug": "children",
+   "ar": "تعليم الأطفال",
+   "en": "Children's Islamic learning",
+   "status": "planned"
+  },
+  {
+   "slug": "new-muslims",
+   "ar": "للمسلم الجديد",
+   "en": "New Muslim resources",
+   "status": "planned"
+  },
+  {
+   "slug": "library",
+   "ar": "الكتب والمخطوطات والمراجع",
+   "en": "Books, manuscripts and references",
+   "status": "planned"
+  },
+  {
+   "slug": "research",
+   "ar": "البحث العلمي واكتشاف المصادر",
+   "en": "Scholarly research and source discovery",
+   "status": "planned"
+  },
+  {
+   "slug": "courses",
+   "ar": "الدورات ومسارات التعلّم",
+   "en": "Courses and learning paths",
+   "status": "planned"
+  }
+ ]
+}

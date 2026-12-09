@@ -1,0 +1,109 @@
+name: Deploy private preview
+
+# Manual only: each run is the owner's decision. Deploys everything (licence-pending content
+# included) to https://staging.kunuzalmihrab.com behind Cloudflare Access. It refuses to deploy
+# unless an Access application protects that hostname, and takes the preview down if it ever
+# answers without a login.
+#
+# Repository secrets (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN   Workers Scripts: Edit, D1: Edit, Access: Apps and Policies: Read,
+#                          Account Settings: Read; zone kunuzalmihrab.com: Workers Routes: Edit, DNS: Edit
+#   CLOUDFLARE_ACCOUNT_ID
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-preview
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      HOST: staging.kunuzalmihrab.com
+      DB_NAME: kunuzalmihrab-preview
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Full check (types, lint, tests, data gates)
+        run: pnpm check
+
+      - name: Refuse to deploy unless Cloudflare Access protects the preview
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Cloudflare secrets are missing"; exit 1; }
+          curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/access/apps?per_page=100" > access.json
+          jq -e --arg h "$HOST" '
+            [.result[] | (.domain, (.self_hosted_domains // [])[], ((.destinations // [])[] | .uri?))
+             | select(. != null) | select(. == $h or startswith($h + "/"))] | length > 0' access.json > /dev/null \
+            || { echo "::error::No Cloudflare Access application protects $HOST. Create it first (docs/operations.md)."; exit 1; }
+          echo "Access application found for $HOST"
+
+      - name: Build the website (staging build, noindex)
+        run: |
+          pnpm db:seed:generate
+          pnpm --filter @mihrab/website build
+        env:
+          MIHRAB_ENV: staging
+          SITE_URL: https://staging.kunuzalmihrab.com
+          PUBLIC_API_URL: https://staging.kunuzalmihrab.com
+
+      - name: Database (create once, migrate, seed only when empty)
+        working-directory: apps/api
+        run: |
+          find_id() { pnpm exec wrangler d1 list --json | jq -r --arg n "$DB_NAME" '.[] | select(.name == $n) | .uuid'; }
+          id=$(find_id)
+          if [ -z "$id" ]; then pnpm exec wrangler d1 create "$DB_NAME"; id=$(find_id); fi
+          test -n "$id" || { echo "::error::could not find or create $DB_NAME"; exit 1; }
+          sed -i "s/00000000-0000-0000-0000-00000000beef/$id/" wrangler.preview.jsonc
+          pnpm exec wrangler d1 migrations apply DB --remote --config wrangler.preview.jsonc
+          n=$(pnpm exec wrangler d1 execute DB --remote --config wrangler.preview.jsonc --json \
+                --command "SELECT COUNT(*) AS n FROM ayahs" | jq -r '.[0].results[0].n')
+          if [ "$n" = "0" ]; then
+            for f in ../../packages/database/seed/*.sql; do
+              pnpm exec wrangler d1 execute DB --remote --config wrangler.preview.jsonc --file "$f"
+            done
+          fi
+          q() { pnpm exec wrangler d1 execute DB --remote --config wrangler.preview.jsonc --json --command "$1" | jq -r '.[0].results[0].n'; }
+          editions=$(q "SELECT COUNT(*) AS n FROM quran_editions WHERE status = 'active'")
+          reciters=$(q "SELECT COUNT(*) AS n FROM reciters")
+          if [ "$editions" != "3" ] || [ "$reciters" = "0" ]; then
+            echo "::error::the preview database is incomplete (active editions: $editions, reciters: $reciters)."
+            echo "::error::A seed may have stopped at the D1 free-plan daily write limit. Delete $DB_NAME in Cloudflare and rerun, or upgrade the plan."
+            exit 1
+          fi
+          echo "database complete: $editions active editions, $reciters reciters"
+
+      - name: Deploy
+        working-directory: apps/api
+        run: pnpm exec wrangler deploy --config wrangler.preview.jsonc
+
+      - name: The preview must not be public
+        working-directory: apps/api
+        run: |
+          verdict=unknown
+          for i in $(seq 1 18); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://$HOST/ar" || true)
+            case "$code" in
+              302|401|403) verdict=protected; break ;;
+              200) verdict=public; break ;;
+              *) sleep 10 ;;  # certificate or route still provisioning
+            esac
+          done
+          if [ "$verdict" = protected ]; then echo "protected: https://$HOST asks for a login ($code)"; exit 0; fi
+          echo "::error::https://$HOST is $verdict (last answer $code); taking the preview down"
+          pnpm exec wrangler delete --config wrangler.preview.jsonc --force || true
+          exit 1

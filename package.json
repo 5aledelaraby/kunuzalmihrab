@@ -1,0 +1,53 @@
+{
+  "name": "mihrab",
+  "private": true,
+  "description": "MIHRAB — مِحراب: Quran, recitation, radio, knowledge and reflection platform",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck && tsc -p tsconfig.json",
+    "test": "turbo run test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "data:import": "tsx scripts/import-data.ts",
+    "data:verify": "tsx scripts/verify-data.ts && tsx scripts/data-lock.ts && tsx scripts/data-quality.ts",
+    "db:seed:generate": "tsx scripts/generate-seed.ts",
+    "test:e2e": "pnpm --filter @mihrab/website test:e2e",
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm data:verify",
+    "docs:taxonomy": "tsx scripts/taxonomy-doc.ts",
+    "data:lock": "tsx scripts/data-lock.ts",
+    "data:quality": "tsx scripts/data-quality.ts",
+    "quran:compare": "tsx scripts/compare-quran.ts",
+    "review:entities": "tsx scripts/review/entity-report.ts",
+    "db:verify": "tsx scripts/verify-db.ts",
+    "data:register": "tsx scripts/licence-register.ts",
+    "review:tanzil": "tsx scripts/review/compare-tanzil.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "latest",
+    "@mihrab/audio": "workspace:*",
+    "@mihrab/content": "workspace:*",
+    "@mihrab/database": "workspace:*",
+    "@mihrab/editorial": "workspace:*",
+    "@mihrab/hadith": "workspace:*",
+    "@mihrab/ingestion": "workspace:*",
+    "@mihrab/knowledge-core": "workspace:*",
+    "@mihrab/quran": "workspace:*",
+    "@mihrab/search": "workspace:*",
+    "@mihrab/sources": "workspace:*",
+    "@types/node": "^22",
+    "eslint": "latest",
+    "prettier": "latest",
+    "tsx": "latest",
+    "turbo": "latest",
+    "typescript": "^5.9",
+    "typescript-eslint": "latest",
+    "vitest": "latest",
+    "zod": "latest"
+  }
+}

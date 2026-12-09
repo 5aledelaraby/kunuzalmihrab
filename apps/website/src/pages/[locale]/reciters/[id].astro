@@ -1,0 +1,169 @@
+---
+import { LOCALES, formatNumber, t } from "@mihrab/i18n";
+import { personJsonLd } from "@mihrab/seo";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Icon from "../../../components/Icon.astro";
+import Base from "../../../layouts/Base.astro";
+import { reciterById, reciters, riwayahById, surah as surahOf } from "../../../lib/data";
+import { SITE_URL, assertLocale, policy } from "../../../lib/site";
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale) => reciters.map((r) => ({ params: { locale, id: String(r.id) } })));
+}
+
+const locale = assertLocale(Astro.params.locale);
+const r = reciterById.get(Number(Astro.params.id));
+if (!r) throw new Error(`unknown reciter ${Astro.params.id}`);
+const name = locale === "ar" ? r.nameAr : (r.nameEn ?? r.nameAr);
+const num = (v: number) => formatNumber(locale, v);
+const path = `/reciters/${r.id}`;
+const riwayahName = (id: number) => {
+  const w = riwayahById.get(id);
+  return locale === "ar" ? (w?.nameAr ?? "") : (w?.nameEn ?? w?.nameAr ?? "");
+};
+const total = r.recitations.reduce((n, m) => n + m.surahs.length, 0);
+const description =
+  locale === "ar"
+    ? `استمع إلى تلاوات القارئ ${r.nameAr}: ${r.recitations.map((m) => m.nameAr).join("، ")}.`
+    : `Listen to recitations by ${name}: ${r.recitations.map((m) => m.nameEn ?? m.nameAr).join(", ")}.`;
+---
+
+<Base locale={locale} title={name} description={description} path={path} noindex={!policy.reciters} jsonLd={[personJsonLd({ url: `${SITE_URL}/${locale}${path}`, name: r.nameAr, alternateName: r.nameEn, jobTitle: locale === "ar" ? "قارئ القرآن الكريم" : "Quran reciter" })]}>
+  <div class="container">
+    <Breadcrumbs locale={locale} items={[{ name: t(locale, "reciters.title"), href: `/${locale}/reciters` }, { name, href: `/${locale}${path}` }]} />
+    {
+      !policy.reciters ? (
+        <p class="notice">{t(locale, "reciters.unavailable")}</p>
+      ) : (
+        <>
+          <header class="head">
+            <div>
+              <h1 lang={locale === "ar" ? "ar" : "en"}>{name}</h1>
+              {locale === "en" && <p class="lead" lang="ar">{r.nameAr}</p>}
+              <p class="muted">{t(locale, "reciters.noBio")}</p>
+            </div>
+            <button type="button" class="btn" data-fav-reciter={r.id} aria-pressed="false" data-label-on={t(locale, "reciters.unfavorite")} data-label-off={t(locale, "reciters.favorite")}>
+              <Icon name="heart" />
+              <span class="label">{t(locale, "reciters.favorite")}</span>
+            </button>
+          </header>
+          <p class="muted">
+            {num(r.recitations.length)} · {num(total)} {t(locale, "reciters.surahsAvailable")} · {t(locale, "reciters.audioNote")}
+          </p>
+          <h2>{t(locale, "reciters.recitations")}</h2>
+          {r.recitations.map((m) => (
+            <section class="card rec">
+              <div class="rec-head">
+                <div>
+                  <h3>{locale === "ar" ? m.nameAr : (m.nameEn ?? m.nameAr)}</h3>
+                  <span class="badge">{t(locale, "reciters.riwayah")}: {riwayahName(m.riwayahId)}</span>{" "}
+                  <span class="badge">{num(m.surahs.length)} {t(locale, "reciters.surahsAvailable")}</span>
+                </div>
+                <div class="rec-actions">
+                  <button type="button" class="btn btn-primary" data-play-recitation={m.id}>
+                    <Icon name="play" />
+                    {t(locale, "reciters.playAll")}
+                  </button>
+                  <button type="button" class="btn" data-set-recitation={m.id} data-done-label={t(locale, "reciters.setDefaultDone")}>
+                    {t(locale, "reciters.setDefault")}
+                  </button>
+                </div>
+              </div>
+              <details>
+                <summary>{t(locale, "reciters.surahsAvailable")}</summary>
+                <ul class="surahs">
+                  {m.surahs.map((n) => (
+                    <li>
+                      <button type="button" class="btn" data-play-recitation={m.id} data-play-surah={n}>
+                        <span class="sn">{num(n)}</span> {locale === "ar" ? surahOf(n).nameArabic : surahOf(n).nameSimple}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </section>
+          ))}
+        </>
+      )
+    }
+  </div>
+</Base>
+
+<script>
+  import { KEYS, read, write } from "../../../lib/storage";
+  function sync() {
+    const favs = new Set(read<number[]>(KEYS.favReciters, []));
+    document.querySelectorAll<HTMLButtonElement>("[data-fav-reciter]").forEach((b) => {
+      const id = Number(b.dataset.favReciter);
+      const on = favs.has(id);
+      b.setAttribute("aria-pressed", String(on));
+      const label = b.querySelector(".label");
+      if (label) label.textContent = (on ? b.dataset.labelOn : b.dataset.labelOff) ?? "";
+      b.onclick = () => {
+        const cur = new Set(read<number[]>(KEYS.favReciters, []));
+        if (cur.has(id)) cur.delete(id);
+        else cur.add(id);
+        write(KEYS.favReciters, [...cur]);
+        sync();
+      };
+    });
+  }
+  document.addEventListener("astro:page-load", sync);
+</script>
+
+<style>
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+  .rec {
+    margin-block-end: var(--space-4);
+  }
+  .rec-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .rec h3 {
+    font-size: var(--text-lg);
+  }
+  .rec-actions {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+  details {
+    margin-block-start: var(--space-3);
+  }
+  summary {
+    cursor: pointer;
+    min-block-size: var(--touch);
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+  }
+  .surahs {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-2) 0 0;
+    display: grid;
+    gap: var(--space-2);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  }
+  .surahs .btn {
+    inline-size: 100%;
+    justify-content: flex-start;
+    border-radius: var(--radius-md);
+    font-weight: 400;
+  }
+  .sn {
+    color: var(--color-accent);
+    font-weight: 700;
+    min-inline-size: 2ch;
+  }
+</style>

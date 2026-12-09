@@ -1,0 +1,36 @@
+{
+  "dataset": "reciters",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T05:45:45.664Z",
+  "sources": [
+    {
+      "id": "mp3quran-api-v3",
+      "kind": "api",
+      "title": "MP3Quran API v3 — reciters, recitations, riwayat",
+      "titleAr": "واجهة MP3Quran البرمجية — القرّاء والمصاحف والروايات",
+      "url": "https://www.mp3quran.net/api/v3",
+      "docsUrl": "https://mp3quran.net/api",
+      "retrievedAt": "2026-12-09T05:45:45.664Z",
+      "licenseStatus": "pending",
+      "licenseNote": "Audio is streamed from MP3Quran's own servers (linked, not copied or rebroadcast). Confirm permission and attribution terms for linking and for showing the directory."
+    }
+  ],
+  "warnings": [],
+  "files": [
+    {
+      "path": "reciters.json",
+      "sha256": "510e3425de703242b9eb4ab47e1344fa519c63884765855a14e08113d4abb2c4",
+      "records": 244
+    },
+    {
+      "path": "riwayat.json",
+      "sha256": "c4ab30cbac2963bff9760633ccd59ce5820346e26162be03f7ec2485752dc50f",
+      "records": 20
+    },
+    {
+      "path": "moshaf-types.json",
+      "sha256": "7d8fdb97e5d6c457b46c34cf37f0859cb48faf59fb8f185b77151e9408836b48",
+      "records": 25
+    }
+  ]
+}

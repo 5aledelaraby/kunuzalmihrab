@@ -1,0 +1,88 @@
+---
+import { formatNumber, t } from "@mihrab/i18n";
+import { normalizeArabic } from "@mihrab/search";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Base from "../../../layouts/Base.astro";
+import { surahs } from "../../../lib/data";
+import { assertLocale, localePaths } from "../../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const num = (v: number) => formatNumber(locale, v);
+---
+
+<Base locale={locale} title={t(locale, "nav.quran")} path="/quran" description={locale === "ar" ? "فهرس سور القرآن الكريم الـ١١٤ مع عدد الآيات ومكان النزول، والقراءة بالأجزاء والصفحات." : "Index of the 114 surahs of the Holy Quran with verse counts and place of revelation; read by juz or by page."}>
+  <div class="container">
+    <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }]} />
+    <h1>{t(locale, "nav.quran")}</h1>
+    <nav class="tabs" aria-label={t(locale, "nav.quran")}>
+      <a class="btn" aria-current="page" href={`/${locale}/quran`}>{t(locale, "quran.surahs")}</a>
+      <a class="btn" href={`/${locale}/quran/juz`}>{t(locale, "quran.juzs")}</a>
+      <a class="btn" href={`/${locale}/quran/page/1`}>{t(locale, "quran.pages")}</a>
+    </nav>
+    <label class="visually-hidden" for="surah-filter">{t(locale, "quran.filter")}</label>
+    <input id="surah-filter" class="input filter" type="search" placeholder={t(locale, "quran.filter")} autocomplete="off" />
+    <ul class="grid list" id="surah-list">
+      {
+        surahs.map((s) => (
+          <li data-search={`${s.number} ${normalizeArabic(s.nameArabic)} ${s.nameSimple.toLowerCase()} ${s.nameComplex.toLowerCase()}`}>
+            <a class="card surah-card" href={`/${locale}/quran/${s.number}`}>
+              <span class="surah-num">{num(s.number)}</span>
+              <span class="names">
+                <span class="ar-name" lang="ar">{s.nameArabic}</span>
+                <span class="meta">
+                  {locale === "en" ? `${s.nameSimple} · ` : ""}
+                  {s.revelationPlace === "makkah" ? t(locale, "quran.makkah") : t(locale, "quran.madinah")} · {num(s.versesCount)} {t(locale, "quran.ayahs")}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="muted" id="no-match" hidden>{t(locale, "quran.noMatch")}</p>
+  </div>
+</Base>
+
+<script>
+  import { normalizeArabic } from "@mihrab/search";
+  function init() {
+    const input = document.querySelector<HTMLInputElement>("#surah-filter");
+    const items = [...document.querySelectorAll<HTMLLIElement>("#surah-list > li")];
+    const empty = document.querySelector<HTMLElement>("#no-match");
+    if (!input || !empty) return;
+    input.oninput = () => {
+      const q = normalizeArabic(input.value);
+      let shown = 0;
+      for (const li of items) {
+        const hit = !q || (li.dataset.search ?? "").includes(q) || li.dataset.search?.split(" ")[0] === q;
+        li.hidden = !hit;
+        if (hit) shown++;
+      }
+      empty.hidden = shown > 0;
+    };
+  }
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .tabs {
+    display: flex;
+    gap: var(--space-2);
+    margin-block-end: var(--space-4);
+    flex-wrap: wrap;
+  }
+  .tabs [aria-current="page"] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    border-color: var(--color-primary);
+  }
+  .filter {
+    margin-block-end: var(--space-4);
+  }
+  .list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+</style>

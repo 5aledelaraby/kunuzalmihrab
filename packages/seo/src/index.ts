@@ -1,0 +1,161 @@
+/**
+ * SEO helpers: canonical URLs, hreflang alternates, structured data and sitemaps.
+ * Pure functions so the website (static) and API (dynamic) share one implementation.
+ */
+export interface Alternate {
+  hreflang: string;
+  href: string;
+}
+
+const trimSlash = (s: string) => s.replace(/\/+$/, "");
+
+/** Path without locale prefix, e.g. "/quran/2" → "https://site/ar/quran/2". "" means the locale home. */
+export function localizedUrl(site: string, locale: string, path: string): string {
+  const p = path === "" || path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
+  return `${trimSlash(site)}/${locale}${p}`;
+}
+
+export function alternates(
+  site: string,
+  locales: readonly string[],
+  path: string,
+  xDefault: string,
+): Alternate[] {
+  return [
+    ...locales.map((l) => ({ hreflang: l, href: localizedUrl(site, l, path) })),
+    { hreflang: "x-default", href: localizedUrl(site, xDefault, path) },
+  ];
+}
+
+export interface Crumb {
+  name: string;
+  url: string;
+}
+
+export function breadcrumbJsonLd(items: Crumb[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: c.url,
+    })),
+  };
+}
+
+export function websiteJsonLd(opts: {
+  url: string;
+  name: string;
+  alternateName?: string;
+  inLanguage: string;
+  searchUrlTemplate?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    url: opts.url,
+    name: opts.name,
+    ...(opts.alternateName ? { alternateName: opts.alternateName } : {}),
+    inLanguage: opts.inLanguage,
+    ...(opts.searchUrlTemplate
+      ? {
+          potentialAction: {
+            "@type": "SearchAction",
+            target: opts.searchUrlTemplate,
+            "query-input": "required name=q",
+          },
+        }
+      : {}),
+  };
+}
+
+/** A surah page: schema.org Chapter of the Quran (a Book). */
+export function surahJsonLd(opts: {
+  url: string;
+  name: string;
+  alternateName: string;
+  position: number;
+  inLanguage: string;
+  quranUrl: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Chapter",
+    url: opts.url,
+    name: opts.name,
+    alternateName: opts.alternateName,
+    position: opts.position,
+    inLanguage: opts.inLanguage,
+    isPartOf: { "@type": "Book", name: "القرآن الكريم", alternateName: "The Holy Quran", url: opts.quranUrl },
+  };
+}
+
+export function personJsonLd(opts: {
+  url: string;
+  name: string;
+  alternateName?: string | null;
+  jobTitle: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    url: opts.url,
+    name: opts.name,
+    ...(opts.alternateName ? { alternateName: opts.alternateName } : {}),
+    jobTitle: opts.jobTitle,
+  };
+}
+
+/** Serialize JSON-LD safely for a <script> tag (prevents "</script>" breaking out). */
+export function jsonLdScript(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+}
+
+const xmlEscape = (s: string) =>
+  s.replace(
+    /[<>&'"]/g,
+    (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" })[c] as string,
+  );
+
+export interface SitemapUrl {
+  loc: string;
+  lastmod?: string;
+  alternates?: Alternate[];
+}
+
+export const SITEMAP_MAX_URLS = 50_000;
+
+export function sitemapXml(urls: SitemapUrl[]): string {
+  if (urls.length > SITEMAP_MAX_URLS)
+    throw new RangeError(`A sitemap may hold at most ${SITEMAP_MAX_URLS} URLs; split it.`);
+  const body = urls
+    .map((u) => {
+      const alts = (u.alternates ?? [])
+        .map(
+          (a) =>
+            `<xhtml:link rel="alternate" hreflang="${xmlEscape(a.hreflang)}" href="${xmlEscape(a.href)}"/>`,
+        )
+        .join("");
+      return `<url><loc>${xmlEscape(u.loc)}</loc>${u.lastmod ? `<lastmod>${xmlEscape(u.lastmod)}</lastmod>` : ""}${alts}</url>`;
+    })
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`;
+}
+
+export function sitemapIndexXml(sitemaps: { loc: string; lastmod?: string }[]): string {
+  const body = sitemaps
+    .map(
+      (s) =>
+        `<sitemap><loc>${xmlEscape(s.loc)}</loc>${s.lastmod ? `<lastmod>${xmlEscape(s.lastmod)}</lastmod>` : ""}</sitemap>`,
+    )
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</sitemapindex>\n`;
+}
+
+export function robotsTxt(site: string, opts: { allowIndexing: boolean; sitemap: string }): string {
+  return opts.allowIndexing
+    ? `User-agent: *\nAllow: /\n\nSitemap: ${trimSlash(site)}${opts.sitemap}\n`
+    : `User-agent: *\nDisallow: /\n`;
+}

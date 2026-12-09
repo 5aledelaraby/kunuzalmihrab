@@ -1,0 +1,17 @@
+{
+  "name": "@mihrab/knowledge-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unified knowledge core: entity identity, kinds and module ownership, references, typed relationships and graph traversal",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "latest"
+  }
+}

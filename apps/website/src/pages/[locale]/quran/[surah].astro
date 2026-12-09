@@ -1,0 +1,55 @@
+---
+import { LOCALES, formatNumber, t } from "@mihrab/i18n";
+import { surahJsonLd } from "@mihrab/seo";
+import AyahList from "../../../components/AyahList.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import ReaderToolbar from "../../../components/ReaderToolbar.astro";
+import Base from "../../../layouts/Base.astro";
+import { ayahsOfSurah, surah as surahOf, surahs } from "../../../lib/data";
+import { SITE_URL, assertLocale, policy } from "../../../lib/site";
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale) => surahs.map((s) => ({ params: { locale, surah: String(s.number) } })));
+}
+
+const locale = assertLocale(Astro.params.locale);
+const n = Number(Astro.params.surah);
+const s = surahOf(n);
+const name = locale === "ar" ? s.nameArabic : s.nameSimple;
+const ayahs = ayahsOfSurah(n);
+const num = (v: number) => formatNumber(locale, v);
+const place = s.revelationPlace === "makkah" ? t(locale, "quran.makkah") : t(locale, "quran.madinah");
+const title = `${t(locale, "quran.surah")} ${name}`;
+const description =
+  locale === "ar"
+    ? `سورة ${s.nameArabic} — ${place}، ${num(s.versesCount)} آية، الصفحات ${num(s.pages[0])}–${num(s.pages[1])}. اقرأ واستمع بالرسم العثماني.`
+    : `Surah ${s.nameSimple} (${s.nameArabic}) — ${place}, ${s.versesCount} verses, pages ${s.pages[0]}–${s.pages[1]}. Read in Uthmani script with English translation, and listen.`;
+const path = `/quran/${n}`;
+const prev = n > 1 ? surahOf(n - 1) : null;
+const next = n < 114 ? surahOf(n + 1) : null;
+---
+
+<Base
+  locale={locale}
+  title={title}
+  description={description}
+  path={path}
+  jsonLd={[surahJsonLd({ url: `${SITE_URL}/${locale}${path}`, name: `سورة ${s.nameArabic}`, alternateName: `Surah ${s.nameSimple}`, position: n, inLanguage: locale, quranUrl: `${SITE_URL}/${locale}/quran` })]}
+>
+  <div class="reading">
+    <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: title, href: `/${locale}${path}` }]} />
+    <header class="surah-head">
+      <h1 lang="ar">سورة {s.nameArabic}</h1>
+      {locale !== "ar" && <p class="lead">Surah {s.nameComplex}</p>}
+      <p class="muted">
+        {place} · {num(s.versesCount)} {t(locale, "quran.ayahs")} · {t(locale, "quran.pages")} {num(s.pages[0])}–{num(s.pages[1])} · {t(locale, "quran.revelationOrder")} {num(s.revelationOrder)}
+      </p>
+    </header>
+    <ReaderToolbar locale={locale} playSurah={n} />
+    {policy.quranText ? <AyahList locale={locale} ayahs={ayahs} /> : <p class="notice">{t(locale, "quran.unavailable")}</p>}
+    <nav class="pager" aria-label={t(locale, "quran.surahs")}>
+      {prev ? <a class="btn" rel="prev" href={`/${locale}/quran/${prev.number}`}>{t(locale, "quran.prevSurah")}: {locale === "ar" ? prev.nameArabic : prev.nameSimple}</a> : <span />}
+      {next ? <a class="btn" rel="next" href={`/${locale}/quran/${next.number}`}>{t(locale, "quran.nextSurah")}: {locale === "ar" ? next.nameArabic : next.nameSimple}</a> : <span />}
+    </nav>
+  </div>
+</Base>

@@ -1,0 +1,38 @@
+---
+import { LOCALES, formatNumber, t } from "@mihrab/i18n";
+import AyahList from "../../../../components/AyahList.astro";
+import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import ReaderToolbar from "../../../../components/ReaderToolbar.astro";
+import Base from "../../../../layouts/Base.astro";
+import { ayahs as all, juzIndex, surah as surahOf } from "../../../../lib/data";
+import { assertLocale, policy } from "../../../../lib/site";
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale) => juzIndex.map((j) => ({ params: { locale, n: String(j.number) } })));
+}
+
+const locale = assertLocale(Astro.params.locale);
+const n = Number(Astro.params.n);
+const verses = all.filter((a) => a.juz === n);
+const info = juzIndex[n - 1];
+const num = (v: number) => formatNumber(locale, v);
+const title = `${t(locale, "quran.juz")} ${num(n)}`;
+const startName = info ? (locale === "ar" ? surahOf(info.start.surah).nameArabic : surahOf(info.start.surah).nameSimple) : "";
+const description = locale === "ar" ? `الجزء ${num(n)} من القرآن الكريم — يبدأ من سورة ${startName} الآية ${num(info?.start.ayah ?? 1)}.` : `Juz ${n} of the Holy Quran — starts at Surah ${startName}, verse ${info?.start.ayah ?? 1}.`;
+---
+
+<Base locale={locale} title={title} description={description} path={`/quran/juz/${n}`}>
+  <div class="reading">
+    <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: t(locale, "quran.juzs"), href: `/${locale}/quran/juz` }, { name: title, href: `/${locale}/quran/juz/${n}` }]} />
+    <header class="surah-head">
+      <h1>{title}</h1>
+      <p class="muted">{t(locale, "quran.startsAt")} {startName} {num(info?.start.ayah ?? 1)} · {num(info?.verseCount ?? 0)} {t(locale, "quran.ayahs")}</p>
+    </header>
+    <ReaderToolbar locale={locale} />
+    {policy.quranText ? <AyahList locale={locale} ayahs={verses} surahHeaders /> : <p class="notice">{t(locale, "quran.unavailable")}</p>}
+    <nav class="pager" aria-label={t(locale, "quran.juzs")}>
+      {n > 1 ? <a class="btn" rel="prev" href={`/${locale}/quran/juz/${n - 1}`}>{t(locale, "quran.prevJuz")}</a> : <span />}
+      {n < 30 ? <a class="btn" rel="next" href={`/${locale}/quran/juz/${n + 1}`}>{t(locale, "quran.nextJuz")}</a> : <span />}
+    </nav>
+  </div>
+</Base>

@@ -1,0 +1,15 @@
+{
+  "name": "@mihrab/editorial",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Religious content governance: states, transitions, per-type review requirements, separation of duties, publish gate",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {}
+}

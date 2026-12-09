@@ -1,0 +1,102 @@
+---
+import { formatNumber, t } from "@mihrab/i18n";
+import { verseAnchor } from "@mihrab/quran";
+import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import Base from "../../../../layouts/Base.astro";
+import { ayahByKey, juzIndex, openingWords, rubIndex, surah as surahOf } from "../../../../lib/data";
+import { assertLocale, localePaths, policy } from "../../../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const num = (v: number) => formatNumber(locale, v);
+const name = (s: number) => (locale === "ar" ? surahOf(s).nameArabic : surahOf(s).nameSimple);
+const link = (ref: { surah: number; ayah: number }) => `/${locale}/quran/${ref.surah}#${verseAnchor(ref)}`;
+const quarter = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
+---
+
+<Base locale={locale} title={t(locale, "quran.juzs")} path="/quran/juz" description={locale === "ar" ? "فهرس أجزاء القرآن الثلاثين وأحزابه الستين وأرباعه، مع موضع بداية كل منها." : "Index of the 30 juz, 60 hizb and their quarters, with where each begins."}>
+  <div class="container">
+    <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: t(locale, "quran.juzs"), href: `/${locale}/quran/juz` }]} />
+    <h1>{t(locale, "quran.juzs")}</h1>
+    <ol class="grid juz-list">
+      {
+        juzIndex.map((j) => (
+          <li>
+            <a class="card" href={`/${locale}/quran/juz/${j.number}`}>
+              <strong>{t(locale, "quran.juz")} {num(j.number)}</strong>
+              <span class="muted d">
+                {t(locale, "quran.startsAt")} {name(j.start.surah)} {num(j.start.ayah)}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h2>{t(locale, "quran.hizbQuarters")}</h2>
+    {
+      juzIndex.map((j) => (
+        <details class="card hizb">
+          <summary>
+            {t(locale, "quran.juz")} {num(j.number)}
+          </summary>
+          <ul>
+            {rubIndex
+              .filter((r) => ayahByKey.get(`${r.start.surah}:${r.start.ayah}`)?.juz === j.number)
+              .map((r) => (
+                <li>
+                  <a href={link(r.start)}>
+                    {(r.number - 1) % 4 === 0 ? `${t(locale, "quran.hizb")} ${num(Math.ceil(r.number / 4))}` : `${quarter(r.number)} ${t(locale, "quran.hizb")} ${num(Math.ceil(r.number / 4))}`}
+                  </a>
+                  <span class="muted">
+                    {" "}
+                    — {name(r.start.surah)} {num(r.start.ayah)}
+                  </span>
+                  {policy.quranText && (
+                    <span class="opening" lang="ar">
+                      {openingWords(`${r.start.surah}:${r.start.ayah}`)}
+                    </span>
+                  )}
+                </li>
+              ))}
+          </ul>
+        </details>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .juz-list {
+    list-style: none;
+    padding: 0;
+    margin-block-end: var(--space-6);
+  }
+  .d {
+    display: block;
+    font-size: var(--text-sm);
+  }
+  .hizb {
+    margin-block-end: var(--space-2);
+  }
+  .hizb summary {
+    cursor: pointer;
+    font-weight: 700;
+    min-block-size: var(--touch);
+    display: flex;
+    align-items: center;
+  }
+  .hizb ul {
+    margin: var(--space-2) 0 0;
+    padding-inline-start: var(--space-5);
+  }
+  .hizb li {
+    margin-block: var(--space-2);
+  }
+  .opening {
+    display: block;
+    font-family: var(--font-quran);
+    font-size: var(--text-lg);
+    color: var(--color-quran-text);
+  }
+</style>

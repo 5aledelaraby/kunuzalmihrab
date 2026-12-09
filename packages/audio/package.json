@@ -1,0 +1,20 @@
+{
+  "name": "@mihrab/audio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Audio player engine: queue, repeat, shuffle, sleep timer, retry and source fallback",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./dataset": "./src/dataset.ts",
+    "./node": "./src/node.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "latest",
+    "@mihrab/content": "workspace:*"
+  }
+}

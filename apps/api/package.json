@@ -1,0 +1,30 @@
+{
+  "name": "@mihrab/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MIHRAB public API — Cloudflare Worker (Hono)",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "db:local:reset": "rm -rf .wrangler/state && wrangler d1 migrations apply DB --local && for f in ../../packages/database/seed/*.sql; do wrangler d1 execute DB --local --file \"$f\" > /dev/null || exit 1; done && echo 'local D1 ready'",
+    "deploy:staging": "echo 'Requires owner approval (MIHRAB rule 20). Run: wrangler deploy --env staging' && exit 1",
+    "deploy:production": "echo 'Requires owner approval (MIHRAB rule 20). Run: wrangler deploy --env production' && exit 1"
+  },
+  "dependencies": {
+    "@mihrab/content": "workspace:*",
+    "@mihrab/contracts": "workspace:*",
+    "@mihrab/database": "workspace:*",
+    "@mihrab/knowledge-core": "workspace:*",
+    "@mihrab/search": "workspace:*",
+    "hono": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "latest",
+    "@mihrab/audio": "workspace:*",
+    "@mihrab/quran": "workspace:*",
+    "wrangler": "latest"
+  }
+}

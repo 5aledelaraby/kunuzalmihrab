@@ -1,0 +1,25 @@
+{
+  "name": "@mihrab/database",
+  "version": "0.1.0",
+  "private": true,
+  "description": "D1 migrations, repositories and seed generation",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mihrab/quran": "workspace:*",
+    "@mihrab/search": "workspace:*",
+    "@mihrab/content": "workspace:*",
+    "@mihrab/knowledge-core": "workspace:*",
+    "@mihrab/editorial": "workspace:*"
+  },
+  "devDependencies": {
+    "@mihrab/audio": "workspace:*"
+  }
+}

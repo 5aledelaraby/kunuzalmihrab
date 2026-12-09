@@ -1,0 +1,66 @@
+---
+import { messagesFor, t } from "@mihrab/i18n";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import SearchApp from "../../components/search/SearchApp";
+import Base from "../../layouts/Base.astro";
+import { surahs } from "../../lib/data";
+import { API_URL, assertLocale, localePaths } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const labels = Object.fromEntries(Object.entries(messagesFor(locale)).filter(([k]) => k.startsWith("search.")));
+const surahNames = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple));
+---
+
+<Base locale={locale} title={t(locale, "search.title")} path="/search" noindex>
+  <div class="reading">
+    <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.search"), href: `/${locale}/search` }]} />
+    <h1>{t(locale, "search.title")}</h1>
+    <SearchApp client:load locale={locale} apiUrl={API_URL} labels={labels} surahNames={surahNames} />
+  </div>
+</Base>
+
+<style is:global>
+  .search-form {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-2);
+    align-items: center;
+  }
+  .search-form .exact {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    min-block-size: var(--touch);
+  }
+  .search-app .small {
+    font-size: var(--text-sm);
+  }
+  .search-app .suggestions {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-2) 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .search-app .recent {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+  }
+  .search-app .results {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .search-app .ref {
+    font-weight: 700;
+  }
+  .search-app .ayah-text {
+    font-size: 1.6rem;
+  }
+</style>

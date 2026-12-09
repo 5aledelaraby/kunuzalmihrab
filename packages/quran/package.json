@@ -1,0 +1,19 @@
+{
+  "name": "@mihrab/quran",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Quran domain model, verse references, navigation and integrity checks",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "latest",
+    "@mihrab/content": "workspace:*"
+  }
+}

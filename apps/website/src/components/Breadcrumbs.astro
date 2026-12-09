@@ -1,0 +1,24 @@
+---
+import { t, type Locale } from "@mihrab/i18n";
+import { breadcrumbJsonLd, jsonLdScript } from "@mihrab/seo";
+import { SITE_URL } from "../lib/site";
+
+interface Props {
+  locale: Locale;
+  items: { name: string; href: string }[];
+}
+const { locale, items } = Astro.props;
+const all = [{ name: t(locale, "nav.home"), href: `/${locale}` }, ...items];
+const ld = jsonLdScript(breadcrumbJsonLd(all.map((i) => ({ name: i.name, url: new URL(i.href, SITE_URL).href }))));
+---
+
+<nav class="breadcrumbs" aria-label={t(locale, "nav.breadcrumbs")}>
+  <ol>
+    {
+      all.map((item, i) => (
+        <li>{i === all.length - 1 ? <span aria-current="page">{item.name}</span> : <a href={item.href}>{item.name}</a>}</li>
+      ))
+    }
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={ld} />

@@ -1,0 +1,70 @@
+---
+import { LOCALES, formatNumber, t } from "@mihrab/i18n";
+import AyahList from "../../../../components/AyahList.astro";
+import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import ReaderToolbar from "../../../../components/ReaderToolbar.astro";
+import Base from "../../../../layouts/Base.astro";
+import { ayahs as all, pageIndex, surah as surahOf } from "../../../../lib/data";
+import { assertLocale, policy } from "../../../../lib/site";
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale) => pageIndex.map((p) => ({ params: { locale, n: String(p.number) } })));
+}
+
+const locale = assertLocale(Astro.params.locale);
+const n = Number(Astro.params.n);
+const verses = all.filter((a) => a.page === n);
+const first = verses[0];
+const num = (v: number) => formatNumber(locale, v);
+const title = `${t(locale, "quran.page")} ${num(n)}`;
+const surahNames = [...new Set(verses.map((v) => v.surah))].map((s) => (locale === "ar" ? surahOf(s).nameArabic : surahOf(s).nameSimple));
+const description = locale === "ar" ? `الصفحة ${num(n)} من المصحف — ${surahNames.join("، ")} — الجزء ${num(first?.juz ?? 1)}.` : `Mushaf page ${n} — ${surahNames.join(", ")} — juz ${first?.juz ?? 1}.`;
+---
+
+<Base locale={locale} title={title} description={description} path={`/quran/page/${n}`}>
+  <div class="reading">
+    <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: title, href: `/${locale}/quran/page/${n}` }]} />
+    <header class="surah-head">
+      <h1>{title}</h1>
+      <p class="muted">{t(locale, "quran.juz")} {num(first?.juz ?? 1)} · {surahNames.join(" · ")}</p>
+      <form class="jump" data-page-jump>
+        <label for="page-input">{t(locale, "quran.goToPage")}</label>
+        <input id="page-input" class="input" type="number" min="1" max="604" inputmode="numeric" value={n} />
+        <button class="btn" type="submit">{t(locale, "quran.go")}</button>
+      </form>
+    </header>
+    <ReaderToolbar locale={locale} />
+    {policy.quranText ? <AyahList locale={locale} ayahs={verses} surahHeaders /> : <p class="notice">{t(locale, "quran.unavailable")}</p>}
+    <nav class="pager" aria-label={t(locale, "quran.pages")}>
+      {n > 1 ? <a class="btn" rel="prev" href={`/${locale}/quran/page/${n - 1}`}>{t(locale, "quran.prevPage")}</a> : <span />}
+      {n < 604 ? <a class="btn" rel="next" href={`/${locale}/quran/page/${n + 1}`}>{t(locale, "quran.nextPage")}</a> : <span />}
+    </nav>
+  </div>
+</Base>
+
+<script>
+  import { navigate } from "astro:transitions/client";
+  function init() {
+    const form = document.querySelector<HTMLFormElement>("[data-page-jump]");
+    if (!form) return;
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const v = Number(form.querySelector<HTMLInputElement>("input")?.value);
+      if (Number.isInteger(v) && v >= 1 && v <= 604) void navigate(location.pathname.replace(/\/page\/\d+$/, `/page/${v}`));
+    };
+  }
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .jump {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .jump .input {
+    inline-size: 6rem;
+  }
+</style>

@@ -1,0 +1,155 @@
+---
+import { t } from "@mihrab/i18n";
+import { taxonomy } from "@mihrab/content/taxonomy";
+import { websiteJsonLd } from "@mihrab/seo";
+import Logo from "../../components/Logo.astro";
+import Base from "../../layouts/Base.astro";
+import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const quick = [
+  { href: `/${locale}/quran`, label: t(locale, "home.quickQuran") },
+  { href: `/${locale}/quran/juz`, label: t(locale, "home.quickJuz") },
+  { href: `/${locale}/quran/page/1`, label: t(locale, "home.quickPage") },
+  { href: `/${locale}/reciters`, label: t(locale, "home.quickReciters") },
+];
+---
+
+<Base
+  locale={locale}
+  title={t(locale, "brand.tagline")}
+  path=""
+  jsonLd={[websiteJsonLd({ url: `${SITE_URL}/${locale}`, name: t(locale, "brand.name"), alternateName: t(locale === "ar" ? "en" : "ar", "brand.name"), inLanguage: locale, searchUrlTemplate: `${SITE_URL}/${locale}/search?q={q}` })]}
+>
+  <section class="hero">
+    <div class="container hero-inner">
+      <Logo size={88} />
+      <h1>{t(locale, "brand.name")}</h1>
+      <p class="tagline">{t(locale, "brand.tagline")}</p>
+      <p class="descriptor">{t(locale, "brand.descriptor")}</p>
+      <form class="hero-search" action={`/${locale}/search`} method="get" role="search">
+        <label class="visually-hidden" for="hero-q">{t(locale, "nav.search")}</label>
+        <input id="hero-q" class="input" name="q" type="search" placeholder={t(locale, "search.placeholder")} />
+        <button class="btn btn-primary" type="submit">{t(locale, "search.submit")}</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="container">
+    <a class="card continue" href={`/${locale}/quran/1`} data-continue>
+      <strong>{t(locale, "home.continue")}</strong>
+      <span class="muted" data-continue-label>{t(locale, "home.continueEmpty")}</span>
+    </a>
+
+    <h2>{t(locale, "home.explore")}</h2>
+    <ul class="grid plain">
+      {quick.map((q) => <li><a class="card quick" href={q.href}>{q.label}</a></li>)}
+    </ul>
+
+    <h2>{t(locale, "home.pillars")}</h2>
+    <ul class="grid plain pillars">
+      {
+        taxonomy.pillars.map((p) => (
+          <li>
+            {p.href ? (
+              <a class="card pillar" href={`/${locale}${p.href}`}>
+                <span>{locale === "ar" ? p.ar : p.en}</span>
+                <span class="badge" data-status={p.status}>{t(locale, `status.${p.status}`)}</span>
+              </a>
+            ) : (
+              <div class="card pillar">
+                <span>{locale === "ar" ? p.ar : p.en}</span>
+                <span class="badge" data-status={p.status}>{t(locale, `status.${p.status}`)}</span>
+              </div>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<script>
+  import { KEYS, read } from "../../lib/storage";
+  function init() {
+    const link = document.querySelector<HTMLAnchorElement>("[data-continue]");
+    const label = document.querySelector<HTMLElement>("[data-continue-label]");
+    const last = read<{ key: string; url: string } | null>(KEYS.lastRead, null);
+    if (!link || !label || !last) return;
+    const locale = document.documentElement.lang;
+    link.href = last.url.replace(/^\/(ar|en)\//, `/${locale}/`);
+    label.textContent = last.key;
+  }
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .hero {
+    background: var(--color-band);
+    color: var(--color-on-band);
+    padding-block: var(--space-7);
+    margin-block-end: var(--space-6);
+    border-block-start: 1px solid color-mix(in srgb, var(--color-on-band) 15%, transparent);
+  }
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-2);
+  }
+  .hero h1 {
+    font-size: var(--text-3xl);
+    margin: var(--space-3) 0 0;
+  }
+  .tagline {
+    font-family: var(--font-quran);
+    font-size: var(--text-2xl);
+    margin: 0;
+    color: #d3b77a;
+  }
+  .descriptor {
+    letter-spacing: 0.08em;
+    font-size: var(--text-sm);
+    opacity: 0.9;
+  }
+  .hero-search {
+    display: flex;
+    gap: var(--space-2);
+    inline-size: min(100%, 36rem);
+    margin-block-start: var(--space-3);
+  }
+  .hero-search .input {
+    color: var(--color-text);
+  }
+  .continue {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-block-end: var(--space-6);
+    border-inline-start: 4px solid var(--color-primary);
+  }
+  .plain {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-6);
+  }
+  .quick {
+    font-weight: 700;
+    min-block-size: 4.5rem;
+    display: flex;
+    align-items: center;
+  }
+  .pillar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    block-size: 100%;
+  }
+  div.pillar {
+    color: var(--color-text-muted);
+    box-shadow: none;
+  }
+</style>

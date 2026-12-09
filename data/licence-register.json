@@ -1,0 +1,467 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-09",
+  "notice": "Facts taken from the published terms on the dates shown. Not legal advice. A status changes only when the owner records a verified licence; this register never grants a right.",
+  "statusValues": {
+    "own_work": "MIHRAB's own data",
+    "compliant": "terms verified and met",
+    "non_compliant": "the current way of holding this file breaks the published terms",
+    "unknown": "no published terms; permission needed"
+  },
+  "files": [
+    {
+      "path": "data/quran/ayahs.json",
+      "sha256": "3c897e31d27ee10e6bddad996da914248d80e7ec49d185d8da0d930ed6cae39d",
+      "hashed": true,
+      "records": 6236,
+      "contains": [
+        "verse structure: surah, ayah, juz, hizb, rub, page, sajdah",
+        "Uthmani verse text (text_uthmani)",
+        "simple verse text (text_imlaei_simple)"
+      ],
+      "sourceIds": [
+        "quran-com-api-v4"
+      ],
+      "provider": "Quran Foundation — Quran.com API v4 (public endpoints, no key)",
+      "providerVersion": "API v4; MIHRAB edition version 1 (uthmani, simple)",
+      "retrievedAt": "2026-12-09T05:45:45Z",
+      "licence": {
+        "document": "https://api-docs.quran.foundation/legal/developer-terms/",
+        "documentDate": "2026-11-19",
+        "readOn": "2026-12-08"
+      },
+      "rights": {
+        "display": {
+          "value": "conditional",
+          "note": "Only as part of the application's end-user experience (Developer Terms 2.2)."
+        },
+        "store": {
+          "value": "not_allowed",
+          "note": "More than 7 days only through Content Sync; this file was built from regular API responses (Developer Terms 3.1)."
+        },
+        "redistribute": {
+          "value": "not_allowed",
+          "note": "Not as a dataset, data feed or downloadable files; a public repository counts (Developer Terms 2.2)."
+        },
+        "modify": {
+          "value": "not_allowed",
+          "note": "Quran text must not be modified in any way (Developer Terms 2.2)."
+        },
+        "aiUse": {
+          "value": "not_allowed",
+          "note": "No training, fine-tuning or evaluation of models (Developer Terms 3.1); retrieval inside the application is distinct but outputs may not reproduce content."
+        }
+      },
+      "status": "non_compliant",
+      "action": "Replace with a source whose terms allow storage (e.g. Tanzil) or obtain through Content Sync; until then keep the repository private and do not deploy."
+    },
+    {
+      "path": "data/quran/surahs.json",
+      "sha256": "69423d45a3e7930f08a635b1c27f752551890f44d66a0b2b25f9d4353155c426",
+      "hashed": true,
+      "records": 114,
+      "contains": [
+        "surah names (Arabic, simple, complex)",
+        "revelation place and order",
+        "verse counts",
+        "page ranges"
+      ],
+      "sourceIds": [
+        "quran-com-api-v4"
+      ],
+      "provider": "Quran Foundation — Quran.com API v4",
+      "providerVersion": "API v4",
+      "retrievedAt": "2026-12-09T05:45:45Z",
+      "licence": {
+        "document": "https://api-docs.quran.foundation/legal/developer-terms/",
+        "documentDate": "2026-11-19",
+        "readOn": "2026-12-08"
+      },
+      "rights": {
+        "display": {
+          "value": "conditional",
+          "note": "Only as part of the application's end-user experience (Developer Terms 2.2)."
+        },
+        "store": {
+          "value": "not_allowed",
+          "note": "More than 7 days only through Content Sync; this file was built from regular API responses (Developer Terms 3.1)."
+        },
+        "redistribute": {
+          "value": "not_allowed",
+          "note": "Not as a dataset, data feed or downloadable files; a public repository counts (Developer Terms 2.2)."
+        },
+        "modify": {
+          "value": "unknown",
+          "note": "Metadata, not Quran text; the terms do not single it out."
+        },
+        "aiUse": {
+          "value": "not_allowed",
+          "note": "No training, fine-tuning or evaluation of models (Developer Terms 3.1); retrieval inside the application is distinct but outputs may not reproduce content."
+        }
+      },
+      "status": "non_compliant",
+      "action": "Same as ayahs.json. Whether factual metadata needs the same treatment is a legal question for the owner."
+    },
+    {
+      "path": "data/quran/translation-en-saheeh.json",
+      "sha256": "3d9c0ff65b63fe6cb4fb38075846c652382932464d654912f3d79171f7a0222b",
+      "hashed": true,
+      "records": 6236,
+      "contains": [
+        "Saheeh International English translation, 6,236 verses, footnote markers removed"
+      ],
+      "sourceIds": [
+        "quran-com-api-v4-translation-20"
+      ],
+      "provider": "Quran Foundation (resource 20); rights holder: the publisher of Saheeh International (Abul-Qasim Publishing House 1997 / Al-Muntada Al-Islami 2004)",
+      "providerVersion": "resource 20; MIHRAB edition version 1",
+      "retrievedAt": "2026-12-09T05:45:45Z",
+      "licence": {
+        "document": "https://uop.edu.jo/PDF%20File/uop%20en_TheGloriousQuran-19980_Part2.pdf",
+        "documentDate": "print edition 2004",
+        "readOn": "2026-12-09",
+        "note": "Print edition: all rights reserved, no reproduction without written permission of the publisher. Also subject to the Quran Foundation terms because it came through their API."
+      },
+      "rights": {
+        "display": {
+          "value": "not_allowed",
+          "note": "Without the publisher's permission."
+        },
+        "store": {
+          "value": "not_allowed",
+          "note": "Quran Foundation terms and the publisher's rights."
+        },
+        "redistribute": {
+          "value": "not_allowed",
+          "note": "Publisher's rights."
+        },
+        "modify": {
+          "value": "not_allowed",
+          "note": "Footnote markers were removed on import: a modification of a copyrighted text, to be cleared with the rights holder."
+        },
+        "aiUse": {
+          "value": "not_allowed",
+          "note": "Quran Foundation terms."
+        }
+      },
+      "status": "non_compliant",
+      "action": "Ask the publisher for permission, or choose a translation published for re-use (e.g. via QuranEnc, no modification, attribution)."
+    },
+    {
+      "path": "data/quran/manifest.json",
+      "sha256": "38f3f5269a320beb3a6c2f00ad268c34a63ae347bef29b9331b54622c64feb7e",
+      "hashed": true,
+      "records": null,
+      "contains": [
+        "MIHRAB provenance record: sources, editions, transforms, cross-check results (incl. AlQuran.cloud), file checksums"
+      ],
+      "sourceIds": [
+        "mihrab"
+      ],
+      "provider": "MIHRAB (own work)",
+      "providerVersion": "schemaVersion 1",
+      "retrievedAt": "2026-12-09T05:45:45Z",
+      "licence": {
+        "document": null,
+        "documentDate": null,
+        "readOn": null,
+        "note": "Own metadata. Cross-check results compare counts only; no AlQuran.cloud text is stored (their terms: https://alquran.cloud/terms-and-conditions, updated 13 Nov 2026)."
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "Own work."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "Own work."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Own work; contains no third-party text."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Own work."
+        },
+        "aiUse": {
+          "value": "allowed",
+          "note": "Own work."
+        }
+      },
+      "status": "own_work",
+      "action": null
+    },
+    {
+      "path": "data/quran/canonical.lock.json",
+      "sha256": "098081d50585c9aa11311a61ad983af2683f3b508265f37fbe37ebedec07c51a",
+      "hashed": true,
+      "records": null,
+      "contains": [
+        "SHA-256 checksums per edition and per surah"
+      ],
+      "sourceIds": [
+        "mihrab"
+      ],
+      "provider": "MIHRAB (own work)",
+      "providerVersion": "lock v1",
+      "retrievedAt": "2026-12-09T06:31:37Z",
+      "licence": {
+        "document": null,
+        "documentDate": null,
+        "readOn": null,
+        "note": "Checksums only; no text. Stays valid as a record even if the text it describes is removed."
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "Own work."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "Own work."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Own work."
+        },
+        "modify": {
+          "value": "not_allowed",
+          "note": "Changed only by `pnpm data:lock` with a recorded history entry."
+        },
+        "aiUse": {
+          "value": "allowed",
+          "note": "Own work."
+        }
+      },
+      "status": "own_work",
+      "action": null
+    },
+    {
+      "path": "data/reciters/reciters.json",
+      "sha256": "510e3425de703242b9eb4ab47e1344fa519c63884765855a14e08113d4abb2c4",
+      "hashed": true,
+      "records": 244,
+      "contains": [
+        "reciter names (Arabic, English)",
+        "recitations: riwayah, server URL, available surahs"
+      ],
+      "sourceIds": [
+        "mp3quran-api-v3"
+      ],
+      "provider": "MP3Quran.net API v3",
+      "providerVersion": "API v3",
+      "retrievedAt": "2026-12-09T05:45:45Z",
+      "licence": {
+        "document": "https://mp3quran.net/pt/privacy",
+        "documentDate": null,
+        "readOn": "2026-12-09",
+        "note": "No published terms of use found for the API; only a privacy policy. Audio is linked from their servers, never copied."
+      },
+      "rights": {
+        "display": {
+          "value": "unknown",
+          "note": "No published terms."
+        },
+        "store": {
+          "value": "unknown",
+          "note": "No published terms."
+        },
+        "redistribute": {
+          "value": "unknown",
+          "note": "No published terms."
+        },
+        "modify": {
+          "value": "not_allowed",
+          "note": "Stored as received."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "No published terms."
+        }
+      },
+      "status": "unknown",
+      "action": "Ask MP3Quran for written permission to show the directory and link the audio."
+    },
+    {
+      "path": "data/reciters/riwayat.json",
+      "sha256": "c4ab30cbac2963bff9760633ccd59ce5820346e26162be03f7ec2485752dc50f",
+      "hashed": true,
+      "records": 20,
+      "contains": [
+        "riwayah names"
+      ],
+      "sourceIds": [
+        "mp3quran-api-v3"
+      ],
+      "provider": "MP3Quran.net API v3",
+      "providerVersion": "API v3",
+      "retrievedAt": "2026-12-09T05:45:45Z",
+      "licence": {
+        "document": "https://mp3quran.net/pt/privacy",
+        "documentDate": null,
+        "readOn": "2026-12-09",
+        "note": "No published terms of use found for the API; only a privacy policy. Audio is linked from their servers, never copied."
+      },
+      "rights": {
+        "display": {
+          "value": "unknown",
+          "note": "No published terms."
+        },
+        "store": {
+          "value": "unknown",
+          "note": "No published terms."
+        },
+        "redistribute": {
+          "value": "unknown",
+          "note": "No published terms."
+        },
+        "modify": {
+          "value": "not_allowed",
+          "note": "Stored as received."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "No published terms."
+        }
+      },
+      "status": "unknown",
+      "action": "Ask MP3Quran for written permission to show the directory and link the audio."
+    },
+    {
+      "path": "data/reciters/moshaf-types.json",
+      "sha256": "7d8fdb97e5d6c457b46c34cf37f0859cb48faf59fb8f185b77151e9408836b48",
+      "hashed": true,
+      "records": 25,
+      "contains": [
+        "recitation type names"
+      ],
+      "sourceIds": [
+        "mp3quran-api-v3"
+      ],
+      "provider": "MP3Quran.net API v3",
+      "providerVersion": "API v3",
+      "retrievedAt": "2026-12-09T05:45:45Z",
+      "licence": {
+        "document": "https://mp3quran.net/pt/privacy",
+        "documentDate": null,
+        "readOn": "2026-12-09",
+        "note": "No published terms of use found for the API; only a privacy policy. Audio is linked from their servers, never copied."
+      },
+      "rights": {
+        "display": {
+          "value": "unknown",
+          "note": "No published terms."
+        },
+        "store": {
+          "value": "unknown",
+          "note": "No published terms."
+        },
+        "redistribute": {
+          "value": "unknown",
+          "note": "No published terms."
+        },
+        "modify": {
+          "value": "not_allowed",
+          "note": "Stored as received."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "No published terms."
+        }
+      },
+      "status": "unknown",
+      "action": "Ask MP3Quran for written permission to show the directory and link the audio."
+    },
+    {
+      "path": "data/reciters/manifest.json",
+      "sha256": "9cbd8901ef481ca3f7b764970a25f7b48ace47a50d1641aa024a424c4bec60fb",
+      "hashed": true,
+      "records": null,
+      "contains": [
+        "MIHRAB provenance record for the reciter dataset"
+      ],
+      "sourceIds": [
+        "mihrab"
+      ],
+      "provider": "MIHRAB (own work)",
+      "providerVersion": "schemaVersion 1",
+      "retrievedAt": "2026-12-09T05:45:45Z",
+      "licence": {
+        "document": null,
+        "documentDate": null,
+        "readOn": null,
+        "note": "Own metadata."
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "Own work."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "Own work."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Own work."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Own work."
+        },
+        "aiUse": {
+          "value": "allowed",
+          "note": "Own work."
+        }
+      },
+      "status": "own_work",
+      "action": null
+    },
+    {
+      "path": "data/import-history.jsonl",
+      "sha256": null,
+      "hashed": false,
+      "records": 1,
+      "contains": [
+        "MIHRAB import and lock history"
+      ],
+      "sourceIds": [
+        "mihrab"
+      ],
+      "provider": "MIHRAB (own work)",
+      "providerVersion": "append-only log",
+      "retrievedAt": null,
+      "licence": {
+        "document": null,
+        "documentDate": null,
+        "readOn": null,
+        "note": "Own records; contains no third-party text."
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "Own work."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "Own work."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Own work."
+        },
+        "aiUse": {
+          "value": "allowed",
+          "note": "Own work."
+        },
+        "modify": {
+          "value": "not_allowed",
+          "note": "Append-only."
+        }
+      },
+      "status": "own_work",
+      "action": null
+    }
+  ]
+}

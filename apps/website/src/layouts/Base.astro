@@ -1,0 +1,119 @@
+---
+import "@fontsource/ibm-plex-sans-arabic/400.css";
+import "@fontsource/ibm-plex-sans-arabic/600.css";
+import "@fontsource/ibm-plex-sans-arabic/700.css";
+import "@fontsource-variable/inter";
+import "@fontsource/amiri-quran/400.css";
+import "../styles/global.css";
+import { tokensToCss } from "@mihrab/design-system";
+import { LOCALES, LOCALE_INFO, messagesFor, t, type Locale } from "@mihrab/i18n";
+import { alternates, jsonLdScript, localizedUrl } from "@mihrab/seo";
+import { ClientRouter } from "astro:transitions";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import AudioPlayer from "../components/player/AudioPlayer";
+import { defaultRecitation } from "../lib/data";
+import { ENVIRONMENT, SITE_URL, policy } from "../lib/site";
+
+interface Props {
+  locale: Locale;
+  /** Page title without the brand suffix. */
+  title: string;
+  description?: string;
+  /** Path without the locale prefix, e.g. "/quran/2". Empty string for the locale home. */
+  path: string;
+  jsonLd?: unknown[];
+  noindex?: boolean;
+}
+const { locale, title, description, path, jsonLd = [], noindex = false } = Astro.props;
+const info = LOCALE_INFO[locale];
+const fullTitle = `${title} · ${t(locale, "brand.name")}`;
+const desc = description ?? `${t(locale, "brand.tagline")} — ${t(locale, "brand.descriptor")}`;
+const canonical = localizedUrl(SITE_URL, locale, path);
+const alts = alternates(SITE_URL, LOCALES, path, "ar");
+const messages = messagesFor(locale);
+const playerLabels = Object.fromEntries(Object.entries(messages).filter(([k]) => k.startsWith("player.") || k.startsWith("quran.surah")));
+const robots = noindex || ENVIRONMENT !== "production" ? "noindex, nofollow" : "index, follow";
+---
+
+<!doctype html>
+<html lang={locale} dir={info.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    {alts.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    <meta property="og:site_name" content={t(locale, "brand.name")} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={info.ogLocale} />
+    {LOCALES.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={LOCALE_INFO[l].ogLocale} />)}
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#123F35" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <style is:inline set:html={tokensToCss()}></style>
+    <script is:inline>
+      (function () {
+        function apply() {
+          var d = document.documentElement;
+          try {
+            var theme = JSON.parse(localStorage.getItem("mihrab:v1:theme") || "null");
+            if (theme === "dark" || theme === "light") d.dataset.theme = theme;
+            var r = JSON.parse(localStorage.getItem("mihrab:v1:reader") || "{}") || {};
+            if (r.mode === "arabic" || r.mode === "translation") d.dataset.readerMode = r.mode;
+            if (r.script === "simple" || r.script === "uthmani") d.dataset.script = r.script;
+            if (typeof r.scale === "number" && r.scale >= 0.8 && r.scale <= 1.8) d.style.setProperty("--quran-scale", String(r.scale));
+          } catch (e) {
+            console.warn("[mihrab] reader preferences unavailable", e);
+          }
+        }
+        apply();
+        document.addEventListener("astro:after-swap", apply);
+      })();
+    </script>
+    <ClientRouter />
+    {jsonLd.map((d) => <script type="application/ld+json" set:html={jsonLdScript(d)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#content">{t(locale, "nav.skip")}</a>
+    {policy.includesPending && <div class="dev-banner" role="note">{t(locale, "sources.pendingBanner")} <a href={`/${locale}/sources`}>{t(locale, "nav.sources")}</a></div>}
+    <Header locale={locale} path={path} />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    {
+      policy.reciters && (
+        <AudioPlayer
+          client:load
+          transition:persist="mihrab-player"
+          locale={locale}
+          labels={playerLabels}
+          catalogUrl="/data/catalog.json"
+          defaultRecitationId={defaultRecitation.id}
+        />
+      )
+    }
+    <script>
+      import { KEYS, write } from "../lib/storage";
+      function initTheme() {
+        document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]").forEach((btn) => {
+          btn.onclick = () => {
+            const d = document.documentElement;
+            const dark = d.dataset.theme ? d.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+            const next = dark ? "light" : "dark";
+            d.dataset.theme = next;
+            write(KEYS.theme, next);
+          };
+        });
+      }
+      document.addEventListener("astro:page-load", initTheme);
+    </script>
+  </body>
+</html>

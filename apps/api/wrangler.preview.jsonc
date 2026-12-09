@@ -1,0 +1,34 @@
+{
+  // Private preview of everything (licence-pending content included) at staging.kunuzalmihrab.com.
+  // MUST sit behind a Cloudflare Access application that admits only the owner: the deploy
+  // workflow refuses to deploy when it finds none. Not indexed (robots noindex, staging build).
+  // The database id is filled in by .github/workflows/deploy-preview.yml at deploy time.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "kunuzalmihrab-preview",
+  "main": "src/preview.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "../website/dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true,
+  },
+  "vars": {
+    "ENVIRONMENT": "staging",
+    "ALLOW_UNVERIFIED_LICENSES": "true",
+    "ALLOWED_ORIGINS": "https://staging.kunuzalmihrab.com",
+    "APP_VERSION": "0.1.0",
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kunuzalmihrab-preview",
+      "database_id": "00000000-0000-0000-0000-00000000beef",
+      "migrations_dir": "../../packages/database/migrations",
+    },
+  ],
+  "routes": [{ "pattern": "staging.kunuzalmihrab.com", "custom_domain": true }],
+}
