@@ -1,0 +1,8 @@
+# Default gitleaks rules plus one reviewed false positive. Keep exceptions exact and justified.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Reviewed 2026-12-09: prose in docs/addendum-v2-audit.md, not a secret (generic-api-key matched 'pagination/sort/freshness')"
+regexTarget = "line"
+regexes = ['''API governance: OpenAPI document, pagination/sort/freshness metadata, authorization library''']
