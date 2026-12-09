@@ -69,6 +69,12 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
                     </p>
                   )}
                   <div class="ayah-tools">
+                    {policy.reciters && (
+                      <button type="button" class="btn" data-play-ayah={a.key}>
+                        <Icon name="play" />
+                        <span class="label">{t(locale, "quran.listenFromAyah")}</span>
+                      </button>
+                    )}
                     <a class="btn" href={`#${verseAnchor(a)}`} aria-label={`${t(locale, "quran.ayah")} ${a.key}`}>
                       {a.key}
                     </a>

@@ -103,9 +103,12 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
     window.setTimeout(() => setToast(null), 3500);
   };
 
-  /** Start a recitation at a surah (or its first surah). Falls back to the default recitation when the surah is missing. */
+  /**
+   * Start a recitation at a surah (or its first surah), optionally at an ayah when that recitation
+   * has ayah timing. Falls back to the default recitation when the surah is missing.
+   */
   const start = useCallback(
-    async (recitationId: number | null, surah: number | null) => {
+    async (recitationId: number | null, surah: number | null, ayah?: number) => {
       let catalog: Catalog;
       try {
         catalog = await loadCatalog(catalogUrl);
@@ -132,7 +135,19 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
               0,
               tracks.findIndex((t) => t.surah === surah),
             );
-      dispatch({ type: "load", tracks, startIndex: index, autoplay: true });
+      let resumeAt = 0;
+      if (surah !== null && ayah !== undefined && ayah > 1) {
+        try {
+          const r = await fetch(`/audio-timing/${rec.id}/${surah}.json`);
+          const body = r.ok ? ((await r.json()) as { ayahs: { ayah: number; start: number }[] }) : null;
+          const at = body?.ayahs.find((x) => x.ayah === ayah)?.start;
+          if (at !== undefined) resumeAt = at / 1000;
+          else flash(L("player.fromStart"));
+        } catch {
+          flash(L("player.fromStart"));
+        }
+      }
+      dispatch({ type: "load", tracks, startIndex: index, autoplay: true, resumeAt });
     },
     [buildQueue, catalogUrl, defaultRecitationId],
   );
@@ -141,13 +156,18 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const el = (e.target as Element | null)?.closest<HTMLElement>(
-        "[data-play-surah],[data-play-recitation],[data-set-recitation]",
+        "[data-play-surah],[data-play-recitation],[data-set-recitation],[data-play-ayah]",
       );
       if (!el) return;
       e.preventDefault();
       if (el.dataset.setRecitation) {
         write(KEYS.recitation, Number(el.dataset.setRecitation));
         flash(el.dataset.doneLabel ?? "✓");
+        return;
+      }
+      if (el.dataset.playAyah) {
+        const [s, a] = el.dataset.playAyah.split(":").map(Number);
+        if (s && a) void start(null, s, a);
         return;
       }
       const rec = el.dataset.playRecitation ? Number(el.dataset.playRecitation) : null;

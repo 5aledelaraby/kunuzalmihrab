@@ -30,6 +30,7 @@ async function recitationFor(box: HTMLElement, surah: number): Promise<number | 
 }
 
 async function render(box: HTMLElement) {
+  void renderAll(box);
   const surah = Number(box.dataset.offlineSurah);
   const dl = box.querySelector<HTMLButtonElement>("[data-offline-download]");
   const rm = box.querySelector<HTMLButtonElement>("[data-offline-remove]");
@@ -74,7 +75,49 @@ function init() {
   void verifyDownloads();
 }
 
-window.addEventListener(DOWNLOADS_EVENT, () =>
-  document.querySelectorAll<HTMLElement>("[data-offline-surah]").forEach((b) => void render(b)),
-);
+const rerender = () =>
+  document.querySelectorAll<HTMLElement>("[data-offline-surah]").forEach((b) => void render(b));
+window.addEventListener(DOWNLOADS_EVENT, rerender);
+window.addEventListener("kunuz:recitation", rerender);
+
+/** Whole-Quran download for the chosen recitation: one surah after another, can be stopped. */
+let allRun: { rid: number; stop: boolean } | null = null;
+async function renderAll(box: HTMLElement) {
+  const btn = box.querySelector<HTMLButtonElement>("[data-offline-all]");
+  const rid = await recitationFor(box, Number(box.dataset.offlineSurah));
+  if (!btn || !rid) return;
+  let surahs: number[] = [];
+  try {
+    surahs = (await loadCatalog()).recitations.find((r) => r.id === rid)?.surahs ?? [];
+  } catch {
+    return;
+  }
+  const missing = surahs.filter((s) => !isDownloaded(rid, s));
+  if (allRun && allRun.rid === rid) return; // progress is being shown
+  btn.textContent = missing.length === 0 ? `✓ ${btn.dataset.labelDone}` : (btn.dataset.label ?? "");
+  btn.disabled = missing.length === 0;
+  btn.onclick = async () => {
+    if (allRun) {
+      allRun.stop = true;
+      return;
+    }
+    if (!window.confirm(`${btn.dataset.label}\n${btn.dataset.note}`)) return;
+    const run = { rid, stop: false };
+    allRun = run;
+    let done = surahs.length - missing.length;
+    try {
+      for (const s of missing) {
+        if (run.stop) break;
+        btn.textContent = `${btn.dataset.labelBusy} ${done}/${surahs.length} · ${btn.dataset.labelStop}`;
+        await downloadSurah(rid, s, () => undefined);
+        done += 1;
+      }
+    } catch (err) {
+      console.error("[kunuz-al-mihrab] whole-Quran download stopped", err);
+    } finally {
+      allRun = null;
+      rerender();
+    }
+  };
+}
 document.addEventListener("astro:page-load", init);
