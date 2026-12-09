@@ -57,6 +57,8 @@ const links = [
   .site-header {
     background: var(--color-band);
     color: var(--color-on-band);
+    /* Installed on iPhone, the page runs under the status bar: keep the header clear of it. */
+    padding-block-start: env(safe-area-inset-top);
   }
   .bar {
     display: flex;

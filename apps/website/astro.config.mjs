@@ -42,6 +42,9 @@ function securityHeaders() {
 
 /data/*
   Cache-Control: public, max-age=3600
+
+/sw.js
+  Cache-Control: no-cache
 `;
         writeFileSync(new URL("_headers", dir), headers);
       },

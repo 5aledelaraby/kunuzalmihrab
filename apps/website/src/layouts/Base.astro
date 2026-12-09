@@ -42,7 +42,7 @@ const pageJsonLd = webPageJsonLd({ url: canonical, name: fullTitle, description:
 <html lang={locale} dir={info.dir}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
     <meta name="robots" content={robots} />
@@ -63,6 +63,9 @@ const pageJsonLd = webPageJsonLd({ url: canonical, name: fullTitle, description:
     <meta name="twitter:image" content={ogImage} />
     <meta name="application-name" content={t(locale, "brand.name")} />
     <meta name="apple-mobile-web-app-title" content={t(locale, "brand.name")} />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="theme-color" content="#123F35" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -90,6 +93,19 @@ const pageJsonLd = webPageJsonLd({ url: canonical, name: fullTitle, description:
       })();
     </script>
     <ClientRouter />
+    {
+      ENVIRONMENT === "production" && (
+        <script is:inline>
+          if ("serviceWorker" in navigator) {
+            addEventListener("load", function () {
+              navigator.serviceWorker.register("/sw.js").catch(function (e) {
+                console.warn("[kunuz-al-mihrab] offline support unavailable", e);
+              });
+            });
+          }
+        </script>
+      )
+    }
     {[pageJsonLd, ...jsonLd].map((d) => <script type="application/ld+json" set:html={jsonLdScript(d)} />)}
   </head>
   <body>
