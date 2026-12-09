@@ -26,7 +26,8 @@
     "review:entities": "tsx scripts/review/entity-report.ts",
     "db:verify": "tsx scripts/verify-db.ts",
     "data:register": "tsx scripts/licence-register.ts",
-    "review:tanzil": "tsx scripts/review/compare-tanzil.ts"
+    "review:tanzil": "tsx scripts/review/compare-tanzil.ts",
+    "qf:sync": "tsx scripts/qf-sync.ts"
   },
   "devDependencies": {
     "@eslint/js": "latest",

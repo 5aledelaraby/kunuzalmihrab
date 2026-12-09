@@ -157,7 +157,9 @@ jobs:
           echo "live site checks passed"
 
       - name: Open every page and file of the live site
-        run: python3 tools/verify/crawl.py "$SITE"
+        # Right after a deploy some edge locations can still serve the previous pages for a minute,
+        # so one failed crawl is retried after a pause.
+        run: python3 tools/verify/crawl.py "$SITE" || { sleep 90; python3 tools/verify/crawl.py "$SITE"; }
 
       - name: Tell search engines about the update (IndexNow)
         run: node apps/website/scripts/indexnow.mjs || echo "::warning::IndexNow did not accept the update; it will be retried on the next deploy"

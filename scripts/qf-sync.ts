@@ -1,0 +1,121 @@
+/**
+ * Weekly check against Quran Foundation's Content API (owner's app credentials, 2026-12-10).
+ *
+ *   QF_CLIENT_ID=… QF_CLIENT_SECRET=… pnpm qf:sync
+ *
+ * Fetches every surah's metadata, Uthmani and simple text and the Saheeh International translation
+ * (resource 20) from https://apis.quran.foundation and compares them, character by character, with
+ * the copy in data/quran. The Quran text in this repository is never changed by this script:
+ * if Quran Foundation's text differs, it lists the differences and exits with code 1, so a person
+ * reviews them. Exit 0 means our copy matches Quran Foundation's current content.
+ * Credentials come only from the environment (GitHub secrets) and are never printed.
+ */
+import { compareEditions } from "@mihrab/quran";
+import { editionTexts, loadQuranDataset } from "@mihrab/quran/node";
+import { QuranComProvider, stripTranslationMarkup } from "@mihrab/sources";
+
+const AUTH = "https://oauth2.quran.foundation/oauth2/token";
+const API = "https://apis.quran.foundation/content/api/v4";
+const OLD_API = "https://api.quran.com/api/v4";
+const TRANSLATION = 20;
+
+async function token(id: string, secret: string): Promise<string> {
+  const basic = Buffer.from(`${id}:${secret}`).toString("base64");
+  // Older apps hold the "content" scope; newer ones hold granular scopes and ask for none.
+  for (const scope of ["content", null]) {
+    const body = new URLSearchParams({ grant_type: "client_credentials", ...(scope ? { scope } : {}) });
+    const res = await fetch(AUTH, {
+      method: "POST",
+      headers: { authorization: `Basic ${basic}`, "content-type": "application/x-www-form-urlencoded" },
+      body,
+    });
+    if (res.ok) return ((await res.json()) as { access_token: string }).access_token;
+    if (scope === null || res.status !== 400) throw new Error(`token request failed: HTTP ${res.status}`);
+  }
+  throw new Error("unreachable");
+}
+
+async function main() {
+  const id = process.env.QF_CLIENT_ID;
+  const secret = process.env.QF_CLIENT_SECRET;
+  if (!id || !secret) throw new Error("QF_CLIENT_ID and QF_CLIENT_SECRET must be set");
+  let access = await token(id, secret);
+
+  // The existing Quran.com v4 client, pointed at the authenticated Quran Foundation API.
+  const qf = new QuranComProvider({
+    retries: 3,
+    fetch: async (url, init) => {
+      const target = url.replace(OLD_API, API);
+      const send = () =>
+        fetch(target, {
+          ...init,
+          headers: { ...(init?.headers ?? {}), "x-auth-token": access, "x-client-id": id },
+        });
+      let res = await send();
+      if (res.status === 401) {
+        access = await token(id, secret); // tokens last an hour; re-request once
+        res = await send();
+      }
+      return res;
+    },
+  });
+
+  const local = loadQuranDataset();
+  const chapters = await qf.chapters();
+  const remote = {
+    uthmani: new Map<string, string>(),
+    simple: new Map<string, string>(),
+    translation: new Map<string, string>(),
+  };
+  const metaDiffs: string[] = [];
+  for (const c of chapters) {
+    const mine = local.surahs.find((s) => s.number === c.id);
+    if (
+      !mine ||
+      mine.nameArabic !== c.name_arabic ||
+      mine.versesCount !== c.verses_count ||
+      mine.revelationPlace !== c.revelation_place ||
+      mine.revelationOrder !== c.revelation_order
+    )
+      metaDiffs.push(`surah ${c.id}`);
+    for (const v of await qf.versesByChapter(c.id, [TRANSLATION])) {
+      remote.uthmani.set(v.verse_key, v.text_uthmani);
+      remote.simple.set(v.verse_key, v.text_imlaei_simple);
+      const tr = v.translations?.find((t) => t.resource_id === TRANSLATION);
+      if (tr) remote.translation.set(v.verse_key, stripTranslationMarkup(tr.text));
+    }
+  }
+
+  const localTranslation = new Map(
+    Object.entries(local.translations.find((t) => t.id === "en-saheeh")?.verses ?? {}),
+  );
+  const results = {
+    uthmani: compareEditions(editionTexts(local, "uthmani"), remote.uthmani),
+    simple: compareEditions(editionTexts(local, "simple"), remote.simple),
+    translation: compareEditions(localTranslation, remote.translation),
+  };
+  let ok = metaDiffs.length === 0;
+  console.log(`Quran Foundation: ${chapters.length} surahs, ${remote.uthmani.size} verses fetched.`);
+  console.log(
+    `Surah metadata: ${metaDiffs.length === 0 ? "identical" : `differs for ${metaDiffs.join(", ")}`}`,
+  );
+  for (const [name, r] of Object.entries(results)) {
+    const same = r.identical;
+    ok &&= same;
+    console.log(
+      `${name}: ${r.compared} verses compared — ${same ? "identical" : `${r.changed.length} differ, ${r.onlyInA.length + r.onlyInB.length} missing`}`,
+    );
+    for (const d of r.changed.slice(0, 10)) console.log(`  ${d.key} at ${d.at}: ours …${d.a}… / QF …${d.b}…`);
+  }
+  console.log(
+    ok
+      ? "RESULT: our copy matches Quran Foundation."
+      : "RESULT: differences found; review before changing anything.",
+  );
+  process.exitCode = ok ? 0 : 1;
+}
+
+main().catch((err: unknown) => {
+  console.error(String(err instanceof Error ? err.message : err));
+  process.exitCode = 2;
+});
