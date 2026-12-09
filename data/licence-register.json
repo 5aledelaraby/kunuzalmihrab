@@ -462,6 +462,51 @@
       },
       "status": "own_work",
       "action": null
+    },
+    {
+      "path": "data/quran/tafsir-ar-muyassar.json",
+      "sha256": "c47fb243fae763c5422510ec7fb11b590ad80c370f4338b6adc66f4af72908d2",
+      "hashed": true,
+      "records": 6236,
+      "contains": [
+        "Al-Tafsir al-Muyassar (Arabic), one entry per verse, 6,236 verses, text as received"
+      ],
+      "sourceIds": [
+        "alquran-cloud-ar-muyassar"
+      ],
+      "provider": "AlQuran.cloud edition ar.muyassar; rights holder: King Fahd Complex for the Printing of the Holy Quran",
+      "providerVersion": "edition ar.muyassar",
+      "retrievedAt": "2026-12-09T22:39:00Z",
+      "licence": {
+        "document": null,
+        "documentDate": null,
+        "readOn": "2026-12-10",
+        "note": "No published re-use terms were checked yet. Added at the owner's request (2026-12-10) under the agreed 'publish now, full review at the end' plan; to be cleared in the final review."
+      },
+      "rights": {
+        "display": {
+          "value": "unknown",
+          "note": "Not verified."
+        },
+        "store": {
+          "value": "unknown",
+          "note": "Not verified."
+        },
+        "redistribute": {
+          "value": "unknown",
+          "note": "Not verified."
+        },
+        "modify": {
+          "value": "unknown",
+          "note": "Text is stored unchanged."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "Not verified."
+        }
+      },
+      "status": "unknown",
+      "action": "Confirm the King Fahd Complex terms for displaying al-Muyassar, or obtain permission, in the final review."
     }
   ]
 }
