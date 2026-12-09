@@ -46,7 +46,7 @@ const next = n < 114 ? surahOf(n + 1) : null;
         {place} · {num(s.versesCount)} {t(locale, "quran.ayahs")} · {t(locale, "quran.pages")} {num(s.pages[0])}–{num(s.pages[1])} · {t(locale, "quran.revelationOrder")} {num(s.revelationOrder)}
       </p>
     </header>
-    <ReaderToolbar locale={locale} playSurah={n} />
+    <ReaderToolbar locale={locale} playSurah={n} ayahCount={s.versesCount} />
     {policy.quranText ? <AyahList locale={locale} ayahs={ayahs} /> : <p class="notice">{t(locale, "quran.unavailable")}</p>}
     <nav class="pager" aria-label={t(locale, "quran.surahs")}>
       {prev ? <a class="btn" rel="prev" href={`/${locale}/quran/${prev.number}`}>{t(locale, "quran.prevSurah")}: {locale === "ar" ? prev.nameArabic : prev.nameSimple}</a> : <span />}

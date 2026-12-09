@@ -541,3 +541,30 @@ html[dir="rtl"] .breadcrumbs li:not(:last-child)::after {
     scroll-padding-top: 1rem;
   }
 }
+
+/* Memorization mode (scripts/memorize.ts). */
+.memo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin-block: var(--space-2);
+}
+.memo-form .memo-grid label {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+.memo-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.memo-panel.is-active > summary {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* The hidden attribute always wins over component display rules. */
+[hidden] {
+  display: none !important;
+}

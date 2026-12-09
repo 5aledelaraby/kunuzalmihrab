@@ -175,7 +175,26 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
       void start(rec, surah);
     };
     document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    // Memorization mode (scripts/memorize.ts) drives the player with these events.
+    const onPlayAyah = (e: Event) => {
+      const d = (e as CustomEvent<{ surah: number; ayah: number }>).detail;
+      if (d?.surah && d.ayah) void start(null, d.surah, d.ayah);
+    };
+    const onControl = (e: Event) => {
+      const d = (e as CustomEvent<{ action: "seek" | "pause" | "play"; ms?: number }>).detail;
+      const a = audioRef.current;
+      if (!d || !a) return;
+      if (d.action === "seek" && d.ms !== undefined) a.currentTime = d.ms / 1000;
+      else if (d.action === "pause") dispatch({ type: "pause" });
+      else if (d.action === "play") dispatch({ type: "play" });
+    };
+    window.addEventListener("kunuz:play-ayah", onPlayAyah);
+    window.addEventListener("kunuz:control", onControl);
+    return () => {
+      document.removeEventListener("click", onClick);
+      window.removeEventListener("kunuz:play-ayah", onPlayAyah);
+      window.removeEventListener("kunuz:control", onControl);
+    };
   }, [start]);
 
   // Restore the last session (paused, at the saved position).

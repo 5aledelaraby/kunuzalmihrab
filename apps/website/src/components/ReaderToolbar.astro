@@ -8,8 +8,10 @@ interface Props {
   locale: Locale;
   /** Surah to play from (surah pages). */
   playSurah?: number;
+  /** Number of ayahs in that surah (for the memorization range). */
+  ayahCount?: number;
 }
-const { locale, playSurah } = Astro.props;
+const { locale, playSurah, ayahCount } = Astro.props;
 const canTranslate = policy.translation && translation !== null;
 ---
 
@@ -59,6 +61,54 @@ const canTranslate = policy.translation && translation !== null;
           {t(locale, "audio.downloadAll")}
         </button>
       </span>
+    )
+  }
+  {
+    playSurah !== undefined && ayahCount !== undefined && policy.reciters && (
+      <details class="qc-panel memo-panel" data-memo data-surah={playSurah} data-count={ayahCount}>
+        <summary class="btn">{t(locale, "memo.title")}</summary>
+        <form class="qc-pop card memo-form" data-memo-form>
+          <p class="muted small">{t(locale, "memo.help")}</p>
+          <div class="memo-grid">
+            <label>
+              {t(locale, "memo.from")}
+              <input class="input" type="number" name="from" min="1" max={ayahCount} value="1" inputmode="numeric" required />
+            </label>
+            <label>
+              {t(locale, "memo.to")}
+              <input class="input" type="number" name="to" min="1" max={ayahCount} value={Math.min(ayahCount, 5)} inputmode="numeric" required />
+            </label>
+            <label>
+              {t(locale, "memo.eachAyah")}
+              <select class="input" name="each">
+                {[1, 2, 3, 5, 7, 10, 20].map((v) => <option value={v}>{v}×</option>)}
+              </select>
+            </label>
+            <label>
+              {t(locale, "memo.range")}
+              <select class="input" name="range">
+                {[1, 2, 3, 5, 10].map((v) => <option value={v}>{v}×</option>)}
+                <option value="0">∞</option>
+              </select>
+            </label>
+            <label>
+              {t(locale, "memo.pause")}
+              <select class="input" name="gap">
+                {[0, 1, 2, 3, 5, 10].map((v) => <option value={v}>{v === 0 ? t(locale, "memo.noPause") : `${v} ${t(locale, "memo.seconds")}`}</option>)}
+              </select>
+            </label>
+          </div>
+          <div class="memo-actions">
+            <button type="submit" class="btn btn-primary">{t(locale, "memo.start")}</button>
+            <button type="button" class="btn" data-memo-stop hidden>{t(locale, "memo.stop")}</button>
+          </div>
+          <p class="small" data-memo-status aria-live="polite"
+            data-running={t(locale, "memo.running")}
+            data-done={t(locale, "memo.done")}
+            data-no-timing={t(locale, "memo.noTiming")}
+            data-bad={t(locale, "memo.badRange")}></p>
+        </form>
+      </details>
     )
   }
   <span class="group" role="group" aria-label={t(locale, "reader.fontSize")}>
@@ -118,6 +168,7 @@ const canTranslate = policy.translation && translation !== null;
   import "../scripts/offline-download";
   import "../scripts/recitation-picker";
   import "../scripts/qcom-reader";
+  import "../scripts/memorize";
 </script>
 
 <style>
@@ -144,6 +195,17 @@ const canTranslate = policy.translation && translation !== null;
     inline-size: min(22rem, 90vw);
     max-block-size: 60vh;
     overflow: auto;
+  }
+  /* On phones the panels open as a sheet near the bottom of the screen, above the player. */
+  @media (max-width: 40rem) {
+    .qc-pop {
+      position: fixed;
+      inset-inline: 0.75rem;
+      inset-block: auto 6rem;
+      inline-size: auto;
+      max-block-size: 65vh;
+      box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
+    }
   }
   .qc-pop :global(fieldset) {
     border: 0;
