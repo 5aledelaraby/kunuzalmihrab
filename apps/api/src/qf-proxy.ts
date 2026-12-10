@@ -93,12 +93,14 @@ export async function handleQf(request: Request, env: QfEnv, ctx: ExecutionConte
 
   let upstream: Response | null = null;
   let source = "qf";
+  let qfStatus = 0;
   const access = await token(env);
   if (access) {
     upstream = await fetch(`${API}/${path}${qs ? `?${qs}` : ""}`, {
       headers: { "x-auth-token": access, "x-client-id": env.QF_CLIENT_ID!, accept: "application/json" },
     }).catch(() => null);
     if (upstream?.status === 401) cached = null; // the next request asks for a new token
+    qfStatus = upstream?.status ?? 0;
   }
   if (!upstream || !upstream.ok) {
     source = "public";
@@ -106,7 +108,9 @@ export async function handleQf(request: Request, env: QfEnv, ctx: ExecutionConte
       headers: { accept: "application/json" },
     }).catch(() => null);
   }
-  if (!upstream || !upstream.ok) return json({ error: "unavailable" }, 502);
+  // The status from Quran Foundation (never its body or our credentials) helps tell a missing
+  // permission (403) from an outage.
+  if (!upstream || !upstream.ok) return json({ error: "unavailable", qf: qfStatus }, 502);
   const out = new Response(upstream.body, {
     status: 200,
     headers: {
