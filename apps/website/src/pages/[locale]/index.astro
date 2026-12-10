@@ -66,6 +66,32 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
   </section>
 
   <div class="container">
+    {
+      policy.quranText && (
+        <section class="card daily" data-daily hidden aria-labelledby="daily-title">
+          <div class="daily-head">
+            <h2 id="daily-title">
+              <Icon name="sparkle" />
+              {t(locale, "home.daily")}
+            </h2>
+            <a class="daily-ref" data-daily-ref href={`/${locale}/quran`} />
+          </div>
+          <p class="daily-text" lang="ar" dir="rtl" data-daily-text />
+          <p class="daily-tafsir" data-daily-tafsir />
+          <div class="daily-actions">
+            {policy.reciters && (
+              <button type="button" class="btn btn-primary" data-daily-play>
+                <Icon name="play" />
+                {t(locale, "home.dailyListen")}
+              </button>
+            )}
+            <button type="button" class="btn" data-daily-share>
+              {t(locale, "home.dailyShare")}
+            </button>
+          </div>
+        </section>
+      )
+    }
     <h2 class="section-title">{t(locale, "home.forYou")}</h2>
     <ul class="now plain">
       <li>
@@ -262,9 +288,56 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
     label.textContent = `${name} ${at} — ${d.inTime} ${span}`;
   }
 
+  async function daily(ar: boolean) {
+    const box = document.querySelector<HTMLElement>("[data-daily]");
+    if (!box) return;
+    const now = new Date();
+    const day = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 0)) / 86_400_000);
+    try {
+      const v = (await fetch(`/data/daily/${day}.json`).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))) as {
+        key: string;
+        surah: number;
+        ayah: number;
+        surahAr: string;
+        surahEn: string;
+        text: string;
+        tafsir: string | null;
+        translation: string | null;
+      };
+      const n = (x: number) => x.toLocaleString(ar ? "ar-EG" : "en");
+      box.querySelector<HTMLElement>("[data-daily-text]")!.textContent = v.text;
+      const ref = box.querySelector<HTMLAnchorElement>("[data-daily-ref]")!;
+      ref.textContent = ar ? `سورة ${v.surahAr} · ${n(v.ayah)}` : `${v.surahEn} ${v.key}`;
+      ref.href = `/${ar ? "ar" : "en"}/quran/${v.surah}#v${v.surah}-${v.ayah}`;
+      const note = ar ? v.tafsir : v.translation;
+      const tf = box.querySelector<HTMLElement>("[data-daily-tafsir]")!;
+      tf.textContent = note ?? "";
+      tf.dir = ar ? "rtl" : "ltr";
+      const play = box.querySelector<HTMLElement>("[data-daily-play]");
+      if (play) play.dataset.playAyah = v.key;
+      const share = box.querySelector<HTMLButtonElement>("[data-daily-share]")!;
+      share.onclick = async () => {
+        const text = `${v.text}\n— ${ar ? `سورة ${v.surahAr} (${v.ayah})` : `${v.surahEn} ${v.key}`}\n${location.origin}${ref.pathname}`;
+        try {
+          if (navigator.share) await navigator.share({ text });
+          else {
+            await navigator.clipboard.writeText(text);
+            share.textContent = ar ? "تم النسخ ✓" : "Copied ✓";
+          }
+        } catch {
+          // the visitor closed the share sheet
+        }
+      };
+      box.hidden = false;
+    } catch {
+      box.hidden = true;
+    }
+  }
+
   function init() {
     const d = data();
     if (!d) return;
+    void daily(document.documentElement.lang === "ar");
     const ar = document.documentElement.lang === "ar";
     continueReading(d, ar);
     resumeListening(d);
@@ -274,6 +347,53 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
 </script>
 
 <style>
+  .daily {
+    display: grid;
+    gap: var(--space-3);
+    margin-block: var(--space-2) var(--space-4);
+    border-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+  .daily-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .daily-head h2 {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    font-size: var(--text-md);
+    color: var(--color-accent);
+  }
+  .daily-head h2 :global(svg) {
+    inline-size: 1rem;
+  }
+  .daily-ref {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+  .daily-text {
+    margin: 0;
+    font-family: var(--font-quran);
+    font-size: 1.6rem;
+    line-height: 2.1;
+    color: var(--color-quran-text);
+    text-align: center;
+  }
+  .daily-tafsir {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.9;
+    color: var(--color-text-muted);
+  }
+  .daily-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
   .hero {
     position: relative;
     overflow: hidden;

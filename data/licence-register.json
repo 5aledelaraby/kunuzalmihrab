@@ -104,7 +104,7 @@
     },
     {
       "path": "data/quran/translation-en-saheeh.json",
-      "sha256": "3d9c0ff65b63fe6cb4fb38075846c652382932464d654912f3d79171f7a0222b",
+      "sha256": "f3b35b296b654bc24a79f5e9a8482f83070084106fdb2285e8961b73ac37061d",
       "hashed": true,
       "records": 6236,
       "contains": [
@@ -149,7 +149,7 @@
     },
     {
       "path": "data/quran/manifest.json",
-      "sha256": "38f3f5269a320beb3a6c2f00ad268c34a63ae347bef29b9331b54622c64feb7e",
+      "sha256": "b4a9b911e35265d51b67b7ec6ea672ee0772dd5e6ceeb1e99f3548e4b4e7d7f1",
       "hashed": true,
       "records": null,
       "contains": [
@@ -194,7 +194,7 @@
     },
     {
       "path": "data/quran/canonical.lock.json",
-      "sha256": "098081d50585c9aa11311a61ad983af2683f3b508265f37fbe37ebedec07c51a",
+      "sha256": "45731577496e6fc51a0637e3bdc13bd4129a74f05fb5a0568a1c286906f91293",
       "hashed": true,
       "records": null,
       "contains": [
@@ -422,7 +422,7 @@
       "path": "data/import-history.jsonl",
       "sha256": null,
       "hashed": false,
-      "records": 1,
+      "records": 2,
       "contains": [
         "MIHRAB import and lock history"
       ],

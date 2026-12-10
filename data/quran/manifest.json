@@ -67,9 +67,11 @@
         "removed <sup foot_note> footnote markers and HTML tags",
         "collapsed repeated whitespace"
       ],
-      "version": 1,
+      "version": 2,
       "script": "latin",
-      "orthography": "English translation; footnote markers removed (see transforms)"
+      "orthography": "English translation; footnote markers removed (see transforms)",
+      "updatedAt": "2026-12-11",
+      "versionNote": "Quran Foundation's current edition (production Content API, resource 20): 82 punctuation changes, 5 wording revisions"
     }
   ],
   "crossChecks": [
@@ -164,7 +166,7 @@
     },
     {
       "path": "translation-en-saheeh.json",
-      "sha256": "3d9c0ff65b63fe6cb4fb38075846c652382932464d654912f3d79171f7a0222b",
+      "sha256": "f3b35b296b654bc24a79f5e9a8482f83070084106fdb2285e8961b73ac37061d",
       "records": 6236
     }
   ],
