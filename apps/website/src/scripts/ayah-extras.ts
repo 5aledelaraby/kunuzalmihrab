@@ -60,8 +60,16 @@ function addButton(key: string, kind: Kind, total?: number) {
   tools.append(b);
 }
 
+/** Reflections are offered only when the service answers (the permission can take time to apply). */
+let reflectOk: Promise<boolean> | null = null;
+const reflectAvailable = () =>
+  (reflectOk ??= fetch("/qf/quran-reflect/v1/posts/feed?tab=popular&limit=1")
+    .then((r) => r.ok)
+    .catch(() => false));
+
 async function counts() {
   const pages = ayahKeys();
+  const reflect = await reflectAvailable();
   for (const { surah, ayahs } of pages) {
     for (let i = 0; i < ayahs.length; i += 30) {
       const range = `from=${surah}:${ayahs[i]}&to=${surah}:${ayahs[Math.min(i + 29, ayahs.length - 1)]}`;
@@ -77,7 +85,7 @@ async function counts() {
         const key = `${surah}:${a}`;
         if ((qa[key]?.total ?? 0) > 0) addButton(key, "qa", qa[key]!.total);
         if ((hadith[key] ?? 0) > 0) addButton(key, "hadith", hadith[key]);
-        addButton(key, "reflect");
+        if (reflect) addButton(key, "reflect");
       }
     }
   }
