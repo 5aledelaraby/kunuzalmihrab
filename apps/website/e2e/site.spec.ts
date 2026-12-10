@@ -245,10 +245,15 @@ test.describe("reciter picker and listening from an ayah", () => {
     await page.goto("/ar/quran/36");
     const select = page.locator("[data-recitation-picker] select");
     await expect(select).toBeVisible();
-    await expect(select.locator("optgroup").first()).toHaveAttribute("label", "مع تتبّع الآيات");
-    await expect(select.locator("optgroup").first().locator("option")).toHaveCount(1);
+    // Quran.com recitations (word by word) first, then ayah follow-along, then the rest.
+    await expect(select.locator("optgroup").first()).toHaveAttribute(
+      "label",
+      "مع تتبّع كلمة بكلمة (Quran.com)",
+    );
+    await expect(select.locator("optgroup").nth(1)).toHaveAttribute("label", "مع تتبّع الآيات");
+    await expect(select.locator("optgroup").nth(1).locator("option")).toHaveCount(1);
     expect(await select.locator("option").count()).toBeGreaterThan(50);
-    const other = await select.locator("optgroup").nth(1).locator("option").first().getAttribute("value");
+    const other = await select.locator("optgroup").nth(2).locator("option").first().getAttribute("value");
     await select.selectOption(other ?? "");
     await page.reload();
     await expect(page.locator("[data-recitation-picker] select")).toHaveValue(other ?? "");

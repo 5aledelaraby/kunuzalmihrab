@@ -135,7 +135,10 @@ export async function handleAudioRoute(
   if (pathname === READS_PATH) {
     try {
       const [recs, reads] = await Promise.all([catalogRecitations(env, request), timingReads(upstream)]);
-      const ids = recs.filter((r) => reads.some((x) => sameFolder(x.folder, r.server))).map((r) => r.id);
+      // Quran.com recitations (ids from 900000, src/qf-proxy.ts) always come with timing.
+      const ids = recs
+        .filter((r) => r.id >= 900_000 || reads.some((x) => sameFolder(x.folder, r.server)))
+        .map((r) => r.id);
       return json({ recitations: ids }, 200, DAY);
     } catch (err) {
       console.error(JSON.stringify({ level: "error", route: "audio-timing-reads", error: String(err) }));

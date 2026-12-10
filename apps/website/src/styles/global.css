@@ -931,3 +931,15 @@ html.sheet-open body {
     cursor: pointer;
   }
 }
+
+/* Word-by-word follow-along (Quran.com recitations, scripts/follow-along.ts). */
+.ayah-text .w {
+  border-radius: 0.35rem;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.ayah-text .w.is-word {
+  color: var(--color-link);
+  background: color-mix(in srgb, var(--color-primary) 16%, transparent);
+}

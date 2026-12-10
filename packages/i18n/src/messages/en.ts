@@ -93,6 +93,7 @@ export const en: Record<MessageKey, string> = {
   "audio.removeDownload": "Remove download",
   "audio.downloadFailed": "Download failed, try again",
   "audio.reciter": "Reciter",
+  "audio.wordByWord": "Word-by-word follow-along (Quran.com)",
   "audio.followAlong": "With ayah follow-along",
   "audio.otherRecitations": "Other recitations",
   "audio.downloadAll": "Download the whole Quran",

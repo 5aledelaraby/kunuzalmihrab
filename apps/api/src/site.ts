@@ -8,7 +8,7 @@
  *   /qf/…                    → Quran Foundation Content API with our credentials (src/qf-proxy.ts)
  *   POST /t               → visit notifications to the owner's Telegram (src/notify.ts)
  */
-import { handleQf, isQfRoute, type QfEnv } from "./qf-proxy";
+import { handleQf, handleQfAudio, isQfAudioRoute, isQfRoute, type QfEnv } from "./qf-proxy";
 import { handleAudioRoute, isAudioRoute } from "./audio-proxy";
 import api, { type Env } from "./index";
 import { handleNotify } from "./notify";
@@ -37,6 +37,7 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     if (url.pathname === "/v1" || url.pathname.startsWith("/v1/")) return api.fetch(request, env, ctx);
+    if (request.method === "GET" && isQfAudioRoute(url.pathname)) return handleQfAudio(request, env, ctx);
     if (request.method === "GET" && isAudioRoute(url.pathname)) return handleAudioRoute(request, env);
     if (url.pathname === "/t") return handleNotify(request, env, ctx);
     if (isQfRoute(url.pathname)) return handleQf(request, env, ctx);

@@ -47,8 +47,10 @@ async function init() {
   const name = (r: CatalogRecitation) => (ar ? r.reciterAr : (r.reciterEn ?? r.reciterAr));
   const sorted = [...recs].sort((a, b) => name(a).localeCompare(name(b), ar ? "ar" : "en"));
   select.replaceChildren();
+  const words = (r: CatalogRecitation) => r.id >= 900_000; // Quran.com, word by word
   for (const [label, items] of [
-    [select.dataset.labelFollow ?? "", sorted.filter((r) => timed.has(r.id))],
+    [select.dataset.labelWords ?? "", sorted.filter(words)],
+    [select.dataset.labelFollow ?? "", sorted.filter((r) => timed.has(r.id) && !words(r))],
     [select.dataset.labelOther ?? "", sorted.filter((r) => !timed.has(r.id))],
   ] as const) {
     if (items.length === 0) continue;

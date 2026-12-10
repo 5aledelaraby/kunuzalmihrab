@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { reciters, riwayahById, surahs } from "../../lib/data";
-import { policy } from "../../lib/site";
+import { QF_ID_BASE, QF_RECITERS } from "../../lib/qf-reciters";
+import { SITE_URL, policy } from "../../lib/site";
 
 /**
  * Static catalogue used by the audio player: surah names and every recitation with its
@@ -22,6 +23,20 @@ export const GET: APIRoute = () => {
             riwayahEn: riwayahById.get(m.riwayahId)?.nameEn ?? null,
             server: m.server,
             surahs: m.surahs,
+          })),
+        ).concat(
+          // Quran.com recitations with word-by-word timing (served through /qf-audio on our server).
+          QF_RECITERS.map((q) => ({
+            id: QF_ID_BASE + q.qf,
+            reciterId: QF_ID_BASE + q.qf,
+            reciterAr: q.ar,
+            reciterEn: q.en,
+            nameAr: `حفص عن عاصم — ${q.styleAr}`,
+            nameEn: `Hafs from Asim — ${q.styleEn}`,
+            riwayahAr: "حفص عن عاصم",
+            riwayahEn: "Hafs from Asim",
+            server: `${SITE_URL.replace(/\/$/, "")}/qf-audio/${q.qf}/`,
+            surahs: Array.from({ length: 114 }, (_, i) => i + 1),
           })),
         )
       : [],

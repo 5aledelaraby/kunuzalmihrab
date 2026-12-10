@@ -112,3 +112,110 @@ export async function handleQf(request: Request, env: QfEnv, ctx: ExecutionConte
   if (!path.startsWith("verses/random")) ctx.waitUntil(cache.put(cacheKey, out.clone()));
   return out;
 }
+
+/* ── Quran.com recitations with word timing ──────────────────────────────────────────────────
+ * Catalogue ids 900000 + Quran Foundation chapter-reciter id (apps/website/src/lib/qf-reciters.ts).
+ *   GET /qf-audio/{qf}/{NNN}.mp3              → redirect to that surah's audio file
+ *   GET /audio-timing/{9000xx}/{surah}.json   → ayah and word timing (follow-along)
+ *   GET /offline-audio/{9000xx}/{surah}.mp3   → the file from this origin (saved for offline)
+ */
+export const QF_ID_BASE = 900_000;
+const QF_RECITER_IDS = new Set([7, 6, 12, 9, 2, 1, 3, 10, 13, 4, 5, 19, 159, 174]);
+const QF_AUDIO = /^\/qf-audio\/(\d{1,4})\/(\d{3})\.mp3$/;
+const QF_TIMING = /^\/audio-timing\/(9\d{5})\/(\d{1,3})\.json$/;
+const QF_OFFLINE = /^\/offline-audio\/(9\d{5})\/(\d{1,3})\.mp3$/;
+
+export const isQfAudioRoute = (path: string) =>
+  QF_AUDIO.test(path) || QF_TIMING.test(path) || QF_OFFLINE.test(path);
+
+interface ChapterRecitation {
+  audio_file?: {
+    audio_url?: string;
+    timestamps?: {
+      verse_key?: string;
+      timestamp_from?: number;
+      timestamp_to?: number;
+      segments?: unknown[];
+    }[];
+  };
+}
+
+const allowedAudioHost = (u: URL) =>
+  u.protocol === "https:" &&
+  ["download.quranicaudio.com", "audio.qurancdn.com", "verses.quran.foundation"].some(
+    (h) => u.hostname === h || u.hostname.endsWith(`.${h}`),
+  );
+
+async function chapterRecitation(qf: number, surah: number, env: QfEnv, ctx: ExecutionContext) {
+  const res = await handleQf(
+    new Request(`https://kunuzalmihrab.com/qf/chapter_recitations/${qf}/${surah}?segments=true`),
+    env,
+    ctx,
+  );
+  if (!res.ok) return null;
+  return ((await res.json()) as ChapterRecitation).audio_file ?? null;
+}
+
+function parseIds(m: RegExpExecArray, fromCatalogId: boolean): { qf: number; surah: number } | null {
+  const qf = fromCatalogId ? Number(m[1]) - QF_ID_BASE : Number(m[1]);
+  const surah = Number(m[2]);
+  return QF_RECITER_IDS.has(qf) && surah >= 1 && surah <= 114 ? { qf, surah } : null;
+}
+
+export async function handleQfAudio(request: Request, env: QfEnv, ctx: ExecutionContext): Promise<Response> {
+  const path = new URL(request.url).pathname;
+  const audio = QF_AUDIO.exec(path);
+  const timing = audio ? null : QF_TIMING.exec(path);
+  const offline = audio || timing ? null : QF_OFFLINE.exec(path);
+  const m = audio ?? timing ?? offline;
+  const ids = m ? parseIds(m, !audio) : null;
+  if (!ids) return json({ error: "not found" }, 404);
+  const file = await chapterRecitation(ids.qf, ids.surah, env, ctx);
+  if (!file?.audio_url) return json({ error: "unavailable" }, 502);
+  let src: URL;
+  try {
+    src = new URL(file.audio_url);
+  } catch {
+    return json({ error: "unavailable" }, 502);
+  }
+  if (!allowedAudioHost(src)) return json({ error: "unavailable" }, 502);
+
+  if (audio) {
+    return new Response(null, {
+      status: 302,
+      headers: { location: src.toString(), "cache-control": "public, max-age=86400" },
+    });
+  }
+  if (timing) {
+    const ayahs = (file.timestamps ?? []).flatMap((t) => {
+      const ayah = Number(t.verse_key?.split(":")[1]);
+      if (
+        !Number.isInteger(ayah) ||
+        typeof t.timestamp_from !== "number" ||
+        typeof t.timestamp_to !== "number"
+      )
+        return [];
+      const words = (t.segments ?? []).flatMap((s) =>
+        Array.isArray(s) && s.length >= 3 && s.slice(0, 3).every((x) => typeof x === "number") && s[2] > s[1]
+          ? [[s[0], s[1], s[2]] as [number, number, number]]
+          : [],
+      );
+      return [{ ayah, start: t.timestamp_from, end: t.timestamp_to, words }];
+    });
+    if (ayahs.length === 0) return json({ error: "no timing" }, 404);
+    return new Response(JSON.stringify({ recitation: QF_ID_BASE + ids.qf, surah: ids.surah, ayahs }), {
+      headers: {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "public, max-age=604800",
+      },
+    });
+  }
+  const res = await fetch(src.toString(), {
+    cf: { cacheEverything: true, cacheTtl: 604_800 },
+  } as RequestInit);
+  if (!res.ok || !res.body) return json({ error: "unavailable" }, 502);
+  const headers = new Headers({ "content-type": "audio/mpeg", "cache-control": "public, max-age=604800" });
+  const length = res.headers.get("content-length");
+  if (length) headers.set("content-length", length);
+  return new Response(res.body, { status: 200, headers });
+}

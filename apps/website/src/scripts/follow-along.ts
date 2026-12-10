@@ -11,6 +11,8 @@ interface TimedAyah {
   ayah: number;
   start: number;
   end: number;
+  /** Quran.com recitations: [word position, start, end] in milliseconds. */
+  words?: [number, number, number][];
 }
 interface AudioTime {
   recitationId: number;
@@ -51,8 +53,57 @@ function ayahAt(ayahs: TimedAyah[], ms: number): number | null {
   return ayahs[lo]?.ayah ?? null;
 }
 
+let currentWord: HTMLElement | null = null;
+const LETTER = /[\u0621-\u064A\u066E-\u06D3\u06FA-\u06FF]/;
+
+/** Wraps each word of an ayah's Uthmani text in a span (once); pause marks join the word before. */
+function words(el: HTMLElement): HTMLElement[] {
+  const t = el.querySelector<HTMLElement>('.ayah-text[data-script="uthmani"] .t');
+  if (!t) return [];
+  if (!t.dataset.words) {
+    const frag = document.createDocumentFragment();
+    let last: HTMLElement | null = null;
+    let space = "";
+    let n = 0;
+    for (const part of (t.textContent ?? "").split(/(\s+)/)) {
+      if (part === "") continue;
+      if (/^\s+$/.test(part)) {
+        space += part;
+      } else if (!LETTER.test(part) && last) {
+        last.append(space + part); // a pause mark belongs to the word before it
+        space = "";
+      } else {
+        if (space) frag.append(space);
+        space = "";
+        const w = document.createElement("span");
+        w.className = "w";
+        w.dataset.w = String(++n);
+        w.textContent = part;
+        frag.append(w);
+        last = w;
+      }
+    }
+    if (space) frag.append(space);
+    t.replaceChildren(frag);
+    t.dataset.words = String(n);
+  }
+  return [...t.querySelectorAll<HTMLElement>(".w")];
+}
+
+function showWord(surah: number, timed: TimedAyah, ms: number) {
+  const seg = timed.words?.find((w) => w[1] <= ms && ms < w[2]);
+  const el = document.getElementById(`v${surah}-${timed.ayah}`);
+  const next = seg && el ? (words(el)[seg[0] - 1] ?? null) : null;
+  if (next === currentWord) return;
+  currentWord?.classList.remove("is-word");
+  next?.classList.add("is-word");
+  currentWord = next;
+}
+
 function clear() {
   if (currentId) document.getElementById(currentId)?.classList.remove("is-reciting");
+  currentWord?.classList.remove("is-word");
+  currentWord = null;
   currentId = null;
 }
 
@@ -87,7 +138,11 @@ window.addEventListener("kunuz:audio-time", (e) => {
     if (tick !== latest) return;
     const ayah = ayahs ? ayahAt(ayahs, d.ms) : null;
     if (ayah === null) clear();
-    else show(d.surah, ayah);
+    else {
+      show(d.surah, ayah);
+      const timed = ayahs?.find((x) => x.ayah === ayah);
+      if (timed?.words?.length) showWord(d.surah, timed, d.ms);
+    }
   });
 });
 
@@ -96,6 +151,7 @@ for (const type of ["wheel", "touchmove", "keydown"] as const)
 // Arriving on a reading page (or tapping the player's title there): show the ayah being recited now.
 document.addEventListener("astro:after-swap", () => {
   currentId = null;
+  currentWord = null;
   lastUserScroll = 0;
 });
 window.addEventListener("kunuz:follow-now", () => {

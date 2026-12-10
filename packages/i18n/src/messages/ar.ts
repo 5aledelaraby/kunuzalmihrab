@@ -94,6 +94,7 @@ export const ar = {
   "audio.removeDownload": "حذف التحميل",
   "audio.downloadFailed": "تعذّر التحميل، حاول مرة أخرى",
   "audio.reciter": "القارئ",
+  "audio.wordByWord": "مع تتبّع كلمة بكلمة (Quran.com)",
   "audio.followAlong": "مع تتبّع الآيات",
   "audio.otherRecitations": "تلاوات أخرى",
   "audio.downloadAll": "تحميل المصحف كاملًا",
