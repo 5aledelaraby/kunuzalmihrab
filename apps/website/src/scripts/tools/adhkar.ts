@@ -24,7 +24,7 @@ function adhkar() {
     const n = btn.querySelector<HTMLElement>("[data-n]");
     const paint = () => {
       const v = counts[id] ?? 0;
-      if (n) n.textContent = String(v);
+      if (n) n.textContent = v.toLocaleString(document.documentElement.lang === "ar" ? "ar-EG" : "en");
       btn.toggleAttribute("data-done", v >= max);
     };
     paint();

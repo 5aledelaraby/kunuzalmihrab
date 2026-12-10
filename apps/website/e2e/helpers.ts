@@ -21,3 +21,9 @@ export async function stubAudio(page: Page, opts: { failPattern?: RegExp } = {})
     return route.fulfill({ status: 200, body: silence, contentType: "audio/mpeg" });
   });
 }
+
+/** On phones the player starts small; open the full controls when they are hidden. */
+export async function expandPlayer(page: Page): Promise<void> {
+  const more = page.locator(".player-mini .pbtn[aria-expanded='false']");
+  if (await more.isVisible()) await more.click();
+}

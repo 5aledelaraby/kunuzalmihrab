@@ -94,6 +94,8 @@ test.describe("Quran reading", () => {
 
   test("reading settings change font size, mode and script", async ({ page }) => {
     await page.goto("/en/quran/1");
+    // The reading settings live in one panel.
+    await page.locator("[data-settings] > summary").click();
     await page.locator('[data-font="0.1"]').click();
     await expect(page.locator("html")).toHaveAttribute("style", /--quran-scale: 1.1/);
     await page.locator('[data-reader-mode="arabic"]').click();
@@ -102,6 +104,11 @@ test.describe("Quran reading", () => {
     await expect(page.locator('.ayah-text[data-script="simple"]').first()).toBeVisible();
     await page.reload();
     await expect(page.locator(".ayah-translation").first()).toBeHidden();
+    // Back closes the panel without leaving the page.
+    await page.locator("[data-settings] > summary").click();
+    await page.goBack();
+    await expect(page.locator("[data-settings]")).not.toHaveAttribute("open", "");
+    await expect(page).toHaveURL(/\/en\/quran\/1$/);
   });
 });
 
@@ -221,6 +228,7 @@ test.describe("follow along and offline audio", () => {
     await page.evaluate(() => window.dispatchEvent(new CustomEvent("kunuz:audio-time", { detail: null })));
     await expect(page.locator(".ayah.is-reciting")).toHaveCount(0);
 
+    await page.locator("[data-settings] > summary").click();
     const download = page.locator("[data-offline-download]");
     await expect(download).toBeVisible();
     await download.click();

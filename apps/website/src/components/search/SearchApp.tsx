@@ -47,6 +47,11 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
     };
   }, [q, apiUrl]);
 
+  // Names come as "Arabic — English"; show only the page's language.
+  const localName = (name: string) => {
+    const [ar, en] = name.split(" — ");
+    return (locale === "ar" ? ar : en || ar)?.trim() || name;
+  };
   const suggestionHref = (entityId: string) => {
     const [kind, key = ""] = entityId.split(":");
     return kind === "surah"
@@ -127,7 +132,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
           {suggestions.map((x) => (
             <li key={x.entityId}>
               <a className="btn" href={suggestionHref(x.entityId)} data-kind={x.kind}>
-                {x.name}
+                {localName(x.name)}
               </a>
             </li>
           ))}

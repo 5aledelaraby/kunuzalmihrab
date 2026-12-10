@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { stubAudio } from "./helpers";
+import { expandPlayer, stubAudio } from "./helpers";
 
 test.describe("audio player", () => {
   test("listen plays the surah from the default recitation", async ({ page }) => {
@@ -19,6 +19,7 @@ test.describe("audio player", () => {
     await page.goto("/ar/quran/1");
     await page.locator("[data-play-surah]").click();
     await expect(page.locator(".player")).toHaveAttribute("data-status", "playing");
+    await expandPlayer(page);
     await page.getByRole("button", { name: "التالي" }).click();
     await expect(page.getByTestId("player-title")).toContainText("البقرة");
     const repeat = page.locator(".pbtn[data-mode]");
@@ -35,7 +36,8 @@ test.describe("audio player", () => {
     await page.locator("[data-play-surah]").click();
     await expect(page.locator(".player")).toHaveAttribute("data-status", "playing");
     await page.evaluate(() => ((window as unknown as { __marker: boolean }).__marker = true));
-    await page.locator('header a[href="/ar/reciters"]').click();
+    // Header menu on wide screens, bottom tab bar on phones.
+    await page.locator('a[href="/ar/reciters"]:visible').first().click();
     await expect(page).toHaveURL(/\/ar\/reciters$/);
     expect(await page.evaluate(() => (window as unknown as { __marker?: boolean }).__marker)).toBe(true);
     await expect(page.locator(".player")).toBeVisible();
@@ -77,6 +79,7 @@ test.describe("audio player", () => {
     await stubAudio(page);
     await page.goto("/ar/quran/1");
     await page.locator("[data-play-surah]").click();
+    await expandPlayer(page);
     await page.getByRole("button", { name: "قائمة التشغيل" }).click();
     await page.locator(".player-panel select").selectOption("15");
     await expect(page.locator(".player-panel select")).toHaveValue("on");

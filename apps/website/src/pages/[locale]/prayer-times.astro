@@ -57,10 +57,11 @@ const methods = [
     <section class="prayer card" data-prayer data-locale={locale} data-l={JSON.stringify(L)}>
       <p class="hijri" data-hijri></p>
       <div class="controls">
-        <button type="button" class="btn btn-primary" data-locate>{L.locate}</button>
+        <button type="button" class="btn btn-primary locate" data-locate>📍 {L.locate}</button>
+        <span class="or">{locale === "ar" ? "أو اكتب مدينتك" : "or type your city"}</span>
         <input class="input" data-city placeholder={L.city} autocomplete="address-level2" />
         <input class="input" data-country placeholder={L.country} autocomplete="country-name" />
-        <button type="button" class="btn" data-show>{L.show}</button>
+        <button type="button" class="btn show" data-show>{L.show}</button>
         <label class="method">
           <span>{L.method}</span>
           <select class="input" data-method>
@@ -89,28 +90,42 @@ const methods = [
     font-weight: 600;
   }
   .controls {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: var(--space-2);
     align-items: end;
   }
   .controls .input {
-    flex: 1 1 8rem;
     min-inline-size: 0;
+  }
+  .locate,
+  .show,
+  .or,
+  .method {
+    grid-column: 1 / -1;
+  }
+  .locate {
+    min-block-size: 3rem;
+  }
+  .or {
+    text-align: center;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
   }
   .method {
     display: grid;
     gap: var(--space-1);
-    flex: 1 1 100%;
     font-size: var(--text-sm);
   }
   .next {
     margin: 0;
     padding: var(--space-3);
     border-radius: var(--radius-md);
-    background: var(--color-band);
-    color: var(--color-on-band);
+    background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 30%, transparent);
+    color: var(--color-text);
     font-weight: 600;
+    text-align: center;
   }
   .next:empty {
     display: none;

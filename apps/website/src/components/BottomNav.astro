@@ -14,7 +14,7 @@ type Key = Parameters<typeof t>[1];
 const current = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
 const tabs: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key; exact?: boolean }[] = [
   { href: `/${locale}`, icon: "home", label: "nav.home", exact: true },
-  { href: `/${locale}/quran`, icon: "book", label: "nav.quran" },
+  { href: `/${locale}/quran`, icon: "book", label: "nav.quranShort" },
   { href: `/${locale}/reciters`, icon: "mic", label: "nav.reciters" },
   { href: `/${locale}/prayer-times`, icon: "clock", label: "nav.prayerShort" },
 ];

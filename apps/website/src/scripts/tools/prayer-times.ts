@@ -98,15 +98,15 @@ function render(box: HTMLElement, day: Day, locale: string, L: Record<string, st
         return li;
       }),
     );
-    if (!upcoming) {
-      next.textContent = L.done ?? "";
-      return;
-    }
-    const diff = toMin(day.timings[upcoming] ?? "00:00") - now;
+    // After Isha: the next prayer is tomorrow's Fajr (today's time is a close guide).
+    const target = upcoming ?? "Fajr";
+    let diff = toMin(day.timings[target] ?? "00:00") - now;
+    if (diff < 0) diff += 24 * 60;
     const hh = Math.floor(diff / 60);
     const mm = diff % 60;
     const span = locale === "ar" ? `${hh ? `${hh} س ` : ""}${mm} د` : `${hh ? `${hh} h ` : ""}${mm} min`;
-    next.textContent = `${L.next}: ${names[upcoming]} ${(day.timings[upcoming] ?? "").slice(0, 5)} — ${L.in} ${span}`;
+    const tomorrow = upcoming ? "" : locale === "ar" ? " (غدًا)" : " (tomorrow)";
+    next.textContent = `${L.next}: ${names[target]}${tomorrow} ${(day.timings[target] ?? "").slice(0, 5)} — ${L.in} ${span}`;
   };
   tick();
   window.clearInterval(timer);
