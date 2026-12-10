@@ -133,8 +133,13 @@ async function main() {
   const localTranslation = new Map(
     Object.entries(local.translations.find((t) => t.id === "en-saheeh")?.verses ?? {}),
   );
+  const ours = {
+    uthmani: editionTexts(local, "uthmani"),
+    simple: editionTexts(local, "simple"),
+    translation: localTranslation,
+  };
   const results = {
-    uthmani: compareEditions(editionTexts(local, "uthmani"), remote.uthmani),
+    uthmani: compareEditions(ours.uthmani, remote.uthmani),
     simple: compareEditions(editionTexts(local, "simple"), remote.simple),
     translation: compareEditions(localTranslation, remote.translation),
   };
@@ -149,6 +154,23 @@ async function main() {
     console.log(
       `${name}: ${r.compared} verses compared — ${same ? "identical" : `${r.changed.length} differ, ${r.onlyInA.length + r.onlyInB.length} missing`}`,
     );
+    // Sort the differences: spacing only, Quran pause marks (waqf signs) only, or real text.
+    const spaces = (t: string) => t.replace(/\s+/g, " ").trim();
+    const WAQF = /[\u06D6-\u06DC\u06DE\u06E9]/g;
+    const a = ours[name as keyof typeof ours];
+    const b = remote[name as keyof typeof remote];
+    const kinds = { spacing: 0, pauseMarks: 0, text: [] as string[] };
+    for (const d of r.changed) {
+      const x = a.get(d.key) ?? "";
+      const y = b.get(d.key) ?? "";
+      if (spaces(x) === spaces(y)) kinds.spacing++;
+      else if (spaces(x.replace(WAQF, "")) === spaces(y.replace(WAQF, ""))) kinds.pauseMarks++;
+      else kinds.text.push(d.key);
+    }
+    if (!same)
+      console.log(
+        `  kinds: ${kinds.spacing} spacing only, ${kinds.pauseMarks} pause marks only, ${kinds.text.length} other (${kinds.text.slice(0, 15).join(" ")})`,
+      );
     for (const d of r.changed.slice(0, 10)) console.log(`  ${d.key} at ${d.at}: ours …${d.a}… / QF …${d.b}…`);
   }
   console.log(
