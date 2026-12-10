@@ -20,19 +20,27 @@ const num = (v: number) => formatNumber(locale, v);
       <a class="btn" href={`/${locale}/quran/juz`}>{t(locale, "quran.juzs")}</a>
       <a class="btn" href={`/${locale}/quran/page/1`}>{t(locale, "quran.pages")}</a>
     </nav>
+    <div class="order-switch" role="group" aria-label={t(locale, "quran.orderLabel")}>
+      <button type="button" class="btn" data-order-mode="mushaf" aria-pressed="true">{t(locale, "quran.orderMushaf")}</button>
+      <button type="button" class="btn" data-order-mode="revelation" aria-pressed="false">{t(locale, "quran.orderRevelation")}</button>
+    </div>
+    <p class="card order-note" data-order-note hidden>
+      {t(locale, "quran.revelationNote")} <button type="button" class="link-btn" data-order-mode="mushaf">{t(locale, "quran.backToMushafOrder")}</button>
+    </p>
     <label class="visually-hidden" for="surah-filter">{t(locale, "quran.filter")}</label>
     <input id="surah-filter" class="input filter" type="search" placeholder={t(locale, "quran.filter")} autocomplete="off" />
     <ul class="grid list" id="surah-list">
       {
         surahs.map((s) => (
-          <li data-search={`${s.number} ${normalizeArabic(s.nameArabic)} ${s.nameSimple.toLowerCase()} ${s.nameComplex.toLowerCase()}`}>
+          <li data-n={s.number} data-rev={s.revelationOrder} data-search={`${s.number} ${normalizeArabic(s.nameArabic)} ${s.nameSimple.toLowerCase()} ${s.nameComplex.toLowerCase()}`}>
             <a class="card surah-card" href={`/${locale}/quran/${s.number}`}>
-              <span class="surah-num">{num(s.number)}</span>
+              <span class="surah-num" data-num={num(s.number)} data-rev-num={num(s.revelationOrder)}>{num(s.number)}</span>
               <span class="names">
                 <span class="ar-name" lang="ar">{s.nameArabic}</span>
                 <span class="meta">
                   {locale === "en" ? `${s.nameSimple} · ` : ""}
                   {s.revelationPlace === "makkah" ? t(locale, "quran.makkah") : t(locale, "quran.madinah")} · {num(s.versesCount)} {t(locale, "quran.ayahs")}
+                  <span class="rev-only"> · {t(locale, "quran.mushafPosition")} {num(s.number)}</span>
                 </span>
               </span>
             </a>
@@ -46,7 +54,41 @@ const num = (v: number) => formatNumber(locale, v);
 
 <script>
   import { normalizeArabic } from "@mihrab/search";
+  const ORDER_KEY = "kunuz:v1:surah-order";
+  function setOrder(mode: string) {
+    const rev = mode === "revelation";
+    const list = document.querySelector<HTMLElement>("#surah-list");
+    if (!list) return;
+    list.classList.toggle("by-revelation", rev);
+    const key = (li: HTMLElement) => Number(rev ? li.dataset.rev : li.dataset.n);
+    list.append(...[...list.querySelectorAll<HTMLElement>(":scope > li")].sort((a, b) => key(a) - key(b)));
+    document.querySelectorAll<HTMLElement>(".surah-num[data-rev-num]").forEach((n) => {
+      n.textContent = (rev ? n.dataset.revNum : n.dataset.num) ?? "";
+    });
+    document.querySelectorAll<HTMLButtonElement>(".order-switch [data-order-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.orderMode === mode)));
+    const note = document.querySelector<HTMLElement>("[data-order-note]");
+    if (note) note.hidden = !rev;
+  }
+  document.addEventListener("click", (e) => {
+    const b = (e.target as Element | null)?.closest<HTMLElement>("[data-order-mode]");
+    if (!b) return;
+    const mode = b.dataset.orderMode === "revelation" ? "revelation" : "mushaf";
+    try {
+      localStorage.setItem(ORDER_KEY, mode);
+    } catch {
+      // this visit only
+    }
+    setOrder(mode);
+  });
   function init() {
+    if (!document.querySelector("#surah-list")) return;
+    let saved = "mushaf";
+    try {
+      saved = localStorage.getItem(ORDER_KEY) ?? "mushaf";
+    } catch {
+      // default order
+    }
+    setOrder(saved);
     const input = document.querySelector<HTMLInputElement>("#surah-filter");
     const items = [...document.querySelectorAll<HTMLLIElement>("#surah-list > li")];
     const empty = document.querySelector<HTMLElement>("#no-match");
@@ -55,7 +97,7 @@ const num = (v: number) => formatNumber(locale, v);
       const q = normalizeArabic(input.value);
       let shown = 0;
       for (const li of items) {
-        const hit = !q || (li.dataset.search ?? "").includes(q) || li.dataset.search?.split(" ")[0] === q;
+        const hit = !q || (li.dataset.search ?? "").includes(q) || li.dataset.search?.split(" ")[0] === q || (items[0]?.parentElement?.classList.contains("by-revelation") && li.dataset.rev === q);
         li.hidden = !hit;
         if (hit) shown++;
       }
@@ -76,6 +118,33 @@ const num = (v: number) => formatNumber(locale, v);
     background: var(--color-primary);
     color: var(--color-on-primary);
     border-color: var(--color-primary);
+  }
+  .order-switch {
+    display: flex;
+    gap: var(--space-2);
+    margin-block-end: var(--space-3);
+  }
+  .order-switch .btn[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+    border-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
+  }
+  .order-note {
+    margin-block: 0 var(--space-3);
+  }
+  .link-btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: var(--color-link);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .rev-only {
+    display: none;
+  }
+  .by-revelation .rev-only {
+    display: inline;
   }
   .filter {
     margin-block-end: var(--space-4);
