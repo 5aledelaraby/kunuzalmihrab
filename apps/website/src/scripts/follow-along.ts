@@ -96,7 +96,9 @@ function showWord(surah: number, timed: TimedAyah, ms: number) {
   // Mushaf page view (scripts/mushaf.ts) draws its words after loading, and its words carry
   // Quran Foundation's own positions, so it is checked on every tick.
   const key = `${surah}:${timed.ayah}`;
-  document.querySelectorAll<HTMLElement>(`.mw[data-key="${key}"]:not(.is-reciting)`).forEach((w) => w.classList.add("is-reciting"));
+  document
+    .querySelectorAll<HTMLElement>(`.mw[data-key="${key}"]:not(.is-reciting)`)
+    .forEach((w) => w.classList.add("is-reciting"));
   const mw = seg ? document.querySelector(`.mw[data-key="${key}"][data-w="${seg[0]}"]`) : null;
   if (mw !== mushafWord) {
     mushafWord?.classList.remove("is-word");
@@ -116,7 +118,9 @@ function clear() {
   currentWord?.classList.remove("is-word");
   currentWord = null;
   currentId = null;
-  document.querySelectorAll(".mw.is-reciting, .mw.is-word").forEach((w) => w.classList.remove("is-reciting", "is-word"));
+  document
+    .querySelectorAll(".mw.is-reciting, .mw.is-word")
+    .forEach((w) => w.classList.remove("is-reciting", "is-word"));
   mushafWord = null;
 }
 

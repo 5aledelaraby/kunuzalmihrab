@@ -28,7 +28,9 @@ const BISMILLAH = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلر
 function pageFont(page: number): Promise<boolean> {
   let p = loaded.get(page);
   if (!p) {
-    const face = new FontFace(`qcf-p${page}`, `url(${FONT_BASE}p${page}.woff2) format("woff2")`, { display: "block" });
+    const face = new FontFace(`qcf-p${page}`, `url(${FONT_BASE}p${page}.woff2) format("woff2")`, {
+      display: "block",
+    });
     p = face
       .load()
       .then((f) => {
@@ -97,7 +99,8 @@ async function render(box: HTMLElement) {
     if (!words) {
       // A heading slot: belongs to the next surah that starts below it on this page, or to the next page.
       let target: number | null = null;
-      for (const [s, l] of firstLine) if (l > ln && (target === null || l < (firstLine.get(target) ?? 99))) target = s;
+      for (const [s, l] of firstLine)
+        if (l > ln && (target === null || l < (firstLine.get(target) ?? 99))) target = s;
       if (target !== null) {
         const d = (firstLine.get(target) ?? 0) - ln;
         const hasBismillah = target !== 1 && target !== 9;
@@ -151,7 +154,9 @@ function show(mode: "mushaf" | "ayahs") {
 function select(word: HTMLElement) {
   const key = word.dataset.key ?? "";
   document.querySelectorAll(".mw.is-selected").forEach((e) => e.classList.remove("is-selected"));
-  document.querySelectorAll<HTMLElement>(`.mw[data-key="${key}"]`).forEach((e) => e.classList.add("is-selected"));
+  document
+    .querySelectorAll<HTMLElement>(`.mw[data-key="${key}"]`)
+    .forEach((e) => e.classList.add("is-selected"));
   const bar = document.querySelector<HTMLElement>("[data-mushaf-bar]");
   if (!bar) return;
   const [s, a] = key.split(":");
@@ -160,7 +165,8 @@ function select(word: HTMLElement) {
     ? `الآية ${Number(a).toLocaleString("ar-EG")}`
     : `Ayah ${key}`;
   bar.querySelector<HTMLElement>("[data-bar-play]")!.dataset.playAyah = key;
-  bar.querySelector<HTMLAnchorElement>("[data-bar-tafsir]")!.href = `/${ar ? "ar" : "en"}/quran/${s}#v${s}-${a}`;
+  bar.querySelector<HTMLAnchorElement>("[data-bar-tafsir]")!.href =
+    `/${ar ? "ar" : "en"}/quran/${s}#v${s}-${a}`;
   bar.hidden = false;
 }
 
