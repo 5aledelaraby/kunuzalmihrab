@@ -90,8 +90,19 @@ function words(el: HTMLElement): HTMLElement[] {
   return [...t.querySelectorAll<HTMLElement>(".w")];
 }
 
+let mushafWord: Element | null = null;
 function showWord(surah: number, timed: TimedAyah, ms: number) {
   const seg = timed.words?.find((w) => w[1] <= ms && ms < w[2]);
+  // Mushaf page view (scripts/mushaf.ts) draws its words after loading, and its words carry
+  // Quran Foundation's own positions, so it is checked on every tick.
+  const key = `${surah}:${timed.ayah}`;
+  document.querySelectorAll<HTMLElement>(`.mw[data-key="${key}"]:not(.is-reciting)`).forEach((w) => w.classList.add("is-reciting"));
+  const mw = seg ? document.querySelector(`.mw[data-key="${key}"][data-w="${seg[0]}"]`) : null;
+  if (mw !== mushafWord) {
+    mushafWord?.classList.remove("is-word");
+    mw?.classList.add("is-word");
+    mushafWord = mw;
+  }
   const el = document.getElementById(`v${surah}-${timed.ayah}`);
   const next = seg && el ? (words(el)[seg[0] - 1] ?? null) : null;
   if (next === currentWord) return;
@@ -105,19 +116,30 @@ function clear() {
   currentWord?.classList.remove("is-word");
   currentWord = null;
   currentId = null;
+  document.querySelectorAll(".mw.is-reciting, .mw.is-word").forEach((w) => w.classList.remove("is-reciting", "is-word"));
+  mushafWord = null;
 }
 
 function show(surah: number, ayah: number) {
   const id = `v${surah}-${ayah}`;
   if (id === currentId) return;
+  const wasHere = currentId !== null && !!document.getElementById(currentId);
   clear();
   const el = document.getElementById(id);
-  if (!el) return;
+  if (!el) {
+    // On a mushaf page, the recitation moved past its last ayah: turn the page.
+    const pg = /^\/(ar|en)\/quran\/page\/(\d{1,3})$/.exec(location.pathname);
+    if (pg && wasHere && Number(pg[2]) < 604) void navigate(`/${pg[1]}/quran/page/${Number(pg[2]) + 1}`);
+    return;
+  }
   currentId = id;
   el.classList.add("is-reciting");
-  if (Date.now() - lastUserScroll > FOLLOW_PAUSE_MS) {
+  const mw = [...document.querySelectorAll<HTMLElement>(`.mw[data-key="${surah}:${ayah}"]`)];
+  mw.forEach((w) => w.classList.add("is-reciting"));
+  const target = el.offsetParent ? el : (mw[0] ?? el);
+  if (Date.now() - lastUserScroll > FOLLOW_PAUSE_MS && target.offsetParent) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+    target.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
   }
 }
 
@@ -152,6 +174,7 @@ for (const type of ["wheel", "touchmove", "keydown"] as const)
 document.addEventListener("astro:after-swap", () => {
   currentId = null;
   currentWord = null;
+  mushafWord = null;
   lastUserScroll = 0;
 });
 window.addEventListener("kunuz:follow-now", () => {
