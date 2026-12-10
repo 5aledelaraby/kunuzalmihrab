@@ -177,6 +177,8 @@ export const ar = {
   "theme.sepia": "القراءة",
   "theme.dark": "داكن",
   "home.surahList": "قائمة السور",
+  "rb.searchSurah": "ابحث عن سورة",
+  "rb.searchNumber": "اكتب الرقم",
   "reader.mode": "وضع القراءة",
   "reader.modeArabic": "النص فقط",
   "reader.modeTranslation": "مع التفسير",

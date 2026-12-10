@@ -1,0 +1,67 @@
+---
+/**
+ * Quran navigation drawer (as on quran.com): opened from the surah name in the reading bar.
+ * Tabs for surah, ayah, juz and page, with a search box. Surahs and juz are in the page; the ayah
+ * and page lists are drawn when their tab opens (scripts/surah-nav.ts).
+ */
+import { formatNumber, t, type Locale } from "@mihrab/i18n";
+import { juzIndex, surahs } from "../lib/data";
+
+interface Props {
+  locale: Locale;
+  surah: number;
+}
+const { locale, surah } = Astro.props;
+const num = (v: number) => formatNumber(locale, v);
+const name = (n: number) => {
+  const s = surahs[n - 1]!;
+  return locale === "ar" ? s.nameArabic : s.nameSimple;
+};
+const counts = surahs.map((s) => s.versesCount);
+---
+
+<details class="qc-panel surah-nav" data-surah-nav data-locale={locale} data-surah={surah} data-counts={JSON.stringify(counts)}>
+  <summary class="rb-surah-btn">
+    <span data-rb-surah-label>{num(surah)}. {name(surah)}</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z" fill="currentColor"></path></svg>
+  </summary>
+  <div class="qc-pop nav-sheet" role="dialog" aria-label={t(locale, "rb.chooseSurah")}>
+    <div class="nav-tabs" role="tablist">
+      <button type="button" role="tab" data-nav-tab="surah" aria-selected="true">{t(locale, "quran.surah")}</button>
+      <button type="button" role="tab" data-nav-tab="ayah" aria-selected="false">{t(locale, "quran.ayah")}</button>
+      <button type="button" role="tab" data-nav-tab="juz" aria-selected="false">{t(locale, "quran.juz")}</button>
+      <button type="button" role="tab" data-nav-tab="page" aria-selected="false">{t(locale, "rb.page")}</button>
+    </div>
+    <input class="nav-search" type="search" data-nav-search placeholder={t(locale, "rb.searchSurah")} aria-label={t(locale, "rb.searchSurah")} data-ph-surah={t(locale, "rb.searchSurah")} data-ph-num={t(locale, "rb.searchNumber")} />
+    <ol class="nav-list" data-nav-list="surah">
+      {
+        surahs.map((s) => (
+          <li data-q={`${s.number} ${s.nameArabic} ${s.nameSimple.toLowerCase()}`}>
+            <a href={`/${locale}/quran/${s.number}`} aria-current={s.number === surah ? "true" : undefined}>
+              <span class="n">{num(s.number)}</span>
+              {name(s.number)}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    <ol class="nav-list" data-nav-list="ayah" hidden></ol>
+    <ol class="nav-list" data-nav-list="juz" hidden>
+      {
+        juzIndex.map((j) => (
+          <li data-q={String(j.number)}>
+            <a href={`/${locale}/quran/juz/${j.number}`}>
+              <span class="n">{num(j.number)}</span>
+              {t(locale, "quran.juz")} {num(j.number)} <span class="sub">{name(j.start.surah)} {num(j.start.ayah)}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    <ol class="nav-list nav-grid" data-nav-list="page" hidden></ol>
+  </div>
+</details>
+
+<script>
+  import "../scripts/surah-nav";
+</script>

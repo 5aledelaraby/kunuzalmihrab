@@ -7,6 +7,7 @@
 import { formatNumber, t, type Locale } from "@mihrab/i18n";
 import { surahs } from "../lib/data";
 import Icon from "./Icon.astro";
+import SurahNav from "./SurahNav.astro";
 
 interface Props {
   locale: Locale;
@@ -28,12 +29,9 @@ const num = (v: number) => formatNumber(locale, v);
       <span data-rb-div data-juz-label={t(locale, "rb.juz")} data-hizb-label={t(locale, "rb.hizb")}>{t(locale, "rb.juz")} {num(juz)} / {t(locale, "rb.hizb")} {num(hizb)}</span>
     </div>
     <div class="rb-main">
-      <label class="rb-surah">
-        <span class="visually-hidden">{t(locale, "rb.chooseSurah")}</span>
-        <select data-rb-surah>
-          {surahs.map((s) => <option value={s.number} selected={s.number === surah}>{num(s.number)}. {locale === "ar" ? s.nameArabic : s.nameSimple}</option>)}
-        </select>
-      </label>
+      <div class="rb-surah" data-names={JSON.stringify(surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple)))}>
+        <SurahNav locale={locale} surah={surah} />
+      </div>
       {
         reading && (
           <div class="rb-views" role="group" aria-label={t(locale, "mushaf.view")} data-view-switch>

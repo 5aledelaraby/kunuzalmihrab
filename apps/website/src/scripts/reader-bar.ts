@@ -2,7 +2,6 @@
  * Reading bar (components/ReaderBar.astro): keeps page / juz / hizb in step with what is at the top
  * of the screen, opens another surah from the picker, and opens the reader settings.
  */
-import { navigate } from "astro:transitions/client";
 
 const fmt = (n: number) => (document.documentElement.lang === "ar" ? n.toLocaleString("ar-EG") : String(n));
 let raf = 0;
@@ -40,8 +39,20 @@ function update() {
   if (p && page) p.textContent = `${p.dataset.label} ${fmt(page)}`;
   if (d && juz && hizb)
     d.textContent = `${d.dataset.juzLabel} ${fmt(juz)} / ${d.dataset.hizbLabel} ${fmt(hizb)}`;
-  const sel = bar.querySelector<HTMLSelectElement>("[data-rb-surah]");
-  if (sel && surah && sel.value !== String(surah)) sel.value = String(surah);
+  const label = bar.querySelector<HTMLElement>("[data-rb-surah-label]");
+  const names = JSON.parse(bar.querySelector<HTMLElement>("[data-names]")?.dataset.names ?? "[]") as string[];
+  if (label && surah && names[surah - 1]) {
+    label.textContent = `${fmt(surah)}. ${names[surah - 1]}`;
+    const nav = bar.querySelector<HTMLElement>("[data-surah-nav]");
+    if (nav && nav.dataset.surah !== String(surah)) {
+      nav.dataset.surah = String(surah);
+      const ayahs = nav.querySelector<HTMLElement>('[data-nav-list="ayah"]');
+      if (ayahs) {
+        ayahs.replaceChildren();
+        delete ayahs.dataset.filled;
+      }
+    }
+  }
 }
 
 const schedule = () => {
@@ -52,13 +63,6 @@ window.addEventListener("resize", schedule);
 window.addEventListener("kunuz:view", () => {
   last = "";
   schedule();
-});
-
-document.addEventListener("change", (e) => {
-  const sel = (e.target as Element | null)?.closest<HTMLSelectElement>("[data-rb-surah]");
-  if (!sel) return;
-  const locale = sel.closest<HTMLElement>("[data-reader-bar]")?.dataset.locale ?? "ar";
-  void navigate(`/${locale}/quran/${sel.value}`);
 });
 
 document.addEventListener("click", (e) => {

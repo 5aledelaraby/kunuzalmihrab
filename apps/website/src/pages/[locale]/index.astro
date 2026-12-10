@@ -12,15 +12,16 @@ import { PUBLIC_SITE, SITE_URL, assertLocale, localePaths, policy, visibleSectio
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 type Key = Parameters<typeof t>[1];
-const tiles: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key }[] = [
-  { href: "/quran", icon: "book", label: "nav.quran" },
-  { href: "/reciters", icon: "mic", label: "nav.reciters" },
-  { href: "/prayer-times", icon: "clock", label: "nav.prayer" },
-  { href: "/adhkar", icon: "beads", label: "nav.adhkar" },
-  { href: "/hadith", icon: "scroll", label: "nav.hadith" },
-  { href: "/qibla", icon: "compass", label: "nav.qibla" },
-  { href: "/quran/juz", icon: "grid", label: "home.quickJuz" },
-  { href: "/library", icon: "library", label: "nav.library" },
+// Each section has its own soft colour (owner request 2026-12-11: a little colour on the homepage).
+const tiles: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key; c: string }[] = [
+  { href: "/quran", icon: "book", label: "nav.quran", c: "#1f7a5a" },
+  { href: "/reciters", icon: "mic", label: "nav.reciters", c: "#2f6aa8" },
+  { href: "/prayer-times", icon: "clock", label: "nav.prayer", c: "#b26a12" },
+  { href: "/adhkar", icon: "beads", label: "nav.adhkar", c: "#7a4fb0" },
+  { href: "/hadith", icon: "scroll", label: "nav.hadith", c: "#a8473f" },
+  { href: "/qibla", icon: "compass", label: "nav.qibla", c: "#14808a" },
+  { href: "/quran/juz", icon: "grid", label: "home.quickJuz", c: "#8a6a1f" },
+  { href: "/library", icon: "library", label: "nav.library", c: "#45559e" },
 ];
 const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple));
 ---
@@ -35,9 +36,12 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
   ]}
 >
   <section class="hero">
-    <div class="glow" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <span class="hero-mark"><Wordmark height={112} markOnly /></span>
+    <div class="container hero-card">
+      <div class="hero-art" aria-hidden="true">
+        <img src="/brand/hero.webp" srcset="/brand/hero-600.webp 600w, /brand/hero.webp 890w" sizes="(max-width: 56rem) 100vw, 56rem" alt="" width="890" height="392" fetchpriority="high" decoding="async" />
+      </div>
+      <div class="hero-inner">
+      <span class="hero-mark"><Wordmark height={84} markOnly /></span>
       <Wordmark height={64} textOnly title={t(locale, "brand.name")} />
       <h1>{t(locale, "brand.tagline")}</h1>
       <p class="sub">{t(locale, "brand.descriptor")}</p>
@@ -75,6 +79,7 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
           </form>
         )
       }
+      </div>
     </div>
   </section>
 
@@ -129,7 +134,7 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
     <h2 class="section-title">{t(locale, "home.forYou")}</h2>
     <ul class="now plain">
       <li>
-        <a class="card now-card" href={`/${locale}/quran/1`} data-continue>
+        <a class="card now-card" href={`/${locale}/quran/1`} data-continue style="--c:#1f7a5a">
           <span class="now-icon"><Icon name="book" /></span>
           <span class="now-text">
             <strong>{t(locale, "home.continue")}</strong>
@@ -141,7 +146,7 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
       {
         policy.reciters && (
           <li>
-            <button type="button" class="card now-card" data-play-surah="1" data-resume>
+            <button type="button" class="card now-card" data-play-surah="1" data-resume style="--c:#2f6aa8">
               <span class="now-icon"><Icon name="headphones" /></span>
               <span class="now-text">
                 <strong>{t(locale, "home.resumeListening")}</strong>
@@ -153,7 +158,7 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
         )
       }
       <li>
-        <a class="card now-card" href={`/${locale}/prayer-times`} data-next-prayer>
+        <a class="card now-card" href={`/${locale}/prayer-times`} data-next-prayer style="--c:#b26a12">
           <span class="now-icon"><Icon name="clock" /></span>
           <span class="now-text">
             <strong data-next-title>{t(locale, "home.nextPrayer")}</strong>
@@ -169,7 +174,7 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
       {
         tiles.map((tile) => (
           <li>
-            <a class="tile" href={`/${locale}${tile.href}`}>
+            <a class="tile" href={`/${locale}${tile.href}`} style={`--c:${tile.c}`}>
               <span class="tile-icon">
                 <Icon name={tile.icon} />
               </span>
@@ -428,49 +433,79 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
     flex-wrap: wrap;
     gap: var(--space-2);
   }
+  /* Homepage banner (owner's artwork, 2026-12-11): the mosque under an arch, then an emerald
+     panel with the logo and the name in gold. */
   .hero {
-    position: relative;
-    overflow: hidden;
-    padding-block: clamp(2.5rem, 8vw, 5rem) clamp(2.5rem, 6vw, 4rem);
-    margin-block-end: var(--space-5);
-    isolation: isolate;
-    border-block-end: 1px solid var(--color-border);
-    background: linear-gradient(180deg, var(--color-surface), var(--color-bg));
+    padding-block: var(--space-3) var(--space-5);
   }
-  /* Faint interlaced eight-point stars, the logo's own geometry, fading out from the centre. */
-  .hero::after {
+  .hero-card {
+    position: relative;
+    max-inline-size: 56rem;
+    border-radius: 1.6rem;
+    overflow: hidden;
+    padding: 0;
+    background: linear-gradient(180deg, #0f3d30 0%, #0b2f25 55%, #0a291f 100%);
+    box-shadow: 0 20px 50px rgb(10 41 31 / 0.25);
+    isolation: isolate;
+    --logo-ink: #e6c77d;
+    --logo-paper: #0b2f25;
+  }
+  .hero-art {
+    position: relative;
+    aspect-ratio: 890 / 392;
+  }
+  .hero-art img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .hero-art::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    block-size: 45%;
+    background: linear-gradient(180deg, transparent, #0f3d30);
+  }
+  /* A gold geometric border and soft star lattice on the emerald panel. */
+  .hero-card::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23B88F3E' stroke-opacity='.22' stroke-width='1'%3E%3Crect x='30' y='30' width='36' height='36'/%3E%3Crect x='30' y='30' width='36' height='36' transform='rotate(45 48 48)'/%3E%3Cpath d='M0 48h22M74 48h22M48 0v22M48 74v22'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 96px 96px;
-    mask-image: radial-gradient(75% 70% at 50% 35%, #000 20%, transparent 85%);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23E6C77D' stroke-opacity='.1' stroke-width='1'%3E%3Crect x='25' y='25' width='30' height='30'/%3E%3Crect x='25' y='25' width='30' height='30' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 80px 80px;
   }
-  .glow {
+  .hero-card::before {
+    content: "";
     position: absolute;
-    inset: -20% 10% auto;
-    block-size: 90%;
-    z-index: -1;
-    background: radial-gradient(45% 50% at 50% 30%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 70%);
-    filter: blur(12px);
+    inset: 8px;
+    z-index: 2;
+    border: 1px solid rgb(230 199 125 / 0.35);
+    border-radius: 1.2rem;
+    pointer-events: none;
   }
   .hero-inner {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
     gap: var(--space-2);
+    padding: 0 var(--space-4) var(--space-5);
+    margin-block-start: -3.2rem;
+    color: #f6ecd5;
   }
   .hero-mark {
     display: block;
-    filter: drop-shadow(0 10px 24px color-mix(in srgb, var(--color-accent) 35%, transparent));
+    filter: drop-shadow(0 6px 18px rgb(0 0 0 / 0.45));
     animation: rise 900ms var(--easing) both;
   }
-  .hero-inner > :global(.wordmark:not(.hero-mark *)) {
+  .hero-inner > :global(.wordmark) {
     animation: rise 900ms 120ms var(--easing) both;
-    max-inline-size: 90vw;
+    max-inline-size: 80vw;
     block-size: auto;
+    filter: drop-shadow(0 2px 8px rgb(0 0 0 / 0.35));
   }
   @keyframes rise {
     from {
@@ -485,14 +520,14 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
     }
   }
   .hero h1 {
-    font-size: clamp(1.35rem, 4.6vw, 2rem);
+    font-size: clamp(1.25rem, 4.4vw, 1.8rem);
     font-weight: 600;
     line-height: 1.4;
-    margin: var(--space-1) 0 0;
-    color: var(--color-text);
+    margin: 0;
+    color: #f6ecd5;
   }
-  .sub {
-    color: var(--color-text-muted);
+  .hero .sub {
+    color: #cfc3a4;
     font-size: var(--text-md);
     margin: 0;
   }
@@ -528,6 +563,77 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
     transition:
       border-color var(--motion-fast),
       color var(--motion-fast);
+  }
+  .hero :global(.btn-primary) {
+    background: linear-gradient(180deg, #e9cd86, #c9a24f);
+    border-color: #c9a24f;
+    color: #1d150a;
+  }
+  .hero :global(.btn-glass) {
+    background: rgb(255 255 255 / 0.08);
+    border-color: rgb(230 199 125 / 0.45);
+    color: #f6ecd5;
+  }
+  .hero .popular-label {
+    color: #cfc3a4;
+  }
+  .hero .chip-link {
+    background: rgb(255 255 255 / 0.06);
+    border-color: rgb(230 199 125 / 0.3);
+    color: #f6ecd5;
+  }
+  .hero .chip-link:hover {
+    border-color: #e6c77d;
+    color: #e6c77d;
+  }
+  .hero .chip-strong {
+    background: #e6c77d;
+    border-color: #e6c77d;
+    color: #1d150a;
+  }
+  .now-card .now-icon,
+  .tile .tile-icon {
+    background: color-mix(in srgb, var(--c, var(--color-primary)) 13%, var(--color-bg));
+    border-color: color-mix(in srgb, var(--c, var(--color-primary)) 28%, transparent);
+    color: var(--c, var(--color-link));
+  }
+  :global(:root[data-theme="dark"]) .now-card .now-icon,
+  :global(:root[data-theme="dark"]) .tile .tile-icon {
+    background: color-mix(in srgb, var(--c) 22%, var(--color-bg));
+    color: color-mix(in srgb, var(--c) 55%, white);
+  }
+  .now-card {
+    border-inline-start: 3px solid var(--c, var(--color-border));
+  }
+  .tile:hover .tile-icon {
+    background: var(--c);
+    color: #fff;
+  }
+  .daily {
+    background:
+      radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, #1f7a5a 9%, transparent), transparent 60%),
+      radial-gradient(100% 70% at 0% 100%, color-mix(in srgb, #c9a24f 12%, transparent), transparent 60%),
+      var(--color-bg);
+    border-block-start: 3px solid #c9a24f;
+  }
+  .daily-head h2 {
+    color: #1f7a5a;
+  }
+  :global(:root[data-theme="dark"]) .daily-head h2 {
+    color: #7fd1ad;
+  }
+  .section-title {
+    position: relative;
+    padding-inline-start: 0.85rem;
+  }
+  .section-title::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: 0.2em;
+    inline-size: 4px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #c9a24f, #1f7a5a);
   }
   .chip-strong {
     background: var(--color-primary);

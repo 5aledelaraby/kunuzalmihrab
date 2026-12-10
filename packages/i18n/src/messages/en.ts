@@ -176,6 +176,8 @@ export const en: Record<MessageKey, string> = {
   "theme.sepia": "Sepia",
   "theme.dark": "Dark",
   "home.surahList": "Surah list",
+  "rb.searchSurah": "Search surah",
+  "rb.searchNumber": "Type a number",
   "reader.mode": "Reading mode",
   "reader.modeArabic": "Arabic only",
   "reader.modeTranslation": "With translation",

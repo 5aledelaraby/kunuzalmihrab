@@ -1824,3 +1824,142 @@ a.surah-card:hover .surah-num {
 .by-revelation .surah-card .rev-only {
   display: inline;
 }
+
+/* ----- Quran navigation drawer (components/SurahNav.astro) ----- */
+.surah-nav > summary {
+  list-style: none;
+}
+.surah-nav > summary::-webkit-details-marker {
+  display: none;
+}
+.rb-surah-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 2.6rem;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.rb-surah-btn svg {
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  color: var(--color-text-muted);
+}
+.surah-nav .nav-sheet {
+  position: fixed;
+  z-index: 60;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  inline-size: min(88vw, 22rem);
+  max-block-size: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: calc(var(--space-4) + env(safe-area-inset-top)) var(--space-3) var(--space-3);
+  border-radius: 0;
+  background: var(--color-bg);
+  box-shadow: 0 0 40px rgb(30 20 10 / 0.25);
+  overflow: hidden;
+}
+.surah-nav .nav-sheet::before {
+  display: none;
+}
+.surah-nav[open] > summary::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgb(30 20 10 / 0.35);
+}
+.nav-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  padding: 3px;
+  margin-inline-end: 2.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+.nav-tabs button {
+  min-block-size: 2.3rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.nav-tabs button[aria-selected="true"] {
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 1px 3px rgb(30 20 10 / 0.15);
+}
+.nav-search {
+  min-block-size: 2.7rem;
+  padding-inline: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+.nav-list {
+  flex: 1;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-list[hidden] {
+  display: none;
+}
+.nav-list a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.6rem var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: var(--text-md);
+}
+.nav-list a:hover,
+.nav-list a[aria-current="true"] {
+  background: var(--color-surface);
+}
+.nav-list a[aria-current="true"] {
+  font-weight: 700;
+}
+.nav-list .n {
+  min-inline-size: 1.8rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.nav-list .sub {
+  margin-inline-start: auto;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+.nav-grid:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.2rem, 1fr));
+  gap: var(--space-1);
+  align-content: start;
+}
+.nav-grid a {
+  justify-content: center;
+  padding: 0.55rem 0;
+  background: var(--color-surface);
+  font-variant-numeric: tabular-nums;
+}
+.nav-grid li[hidden] {
+  display: none;
+}
+/* The drawer lives inside the sticky reading bar: lift the bar above the header and tab bar while open. */
+.reader-bar:has(.surah-nav[open]) {
+  z-index: 70;
+}
