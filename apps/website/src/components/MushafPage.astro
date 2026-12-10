@@ -1,0 +1,38 @@
+---
+/**
+ * Madani Mushaf page view (QCF V2 fonts from Quran Foundation, one font per page): the page looks
+ * exactly like the printed mushaf, line for line. Rendered in the browser by scripts/mushaf.ts;
+ * the ayah list below stays on the page (for search engines, offline reading and the "ayahs" view).
+ * Licence: the fonts are loaded from Quran Foundation's CDN and Quran Foundation is credited.
+ */
+import { t, type Locale } from "@mihrab/i18n";
+import { surahs } from "../lib/data";
+
+interface Props {
+  locale: Locale;
+  page: number;
+  surahNumbers: number[];
+}
+const { locale, page, surahNumbers } = Astro.props;
+const nums = [...new Set([...surahNumbers, Math.max(...surahNumbers) + 1])].filter((s) => s >= 1 && s <= 114);
+const info = Object.fromEntries(nums.map((s) => [s, surahs.find((x) => x.number === s)?.nameArabic ?? ""]));
+---
+
+<div class="view-switch" role="group" aria-label={t(locale, "mushaf.view")}>
+  <button type="button" class="btn" data-view="mushaf">{t(locale, "mushaf.mushaf")}</button>
+  <button type="button" class="btn" data-view="ayahs">{t(locale, "mushaf.ayahs")}</button>
+</div>
+<section class="mushaf" data-mushaf={page} data-names={JSON.stringify(info)} hidden aria-label={t(locale, "mushaf.mushaf")}>
+  <div class="mushaf-lines" data-lines lang="ar" dir="rtl"></div>
+  <p class="mushaf-credit">{t(locale, "mushaf.credit")}</p>
+</section>
+<div class="mushaf-bar card" data-mushaf-bar hidden>
+  <span data-bar-label></span>
+  <button type="button" class="btn btn-primary" data-bar-play>▶ {t(locale, "quran.listenFromAyah")}</button>
+  <a class="btn" data-bar-tafsir href="#">{t(locale, "quran.tafsir")}</a>
+  <button type="button" class="btn btn-icon" data-bar-close aria-label={t(locale, "player.close")}>✕</button>
+</div>
+
+<script>
+  import "../scripts/mushaf";
+</script>

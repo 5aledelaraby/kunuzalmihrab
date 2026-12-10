@@ -2,6 +2,7 @@
 import { LOCALES, formatNumber, t } from "@mihrab/i18n";
 import AyahList from "../../../../components/AyahList.astro";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import MushafPage from "../../../../components/MushafPage.astro";
 import ReaderToolbar from "../../../../components/ReaderToolbar.astro";
 import Base from "../../../../layouts/Base.astro";
 import { ayahs as all, pageIndex, surah as surahOf } from "../../../../lib/data";
@@ -34,6 +35,7 @@ const description = locale === "ar" ? `الصفحة ${num(n)} من المصحف 
       </form>
     </header>
     <ReaderToolbar locale={locale} />
+    {policy.quranText && <MushafPage locale={locale} page={n} surahNumbers={[...new Set(verses.map((v) => v.surah))]} />}
     {policy.quranText ? <AyahList locale={locale} ayahs={verses} surahHeaders /> : <p class="notice">{t(locale, "quran.unavailable")}</p>}
     <nav class="pager" aria-label={t(locale, "quran.pages")}>
       {n > 1 ? <a class="btn" rel="prev" href={`/${locale}/quran/page/${n - 1}`}>{t(locale, "quran.prevPage")}</a> : <span />}

@@ -1,0 +1,190 @@
+/**
+ * Mushaf page view (components/MushafPage.astro): words come from Quran Foundation
+ * (/qf/verses/by_page/…, mushaf 1 = QCF V2) with their line numbers, and each word is drawn with
+ * that page's QCF font, so lines match the printed Madani Mushaf. Empty lines are the surah
+ * heading and bismillah slots. While the page font loads, the Unicode text is shown.
+ * Tapping a word selects its ayah (listen from there, open its tafsir).
+ */
+import { qget } from "../lib/qcom";
+
+interface QWord {
+  position: number;
+  char_type_name: string;
+  code_v2: string;
+  text_qpc_hafs: string;
+  line_number: number;
+  page_number: number;
+}
+interface QVerse {
+  verse_key: string;
+  words: QWord[];
+}
+
+const FONT_BASE = "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/";
+const VIEW_KEY = "kunuz:v1:page-view";
+const loaded = new Map<number, Promise<boolean>>();
+const BISMILLAH = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ";
+
+function pageFont(page: number): Promise<boolean> {
+  let p = loaded.get(page);
+  if (!p) {
+    const face = new FontFace(`qcf-p${page}`, `url(${FONT_BASE}p${page}.woff2) format("woff2")`, { display: "block" });
+    p = face
+      .load()
+      .then((f) => {
+        document.fonts.add(f);
+        return true;
+      })
+      .catch(() => false);
+    loaded.set(page, p);
+  }
+  return p;
+}
+
+function view(): "mushaf" | "ayahs" {
+  try {
+    return localStorage.getItem(VIEW_KEY) === "ayahs" ? "ayahs" : "mushaf";
+  } catch {
+    return "mushaf";
+  }
+}
+
+function heading(kind: "name" | "bismillah", surah: number, names: Record<string, string>): HTMLElement {
+  const el = document.createElement("div");
+  el.className = `mushaf-line mushaf-${kind}`;
+  el.textContent = kind === "name" ? `سورة ${names[surah] ?? ""}` : BISMILLAH;
+  return el;
+}
+
+async function render(box: HTMLElement) {
+  const page = Number(box.dataset.mushaf);
+  const names = JSON.parse(box.dataset.names ?? "{}") as Record<string, string>;
+  const host = box.querySelector<HTMLElement>("[data-lines]")!;
+  if (host.dataset.page === String(page)) return;
+  host.dataset.page = String(page);
+  host.textContent = "…";
+  const fontReady = pageFont(page);
+  let verses: QVerse[];
+  try {
+    verses = (
+      await qget<{ verses: QVerse[] }>(
+        `/verses/by_page/${page}?words=true&word_fields=code_v2,text_qpc_hafs,line_number,page_number&mushaf=1&per_page=50`,
+      )
+    ).verses;
+  } catch {
+    // Without the service the ayah view is shown instead.
+    show("ayahs");
+    return;
+  }
+  const total = page <= 2 ? 8 : 15;
+  const lines = new Map<number, { key: string; w: QWord }[]>();
+  const firstLine = new Map<number, number>(); // surah → line of its ayah 1
+  for (const v of verses) {
+    const [s, a] = v.verse_key.split(":").map(Number) as [number, number];
+    for (const w of v.words) {
+      if (w.page_number !== page) continue;
+      if (a === 1 && !firstLine.has(s)) firstLine.set(s, w.line_number);
+      const list = lines.get(w.line_number) ?? [];
+      list.push({ key: v.verse_key, w });
+      lines.set(w.line_number, list);
+    }
+  }
+  const lastSurah = Math.max(...verses.map((v) => Number(v.verse_key.split(":")[0])));
+  const frag = document.createDocumentFragment();
+  let trailing = 0;
+  for (let ln = 1; ln <= total; ln++) {
+    const words = lines.get(ln);
+    if (!words) {
+      // A heading slot: belongs to the next surah that starts below it on this page, or to the next page.
+      let target: number | null = null;
+      for (const [s, l] of firstLine) if (l > ln && (target === null || l < (firstLine.get(target) ?? 99))) target = s;
+      if (target !== null) {
+        const d = (firstLine.get(target) ?? 0) - ln;
+        const hasBismillah = target !== 1 && target !== 9;
+        frag.append(heading(d === 1 && hasBismillah ? "bismillah" : "name", target, names));
+      } else {
+        const next = lastSurah + 1;
+        frag.append(heading(trailing === 0 ? "name" : "bismillah", next, names));
+        trailing++;
+      }
+      continue;
+    }
+    const row = document.createElement("div");
+    row.className = "mushaf-line";
+    // The last line before a heading (end of a surah) is centred, like the printed mushaf.
+    const nextEmpty = ln < total && !lines.has(ln + 1);
+    if (nextEmpty || (ln === total && lastSurah === 114)) row.classList.add("is-short");
+    for (const { key, w } of words) {
+      const span = document.createElement("span");
+      span.className = w.char_type_name === "end" ? "mw mw-end" : "mw";
+      span.dataset.key = key;
+      if (w.char_type_name !== "end") span.dataset.w = String(w.position);
+      span.dataset.code = w.code_v2;
+      span.textContent = w.text_qpc_hafs;
+      row.append(span);
+    }
+    frag.append(row);
+  }
+  host.replaceChildren(frag);
+  if (await fontReady) {
+    host.style.setProperty("--qcf", `qcf-p${page}`);
+    host.querySelectorAll<HTMLElement>(".mw").forEach((s) => {
+      s.textContent = s.dataset.code ?? s.textContent;
+    });
+    host.classList.add("is-qcf");
+  }
+}
+
+function show(mode: "mushaf" | "ayahs") {
+  const box = document.querySelector<HTMLElement>("[data-mushaf]");
+  if (!box) return;
+  const list = document.querySelector<HTMLElement>("[data-verses]");
+  box.hidden = mode !== "mushaf";
+  document.querySelector(".reading")?.classList.toggle("view-mushaf", mode === "mushaf");
+  document.querySelectorAll<HTMLButtonElement>(".view-switch [data-view]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.view === mode));
+  });
+  if (list) list.hidden = mode === "mushaf";
+  if (mode === "mushaf") void render(box);
+}
+
+function select(word: HTMLElement) {
+  const key = word.dataset.key ?? "";
+  document.querySelectorAll(".mw.is-selected").forEach((e) => e.classList.remove("is-selected"));
+  document.querySelectorAll<HTMLElement>(`.mw[data-key="${key}"]`).forEach((e) => e.classList.add("is-selected"));
+  const bar = document.querySelector<HTMLElement>("[data-mushaf-bar]");
+  if (!bar) return;
+  const [s, a] = key.split(":");
+  const ar = document.documentElement.lang === "ar";
+  bar.querySelector<HTMLElement>("[data-bar-label]")!.textContent = ar
+    ? `الآية ${Number(a).toLocaleString("ar-EG")}`
+    : `Ayah ${key}`;
+  bar.querySelector<HTMLElement>("[data-bar-play]")!.dataset.playAyah = key;
+  bar.querySelector<HTMLAnchorElement>("[data-bar-tafsir]")!.href = `/${ar ? "ar" : "en"}/quran/${s}#v${s}-${a}`;
+  bar.hidden = false;
+}
+
+document.addEventListener("click", (e) => {
+  const el = e.target as Element | null;
+  const v = el?.closest<HTMLButtonElement>(".view-switch [data-view]");
+  if (v) {
+    const mode = v.dataset.view === "ayahs" ? "ayahs" : "mushaf";
+    try {
+      localStorage.setItem(VIEW_KEY, mode);
+    } catch {
+      // for this visit only
+    }
+    show(mode);
+    return;
+  }
+  const w = el?.closest<HTMLElement>(".mushaf .mw");
+  if (w) return select(w);
+  if (el?.closest("[data-bar-close]")) {
+    document.querySelector<HTMLElement>("[data-mushaf-bar]")!.hidden = true;
+    document.querySelectorAll(".mw.is-selected").forEach((x) => x.classList.remove("is-selected"));
+  }
+});
+
+document.addEventListener("astro:page-load", () => {
+  if (document.querySelector("[data-mushaf]")) show(view());
+});

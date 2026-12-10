@@ -973,3 +973,104 @@ html.sheet-open body {
 .ayah-tools .extra-btn {
   color: var(--color-accent);
 }
+
+/* ===== Mushaf page view (components/MushafPage.astro, scripts/mushaf.ts) ===== */
+@font-face {
+  font-family: "UthmanicHafs";
+  src: url("https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2") format("woff2");
+  font-display: swap;
+}
+.view-switch {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-block: var(--space-2) var(--space-4);
+}
+.view-switch .btn[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+  border-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
+}
+.mushaf {
+  max-inline-size: 34rem;
+  margin-inline: auto;
+  padding: var(--space-4) var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+  color: var(--color-quran-text);
+}
+.mushaf-lines {
+  font-size: clamp(16px, 5.1vw, 28px);
+}
+.mushaf-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  direction: rtl;
+  min-block-size: 2.15em;
+  line-height: 2;
+  font-family: "UthmanicHafs", var(--font-quran);
+}
+.mushaf-line.is-short {
+  justify-content: center;
+  gap: 0.25em;
+}
+.is-qcf .mw {
+  font-family: var(--qcf), "UthmanicHafs", serif;
+}
+.mw {
+  cursor: pointer;
+  border-radius: 0.3rem;
+  white-space: nowrap;
+}
+.mw-end,
+.is-qcf .mw-end {
+  font-family: "UthmanicHafs", var(--font-quran);
+  color: var(--color-verse-marker);
+}
+.is-qcf .mw-end {
+  font-family: var(--qcf), "UthmanicHafs", serif;
+}
+.mw.is-reciting {
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
+.mw.is-word,
+.mw.is-selected {
+  background: color-mix(in srgb, var(--color-primary) 22%, transparent);
+  color: var(--color-link);
+}
+.mushaf-name {
+  justify-content: center;
+  font-family: var(--font-quran);
+  font-size: 0.85em;
+  color: var(--color-accent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  border-radius: 0.6rem;
+  margin-block: 0.15em;
+}
+.mushaf-bismillah {
+  justify-content: center;
+  font-family: var(--font-quran);
+  font-size: 0.9em;
+}
+.mushaf-credit {
+  margin: var(--space-3) 0 0;
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+.mushaf-bar {
+  position: fixed;
+  inset-inline: var(--space-3);
+  inset-block-end: calc(var(--tabbar-h) + 6rem);
+  z-index: 44;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  max-inline-size: 30rem;
+  margin-inline: auto;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+}

@@ -20,7 +20,7 @@ function securityHeaders() {
           "default-src 'self'",
           "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
           "style-src 'self' 'unsafe-inline'",
-          "font-src 'self'",
+          "font-src 'self' https://verses.quran.foundation",
           "img-src 'self' data:",
           "media-src 'self' https://*.mp3quran.net https://audio.qurancdn.com https://download.quranicaudio.com",
           // Prayer times (AlAdhan), tafsir (AlQuran Cloud) and hadith (HadeethEnc) are read in the browser.
