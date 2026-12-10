@@ -13,7 +13,8 @@ const openPanels = () => [...document.querySelectorAll<HTMLDetailsElement>(`${PA
 const label = () => (document.documentElement.lang === "ar" ? "إغلاق" : "Close");
 
 function closeAll(except?: Element | null) {
-  for (const d of openPanels()) if (d !== except && !(except && d.contains(except))) d.open = false;
+  for (const d of openPanels())
+    if (d !== except && !(except && (d.contains(except) || except.contains(d)))) d.open = false;
 }
 
 /** Give each panel a close button (once). */

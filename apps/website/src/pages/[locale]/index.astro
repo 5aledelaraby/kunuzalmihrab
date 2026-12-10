@@ -3,6 +3,7 @@ import { t } from "@mihrab/i18n";
 import { taxonomy } from "@mihrab/content/taxonomy";
 import { organizationJsonLd, websiteJsonLd } from "@mihrab/seo";
 import Icon from "../../components/Icon.astro";
+import SurahCard from "../../components/SurahCard.astro";
 import Wordmark from "../../components/Wordmark.astro";
 import Base from "../../layouts/Base.astro";
 import { defaultRecitation, surahs } from "../../lib/data";
@@ -55,6 +56,7 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
         </a>
       </div>
       <div class="popular" aria-label={t(locale, "home.popular")}>
+        {policy.quranText && <a class="chip-link chip-strong" href="#surahs">☰ {t(locale, "home.surahList")}</a>}
         <span class="popular-label">{t(locale, "home.popular")}</span>
         {
           [18, 36, 67, 55, 56, 2].map((n) => (
@@ -100,6 +102,27 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
               {t(locale, "home.dailyShare")}
             </button>
           </div>
+        </section>
+      )
+    }
+    {
+      policy.quranText && (
+        <section class="home-quran" id="surahs" aria-labelledby="home-quran-title">
+          <div class="hq-head">
+            <h2 id="home-quran-title" class="section-title">{t(locale, "nav.quran")}</h2>
+            <nav class="hq-tabs" aria-label={t(locale, "nav.quran")}>
+              <a aria-current="page" href={`/${locale}/quran`}>{t(locale, "quran.surahs")}</a>
+              <a href={`/${locale}/quran/juz`}>{t(locale, "quran.juzs")}</a>
+              <a href={`/${locale}/quran/page/1`}>{t(locale, "quran.pages")}</a>
+            </nav>
+          </div>
+          <ul class="grid list plain hq-list">
+            {surahs.map((s) => (
+              <li>
+                <SurahCard locale={locale} s={s} />
+              </li>
+            ))}
+          </ul>
         </section>
       )
     }
@@ -505,6 +528,41 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
     transition:
       border-color var(--motion-fast),
       color var(--motion-fast);
+  }
+  .chip-strong {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  .hq-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+  .hq-tabs {
+    display: flex;
+    gap: var(--space-1);
+    padding: 3px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+  }
+  .hq-tabs a {
+    padding: 0.3rem 0.9rem;
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  .hq-tabs a[aria-current="page"] {
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+  .hq-list {
+    list-style: none;
+    padding: 0;
   }
   .chip-link:hover {
     border-color: var(--color-accent);

@@ -61,10 +61,15 @@ function toggleBookmark(key: string) {
   syncBookmarks();
 }
 
+/** The ayah's Uthmani text (kept in data-text once the mushaf font has drawn it). */
+function verseText(article: HTMLElement | null): string {
+  const t = article?.querySelector<HTMLElement>('.ayah-text[data-script="uthmani"] .t');
+  return (t?.dataset.text ?? t?.textContent ?? "").trim();
+}
+
 async function copyVerse(btn: HTMLButtonElement) {
   const article = btn.closest<HTMLElement>("[data-verse]");
-  const text =
-    article?.querySelector<HTMLElement>('.ayah-text[data-script="uthmani"] .t')?.textContent?.trim() ?? "";
+  const text = verseText(article);
   const ref = btn.dataset.copyRef ?? "";
   try {
     await navigator.clipboard.writeText(`﴿${text}﴾ ${ref}`);
@@ -118,8 +123,7 @@ async function shareVerse(btn: HTMLButtonElement) {
   const key = btn.dataset.shareAyah ?? "";
   const [s, a] = key.split(":");
   const article = btn.closest<HTMLElement>("[data-verse]");
-  const text =
-    article?.querySelector<HTMLElement>('.ayah-text[data-script="uthmani"] .t')?.textContent?.trim() ?? "";
+  const text = verseText(article);
   const url = `${location.origin}/${document.documentElement.lang === "ar" ? "ar" : "en"}/quran/${s}#v${s}-${a}`;
   const body = `﴿${text}﴾ ${btn.dataset.shareRef ?? ""}`;
   try {

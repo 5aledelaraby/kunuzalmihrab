@@ -1,0 +1,23 @@
+---
+/**
+ * Site settings sheet, opened from the gear in the header on pages without reader settings
+ * (reading pages open their own, fuller sheet). Everything is visible at once.
+ */
+import { t, type Locale } from "@mihrab/i18n";
+import ThemePicker from "./ThemePicker.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<details class="qc-panel site-settings" data-site-settings>
+  <summary class="visually-hidden">{t(locale, "reader.settings")}</summary>
+  <div class="qc-pop card settings-sheet">
+    <div class="set-row">
+      <span class="set-label">{t(locale, "theme.title")}</span>
+      <ThemePicker locale={locale} />
+    </div>
+  </div>
+</details>

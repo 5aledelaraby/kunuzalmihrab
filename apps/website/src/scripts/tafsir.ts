@@ -3,6 +3,7 @@
  * The chosen tafsir is remembered on this device. Text only: API HTML is rebuilt as paragraphs.
  */
 import { htmlToBlocks, qget, renderBlocks } from "../lib/qcom";
+import { stripTashkeel } from "../lib/text";
 
 const TAFSIRS = [
   { id: 16, ar: "التفسير الميسّر", en: "Al-Muyassar (Arabic)" },
@@ -43,7 +44,11 @@ async function load(box: HTMLElement, key: string, id: number) {
       body.textContent = ar
         ? "لا يوجد تفسير لهذه الآية في هذا الكتاب."
         : "No tafsir for this ayah in this book.";
-    else renderBlocks(body, blocks);
+    else
+      renderBlocks(
+        body,
+        ENGLISH.has(id) ? blocks : blocks.map((b) => ({ ...b, text: stripTashkeel(b.text) })),
+      );
   } catch (err) {
     console.warn("[kunuz-al-mihrab] tafsir unavailable", err);
     body.textContent = ar ? "تعذّر تحميل التفسير الآن." : "Tafsir could not be loaded.";

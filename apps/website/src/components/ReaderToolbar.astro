@@ -3,6 +3,7 @@ import { t, type Locale } from "@mihrab/i18n";
 import { defaultRecitation, muyassar, translation } from "../lib/data";
 import { policy } from "../lib/site";
 import Icon from "./Icon.astro";
+import ThemePicker from "./ThemePicker.astro";
 
 interface Props {
   locale: Locale;
@@ -122,6 +123,10 @@ const meanings =
     </summary>
     <div class="qc-pop card settings-sheet">
       <div class="set-row">
+        <span class="set-label">{t(locale, "theme.title")}</span>
+        <ThemePicker locale={locale} />
+      </div>
+      <div class="set-row">
         <span class="set-label">{t(locale, "reader.fontSize")}</span>
   <span class="group" role="group" aria-label={t(locale, "reader.fontSize")}>
     <button type="button" class="btn btn-icon" data-font="-0.1" aria-label={t(locale, "reader.smaller")} title={t(locale, "reader.smaller")}>أ-</button>
@@ -151,7 +156,7 @@ const meanings =
   {
     policy.quranText && (
       <span class="group qc" role="group">
-        <details class="qc-panel" data-qc-translations>
+        <details class="qc-panel" data-qc-translations open>
           <summary class="btn">{t(locale, "reader.translations")}</summary>
           <div class="qc-pop card">
             <p class="muted small">{t(locale, "reader.pickTranslations")}</p>

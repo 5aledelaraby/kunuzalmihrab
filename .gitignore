@@ -16,3 +16,6 @@ coverage
 reports/
 data/*.staging
 data/*.backup
+
+__pycache__/
+*.pyc

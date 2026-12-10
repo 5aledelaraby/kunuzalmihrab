@@ -251,8 +251,12 @@ document.addEventListener(
   "toggle",
   (e) => {
     const d = e.target as HTMLElement;
-    if (d.matches?.("details[data-qc-translations]") && (d as HTMLDetailsElement).open) {
-      const box = d.querySelector<HTMLElement>("[data-list]");
+    // The translations list sits open inside the settings sheet: fill it when either opens.
+    if (
+      d.matches?.("details[data-qc-translations], details[data-settings]") &&
+      (d as HTMLDetailsElement).open
+    ) {
+      const box = d.querySelector<HTMLElement>("[data-qc-translations] [data-list], [data-list]");
       if (box) void fillTranslations(box);
     }
   },

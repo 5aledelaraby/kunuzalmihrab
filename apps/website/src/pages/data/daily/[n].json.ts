@@ -1,5 +1,6 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { ayahs, muyassar, surahs, translation } from "../../../lib/data";
+import { stripTashkeel } from "../../../lib/text";
 
 /**
  * «آية اليوم» (verse of the day) for the homepage: one small file per day of the year (1–366).
@@ -27,7 +28,7 @@ export const GET: APIRoute = ({ params }) => {
       surahAr: s.nameArabic,
       surahEn: s.nameSimple,
       text: a.textUthmani,
-      tafsir: muyassar?.verses[a.key] ?? null,
+      tafsir: muyassar?.verses[a.key] ? stripTashkeel(muyassar.verses[a.key] as string) : null,
       translation: translation?.verses[a.key] ?? null,
     }),
     { headers: { "content-type": "application/json; charset=utf-8" } },

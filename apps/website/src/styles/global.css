@@ -8,6 +8,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 9rem;
+  /* Owner request 2026-12-11: smaller text overall (15px base on phones). */
+  font-size: 93.75%;
+}
+@media (min-width: 64rem) {
+  html {
+    font-size: 100%;
+  }
 }
 body {
   margin: 0;
@@ -282,7 +289,7 @@ a.card:hover {
 }
 .qc-tajweed {
   font-family: var(--font-quran);
-  font-size: calc(1.85rem * var(--quran-scale, 1));
+  font-size: calc(1.65rem * var(--quran-scale, 1));
   line-height: var(--leading-quran);
   color: var(--color-quran-text);
   margin: 0;
@@ -400,7 +407,7 @@ a.card:hover {
 }
 .ayah-text {
   font-family: var(--font-quran);
-  font-size: calc(1.85rem * var(--quran-scale, 1));
+  font-size: calc(1.65rem * var(--quran-scale, 1));
   line-height: var(--leading-quran);
   color: var(--color-quran-text);
   margin: 0;
@@ -1657,4 +1664,163 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
 }
 .ab-menu > *:hover {
   background: var(--color-surface-alt);
+}
+
+/* ----- Themes, settings (round 3) ----- */
+:root[data-theme="light"] {
+  --logo-ink: #141414;
+  --logo-paper: #ffffff;
+}
+.theme-pick {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+.theme-opt {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.theme-opt i {
+  inline-size: 2.2rem;
+  block-size: 1.5rem;
+  border-radius: 0.4rem;
+  border: 1px solid;
+}
+.theme-opt[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+/* The site settings sheet (header gear): a bottom sheet on phones, a panel under the gear on wide screens. */
+.site-settings .qc-pop {
+  position: fixed;
+  z-index: 60;
+  inset-inline: 0;
+  inset-block-end: 0;
+  margin-inline: auto;
+  inline-size: min(100%, 26rem);
+  max-block-size: 80vh;
+  overflow: auto;
+  border-radius: 1.25rem 1.25rem 0 0;
+  padding-block-end: calc(var(--space-5) + env(safe-area-inset-bottom));
+  background: var(--color-bg);
+}
+@media (min-width: 48.01rem) {
+  .site-settings .qc-pop {
+    inset-block: 4.5rem auto;
+    inset-inline: auto 1rem;
+    border-radius: var(--radius-lg);
+  }
+  [dir="rtl"] .site-settings .qc-pop {
+    inset-inline: auto 1rem;
+  }
+}
+.site-settings[open]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgb(30 20 10 / 0.3);
+}
+.settings-sheet {
+  background: var(--color-bg);
+}
+
+/* ----- Surah cards (quran.com style): diamond number, calligraphic name, details ----- */
+.surah-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  box-shadow: none;
+  backdrop-filter: none;
+  min-block-size: 4.6rem;
+}
+a.surah-card:hover {
+  border-color: var(--color-accent);
+  transform: none;
+}
+.surah-card .surah-num {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border: 0;
+  color: var(--color-text);
+  font-weight: 700;
+}
+.surah-card .surah-num::before {
+  inset: 0.35rem;
+  border-radius: 0.4rem;
+  transform: rotate(45deg);
+  background: var(--color-surface);
+  border: 0;
+}
+a.surah-card:hover .surah-num::before {
+  background: var(--color-primary);
+}
+a.surah-card:hover .surah-num {
+  color: var(--color-on-primary);
+}
+.surah-card .ar-name {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: var(--text-md);
+}
+.sn-c {
+  font-family: "SurahNames";
+  font-size: 2.1rem;
+  line-height: 1;
+  color: var(--color-quran-text);
+  direction: ltr;
+  flex: none;
+}
+/* On phones the calligraphy carries the name (as on quran.com); the text name stays for readers. */
+@media (max-width: 40rem) {
+  .surah-card .ar-name {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+}
+
+/* Verse-by-verse in the Madani Mushaf font (scripts/qcf-verses.ts). */
+.ayah-text.is-qcf {
+  font-size: calc(1.7rem * var(--quran-scale, 1));
+  line-height: 2.15;
+  word-spacing: 0.05em;
+}
+.ayah-text.is-qcf .verse-no {
+  display: none;
+}
+.ayah-text.is-qcf .qend {
+  color: var(--color-verse-marker);
+}
+.ayah-text.is-qcf .w {
+  border-radius: 0.3rem;
+}
+
+/* Mushaf surah headings: the calligraphic name in an ornamental frame. */
+.mushaf-name .sn {
+  font-family: "SurahNames";
+  font-size: 1.6em;
+  line-height: 1.2;
+  direction: ltr;
+}
+.mushaf-name {
+  background: var(--color-surface);
+  border-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
+}
+.surah-card .rev-only {
+  display: none;
+}
+.by-revelation .surah-card .rev-only {
+  display: inline;
 }

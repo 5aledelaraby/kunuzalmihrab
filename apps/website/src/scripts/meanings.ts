@@ -4,6 +4,7 @@
  * English: the Saheeh International translation or none. Remembered on this device.
  */
 import { htmlToBlocks, qget } from "../lib/qcom";
+import { stripTashkeel } from "../lib/text";
 
 const KEY = "kunuz:v1:meanings";
 const SAADI = 91;
@@ -80,7 +81,7 @@ async function apply(value: string) {
       const text = texts.get(art?.dataset.verse ?? "") ?? "";
       // Al-Sa'di explains some ayahs together: the explanation sits under the first of them.
       b.hidden = text.trim() === "";
-      tx.textContent = text;
+      tx.textContent = stripTashkeel(text);
       by.textContent = "تفسير السعدي";
     }
   }

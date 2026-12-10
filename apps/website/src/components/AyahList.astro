@@ -3,6 +3,7 @@ import { formatNumber, t, type Locale } from "@mihrab/i18n";
 import { divisionMarkers, groupBySurah, verseAnchor, type Ayah } from "@mihrab/quran";
 import { ayahs as allAyahs, bismillah, muyassar, surah as surahOf, translation } from "../lib/data";
 import { PUBLIC_SITE, policy } from "../lib/site";
+import { stripTashkeel } from "../lib/text";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -45,7 +46,8 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
           {g.ayahs.map((a) => {
             const m = markers.get(a.key);
             const tr = !showTafsir && showTranslation ? translation?.verses[a.key] : undefined;
-            const tf = showTafsir ? muyassar?.verses[a.key] : undefined;
+            const tfRaw = showTafsir ? muyassar?.verses[a.key] : undefined;
+            const tf = tfRaw ? stripTashkeel(tfRaw) : undefined;
             const ref = `[${s.nameArabic}: ${formatNumber("ar", a.ayah)}]`;
             return (
               <>
@@ -140,6 +142,7 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
   import "../scripts/follow-along";
   import "../scripts/tafsir";
   import "../scripts/ayah-extras";
+  import "../scripts/qcf-verses";
 </script>
 
 <style>

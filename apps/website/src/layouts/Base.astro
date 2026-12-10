@@ -13,6 +13,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import BottomNav from "../components/BottomNav.astro";
 import AudioPlayer from "../components/player/AudioPlayer";
+import SiteSettings from "../components/SiteSettings.astro";
 import { defaultRecitation } from "../lib/data";
 import { ENVIRONMENT, SITE_URL, policy } from "../lib/site";
 
@@ -81,6 +82,7 @@ const pageJsonLd = webPageJsonLd({ url: canonical, name: fullTitle, description:
           try {
             var theme = JSON.parse(localStorage.getItem("kunuz:v1:theme") || "null");
             if (theme === "dark" || theme === "light") d.dataset.theme = theme;
+            else delete d.dataset.theme;
             var r = JSON.parse(localStorage.getItem("kunuz:v1:reader") || "{}") || {};
             if (r.mode === "arabic" || r.mode === "translation") d.dataset.readerMode = r.mode;
             if (r.script === "simple" || r.script === "uthmani") d.dataset.script = r.script;
@@ -113,6 +115,7 @@ const pageJsonLd = webPageJsonLd({ url: canonical, name: fullTitle, description:
     <a class="skip-link" href="#content">{t(locale, "nav.skip")}</a>
     {policy.pendingBanner && <div class="dev-banner" role="note">{t(locale, "sources.pendingBanner")} <a href={`/${locale}/sources`}>{t(locale, "nav.sources")}</a></div>}
     <Header locale={locale} path={path} />
+    <SiteSettings locale={locale} />
     <main id="content" tabindex="-1">
       <slot />
     </main>
@@ -132,17 +135,39 @@ const pageJsonLd = webPageJsonLd({ url: canonical, name: fullTitle, description:
     }
     <script>
       import { KEYS, write } from "../lib/storage";
-      function initTheme() {
-        document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]").forEach((btn) => {
-          btn.onclick = () => {
-            const d = document.documentElement;
-            const dark = d.dataset.theme === "dark";
-            const next = dark ? "light" : "dark";
-            d.dataset.theme = next;
-            write(KEYS.theme, next);
-          };
+      /** Theme buttons anywhere (settings sheets): light, sepia (reading, the default) or dark. */
+      function syncTheme() {
+        const cur = document.documentElement.dataset.theme ?? "sepia";
+        document.querySelectorAll<HTMLButtonElement>("[data-set-theme]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.dataset.setTheme === cur));
         });
+        const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+        if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue("--color-band").trim();
       }
+      function initTheme() {
+        syncTheme();
+      }
+      document.addEventListener("click", (e) => {
+        const el = e.target as Element | null;
+        const b = el?.closest<HTMLButtonElement>("[data-set-theme]");
+        if (b) {
+          const v = b.dataset.setTheme;
+          const d = document.documentElement;
+          if (v === "light" || v === "dark") d.dataset.theme = v;
+          else delete d.dataset.theme;
+          write(KEYS.theme, v === "light" || v === "dark" ? v : "sepia");
+          syncTheme();
+          return;
+        }
+        // Header gear: the reader settings on reading pages, the site settings elsewhere.
+        if (el?.closest("[data-open-site-settings]")) {
+          const panel =
+            document.querySelector<HTMLDetailsElement>("details[data-settings]") ??
+            document.querySelector<HTMLDetailsElement>("details[data-site-settings]");
+          const was = panel?.open ?? false;
+          if (panel) window.setTimeout(() => (panel.open = !was));
+        }
+      });
       document.addEventListener("astro:page-load", initTheme);
     </script>
     <script>

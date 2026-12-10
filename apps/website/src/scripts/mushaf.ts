@@ -5,45 +5,11 @@
  * heading and bismillah slots. While the page font loads, the Unicode text is shown.
  * Tapping a word selects its ayah (listen from there, open its tafsir).
  */
-import { qget } from "../lib/qcom";
+import { pageFont, pageVerses, type QVerse, type QWord } from "../lib/qcf";
 
-interface QWord {
-  position: number;
-  char_type_name: string;
-  code_v2: string;
-  text_qpc_hafs: string;
-  line_number: number;
-  page_number: number;
-}
-interface QVerse {
-  verse_key: string;
-  words: QWord[];
-}
-
-const FONT_BASE = "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/";
 const VIEW_KEY = "kunuz:v1:page-view";
-const loaded = new Map<number, Promise<boolean>>();
 const BISMILLAH = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ";
 
-function pageFont(page: number): Promise<boolean> {
-  let p = loaded.get(page);
-  if (!p) {
-    const face = new FontFace(`qcf-p${page}`, `url(${FONT_BASE}p${page}.woff2) format("woff2")`, {
-      display: "block",
-    });
-    p = face
-      .load()
-      .then((f) => {
-        document.fonts.add(f);
-        return true;
-      })
-      .catch(() => false);
-    loaded.set(page, p);
-  }
-  return p;
-}
-
-/** The person's last choice; otherwise the page's own default (mushaf pages open as the mushaf). */
 function view(): "mushaf" | "ayahs" {
   const fallback =
     document.querySelector<HTMLElement>("[data-mushaf-wrap]")?.dataset.defaultView === "mushaf"
@@ -60,7 +26,14 @@ function view(): "mushaf" | "ayahs" {
 function heading(kind: "name" | "bismillah", surah: number, names: Record<string, string>): HTMLElement {
   const el = document.createElement("div");
   el.className = `mushaf-line mushaf-${kind}`;
-  el.textContent = kind === "name" ? `سورة ${names[surah] ?? ""}` : BISMILLAH;
+  if (kind === "name") {
+    // The surah's name in Quran Foundation's calligraphic surah-name font, in its frame.
+    const sn = document.createElement("span");
+    sn.className = "sn";
+    sn.setAttribute("aria-label", `سورة ${names[surah] ?? ""}`);
+    sn.textContent = `surah${String(surah).padStart(3, "0")}`;
+    el.append(sn);
+  } else el.textContent = BISMILLAH;
   return el;
 }
 
@@ -78,11 +51,7 @@ async function render(box: HTMLElement) {
   const fontReady = pageFont(page);
   let verses: QVerse[];
   try {
-    verses = (
-      await qget<{ verses: QVerse[] }>(
-        `/verses/by_page/${page}?words=true&word_fields=code_v2,text_qpc_hafs,line_number,page_number&mushaf=1&per_page=50`,
-      )
-    ).verses;
+    verses = await pageVerses(page);
   } catch {
     // Without the service the ayah view is shown instead.
     delete host.dataset.page;

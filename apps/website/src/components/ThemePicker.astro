@@ -1,0 +1,25 @@
+---
+/** Theme choice (as on quran.com): light, reading (sepia, the default) or dark. Handled in Base. */
+import { t, type Locale } from "@mihrab/i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const options = [
+  ["light", "theme.light", "#FFFFFF", "#E1E4E9"],
+  ["sepia", "theme.sepia", "#FFF7EA", "#F0E2CC"],
+  ["dark", "theme.dark", "#1F2125", "#3E424A"],
+] as const;
+---
+
+<span class="theme-pick" role="group" aria-label={t(locale, "theme.title")}>
+  {
+    options.map(([v, label, bg, line]) => (
+      <button type="button" class="theme-opt" data-set-theme={v} aria-pressed="false">
+        <i style={`background:${bg};border-color:${line}`} aria-hidden="true" />
+        {t(locale, label)}
+      </button>
+    ))
+  }
+</span>

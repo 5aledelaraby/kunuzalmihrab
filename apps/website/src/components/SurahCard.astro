@@ -1,0 +1,28 @@
+---
+/**
+ * A surah in a list (as on quran.com): its number in a diamond, its name in Quran Foundation's
+ * calligraphic surah-name font (the plain name stays for search and screen readers), and its ayah
+ * count. Used on the homepage and the Quran index.
+ */
+import { formatNumber, t, type Locale } from "@mihrab/i18n";
+import type { Surah } from "@mihrab/quran";
+
+interface Props {
+  locale: Locale;
+  s: Surah;
+}
+const { locale, s } = Astro.props;
+const num = (v: number) => formatNumber(locale, v);
+---
+
+<a class="card surah-card" href={`/${locale}/quran/${s.number}`}>
+  <span class="surah-num" data-num={num(s.number)} data-rev-num={num(s.revelationOrder)}>{num(s.number)}</span>
+  <span class="names">
+    <span class="ar-name" lang="ar">{locale === "ar" ? s.nameArabic : s.nameSimple}</span>
+    <span class="meta">
+      {s.revelationPlace === "makkah" ? t(locale, "quran.makkah") : t(locale, "quran.madinah")} · {num(s.versesCount)} {t(locale, "quran.ayahs")}
+      <span class="rev-only"> · {t(locale, "quran.mushafPosition")} {num(s.number)}</span>
+    </span>
+  </span>
+  <span class="sn-c" aria-hidden="true">{String(s.number).padStart(3, "0")}</span>
+</a>

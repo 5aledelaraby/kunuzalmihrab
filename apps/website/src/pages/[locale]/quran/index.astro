@@ -1,14 +1,14 @@
 ---
-import { formatNumber, t } from "@mihrab/i18n";
+import { t } from "@mihrab/i18n";
 import { normalizeArabic } from "@mihrab/search";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import SurahCard from "../../../components/SurahCard.astro";
 import Base from "../../../layouts/Base.astro";
 import { surahs } from "../../../lib/data";
 import { assertLocale, localePaths } from "../../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
-const num = (v: number) => formatNumber(locale, v);
 ---
 
 <Base locale={locale} title={t(locale, "nav.quran")} path="/quran" description={locale === "ar" ? "فهرس سور القرآن الكريم الـ١١٤ مع عدد الآيات ومكان النزول، والقراءة بالأجزاء والصفحات." : "Index of the 114 surahs of the Holy Quran with verse counts and place of revelation; read by juz or by page."}>
@@ -33,17 +33,7 @@ const num = (v: number) => formatNumber(locale, v);
       {
         surahs.map((s) => (
           <li data-n={s.number} data-rev={s.revelationOrder} data-search={`${s.number} ${normalizeArabic(s.nameArabic)} ${s.nameSimple.toLowerCase()} ${s.nameComplex.toLowerCase()}`}>
-            <a class="card surah-card" href={`/${locale}/quran/${s.number}`}>
-              <span class="surah-num" data-num={num(s.number)} data-rev-num={num(s.revelationOrder)}>{num(s.number)}</span>
-              <span class="names">
-                <span class="ar-name" lang="ar">{s.nameArabic}</span>
-                <span class="meta">
-                  {locale === "en" ? `${s.nameSimple} · ` : ""}
-                  {s.revelationPlace === "makkah" ? t(locale, "quran.makkah") : t(locale, "quran.madinah")} · {num(s.versesCount)} {t(locale, "quran.ayahs")}
-                  <span class="rev-only"> · {t(locale, "quran.mushafPosition")} {num(s.number)}</span>
-                </span>
-              </span>
-            </a>
+            <SurahCard locale={locale} s={s} />
           </li>
         ))
       }
