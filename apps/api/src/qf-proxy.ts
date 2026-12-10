@@ -34,6 +34,7 @@ const ALLOWED = [
   /^resources\/(translations|tafsirs|recitations|chapter_reciters|languages|chapter_infos)$/,
   /^recitations\/\d{1,5}\/by_chapter\/\d{1,3}$/,
   /^chapter_recitations\/\d{1,5}(\/\d{1,3})?$/,
+  /^answers\/(by_ayah\/\d{1,3}:\d{1,3}|count_within_range)$/,
 ];
 
 export const isQfRoute = (path: string) => path.startsWith("/qf/");
@@ -77,7 +78,7 @@ export async function handleQf(request: Request, env: QfEnv, ctx: ExecutionConte
   // Keep only simple query parameters.
   const query = new URLSearchParams();
   for (const [k, v] of url.searchParams) {
-    if (/^[a-z_]{1,30}$/.test(k) && /^[\w,.:-]{0,200}$/.test(v)) query.set(k, v);
+    if (/^[A-Za-z_]{1,30}$/.test(k) && /^[\w,.:-]{0,200}$/.test(v)) query.set(k, v);
   }
   const qs = query.toString();
   const cacheKey = new Request(`https://kunuzalmihrab.com/qf/${path}${qs ? `?${qs}` : ""}`);

@@ -943,3 +943,33 @@ html.sheet-open body {
   color: var(--color-link);
   background: color-mix(in srgb, var(--color-primary) 16%, transparent);
 }
+
+/* Questions and answers under an ayah (scripts/answers.ts). */
+.answers {
+  display: grid;
+  gap: var(--space-2);
+}
+.qa {
+  border-block-end: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  padding-block-end: var(--space-2);
+}
+.qa > summary {
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.8;
+}
+.qa-answer {
+  margin-block-start: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.9;
+}
+.qa-answer p {
+  margin: 0 0 var(--space-2);
+}
+.qa-by {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+.ayah-tools .answers-btn {
+  color: var(--color-accent);
+}
