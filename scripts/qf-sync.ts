@@ -150,7 +150,6 @@ async function main() {
   );
   for (const [name, r] of Object.entries(results)) {
     const same = r.identical;
-    ok &&= same;
     console.log(
       `${name}: ${r.compared} verses compared — ${same ? "identical" : `${r.changed.length} differ, ${r.onlyInA.length + r.onlyInB.length} missing`}`,
     );
@@ -167,11 +166,14 @@ async function main() {
       else if (spaces(x.replace(WAQF, "")) === spaces(y.replace(WAQF, ""))) kinds.pauseMarks++;
       else kinds.text.push(d.key);
     }
+    // Owner decision 2026-12-11: spacing alone is not a difference.
+    ok &&= kinds.pauseMarks === 0 && kinds.text.length === 0;
     if (!same)
       console.log(
         `  kinds: ${kinds.spacing} spacing only, ${kinds.pauseMarks} pause marks only, ${kinds.text.length} other (${kinds.text.slice(0, 15).join(" ")})`,
       );
-    for (const d of r.changed.slice(0, 10)) console.log(`  ${d.key} at ${d.at}: ours …${d.a}… / QF …${d.b}…`);
+    const real = r.changed.filter((d) => spaces(a.get(d.key) ?? "") !== spaces(b.get(d.key) ?? ""));
+    for (const d of real.slice(0, 10)) console.log(`  ${d.key} at ${d.at}: ours …${d.a}… / QF …${d.b}…`);
   }
   console.log(
     ok

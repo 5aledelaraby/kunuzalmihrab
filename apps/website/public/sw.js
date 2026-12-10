@@ -9,7 +9,7 @@
 //   page (src/lib/offline-audio.ts) and played from there, with byte ranges, also offline.
 // Bump VERSION to drop every saved copy on the next visit.
 
-const VERSION = "kunuz-v2";
+const VERSION = "kunuz-v2"; // cache names; keep in step with src/scripts/offline-warm.ts
 const PAGES = `${VERSION}-pages`;
 const STATIC = `${VERSION}-static`;
 const AUDIO = "kunuz-audio"; // survives VERSION changes: downloads are the listener's
@@ -20,7 +20,7 @@ const MATCH = { ignoreSearch: true, ignoreVary: true };
 /** Pages are addresses without a file extension, outside the API and audio routes. */
 const isPage = (path) =>
   !/\.[a-z0-9]{2,12}$/i.test(path) &&
-  !/^\/(?:v1|t|audio-timing|offline-audio)(?:\/|$)/.test(path) &&
+  !/^\/(?:v1|t|qf|audio-timing|offline-audio)(?:\/|$)/.test(path) &&
   path !== "/sw.js";
 
 function offlinePage(path) {
@@ -141,6 +141,21 @@ self.addEventListener("fetch", (event) => {
         .open(AUDIO)
         .then((c) => c.match(url.pathname))
         .then((saved) => (saved ? partial(saved, req.headers.get("range")) : fetch(req))),
+    );
+    return;
+  }
+
+  // Quran Foundation content (tafsir, translations, word by word): it does not change, so a saved
+  // answer is shown at once (and works offline); the exact address, query included, is the key.
+  if (url.pathname.startsWith("/qf/") && !url.pathname.startsWith("/qf/verses/random")) {
+    event.respondWith(
+      caches.open(STATIC).then(async (c) => {
+        const saved = await c.match(req);
+        if (saved) return saved;
+        const res = await fetch(req);
+        if (res.ok) c.put(req, res.clone());
+        return res;
+      }),
     );
     return;
   }

@@ -1,10 +1,11 @@
 /**
- * Quran.com public API v4 (api.quran.com, CORS-enabled), used in the browser for the reading
- * extras modelled on quran.com: more translations, word-by-word, tajweed colours, tafsirs and
- * surah information. Everything from the API is rebuilt as plain text or a small allowlist of
- * elements; API HTML is never inserted as-is.
+ * Quran Foundation Content API v4, read through our own server (/qf, apps/api/src/qf-proxy.ts),
+ * for the reading extras modelled on quran.com: more translations, word-by-word, tajweed colours,
+ * tafsirs and surah information. Everything from the API is rebuilt as plain text or a small
+ * allowlist of elements; API HTML is never inserted as-is.
  */
-export const QCOM = "https://api.quran.com/api/v4";
+/** Our server's route to the Quran Foundation Content API (apps/api/src/qf-proxy.ts). */
+export const QCOM = "/qf";
 export const WBW_AUDIO = "https://audio.qurancdn.com/";
 
 export interface QWord {
@@ -33,7 +34,7 @@ export function qget<T>(path: string): Promise<T> {
   let p = cache.get(path) as Promise<T> | undefined;
   if (!p) {
     p = fetch(`${QCOM}${path}`).then((r) =>
-      r.ok ? (r.json() as Promise<T>) : Promise.reject(new Error(`api.quran.com ${r.status}`)),
+      r.ok ? (r.json() as Promise<T>) : Promise.reject(new Error(`quran content ${r.status}`)),
     );
     p.catch(() => cache.delete(path));
     cache.set(path, p);

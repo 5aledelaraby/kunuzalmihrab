@@ -14,6 +14,7 @@ name: Deploy production
 #   CLOUDFLARE_ACCOUNT_ID
 #   TELEGRAM_BOT_TOKEN     optional: visit notifications to the owner's Telegram (src/notify.ts)
 #   TELEGRAM_CHAT_ID       optional: found automatically after the owner presses Start in the bot
+#   QF_CLIENT_ID, QF_CLIENT_SECRET  optional: Quran Foundation production credentials for /qf (src/qf-proxy.ts)
 
 on:
   workflow_dispatch:
@@ -34,6 +35,8 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      QF_CLIENT_ID: ${{ secrets.QF_CLIENT_ID }}
+      QF_CLIENT_SECRET: ${{ secrets.QF_CLIENT_SECRET }}
       SITE: https://kunuzalmihrab.com
       DB_NAME: kunuz-al-mihrab-production
       CONFIG: wrangler.production.jsonc
@@ -131,6 +134,17 @@ jobs:
             -H 'content-type: application/json' \
             -d "$(jq -n --arg c "$chat" '{chat_id: $c, text: "✅ إشعارات كنوز المحراب شغالة. هيوصلك إشعار مع كل زيارة وكل سورة تتسمع."}')"
           echo "Telegram notifications are on"
+
+      - name: Quran Foundation credentials (only when set)
+        if: env.QF_CLIENT_ID != '' && env.QF_CLIENT_SECRET != ''
+        continue-on-error: true
+        working-directory: apps/api
+        run: |
+          printf '%s' "$QF_CLIENT_ID" | pnpm exec wrangler secret put QF_CLIENT_ID --config "$CONFIG"
+          printf '%s' "$QF_CLIENT_SECRET" | pnpm exec wrangler secret put QF_CLIENT_SECRET --config "$CONFIG"
+          sleep 5
+          src=$(curl -fsS -D - -o /dev/null "$SITE/qf/chapters/1?x=$RANDOM" | tr -d '\r' | awk -F': ' 'tolower($1)=="x-content-source"{print $2}')
+          echo "Quran Foundation answers through: ${src:-unknown}"
 
       - name: Check the live site
         run: |
