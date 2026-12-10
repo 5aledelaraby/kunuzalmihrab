@@ -44,6 +44,10 @@ function syncBookmarks() {
     const label = on ? b.dataset.labelOn : b.dataset.labelOff;
     const text = b.querySelector(".label");
     if (text && label) text.textContent = label;
+    if (label) {
+      b.title = label;
+      b.setAttribute("aria-label", label);
+    }
   });
 }
 
@@ -63,15 +67,70 @@ async function copyVerse(btn: HTMLButtonElement) {
     article?.querySelector<HTMLElement>('.ayah-text[data-script="uthmani"] .t')?.textContent?.trim() ?? "";
   const ref = btn.dataset.copyRef ?? "";
   try {
-    await navigator.clipboard.writeText(`${text}\n${ref}`);
-    const label = btn.querySelector(".label");
-    if (label) {
-      const before = label.textContent;
-      label.textContent = btn.dataset.done ?? "✓";
-      window.setTimeout(() => (label.textContent = before), 1800);
-    }
+    await navigator.clipboard.writeText(`﴿${text}﴾ ${ref}`);
+    done(btn);
   } catch (err) {
     console.warn("[kunuz-al-mihrab] clipboard unavailable", err);
+  }
+}
+
+/** A short "done" mark on an icon button (copied, link copied). */
+function done(btn: HTMLElement) {
+  btn.classList.add("is-done");
+  const title = btn.title;
+  btn.title = btn.dataset.done ?? "✓";
+  const tip = document.createElement("span");
+  tip.className = "ab-tip";
+  tip.setAttribute("role", "status");
+  tip.textContent = btn.dataset.done ?? "✓";
+  btn.append(tip);
+  window.setTimeout(() => {
+    btn.classList.remove("is-done");
+    btn.title = title;
+    tip.remove();
+  }, 1800);
+}
+
+async function copyLink(btn: HTMLButtonElement) {
+  const [s, a] = (btn.dataset.copyLink ?? "").split(":");
+  const url = `${location.origin}/${document.documentElement.lang === "ar" ? "ar" : "en"}/quran/${s}#v${s}-${a}`;
+  try {
+    await navigator.clipboard.writeText(url);
+    const more = btn.closest<HTMLDetailsElement>("details");
+    const summary = more?.querySelector<HTMLButtonElement>("summary");
+    if (more) more.open = false;
+    if (summary) done(summary as unknown as HTMLButtonElement);
+  } catch (err) {
+    console.warn("[kunuz-al-mihrab] clipboard unavailable", err);
+  }
+}
+
+// One ayah menu open at a time; a tap elsewhere closes it.
+document.addEventListener("click", (e) => {
+  const inside = (e.target as Element | null)?.closest("details.ab-more");
+  document.querySelectorAll<HTMLDetailsElement>("details.ab-more[open]").forEach((d) => {
+    if (d !== inside) d.open = false;
+  });
+});
+
+/** Share an ayah: the phone's share sheet when there is one, otherwise copy its link. */
+async function shareVerse(btn: HTMLButtonElement) {
+  const key = btn.dataset.shareAyah ?? "";
+  const [s, a] = key.split(":");
+  const article = btn.closest<HTMLElement>("[data-verse]");
+  const text =
+    article?.querySelector<HTMLElement>('.ayah-text[data-script="uthmani"] .t')?.textContent?.trim() ?? "";
+  const url = `${location.origin}/${document.documentElement.lang === "ar" ? "ar" : "en"}/quran/${s}#v${s}-${a}`;
+  const body = `﴿${text}﴾ ${btn.dataset.shareRef ?? ""}`;
+  try {
+    if (navigator.share) await navigator.share({ text: body, url });
+    else {
+      await navigator.clipboard.writeText(`${body}\n${url}`);
+      done(btn);
+    }
+  } catch (err) {
+    if (!(err instanceof DOMException && err.name === "AbortError"))
+      console.warn("[kunuz-al-mihrab] share unavailable", err);
   }
 }
 
@@ -129,7 +188,11 @@ function init() {
       const bm = target.closest<HTMLButtonElement>("[data-bookmark]");
       if (bm?.dataset.bookmark) return toggleBookmark(bm.dataset.bookmark);
       const cp = target.closest<HTMLButtonElement>("[data-copy-ref]");
-      if (cp) void copyVerse(cp);
+      if (cp) return void copyVerse(cp);
+      const sh = target.closest<HTMLButtonElement>("[data-share-ayah]");
+      if (sh) return void shareVerse(sh);
+      const cl = target.closest<HTMLButtonElement>("[data-copy-link]");
+      if (cl) void copyLink(cl);
     };
   }
 }

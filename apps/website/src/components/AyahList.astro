@@ -46,7 +46,7 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
             const m = markers.get(a.key);
             const tr = !showTafsir && showTranslation ? translation?.verses[a.key] : undefined;
             const tf = showTafsir ? muyassar?.verses[a.key] : undefined;
-            const ref = `${s.nameArabic} ${formatNumber("ar", a.ayah)} — ${a.key}`;
+            const ref = `[${s.nameArabic}: ${formatNumber("ar", a.ayah)}]`;
             return (
               <>
                 {m && (m.juz !== undefined || m.hizb !== undefined || m.rub !== undefined) && a.key !== "1:1" && (
@@ -54,7 +54,55 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
                     {m.juz !== undefined ? `${t(locale, "quran.juz")} ${n(a.juz)}` : m.hizb !== undefined ? `${t(locale, "quran.hizb")} ${n(a.hizb)}` : `${quarterLabel(a.rub)} ${t(locale, "quran.hizb")} ${n(a.hizb)}`}
                   </p>
                 )}
-                <article class="ayah" id={verseAnchor(a)} data-verse={a.key}>
+                <article class="ayah" id={verseAnchor(a)} data-verse={a.key} data-page={a.page} data-juz={a.juz} data-hizb={a.hizb} data-surah={a.surah}>
+                  <div class="ayah-bar">
+                    <div class="ab-group">
+                      <a class="ab-key" href={`#${verseAnchor(a)}`} aria-label={`${t(locale, "quran.ayah")} ${a.key}`}>
+                        {locale === "ar" ? `${formatNumber("ar", a.surah)}\u200F:\u200F${formatNumber("ar", a.ayah)}` : a.key}
+                      </a>
+                      {policy.reciters && (
+                        <button type="button" class="ab-btn" data-play-ayah={a.key} title={t(locale, "quran.listenFromAyah")} aria-label={t(locale, "quran.listenFromAyah")}>
+                          <Icon name="lPlay" />
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        class="ab-btn"
+                        data-bookmark={a.key}
+                        aria-pressed="false"
+                        title={t(locale, "quran.bookmark")}
+                        aria-label={t(locale, "quran.bookmark")}
+                        data-label-on={t(locale, "quran.bookmarked")}
+                        data-label-off={t(locale, "quran.bookmark")}
+                      >
+                        <span class="ic-off"><Icon name="lBookmarkAdd" /></span>
+                        <span class="ic-on"><Icon name="bookmark" /></span>
+                      </button>
+                    </div>
+                    <div class="ab-group">
+                      <button type="button" class="ab-btn" data-copy-ref={ref} data-done={t(locale, "quran.copied")} title={t(locale, "quran.copy")} aria-label={t(locale, "quran.copy")}>
+                        <Icon name="lCopy" />
+                      </button>
+                      <button type="button" class="ab-btn" data-share-ayah={a.key} data-share-ref={ref} data-done={t(locale, "quran.linkCopied")} title={t(locale, "quran.share")} aria-label={t(locale, "quran.share")}>
+                        <Icon name="lShare" />
+                      </button>
+                      {policy.quranText && (
+                        <button type="button" class="ab-btn" data-tafsir={a.key} aria-expanded="false" title={t(locale, "quran.tafsir")} aria-label={t(locale, "quran.tafsir")}>
+                          <Icon name="lTafsir" />
+                        </button>
+                      )}
+                      <details class="ab-more">
+                        <summary class="ab-btn" title={t(locale, "quran.more")} aria-label={t(locale, "quran.more")}>
+                          <Icon name="dots" />
+                        </summary>
+                        <div class="ab-menu" role="menu">
+                          <button type="button" role="menuitem" data-copy-link={a.key} data-done={t(locale, "quran.linkCopied")}>{t(locale, "quran.copyLink")}</button>
+                          <a role="menuitem" href={`/${locale}/quran/page/${a.page}#v${a.surah}-${a.ayah}`}>{t(locale, "quran.openInMushaf")} ({formatNumber(locale, a.page)})</a>
+                          <a role="menuitem" href={`/${locale}/quran/juz/${a.juz}`}>{t(locale, "quran.juz")} {formatNumber(locale, a.juz)}</a>
+                        </div>
+                      </details>
+                    </div>
+                  </div>
                   <p class="ayah-text" data-script="uthmani" lang="ar" dir="rtl">
                     <span class="t">{a.textUthmani}</span> <span class="verse-no" aria-label={`${t("ar", "quran.ayah")} ${a.ayah}`}>﴿{formatNumber("ar", a.ayah)}﴾</span>
                   </p>
@@ -74,41 +122,10 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
                   {tf && (
                     <p class="ayah-translation ayah-tafsir" lang="ar" dir="rtl">
                       <span class="by">{t(locale, "quran.muyassar")}</span>
-                      {tf}
+                      <span class="tx">{tf}</span>
                     </p>
                   )}
-                  <div class="ayah-tools">
-                    {policy.reciters && (
-                      <button type="button" class="btn" data-play-ayah={a.key}>
-                        <Icon name="play" />
-                        <span class="label">{t(locale, "quran.listenFromAyah")}</span>
-                      </button>
-                    )}
-                    {policy.quranText && (
-                      <button type="button" class="btn" data-tafsir={a.key} aria-expanded="false" title={t(locale, "quran.tafsir")}>
-                        <Icon name="book" />
-                        <span class="label">{t(locale, "quran.tafsir")}</span>
-                      </button>
-                    )}
-                    <a class="btn" href={`#${verseAnchor(a)}`} aria-label={`${t(locale, "quran.ayah")} ${a.key}`}>
-                      {a.key}
-                    </a>
-                    <button
-                      type="button"
-                      class="btn"
-                      data-bookmark={a.key}
-                      aria-pressed="false"
-                      data-label-on={t(locale, "quran.bookmarked")}
-                      data-label-off={t(locale, "quran.bookmark")}
-                    >
-                      <Icon name="bookmark" />
-                      <span class="label">{t(locale, "quran.bookmark")}</span>
-                    </button>
-                    <button type="button" class="btn" data-copy-ref={ref} data-done={t(locale, "quran.copied")}>
-                      <Icon name="copy" />
-                      <span class="label">{t(locale, "quran.copy")}</span>
-                    </button>
-                  </div>
+                  <div class="ayah-tools" />
                 </article>
               </>
             );
@@ -138,12 +155,5 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
   .surah-divider a {
     color: inherit;
     text-decoration: none;
-  }
-  .ayah-tools .btn :global(svg) {
-    inline-size: 1rem;
-    block-size: 1rem;
-  }
-  .ayah-tools .btn[aria-pressed="true"] {
-    color: var(--color-link);
   }
 </style>

@@ -22,8 +22,7 @@ export async function stubAudio(page: Page, opts: { failPattern?: RegExp } = {})
   });
 }
 
-/** On phones the player starts small; open the full controls when they are hidden. */
+/** Open the player's options sheet (reciter, speed, repeat, sleep timer, surahs). */
 export async function expandPlayer(page: Page): Promise<void> {
-  const more = page.locator(".player-mini .pbtn[aria-expanded='false']");
-  if (await more.isVisible()) await more.click();
+  if (!(await page.locator(".player-sheet").isVisible())) await page.getByTestId("player-options").click();
 }

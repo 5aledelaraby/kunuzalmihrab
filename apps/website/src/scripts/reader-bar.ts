@@ -1,0 +1,76 @@
+/**
+ * Reading bar (components/ReaderBar.astro): keeps page / juz / hizb in step with what is at the top
+ * of the screen, opens another surah from the picker, and opens the reader settings.
+ */
+import { navigate } from "astro:transitions/client";
+
+const fmt = (n: number) => (document.documentElement.lang === "ar" ? n.toLocaleString("ar-EG") : String(n));
+let raf = 0;
+let last = "";
+
+function update() {
+  raf = 0;
+  const bar = document.querySelector<HTMLElement>("[data-reader-bar]");
+  if (!bar) return;
+  // Full bar (with the view tabs) at the top of the page; compact once reading has started.
+  const compact = window.scrollY > 160;
+  if (bar.classList.contains("is-compact") !== compact) bar.classList.toggle("is-compact", compact);
+  const top = bar.getBoundingClientRect().bottom + 8;
+  // What is shown now: mushaf pages in reading view, ayahs otherwise.
+  const items = document.querySelectorAll<HTMLElement>(
+    ".mushaf-wrap:not([hidden]) [data-mushaf], [data-verses]:not([hidden]) .ayah[data-page]",
+  );
+  let hit: HTMLElement | null = null;
+  for (const el of items) {
+    if (el.getBoundingClientRect().bottom > top) {
+      hit = el;
+      break;
+    }
+  }
+  if (!hit) return;
+  const page = Number(hit.dataset.page ?? hit.dataset.mushaf);
+  const juz = Number(hit.dataset.juz);
+  const hizb = Number(hit.dataset.hizb);
+  const surah = Number(hit.dataset.surah);
+  const sig = `${page}|${juz}|${hizb}|${surah}`;
+  if (sig === last) return;
+  last = sig;
+  const p = bar.querySelector<HTMLElement>("[data-rb-page]");
+  const d = bar.querySelector<HTMLElement>("[data-rb-div]");
+  if (p && page) p.textContent = `${p.dataset.label} ${fmt(page)}`;
+  if (d && juz && hizb)
+    d.textContent = `${d.dataset.juzLabel} ${fmt(juz)} / ${d.dataset.hizbLabel} ${fmt(hizb)}`;
+  const sel = bar.querySelector<HTMLSelectElement>("[data-rb-surah]");
+  if (sel && surah && sel.value !== String(surah)) sel.value = String(surah);
+}
+
+const schedule = () => {
+  if (!raf) raf = requestAnimationFrame(update);
+};
+window.addEventListener("scroll", schedule, { passive: true });
+window.addEventListener("resize", schedule);
+window.addEventListener("kunuz:view", () => {
+  last = "";
+  schedule();
+});
+
+document.addEventListener("change", (e) => {
+  const sel = (e.target as Element | null)?.closest<HTMLSelectElement>("[data-rb-surah]");
+  if (!sel) return;
+  const locale = sel.closest<HTMLElement>("[data-reader-bar]")?.dataset.locale ?? "ar";
+  void navigate(`/${locale}/quran/${sel.value}`);
+});
+
+document.addEventListener("click", (e) => {
+  const gear = (e.target as Element | null)?.closest("[data-open-settings]");
+  if (!gear) return;
+  const panel = document.querySelector<HTMLDetailsElement>("details[data-settings]");
+  // After the "tap outside closes panels" handler (scripts/panels.ts) has run for this click.
+  const wasOpen = panel?.open ?? false;
+  if (panel) window.setTimeout(() => (panel.open = !wasOpen));
+});
+
+document.addEventListener("astro:page-load", () => {
+  last = "";
+  schedule();
+});

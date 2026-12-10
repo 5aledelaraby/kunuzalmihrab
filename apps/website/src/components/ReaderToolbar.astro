@@ -1,6 +1,6 @@
 ---
 import { t, type Locale } from "@mihrab/i18n";
-import { defaultRecitation, translation } from "../lib/data";
+import { defaultRecitation, muyassar, translation } from "../lib/data";
 import { policy } from "../lib/site";
 import Icon from "./Icon.astro";
 
@@ -13,23 +13,57 @@ interface Props {
 }
 const { locale, playSurah, ayahCount } = Astro.props;
 const canTranslate = policy.translation && translation !== null;
+const meanings =
+  locale === "ar"
+    ? policy.quranText && muyassar !== null
+      ? [
+          ["muyassar", "التفسير الميسّر"],
+          ["saadi", "تفسير السعدي"],
+          ["none", t(locale, "rb.hideMeanings")],
+        ]
+      : []
+    : canTranslate
+      ? [
+          ["translation", "Saheeh International"],
+          ["none", t(locale, "rb.hideMeanings")],
+        ]
+      : [];
 ---
 
 <div class="toolbar" role="toolbar" aria-label={t(locale, "reader.settings")}>
+  <div class="tb-main">
+  {
+    playSurah !== undefined && policy.reciters && (
+      <button type="button" class="btn tb-play" data-play-surah={playSurah} title={t(locale, "quran.listen")} aria-label={t(locale, "quran.listen")}>
+        <Icon name="play" />
+      </button>
+    )
+  }
+  {
+    playSurah !== undefined && policy.quranText && (
+      <button type="button" class="btn" data-qc-info={playSurah} aria-expanded="false">
+        {t(locale, "reader.surahInfo")}
+      </button>
+    )
+  }
+  {
+    meanings.length > 0 && (
+      <label class="tb-meanings">
+        <span>{t(locale, "rb.meanings")}:</span>
+        <select data-meanings data-locale={locale}>
+          {meanings.map(([v, l]) => <option value={v}>{l}</option>)}
+        </select>
+      </label>
+    )
+  }
+  </div>
+  <div class="tb-second">
   {
     playSurah !== undefined && policy.reciters && (
       <label class="picker" hidden data-recitation-picker data-surah={playSurah} data-default-recitation={defaultRecitation.id}>
         <span class="visually-hidden">{t(locale, "audio.reciter")}</span>
         <select class="input" data-label-words={t(locale, "audio.wordByWord")} data-label-follow={t(locale, "audio.followAlong")} data-label-other={t(locale, "audio.otherRecitations")} data-locale={locale}></select>
       </label>
-    )
-  }
-  {
-    playSurah !== undefined && policy.reciters && (
-      <button type="button" class="btn btn-primary" data-play-surah={playSurah}>
-        <Icon name="play" />
-        {t(locale, "quran.listen")}
-      </button>
     )
   }
   {
@@ -80,6 +114,7 @@ const canTranslate = policy.translation && translation !== null;
       </details>
     )
   }
+  </div>
   <details class="qc-panel settings-panel" data-settings>
     <summary class="btn">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L14.9 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.4 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.9h4l.4-2.9c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12.9 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"></path></svg>
@@ -170,13 +205,6 @@ const canTranslate = policy.translation && translation !== null;
     data-word={t(locale, "reader.hearWord")}></span>
     </div>
   </details>
-  {
-    playSurah !== undefined && policy.quranText && (
-      <button type="button" class="btn" data-qc-info={playSurah} aria-expanded="false">
-        {t(locale, "reader.surahInfo")}
-      </button>
-    )
-  }
 </div>
 {
   playSurah !== undefined && policy.quranText && (
@@ -193,6 +221,7 @@ const canTranslate = policy.translation && translation !== null;
   import "../scripts/recitation-picker";
   import "../scripts/qcom-reader";
   import "../scripts/memorize";
+  import "../scripts/meanings";
 </script>
 
 <style>

@@ -20,12 +20,12 @@ test.describe("audio player", () => {
     await page.locator("[data-play-surah]").click();
     await expect(page.locator(".player")).toHaveAttribute("data-status", "playing");
     await expandPlayer(page);
-    await page.getByRole("button", { name: "التالي" }).click();
+    await page.getByRole("button", { name: "السورة التالية" }).click();
     await expect(page.getByTestId("player-title")).toContainText("البقرة");
-    const repeat = page.locator(".pbtn[data-mode]");
+    const repeat = page.locator(".chip[data-repeat='all']");
     await repeat.click();
-    await expect(repeat).toHaveAttribute("data-mode", "all");
-    await page.locator(".pbtn.speed").click();
+    await expect(repeat).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "1.25×" }).click();
     const rate = await page.getByTestId("audio").evaluate((a: HTMLAudioElement) => a.playbackRate);
     expect(rate).toBe(1.25);
   });
@@ -64,6 +64,42 @@ test.describe("audio player", () => {
     await expect(page.getByRole("button", { name: "إعادة المحاولة" })).toBeVisible();
   });
 
+  test("play after pause continues from the same point", async ({ page }) => {
+    await stubAudio(page);
+    await page.goto("/ar/quran/1");
+    await page.locator("[data-play-surah]").click();
+    await expect(page.locator(".player")).toHaveAttribute("data-status", "playing");
+    const audio = page.getByTestId("audio");
+    await page.getByTestId("player-toggle").click();
+    await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
+    // Resuming must not reload the file (a reload starts it again from the beginning).
+    await audio.evaluate((a: HTMLAudioElement) => {
+      (window as unknown as { __reloads: number }).__reloads = 0;
+      a.addEventListener("loadstart", () => (window as unknown as { __reloads: number }).__reloads++);
+    });
+    await page.getByTestId("player-toggle").click();
+    await expect(page.locator(".player")).toHaveAttribute("data-status", "playing");
+    expect(await page.evaluate(() => (window as unknown as { __reloads: number }).__reloads)).toBe(0);
+  });
+
+  test("changing the reciter while playing keeps playing the same surah", async ({ page }) => {
+    await stubAudio(page);
+    await page.goto("/ar/quran/1");
+    await page.locator("[data-play-surah]").click();
+    await expect(page.locator(".player")).toHaveAttribute("data-status", "playing");
+    const audio = page.getByTestId("audio");
+    const before = await audio.evaluate((a: HTMLAudioElement) => a.src);
+    const picker = page.locator("[data-recitation-picker] select");
+    const other = await picker.evaluate(
+      (s: HTMLSelectElement) =>
+        [...s.options].find((o) => o.value !== s.value && Number(o.value) < 900000)?.value,
+    );
+    await picker.selectOption(other ?? "");
+    await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => a.src)).not.toBe(before);
+    await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+    await expect(page.locator(".player")).toHaveAttribute("data-status", "playing");
+  });
+
   test("resumes the last session after reload (paused)", async ({ page }) => {
     await stubAudio(page);
     await page.goto("/ar/quran/1");
@@ -80,8 +116,7 @@ test.describe("audio player", () => {
     await page.goto("/ar/quran/1");
     await page.locator("[data-play-surah]").click();
     await expandPlayer(page);
-    await page.getByRole("button", { name: "قائمة التشغيل" }).click();
-    await page.locator(".player-panel select").selectOption("15");
-    await expect(page.locator(".player-panel select")).toHaveValue("on");
+    await page.locator(".player-sheet select").selectOption("15");
+    await expect(page.locator(".player-sheet select")).toHaveValue("on");
   });
 });

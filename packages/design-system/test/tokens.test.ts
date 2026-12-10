@@ -43,10 +43,10 @@ describe("brand", () => {
 });
 
 describe("css output", () => {
-  it("emits dark by default and light on request", () => {
+  it("emits light by default and dark on request", () => {
     const css = tokensToCss();
-    expect(css).toContain(`--color-bg:${themes.dark.bg}`);
-    expect(css).toContain(":root[data-theme=light]");
+    expect(css).toContain(`--color-bg:${themes.light.bg}`);
+    expect(css).toContain(":root[data-theme=dark]");
     expect(css).toContain("--font-quran:");
   });
 });

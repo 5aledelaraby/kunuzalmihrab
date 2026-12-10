@@ -1,5 +1,5 @@
 /**
- * Mushaf page view (components/MushafPage.astro): words come from Quran Foundation
+ * Mushaf "reading" view (components/MushafPage.astro): words come from Quran Foundation
  * (/qf/verses/by_page/…, mushaf 1 = QCF V2) with their line numbers, and each word is drawn with
  * that page's QCF font, so lines match the printed Madani Mushaf. Empty lines are the surah
  * heading and bismillah slots. While the page font loads, the Unicode text is shown.
@@ -43,11 +43,17 @@ function pageFont(page: number): Promise<boolean> {
   return p;
 }
 
+/** The person's last choice; otherwise the page's own default (mushaf pages open as the mushaf). */
 function view(): "mushaf" | "ayahs" {
+  const fallback =
+    document.querySelector<HTMLElement>("[data-mushaf-wrap]")?.dataset.defaultView === "mushaf"
+      ? "mushaf"
+      : "ayahs";
   try {
-    return localStorage.getItem(VIEW_KEY) === "ayahs" ? "ayahs" : "mushaf";
+    const v = localStorage.getItem(VIEW_KEY);
+    return v === "mushaf" || v === "ayahs" ? v : fallback;
   } catch {
-    return "mushaf";
+    return fallback;
   }
 }
 
@@ -60,7 +66,11 @@ function heading(kind: "name" | "bismillah", surah: number, names: Record<string
 
 async function render(box: HTMLElement) {
   const page = Number(box.dataset.mushaf);
-  const names = JSON.parse(box.dataset.names ?? "{}") as Record<string, string>;
+  const only = box.dataset.only ? Number(box.dataset.only) : null;
+  const names = JSON.parse(box.closest<HTMLElement>("[data-mushaf-wrap]")?.dataset.names ?? "{}") as Record<
+    string,
+    string
+  >;
   const host = box.querySelector<HTMLElement>("[data-lines]")!;
   if (host.dataset.page === String(page)) return;
   host.dataset.page = String(page);
@@ -75,14 +85,18 @@ async function render(box: HTMLElement) {
     ).verses;
   } catch {
     // Without the service the ayah view is shown instead.
+    delete host.dataset.page;
     show("ayahs");
     return;
   }
   const total = page <= 2 ? 8 : 15;
   const lines = new Map<number, { key: string; w: QWord }[]>();
   const firstLine = new Map<number, number>(); // surah → line of its ayah 1
+  let lastSurah = 0;
   for (const v of verses) {
     const [s, a] = v.verse_key.split(":").map(Number) as [number, number];
+    lastSurah = Math.max(lastSurah, s);
+    if (only !== null && s !== only) continue;
     for (const w of v.words) {
       if (w.page_number !== page) continue;
       if (a === 1 && !firstLine.has(s)) firstLine.set(s, w.line_number);
@@ -91,7 +105,9 @@ async function render(box: HTMLElement) {
       lines.set(w.line_number, list);
     }
   }
-  const lastSurah = Math.max(...verses.map((v) => Number(v.verse_key.split(":")[0])));
+  const used = [...lines.keys()];
+  const minLine = Math.min(...used);
+  const maxLine = Math.max(...used);
   const frag = document.createDocumentFragment();
   let trailing = 0;
   for (let ln = 1; ln <= total; ln++) {
@@ -103,20 +119,27 @@ async function render(box: HTMLElement) {
         if (l > ln && (target === null || l < (firstLine.get(target) ?? 99))) target = s;
       if (target !== null) {
         const d = (firstLine.get(target) ?? 0) - ln;
+        if (d > 2) continue; // only the two slots right above a surah are its heading
         const hasBismillah = target !== 1 && target !== 9;
         frag.append(heading(d === 1 && hasBismillah ? "bismillah" : "name", target, names));
-      } else {
+      } else if (only === null && ln > maxLine) {
         const next = lastSurah + 1;
-        frag.append(heading(trailing === 0 ? "name" : "bismillah", next, names));
+        if (next <= 114) frag.append(heading(trailing === 0 ? "name" : "bismillah", next, names));
         trailing++;
       }
       continue;
     }
+    if (only !== null && (ln < minLine || ln > maxLine)) continue;
     const row = document.createElement("div");
     row.className = "mushaf-line";
     // The last line before a heading (end of a surah) is centred, like the printed mushaf.
     const nextEmpty = ln < total && !lines.has(ln + 1);
-    if (nextEmpty || (ln === total && lastSurah === 114)) row.classList.add("is-short");
+    if (
+      nextEmpty ||
+      (ln === total && lastSurah === 114) ||
+      (only !== null && ln === maxLine && maxLine < total)
+    )
+      row.classList.add("is-short");
     for (const { key, w } of words) {
       const span = document.createElement("span");
       span.className = w.char_type_name === "end" ? "mw mw-end" : "mw";
@@ -138,17 +161,34 @@ async function render(box: HTMLElement) {
   }
 }
 
+let io: IntersectionObserver | null = null;
+
 function show(mode: "mushaf" | "ayahs") {
-  const box = document.querySelector<HTMLElement>("[data-mushaf]");
-  if (!box) return;
+  const wrap = document.querySelector<HTMLElement>("[data-mushaf-wrap]");
+  if (!wrap) return;
   const list = document.querySelector<HTMLElement>("[data-verses]");
-  box.hidden = mode !== "mushaf";
+  wrap.hidden = mode !== "mushaf";
   document.querySelector(".reading")?.classList.toggle("view-mushaf", mode === "mushaf");
-  document.querySelectorAll<HTMLButtonElement>(".view-switch [data-view]").forEach((b) => {
+  document.querySelectorAll<HTMLButtonElement>("[data-view-switch] [data-view]").forEach((b) => {
     b.setAttribute("aria-pressed", String(b.dataset.view === mode));
   });
   if (list) list.hidden = mode === "mushaf";
-  if (mode === "mushaf") void render(box);
+  io?.disconnect();
+  if (mode === "mushaf") {
+    // Pages are drawn as they come near the screen (each page has its own font).
+    io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries)
+          if (e.isIntersecting) {
+            io?.unobserve(e.target);
+            void render(e.target as HTMLElement);
+          }
+      },
+      { rootMargin: "1200px 0px" },
+    );
+    wrap.querySelectorAll<HTMLElement>("[data-mushaf]").forEach((b) => io?.observe(b));
+  }
+  window.dispatchEvent(new CustomEvent("kunuz:view", { detail: mode }));
 }
 
 function select(word: HTMLElement) {
@@ -172,7 +212,7 @@ function select(word: HTMLElement) {
 
 document.addEventListener("click", (e) => {
   const el = e.target as Element | null;
-  const v = el?.closest<HTMLButtonElement>(".view-switch [data-view]");
+  const v = el?.closest<HTMLButtonElement>("[data-view-switch] [data-view]");
   if (v) {
     const mode = v.dataset.view === "ayahs" ? "ayahs" : "mushaf";
     try {
@@ -192,5 +232,5 @@ document.addEventListener("click", (e) => {
 });
 
 document.addEventListener("astro:page-load", () => {
-  if (document.querySelector("[data-mushaf]")) show(view());
+  if (document.querySelector("[data-mushaf-wrap]")) show(view());
 });

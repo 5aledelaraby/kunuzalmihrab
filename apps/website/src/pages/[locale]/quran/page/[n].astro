@@ -3,6 +3,8 @@ import { LOCALES, formatNumber, t } from "@mihrab/i18n";
 import AyahList from "../../../../components/AyahList.astro";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
 import MushafPage from "../../../../components/MushafPage.astro";
+import ReaderBar from "../../../../components/ReaderBar.astro";
+import TajweedLegend from "../../../../components/TajweedLegend.astro";
 import ReaderToolbar from "../../../../components/ReaderToolbar.astro";
 import Base from "../../../../layouts/Base.astro";
 import { ayahs as all, pageIndex, surah as surahOf } from "../../../../lib/data";
@@ -23,6 +25,7 @@ const description = locale === "ar" ? `الصفحة ${num(n)} من المصحف 
 ---
 
 <Base locale={locale} title={title} description={description} path={`/quran/page/${n}`} noindex={!policy.quranText}>
+  {policy.quranText && <ReaderBar locale={locale} surah={first?.surah ?? 1} page={n} juz={first?.juz ?? 1} hizb={first?.hizb ?? 1} />}
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: title, href: `/${locale}/quran/page/${n}` }]} />
     <header class="surah-head">
@@ -35,7 +38,8 @@ const description = locale === "ar" ? `الصفحة ${num(n)} من المصحف 
       </form>
     </header>
     <ReaderToolbar locale={locale} />
-    {policy.quranText && <MushafPage locale={locale} page={n} surahNumbers={[...new Set(verses.map((v) => v.surah))]} />}
+    {policy.quranText && <TajweedLegend locale={locale} />}
+    {policy.quranText && <MushafPage locale={locale} pages={[n]} defaultView="mushaf" />}
     {policy.quranText ? <AyahList locale={locale} ayahs={verses} surahHeaders /> : <p class="notice">{t(locale, "quran.unavailable")}</p>}
     <nav class="pager" aria-label={t(locale, "quran.pages")}>
       {n > 1 ? <a class="btn" rel="prev" href={`/${locale}/quran/page/${n - 1}`}>{t(locale, "quran.prevPage")}</a> : <span />}

@@ -1,0 +1,72 @@
+---
+/**
+ * Sticky reading bar (as on quran.com): the page, juz and hizb of what is on screen, a surah
+ * picker, the "ayah by ayah" / "reading" (mushaf) switch and the settings button.
+ * Updated while scrolling by scripts/reader-bar.ts.
+ */
+import { formatNumber, t, type Locale } from "@mihrab/i18n";
+import { surahs } from "../lib/data";
+import Icon from "./Icon.astro";
+
+interface Props {
+  locale: Locale;
+  surah: number;
+  page: number;
+  juz: number;
+  hizb: number;
+  /** Offer the mushaf ("reading") view. */
+  reading?: boolean;
+}
+const { locale, surah, page, juz, hizb, reading = true } = Astro.props;
+const num = (v: number) => formatNumber(locale, v);
+---
+
+<div class="reader-bar" data-reader-bar data-locale={locale}>
+  <div class="rb-inner">
+    <div class="rb-top">
+      <span data-rb-page data-label={t(locale, "rb.page")}>{t(locale, "rb.page")} {num(page)}</span>
+      <span data-rb-div data-juz-label={t(locale, "rb.juz")} data-hizb-label={t(locale, "rb.hizb")}>{t(locale, "rb.juz")} {num(juz)} / {t(locale, "rb.hizb")} {num(hizb)}</span>
+    </div>
+    <div class="rb-main">
+      <label class="rb-surah">
+        <span class="visually-hidden">{t(locale, "rb.chooseSurah")}</span>
+        <select data-rb-surah>
+          {surahs.map((s) => <option value={s.number} selected={s.number === surah}>{num(s.number)}. {locale === "ar" ? s.nameArabic : s.nameSimple}</option>)}
+        </select>
+      </label>
+      {
+        reading && (
+          <div class="rb-views" role="group" aria-label={t(locale, "mushaf.view")} data-view-switch>
+            <button type="button" data-view="ayahs" aria-pressed="true" title={t(locale, "rb.verseByVerse")} aria-label={t(locale, "rb.verseByVerse")}>
+              <Icon name="lList" />
+            </button>
+            <button type="button" data-view="mushaf" aria-pressed="false" title={t(locale, "rb.reading")} aria-label={t(locale, "rb.reading")}>
+              <Icon name="lPage" />
+            </button>
+          </div>
+        )
+      }
+      <button type="button" class="rb-gear" data-open-settings title={t(locale, "reader.settings")} aria-label={t(locale, "reader.settings")}>
+        <Icon name="gear" />
+      </button>
+    </div>
+    {
+      reading && (
+        <div class="rb-tabs" role="group" aria-label={t(locale, "mushaf.view")} data-view-switch>
+          <button type="button" data-view="ayahs" aria-pressed="true">
+            <Icon name="lList" />
+            {t(locale, "rb.verseByVerse")}
+          </button>
+          <button type="button" data-view="mushaf" aria-pressed="false">
+            <Icon name="lPage" />
+            {t(locale, "rb.readingShort")}
+          </button>
+        </div>
+      )
+    }
+  </div>
+</div>
+
+<script>
+  import "../scripts/reader-bar";
+</script>

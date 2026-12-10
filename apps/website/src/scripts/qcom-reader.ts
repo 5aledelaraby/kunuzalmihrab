@@ -131,6 +131,7 @@ async function apply() {
   document.querySelectorAll<HTMLButtonElement>("[data-qc-toggle]").forEach((b) => {
     b.setAttribute("aria-pressed", String(Boolean(p[b.dataset.qcToggle as "wbw" | "tajweed"])));
   });
+  document.documentElement.classList.toggle("tajweed-on", p.tajweed && !p.wbw);
   const any = p.translations.length > 0 || p.wbw || p.tajweed;
   if (!any) {
     document.querySelectorAll(".qc-tr,.qc-tajweed,.qc-wbw").forEach((e) => e.remove());

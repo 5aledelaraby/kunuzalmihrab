@@ -11,7 +11,7 @@ import {
   type Track,
 } from "@mihrab/audio";
 import { formatDuration } from "@mihrab/i18n";
-import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState, type CSSProperties } from "react";
 import { loadCatalog, type Catalog, type CatalogRecitation } from "../../lib/catalog";
 import { notify } from "../../lib/notify";
 import { isDownloaded, offlineAudioUrl } from "../../lib/offline-audio";
@@ -23,6 +23,12 @@ interface Props {
   labels: Record<string, string>;
   catalogUrl: string;
   defaultRecitationId: number;
+}
+
+interface TimedAyah {
+  ayah: number;
+  start: number;
+  end: number;
 }
 
 interface SavedPlayer {
@@ -43,12 +49,19 @@ const ICON = {
   shuffle:
     "M10.6 9.2 5.4 4 4 5.4l5.2 5.2zM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4zm.3 9.4-1.4 1.4 3.1 3.1-2 2H20v-5.5l-2 2z",
   list: "M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z",
+  rewind: "M11 18V6l-8.5 6zm.5-6 8.5 6V6z",
+  forward: "M4 18l8.5-6L4 6zm9-12v12l8.5-6z",
+  volume:
+    "M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z",
+  muted:
+    "M16.5 12A4.5 4.5 0 0 0 14 8v2.2l2.5 2.5zM19 12a7 7 0 0 1-.6 2.8l1.5 1.5A9 9 0 0 0 14 3.2v2.1a7 7 0 0 1 5 6.7zM4.3 3 3 4.3 7.7 9H3v6h4l5 5v-6.7l4.3 4.3a7 7 0 0 1-2.3 1.2v2.1a9 9 0 0 0 3.7-1.8l2 2 1.3-1.3zM12 4 9.9 6.1 12 8.2z",
+  more: "M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
   close:
     "M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z",
 };
-/** Media controls keep their LTR orientation in RTL layouts (platform convention). */
-const Svg = ({ d }: { d: string }) => (
-  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+/** Previous / next ayah arrows point the reading direction (mirrored in Arabic, as on quran.com). */
+const Svg = ({ d, flip = false }: { d: string; flip?: boolean }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className={flip ? "flip-rtl" : undefined}>
     <path d={d} fill="currentColor" />
   </svg>
 );
@@ -61,26 +74,39 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
   const audioRef = useRef<HTMLAudioElement>(null);
   const catalogRef = useRef<Catalog | null>(null);
   const recitationRef = useRef<CatalogRecitation | null>(null);
+  /** Where to continue as a share of the file (used when switching to a recitation without ayah timing). */
+  const fracRef = useRef<number | null>(null);
+  /** Position kept across a reload of the same file (after a network error). */
+  const keepRef = useRef(0);
+  const timingCache = useRef(new Map<string, Promise<TimedAyah[] | null>>());
   const [time, setTime] = useState(0);
+  const [muted, setMuted] = useState(false);
+  const [menu, setMenu] = useState<null | "main" | "reciters">(null);
+  const [reciters, setReciters] = useState<{
+    words: CatalogRecitation[];
+    follow: CatalogRecitation[];
+    other: CatalogRecitation[];
+  } | null>(null);
   const [duration, setDuration] = useState(0);
-  const [showQueue, setShowQueue] = useState(false);
-  // Phones: a small player by default; tap to open the full controls (Back closes them again).
-  const [expanded, setExpanded] = useState(false);
+  // The options sheet; the phone Back button closes it.
   useEffect(() => {
-    if (!expanded) return;
-    history.pushState({ ...(history.state as object | null), kunuzPanel: true }, "");
+    if (!menu) return;
+    if (!(history.state as { kunuzPanel?: boolean } | null)?.kunuzPanel)
+      history.pushState({ ...(history.state as object | null), kunuzPanel: true }, "");
     const onPop = (e: PopStateEvent) => {
       e.stopImmediatePropagation();
-      setExpanded(false);
-      setShowQueue(false);
+      setMenu(null);
     };
     window.addEventListener("popstate", onPop, { capture: true, once: true });
     return () => window.removeEventListener("popstate", onPop, { capture: true });
-  }, [expanded]);
-  const collapse = () => {
+  }, [menu]);
+  const closeMenu = () => {
     if ((history.state as { kunuzPanel?: boolean } | null)?.kunuzPanel) history.back();
-    else setExpanded(false);
+    else setMenu(null);
   };
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.muted = muted;
+  }, [muted]);
   const [toast, setToast] = useState<string | null>(null);
   const [online, setOnline] = useState(true);
 
@@ -125,7 +151,12 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
    * has ayah timing. Falls back to the default recitation when the surah is missing.
    */
   const start = useCallback(
-    async (recitationId: number | null, surah: number | null, ayah?: number) => {
+    async (
+      recitationId: number | null,
+      surah: number | null,
+      ayah?: number,
+      opts: { atMs?: number; frac?: number; autoplay?: boolean; strict?: boolean } = {},
+    ) => {
       let catalog: Catalog;
       try {
         catalog = await loadCatalog(catalogUrl);
@@ -137,6 +168,10 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
       catalogRef.current = catalog;
       const preferred = recitationId ?? read<number | null>(KEYS.recitation, null) ?? defaultRecitationId;
       let rec = catalog.recitations.find((r) => r.id === preferred) ?? null;
+      if (opts.strict && (!rec || (surah !== null && !rec.surahs.includes(surah)))) {
+        flash(L("player.notInRecitation"));
+        return;
+      }
       if (!rec || (surah !== null && !rec.surahs.includes(surah)))
         rec = catalog.recitations.find((r) => r.id === defaultRecitationId) ?? null;
       if (!rec) {
@@ -152,8 +187,9 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
               0,
               tracks.findIndex((t) => t.surah === surah),
             );
-      let resumeAt = 0;
-      if (surah !== null && ayah !== undefined && ayah > 1) {
+      let resumeAt = opts.atMs !== undefined ? opts.atMs / 1000 : 0;
+      fracRef.current = opts.frac ?? null;
+      if (surah !== null && ayah !== undefined && ayah > 1 && opts.atMs === undefined) {
         try {
           const r = await fetch(`/audio-timing/${rec.id}/${surah}.json`);
           const body = r.ok ? ((await r.json()) as { ayahs: { ayah: number; start: number }[] }) : null;
@@ -164,10 +200,125 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
           flash(L("player.fromStart"));
         }
       }
-      dispatch({ type: "load", tracks, startIndex: index, autoplay: true, resumeAt });
+      dispatch({ type: "load", tracks, startIndex: index, autoplay: opts.autoplay ?? true, resumeAt });
     },
     [buildQueue, catalogUrl, defaultRecitationId],
   );
+
+  /** Ayah timing of a recitation's surah (null when that recitation has none). */
+  const timing = useCallback((recitationId: number, surah: number): Promise<TimedAyah[] | null> => {
+    const key = `${recitationId}:${surah}`;
+    let p = timingCache.current.get(key);
+    if (!p) {
+      p = fetch(`/audio-timing/${recitationId}/${surah}.json`)
+        .then((r) => (r.ok ? (r.json() as Promise<{ ayahs: TimedAyah[] }>).then((b) => b.ayahs) : null))
+        .catch(() => {
+          timingCache.current.delete(key);
+          return null;
+        });
+      timingCache.current.set(key, p);
+    }
+    return p;
+  }, []);
+
+  /**
+   * Another reciter, same place: continues from the same ayah (and the same point inside it) when
+   * both recitations have ayah timing; otherwise from the same share of the surah.
+   */
+  const switchTo = useCallback(
+    async (id: number) => {
+      const s = stateRef.current;
+      const t = currentTrack(s);
+      const a = audioRef.current;
+      if (!t || !a || t.recitationId === id) return;
+      const keepPlaying = s.status === "playing" || s.status === "loading";
+      const ms = a.currentTime * 1000;
+      const [from, to] = await Promise.all([timing(t.recitationId, t.surah), timing(id, t.surah)]);
+      let atMs: number | undefined;
+      let frac: number | undefined;
+      if (from?.length && to?.length) {
+        if (ms < (from[0]?.start ?? 0)) atMs = 0;
+        else {
+          const cur = from.find((x) => x.start <= ms && ms < x.end) ?? from[from.length - 1];
+          const target = cur ? to.find((x) => x.ayah === cur.ayah) : undefined;
+          if (cur && target) {
+            const f = Math.min(1, Math.max(0, (ms - cur.start) / Math.max(1, cur.end - cur.start)));
+            atMs = target.start + f * (target.end - target.start);
+          }
+        }
+      }
+      if (atMs === undefined && Number.isFinite(a.duration) && a.duration > 0)
+        frac = a.currentTime / a.duration;
+      await start(id, t.surah, undefined, { atMs, frac, autoplay: keepPlaying, strict: true });
+    },
+    [start, timing],
+  );
+
+  /** The previous / next ayah (or 10 seconds when this recitation has no ayah timing). */
+  const stepAyah = async (dir: 1 | -1) => {
+    const t = currentTrack(stateRef.current);
+    const a = audioRef.current;
+    if (!t || !a) return;
+    const list = await timing(t.recitationId, t.surah);
+    const ms = a.currentTime * 1000;
+    if (!list?.length) {
+      a.currentTime = Math.max(0, Math.min(a.duration || 0, a.currentTime + dir * 10));
+      return;
+    }
+    let i = list.findIndex((x) => x.start <= ms && ms < x.end);
+    if (i === -1) i = ms < (list[0]?.start ?? 0) ? -1 : list.length - 1;
+    if (dir === 1) {
+      const next = list[i + 1];
+      if (next) a.currentTime = next.start / 1000;
+      else dispatch({ type: "next" });
+    } else {
+      const cur = list[i];
+      if (cur && ms - cur.start > 1500) a.currentTime = cur.start / 1000;
+      else a.currentTime = (list[i - 1]?.start ?? 0) / 1000;
+    }
+  };
+
+  useEffect(() => {
+    const onRecitation = (e: Event) => {
+      const id = (e as CustomEvent<number>).detail;
+      if (typeof id === "number") void switchTo(id);
+    };
+    window.addEventListener("kunuz:recitation", onRecitation);
+    return () => window.removeEventListener("kunuz:recitation", onRecitation);
+  }, [switchTo]);
+
+  // Reciters for the current surah (the player's "choose reciter" list).
+  const openReciters = async () => {
+    setMenu("reciters");
+    const t = currentTrack(stateRef.current);
+    if (!t) return;
+    try {
+      const [catalog, timed] = await Promise.all([
+        loadCatalog(catalogUrl),
+        fetch("/audio-timing/reads.json")
+          .then((r) => (r.ok ? (r.json() as Promise<{ recitations: number[] }>) : { recitations: [] }))
+          .then((b) => new Set(b.recitations))
+          .catch(() => new Set<number>()),
+      ]);
+      const name = (r: CatalogRecitation) => (locale === "ar" ? r.reciterAr : (r.reciterEn ?? r.reciterAr));
+      const list = catalog.recitations
+        .filter((r) => r.surahs.includes(t.surah))
+        .sort((a, b) => name(a).localeCompare(name(b), locale));
+      const words = (r: CatalogRecitation) => r.id >= 900_000;
+      setReciters({
+        words: list.filter(words),
+        follow: list.filter((r) => timed.has(r.id) && !words(r)),
+        other: list.filter((r) => !timed.has(r.id) && !words(r)),
+      });
+    } catch {
+      flash(L("player.error"));
+    }
+  };
+  const chooseReciter = (id: number) => {
+    write(KEYS.recitation, id);
+    window.dispatchEvent(new CustomEvent("kunuz:recitation", { detail: id }));
+    closeMenu();
+  };
 
   // Delegated clicks from anywhere on the site (works across view transitions).
   useEffect(() => {
@@ -251,8 +402,13 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
       return;
     }
     if (state.status === "loading") {
+      // Same file, already loaded and healthy (play after pause): continue from where it stopped.
+      // Reload only for a new file or after an error / retry.
       if (a.src !== url) a.src = url;
-      else a.load();
+      else if (a.error || state.attempts > 0 || a.readyState === 0) {
+        if (a.currentTime > 0 && stateRef.current.resumeAt === 0) keepRef.current = a.currentTime;
+        a.load();
+      } else if (a.ended) a.currentTime = 0;
       a.playbackRate = state.speed;
       a.play().catch((err: unknown) => {
         if (err instanceof DOMException && err.name === "NotAllowedError") dispatch({ type: "pause" });
@@ -400,13 +556,14 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
     const a = audioRef.current;
     const resume = stateRef.current.resumeAt;
     if (a && resume > 0 && resume < a.duration) a.currentTime = resume;
+    else if (a && keepRef.current > 0 && keepRef.current < a.duration) a.currentTime = keepRef.current;
+    else if (a && fracRef.current !== null && Number.isFinite(a.duration))
+      a.currentTime = fracRef.current * a.duration;
+    fracRef.current = null;
+    keepRef.current = 0;
     setDuration(a?.duration ?? 0);
   };
 
-  const repeatNext: Record<RepeatMode, RepeatMode> = { off: "all", all: "one", one: "off" };
-  const repeatLabel = { off: L("player.repeatOff"), all: L("player.repeatAll"), one: L("player.repeatOne") }[
-    state.repeat
-  ];
   const playing = state.status === "playing";
   const statusText =
     !online || state.error === "offline"
@@ -472,46 +629,28 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
         </div>
       )}
       {track && (
-        <section
-          className="player"
-          aria-label={L("player.region")}
-          data-status={state.status}
-          data-expanded={expanded ? "true" : "false"}
-        >
-          <div
-            className="player-progress"
-            aria-hidden="true"
-            style={{ inlineSize: `${duration > 0 ? Math.min(100, (time / duration) * 100) : 0}%` }}
-          />
-          {showQueue && (
-            <div className="player-panel">
-              <label className="panel-row">
-                <span>{L("player.sleep")}</span>
-                {sleepSelect(false)}
-              </label>
-              <ol className="player-queue" aria-label={L("player.queue")}>
-                {state.order.map((qi, pos) => {
-                  const q = state.queue[qi];
-                  if (!q) return null;
-                  return (
-                    <li key={q.id}>
-                      <button
-                        type="button"
-                        aria-current={pos === state.position ? "true" : undefined}
-                        onClick={() => dispatch({ type: "jump", queueIndex: qi })}
-                      >
-                        {q.title}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          )}
+        <section className="player" aria-label={L("player.region")} data-status={state.status}>
           <div className="player-inner">
-            <div className="player-now">
+            <input
+              className="player-range"
+              type="range"
+              min={0}
+              max={Number.isFinite(duration) && duration > 0 ? duration : 0}
+              step={1}
+              value={Math.min(time, duration || 0)}
+              aria-label={L("player.seek")}
+              aria-valuetext={`${formatDuration(time)} / ${formatDuration(duration)}`}
+              style={
+                { "--p": `${duration > 0 ? Math.min(100, (time / duration) * 100) : 0}%` } as CSSProperties
+              }
+              onChange={(e) => {
+                if (audioRef.current) audioRef.current.currentTime = Number(e.currentTarget.value);
+              }}
+            />
+            <div className="player-meta">
+              <span className="ptime">{formatDuration(time)}</span>
               <a
-                className="player-titles player-read"
+                className="player-read"
                 href={`/${locale}/quran/${track.surah}`}
                 title={L("player.read")}
                 onClick={(e) => {
@@ -523,163 +662,264 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
                 }}
               >
                 <strong data-testid="player-title">{track.title}</strong>
-                <span>{track.subtitle}</span>
-                <span className="player-read-hint" aria-hidden="true">
-                  📖 {L("player.read")}
-                </span>
+                <span> · {track.subtitle}</span>
               </a>
-              <span className="player-mini">
-                <button
-                  type="button"
-                  className="pbtn play"
-                  aria-label={playing ? L("player.pause") : L("player.play")}
-                  onClick={() => dispatch({ type: playing ? "pause" : "play" })}
-                >
-                  <Svg d={playing ? ICON.pause : ICON.play} />
-                </button>
-                <button
-                  type="button"
-                  className="pbtn"
-                  aria-label={L(expanded ? "player.less" : "player.more")}
-                  aria-expanded={expanded}
-                  onClick={() => (expanded ? collapse() : setExpanded(true))}
-                >
-                  <Svg
-                    d={
-                      expanded
-                        ? "M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"
-                        : "M7.4 15.4 12 10.8l4.6 4.6L18 14l-6-6-6 6z"
-                    }
-                  />
-                </button>
-              </span>
-              <span className="player-status" aria-live="polite">
+              <span className="ptime">{formatDuration(duration)}</span>
+            </div>
+            {statusText && (
+              <p className="player-status" aria-live="polite">
                 {statusText}
                 {state.status === "error" && (
                   <button type="button" className="link-btn" onClick={() => dispatch({ type: "play" })}>
                     {L("player.retry")}
                   </button>
                 )}
-              </span>
-            </div>
-            <div className="player-seek">
-              <span>{formatDuration(time)}</span>
-              <input
-                type="range"
-                min={0}
-                max={Number.isFinite(duration) && duration > 0 ? duration : 0}
-                step={1}
-                value={Math.min(time, duration || 0)}
-                aria-label={L("player.seek")}
-                aria-valuetext={`${formatDuration(time)} / ${formatDuration(duration)}`}
-                onChange={(e) => {
-                  if (audioRef.current) audioRef.current.currentTime = Number(e.currentTarget.value);
+              </p>
+            )}
+            <div className="player-row">
+              <button
+                type="button"
+                className="pbtn"
+                aria-label={L("player.options")}
+                title={L("player.options")}
+                aria-expanded={menu !== null}
+                aria-haspopup="dialog"
+                data-testid="player-options"
+                onClick={() => (menu ? closeMenu() : setMenu("main"))}
+              >
+                <Svg d={ICON.more} />
+              </button>
+              <button
+                type="button"
+                className="pbtn"
+                aria-label={muted ? L("player.unmute") : L("player.mute")}
+                title={muted ? L("player.unmute") : L("player.mute")}
+                aria-pressed={muted}
+                onClick={() => setMuted((m) => !m)}
+              >
+                <Svg d={muted ? ICON.muted : ICON.volume} />
+              </button>
+              <button
+                type="button"
+                className="pbtn"
+                aria-label={L("player.prevAyah")}
+                title={L("player.prevAyah")}
+                onClick={() => void stepAyah(-1)}
+              >
+                <Svg d={ICON.rewind} flip />
+              </button>
+              <button
+                type="button"
+                className="pbtn play"
+                aria-label={playing ? L("player.pause") : L("player.play")}
+                title={playing ? L("player.pause") : L("player.play")}
+                onClick={() => dispatch({ type: playing ? "pause" : "play" })}
+                data-testid="player-toggle"
+              >
+                <Svg d={playing ? ICON.pause : ICON.play} />
+              </button>
+              <button
+                type="button"
+                className="pbtn"
+                aria-label={L("player.nextAyah")}
+                title={L("player.nextAyah")}
+                onClick={() => void stepAyah(1)}
+              >
+                <Svg d={ICON.forward} flip />
+              </button>
+              <button
+                type="button"
+                className="pbtn"
+                aria-label={L("player.close")}
+                title={L("player.close")}
+                onClick={() => {
+                  audioRef.current?.pause();
+                  write(KEYS.player, null);
+                  dispatch({ type: "load", tracks: [] });
+                  window.dispatchEvent(new CustomEvent("kunuz:audio-time", { detail: null }));
                 }}
-              />
-              <span>{formatDuration(duration)}</span>
-            </div>
-            <div className="player-controls">
-              <div className="group">
-                <button
-                  type="button"
-                  className="pbtn"
-                  aria-label={`${L("player.repeat")}: ${repeatLabel}`}
-                  title={repeatLabel}
-                  aria-pressed={state.repeat !== "off"}
-                  data-mode={state.repeat}
-                  onClick={() => dispatch({ type: "setRepeat", mode: repeatNext[state.repeat] })}
-                >
-                  <Svg d={ICON.repeat} />
-                  {state.repeat === "one" && <span className="pbadge">1</span>}
-                </button>
-                <button
-                  type="button"
-                  className="pbtn"
-                  aria-label={L("player.shuffle")}
-                  title={L("player.shuffle")}
-                  aria-pressed={state.shuffle}
-                  onClick={() => dispatch({ type: "toggleShuffle", seed: Date.now() })}
-                >
-                  <Svg d={ICON.shuffle} />
-                </button>
-              </div>
-              <div className="group main">
-                <button
-                  type="button"
-                  className="pbtn"
-                  aria-label={L("player.prev")}
-                  title={L("player.prev")}
-                  onClick={() => dispatch({ type: "prev" })}
-                >
-                  <Svg d={ICON.prev} />
-                </button>
-                <button
-                  type="button"
-                  className="pbtn play"
-                  aria-label={playing ? L("player.pause") : L("player.play")}
-                  title={playing ? L("player.pause") : L("player.play")}
-                  onClick={() => dispatch({ type: playing ? "pause" : "play" })}
-                  data-testid="player-toggle"
-                >
-                  <Svg d={playing ? ICON.pause : ICON.play} />
-                </button>
-                <button
-                  type="button"
-                  className="pbtn"
-                  aria-label={L("player.next")}
-                  title={L("player.next")}
-                  onClick={() => dispatch({ type: "next" })}
-                >
-                  <Svg d={ICON.next} />
-                </button>
-              </div>
-              <div className="group">
-                <button
-                  type="button"
-                  className="pbtn speed"
-                  aria-label={`${L("player.speed")} ${state.speed}×`}
-                  title={L("player.speed")}
-                  onClick={() =>
-                    dispatch({
-                      type: "setSpeed",
-                      speed:
-                        SPEEDS[
-                          (SPEEDS.indexOf(state.speed as (typeof SPEEDS)[number]) + 1) % SPEEDS.length
-                        ] ?? 1,
-                    })
-                  }
-                >
-                  {state.speed}×
-                </button>
-                {sleepSelect(true)}
-                <button
-                  type="button"
-                  className="pbtn"
-                  aria-label={L("player.queue")}
-                  title={L("player.queue")}
-                  aria-expanded={showQueue}
-                  onClick={() => setShowQueue((v) => !v)}
-                >
-                  <Svg d={ICON.list} />
-                </button>
-                <button
-                  type="button"
-                  className="pbtn"
-                  aria-label={L("player.close")}
-                  title={L("player.close")}
-                  onClick={() => {
-                    audioRef.current?.pause();
-                    write(KEYS.player, null);
-                    dispatch({ type: "load", tracks: [] });
-                    window.dispatchEvent(new CustomEvent("kunuz:audio-time", { detail: null }));
-                  }}
-                >
-                  <Svg d={ICON.close} />
-                </button>
-              </div>
+              >
+                <Svg d={ICON.close} />
+              </button>
             </div>
           </div>
         </section>
+      )}
+      {track && menu && (
+        <>
+          <div className="player-scrim" aria-hidden="true" onClick={closeMenu} />
+          <div className="player-sheet" role="dialog" aria-label={L("player.options")}>
+            {menu === "main" ? (
+              <>
+                <div className="sheet-head">
+                  <strong>{L("player.options")}</strong>
+                  <button
+                    type="button"
+                    className="pbtn"
+                    aria-label={L("player.closeMenu")}
+                    onClick={closeMenu}
+                  >
+                    <Svg d={ICON.close} />
+                  </button>
+                </div>
+                <button type="button" className="sheet-link" onClick={() => void openReciters()}>
+                  <span>{L("player.chooseReciter")}</span>
+                  <span className="muted">{track.subtitle}</span>
+                  <span className="chev" aria-hidden="true">
+                    ‹
+                  </span>
+                </button>
+                <div className="sheet-row">
+                  <span className="sheet-label">{L("player.speed")}</span>
+                  <span className="chips">
+                    {SPEEDS.map((v) => (
+                      <button
+                        key={v}
+                        type="button"
+                        className="chip"
+                        aria-pressed={state.speed === v}
+                        onClick={() => dispatch({ type: "setSpeed", speed: v })}
+                      >
+                        {v}×
+                      </button>
+                    ))}
+                  </span>
+                </div>
+                <div className="sheet-row">
+                  <span className="sheet-label">{L("player.repeat")}</span>
+                  <span className="chips">
+                    {(["off", "one", "all"] as RepeatMode[]).map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        className="chip"
+                        data-repeat={m}
+                        aria-pressed={state.repeat === m}
+                        onClick={() => dispatch({ type: "setRepeat", mode: m })}
+                      >
+                        {
+                          {
+                            off: L("player.repeatOff"),
+                            one: L("player.repeatOne"),
+                            all: L("player.repeatAll"),
+                          }[m]
+                        }
+                      </button>
+                    ))}
+                  </span>
+                </div>
+                <label className="sheet-row">
+                  <span className="sheet-label">{L("player.sleep")}</span>
+                  {sleepSelect(false)}
+                </label>
+                <div className="sheet-row">
+                  <span className="sheet-label">{L("player.surahNav")}</span>
+                  <span className="chips">
+                    <button type="button" className="chip" onClick={() => dispatch({ type: "prev" })}>
+                      {L("player.prevSurah")}
+                    </button>
+                    <button type="button" className="chip" onClick={() => dispatch({ type: "next" })}>
+                      {L("player.nextSurah")}
+                    </button>
+                    <button
+                      type="button"
+                      className="chip"
+                      aria-pressed={state.shuffle}
+                      onClick={() => dispatch({ type: "toggleShuffle", seed: Date.now() })}
+                    >
+                      {L("player.shuffle")}
+                    </button>
+                  </span>
+                </div>
+                <details className="sheet-queue">
+                  <summary>{L("player.queue")}</summary>
+                  <ol className="player-queue">
+                    {state.order.map((qi, pos) => {
+                      const q = state.queue[qi];
+                      if (!q) return null;
+                      return (
+                        <li key={q.id}>
+                          <button
+                            type="button"
+                            aria-current={pos === state.position ? "true" : undefined}
+                            onClick={() => dispatch({ type: "jump", queueIndex: qi })}
+                          >
+                            {q.title}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </details>
+              </>
+            ) : (
+              <>
+                <div className="sheet-head">
+                  <button
+                    type="button"
+                    className="pbtn back"
+                    aria-label={L("player.back")}
+                    onClick={() => setMenu("main")}
+                  >
+                    <span aria-hidden="true">›</span>
+                  </button>
+                  <strong>{L("player.chooseReciter")}</strong>
+                  <button
+                    type="button"
+                    className="pbtn"
+                    aria-label={L("player.closeMenu")}
+                    onClick={closeMenu}
+                  >
+                    <Svg d={ICON.close} />
+                  </button>
+                </div>
+                {!reciters ? (
+                  <p className="muted">{L("player.loading")}</p>
+                ) : (
+                  (
+                    [
+                      ["audio.wordByWord", reciters.words],
+                      ["audio.followAlong", reciters.follow],
+                      ["audio.otherRecitations", reciters.other],
+                    ] as const
+                  ).map(([label, list]) =>
+                    list.length === 0 ? null : (
+                      <section key={label} className="rec-group">
+                        <h3>{L(label)}</h3>
+                        <ul>
+                          {list.map((r) => {
+                            const current = r.id === track.recitationId;
+                            return (
+                              <li key={r.id}>
+                                <button
+                                  type="button"
+                                  className="rec"
+                                  aria-current={current ? "true" : undefined}
+                                  onClick={() => chooseReciter(r.id)}
+                                >
+                                  <span className="check" aria-hidden="true">
+                                    {current ? "✓" : ""}
+                                  </span>
+                                  <span>
+                                    {locale === "ar" ? r.reciterAr : (r.reciterEn ?? r.reciterAr)}
+                                    <span className="muted">
+                                      {" "}
+                                      - {locale === "ar" ? r.nameAr : (r.nameEn ?? r.nameAr)}
+                                    </span>
+                                  </span>
+                                </button>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </section>
+                    ),
+                  )
+                )}
+              </>
+            )}
+          </div>
+        </>
       )}
     </>
   );

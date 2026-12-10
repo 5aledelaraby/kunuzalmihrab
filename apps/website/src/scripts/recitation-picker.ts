@@ -1,7 +1,8 @@
 /**
  * Reciter picker on surah pages. Lists the recitations that contain this surah, those with ayah
  * follow-along first; the choice is remembered (the player and the download buttons use it).
- * Changing it while this surah is playing switches the recitation straight away.
+ * Changing it while something plays switches the voice and continues from the same ayah (the
+ * player listens for RECITATION_EVENT); a choice made in the player updates this list too.
  */
 import { loadCatalog, type CatalogRecitation } from "../lib/catalog";
 import { KEYS, read, write } from "../lib/storage";
@@ -64,9 +65,12 @@ async function init() {
     const id = Number(select.value);
     write(KEYS.recitation, id);
     window.dispatchEvent(new CustomEvent(RECITATION_EVENT, { detail: id }));
-    const audio = document.querySelector<HTMLAudioElement>("audio");
-    if (audio && !audio.paused) document.querySelector<HTMLElement>(`[data-play-surah="${surah}"]`)?.click();
   };
 }
 
 document.addEventListener("astro:page-load", () => void init());
+window.addEventListener(RECITATION_EVENT, (e) => {
+  const select = document.querySelector<HTMLSelectElement>("[data-recitation-picker] select");
+  const id = String((e as CustomEvent<number>).detail);
+  if (select && select.value !== id && [...select.options].some((o) => o.value === id)) select.value = id;
+});

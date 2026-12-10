@@ -33,43 +33,45 @@ export interface ThemeColors {
 }
 
 export const themes: Record<"light" | "dark", ThemeColors> = {
+  /** The default look (owner choice 2026-12-11): light and calm, like quran.com — white pages, soft
+   *  blue-grey surfaces, navy text, a quiet blue for links and the gold of the brand for accents. */
   light: {
-    bg: "#F4F6F4",
-    surface: "#FFFFFF",
-    surfaceAlt: "#E9EFEC",
-    border: "#D8E1DC",
-    text: "#0E1A16",
-    textMuted: "#4F5F58",
-    link: "#0B7A5E",
-    primary: "#0C7C60",
+    bg: "#FFFFFF",
+    surface: "#F5F7FA",
+    surfaceAlt: "#EAEFF5",
+    border: "#DFE5ED",
+    text: "#1B2333",
+    textMuted: "#5B6577",
+    link: "#2A60C2",
+    primary: "#1E3A6B",
     onPrimary: "#FFFFFF",
-    accent: "#8A6A22",
-    band: "#0A1612",
-    onBand: "#F2F6F4",
-    focus: "#B07D12",
-    danger: "#A8322D",
-    success: "#1C6B3F",
-    quranText: "#0B1A15",
-    verseMarker: "#8A6A22",
+    accent: "#8A681E",
+    band: "#EEF2F7",
+    onBand: "#14213A",
+    focus: "#2A60C2",
+    danger: "#B42318",
+    success: "#1D7044",
+    quranText: "#14203A",
+    verseMarker: "#8A681E",
   },
-  /** The default look (owner choice 2026-12-10): calm dark, soft emerald and muted gold, easy on the eyes. */
+  /** Night mode (the moon button): calm dark grey, soft blue and muted gold. */
   dark: {
-    bg: "#0F1614",
-    surface: "#161F1C",
-    surfaceAlt: "#1C2723",
-    border: "#2A3732",
-    text: "#E4EAE6",
-    textMuted: "#9EADA6",
-    link: "#86CDB4",
-    primary: "#6CC2A4",
-    onPrimary: "#0C1A15",
+    bg: "#1A1C20",
+    surface: "#23262B",
+    surfaceAlt: "#2D3137",
+    border: "#3A3F47",
+    text: "#E8EAED",
+    textMuted: "#A7ADB8",
+    link: "#8AB4F8",
+    primary: "#8AB4F8",
+    onPrimary: "#0E1A2E",
     accent: "#D2B67E",
-    band: "#0F1614",
-    onBand: "#E4EAE6",
+    band: "#1A1C20",
+    onBand: "#E8EAED",
     focus: "#D2B67E",
-    danger: "#EE9A94",
+    danger: "#F2A49E",
     success: "#8FD0AA",
-    quranText: "#EFE9DA",
+    quranText: "#EEF0F3",
     verseMarker: "#C9AD74",
   },
 };
@@ -122,8 +124,8 @@ function colorVars(c: ThemeColors): string {
 }
 
 /**
- * Emits CSS custom properties. Dark is the default look; light applies only when the person
- * chooses it ([data-theme=light]).
+ * Emits CSS custom properties. Light is the default look; dark applies when the person chooses
+ * it ([data-theme=dark]).
  */
 export function tokensToCss(): string {
   const scalar = [
@@ -139,7 +141,7 @@ export function tokensToCss(): string {
     `--motion-fast:${motion.fast};--motion-normal:${motion.normal};--easing:${motion.easing};`,
   ].join("");
   return [
-    `:root{${scalar}${colorVars(themes.dark)}color-scheme:dark}`,
-    `:root[data-theme=light]{${colorVars(themes.light)}color-scheme:light}`,
+    `:root{${scalar}${colorVars(themes.light)}color-scheme:light}`,
+    `:root[data-theme=dark]{${colorVars(themes.dark)}color-scheme:dark}`,
   ].join("\n");
 }

@@ -20,12 +20,40 @@ export const ICONS = {
   sparkle: "M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z",
   chevron: "M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z",
   home: "M12 3 2 12h3v8h6v-6h2v6h6v-8h3z",
+  share: "M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7c0 .3 0 .5.1.8L8.4 11.2a3 3 0 1 0 0 3.6l6.7 3.4A3 3 0 1 0 18 16z",
+  listView: "M4 5h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zm-4 6h2v2H4zm4 0h12v2H8z",
+  pageView: "M6 2h9l5 5v15H6zm8 1.5V8h4.5zM8 11h10v1.6H8zm0 3.2h10v1.6H8zm0 3.2h7v1.6H8z",
+  gear: "M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L14.9 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.4 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.9h4l.4-2.9c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12.9 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z",
+  bookmarkOutline: "M6 3h12v18l-6-4-6 4zm2 2v12.2l4-2.7 4 2.7V5z",
+  playOutline: "M8 5v14l11-7zm2 3.6L15.3 12 10 15.4z",
   dots: "M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
 } as const;
+/** Line icons (quran.com style): drawn with a stroke instead of a fill. */
+export const LINE_ICONS = {
+  lPlay: "M7 4.5v15l12-7.5z",
+  lBookmarkAdd: "M6.5 3.5h11v17l-5.5-3.8-5.5 3.8zM12 7.5v6M9 10.5h6",
+  lBookmark: "M6.5 3.5h11v17l-5.5-3.8-5.5 3.8z",
+  lCopy: "M9 9h9.5a1.5 1.5 0 0 1 1.5 1.5V20a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 20v-9.5A1.5 1.5 0 0 1 9 9zM15.5 9V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v9.5A1.5 1.5 0 0 0 5 16h2.5",
+  lShare: "M18 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM6 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm12 6a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1",
+  lTafsir: "M4 4.5h12.5V20H4zM16.5 7.5H20V20H7M7.5 8.5h5.5M7.5 11.5h5.5M7.5 14.5h3.5",
+  lList: "M8.5 6h11M8.5 12h11M8.5 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01",
+  lPage: "M6 3.5h8.5l4 4v13H6zM14 3.5V8h4.5M9 12h6.5M9 15h6.5M9 18h4",
+} as const;
 interface Props {
-  name: keyof typeof ICONS;
+  name: keyof typeof ICONS | keyof typeof LINE_ICONS;
 }
 const { name } = Astro.props;
+const line = name in LINE_ICONS ? LINE_ICONS[name as keyof typeof LINE_ICONS] : null;
 ---
 
-<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d={ICONS[name]}></path></svg>
+{
+  line ? (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d={line} />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d={ICONS[name as keyof typeof ICONS]} />
+    </svg>
+  )
+}

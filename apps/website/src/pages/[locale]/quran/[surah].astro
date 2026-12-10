@@ -3,7 +3,10 @@ import { LOCALES, formatNumber, t } from "@mihrab/i18n";
 import { surahJsonLd } from "@mihrab/seo";
 import AyahList from "../../../components/AyahList.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import MushafPage from "../../../components/MushafPage.astro";
+import ReaderBar from "../../../components/ReaderBar.astro";
 import ReaderToolbar from "../../../components/ReaderToolbar.astro";
+import TajweedLegend from "../../../components/TajweedLegend.astro";
 import Base from "../../../layouts/Base.astro";
 import { ayahsOfSurah, surah as surahOf, surahs } from "../../../lib/data";
 import { SITE_URL, assertLocale, policy } from "../../../lib/site";
@@ -25,6 +28,13 @@ const description =
     ? `سورة ${s.nameArabic} — ${place}، ${num(s.versesCount)} آية، الصفحات ${num(s.pages[0])}–${num(s.pages[1])}. اقرأ واستمع بالرسم العثماني.`
     : `Surah ${s.nameSimple} (${s.nameArabic}) — ${place}, ${s.versesCount} verses, pages ${s.pages[0]}–${s.pages[1]}. Read in Uthmani script with English translation, and listen.`;
 const path = `/quran/${n}`;
+const firstAyah = ayahs[0];
+const juz = firstAyah?.juz ?? 1;
+const pages = Array.from({ length: s.pages[1] - s.pages[0] + 1 }, (_, i) => s.pages[0] + i);
+const intro =
+  locale === "ar"
+    ? `اقرأ واستمع إلى سورة ${s.nameArabic} كاملة (السورة ${num(n)})، وعدد آياتها ${num(s.versesCount)}. نزلت في ${s.revelationPlace === "makkah" ? "مكة المكرمة" : "المدينة المنورة"}، وتبدأ في الجزء ${num(juz)} (الصفحات ${num(s.pages[0])}–${num(s.pages[1])}).`
+    : `Read and listen to Surah ${s.nameSimple} in full (surah ${n}): ${s.versesCount} verses, revealed in ${s.revelationPlace === "makkah" ? "Makkah" : "Madinah"}, starting in juz ${juz} (pages ${s.pages[0]}–${s.pages[1]}).`;
 const prev = n > 1 ? surahOf(n - 1) : null;
 const next = n < 114 ? surahOf(n + 1) : null;
 ---
@@ -37,16 +47,22 @@ const next = n < 114 ? surahOf(n + 1) : null;
   noindex={!policy.quranText}
   jsonLd={[surahJsonLd({ url: `${SITE_URL}/${locale}${path}`, name: `سورة ${s.nameArabic}`, alternateName: `Surah ${s.nameSimple}`, position: n, inLanguage: locale, quranUrl: `${SITE_URL}/${locale}/quran` })]}
 >
+  {policy.quranText && <ReaderBar locale={locale} surah={n} page={s.pages[0]} juz={juz} hizb={firstAyah?.hizb ?? 1} />}
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: title, href: `/${locale}${path}` }]} />
-    <header class="surah-head">
-      <h1 lang="ar">سورة {s.nameArabic}</h1>
-      {locale !== "ar" && <p class="lead">Surah {s.nameComplex}</p>}
-      <p class="muted">
-        {place} · {num(s.versesCount)} {t(locale, "quran.ayahs")} · {t(locale, "quran.pages")} {num(s.pages[0])}–{num(s.pages[1])} · {t(locale, "quran.revelationOrder")} {num(s.revelationOrder)}
-      </p>
-    </header>
-    <ReaderToolbar locale={locale} playSurah={n} ayahCount={s.versesCount} />
+    <section class="surah-intro">
+      <div class="intro-head">
+        <div class="intro-titles">
+          <h1>{num(n)}. {locale === "ar" ? `سورة ${s.nameArabic}` : `Surah ${s.nameSimple}`}</h1>
+          <p class="intro-sub">{locale === "ar" ? `${place} · ${num(s.versesCount)} ${t(locale, "quran.ayahs")}` : s.nameComplex}</p>
+        </div>
+        <span class="surah-callig" aria-hidden="true">{String(n).padStart(3, "0")}</span>
+      </div>
+      <p class="intro-desc">{intro}</p>
+      <ReaderToolbar locale={locale} playSurah={n} ayahCount={s.versesCount} />
+    </section>
+    {policy.quranText && <TajweedLegend locale={locale} />}
+    {policy.quranText && <MushafPage locale={locale} pages={pages} onlySurah={n} />}
     {policy.quranText ? <AyahList locale={locale} ayahs={ayahs} /> : <p class="notice">{t(locale, "quran.unavailable")}</p>}
     <nav class="pager" aria-label={t(locale, "quran.surahs")}>
       {prev ? <a class="btn" rel="prev" href={`/${locale}/quran/${prev.number}`}>{t(locale, "quran.prevSurah")}: {locale === "ar" ? prev.nameArabic : prev.nameSimple}</a> : <span />}

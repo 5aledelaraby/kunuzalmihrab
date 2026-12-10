@@ -1,0 +1,32 @@
+---
+/** Tajweed colour key (as on quran.com), shown while tajweed colours are on. */
+import { t, type Locale } from "@mihrab/i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const items = [
+  ["silent", "tj.silent"],
+  ["madd2", "tj.madd2"],
+  ["munfasil", "tj.munfasil"],
+  ["muttasil", "tj.muttasil"],
+  ["lazim", "tj.lazim"],
+  ["ghunnah", "tj.ghunnah"],
+  ["qalqalah", "tj.qalqalah"],
+] as const;
+---
+
+<details class="tj-legend" data-tj-legend>
+  <summary>{t(locale, "tj.title")}</summary>
+  <ul>
+    {
+      items.map(([k, label]) => (
+        <li>
+          <i class={`tj-dot tj-c-${k}`} aria-hidden="true" />
+          {t(locale, label)}
+        </li>
+      ))
+    }
+  </ul>
+</details>

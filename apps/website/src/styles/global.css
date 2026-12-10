@@ -287,54 +287,58 @@ a.card:hover {
   color: var(--color-quran-text);
   margin: 0;
 }
+/* Tajweed colours (quran.com's key; see components/TajweedLegend.astro). */
+:root {
+  --tj-silent: #a0a4ab;
+  --tj-madd2: #c39a2b;
+  --tj-munfasil: #ea8031;
+  --tj-muttasil: #df3129;
+  --tj-lazim: #9c1c17;
+  --tj-ghunnah: #3a9c2e;
+  --tj-qalqalah: #3797e4;
+}
+:root[data-theme="dark"] {
+  --tj-silent: #8d939c;
+  --tj-lazim: #e8625c;
+  --tj-qalqalah: #5fb2f2;
+}
 .tj-ham_wasl,
 .tj-slnt,
-.tj-laam_shamsiyah {
-  color: #9a9a9a;
-}
-.tj-madda_normal {
-  color: #537fff;
-}
-.tj-madda_permissible {
-  color: #4050ff;
-}
-.tj-madda_necessary {
-  color: #000ebc;
-}
-.tj-madda_obligatory {
-  color: #2144c1;
-}
-.tj-qalaqah {
-  color: #dd0008;
-}
-.tj-ikhfa_shafawi {
-  color: #d500b7;
-}
-.tj-ikhfa {
-  color: #9400a8;
-}
-.tj-idgham_shafawi {
-  color: #58b800;
-}
-.tj-iqlab {
-  color: #26bffd;
-}
-.tj-idgham_ghunnah {
-  color: #169777;
-}
-.tj-idgham_wo_ghunnah {
-  color: #169200;
-}
+.tj-laam_shamsiyah,
+.tj-idgham_wo_ghunnah,
 .tj-idgham_mutajanisayn,
-.tj-idgham_mutaqaribayn {
-  color: #a1a1a1;
+.tj-idgham_mutaqaribayn,
+.tj-c-silent {
+  color: var(--tj-silent);
 }
-.tj-ghunnah {
-  color: #ff7e1e;
+.tj-madda_normal,
+.tj-c-madd2 {
+  color: var(--tj-madd2);
 }
-:root:not([data-theme="light"]) .tj-madda_necessary,
-:root:not([data-theme="light"]) .tj-madda_obligatory {
-  color: #7d8cff;
+.tj-madda_permissible,
+.tj-c-munfasil {
+  color: var(--tj-munfasil);
+}
+.tj-madda_obligatory,
+.tj-c-muttasil {
+  color: var(--tj-muttasil);
+}
+.tj-madda_necessary,
+.tj-c-lazim {
+  color: var(--tj-lazim);
+}
+.tj-ghunnah,
+.tj-ikhafa,
+.tj-ikhafa_shafawi,
+.tj-idgham_ghunnah,
+.tj-idgham_shafawi,
+.tj-iqlab,
+.tj-c-ghunnah {
+  color: var(--tj-ghunnah);
+}
+.tj-qalaqah,
+.tj-c-qalqalah {
+  color: var(--tj-qalqalah);
 }
 .qc-wbw {
   display: flex;
@@ -735,7 +739,7 @@ button.card:hover {
 * {
   scrollbar-color: color-mix(in srgb, var(--color-text) 20%, transparent) transparent;
 }
-:root[data-theme="light"] {
+:root:not([data-theme="dark"]) {
   --logo-top: #c99a45;
   --logo-mid: #a97a2a;
   --logo-bottom: #7e5a1c;
@@ -1074,4 +1078,580 @@ html.sheet-open body {
   margin-inline: auto;
   background: var(--color-surface);
   box-shadow: var(--shadow-lg);
+}
+
+/* ===== Reader, quran.com style (components/ReaderBar, AyahList, TajweedLegend) ===== */
+/* On reading pages the site header scrolls away and the reading bar stays at the top. */
+body:has(.reader-bar) .site-header {
+  position: relative;
+}
+main:has(> .reader-bar) {
+  padding-block-start: 0;
+}
+html:has(.reader-bar) {
+  scroll-padding-top: 7.5rem;
+}
+.reader-bar {
+  --rb-h: 5.6rem;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 35;
+  background: var(--color-bg);
+  border-block-end: 1px solid var(--color-border);
+  padding-block-start: env(safe-area-inset-top);
+  margin-block-end: var(--space-3);
+}
+.rb-inner {
+  inline-size: min(100% - 2rem, var(--reading-max));
+  margin-inline: auto;
+}
+.rb-top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: 0.45rem 0.1rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.rb-main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: 0.15rem 0.45rem;
+}
+.rb-surah {
+  flex: 1;
+  min-inline-size: 0;
+}
+.rb-surah select {
+  appearance: none;
+  -webkit-appearance: none;
+  max-inline-size: 100%;
+  border: 0;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%235B6577'%3E%3Cpath d='M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z'/%3E%3C/svg%3E")
+    no-repeat;
+  background-size: 1.3rem;
+  background-position: left 0 center;
+  padding-inline-end: 1.6rem;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-text);
+  cursor: pointer;
+  min-block-size: 2.6rem;
+}
+[dir="ltr"] .rb-surah select {
+  background-position: right 0 center;
+}
+.rb-views {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-alt);
+}
+.rb-views button,
+.rb-gear {
+  display: grid;
+  place-items: center;
+  inline-size: 2.6rem;
+  block-size: 2.3rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.rb-views button[aria-pressed="true"] {
+  background: var(--color-bg);
+  color: var(--color-link);
+  box-shadow: 0 1px 3px rgb(15 30 60 / 0.15);
+}
+.rb-views svg,
+.rb-gear svg {
+  inline-size: 1.35rem;
+  block-size: 1.35rem;
+}
+.rb-gear {
+  color: var(--color-link);
+  inline-size: 2.6rem;
+  block-size: 2.6rem;
+}
+.rb-gear svg {
+  inline-size: 1.7rem;
+  block-size: 1.7rem;
+}
+
+/* Surah intro card */
+.surah-intro {
+  margin-block: var(--space-3) var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.surah-intro h1 {
+  font-family: var(--font-quran);
+  font-weight: 400;
+  font-size: var(--text-3xl);
+  color: var(--color-accent);
+  margin-block-end: var(--space-2);
+}
+.intro-desc {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.9;
+  margin-block-end: var(--space-1);
+}
+.intro-meta {
+  font-size: var(--text-xs);
+  margin-block-end: var(--space-3);
+}
+.surah-intro .toolbar {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  justify-content: stretch;
+}
+.tb-main,
+.tb-second {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.tb-second:not(:has(> :not([hidden]))) {
+  display: none;
+}
+.toolbar .tb-play {
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-4);
+  font-size: var(--text-sm);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.toolbar .tb-play svg {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+}
+.tb-meanings {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  flex: 1 1 14rem;
+}
+.tb-meanings select {
+  flex: 1;
+  min-inline-size: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.tb-second .picker {
+  flex: 1 1 16rem;
+}
+.tb-second .picker select {
+  inline-size: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+}
+/* Settings open from the reading bar's gear, as a sheet. */
+body:has(.reader-bar) .toolbar .settings-panel > summary.btn {
+  position: absolute;
+  opacity: 1;
+  color: transparent;
+  background: none;
+  pointer-events: none;
+  inline-size: 0;
+  block-size: 0;
+  min-block-size: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0;
+  overflow: visible;
+}
+body:has(.reader-bar) .toolbar .settings-panel > summary.btn svg {
+  display: none;
+}
+body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
+  pointer-events: auto;
+}
+@media (min-width: 48.01rem) {
+  body:has(.reader-bar) .settings-panel .qc-pop {
+    position: fixed;
+    inset-block-start: 6.5rem;
+    inset-inline-end: max(1rem, calc((100vw - var(--reading-max)) / 2 - 1rem));
+    inset-inline-start: auto;
+    inline-size: min(26rem, 92vw);
+    max-block-size: calc(100vh - 8rem);
+    box-shadow: 0 16px 50px rgb(15 30 60 / 0.18);
+  }
+  body:has(.reader-bar) .settings-panel[open] > summary::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgb(10 20 40 / 0.2);
+  }
+}
+
+/* Each ayah: a quiet tools row above the text (key, play, bookmark | copy, share, tafsir). */
+.ayah {
+  padding-block: var(--space-3) var(--space-4);
+}
+.ayah-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  direction: ltr;
+  margin-block-end: var(--space-2);
+}
+.ab-group {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+.ab-key {
+  min-inline-size: 2.4rem;
+  padding-inline: 0.3rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  direction: rtl;
+}
+[dir="ltr"] .ab-key {
+  direction: ltr;
+}
+.ab-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.ab-btn:hover,
+.ab-btn[aria-expanded="true"] {
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+}
+.ab-btn svg {
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+}
+.ab-btn .ic-on,
+.ab-btn[aria-pressed="true"] .ic-off {
+  display: none;
+}
+.ab-btn[aria-pressed="true"] .ic-on {
+  display: block;
+}
+.ab-btn[aria-pressed="true"],
+.ab-btn.is-done {
+  color: var(--color-link);
+}
+.ab-tip {
+  position: absolute;
+  inset-block-end: calc(100% + 4px);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: var(--text-xs);
+  pointer-events: none;
+}
+.ayah-tools:empty {
+  display: none;
+}
+.no-meanings .ayah-translation,
+.no-meanings .ayah-tafsir {
+  display: none;
+}
+.ayah-tafsir .tx {
+  white-space: pre-line;
+}
+.ayah-tafsir[hidden] {
+  display: none;
+}
+
+/* Tajweed key: a small pill under the reading bar while tajweed colours are on. */
+.tj-legend {
+  display: none;
+  position: sticky;
+  inset-block-start: calc(var(--rb-h, 5.6rem) + env(safe-area-inset-top));
+  z-index: 30;
+  margin-inline: auto;
+  margin-block-end: var(--space-3);
+  inline-size: max-content;
+  max-inline-size: 100%;
+}
+:root.tajweed-on .tj-legend {
+  display: block;
+}
+.tj-legend summary {
+  list-style: none;
+  cursor: pointer;
+  margin-inline: auto;
+  inline-size: max-content;
+  padding: 0.35rem 1rem;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: var(--color-bg);
+  box-shadow: 0 4px 14px rgb(15 30 60 / 0.12);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.tj-legend summary::-webkit-details-marker {
+  display: none;
+}
+.tj-legend summary::after {
+  content: " ⌄";
+}
+.tj-legend[open] summary::after {
+  content: " ⌃";
+}
+.tj-legend ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: var(--space-3);
+  list-style: none;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgb(15 30 60 / 0.12);
+  font-size: var(--text-sm);
+}
+.tj-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.tj-dot {
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Mushaf reading view: pages one under another, with their numbers. */
+.mushaf-wrap[hidden] {
+  display: none;
+}
+.mushaf-wrap .mushaf {
+  margin-block-end: var(--space-4);
+  border: 0;
+  background: transparent;
+  padding-inline: 0;
+  border-radius: 0;
+  border-block-end: 1px solid var(--color-border);
+  min-block-size: 20rem;
+}
+.mushaf-pno {
+  margin: var(--space-2) 0 0;
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* ----- quran.com shapes (round 2) ----- */
+@font-face {
+  font-family: "SurahNames";
+  src: url("https://verses.quran.foundation/fonts/quran/surah-names/v1/sura_names.woff2") format("woff2");
+  font-display: block;
+}
+.intro-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-3);
+}
+.intro-titles {
+  min-inline-size: 0;
+}
+.surah-intro h1 {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: var(--text-xl);
+  color: var(--color-text);
+  margin: 0 0 var(--space-1);
+}
+.intro-sub {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+}
+.surah-callig {
+  font-family: "SurahNames";
+  font-size: clamp(2.6rem, 13vw, 4rem);
+  line-height: 1.2;
+  color: var(--color-quran-text);
+  direction: ltr;
+  flex: none;
+}
+.surah-intro {
+  padding: var(--space-4) var(--space-4) var(--space-4);
+  background: var(--color-surface-alt);
+}
+.toolbar .tb-play,
+.toolbar .tb-main > .btn,
+.tb-meanings {
+  min-block-size: 2.6rem;
+  border: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: none;
+}
+.toolbar .tb-play {
+  inline-size: 3.75rem;
+  padding: 0;
+  color: var(--color-quran-text);
+}
+.toolbar .tb-play svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+:root[dir="rtl"] .toolbar .tb-play svg {
+  transform: none;
+}
+.toolbar .tb-main > .btn[data-qc-info] {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+.tb-meanings {
+  flex: 1 1 12rem;
+}
+.surah-intro .tb-second .btn,
+.surah-intro .tb-second select {
+  background: var(--color-bg);
+  border-color: transparent;
+}
+
+/* Reading bar: full at the top (surah + view tabs), compact while reading. */
+.rb-top,
+.rb-views {
+  display: none;
+}
+.reader-bar.is-compact .rb-top {
+  display: flex;
+}
+.reader-bar.is-compact .rb-views {
+  display: inline-flex;
+}
+.reader-bar.is-compact .rb-tabs {
+  display: none;
+}
+.rb-main {
+  padding-block: 0.4rem;
+}
+.rb-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.rb-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: 2.9rem;
+  border: 0;
+  border-block-end: 3px solid transparent;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  font-weight: 600;
+  cursor: pointer;
+}
+.rb-tabs button[aria-pressed="true"] {
+  color: var(--color-text);
+  border-block-end-color: var(--color-quran-text);
+}
+.rb-tabs svg {
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+}
+.rb-gear {
+  color: var(--color-quran-text);
+}
+.reader-bar .rb-surah select {
+  font-size: var(--text-xl);
+}
+.tj-legend {
+  inset-block-start: calc(var(--rb-h, 6.6rem) + env(safe-area-inset-top));
+}
+.reader-bar.is-compact ~ * .tj-legend,
+:root:has(.reader-bar.is-compact) .tj-legend {
+  --rb-h: 5.6rem;
+}
+:root:has(.reader-bar:not(.is-compact)) .tj-legend {
+  --rb-h: 6.9rem;
+}
+
+/* Ayah tools: line icons; the "more" menu. */
+.ab-btn svg {
+  inline-size: 1.45rem;
+  block-size: 1.45rem;
+}
+.ab-key {
+  font-size: var(--text-md);
+}
+.ab-more {
+  position: relative;
+}
+.ab-more > summary {
+  list-style: none;
+}
+.ab-more > summary::-webkit-details-marker {
+  display: none;
+}
+.ab-menu {
+  position: absolute;
+  z-index: 25;
+  inset-block-start: calc(100% + 4px);
+  right: 0;
+  left: auto;
+  display: grid;
+  min-inline-size: 13rem;
+  padding: var(--space-1);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 32px rgb(15 30 60 / 0.16);
+  direction: rtl;
+}
+:root[dir="ltr"] .ab-menu {
+  direction: ltr;
+}
+.ab-menu > * {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text);
+  text-align: start;
+  text-decoration: none;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.ab-menu > *:hover {
+  background: var(--color-surface-alt);
 }

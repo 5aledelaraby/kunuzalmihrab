@@ -1,31 +1,46 @@
 ---
 /**
- * Madani Mushaf page view (QCF V2 fonts from Quran Foundation, one font per page): the page looks
- * exactly like the printed mushaf, line for line. Rendered in the browser by scripts/mushaf.ts;
- * the ayah list below stays on the page (for search engines, offline reading and the "ayahs" view).
+ * Madani Mushaf pages (QCF V2 fonts from Quran Foundation, one font per page): each page looks
+ * exactly like the printed mushaf, line for line. Drawn in the browser by scripts/mushaf.ts, page by
+ * page as they come near the screen. On a surah page only that surah's lines are shown.
+ * The ayah list stays on the page (search engines, offline reading, the "ayah by ayah" view).
  * Licence: the fonts are loaded from Quran Foundation's CDN and Quran Foundation is credited.
  */
-import { t, type Locale } from "@mihrab/i18n";
-import { surahs } from "../lib/data";
+import { formatNumber, t, type Locale } from "@mihrab/i18n";
+import { ayahs, surahs } from "../lib/data";
 
 interface Props {
   locale: Locale;
-  page: number;
-  surahNumbers: number[];
+  pages: number[];
+  /** Show only this surah's lines (surah pages). */
+  onlySurah?: number;
+  /** View before the person has chosen one. */
+  defaultView?: "mushaf" | "ayahs";
 }
-const { locale, page, surahNumbers } = Astro.props;
-const nums = [...new Set([...surahNumbers, Math.max(...surahNumbers) + 1])].filter((s) => s >= 1 && s <= 114);
-const info = Object.fromEntries(nums.map((s) => [s, surahs.find((x) => x.number === s)?.nameArabic ?? ""]));
+const { locale, pages, onlySurah, defaultView = "ayahs" } = Astro.props;
+const first = new Map<number, (typeof ayahs)[number]>();
+for (const a of ayahs) if (pages.includes(a.page) && !first.has(a.page)) first.set(a.page, a);
+const nums = new Set<number>();
+for (const a of ayahs) if (pages.includes(a.page)) nums.add(a.surah);
+for (const n of [...nums]) if (n < 114) nums.add(n + 1);
+const names = Object.fromEntries([...nums].map((s) => [s, surahs.find((x) => x.number === s)?.nameArabic ?? ""]));
 ---
 
-<div class="view-switch" role="group" aria-label={t(locale, "mushaf.view")}>
-  <button type="button" class="btn" data-view="mushaf">{t(locale, "mushaf.mushaf")}</button>
-  <button type="button" class="btn" data-view="ayahs">{t(locale, "mushaf.ayahs")}</button>
-</div>
-<section class="mushaf" data-mushaf={page} data-names={JSON.stringify(info)} hidden aria-label={t(locale, "mushaf.mushaf")}>
-  <div class="mushaf-lines" data-lines lang="ar" dir="rtl"></div>
+<div class="mushaf-wrap" data-mushaf-wrap data-default-view={defaultView} data-names={JSON.stringify(names)} hidden>
+  {
+    pages.map((p) => {
+      const a = first.get(p);
+      const surah = onlySurah !== undefined ? onlySurah : (a?.surah ?? 1);
+      return (
+        <section class="mushaf" data-mushaf={p} data-only={onlySurah} data-surah={surah} data-juz={a?.juz} data-hizb={a?.hizb} aria-label={`${t(locale, "rb.page")} ${formatNumber(locale, p)}`}>
+          <div class="mushaf-lines" data-lines lang="ar" dir="rtl" />
+          <p class="mushaf-pno">{formatNumber(locale, p)}</p>
+        </section>
+      );
+    })
+  }
   <p class="mushaf-credit">{t(locale, "mushaf.credit")}</p>
-</section>
+</div>
 <div class="mushaf-bar card" data-mushaf-bar hidden>
   <span data-bar-label></span>
   <button type="button" class="btn btn-primary" data-bar-play>▶ {t(locale, "quran.listenFromAyah")}</button>
