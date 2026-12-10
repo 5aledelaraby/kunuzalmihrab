@@ -108,7 +108,8 @@ describe("sacred text integrity in the database", () => {
     for (const r of rows) {
       expect(r.status).toBe("active");
       expect(r.sum).toBe(textChecksum(editionTexts(s.quran, r.id)));
-      expect(r.version).toBe(1);
+      // en-saheeh is at version 2 (Quran Foundation's current edition, 2026-12-11).
+      expect(r.version).toBe(r.id === "en-saheeh" ? 2 : 1);
     }
   });
 
