@@ -24,6 +24,7 @@ const SCOPES = [
   "content.metadata.read",
   "content.hadith.read",
   "content.answers.read",
+  "content.reflections.read",
 ].join(" ");
 
 const ALLOWED = [
@@ -35,6 +36,8 @@ const ALLOWED = [
   /^recitations\/\d{1,5}\/by_chapter\/\d{1,3}$/,
   /^chapter_recitations\/\d{1,5}(\/\d{1,3})?$/,
   /^answers\/(by_ayah\/\d{1,3}:\d{1,3}|count_within_range)$/,
+  /^hadith_references\/(by_ayah\/\d{1,3}:\d{1,3}\/hadiths|count_within_range)$/,
+  /^quran-reflect\/v1\/posts\/feed$/,
 ];
 
 export const isQfRoute = (path: string) => path.startsWith("/qf/");
@@ -78,7 +81,9 @@ export async function handleQf(request: Request, env: QfEnv, ctx: ExecutionConte
   // Keep only simple query parameters.
   const query = new URLSearchParams();
   for (const [k, v] of url.searchParams) {
-    if (/^[A-Za-z_]{1,30}$/.test(k) && /^[\w,.:-]{0,200}$/.test(v)) query.set(k, v);
+    const key =
+      /^[A-Za-z_]{1,30}$/.test(k) || /^filter\[[A-Za-z]{1,30}\](\[\d\]\[[A-Za-z]{1,20}\])?$/.test(k);
+    if (key && /^[\w,.:-]{0,200}$/.test(v)) query.set(k, v);
   }
   const qs = query.toString();
   const cacheKey = new Request(`https://kunuzalmihrab.com/qf/${path}${qs ? `?${qs}` : ""}`);

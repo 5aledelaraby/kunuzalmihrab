@@ -1,0 +1,216 @@
+/**
+ * More about an ayah, from Quran Foundation (through /qf/…):
+ *  - «أسئلة وأجوبة»: published questions and answers (button only where there are any, with the count);
+ *  - «أحاديث»: hadith that mention the ayah (button only where there are any, with the count);
+ *  - «تدبّرات»: verified QuranReflect reflections in the page's language.
+ * Counts are read for the ayahs on the page, 30 at a time (the API's limit). Everything is shown as
+ * plain text.
+ */
+import { htmlToBlocks, qget, renderBlocks } from "../lib/qcom";
+
+type Kind = "qa" | "hadith" | "reflect";
+const ar = () => document.documentElement.lang === "ar";
+const lang = () => (ar() ? "ar" : "en");
+const n = (x: number) => x.toLocaleString(ar() ? "ar-EG" : "en");
+const LABEL: Record<Kind, [string, string]> = {
+  qa: ["أسئلة وأجوبة", "Q&A"],
+  hadith: ["أحاديث", "Hadith"],
+  reflect: ["تدبّرات", "Reflections"],
+};
+
+/** API text → paragraphs: HTML is reduced to text; plain text is split on its line breaks. */
+function paragraphs(into: HTMLElement, body: string) {
+  if (/<[a-z][^>]*>/i.test(body)) {
+    renderBlocks(into, htmlToBlocks(body));
+    return;
+  }
+  for (const line of body.split(/\n+/)) {
+    const t = line.replace(/\*\*|__|^#+\s*/g, "").trim();
+    if (!t || t === "\\") continue;
+    const p = document.createElement("p");
+    p.textContent = t;
+    into.append(p);
+  }
+}
+
+function ayahKeys(): { surah: number; ayahs: number[] }[] {
+  const bySurah = new Map<number, number[]>();
+  document.querySelectorAll<HTMLElement>(".ayah[id^='v']").forEach((el) => {
+    const m = /^v(\d+)-(\d+)$/.exec(el.id);
+    if (!m) return;
+    const list = bySurah.get(Number(m[1])) ?? [];
+    list.push(Number(m[2]));
+    bySurah.set(Number(m[1]), list);
+  });
+  return [...bySurah].map(([surah, ayahs]) => ({ surah, ayahs: ayahs.sort((a, b) => a - b) }));
+}
+
+function addButton(key: string, kind: Kind, total?: number) {
+  const [s, a] = key.split(":");
+  const tools = document.querySelector<HTMLElement>(`#v${s}-${a} .ayah-tools`);
+  if (!tools || tools.querySelector(`[data-extra="${kind}"]`)) return;
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = `btn extra-btn extra-${kind}`;
+  b.dataset.extra = kind;
+  b.dataset.key = key;
+  b.setAttribute("aria-expanded", "false");
+  const name = LABEL[kind][ar() ? 0 : 1];
+  b.textContent = total ? `${name} (${n(total)})` : name;
+  tools.append(b);
+}
+
+async function counts() {
+  const pages = ayahKeys();
+  for (const { surah, ayahs } of pages) {
+    for (let i = 0; i < ayahs.length; i += 30) {
+      const range = `from=${surah}:${ayahs[i]}&to=${surah}:${ayahs[Math.min(i + 29, ayahs.length - 1)]}`;
+      const [qa, hadith] = await Promise.all([
+        qget<Record<string, { total: number }>>(
+          `/answers/count_within_range?${range}&language=${lang()}`,
+        ).catch(() => ({}) as Record<string, { total: number }>),
+        qget<Record<string, number>>(`/hadith_references/count_within_range?${range}`).catch(
+          () => ({}) as Record<string, number>,
+        ),
+      ]);
+      for (const a of ayahs.slice(i, i + 30)) {
+        const key = `${surah}:${a}`;
+        if ((qa[key]?.total ?? 0) > 0) addButton(key, "qa", qa[key]!.total);
+        if ((hadith[key] ?? 0) > 0) addButton(key, "hadith", hadith[key]);
+        addButton(key, "reflect");
+      }
+    }
+  }
+}
+
+interface Question {
+  body: string;
+  answers: { body: string; answeredBy?: string; status?: string }[];
+}
+interface HadithItem {
+  name: string;
+  hadithNumber: string;
+  hadith: { lang: string; body: string; grades?: { graded_by?: string; grade?: string }[] }[];
+}
+interface Post {
+  body: string;
+  author?: { firstName?: string; lastName?: string; username?: string };
+}
+
+const note = (box: HTMLElement, ar_: string, en: string): void => {
+  box.textContent = ar() ? ar_ : en;
+};
+
+async function fill(kind: Kind, key: string, box: HTMLElement): Promise<void> {
+  const [surah, ayah] = key.split(":");
+  if (kind === "qa") {
+    const r = await qget<{ questions: Question[] }>(
+      `/answers/by_ayah/${key}?language=${lang()}&page=1&pageSize=10`,
+    );
+    const qs = (r.questions ?? []).filter((q) => q.answers?.some((x) => x.status !== "Draft"));
+    if (!qs.length)
+      return void note(box, "لا توجد أسئلة منشورة لهذه الآية.", "No published questions for this ayah.");
+    box.replaceChildren();
+    for (const q of qs) {
+      const item = document.createElement("details");
+      item.className = "qa";
+      const sum = document.createElement("summary");
+      sum.textContent = q.body;
+      item.append(sum);
+      for (const a of q.answers.filter((x) => x.status !== "Draft")) {
+        const body = document.createElement("div");
+        body.className = "qa-answer";
+        paragraphs(body, a.body);
+        if (a.answeredBy && !/^admin$/i.test(a.answeredBy)) {
+          const by = document.createElement("p");
+          by.className = "qa-by";
+          by.textContent = `— ${a.answeredBy}`;
+          body.append(by);
+        }
+        item.append(body);
+      }
+      box.append(item);
+    }
+    return;
+  }
+  if (kind === "hadith") {
+    const r = await qget<{ hadiths: HadithItem[] }>(
+      `/hadith_references/by_ayah/${key}/hadiths?language=${lang()}&limit=6`,
+    );
+    const list = r.hadiths ?? [];
+    if (!list.length)
+      return void note(box, "لا توجد أحاديث مرتبطة بهذه الآية.", "No hadith linked to this ayah.");
+    box.replaceChildren();
+    for (const h of list) {
+      const text = h.hadith.find((x) => x.lang === lang()) ?? h.hadith[0];
+      if (!text) continue;
+      const item = document.createElement("div");
+      item.className = "qa hadith-item";
+      const head = document.createElement("p");
+      head.className = "qa-by";
+      const grade = text.grades?.[0]?.grade;
+      head.textContent = `${h.name} — ${ar() ? "رقم" : "No."} ${h.hadithNumber}${grade ? ` · ${grade}` : ""}`;
+      const body = document.createElement("div");
+      body.className = "qa-answer";
+      body.dir = text.lang === "ar" ? "rtl" : "ltr";
+      paragraphs(body, text.body);
+      item.append(head, body);
+      box.append(item);
+    }
+    return;
+  }
+  const r = await qget<{ data: Post[] }>(
+    `/quran-reflect/v1/posts/feed?tab=popular&languages=${ar() ? 1 : 2}&limit=5&filter[verifiedOnly]=true` +
+      `&filter[references][0][chapterId]=${surah}&filter[references][0][from]=${ayah}&filter[references][0][to]=${ayah}`,
+  );
+  const posts = r.data ?? [];
+  if (!posts.length)
+    return void note(box, "لا توجد تدبّرات منشورة لهذه الآية بعد.", "No reflections on this ayah yet.");
+  box.replaceChildren();
+  for (const p of posts) {
+    const item = document.createElement("div");
+    item.className = "qa";
+    const body = document.createElement("div");
+    body.className = "qa-answer";
+    paragraphs(body, p.body);
+    const who = [p.author?.firstName, p.author?.lastName].filter(Boolean).join(" ");
+    if (who) {
+      const by = document.createElement("p");
+      by.className = "qa-by";
+      by.textContent = `— ${who}`;
+      body.append(by);
+    }
+    item.append(body);
+    box.append(item);
+  }
+}
+
+async function toggle(btn: HTMLButtonElement) {
+  const kind = btn.dataset.extra as Kind;
+  const key = btn.dataset.key ?? "";
+  const ayah = btn.closest<HTMLElement>(".ayah");
+  if (!ayah) return;
+  const shown = ayah.querySelector<HTMLElement>(`.extra-box[data-kind="${kind}"]`);
+  if (shown) {
+    shown.remove();
+    btn.setAttribute("aria-expanded", "false");
+    return;
+  }
+  const box = document.createElement("div");
+  box.className = "extra-box tafsir";
+  box.dataset.kind = kind;
+  box.textContent = "…";
+  ayah.append(box);
+  btn.setAttribute("aria-expanded", "true");
+  try {
+    await fill(kind, key, box);
+  } catch {
+    note(box, "تعذّر التحميل الآن.", "Could not be loaded now.");
+  }
+}
+
+document.addEventListener("click", (e) => {
+  const btn = (e.target as Element | null)?.closest<HTMLButtonElement>("[data-extra]");
+  if (btn) void toggle(btn);
+});
+document.addEventListener("astro:page-load", () => void counts());

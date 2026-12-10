@@ -944,8 +944,8 @@ html.sheet-open body {
   background: color-mix(in srgb, var(--color-primary) 16%, transparent);
 }
 
-/* Questions and answers under an ayah (scripts/answers.ts). */
-.answers {
+/* Q&A, hadith and reflections under an ayah (scripts/ayah-extras.ts). */
+.extra-box {
   display: grid;
   gap: var(--space-2);
 }
@@ -970,6 +970,6 @@ html.sheet-open body {
   color: var(--color-text-muted);
   font-size: var(--text-xs);
 }
-.ayah-tools .answers-btn {
+.ayah-tools .extra-btn {
   color: var(--color-accent);
 }
