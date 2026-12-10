@@ -170,6 +170,7 @@ export const en: Record<MessageKey, string> = {
   "quran.openInMushaf": "Show on the mushaf page",
   "quran.surahNumber": "Surah",
   "rb.readingShort": "Reading",
+  "home.popular": "Popular:",
   "reader.mode": "Reading mode",
   "reader.modeArabic": "Arabic only",
   "reader.modeTranslation": "With translation",

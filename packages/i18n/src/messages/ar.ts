@@ -171,6 +171,7 @@ export const ar = {
   "quran.openInMushaf": "عرضها في صفحة المصحف",
   "quran.surahNumber": "السورة",
   "rb.readingShort": "القراءة",
+  "home.popular": "الأكثر قراءة:",
   "reader.mode": "وضع القراءة",
   "reader.modeArabic": "النص فقط",
   "reader.modeTranslation": "مع التفسير",
