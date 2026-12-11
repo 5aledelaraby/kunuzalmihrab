@@ -12,7 +12,7 @@ import {
   type Track,
 } from "@mihrab/audio";
 import { formatDuration } from "@mihrab/i18n";
-import { useCallback, useEffect, useReducer, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties } from "react";
 import { loadCatalog, type Catalog, type CatalogRecitation } from "../../lib/catalog";
 import { notify } from "../../lib/notify";
 import { isDownloaded, offlineAudioUrl } from "../../lib/offline-audio";
@@ -57,6 +57,8 @@ const ICON = {
   muted:
     "M16.5 12A4.5 4.5 0 0 0 14 8v2.2l2.5 2.5zM19 12a7 7 0 0 1-.6 2.8l1.5 1.5A9 9 0 0 0 14 3.2v2.1a7 7 0 0 1 5 6.7zM4.3 3 3 4.3 7.7 9H3v6h4l5 5v-6.7l4.3 4.3a7 7 0 0 1-2.3 1.2v2.1a9 9 0 0 0 3.7-1.8l2 2 1.3-1.3zM12 4 9.9 6.1 12 8.2z",
   more: "M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+  down: "M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z",
+  book: "M21 5c-1.1-.4-2.3-.5-3.5-.5-1.9 0-4 .4-5.5 1.5C10.5 4.9 8.4 4.5 6.5 4.5S2.5 4.9 1 6v14.6c0 .3.3.5.5.5h.3C3.1 20.4 4.9 20 6.5 20c1.9 0 4 .4 5.5 1.5 1.4-.9 3.8-1.5 5.5-1.5 1.6 0 3.3.3 4.7 1h.3c.3 0 .5-.3.5-.5V6c-.6-.4-1.3-.8-2-1zm0 13.5c-1.1-.3-2.3-.5-3.5-.5-1.7 0-4.1.6-5.5 1.5V8c1.4-.9 3.8-1.5 5.5-1.5 1.2 0 2.4.2 3.5.5z",
   close:
     "M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z",
 };
@@ -108,6 +110,28 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
   useEffect(() => {
     if (audioRef.current) audioRef.current.muted = muted;
   }, [muted]);
+  /** The full "now playing" view (title tap): surah, reciter, the ayah being recited and big controls. */
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    if (!full) return;
+    if (!(history.state as { kunuzPanel?: boolean } | null)?.kunuzPanel)
+      history.pushState({ ...(history.state as object | null), kunuzPanel: true }, "");
+    const onPop = (e: PopStateEvent) => {
+      e.stopImmediatePropagation();
+      setFull(false);
+    };
+    window.addEventListener("popstate", onPop, { capture: true, once: true });
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeFull();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("popstate", onPop, { capture: true });
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [full]);
+  const closeFull = () => {
+    if ((history.state as { kunuzPanel?: boolean } | null)?.kunuzPanel) history.back();
+    else setFull(false);
+  };
   const [toast, setToast] = useState<string | null>(null);
   const [online, setOnline] = useState(true);
 
@@ -278,6 +302,49 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
       else a.currentTime = (list[i - 1]?.start ?? 0) / 1000;
     }
   };
+
+  // The ayah being recited (recitations with ayah timing), shown in the bar and the full view.
+  /** undefined while loading, null when this recitation has no ayah timing. */
+  const [timed, setTimed] = useState<TimedAyah[] | null | undefined>(undefined);
+  const trackKey = track ? `${track.recitationId}:${track.surah}` : "";
+  useEffect(() => {
+    setTimed(undefined);
+    if (!track) return;
+    let alive = true;
+    void timing(track.recitationId, track.surah).then((list) => alive && setTimed(list));
+    return () => {
+      alive = false;
+    };
+  }, [trackKey, timing]);
+  const curAyah = useMemo(() => {
+    if (!timed?.length) return null;
+    const ms = time * 1000;
+    if (ms < (timed[0]?.start ?? 0)) return null;
+    let lo = 0;
+    let hi = timed.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if ((timed[mid]?.start ?? 0) <= ms) lo = mid;
+      else hi = mid - 1;
+    }
+    return timed[lo]?.ayah ?? null;
+  }, [timed, time]);
+  const ayahCount = timed?.length ? (timed[timed.length - 1]?.ayah ?? null) : null;
+  // The surah's text for the full view (a small static file per surah).
+  const [texts, setTexts] = useState<{ surah: number; list: Map<number, string> } | null>(null);
+  useEffect(() => {
+    if (!full || !track || texts?.surah === track.surah) return;
+    let alive = true;
+    fetch(`/data/surah/${track.surah}.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<{ a: number; t: string }[]>) : []))
+      .then((rows) => alive && setTexts({ surah: track.surah, list: new Map(rows.map((x) => [x.a, x.t])) }))
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [full, track?.surah]);
+  const fmtNum = (n: number) => n.toLocaleString(locale === "ar" ? "ar-EG" : locale);
+  const ayahLabel = (n: number) => L("player.ayahN").replace("{n}", fmtNum(n));
 
   useEffect(() => {
     const onRecitation = (e: Event) => {
@@ -732,21 +799,19 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
             />
             <div className="player-meta">
               <span className="ptime">{formatDuration(time)}</span>
-              <a
+              <button
+                type="button"
                 className="player-read"
-                href={`/${locale}/quran/${track.surah}`}
-                title={L("player.read")}
-                onClick={(e) => {
-                  // Already on that surah: just bring the ayah being recited into view.
-                  if (location.pathname === `/${locale}/quran/${track.surah}`) {
-                    e.preventDefault();
-                    window.dispatchEvent(new CustomEvent("kunuz:follow-now"));
-                  }
-                }}
+                title={L("player.expand")}
+                aria-haspopup="dialog"
+                aria-expanded={full}
+                onClick={() => setFull(true)}
+                data-testid="player-expand"
               >
                 <strong data-testid="player-title">{track.title}</strong>
-                <span> · {track.subtitle}</span>
-              </a>
+                {curAyah !== null && <span className="pa-chip">{ayahLabel(curAyah)}</span>}
+                <span className="pr-sub"> · {track.subtitle}</span>
+              </button>
               <span className="ptime">{formatDuration(duration)}</span>
             </div>
             {statusText && (
@@ -827,6 +892,132 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
             </div>
           </div>
         </section>
+      )}
+      {track && full && (
+        <>
+          <div className="player-scrim np-scrim" aria-hidden="true" onClick={closeFull} />
+          <div className="np" role="dialog" aria-modal="true" aria-label={L("player.nowPlaying")}>
+            <div className="np-head">
+              <button
+                type="button"
+                className="pbtn"
+                aria-label={L("player.collapse")}
+                title={L("player.collapse")}
+                onClick={closeFull}
+              >
+                <Svg d={ICON.down} />
+              </button>
+              <span className="np-kicker">{L("player.nowPlaying")}</span>
+              <button
+                type="button"
+                className="pbtn"
+                aria-label={L("player.options")}
+                title={L("player.options")}
+                onClick={() => {
+                  setFull(false);
+                  setMenu("main");
+                }}
+              >
+                <Svg d={ICON.more} />
+              </button>
+            </div>
+            <div className="np-name" aria-hidden="true">
+              {String(track.surah).padStart(3, "0")}
+            </div>
+            <p className="np-title">{track.title}</p>
+            <p className="np-reciter">
+              {track.subtitle}
+              {recitationRef.current && (
+                <span>
+                  {" "}
+                  ·{" "}
+                  {locale === "ar"
+                    ? recitationRef.current.nameAr
+                    : (recitationRef.current.nameEn ?? recitationRef.current.nameAr)}
+                </span>
+              )}
+            </p>
+            <div className="np-ayah" aria-live="polite">
+              {curAyah !== null ? (
+                <>
+                  <span className="np-ayah-no">
+                    {ayahCount
+                      ? L("player.ayahOf").replace("{n}", fmtNum(curAyah)).replace("{m}", fmtNum(ayahCount))
+                      : ayahLabel(curAyah)}
+                  </span>
+                  {texts?.surah === track.surah && texts.list.get(curAyah) && (
+                    <p className="np-text" lang="ar" dir="rtl">
+                      {texts.list.get(curAyah)}
+                    </p>
+                  )}
+                </>
+              ) : (
+                <span className="np-ayah-no">{timed === null ? L("player.noTiming") : ""}</span>
+              )}
+            </div>
+            <input
+              className="player-range np-range"
+              type="range"
+              min={0}
+              max={Number.isFinite(duration) && duration > 0 ? duration : 0}
+              step={1}
+              value={Math.min(time, duration || 0)}
+              aria-label={L("player.seek")}
+              aria-valuetext={`${formatDuration(time)} / ${formatDuration(duration)}`}
+              style={
+                { "--p": `${duration > 0 ? Math.min(100, (time / duration) * 100) : 0}%` } as CSSProperties
+              }
+              onChange={(e) => {
+                if (audioRef.current) audioRef.current.currentTime = Number(e.currentTarget.value);
+              }}
+            />
+            <div className="np-times">
+              <span>{formatDuration(time)}</span>
+              <span>{formatDuration(duration)}</span>
+            </div>
+            {statusText && <p className="player-status">{statusText}</p>}
+            <div className="np-controls">
+              <button type="button" className="np-btn" onClick={() => void stepAyah(-1)}>
+                <Svg d={ICON.rewind} flip />
+                <span>{L("player.prevAyah")}</span>
+              </button>
+              <button
+                type="button"
+                className="np-btn np-play"
+                aria-label={playing ? L("player.pause") : L("player.play")}
+                onClick={() => dispatch({ type: playing ? "pause" : "play" })}
+              >
+                <Svg d={playing ? ICON.pause : ICON.play} />
+              </button>
+              <button type="button" className="np-btn" onClick={() => void stepAyah(1)}>
+                <Svg d={ICON.forward} flip />
+                <span>{L("player.nextAyah")}</span>
+              </button>
+            </div>
+            <div className="np-surahs">
+              <button type="button" className="chip" onClick={() => dispatch({ type: "prev" })}>
+                {L("player.prevSurah")}
+              </button>
+              <button type="button" className="chip" onClick={() => dispatch({ type: "next" })}>
+                {L("player.nextSurah")}
+              </button>
+            </div>
+            <a
+              className="np-read"
+              href={`/${locale}/quran/${track.surah}${curAyah ? `#v${track.surah}-${curAyah}` : ""}`}
+              onClick={(e) => {
+                setFull(false);
+                if (location.pathname === `/${locale}/quran/${track.surah}`) {
+                  e.preventDefault();
+                  window.dispatchEvent(new CustomEvent("kunuz:follow-now"));
+                }
+              }}
+            >
+              <Svg d={ICON.book} />
+              {curAyah ? L("player.openAtAyah") : L("player.read")}
+            </a>
+          </div>
+        </>
       )}
       {track && menu && (
         <>

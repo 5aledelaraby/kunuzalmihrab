@@ -21,9 +21,21 @@ const verses = all.filter((a) => a.juz === n);
 const pages = [...new Set(verses.map((v) => v.page))];
 const info = juzIndex[n - 1];
 const num = (v: number) => formatNumber(locale, v);
-const title = `${t(locale, "quran.juz")} ${num(n)}`;
+/** The well-known names of the last three parts. */
+const NICK: Record<number, [string, string]> = {
+  28: ["جزء قد سمع", "Juz Qad Sami'a"],
+  29: ["جزء تبارك", "Juz Tabarak"],
+  30: ["جزء عمّ", "Juz 'Amma"],
+};
+const nick = NICK[n]?.[locale === "ar" ? 0 : 1];
+const title = `${t(locale, "quran.juz")} ${num(n)}${nick ? ` (${nick})` : ""}`;
 const startName = info ? surahName(surahOf(info.start.surah), locale) : "";
-const description = locale === "ar" ? `الجزء ${num(n)} من القرآن الكريم — يبدأ من سورة ${startName} الآية ${num(info?.start.ayah ?? 1)}.` : `Juz ${n} of the Holy Quran — starts at Surah ${startName}, verse ${info?.start.ayah ?? 1}.`;
+const last = verses[verses.length - 1];
+const endName = last ? surahName(surahOf(last.surah), locale) : "";
+const description =
+  locale === "ar"
+    ? `اقرأ الجزء ${num(n)}${nick ? ` (${nick})` : ""} من القرآن الكريم واستمع إليه: من سورة ${startName} الآية ${num(info?.start.ayah ?? 1)} إلى سورة ${endName} الآية ${num(last?.ayah ?? 1)}، برسم المصحف مع التفسير الميسّر.`
+    : `Read and listen to juz ${n}${nick ? ` (${nick})` : ""} of the Quran: from Surah ${startName}, ayah ${info?.start.ayah ?? 1} to Surah ${endName}, ayah ${last?.ayah ?? 1}, in the Mushaf script.`;
 ---
 
 <Base locale={locale} title={title} description={description} path={`/quran/juz/${n}`} noindex={!policy.quranText}>

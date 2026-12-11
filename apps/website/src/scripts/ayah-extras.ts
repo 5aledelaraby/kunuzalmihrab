@@ -60,14 +60,22 @@ function addButton(key: string, kind: Kind, total?: number) {
   tools.append(b);
 }
 
-/** Reflections are offered only when the service answers (the permission can take time to apply).
- *  Asked once per browsing session. */
+/**
+ * Reflections (QuranReflect) need a permission on the Quran Foundation account that is not granted
+ * yet, so they stay off (asking would only fail). To turn them on once it is granted, set
+ * REFLECT_ENABLED to true; the service is then asked once a day per browser.
+ */
+const REFLECT_ENABLED = false;
 let reflectOk: Promise<boolean> | null = null;
 const reflectAvailable = () =>
   (reflectOk ??= (() => {
+    if (!REFLECT_ENABLED) return Promise.resolve(false);
     try {
-      const v = sessionStorage.getItem("kunuz:reflect");
-      if (v) return Promise.resolve(v === "1");
+      const saved = JSON.parse(localStorage.getItem("kunuz:v1:reflect") ?? "null") as {
+        ok: boolean;
+        at: number;
+      } | null;
+      if (saved && Date.now() - saved.at < 86_400_000) return Promise.resolve(saved.ok);
     } catch {
       // ask the service
     }
@@ -76,7 +84,7 @@ const reflectAvailable = () =>
       .catch(() => false)
       .then((ok) => {
         try {
-          sessionStorage.setItem("kunuz:reflect", ok ? "1" : "0");
+          localStorage.setItem("kunuz:v1:reflect", JSON.stringify({ ok, at: Date.now() }));
         } catch {
           // fine
         }
@@ -109,12 +117,21 @@ let io: IntersectionObserver | null = null;
 function counts() {
   io?.disconnect();
   const chunks = new Map<Element, { surah: number; ayahs: number[] }>();
-  for (const { surah, ayahs } of ayahKeys())
-    for (let i = 0; i < ayahs.length; i += 30) {
-      const part = ayahs.slice(i, i + 30);
-      const first = document.getElementById(`v${surah}-${part[0]}`);
+  // The service counts a range of at most 30 ayahs: pages that show scattered ayahs (topics,
+  // duas) are cut wherever the range from the first ayah of a part would pass 30.
+  for (const { surah, ayahs } of ayahKeys()) {
+    let part: number[] = [];
+    const flush = () => {
+      const first = part.length ? document.getElementById(`v${surah}-${part[0]}`) : null;
       if (first) chunks.set(first, { surah, ayahs: part });
+      part = [];
+    };
+    for (const a of ayahs) {
+      if (part.length && a - part[0]! >= 30) flush();
+      part.push(a);
     }
+    flush();
+  }
   if (chunks.size === 0) return;
   io = new IntersectionObserver(
     (entries) => {

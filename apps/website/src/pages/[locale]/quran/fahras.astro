@@ -1,0 +1,209 @@
+---
+/**
+ * Index of the surahs (فهرس السور): number, name, Makki or Madani, number of ayahs, order of
+ * revelation and pages in the Mushaf; sortable and filterable. Facts from data/quran/surahs.json.
+ */
+import { formatNumber, t } from "@mihrab/i18n";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Base from "../../../layouts/Base.astro";
+import { ayahs, surahs } from "../../../lib/data";
+import { surahName } from "../../../lib/names";
+import { assertLocale, localePaths } from "../../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const n = (v: number) => formatNumber(locale, v);
+const juzOf = new Map<number, number>();
+for (const a of ayahs) if (!juzOf.has(a.surah)) juzOf.set(a.surah, a.juz);
+const makki = surahs.filter((s) => s.revelationPlace === "makkah").length;
+const total = surahs.reduce((x, s) => x + s.versesCount, 0);
+const title = ar ? "فهرس سور القرآن الكريم وعدد آياتها" : "Index of the surahs of the Quran";
+const description = ar
+  ? `فهرس سور القرآن الكريم الـ${n(114)}: اسم كل سورة وعدد آياتها، ومكية أم مدنية (${n(makki)} مكية و${n(114 - makki)} مدنية)، وترتيب نزولها، وجزؤها وصفحاتها في المصحف — ${n(total)} آية.`
+  : `All 114 surahs of the Quran: number of ayahs, Makki or Madani (${makki} Makki, ${114 - makki} Madani), order of revelation, juz and pages in the Mushaf — ${total} ayahs in all.`;
+const L = ar
+  ? { no: "الرقم", name: "السورة", place: "النزول", ayahs: "الآيات", order: "ترتيب النزول", juz: "الجزء", pages: "الصفحات", makkah: "مكية", madinah: "مدنية", all: "الكل", sort: "ترتيب حسب" }
+  : { no: "No.", name: "Surah", place: "Revealed", ayahs: "Ayahs", order: "Revelation order", juz: "Juz", pages: "Pages", makkah: "Makki", madinah: "Madani", all: "All", sort: "Sort by" };
+---
+
+<Base locale={locale} title={title} description={description} path="/quran/fahras">
+  <div class="container">
+    <Breadcrumbs
+      locale={locale}
+      items={[
+        { name: t(locale, "nav.quran"), href: `/${locale}/quran` },
+        { name: ar ? "فهرس السور" : "Surah index", href: `/${locale}/quran/fahras` },
+      ]}
+    />
+    <h1>{title}</h1>
+    <p class="lead">{description}</p>
+    <div class="fx-tools" data-fx-tools>
+      <span class="fx-chips" role="group">
+        <button type="button" class="fx-chip" data-place="" aria-pressed="true">{L.all}</button>
+        <button type="button" class="fx-chip" data-place="makkah" aria-pressed="false">{L.makkah} ({n(makki)})</button>
+        <button type="button" class="fx-chip" data-place="madinah" aria-pressed="false">{L.madinah} ({n(114 - makki)})</button>
+      </span>
+      <label class="fx-sort">
+        <span>{L.sort}</span>
+        <select data-sort>
+          <option value="no">{L.no}</option>
+          <option value="ayahs-desc">{L.ayahs} ↓</option>
+          <option value="ayahs-asc">{L.ayahs} ↑</option>
+          <option value="order">{L.order}</option>
+        </select>
+      </label>
+    </div>
+    <div class="fx-wrap">
+      <table class="fx" data-fx>
+        <thead>
+          <tr>
+            <th scope="col">{L.no}</th>
+            <th scope="col">{L.name}</th>
+            <th scope="col">{L.place}</th>
+            <th scope="col">{L.ayahs}</th>
+            <th scope="col">{L.order}</th>
+            <th scope="col">{L.juz}</th>
+            <th scope="col">{L.pages}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            surahs.map((s) => (
+              <tr data-no={s.number} data-ayahs={s.versesCount} data-order={s.revelationOrder} data-place={s.revelationPlace}>
+                <td>{n(s.number)}</td>
+                <th scope="row">
+                  <a href={`/${locale}/quran/${s.number}`}>{surahName(s, locale)}</a>
+                </th>
+                <td>{s.revelationPlace === "makkah" ? L.makkah : L.madinah}</td>
+                <td>{n(s.versesCount)}</td>
+                <td>{n(s.revelationOrder)}</td>
+                <td>{n(juzOf.get(s.number) ?? 1)}</td>
+                <td>{s.pages[0] === s.pages[1] ? n(s.pages[0]) : `${n(s.pages[0])}–${n(s.pages[1])}`}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Base>
+
+<script>
+  function init() {
+    const table = document.querySelector<HTMLTableElement>("[data-fx]");
+    const tools = document.querySelector<HTMLElement>("[data-fx-tools]");
+    if (!table || !tools || tools.dataset.ready) return;
+    tools.dataset.ready = "1";
+    const body = table.tBodies[0]!;
+    const rows = [...body.rows];
+    const sort = tools.querySelector<HTMLSelectElement>("[data-sort]")!;
+    let place = "";
+    const apply = () => {
+      const v = sort.value;
+      const num = (r: HTMLTableRowElement, k: string) => Number(r.dataset[k]);
+      const sorted = [...rows].sort((a, b) =>
+        v === "ayahs-desc"
+          ? num(b, "ayahs") - num(a, "ayahs")
+          : v === "ayahs-asc"
+            ? num(a, "ayahs") - num(b, "ayahs")
+            : v === "order"
+              ? num(a, "order") - num(b, "order")
+              : num(a, "no") - num(b, "no"),
+      );
+      for (const r of sorted) {
+        r.hidden = !!place && r.dataset.place !== place;
+        body.append(r);
+      }
+    };
+    sort.addEventListener("change", apply);
+    tools.querySelectorAll<HTMLButtonElement>("[data-place]").forEach((b) =>
+      b.addEventListener("click", () => {
+        place = b.dataset.place ?? "";
+        tools.querySelectorAll("[data-place]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        apply();
+      }),
+    );
+  }
+  init();
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .fx-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-block: var(--space-4);
+  }
+  .fx-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .fx-chip {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+  .fx-chip[aria-pressed="true"] {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 700;
+  }
+  .fx-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+  }
+  .fx-sort select {
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+  }
+  .fx-wrap {
+    overflow-x: auto;
+    margin-block-end: var(--space-7);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  .fx {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .fx th,
+  .fx td {
+    padding: 0.55rem 0.7rem;
+    text-align: start;
+    white-space: nowrap;
+    border-block-end: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  }
+  .fx thead th {
+    position: sticky;
+    inset-block-start: 0;
+    background: var(--color-surface);
+    font-weight: 700;
+  }
+  .fx tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--color-surface) 45%, transparent);
+  }
+  .fx tbody th a {
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--color-link);
+  }
+</style>

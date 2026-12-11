@@ -22,7 +22,10 @@ const first = verses[0];
 const num = (v: number) => formatNumber(locale, v);
 const title = `${t(locale, "quran.page")} ${num(n)}`;
 const surahNames = [...new Set(verses.map((v) => v.surah))].map((s) => surahName(surahOf(s), locale));
-const description = locale === "ar" ? `الصفحة ${num(n)} من المصحف — ${surahNames.join("، ")} — الجزء ${num(first?.juz ?? 1)}.` : `Mushaf page ${n} — ${surahNames.join(", ")} — juz ${first?.juz ?? 1}.`;
+const description =
+  locale === "ar"
+    ? `اقرأ الصفحة ${num(n)} من المصحف الشريف برسم مصحف المدينة: ${surahNames.join("، ")} — الجزء ${num(first?.juz ?? 1)}، مع الاستماع للتلاوة وتتبّع الآيات.`
+    : `Read page ${n} of the Mushaf in the Madinah script: ${surahNames.join(", ")} — juz ${first?.juz ?? 1}, with recitation and ayah-by-ayah follow-along.`;
 ---
 
 <Base locale={locale} title={title} description={description} path={`/quran/page/${n}`} noindex={!policy.quranText}>

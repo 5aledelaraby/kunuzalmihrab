@@ -1,7 +1,8 @@
 import { alternates, localizedUrl, type SitemapUrl } from "@mihrab/seo";
-import { ayahs, pageIndex, reciters, surahs } from "./data";
+import { ayahs, pageIndex, reciters, riwayat, surahs } from "./data";
 import { SITE_URL, localesFor, policy } from "./site";
 import { TOPICS } from "./topics";
+import { MORE_TOPICS } from "./topics-more";
 
 /** Every locale variant of a path, each listing all alternates (hreflang in sitemaps). */
 const variants = (path: string): SitemapUrl[] =>
@@ -28,7 +29,11 @@ export const SITEMAPS = {
       "/media",
       "/explore",
       "/duas",
+      "/games",
       "/games/complete-ayah",
+      "/games/which-surah",
+      "/quran/fahras",
+      "/quran/sajdah",
     ].flatMap(variants),
   // Text pages are listed only when their text may be shown (no thin, empty pages in sitemaps).
   quran: () =>
@@ -40,8 +45,17 @@ export const SITEMAPS = {
           ...Array.from({ length: 60 }, (_, i) => variants(`/quran/hizb/${i + 1}`)).flat(),
           ...variants("/topics"),
           ...TOPICS.flatMap((tp) => variants(`/topics/${tp.slug}`)),
+          ...MORE_TOPICS.flatMap((tp) => variants(`/topics/${tp.slug}`)),
         ]
       : [],
   ayahs: () => (policy.quranText ? ayahs.flatMap((a) => variants(`/quran/${a.surah}/${a.ayah}`)) : []),
-  reciters: () => (policy.reciters ? reciters.flatMap((r) => variants(`/reciters/${r.id}`)) : []),
+  reciters: () =>
+    policy.reciters
+      ? [
+          ...reciters.flatMap((r) => variants(`/reciters/${r.id}`)),
+          ...riwayat
+            .filter((w) => reciters.some((r) => r.recitations.some((m) => m.riwayahId === w.id)))
+            .flatMap((w) => variants(`/reciters/riwayah/${w.id}`)),
+        ]
+      : [],
 } as const;

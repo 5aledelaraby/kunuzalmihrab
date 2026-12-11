@@ -79,20 +79,43 @@
   font-variant-numeric: tabular-nums;
   flex: none;
 }
-a.player-read {
+/* The title: tapping it opens the full "now playing" view. */
+.player-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.15rem 0.4rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.player-read:hover {
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+.player-read strong {
+  color: var(--color-text);
+  font-weight: 700;
+  flex: none;
+}
+.pr-sub {
   min-inline-size: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--color-text-muted);
-  text-decoration: none;
 }
-a.player-read strong {
+.pa-chip {
+  flex: none;
+  padding: 0.05rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, #c9a24f 22%, transparent);
   color: var(--color-text);
-  font-weight: 600;
-}
-a.player-read:hover strong {
-  text-decoration: underline;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 .player-status {
   margin: 0;
@@ -358,4 +381,188 @@ a.player-read:hover strong {
 }
 .ptime {
   direction: ltr;
+}
+
+/* Full "now playing" view: a sheet from the bottom with the ayah being recited and big controls,
+   so a listener always knows where the recitation is. */
+.np-scrim {
+  z-index: 75;
+}
+.np {
+  position: fixed;
+  z-index: 76;
+  inset-inline: 0;
+  inset-block-end: 0;
+  margin-inline: auto;
+  inline-size: min(100%, 34rem);
+  max-block-size: 92dvh;
+  overflow: auto;
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  padding: var(--space-3) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom));
+  border-radius: 1.4rem 1.4rem 0 0;
+  background:
+    radial-gradient(100% 50% at 50% 0%, color-mix(in srgb, #c9a24f 16%, transparent), transparent 70%),
+    var(--color-bg);
+  box-shadow: 0 -16px 50px rgb(30 20 10 / 0.25);
+  text-align: center;
+  animation: np-up 220ms var(--easing, ease-out);
+}
+@keyframes np-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .np {
+    animation: none;
+  }
+}
+.np-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 100%;
+}
+.np-kicker {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+.np-name {
+  font-family: "SurahNames";
+  font-size: clamp(3rem, 16vw, 4.4rem);
+  line-height: 1.1;
+  direction: ltr;
+  color: var(--color-quran-text, var(--color-text));
+}
+.np-title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+.np-reciter {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.np-ayah {
+  display: grid;
+  gap: var(--space-2);
+  inline-size: 100%;
+  min-block-size: 3rem;
+  margin-block: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+  border: 1px solid color-mix(in srgb, #c9a24f 30%, var(--color-border));
+}
+.np-ayah-no {
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--color-link);
+}
+.np-text {
+  margin: 0;
+  font-family: var(--font-quran);
+  font-size: 1.45rem;
+  line-height: 2.1;
+  color: var(--color-quran-text, var(--color-text));
+  max-block-size: 30dvh;
+  overflow: auto;
+}
+.np-range {
+  inline-size: 100%;
+}
+.np-times {
+  display: flex;
+  justify-content: space-between;
+  inline-size: 100%;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.np-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-block: var(--space-2);
+}
+.np-btn {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  min-inline-size: 4.5rem;
+  padding: 0.4rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+.np-btn svg {
+  inline-size: 1.8rem;
+  block-size: 1.8rem;
+}
+.np-play {
+  inline-size: 4.4rem;
+  block-size: 4.4rem;
+  min-inline-size: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-primary, #fff);
+  box-shadow: 0 8px 22px rgb(60 40 20 / 0.25);
+}
+.np-play svg {
+  inline-size: 2.2rem;
+  block-size: 2.2rem;
+}
+.np-surahs {
+  display: flex;
+  gap: var(--space-2);
+}
+.np-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-start: var(--space-2);
+  padding: 0.7rem 1.3rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, #c9a24f 45%, var(--color-border));
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 700;
+}
+.np-read svg {
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+}
+
+/* "Ayah n is playing" pill (scripts/follow-along.ts) when the reader scrolled away from it. */
+.follow-pill {
+  position: fixed;
+  z-index: 49;
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: max-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid color-mix(in srgb, #c9a24f 55%, transparent);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary, #fff);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgb(30 20 10 / 0.25);
+  cursor: pointer;
 }

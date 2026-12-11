@@ -12,6 +12,13 @@ import Base from "../../../../layouts/Base.astro";
 import { ayahs, muyassar, surah as surahOf } from "../../../../lib/data";
 import { assertLocale, policy } from "../../../../lib/site";
 import { stripTashkeel } from "../../../../lib/text";
+import { TOPICS } from "../../../../lib/topics";
+import { MORE_TOPICS } from "../../../../lib/topics-more";
+
+/** The topics each ayah appears in (links from every ayah page to its topics). */
+const topicsOf = new Map<string, { slug: string; name: string }[]>();
+for (const tp of [...TOPICS, ...MORE_TOPICS])
+  for (const k of tp.keys) topicsOf.set(k, [...(topicsOf.get(k) ?? []), { slug: tp.slug, name: tp.ar }]);
 
 export function getStaticPaths() {
   if (!policy.quranText) return [];
@@ -64,6 +71,20 @@ const label = (x: (typeof ayahs)[number]) => `${surahOf(x.surah).nameArabic} ${n
       <a class="btn btn-primary" href={`/${locale}/quran/${a.surah}#v${a.surah}-${a.ayah}`}>اقرأ الآية في سورة {s.nameArabic}</a>
       <a class="btn" href={`/${locale}/quran/page/${a.page}`}>الصفحة {num(a.page)} في المصحف</a>
     </p>
+    {
+      (topicsOf.get(a.key)?.length ?? 0) > 0 && (
+        <nav class="ayah-topics" aria-label="مواضيع هذه الآية">
+          <h2 class="section-title">مواضيع هذه الآية</h2>
+          <ul>
+            {topicsOf.get(a.key)!.map((tp) => (
+              <li>
+                <a href={`/${locale}/topics/${tp.slug}`}>{tp.name}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
     <nav class="pager" aria-label="الآيات">
       {prev ? <a class="btn" rel="prev" href={`/${locale}/quran/${prev.surah}/${prev.ayah}`}>→ {label(prev)}</a> : <span />}
       {next ? <a class="btn" rel="next" href={`/${locale}/quran/${next.surah}/${next.ayah}`}>{label(next)} ←</a> : <span />}
@@ -74,6 +95,23 @@ const label = (x: (typeof ayahs)[number]) => `${surahOf(x.surah).nameArabic} ${n
 <style>
   .ayah-intro h1 {
     margin-block-end: var(--space-1);
+  }
+  .ayah-topics ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .ayah-topics a {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 600;
   }
   .ayah-context {
     display: flex;

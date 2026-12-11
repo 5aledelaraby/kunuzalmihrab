@@ -1,0 +1,280 @@
+---
+/**
+ * «من أي سورة؟»: an ayah is shown, pick the surah it is from among four. Built only from the Quran
+ * text (/data/surah/N.json); the other choices are nearby surahs, so it stays a real review.
+ * Scores are kept on this device.
+ */
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Base from "../../../layouts/Base.astro";
+import { surahs } from "../../../lib/data";
+import { surahName } from "../../../lib/names";
+import { assertLocale, localePaths, policy } from "../../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const T = ar
+  ? {
+      title: "من أي سورة؟",
+      intro: "تُعرض آية من القرآن الكريم: اختر السورة التي هي منها. لمعرفة السور ومراجعة الحفظ.",
+      scope: "من أين الأسئلة؟",
+      juz30: "جزء عمّ",
+      juz29: "جزء تبارك",
+      all: "القرآن كله",
+      correct: "صحيح",
+      wrong: "خطأ",
+      next: "السؤال التالي",
+      listen: "استمع للآية",
+      open: "اقرأ الآية في سورتها",
+      right: "أحسنت! ",
+      answer: "الإجابة: سورة ",
+    }
+  : {
+      title: "Which surah?",
+      intro: "An ayah of the Quran is shown: pick the surah it is from. To get to know the surahs and review what you memorized.",
+      scope: "Questions from",
+      juz30: "Juz ʿAmma",
+      juz29: "Juz Tabarak",
+      all: "The whole Quran",
+      correct: "Correct",
+      wrong: "Wrong",
+      next: "Next question",
+      listen: "Listen",
+      open: "Read it in its surah",
+      right: "Well done! ",
+      answer: "Answer: ",
+    };
+const names = surahs.map((s) => surahName(s, locale));
+---
+
+<Base locale={locale} title={T.title} description={T.intro} path="/games/which-surah">
+  <div class="reading game" data-ws data-labels={JSON.stringify(T)} data-names={JSON.stringify(names)}>
+    <Breadcrumbs
+      locale={locale}
+      items={[
+        { name: ar ? "ألعاب قرآنية" : "Quran games", href: `/${locale}/games` },
+        { name: T.title, href: `/${locale}/games/which-surah` },
+      ]}
+    />
+    <h1>{T.title}</h1>
+    <p class="muted">{T.intro}</p>
+    {
+      policy.quranText && (
+        <>
+          <label class="scope">
+            <span>{T.scope}</span>
+            <select data-scope>
+              <option value="juz30">{T.juz30}</option>
+              <option value="juz29">{T.juz29}</option>
+              <option value="all">{T.all}</option>
+            </select>
+          </label>
+          <p class="score">
+            <span class="ok">
+              ✓ {T.correct}: <b data-ok>0</b>
+            </span>
+            <span class="no">
+              ✗ {T.wrong}: <b data-no>0</b>
+            </span>
+          </p>
+          <div class="card q">
+            <p class="q-text" lang="ar" dir="rtl" data-text>
+              …
+            </p>
+            <div class="q-options" data-options />
+            <p class="q-result" data-result aria-live="polite" />
+            <div class="q-actions">
+              <button type="button" class="btn" data-listen hidden>
+                ▶ {T.listen}
+              </button>
+              <a class="btn" data-open hidden>
+                {T.open}
+              </a>
+              <button type="button" class="btn btn-primary" data-next hidden>
+                {T.next}
+              </button>
+            </div>
+          </div>
+        </>
+      )
+    }
+  </div>
+</Base>
+
+<script>
+  import { KEYS, read, write } from "../../../lib/storage";
+
+  interface A {
+    a: number;
+    t: string;
+  }
+  const cache = new Map<number, Promise<A[]>>();
+  const load = (s: number) => {
+    let p = cache.get(s);
+    if (!p) {
+      p = fetch(`/data/surah/${s}.json`).then((r) => r.json() as Promise<A[]>);
+      p.catch(() => cache.delete(s));
+      cache.set(s, p);
+    }
+    return p;
+  };
+  const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)]!;
+  const shuffle = <T,>(xs: T[]) => {
+    const a = [...xs];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j]!, a[i]!];
+    }
+    return a;
+  };
+  const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  const scopeSurahs = (v: string) => (v === "juz30" ? range(78, 114) : v === "juz29" ? range(67, 77) : range(1, 114));
+
+  async function question(root: HTMLElement) {
+    const L = JSON.parse(root.dataset.labels ?? "{}") as Record<string, string>;
+    const names = JSON.parse(root.dataset.names ?? "[]") as string[];
+    const ar = document.documentElement.lang === "ar";
+    const pool = scopeSurahs(root.querySelector<HTMLSelectElement>("[data-scope]")!.value);
+    const s = pick(pool);
+    const list = await load(s).catch(() => [] as A[]);
+    if (!list.length) return;
+    // Ayahs long enough to recognise (very short ones repeat across surahs).
+    const long = list.filter((x) => x.t.split(" ").length >= 5);
+    const ayah = pick(long.length ? long : list);
+    // The other choices: surahs near this one (from the same part of the Quran when possible).
+    const near = shuffle(pool.filter((n) => n !== s && Math.abs(n - s) <= 12));
+    const rest = shuffle(pool.filter((n) => n !== s && !near.includes(n)));
+    const options = shuffle([s, ...[...near, ...rest].slice(0, 3)]);
+
+    root.querySelector<HTMLElement>("[data-text]")!.textContent = ayah.t;
+    const box = root.querySelector<HTMLElement>("[data-options]")!;
+    const result = root.querySelector<HTMLElement>("[data-result]")!;
+    const next = root.querySelector<HTMLButtonElement>("[data-next]")!;
+    const listen = root.querySelector<HTMLButtonElement>("[data-listen]")!;
+    const open = root.querySelector<HTMLAnchorElement>("[data-open]")!;
+    result.textContent = "";
+    next.hidden = true;
+    listen.hidden = true;
+    open.hidden = true;
+    listen.dataset.playAyah = `${s}:${ayah.a}`;
+    const lang = document.documentElement.lang;
+    open.href = lang === "ar" ? `/ar/quran/${s}/${ayah.a}` : `/${lang}/quran/${s}#v${s}-${ayah.a}`;
+    box.replaceChildren(
+      ...options.map((o) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.textContent = names[o - 1] ?? String(o);
+        b.addEventListener("click", () => {
+          const ok = o === s;
+          box.querySelectorAll<HTMLButtonElement>("button").forEach((x, i) => {
+            x.disabled = true;
+            if (options[i] === s) x.classList.add("is-right");
+          });
+          if (!ok) b.classList.add("is-wrong");
+          const sc = read<{ ok: number; no: number }>(KEYS.gameSurah, { ok: 0, no: 0 });
+          if (ok) sc.ok++;
+          else sc.no++;
+          write(KEYS.gameSurah, sc);
+          showScore(root);
+          const where = ar ? `${names[s - 1]} — الآية ${ayah.a.toLocaleString("ar-EG")}` : `${names[s - 1]} ${s}:${ayah.a}`;
+          result.textContent = ok ? `${L.right ?? ""}${where}` : `${L.answer ?? ""}${where}`;
+          next.hidden = false;
+          listen.hidden = false;
+          open.hidden = false;
+          next.focus();
+        });
+        return b;
+      }),
+    );
+  }
+
+  function showScore(root: HTMLElement) {
+    const sc = read<{ ok: number; no: number }>(KEYS.gameSurah, { ok: 0, no: 0 });
+    const f = (n: number) => (document.documentElement.lang === "ar" ? n.toLocaleString("ar-EG") : String(n));
+    root.querySelector<HTMLElement>("[data-ok]")!.textContent = f(sc.ok);
+    root.querySelector<HTMLElement>("[data-no]")!.textContent = f(sc.no);
+  }
+
+  function init() {
+    const root = document.querySelector<HTMLElement>("[data-ws]");
+    if (!root || !root.querySelector("[data-scope]") || root.dataset.ready) return;
+    root.dataset.ready = "1";
+    showScore(root);
+    root.querySelector("[data-next]")!.addEventListener("click", () => void question(root));
+    root.querySelector("[data-scope]")!.addEventListener("change", () => void question(root));
+    void question(root);
+  }
+  init();
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .scope {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block: var(--space-3);
+  }
+  .scope select {
+    min-block-size: 2.6rem;
+    border-radius: var(--radius-pill);
+    padding-inline: var(--space-3);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+  .score {
+    display: flex;
+    gap: var(--space-4);
+  }
+  .score .ok {
+    color: #1f7a5a;
+  }
+  .score .no {
+    color: #a8473f;
+  }
+  .q-text {
+    font-family: var(--font-quran);
+    font-size: 1.6rem;
+    line-height: 2.2;
+    text-align: center;
+  }
+  .q-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+    margin-block: var(--space-3);
+  }
+  .q-options :global(.opt) {
+    min-block-size: 3.2rem;
+    font: inherit;
+    font-size: var(--text-md);
+    font-weight: 700;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .q-options :global(.opt.is-right) {
+    background: color-mix(in srgb, #1f7a5a 16%, var(--color-bg));
+    border-color: #1f7a5a;
+  }
+  .q-options :global(.opt.is-wrong) {
+    background: color-mix(in srgb, #a8473f 14%, var(--color-bg));
+    border-color: #a8473f;
+  }
+  .q-result {
+    text-align: center;
+    font-weight: 700;
+    min-block-size: 1.5em;
+  }
+  .q-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+</style>

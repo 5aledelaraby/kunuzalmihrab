@@ -50,6 +50,16 @@ const rname = (id: number) => {
             ))}
           </ul>
           <p class="muted" id="rnone" hidden>{t(locale, "reciters.noMatch")}</p>
+          <nav class="riw-links" aria-label={t(locale, "reciters.riwayah")}>
+            <h2 class="section-title">{locale === "ar" ? "التلاوات حسب الرواية" : "Recitations by riwayah"}</h2>
+            <ul>
+              {used.map((w) => (
+                <li>
+                  <a href={`/${locale}/reciters/riwayah/${w.id}`}>{locale === "ar" ? w.nameAr : (w.nameEn ?? w.nameAr)}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </>
       )
     }
@@ -85,6 +95,23 @@ const rname = (id: number) => {
 </script>
 
 <style>
+  .riw-links ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-end: var(--space-6);
+  }
+  .riw-links a {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    text-decoration: none;
+    font-weight: 600;
+  }
   .filters {
     display: grid;
     grid-template-columns: 1fr minmax(10rem, 16rem);

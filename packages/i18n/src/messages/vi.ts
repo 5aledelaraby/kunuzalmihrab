@@ -31,7 +31,7 @@ export const vi: Record<MessageKey, string> = {
   "nav.contact": "Liên hệ & góp ý",
   "nav.radio": "Đài Qur'an",
   "nav.bookmarks": "Câu đã lưu",
-  "nav.game": "Hoàn thành câu kinh",
+  "nav.game": "Trò chơi Qur'an",
   "nav.explore": "Khám phá",
   "nav.topics": "Chủ đề trong Qur'an",
   "home.listenNow": "Nghe ngay",

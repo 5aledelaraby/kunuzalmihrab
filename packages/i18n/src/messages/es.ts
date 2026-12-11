@@ -31,7 +31,7 @@ export const es: Record<MessageKey, string> = {
   "nav.contact": "Contacto y sugerencias",
   "nav.radio": "Radio del Corán",
   "nav.bookmarks": "Aleyas guardadas",
-  "nav.game": "Completa la aleya",
+  "nav.game": "Juegos del Corán",
   "nav.explore": "Explorar",
   "nav.topics": "Temas del Corán",
   "home.listenNow": "Escuchar ahora",

@@ -1,18 +1,36 @@
 ---
+/**
+ * Topics of the Quran, in groups. Arabic shows every topic (hand-picked ones and the ones built from
+ * the Quran text, lib/topics-more.ts); other languages show the hand-picked topics.
+ */
 import { formatNumber } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Base from "../../../layouts/Base.astro";
 import { assertLocale, localePaths } from "../../../lib/site";
-import { TOPICS } from "../../../lib/topics";
+import { TOPIC_CATEGORIES, TOPIC_CATEGORY, TOPICS } from "../../../lib/topics";
+import { MORE_TOPICS } from "../../../lib/topics-more";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
+const all = [
+  ...TOPICS.map((x) => ({ slug: x.slug, name: ar ? x.ar : x.en, cat: TOPIC_CATEGORY[x.slug] ?? "aqidah", count: x.keys.length })),
+  ...(ar ? MORE_TOPICS.map((x) => ({ slug: x.slug, name: x.ar, cat: x.cat, count: x.keys.length })) : []),
+];
+const groups = TOPIC_CATEGORIES.map((c) => ({ ...c, items: all.filter((x) => x.cat === c.id) })).filter((g) => g.items.length);
 const title = ar ? "مواضيع القرآن الكريم" : "Topics in the Quran";
 const intro = ar
-  ? "آيات القرآن الكريم مجموعة حسب الموضوع: الصبر، والتوبة، والرحمة، والصلاة، والدعاء، وغيرها، مع تفسير كل آية."
+  ? `مواضيع القرآن الكريم في الإيمان، والعبادات، والأخلاق، والأسرة، وقصص الأنبياء، والكون — لكل موضوع آياته مع التفسير الميسّر والاستماع (عدد المواضيع: ${formatNumber("ar", all.length)}).`
   : "Ayahs of the Quran gathered by topic — patience, repentance, mercy, prayer, supplication and more — each with its meaning.";
-const COLORS = ["#1f7a5a", "#2f6aa8", "#7a4fb0", "#b26a12", "#14808a", "#a8473f", "#45559e", "#8a6a1f"];
+const COLORS: Record<string, string> = {
+  aqidah: "#1f7a5a",
+  ibadat: "#2f6aa8",
+  akhlaq: "#7a4fb0",
+  usrah: "#b26a12",
+  anbiya: "#14808a",
+  qasas: "#a8473f",
+  kawn: "#45559e",
+};
 ---
 
 <Base locale={locale} title={title} description={intro} path="/topics">
@@ -20,24 +38,81 @@ const COLORS = ["#1f7a5a", "#2f6aa8", "#7a4fb0", "#b26a12", "#14808a", "#a8473f"
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/topics` }]} />
     <h1>{title}</h1>
     <p class="lead">{intro}</p>
-    <ul class="t-grid">
-      {
-        TOPICS.map((tp, i) => (
-          <li>
-            <a class="card t-card" href={`/${locale}/topics/${tp.slug}`} style={`--c:${COLORS[i % COLORS.length]}`}>
-              <strong>{ar ? tp.ar : tp.en}</strong>
-              <span class="muted">
-                {formatNumber(locale, tp.keys.length)} {ar ? "آية مع التفسير" : "ayahs with their meaning"}
-              </span>
+    {
+      groups.length > 1 && (
+        <nav class="t-jump" aria-label={ar ? "أقسام المواضيع" : "Topic groups"}>
+          {groups.map((g) => (
+            <a href={`#${g.id}`} style={`--c:${COLORS[g.id]}`}>
+              {ar ? g.ar : g.en} <span>{formatNumber(locale, g.items.length)}</span>
             </a>
-          </li>
-        ))
-      }
-    </ul>
+          ))}
+        </nav>
+      )
+    }
+    {
+      groups.map((g) => (
+        <section class="t-group" id={g.id} style={`--c:${COLORS[g.id]}`}>
+          <h2 class="t-head">{ar ? g.ar : g.en}</h2>
+          <ul class="t-grid">
+            {g.items.map((tp) => (
+              <li>
+                <a class="card t-card" href={`/${locale}/topics/${tp.slug}`}>
+                  <strong>{tp.name}</strong>
+                  <span class="muted">
+                    {formatNumber(locale, tp.count)} {ar ? "آية مع التفسير" : "ayahs with their meaning"}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
   </div>
 </Base>
 
 <style>
+  .t-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block: var(--space-4);
+  }
+  .t-jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid color-mix(in srgb, var(--c) 35%, var(--color-border));
+    background: color-mix(in srgb, var(--c) 8%, var(--color-bg));
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: var(--text-sm);
+  }
+  .t-jump a span {
+    color: var(--c);
+  }
+  .t-group {
+    scroll-margin-block-start: 6rem;
+    margin-block: var(--space-6);
+  }
+  .t-head {
+    position: relative;
+    padding-inline-start: 0.85rem;
+    font-size: var(--text-lg);
+    margin-block-end: var(--space-3);
+  }
+  .t-head::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: 0.2em;
+    inline-size: 4px;
+    border-radius: 4px;
+    background: var(--c);
+  }
   .t-grid {
     list-style: none;
     padding: 0;
@@ -48,6 +123,7 @@ const COLORS = ["#1f7a5a", "#2f6aa8", "#7a4fb0", "#b26a12", "#14808a", "#a8473f"
   .t-card {
     display: grid;
     gap: 0.2rem;
+    block-size: 100%;
     text-decoration: none;
     color: var(--color-text);
     background: var(--color-bg);
@@ -55,8 +131,8 @@ const COLORS = ["#1f7a5a", "#2f6aa8", "#7a4fb0", "#b26a12", "#14808a", "#a8473f"
     border-inline-start: 4px solid var(--c);
   }
   .t-card strong {
-    font-size: var(--text-lg);
-    color: var(--c);
+    font-size: var(--text-md);
+    color: color-mix(in srgb, var(--c) 80%, var(--color-text));
   }
   .t-card:hover {
     border-color: var(--c);

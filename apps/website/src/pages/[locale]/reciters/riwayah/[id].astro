@@ -1,0 +1,95 @@
+---
+/** Reciters of one riwayah (e.g. Warsh from Nafi'), each linked to their page. Arabic and English. */
+import { FULL_LOCALES, formatNumber, t } from "@mihrab/i18n";
+import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import Base from "../../../../layouts/Base.astro";
+import { reciters, riwayat } from "../../../../lib/data";
+import { assertLocale, policy } from "../../../../lib/site";
+
+export function getStaticPaths() {
+  // (getStaticPaths runs on its own: it cannot use values defined below it.)
+  const inUse = riwayat.filter((w) => reciters.some((r) => r.recitations.some((m) => m.riwayahId === w.id)));
+  return policy.reciters ? FULL_LOCALES.flatMap((locale) => inUse.map((w) => ({ params: { locale, id: String(w.id) } }))) : [];
+}
+const used = riwayat.filter((w) => reciters.some((r) => r.recitations.some((m) => m.riwayahId === w.id)));
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const w = used.find((x) => String(x.id) === Astro.params.id)!;
+const list = reciters.filter((r) => r.recitations.some((m) => m.riwayahId === w.id));
+const name = ar ? w.nameAr : (w.nameEn ?? w.nameAr);
+const n = (v: number) => formatNumber(locale, v);
+const title = ar ? `تلاوات القرآن الكريم برواية ${w.nameAr}` : `Quran recitations in the riwayah of ${name}`;
+const description = ar
+  ? `${n(list.length)} قارئاً يتلون القرآن الكريم برواية ${w.nameAr}، منهم ${list.slice(0, 5).map((r) => r.nameAr).join("، ")} — استمع وحمّل التلاوات.`
+  : `${list.length} reciters of the Quran in the riwayah of ${name}, including ${list.slice(0, 5).map((r) => r.nameEn ?? r.nameAr).join(", ")}.`;
+---
+
+<Base locale={locale} title={title} description={description} path={`/reciters/riwayah/${w.id}`}>
+  <div class="container">
+    <Breadcrumbs
+      locale={locale}
+      items={[
+        { name: t(locale, "reciters.title"), href: `/${locale}/reciters` },
+        { name, href: `/${locale}/reciters/riwayah/${w.id}` },
+      ]}
+    />
+    <h1>{title}</h1>
+    <p class="lead">{description}</p>
+    <ul class="grid plain">
+      {
+        list.map((r) => (
+          <li>
+            <a class="card reciter" href={`/${locale}/reciters/${r.id}`}>
+              <strong lang="ar">{ar ? r.nameAr : (r.nameEn ?? r.nameAr)}</strong>
+              {!ar && (
+                <span class="muted" lang="ar">
+                  {r.nameAr}
+                </span>
+              )}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <nav class="riw-more" aria-label={ar ? "روايات أخرى" : "Other riwayat"}>
+      <h2 class="section-title">{ar ? "روايات أخرى" : "Other riwayat"}</h2>
+      <ul>
+        {
+          used
+            .filter((x) => x.id !== w.id)
+            .map((x) => (
+              <li>
+                <a href={`/${locale}/reciters/riwayah/${x.id}`}>{ar ? x.nameAr : (x.nameEn ?? x.nameAr)}</a>
+              </li>
+            ))
+        }
+      </ul>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .reciter {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    block-size: 100%;
+  }
+  .riw-more ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-end: var(--space-7);
+  }
+  .riw-more a {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    text-decoration: none;
+    font-weight: 600;
+  }
+</style>

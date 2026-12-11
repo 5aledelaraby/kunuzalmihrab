@@ -1,0 +1,97 @@
+---
+/** Quran games: review and learning games built only from the Quran text. */
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Icon from "../../../components/Icon.astro";
+import Base from "../../../layouts/Base.astro";
+import { assertLocale, localePaths } from "../../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const title = ar ? "ألعاب قرآنية" : "Quran games";
+const intro = ar
+  ? "ألعاب خفيفة لمراجعة الحفظ ومعرفة سور القرآن الكريم، مبنية من نص المصحف فقط. نتيجتك تُحفظ على جهازك."
+  : "Light games to review what you memorized and get to know the surahs, built only from the Quran text. Your score stays on your device.";
+const games = [
+  {
+    href: "/games/complete-ayah",
+    icon: "sparkle",
+    c: "#c07a1a",
+    name: ar ? "أكمل الآية" : "Complete the ayah",
+    text: ar ? "آية فيها كلمة ناقصة: اختر الكلمة الصحيحة." : "An ayah with one word missing: pick the right word.",
+  },
+  {
+    href: "/games/which-surah",
+    icon: "book",
+    c: "#2f6aa8",
+    name: ar ? "من أي سورة؟" : "Which surah?",
+    text: ar ? "تُعرض آية: اختر السورة التي هي منها." : "An ayah is shown: pick the surah it is from.",
+  },
+] as const;
+---
+
+<Base locale={locale} title={title} description={intro} path="/games">
+  <div class="container">
+    <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/games` }]} />
+    <h1>{title}</h1>
+    <p class="lead">{intro}</p>
+    <ul class="games">
+      {
+        games.map((g) => (
+          <li>
+            <a class="card game-card" href={`/${locale}${g.href}`} style={`--c:${g.c}`}>
+              <span class="g-icon">
+                <Icon name={g.icon} />
+              </span>
+              <span class="g-text">
+                <strong>{g.name}</strong>
+                <span class="muted">{g.text}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .games {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    margin-block: var(--space-4) var(--space-7);
+  }
+  .game-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    color: var(--color-text);
+    text-decoration: none;
+    border-inline-start: 4px solid var(--c);
+  }
+  .g-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 3.2rem;
+    block-size: 3.2rem;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--c) 14%, var(--color-bg));
+    color: var(--c);
+  }
+  .g-icon :global(svg) {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+  .g-text {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .g-text strong {
+    font-size: var(--text-lg);
+  }
+</style>

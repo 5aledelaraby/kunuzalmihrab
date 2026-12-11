@@ -31,7 +31,7 @@ export const tr: Record<MessageKey, string> = {
   "nav.contact": "İletişim ve öneriler",
   "nav.radio": "Kur'an radyosu",
   "nav.bookmarks": "Kaydedilen ayetler",
-  "nav.game": "Ayeti tamamla",
+  "nav.game": "Kur'an oyunları",
   "nav.explore": "Keşfet",
   "nav.topics": "Kur'an'daki konular",
   "home.listenNow": "Şimdi dinle",

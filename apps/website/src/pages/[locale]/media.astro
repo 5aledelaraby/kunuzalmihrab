@@ -283,7 +283,7 @@ const data = { locale, t: T, surahs: surahList };
   }
   .st-tabs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.25rem;
     padding: 0.25rem;
     margin-block-end: var(--space-4);
@@ -291,7 +291,10 @@ const data = { locale, t: T, surahs: surahList };
     background: var(--color-surface);
   }
   .st-tabs button {
+    min-inline-size: 0;
     padding: 0.55rem 0.3rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
     border: 0;
     border-radius: 999px;
     background: transparent;
@@ -382,7 +385,7 @@ const data = { locale, t: T, surahs: surahList };
   }
   .st-bgs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-2);
   }
   .st-bg {

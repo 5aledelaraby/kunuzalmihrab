@@ -1,5 +1,8 @@
 ---
-/** One Quran topic: its ayahs with text, tafsir (Arabic) or translation (English). See lib/topics.ts. */
+/**
+ * One Quran topic: its ayahs with text, tafsir (Arabic) or translation (English). See lib/topics.ts
+ * (hand-picked, every language) and lib/topics-more.ts (built from the Quran text, Arabic only).
+ */
 import { LOCALES, formatNumber } from "@mihrab/i18n";
 import AyahList from "../../../components/AyahList.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
@@ -8,14 +11,31 @@ import TajweedLegend from "../../../components/TajweedLegend.astro";
 import Base from "../../../layouts/Base.astro";
 import { ayahs, surah as surahOf } from "../../../lib/data";
 import { assertLocale, policy } from "../../../lib/site";
-import { TOPICS } from "../../../lib/topics";
+import { TOPIC_CATEGORIES, TOPIC_CATEGORY, TOPICS, type TopicCategory } from "../../../lib/topics";
+import { MORE_TOPICS } from "../../../lib/topics-more";
 
 export function getStaticPaths() {
-  return LOCALES.flatMap((locale) => TOPICS.map((tp) => ({ params: { locale, slug: tp.slug } })));
+  return [
+    ...LOCALES.flatMap((locale) => TOPICS.map((tp) => ({ params: { locale, slug: tp.slug } }))),
+    ...MORE_TOPICS.map((tp) => ({ params: { locale: "ar", slug: tp.slug } })),
+  ];
 }
+interface Shown {
+  slug: string;
+  ar: string;
+  en: string;
+  cat: TopicCategory;
+  kind: "list" | "words" | "passage";
+  total: number;
+  keys: string[];
+}
+const ALL: Shown[] = [
+  ...TOPICS.map((x) => ({ ...x, cat: TOPIC_CATEGORY[x.slug] ?? "aqidah", kind: "list" as const, total: x.keys.length })),
+  ...MORE_TOPICS.map((x) => ({ ...x, en: x.ar })),
+];
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
-const tp = TOPICS.find((x) => x.slug === Astro.params.slug)!;
+const tp = ALL.find((x) => x.slug === Astro.params.slug)!;
 const byKey = new Map(ayahs.map((a) => [a.key, a]));
 const order = (k: string) => {
   const [s, a] = k.split(":").map(Number) as [number, number];
@@ -24,16 +44,39 @@ const order = (k: string) => {
 const list = [...new Set(tp.keys)].sort((a, b) => order(a) - order(b)).flatMap((k) => (byKey.get(k) ? [byKey.get(k)!] : []));
 const surahNames = [...new Set(list.map((a) => a.surah))].map((s) => (ar ? surahOf(s).nameArabic : surahOf(s).nameSimple));
 const name = ar ? tp.ar : tp.en;
-const title = ar ? `${tp.ar} في القرآن الكريم` : `${tp.en} in the Quran`;
-const description = ar
-  ? `${formatNumber("ar", list.length)} آية من القرآن الكريم عن ${tp.ar}، من سور ${surahNames.slice(0, 6).join("، ")}، مع التفسير الميسّر لكل آية.`
-  : `${list.length} ayahs of the Quran about ${tp.en.toLowerCase()}, from Surahs ${surahNames.slice(0, 6).join(", ")}, each with its English meaning.`;
-const others = TOPICS.filter((x) => x.slug !== tp.slug);
+const n = (v: number) => formatNumber(locale, v);
+const cat = TOPIC_CATEGORIES.find((c) => c.id === tp.cat);
+const title = !ar
+  ? `${tp.en} in the Quran`
+  : tp.kind === "passage"
+    ? `${tp.ar} — آيات من القرآن الكريم`
+    : `${tp.ar} في القرآن الكريم`;
+const where = surahNames.slice(0, 6).join("، ");
+// How the ayahs were gathered, said plainly (nothing is written about them but their tafsir).
+const description = !ar
+  ? `${list.length} ayahs of the Quran about ${tp.en.toLowerCase()}, from Surahs ${surahNames.slice(0, 6).join(", ")}, each with its English meaning.`
+  : tp.kind === "passage"
+    ? `${tp.ar} كما وردت في القرآن الكريم: ${n(list.length)} آية من سورة ${where}، مع التفسير الميسّر لكل آية والاستماع إليها.`
+    : tp.kind === "words"
+      ? tp.total > list.length
+        ? `${n(list.length)} آية مختارة من ${n(tp.total)} آية ورد فيها ذكر ${tp.ar} في القرآن الكريم، من سور ${where}، مع التفسير الميسّر لكل آية.`
+        : `الآيات التي ورد فيها ذكر ${tp.ar} في القرآن الكريم (${n(list.length)} آية) من سور ${where}، مع التفسير الميسّر لكل آية.`
+      : `${n(list.length)} آية من القرآن الكريم عن ${tp.ar}، من سور ${where}، مع التفسير الميسّر لكل آية.`;
+// Related topics: the same group first (in this page's language), then the topics page.
+const shownHere = ALL.filter((x) => ar || x.kind === "list");
+const others = shownHere.filter((x) => x.slug !== tp.slug && x.cat === tp.cat).slice(0, 18);
 ---
 
 <Base locale={locale} title={title} description={description} path={`/topics/${tp.slug}`} noindex={!policy.quranText}>
   <div class="reading">
-    <Breadcrumbs locale={locale} items={[{ name: ar ? "مواضيع القرآن" : "Topics", href: `/${locale}/topics` }, { name, href: `/${locale}/topics/${tp.slug}` }]} />
+    <Breadcrumbs
+      locale={locale}
+      items={[
+        { name: ar ? "مواضيع القرآن" : "Topics", href: `/${locale}/topics` },
+        ...(cat ? [{ name: ar ? cat.ar : cat.en, href: `/${locale}/topics#${cat.id}` }] : []),
+        { name, href: `/${locale}/topics/${tp.slug}` },
+      ]}
+    />
     <header class="surah-head">
       <h1>{title}</h1>
       <p class="muted">{description}</p>
@@ -41,8 +84,8 @@ const others = TOPICS.filter((x) => x.slug !== tp.slug);
     <ReaderToolbar locale={locale} />
     {policy.quranText && <TajweedLegend locale={locale} />}
     {policy.quranText && <AyahList locale={locale} ayahs={list} surahHeaders />}
-    <nav class="related" aria-label={ar ? "مواضيع أخرى" : "More topics"}>
-      <h2 class="section-title">{ar ? "مواضيع أخرى" : "More topics"}</h2>
+    <nav class="related" aria-label={ar ? "مواضيع قريبة" : "Related topics"}>
+      <h2 class="section-title">{ar ? `مواضيع أخرى في ${cat?.ar ?? "القرآن"}` : "Related topics"}</h2>
       <ul>
         {
           others.map((o) => (
@@ -51,6 +94,9 @@ const others = TOPICS.filter((x) => x.slug !== tp.slug);
             </li>
           ))
         }
+        <li>
+          <a class="all" href={`/${locale}/topics`}>{ar ? "كل المواضيع ←" : "All topics →"}</a>
+        </li>
       </ul>
     </nav>
   </div>
@@ -63,6 +109,9 @@ const others = TOPICS.filter((x) => x.slug !== tp.slug);
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
+  }
+  .related a.all {
+    background: var(--color-surface);
   }
   .related a {
     display: inline-block;

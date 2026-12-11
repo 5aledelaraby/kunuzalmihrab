@@ -31,7 +31,7 @@ export const bn: Record<MessageKey, string> = {
   "nav.contact": "যোগাযোগ ও পরামর্শ",
   "nav.radio": "কুরআন রেডিও",
   "nav.bookmarks": "সংরক্ষিত আয়াত",
-  "nav.game": "আয়াত পূর্ণ করুন",
+  "nav.game": "কুরআনের খেলা",
   "nav.explore": "অন্বেষণ",
   "nav.topics": "কুরআনের বিষয়সমূহ",
   "home.listenNow": "এখনই শুনুন",

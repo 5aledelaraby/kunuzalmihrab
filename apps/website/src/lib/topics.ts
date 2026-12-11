@@ -4,12 +4,53 @@
  * (Arabic) or the English translation — the article is the Quran and its tafsir, nothing of our own
  * beyond a one-line introduction. Every key was checked against the Quran text when chosen.
  */
+export type TopicCategory = "aqidah" | "ibadat" | "akhlaq" | "usrah" | "anbiya" | "qasas" | "kawn";
+
+/** Topic groups, in the order the topics page shows them. */
+export const TOPIC_CATEGORIES: { id: TopicCategory; ar: string; en: string }[] = [
+  { id: "aqidah", ar: "الإيمان والعقيدة", en: "Faith" },
+  { id: "ibadat", ar: "العبادات", en: "Worship" },
+  { id: "akhlaq", ar: "الأخلاق والمعاملات", en: "Character and dealings" },
+  { id: "usrah", ar: "الأسرة والمجتمع", en: "Family and society" },
+  { id: "anbiya", ar: "الأنبياء والرسل", en: "Prophets" },
+  { id: "qasas", ar: "قصص وأحداث", en: "Stories and events" },
+  { id: "kawn", ar: "الكون والطبيعة", en: "The universe and nature" },
+];
+
 export interface Topic {
   slug: string;
   ar: string;
   en: string;
   keys: string[];
 }
+
+/** The group of each of the topics below. */
+export const TOPIC_CATEGORY: Record<string, TopicCategory> = {
+  sabr: "akhlaq",
+  tawbah: "aqidah",
+  rahmah: "aqidah",
+  dua: "ibadat",
+  salah: "ibadat",
+  siyam: "ibadat",
+  zakah: "ibadat",
+  hajj: "ibadat",
+  taqwa: "akhlaq",
+  shukr: "akhlaq",
+  ilm: "akhlaq",
+  parents: "usrah",
+  orphans: "usrah",
+  dhikr: "ibadat",
+  adl: "akhlaq",
+  jannah: "aqidah",
+  tawakkul: "akhlaq",
+  honesty: "akhlaq",
+  forgiveness: "akhlaq",
+  family: "usrah",
+  prophets: "anbiya",
+  mercy_prophet: "anbiya",
+  death: "aqidah",
+  creation: "kawn",
+};
 
 export const TOPICS: Topic[] = [
   {

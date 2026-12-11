@@ -19,6 +19,8 @@ const locale = assertLocale(Astro.params.locale);
       <a class="btn" aria-current="page" href={`/${locale}/quran`}>{t(locale, "quran.surahs")}</a>
       <a class="btn" href={`/${locale}/quran/juz`}>{t(locale, "quran.juzs")}</a>
       <a class="btn" href={`/${locale}/quran/page/1`}>{t(locale, "quran.pages")}</a>
+      <a class="btn" href={`/${locale}/quran/fahras`}>{locale === "ar" ? "فهرس السور" : "Surah index"}</a>
+      <a class="btn" href={`/${locale}/quran/sajdah`}>{locale === "ar" ? "آيات السجدة" : "Sajdah ayahs"}</a>
     </nav>
     <div class="order-switch" role="group" aria-label={t(locale, "quran.orderLabel")}>
       <button type="button" class="btn" data-order-mode="mushaf" aria-pressed="true">{t(locale, "quran.orderMushaf")}</button>

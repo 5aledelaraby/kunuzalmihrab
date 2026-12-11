@@ -31,7 +31,7 @@ export const th: Record<MessageKey, string> = {
   "nav.contact": "ติดต่อและข้อเสนอแนะ",
   "nav.radio": "วิทยุอัลกุรอาน",
   "nav.bookmarks": "อายะห์ที่บันทึก",
-  "nav.game": "เติมอายะห์ให้สมบูรณ์",
+  "nav.game": "เกมอัลกุรอาน",
   "nav.explore": "สำรวจ",
   "nav.topics": "หัวข้อในอัลกุรอาน",
   "home.listenNow": "ฟังเลย",

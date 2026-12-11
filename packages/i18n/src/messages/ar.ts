@@ -181,7 +181,7 @@ export const ar = {
   "quran.nextHizb": "الحزب التالي",
   "nav.bookmarks": "الآيات المحفوظة",
   "nav.duas": "«ربّنا» في القرآن",
-  "nav.game": "أكمل الآية",
+  "nav.game": "ألعاب قرآنية",
   "nav.explore": "استكشف",
   "nav.topics": "مواضيع القرآن",
   "home.all": "عرض الكل",
@@ -242,6 +242,14 @@ export const ar = {
   "player.prevSurah": "السورة السابقة",
   "player.nextSurah": "السورة التالية",
   "player.notInRecitation": "هذه السورة غير متاحة بصوت هذا القارئ.",
+  "player.nowPlaying": "تُتلى الآن",
+  "player.ayahN": "الآية {n}",
+  "player.ayahOf": "الآية {n} من {m}",
+  "player.openAtAyah": "اقرأ من الآية التي تُتلى",
+  "player.expand": "افتح المشغّل كاملاً",
+  "player.collapse": "تصغير المشغّل",
+  "player.noTiming": "هذه التلاوة بلا توقيت للآيات، فتُعرض السورة كاملة.",
+  "player.backToAyah": "الآية {n} تُتلى الآن",
   "player.close": "إغلاق المشغّل",
   "library.title": "مكتبتي",
   "library.bookmarks": "الآيات المحفوظة",
@@ -264,7 +272,8 @@ export const ar = {
   "encyclopedia.title": "الموسوعة الإسلامية",
   "encyclopedia.intro":
     "هيكل أقسام الموسوعة. الأقسام المعلَّمة «مخطَّط» لم يُنشر محتواها بعد، ولن يُنشر إلا بعد التوثيق والمراجعة العلمية.",
-  "encyclopedia.introPublic": "تصفّح أقسام الموسوعة الإسلامية في كنوز المحراب.",
+  "encyclopedia.introPublic":
+    "تصفّح أقسام الموسوعة الإسلامية في كنوز المحراب: القرآن الكريم وتفسيره، والأحاديث، والأذكار، ومواضيع القرآن.",
   "sources.title": "المصادر والتوثيق",
   "sources.intro":
     "كل نص في كنوز المحراب منسوب إلى مصدره. هذه قائمة المصادر المستخدمة حالياً وحالة التحقق من ترخيص كل منها.",

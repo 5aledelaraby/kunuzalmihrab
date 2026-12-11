@@ -180,7 +180,7 @@ export const en: Record<MessageKey, string> = {
   "quran.nextHizb": "Next hizb",
   "nav.bookmarks": "Saved ayahs",
   "nav.duas": "“Our Lord” in the Quran",
-  "nav.game": "Complete the ayah",
+  "nav.game": "Quran games",
   "nav.explore": "Explore",
   "nav.topics": "Quran topics",
   "home.all": "See all",
@@ -242,6 +242,14 @@ export const en: Record<MessageKey, string> = {
   "player.prevSurah": "Previous surah",
   "player.nextSurah": "Next surah",
   "player.notInRecitation": "This surah is not available from this reciter.",
+  "player.nowPlaying": "Now playing",
+  "player.ayahN": "Ayah {n}",
+  "player.ayahOf": "Ayah {n} of {m}",
+  "player.openAtAyah": "Read from the ayah being recited",
+  "player.expand": "Open the full player",
+  "player.collapse": "Minimise the player",
+  "player.noTiming": "This recitation has no ayah timing, so the whole surah is shown.",
+  "player.backToAyah": "Ayah {n} is playing",
   "player.close": "Close player",
   "library.title": "My library",
   "library.bookmarks": "Bookmarked verses",
@@ -264,7 +272,8 @@ export const en: Record<MessageKey, string> = {
   "encyclopedia.title": "Islamic Encyclopedia",
   "encyclopedia.intro":
     "The structure of the encyclopedia. Sections marked “Planned” have no published content yet, and none will be published before verification and scholarly review.",
-  "encyclopedia.introPublic": "Browse the sections of the Kunuz Al Mihrab Islamic encyclopedia.",
+  "encyclopedia.introPublic":
+    "Browse the sections of the Kunuz Al Mihrab Islamic encyclopedia: the Quran and its tafsir, hadith, adhkar and the topics of the Quran.",
   "sources.title": "Sources and provenance",
   "sources.intro":
     "Every text in Kunuz Al Mihrab is attributed to its source. This is the list of sources in use and the licence verification status of each.",

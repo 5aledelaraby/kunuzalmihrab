@@ -13,7 +13,7 @@ const points = ar
   : ["The site needs no account and has no advertising."];
 ---
 
-<Base locale={locale} title={t(locale, "nav.privacy")} path="/privacy" description={points[0]}>
+<Base locale={locale} title={t(locale, "nav.privacy")} path="/privacy" description={locale === "ar" ? `سياسة الخصوصية في كنوز المحراب: ${points[0]}` : `Privacy at Kunuz Al Mihrab: ${points[0]}`}>
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.privacy"), href: `/${locale}/privacy` }]} />
     <h1>{t(locale, "nav.privacy")}</h1>

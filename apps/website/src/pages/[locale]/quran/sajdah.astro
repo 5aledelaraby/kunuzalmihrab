@@ -1,0 +1,40 @@
+---
+/** The ayahs of prostration (sajdah) in the Mushaf, as marked in the Quran data (ayah.sajdah). */
+import { formatNumber, t } from "@mihrab/i18n";
+import AyahList from "../../../components/AyahList.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import ReaderToolbar from "../../../components/ReaderToolbar.astro";
+import Base from "../../../layouts/Base.astro";
+import { ayahs, surah as surahOf } from "../../../lib/data";
+import { surahName } from "../../../lib/names";
+import { assertLocale, localePaths, policy } from "../../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const list = ayahs.filter((a) => a.sajdah !== null);
+const n = (v: number) => formatNumber(locale, v);
+const names = [...new Set(list.map((a) => surahName(surahOf(a.surah), locale)))];
+const title = ar ? `آيات السجدة في القرآن الكريم (${n(list.length)} آية)` : `The ${list.length} ayahs of prostration (sajdah) in the Quran`;
+const description = ar
+  ? `آيات السجدة في المصحف الشريف، ${n(list.length)} آية في سور ${names.join("، ")}، كما هي معلّمة في مصحف المدينة، مع التفسير الميسّر والاستماع لكل آية.`
+  : `The ${list.length} ayahs of prostration marked in the Madinah Mushaf, in Surahs ${names.join(", ")}, each with its meaning and recitation.`;
+---
+
+<Base locale={locale} title={title} description={description} path="/quran/sajdah" noindex={!policy.quranText}>
+  <div class="reading">
+    <Breadcrumbs
+      locale={locale}
+      items={[
+        { name: t(locale, "nav.quran"), href: `/${locale}/quran` },
+        { name: ar ? "آيات السجدة" : "Ayahs of prostration", href: `/${locale}/quran/sajdah` },
+      ]}
+    />
+    <header class="surah-head">
+      <h1>{title}</h1>
+      <p class="muted">{description}</p>
+    </header>
+    <ReaderToolbar locale={locale} />
+    {policy.quranText && <AyahList locale={locale} ayahs={list} surahHeaders />}
+  </div>
+</Base>

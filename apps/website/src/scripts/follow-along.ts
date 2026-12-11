@@ -2,8 +2,10 @@
  * Follow along: while a surah plays, the ayah being recited is highlighted and kept in view on any
  * page that shows it (surah, juz and page views). Timing comes from /audio-timing/… (MP3Quran
  * ayat timing, for the recitations that have it); without timing nothing happens.
- * Scrolling by hand pauses the automatic scrolling for a few seconds. When the player moves on to
- * the next surah while the reader is on the surah page being recited, the page follows to it.
+ * Scrolling by hand stops the automatic scrolling; a pill above the player then says which ayah is
+ * being recited and brings it back into view (following resumes, also when the reader scrolls back
+ * to it). When the player moves on to the next surah while the reader is on the surah page being
+ * recited, the page follows to it.
  */
 import { navigate } from "astro:transitions/client";
 
@@ -22,8 +24,10 @@ interface AudioTime {
 
 const timings = new Map<string, Promise<TimedAyah[] | null>>();
 let currentId: string | null = null;
-let lastUserScroll = 0;
-const FOLLOW_PAUSE_MS = 4000;
+/** False once the reader scrolls by hand while a recitation is followed. */
+let following = true;
+let lastShown: { surah: number; ayah: number } | null = null;
+let pill: HTMLButtonElement | null = null;
 
 function timingFor(recitationId: number, surah: number): Promise<TimedAyah[] | null> {
   const key = `${recitationId}:${surah}`;
@@ -113,6 +117,50 @@ function showWord(surah: number, timed: TimedAyah, ms: number) {
   currentWord = next;
 }
 
+function targetOf(surah: number, ayah: number): HTMLElement | null {
+  const el = document.getElementById(`v${surah}-${ayah}`);
+  if (el?.offsetParent) return el;
+  return document.querySelector<HTMLElement>(`.mw[data-key="${surah}:${ayah}"]`);
+}
+
+function hidePill() {
+  pill?.remove();
+  pill = null;
+}
+
+/** The pill shows only while the reader is away from the ayah being recited. */
+function updatePill() {
+  if (!lastShown) return hidePill();
+  const target = targetOf(lastShown.surah, lastShown.ayah);
+  if (!target) return hidePill();
+  const r = target.getBoundingClientRect();
+  const bar = document.querySelector<HTMLElement>(".player")?.getBoundingClientRect().top ?? innerHeight;
+  const visible = r.bottom > 90 && r.top < bar - 40;
+  if (visible) {
+    following = true;
+    return hidePill();
+  }
+  if (following) return hidePill();
+  const ar = document.documentElement.lang === "ar";
+  const n = ar ? lastShown.ayah.toLocaleString("ar-EG") : String(lastShown.ayah);
+  const arrow = r.top < 0 ? "↑" : "↓";
+  if (!pill) {
+    pill = document.createElement("button");
+    pill.type = "button";
+    pill.className = "follow-pill";
+    pill.addEventListener("click", () => {
+      following = true;
+      const t = lastShown ? targetOf(lastShown.surah, lastShown.ayah) : null;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      t?.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+      hidePill();
+    });
+    document.body.append(pill);
+  }
+  pill.textContent = `${arrow} ${ar ? `الآية ${n} تُتلى الآن` : `Ayah ${n} is playing`}`;
+  pill.style.insetBlockEnd = `${Math.max(12, innerHeight - bar + 12)}px`;
+}
+
 function clear() {
   if (currentId) document.getElementById(currentId)?.classList.remove("is-reciting");
   currentWord?.classList.remove("is-word");
@@ -122,6 +170,8 @@ function clear() {
     .querySelectorAll(".mw.is-reciting, .mw.is-word")
     .forEach((w) => w.classList.remove("is-reciting", "is-word"));
   mushafWord = null;
+  lastShown = null;
+  hidePill();
 }
 
 function show(surah: number, ayah: number) {
@@ -137,14 +187,16 @@ function show(surah: number, ayah: number) {
     return;
   }
   currentId = id;
+  lastShown = { surah, ayah };
   el.classList.add("is-reciting");
   const mw = [...document.querySelectorAll<HTMLElement>(`.mw[data-key="${surah}:${ayah}"]`)];
   mw.forEach((w) => w.classList.add("is-reciting"));
   const target = el.offsetParent ? el : (mw[0] ?? el);
-  if (Date.now() - lastUserScroll > FOLLOW_PAUSE_MS && target.offsetParent) {
+  if (following && target.offsetParent) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     target.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
   }
+  updatePill();
 }
 
 let latest = 0;
@@ -152,7 +204,7 @@ let lastSurah: number | null = null;
 window.addEventListener("kunuz:audio-time", (e) => {
   const d = (e as CustomEvent<AudioTime | null>).detail;
   if (!d) return clear();
-  const onPage = /^\/(ar|en)\/quran\/(\d{1,3})$/.exec(location.pathname);
+  const onPage = /^\/([a-z]{2})\/quran\/(\d{1,3})$/.exec(location.pathname);
   if (lastSurah !== null && d.surah !== lastSurah && onPage && Number(onPage[2]) === lastSurah) {
     lastSurah = d.surah;
     void navigate(`/${onPage[1]}/quran/${d.surah}`);
@@ -172,17 +224,41 @@ window.addEventListener("kunuz:audio-time", (e) => {
   });
 });
 
-for (const type of ["wheel", "touchmove", "keydown"] as const)
-  window.addEventListener(type, () => (lastUserScroll = Date.now()), { passive: true });
+// Scrolling by hand (not the page's own smooth scrolling) stops the following.
+const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
+const byHand = () => {
+  if (lastShown) following = false;
+};
+window.addEventListener("wheel", byHand, { passive: true });
+window.addEventListener("touchmove", byHand, { passive: true });
+window.addEventListener("keydown", (e) => {
+  const t = e.target as HTMLElement | null;
+  if (SCROLL_KEYS.has(e.key) && !t?.closest("input, textarea, select, [contenteditable]")) byHand();
+});
+let pillFrame = 0;
+window.addEventListener(
+  "scroll",
+  () => {
+    if (!lastShown || pillFrame) return;
+    pillFrame = requestAnimationFrame(() => {
+      pillFrame = 0;
+      updatePill();
+    });
+  },
+  { passive: true },
+);
 // Arriving on a reading page (or tapping the player's title there): show the ayah being recited now.
 document.addEventListener("astro:after-swap", () => {
   currentId = null;
   currentWord = null;
   mushafWord = null;
-  lastUserScroll = 0;
+  lastShown = null;
+  following = true;
+  hidePill();
 });
 window.addEventListener("kunuz:follow-now", () => {
-  lastUserScroll = 0;
+  following = true;
+  hidePill();
   const el = currentId ? document.getElementById(currentId) : null;
   el?.scrollIntoView({ block: "center", behavior: "smooth" });
 });

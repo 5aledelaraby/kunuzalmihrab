@@ -31,7 +31,7 @@ export const ur: Record<MessageKey, string> = {
   "nav.contact": "رابطہ و تجاویز",
   "nav.radio": "قرآن ریڈیو",
   "nav.bookmarks": "محفوظ آیات",
-  "nav.game": "آیت مکمل کریں",
+  "nav.game": "قرآنی کھیل",
   "nav.explore": "دریافت کریں",
   "nav.topics": "قرآن کے موضوعات",
   "home.listenNow": "ابھی سنیں",
