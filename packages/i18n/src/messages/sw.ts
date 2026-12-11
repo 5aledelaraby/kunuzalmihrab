@@ -13,6 +13,7 @@ export const sw: Record<MessageKey, string> = {
   "quran.hizb": "Hizb",
   "quran.page": "Ukurasa",
   "nav.khatma": "Kuhitimisha Qur'ani",
+  "search.placeholder": "Andika neno au kifungu (Kiarabu au Kiingereza)…",
   "nav.language": "Chagua lugha",
   "brand.name": "Kunuz Al Mihrab",
   "brand.tagline": "Qur'ani yako na elimu, mfukoni mwako",

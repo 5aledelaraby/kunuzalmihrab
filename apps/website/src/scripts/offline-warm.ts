@@ -97,6 +97,9 @@ async function warm() {
 }
 
 function start() {
+  // The pages saved for offline use are the Arabic and English ones.
+  const lang = document.documentElement.lang;
+  if (lang !== "ar" && lang !== "en") return;
   const idle = (
     window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => void }
   ).requestIdleCallback;

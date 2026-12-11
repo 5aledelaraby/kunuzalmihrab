@@ -13,6 +13,7 @@ export const pt: Record<MessageKey, string> = {
   "quran.hizb": "Hizb",
   "quran.page": "Página",
   "nav.khatma": "Completar o Alcorão",
+  "search.placeholder": "Digite uma palavra ou frase (árabe ou inglês)…",
   "nav.language": "Escolher idioma",
   "brand.name": "Kunuz Al Mihrab",
   "brand.tagline": "O seu Alcorão e conhecimento, no seu bolso",

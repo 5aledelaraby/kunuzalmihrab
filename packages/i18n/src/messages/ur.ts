@@ -13,6 +13,7 @@ export const ur: Record<MessageKey, string> = {
   "quran.hizb": "حزب",
   "quran.page": "صفحہ",
   "nav.khatma": "ختم قرآن",
+  "search.placeholder": "کوئی لفظ یا جملہ لکھیں (عربی یا انگریزی)…",
   "nav.language": "زبان منتخب کریں",
   "brand.name": "کنوز المحراب",
   "brand.tagline": "آپ کا قرآن اور علم، آپ کی جیب میں",

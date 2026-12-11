@@ -13,6 +13,7 @@ export const zh: Record<MessageKey, string> = {
   "quran.hizb": "希兹卜",
   "quran.page": "页",
   "nav.khatma": "通读古兰经",
+  "search.placeholder": "输入单词或短语（阿拉伯语或英语）…",
   "nav.language": "选择语言",
   "brand.name": "Kunuz Al Mihrab",
   "brand.tagline": "您的古兰经与知识，随身携带",

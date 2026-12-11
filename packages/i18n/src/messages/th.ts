@@ -13,6 +13,7 @@ export const th: Record<MessageKey, string> = {
   "quran.hizb": "ฮิซบ์",
   "quran.page": "หน้า",
   "nav.khatma": "คอตัมอัลกุรอาน",
+  "search.placeholder": "พิมพ์คำหรือวลี (อาหรับหรืออังกฤษ)…",
   "nav.language": "เลือกภาษา",
   "brand.name": "Kunuz Al Mihrab",
   "brand.tagline": "อัลกุรอานและความรู้ของคุณ ในกระเป๋า",

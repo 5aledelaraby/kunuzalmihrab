@@ -13,6 +13,7 @@ export const ms: Record<MessageKey, string> = {
   "quran.hizb": "Hizb",
   "quran.page": "Halaman",
   "nav.khatma": "Khatam Al-Quran",
+  "search.placeholder": "Taip perkataan atau frasa (Arab atau Inggeris)…",
   "nav.language": "Pilih bahasa",
   "brand.name": "Kunuz Al Mihrab",
   "brand.tagline": "Al-Quran dan ilmu anda, dalam poket",

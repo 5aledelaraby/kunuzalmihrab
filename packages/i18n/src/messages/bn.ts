@@ -13,6 +13,7 @@ export const bn: Record<MessageKey, string> = {
   "quran.hizb": "হিযব",
   "quran.page": "পৃষ্ঠা",
   "nav.khatma": "কুরআন খতম",
+  "search.placeholder": "একটি শব্দ বা বাক্যাংশ লিখুন (আরবি বা ইংরেজি)…",
   "nav.language": "ভাষা নির্বাচন করুন",
   "brand.name": "কুনুজ আল মিহরাব",
   "brand.tagline": "আপনার কুরআন ও জ্ঞান, আপনার পকেটে",

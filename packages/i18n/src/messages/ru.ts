@@ -13,6 +13,7 @@ export const ru: Record<MessageKey, string> = {
   "quran.hizb": "Хизб",
   "quran.page": "Страница",
   "nav.khatma": "Хатм Корана",
+  "search.placeholder": "Введите слово или фразу (на арабском или английском)…",
   "nav.language": "Выберите язык",
   "brand.name": "Кунуз аль-Михраб",
   "brand.tagline": "Ваш Коран и знания — всегда с вами",

@@ -13,6 +13,7 @@ export const tr: Record<MessageKey, string> = {
   "quran.hizb": "Hizb",
   "quran.page": "Sayfa",
   "nav.khatma": "Hatim",
+  "search.placeholder": "Bir kelime veya ifade yazın (Arapça ya da İngilizce)…",
   "nav.language": "Dil seçin",
   "brand.name": "Kunuz Al Mihrab",
   "brand.tagline": "Kur'an'ınız ve ilminiz cebinizde",

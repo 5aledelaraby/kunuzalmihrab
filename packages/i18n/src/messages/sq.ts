@@ -13,6 +13,7 @@ export const sq: Record<MessageKey, string> = {
   "quran.hizb": "Hizb",
   "quran.page": "Faqe",
   "nav.khatma": "Hatme e Kuranit",
+  "search.placeholder": "Shkruani një fjalë ose frazë (arabisht ose anglisht)…",
   "nav.language": "Zgjidh gjuhën",
   "brand.name": "Kunuz Al Mihrab",
   "brand.tagline": "Kurani dhe dija juaj, në xhepin tuaj",

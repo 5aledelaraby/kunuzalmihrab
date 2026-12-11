@@ -13,6 +13,7 @@ export const vi: Record<MessageKey, string> = {
   "quran.hizb": "Hizb",
   "quran.page": "Trang",
   "nav.khatma": "Đọc trọn Qur'an",
+  "search.placeholder": "Nhập từ hoặc cụm từ (tiếng Ả Rập hoặc tiếng Anh)…",
   "nav.language": "Chọn ngôn ngữ",
   "brand.name": "Kunuz Al Mihrab",
   "brand.tagline": "Kinh Qur'an và tri thức của bạn, ngay trong túi",
