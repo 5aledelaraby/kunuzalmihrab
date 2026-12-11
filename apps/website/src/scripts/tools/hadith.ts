@@ -61,7 +61,11 @@ function init() {
       for (const c of cats) {
         const b = el("button", undefined, "btn");
         b.type = "button";
-        b.append(el("span", c.title), el("span", c.hadeeths_count, "muted small"));
+        const count = Number(c.hadeeths_count);
+        const shown = Number.isFinite(count)
+          ? count.toLocaleString(lang === "ar" ? "ar-EG" : "en")
+          : c.hadeeths_count;
+        b.append(el("span", c.title), el("span", shown, "muted small"));
         b.onclick = () => void list(c, 1);
         const li = el("li");
         li.append(b);

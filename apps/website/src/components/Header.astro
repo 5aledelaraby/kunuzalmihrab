@@ -218,10 +218,12 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
       display: none;
     }
   }
-  .main-nav {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-1);
+  @media (min-width: 48.01rem) {
+    .main-nav {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-1);
+    }
   }
   .main-nav > ul {
     min-inline-size: 0;
