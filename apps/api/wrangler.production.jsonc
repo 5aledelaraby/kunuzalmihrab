@@ -53,6 +53,8 @@
     "PUBLISH_PENDING_IN_PRODUCTION": "true",
     "ALLOWED_ORIGINS": "https://kunuzalmihrab.com",
     "APP_VERSION": "0.1.0",
+    // The daily ayah is posted here (the channel's @name) once the bot is an admin of it; empty = off.
+    "TELEGRAM_CHANNEL": "",
   },
   "d1_databases": [
     {

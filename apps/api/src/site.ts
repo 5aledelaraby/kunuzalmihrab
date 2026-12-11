@@ -10,6 +10,7 @@
  * In production only these addresses reach this code (run_worker_first in wrangler.production.jsonc);
  * everything else is served as static files by Cloudflare directly.
  */
+import { postDailyAyah } from "./daily-post";
 import { handleQf, handleQfAudio, isQfAudioRoute, isQfRoute, type QfEnv } from "./qf-proxy";
 import { handleAudioRoute, isAudioRoute } from "./audio-proxy";
 import api, { type Env } from "./index";
@@ -22,6 +23,8 @@ interface SiteEnv extends Env, QfEnv {
   ASSETS: Fetcher;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
+  /** The channel for the daily ayah (@name; empty = off). */
+  TELEGRAM_CHANNEL?: string;
   /** Site watch state (production only). */
   WATCH?: KVNamespace;
   /** Notification hub (production only, src/notify-hub.ts). */
@@ -98,6 +101,11 @@ export default {
     ctx.waitUntil(
       runWatch(env, new Date()).catch((err: unknown) =>
         console.error(JSON.stringify({ level: "error", route: "watch", error: String(err) })),
+      ),
+    );
+    ctx.waitUntil(
+      postDailyAyah(env, new Date()).catch((err: unknown) =>
+        console.error(JSON.stringify({ level: "error", route: "daily-post", error: String(err) })),
       ),
     );
   },
