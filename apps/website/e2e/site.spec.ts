@@ -144,7 +144,7 @@ test.describe("search (API)", () => {
     await page.locator(".search-form button[type=submit]").click();
     await expect(page.getByTestId("result-count")).toBeVisible();
     const first = page.locator(".results li").first();
-    await expect(first).toContainText("112:1");
+    await expect(first).toContainText("١١٢:١");
     await first.locator("a").click();
     await expect(page).toHaveURL(/\/ar\/quran\/112\/1$/);
   });

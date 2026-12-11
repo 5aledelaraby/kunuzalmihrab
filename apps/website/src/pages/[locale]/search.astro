@@ -70,4 +70,19 @@ const surahNames = surahs.map((s) => surahName(s, locale));
   .search-app .ayah-text {
     font-size: 1.6rem;
   }
+  .search-app mark {
+    background: color-mix(in srgb, var(--color-accent) 32%, transparent);
+    color: inherit;
+    border-radius: 0.25em;
+    padding-inline: 0.08em;
+  }
+  .search-app .qf-results {
+    margin-block-start: var(--space-5);
+  }
+  .search-app .qf-results h2 {
+    font-size: var(--text-lg);
+  }
+  .search-app .qf-results > .btn {
+    margin-block-start: var(--space-3);
+  }
 </style>

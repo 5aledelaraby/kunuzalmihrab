@@ -1,0 +1,21 @@
+/** Each interface language's own translation of the meanings (Quran Foundation ids). */
+export const LOCALE_TRANSLATION: Record<string, number> = {
+  en: 20,
+  fr: 31,
+  es: 83,
+  id: 33,
+  tr: 77,
+  ur: 54,
+  bn: 161,
+  fa: 29,
+  ms: 39,
+  ru: 79,
+  zh: 56,
+  pt: 43,
+  it: 153,
+  nl: 144,
+  sq: 89,
+  th: 51,
+  sw: 793,
+  vi: 220,
+};

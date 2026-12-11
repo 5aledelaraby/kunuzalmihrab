@@ -190,10 +190,59 @@ interface QMatrix {
   transmitters: { id: number; name: string; reader_id: number; translated_name?: QName }[];
   junctures: QJuncture[];
 }
-const nameOf = (x: { name: string; translated_name?: QName }): string => {
+/* Quran Foundation gives the names of the ten readers and their transmitters in Latin letters;
+   the Arabic page shows their Arabic names (checked against the Latin name, by id). */
+const AR_READERS: Record<number, [string, string]> = {
+  1: ["ابن عامر", "ibn amir"],
+  2: ["حمزة", "hamzah"],
+  3: ["خلف العاشر", "khalaf"],
+  4: ["الكسائي", "kisai"],
+  5: ["عاصم", "asim"],
+  6: ["أبو جعفر", "abu jafar"],
+  7: ["نافع", "nafi"],
+  8: ["ابن كثير", "ibn kathir"],
+  9: ["أبو عمرو", "abu amr"],
+  10: ["يعقوب", "yaqub"],
+};
+const AR_TRANSMITTERS: Record<number, [string, string]> = {
+  1: ["حفص", "hafs"],
+  2: ["شعبة", "shubah"],
+  3: ["قالون", "qalun"],
+  4: ["ورش", "warsh"],
+  5: ["البزي", "bazzi"],
+  6: ["قنبل", "qunbul"],
+  7: ["الدوري", "duri"],
+  8: ["السوسي", "susi"],
+  9: ["هشام", "hisham"],
+  10: ["ابن ذكوان", "dhakwan"],
+  11: ["خلف", "khalaf"],
+  12: ["خلاد", "khallad"],
+  13: ["الدوري", "duri"],
+  14: ["أبو الحارث", "harith"],
+  15: ["ابن وردان", "wardan"],
+  16: ["ابن جماز", "jammaz"],
+  17: ["رويس", "ruwais"],
+  18: ["روح", "rawh"],
+  19: ["إسحاق", "ishaq"],
+  20: ["إدريس", "idris"],
+};
+const latin = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[ʿʾ'’-]/g, "")
+    .toLowerCase();
+const nameOf = (
+  x: { id: number; name: string; translated_name?: QName },
+  table: Record<number, [string, string]>,
+) => {
+  const known = table[x.id];
+  if (ar() && known && latin(x.name).replace(/\s+/g, " ").includes(known[1])) return known[0];
   const t = x.translated_name;
   return (typeof t === "string" ? t : t?.name) || x.name;
 };
+/** «أبو عمرو» after «عن» is «أبي عمرو». */
+const afterAn = (name: string) => name.replace(/^أبو /, "أبي ");
 
 /** The readings of one ayah: for each place that differs, who reads it how. */
 async function fillQiraat(key: string, box: HTMLElement): Promise<void> {
@@ -204,7 +253,7 @@ async function fillQiraat(key: string, box: HTMLElement): Promise<void> {
       "لا يوجد اختلاف بين القراءات في هذه الآية.",
       "No differences between the readings in this ayah.",
     );
-  const readerName = new Map(r.readers.map((x) => [x.id, nameOf(x)]));
+  const readerName = new Map(r.readers.map((x) => [x.id, nameOf(x, AR_READERS)]));
   const transmitter = new Map(r.transmitters.map((x) => [x.id, x]));
   box.replaceChildren();
   for (const j of r.junctures) {
@@ -227,14 +276,29 @@ async function fillQiraat(key: string, box: HTMLElement): Promise<void> {
       word.textContent = rd.text_uthmani || rd.text || "";
       const who = document.createElement("span");
       who.className = "qiraat-who";
-      // Whole readers first, then single transmitters of the other readers.
+      // Whole readers first, then single transmitters of the other readers («ورش عن نافع»).
       const whole = rd.matrix.readers.map((id) => readerName.get(id)).filter(Boolean);
       const single = rd.matrix.transmitters
         .map((id) => transmitter.get(id))
         .filter((t) => t && !rd.matrix.readers.includes(t.reader_id))
-        .map((t) => nameOf(t!));
+        .map((t) => {
+          const by = readerName.get(t!.reader_id) ?? "";
+          const name = nameOf(t!, AR_TRANSMITTERS);
+          return by ? (ar() ? `${name} عن ${afterAn(by)}` : `${name} (${by})`) : name;
+        });
       who.textContent = [...whole, ...single].join(ar() ? "، " : ", ");
       li.append(word, who);
+      // The reading printed in this site's mushaf (Hafs from Asim).
+      const hafs =
+        rd.matrix.readers.includes(5) || rd.matrix.transmitters.includes(1)
+          ? (r.readers.find((x) => x.id === 5)?.name ?? "")
+          : "";
+      if (latin(hafs).includes("asim")) {
+        const tag = document.createElement("span");
+        tag.className = "qiraat-hafs";
+        tag.textContent = ar() ? "رواية حفص (المكتوبة في المصحف هنا)" : "Hafs (the text shown here)";
+        li.append(tag);
+      }
       const notes = (rd.explanations?.length ? rd.explanations : rd.explanation ? [rd.explanation] : [])
         .map((e) => e.text?.trim())
         .filter(Boolean);

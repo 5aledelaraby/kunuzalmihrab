@@ -268,7 +268,8 @@ export const en: Record<MessageKey, string> = {
   "search.error": "The search service could not be reached. Please try again.",
   "search.suggestions": "Suggestions",
   "search.recent": "Recent searches",
-  "search.scopeNote": "Search covers the text of the Holy Quran and its English translation.",
+  "search.scopeNote":
+    "Searches the Arabic text of the Quran and translations of its meanings, with more results from Quran Foundation's search.",
   "encyclopedia.title": "Islamic Encyclopedia",
   "encyclopedia.intro":
     "The structure of the encyclopedia. Sections marked “Planned” have no published content yet, and none will be published before verification and scholarly review.",
