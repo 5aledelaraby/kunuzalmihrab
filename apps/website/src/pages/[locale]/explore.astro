@@ -1,0 +1,194 @@
+---
+/**
+ * Explore (the idea of quran.com/explore, built from the Quran itself — no articles of our own):
+ * well-known surahs and passages, topics that open a search of the Quran for that word, and every
+ * section of the site in one place.
+ */
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Icon from "../../components/Icon.astro";
+import Base from "../../layouts/Base.astro";
+import { assertLocale, localePaths } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const L = (a: string, e: string) => (ar ? a : e);
+
+const passages = [
+  { n: 2, at: 255, ar: "آية الكرسي", en: "Ayat al-Kursi", sub: L("البقرة ٢٥٥", "Al-Baqarah 255") },
+  { n: 2, at: 285, ar: "خواتيم سورة البقرة", en: "Last two ayahs of Al-Baqarah", sub: L("البقرة ٢٨٥–٢٨٦", "Al-Baqarah 285–286") },
+  { n: 18, ar: "سورة الكهف", en: "Surah Al-Kahf" },
+  { n: 36, ar: "سورة يس", en: "Surah Ya-Sin" },
+  { n: 67, ar: "سورة الملك", en: "Surah Al-Mulk" },
+  { n: 55, ar: "سورة الرحمن", en: "Surah Ar-Rahman" },
+  { n: 56, ar: "سورة الواقعة", en: "Surah Al-Waqi'ah" },
+  { n: 73, ar: "سورة المزمل", en: "Surah Al-Muzzammil" },
+  { n: 1, ar: "سورة الفاتحة", en: "Surah Al-Fatihah" },
+  { n: 112, ar: "سورة الإخلاص", en: "Surah Al-Ikhlas" },
+  { n: 113, ar: "سورة الفلق", en: "Surah Al-Falaq" },
+  { n: 114, ar: "سورة الناس", en: "Surah An-Nas" },
+];
+// [label ar, label en, colour, search query] — the query is the word form our Quran search finds
+// best (it matches the start of each word).
+const topics = [
+  ["الرحمة", "Mercy", "#1f7a5a", "رحم"],
+  ["الصبر", "Patience", "#2f6aa8", "صبر"],
+  ["التوبة", "Repentance", "#7a4fb0", "توب"],
+  ["الجنة", "Paradise", "#14808a", "الجنة"],
+  ["الدعاء", "Supplication", "#b26a12", "دعاء"],
+  ["الصلاة", "Prayer", "#a8473f", "الصلاة"],
+  ["الصيام", "Fasting", "#45559e", "الصيام"],
+  ["الزكاة", "Zakah", "#8a6a1f", "الزكاة"],
+  ["الحج", "Hajj", "#1f7a5a", "الحج"],
+  ["التقوى", "Taqwa", "#2f6aa8", "اتقوا"],
+  ["الشكر", "Gratitude", "#7a4fb0", "الشاكرين"],
+  ["العلم", "Knowledge", "#14808a", "العلم"],
+  ["اليتامى", "Orphans", "#a8473f", "اليتامى"],
+  ["الذكر", "Remembrance", "#45559e", "الذكر"],
+  ["العدل", "Justice", "#8a6a1f", "عدل"],
+];
+const sections: { href: string; icon: Parameters<typeof Icon>[0]["name"]; ar: string; en: string; c: string }[] = [
+  { href: "/radio", icon: "radio", ar: "إذاعة القرآن", en: "Quran radio", c: "#8a6a1f" },
+  { href: "/reciters", icon: "mic", ar: "القرّاء", en: "Reciters", c: "#2f6aa8" },
+  { href: "/duas", icon: "sparkle", ar: "«ربّنا» في القرآن", en: "“Our Lord” in the Quran", c: "#7a4fb0" },
+  { href: "/games/complete-ayah", icon: "grid", ar: "أكمل الآية", en: "Complete the ayah", c: "#1f7a5a" },
+  { href: "/bookmarks", icon: "bookmark", ar: "الآيات المحفوظة", en: "Saved ayahs", c: "#a8473f" },
+  { href: "/quran/page/1", icon: "book", ar: "المصحف بالصفحات", en: "Mushaf pages", c: "#14808a" },
+  { href: "/quran/juz", icon: "grid", ar: "الأجزاء والأحزاب", en: "Juz and hizb", c: "#45559e" },
+  { href: "/hadith", icon: "scroll", ar: "الأحاديث", en: "Hadith", c: "#b26a12" },
+  { href: "/adhkar", icon: "beads", ar: "الأذكار", en: "Adhkar", c: "#7a4fb0" },
+  { href: "/prayer-times", icon: "clock", ar: "مواقيت الصلاة", en: "Prayer times", c: "#b26a12" },
+  { href: "/qibla", icon: "compass", ar: "القبلة", en: "Qibla", c: "#14808a" },
+  { href: "/library", icon: "library", ar: "مكتبتي", en: "My library", c: "#45559e" },
+];
+const title = L("استكشف", "Explore");
+const intro = L("سور وآيات يكثر الناس قراءتها، ومواضيع تبحث عنها في القرآن، وكل أقسام الموقع في مكان واحد.", "Surahs and passages people read often, topics to look up in the Quran, and every section of the site in one place.");
+---
+
+<Base locale={locale} title={title} description={intro} path="/explore">
+  <div class="container">
+    <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/explore` }]} />
+    <h1>{title}</h1>
+    <p class="lead">{intro}</p>
+
+    <h2 class="section-title">{L("سور وآيات يكثر قراءتها", "Often read")}</h2>
+    <ul class="ex-grid plain">
+      {
+        passages.map((p) => (
+          <li>
+            <a class="card ex-pass" href={`/${locale}/quran/${p.n}${p.at ? `#v${p.n}-${p.at}` : ""}`}>
+              <span class="sn-c" aria-hidden="true">
+                {String(p.n).padStart(3, "0")}
+              </span>
+              <span>
+                <strong>{ar ? p.ar : p.en}</strong>
+                {p.sub && <span class="muted d">{p.sub}</span>}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 class="section-title">{L("مواضيع في القرآن", "Topics in the Quran")}</h2>
+    <p class="muted">{L("اضغط على موضوع لتظهر لك الآيات التي ورد فيها.", "Tap a topic to see the ayahs where it appears.")}</p>
+    <ul class="ex-topics plain">
+      {
+        topics.map(([a, e, c, q]) => (
+          <li>
+            <a class="topic" href={`/${locale}/search?q=${encodeURIComponent(q ?? "")}`} style={`--c:${c}`}>
+              {ar ? a : e}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 class="section-title">{L("كل الأقسام", "All sections")}</h2>
+    <ul class="ex-grid plain">
+      {
+        sections.map((s) => (
+          <li>
+            <a class="card ex-sec" href={`/${locale}${s.href}`} style={`--c:${s.c}`}>
+              <span class="ex-icon" aria-hidden="true">
+                <Icon name={s.icon} />
+              </span>
+              <strong>{ar ? s.ar : s.en}</strong>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .plain {
+    list-style: none;
+    padding: 0;
+  }
+  .ex-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: var(--space-3);
+    margin-block-end: var(--space-6);
+  }
+  .ex-pass,
+  .ex-sec {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-decoration: none;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    min-block-size: 4.4rem;
+  }
+  .ex-pass:hover,
+  .ex-sec:hover {
+    border-color: var(--c, var(--color-accent));
+  }
+  .ex-pass .sn-c {
+    font-size: 2rem;
+    min-inline-size: 3.5rem;
+    text-align: center;
+  }
+  .d {
+    display: block;
+    font-size: var(--text-sm);
+  }
+  .ex-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 2.6rem;
+    block-size: 2.6rem;
+    flex: none;
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--c) 13%, var(--color-bg));
+    color: var(--c);
+  }
+  .ex-icon :global(svg) {
+    inline-size: 1.3rem;
+    block-size: 1.3rem;
+  }
+  .ex-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block: var(--space-3) var(--space-6);
+  }
+  .topic {
+    display: inline-block;
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--c) 11%, var(--color-bg));
+    border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+    color: color-mix(in srgb, var(--c) 85%, var(--color-text));
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .topic:hover {
+    background: var(--c);
+    color: #fff;
+  }
+</style>

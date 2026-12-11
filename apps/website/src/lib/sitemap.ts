@@ -26,6 +26,7 @@ export const SITEMAPS = {
       "/adhkar",
       "/qibla",
       "/radio",
+      "/explore",
       "/duas",
       "/games/complete-ayah",
     ].flatMap(variants),

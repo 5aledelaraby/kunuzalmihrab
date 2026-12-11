@@ -186,6 +186,7 @@ export const ar = {
   "nav.bookmarks": "الآيات المحفوظة",
   "nav.duas": "«ربّنا» في القرآن",
   "nav.game": "أكمل الآية",
+  "nav.explore": "استكشف",
   "reader.mode": "وضع القراءة",
   "reader.modeArabic": "النص فقط",
   "reader.modeTranslation": "مع التفسير",
