@@ -30,6 +30,7 @@ export const GET: APIRoute = () => {
           `- [إذاعة القرآن — Quran radio](${site}/ar/radio)`,
         ]
       : []),
+    `- [حفظ القرآن وتسميعه — Memorize the Quran](${site}/ar/hifz): listen and repeat, recite to test yourself, spaced review, daily plan`,
     `- [ختمة القرآن — Khatma planner](${site}/ar/khatma)`,
     `- [صانع فيديو الآيات — Ayah video and image maker](${site}/ar/media)`,
     `- [ألعاب قرآنية — Quran games](${site}/ar/games)`,

@@ -181,6 +181,7 @@ export const en: Record<MessageKey, string> = {
   "nav.bookmarks": "Saved ayahs",
   "nav.duas": "“Our Lord” in the Quran",
   "nav.game": "Quran games",
+  "nav.hifz": "Memorize",
   "nav.explore": "Explore",
   "nav.topics": "Quran topics",
   "home.all": "See all",

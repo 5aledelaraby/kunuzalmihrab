@@ -42,6 +42,7 @@ export const fa: Record<MessageKey, string> = {
   "nav.radio": "رادیو قرآن",
   "nav.bookmarks": "آیات ذخیره‌شده",
   "nav.game": "بازی‌های قرآنی",
+  "nav.hifz": "حفظ قرآن",
   "nav.explore": "کاوش",
   "nav.topics": "موضوعات قرآن",
   "home.listenNow": "اکنون گوش دهید",

@@ -166,6 +166,7 @@ test.describe("accessibility and mobile", () => {
     "/ar/quran/juz",
     "/en/encyclopedia",
     "/ar/sources",
+    "/ar/hifz",
   ]) {
     test(`no serious axe violations on ${path}`, async ({ page }) => {
       await page.goto(path);
@@ -338,4 +339,28 @@ test("topics page groups topics and a surah index sorts by ayah count", async ({
   await page.goto("/ar/quran/fahras");
   await page.locator("[data-sort]").selectOption("ayahs-desc");
   await expect(page.locator("[data-fx] tbody tr").first()).toHaveAttribute("data-no", "2");
+});
+
+test("memorization: recite with hidden words, grade, and see progress and the daily plan", async ({
+  page,
+}) => {
+  await page.goto("/ar/hifz");
+  await page.selectOption("[data-surah]", "112");
+  await expect(page.locator("[data-learn-list] li")).toHaveCount(4);
+  await page.click('[data-tab="test"]');
+  await page.click("[data-start-test]");
+  await expect(page.locator("[data-test-words] .is-masked")).toHaveCount(3);
+  for (const g of ["1", "1", "1", "0"]) {
+    await page.click("[data-reveal-ayah]");
+    await page.click(`[data-grade="${g}"]`);
+  }
+  await expect(page.locator("[data-result-score]")).toContainText("٣ من ٤");
+  await expect(page.locator('[data-stat="memorized"]')).toHaveText("٣");
+  await page.click("[data-group=tmode] [data-v=type]");
+  await page.click("[data-again]");
+  await page.fill("[data-type]", "قل هو الله أحد");
+  await page.click("[data-type-check]");
+  await expect(page.locator("[data-type-score]")).toContainText("١٠٠٪");
+  await page.click('[data-tab="plan"]');
+  await expect(page.locator("[data-today]")).toContainText("الناس");
 });

@@ -25,6 +25,7 @@ const TOOLS = [
   "adhkar",
   "hadith",
   "khatma",
+  "hifz",
   "topics",
   "duas",
   "search",

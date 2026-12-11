@@ -69,6 +69,7 @@ export const GET: APIRoute = () => {
       : []),
     "## Other sections",
     "",
+    `- [حفظ القرآن وتسميعه — Memorize the Quran](${site}/ar/hifz) (listen and repeat, recite and check, spaced review, daily plan)`,
     `- [القرّاء — Reciters](${site}/ar/reciters) · [إذاعة القرآن — Quran radio](${site}/ar/radio) · [ختمة — Khatma planner](${site}/ar/khatma)`,
     `- [فهرس السور — Surah index](${site}/ar/quran/fahras) · [آيات السجدة — Sajdah ayahs](${site}/ar/quran/sajdah)`,
     `- [الأحاديث — Hadith](${site}/ar/hadith) · [الأذكار — Adhkar](${site}/ar/adhkar) · [الأدعية — Duas](${site}/ar/duas) · [الموسوعة — Encyclopedia](${site}/ar/encyclopedia)`,

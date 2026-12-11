@@ -182,6 +182,7 @@ export const ar = {
   "nav.bookmarks": "الآيات المحفوظة",
   "nav.duas": "«ربّنا» في القرآن",
   "nav.game": "ألعاب قرآنية",
+  "nav.hifz": "الحفظ والتسميع",
   "nav.explore": "استكشف",
   "nav.topics": "مواضيع القرآن",
   "home.all": "عرض الكل",

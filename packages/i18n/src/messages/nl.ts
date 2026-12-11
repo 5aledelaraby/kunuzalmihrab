@@ -42,6 +42,7 @@ export const nl: Record<MessageKey, string> = {
   "nav.radio": "Koranradio",
   "nav.bookmarks": "Opgeslagen verzen",
   "nav.game": "Koranspellen",
+  "nav.hifz": "Memoriseren",
   "nav.explore": "Ontdekken",
   "nav.topics": "Thema's in de Koran",
   "home.listenNow": "Nu luisteren",

@@ -15,15 +15,16 @@ const current = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
 // The menu shows the main sections; the rest are under «المزيد».
 const links = [
   { href: `/${locale}/quran`, label: t(locale, "nav.quran") },
+  { href: `/${locale}/hifz`, label: t(locale, "nav.hifz") },
   { href: `/${locale}/reciters`, label: t(locale, "nav.reciters") },
   { href: `/${locale}/radio`, label: t(locale, "nav.radio") },
   { href: `/${locale}/topics`, label: t(locale, "nav.topics") },
   { href: `/${locale}/khatma`, label: t(locale, "nav.khatma") },
   { href: `/${locale}/media`, label: t(locale, "nav.media") },
-  { href: `/${locale}/games`, label: t(locale, "nav.game") },
   { href: `/${locale}/search`, label: t(locale, "nav.search") },
 ];
 const moreLinks = [
+  { href: `/${locale}/games`, label: t(locale, "nav.game") },
   { href: `/${locale}/explore`, label: t(locale, "nav.explore") },
   { href: `/${locale}/hadith`, label: t(locale, "nav.hadith") },
   { href: `/${locale}/adhkar`, label: t(locale, "nav.adhkar") },

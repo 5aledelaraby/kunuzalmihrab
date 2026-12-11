@@ -42,6 +42,7 @@ export const ms: Record<MessageKey, string> = {
   "nav.radio": "Radio Al-Quran",
   "nav.bookmarks": "Ayat disimpan",
   "nav.game": "Permainan Al-Quran",
+  "nav.hifz": "Hafazan",
   "nav.explore": "Teroka",
   "nav.topics": "Tema Al-Quran",
   "home.listenNow": "Dengar sekarang",
