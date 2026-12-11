@@ -88,7 +88,7 @@ const names = surahs.map((s) => surahName(s, locale));
   <div class="container">
     {
       policy.quranText && (
-        <section class="card daily" data-daily hidden aria-labelledby="daily-title">
+        <section class="card daily" data-daily data-loading aria-labelledby="daily-title">
           <div class="daily-head">
             <h2 id="daily-title">
               <Icon name="sparkle" />
@@ -390,7 +390,7 @@ const names = surahs.map((s) => surahName(s, locale));
           // the visitor closed the share sheet
         }
       };
-      box.hidden = false;
+      delete box.dataset.loading;
     } catch {
       box.hidden = true;
     }
@@ -409,6 +409,18 @@ const names = surahs.map((s) => surahName(s, locale));
 </script>
 
 <style>
+  /* The card keeps its place while the ayah loads, so the page below does not jump. */
+  .daily[data-loading] .daily-text {
+    min-block-size: 6rem;
+  }
+  .daily[data-loading] .daily-tafsir {
+    min-block-size: 5rem;
+  }
+  .daily[data-loading] .daily-text,
+  .daily[data-loading] .daily-tafsir {
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  }
   .daily {
     display: grid;
     gap: var(--space-3);

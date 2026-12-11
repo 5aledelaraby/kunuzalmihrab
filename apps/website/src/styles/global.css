@@ -2123,3 +2123,9 @@ a.surah-card:hover .surah-num {
   font-weight: 600;
   cursor: pointer;
 }
+
+/* The homepage surah list is drawn only when it comes near the screen (faster first paint). */
+.home-quran {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 2600px;
+}
