@@ -1,0 +1,94 @@
+/**
+ * POST /recite — speech to text for the memorization page's «سمّع بصوتك» (owner request
+ * 2026-12-12). The page records the reader, converts the recording to 16 kHz mono WAV in the
+ * browser, and sends it here; Cloudflare Workers AI (Whisper large v3 turbo) returns the text, which
+ * the page compares with the ayah word by word. Nothing is stored. Only the site's own pages may
+ * call it (Origin check), recordings are capped in size, and each Worker instance spaces calls
+ * from one address. Workers AI's free daily allowance is the hard ceiling: past it the page says
+ * the service is busy instead of costing anything.
+ */
+export interface ReciteEnv {
+  AI?: { run(model: string, input: Record<string, unknown>): Promise<unknown> };
+}
+
+export const RECITE_MODEL = "@cf/openai/whisper-large-v3-turbo";
+/** About two and a half minutes of 16 kHz mono 16-bit audio. */
+export const MAX_BYTES = 5 * 1024 * 1024;
+const ORIGINS = new Set([
+  "https://kunuzalmihrab.com",
+  "http://localhost:4321",
+  "http://127.0.0.1:4321",
+  "http://localhost:8787",
+]);
+const WINDOW_MS = 60_000;
+const PER_WINDOW = 20;
+const recent = new Map<string, number[]>();
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+
+function base64(buf: ArrayBuffer): string {
+  const bytes = new Uint8Array(buf);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+function limited(ip: string, now: number): boolean {
+  const list = (recent.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (list.length >= PER_WINDOW) {
+    recent.set(ip, list);
+    return true;
+  }
+  list.push(now);
+  recent.set(ip, list);
+  if (recent.size > 5000) recent.clear();
+  return false;
+}
+
+export async function handleRecite(request: Request, env: ReciteEnv, now = Date.now()): Promise<Response> {
+  if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
+  const origin = request.headers.get("origin");
+  if (origin && !ORIGINS.has(origin)) return json({ error: "forbidden" }, 403);
+  if (!(request.headers.get("content-type") ?? "").startsWith("audio/wav"))
+    return json({ error: "send audio/wav" }, 415);
+  const declared = Number(request.headers.get("content-length") ?? "0");
+  if (declared > MAX_BYTES) return json({ error: "too long" }, 413);
+  if (!env.AI) return json({ error: "unavailable" }, 503);
+  const ip = request.headers.get("cf-connecting-ip") ?? "local";
+  if (limited(ip, now)) return json({ error: "slow down" }, 429);
+  const audio = await request.arrayBuffer();
+  if (audio.byteLength > MAX_BYTES) return json({ error: "too long" }, 413);
+  if (audio.byteLength < 8_000) return json({ error: "too short" }, 400);
+  const b64 = base64(audio);
+  try {
+    let out: unknown;
+    try {
+      out = await env.AI.run(RECITE_MODEL, {
+        audio: b64,
+        language: "ar",
+        task: "transcribe",
+        vad_filter: true,
+      });
+    } catch {
+      out = await env.AI.run(RECITE_MODEL, {
+        audio: { body: b64, contentType: "audio/wav" },
+        language: "ar",
+        task: "transcribe",
+        vad_filter: true,
+      });
+    }
+    const r = out as { text?: string; segments?: { start?: number; end?: number }[] };
+    const text = typeof r.text === "string" ? r.text.trim().slice(0, 4000) : "";
+    const seg = Array.isArray(r.segments) ? r.segments : [];
+    const start = seg.length ? Number(seg[0]?.start ?? 0) : 0;
+    const end = seg.length ? Number(seg[seg.length - 1]?.end ?? 0) : 0;
+    return json({ text, speech: Math.max(0, end - start) });
+  } catch (err) {
+    console.error(JSON.stringify({ level: "error", route: "recite", error: String(err).slice(0, 300) }));
+    return json({ error: "busy" }, 503);
+  }
+}

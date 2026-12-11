@@ -7,7 +7,7 @@ import { ENVIRONMENT, SITE_URL } from "../lib/site";
  * every page; only the site's helper addresses (API proxies and audio helpers, which answer data,
  * not pages) are kept out so crawls spend their time on the pages themselves.
  */
-const HELPERS = ["/v1/", "/qf/", "/qf-audio/", "/offline-audio/", "/audio-timing/", "/t"];
+const HELPERS = ["/v1/", "/qf/", "/qf-audio/", "/offline-audio/", "/audio-timing/", "/t", "/recite"];
 const BOTS = [
   "Googlebot",
   "Bingbot",

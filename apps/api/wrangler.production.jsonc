@@ -34,6 +34,7 @@
       "/audio-timing/*",
       "/offline-audio/*",
       "/t",
+      "/recite",
       // Pages made only in Arabic and English: other languages are sent to the English page.
       "/*/quran/page/*",
       "/*/quran/juz",
@@ -47,6 +48,8 @@
       "!/en/*",
     ],
   },
+  // Speech to text for «سمّع بصوتك» (src/recite.ts), within Workers AI's free daily allowance.
+  "ai": { "binding": "AI" },
   "vars": {
     "ENVIRONMENT": "production",
     "ALLOW_UNVERIFIED_LICENSES": "true",

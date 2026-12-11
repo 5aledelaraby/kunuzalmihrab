@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+import { MAX_BYTES, handleRecite } from "../src/recite";
+
+const wav = (n: number) => new Uint8Array(n).buffer;
+const post = (body: ArrayBuffer, headers: Record<string, string> = {}) =>
+  new Request("https://kunuzalmihrab.com/recite", {
+    method: "POST",
+    headers: { "content-type": "audio/wav", origin: "https://kunuzalmihrab.com", ...headers },
+    body,
+  });
+
+describe("recite (speech to text)", () => {
+  it("says unavailable without the AI binding", async () => {
+    expect((await handleRecite(post(wav(20_000)), {})).status).toBe(503);
+  });
+  it("refuses other sites, other formats and recordings too short or too long", async () => {
+    const env = { AI: { run: async () => ({ text: "x" }) } };
+    expect((await handleRecite(post(wav(20_000), { origin: "https://evil.example" }), env)).status).toBe(403);
+    expect((await handleRecite(post(wav(20_000), { "content-type": "audio/webm" }), env)).status).toBe(415);
+    expect((await handleRecite(post(wav(100)), env)).status).toBe(400);
+    expect((await handleRecite(post(wav(MAX_BYTES + 10)), env)).status).toBe(413);
+  });
+  it("returns the text and the length of the speech", async () => {
+    const seen: Record<string, unknown>[] = [];
+    const env = {
+      AI: {
+        run: async (_m: string, input: Record<string, unknown>) => {
+          seen.push(input);
+          return { text: " قل هو الله احد ", segments: [{ start: 0.4, end: 3.1 }] };
+        },
+      },
+    };
+    const res = await handleRecite(post(wav(20_000), { "cf-connecting-ip": "1.2.3.4" }), env);
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { text: string; speech: number };
+    expect(body.text).toBe("قل هو الله احد");
+    expect(body.speech).toBeCloseTo(2.7);
+    expect(seen[0]?.language).toBe("ar");
+  });
+  it("spaces calls from one address", async () => {
+    const env = { AI: { run: async () => ({ text: "x" }) } };
+    let last = 200;
+    for (let i = 0; i < 25; i++)
+      last = (await handleRecite(post(wav(20_000), { "cf-connecting-ip": "9.9.9.9" }), env, 1_000_000))
+        .status;
+    expect(last).toBe(429);
+  });
+});

@@ -7,6 +7,7 @@
  *   /audio-timing/…, /offline-audio/… → follow-along timing and offline audio (src/audio-proxy.ts)
  *   /qf/…                    → Quran Foundation Content API with our credentials (src/qf-proxy.ts)
  *   POST /t               → visit notifications to the owner's Telegram (src/notify.ts)
+ *   POST /recite          → speech to text for reciting from memory (src/recite.ts)
  * In production only these addresses reach this code (run_worker_first in wrangler.production.jsonc);
  * everything else is served as static files by Cloudflare directly.
  */
@@ -15,11 +16,12 @@ import { handleQf, handleQfAudio, isQfAudioRoute, isQfRoute, type QfEnv } from "
 import { handleAudioRoute, isAudioRoute } from "./audio-proxy";
 import api, { type Env } from "./index";
 import { handleNotify } from "./notify";
+import { handleRecite, type ReciteEnv } from "./recite";
 import { runWatch } from "./watch";
 
 export { NotifyHub } from "./notify-hub-do";
 
-interface SiteEnv extends Env, QfEnv {
+interface SiteEnv extends Env, QfEnv, ReciteEnv {
   ASSETS: Fetcher;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
@@ -88,6 +90,7 @@ export default {
         ? handleAudioRoute(request, env)
         : edgeCached(request, ctx, () => handleAudioRoute(request, env));
     if (url.pathname === "/t") return handleNotify(request, env, ctx);
+    if (url.pathname === "/recite") return handleRecite(request, env);
     if (isQfRoute(url.pathname)) return handleQf(request, env, ctx);
     const res = await env.ASSETS.fetch(request);
     if (res.status !== 404) return res;
