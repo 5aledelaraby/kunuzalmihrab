@@ -45,12 +45,9 @@ const names = surahs.map((s) => surahName(s, locale));
 >
   <section class="hero">
     <div class="container hero-card">
-      <div class="hero-art" aria-hidden="true">
-        <img src="/brand/hero.webp" srcset="/brand/hero-600.webp 600w, /brand/hero.webp 890w" sizes="(max-width: 56rem) 100vw, 56rem" alt="" width="890" height="392" fetchpriority="high" decoding="async" />
-      </div>
       <div class="hero-inner">
-      <span class="hero-mark"><Wordmark height={84} markOnly /></span>
-      <Wordmark height={64} textOnly title={t(locale, "brand.name")} />
+      <span class="hero-mark"><Wordmark height={60} markOnly /></span>
+      <Wordmark height={50} textOnly title={t(locale, "brand.name")} />
       <h1>{t(locale, "brand.tagline")}</h1>
       <p class="sub">{t(locale, "brand.descriptor")}</p>
       <div class="cta">
@@ -400,10 +397,10 @@ const names = surahs.map((s) => surahName(s, locale));
     flex-wrap: wrap;
     gap: var(--space-2);
   }
-  /* Homepage banner (owner's artwork, 2026-12-11): the mosque under an arch, then an emerald
-     panel with the logo and the name in gold. */
+  /* Homepage banner: light and calm (owner request 2026-12-11: no picture, lighter colours). It
+     follows the chosen colours (reading, light, dark) with a soft gold lattice. */
   .hero {
-    padding-block: var(--space-3) var(--space-5);
+    padding-block: var(--space-3) var(--space-2);
   }
   .hero-card {
     position: relative;
@@ -411,46 +408,21 @@ const names = surahs.map((s) => surahName(s, locale));
     border-radius: 1.6rem;
     overflow: hidden;
     padding: 0;
-    background: linear-gradient(180deg, #0f3d30 0%, #0b2f25 55%, #0a291f 100%);
-    box-shadow: 0 20px 50px rgb(10 41 31 / 0.25);
+    background:
+      radial-gradient(90% 70% at 50% 0%, color-mix(in srgb, #c9a24f 16%, transparent), transparent 70%),
+      linear-gradient(180deg, var(--color-surface), var(--color-bg));
+    border: 1px solid color-mix(in srgb, #c9a24f 35%, var(--color-border));
+    box-shadow: 0 10px 30px rgb(60 40 20 / 0.06);
     isolation: isolate;
-    --logo-ink: #e6c77d;
-    --logo-paper: #0b2f25;
   }
-  .hero-art {
-    position: relative;
-    aspect-ratio: 890 / 392;
-  }
-  .hero-art img {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-  }
-  .hero-art::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    block-size: 45%;
-    background: linear-gradient(180deg, transparent, #0f3d30);
-  }
-  /* A gold geometric border and soft star lattice on the emerald panel. */
   .hero-card::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23E6C77D' stroke-opacity='.1' stroke-width='1'%3E%3Crect x='25' y='25' width='30' height='30'/%3E%3Crect x='25' y='25' width='30' height='30' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23C9A24F' stroke-opacity='.14' stroke-width='1'%3E%3Crect x='25' y='25' width='30' height='30'/%3E%3Crect x='25' y='25' width='30' height='30' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");
     background-size: 80px 80px;
-  }
-  .hero-card::before {
-    content: "";
-    position: absolute;
-    inset: 8px;
-    z-index: 2;
-    border: 1px solid rgb(230 199 125 / 0.35);
-    border-radius: 1.2rem;
-    pointer-events: none;
+    mask-image: linear-gradient(180deg, #000, transparent 85%);
   }
   .hero-inner {
     position: relative;
@@ -459,20 +431,17 @@ const names = surahs.map((s) => surahName(s, locale));
     align-items: center;
     text-align: center;
     gap: var(--space-2);
-    padding: 0 var(--space-4) var(--space-5);
-    margin-block-start: -3.2rem;
-    color: #f6ecd5;
+    padding: var(--space-5) var(--space-4) var(--space-5);
+    color: var(--color-text);
   }
   .hero-mark {
     display: block;
-    filter: drop-shadow(0 6px 18px rgb(0 0 0 / 0.45));
     animation: rise 900ms var(--easing) both;
   }
   .hero-inner > :global(.wordmark) {
     animation: rise 900ms 120ms var(--easing) both;
-    max-inline-size: 80vw;
+    max-inline-size: 70vw;
     block-size: auto;
-    filter: drop-shadow(0 2px 8px rgb(0 0 0 / 0.35));
   }
   @keyframes rise {
     from {
@@ -487,22 +456,22 @@ const names = surahs.map((s) => surahName(s, locale));
     }
   }
   .hero h1 {
-    font-size: clamp(1.25rem, 4.4vw, 1.8rem);
-    font-weight: 600;
+    font-size: clamp(1.15rem, 4vw, 1.6rem);
+    font-weight: 700;
     line-height: 1.4;
     margin: 0;
-    color: #f6ecd5;
+    color: var(--color-text);
   }
   .hero .sub {
-    color: #cfc3a4;
-    font-size: var(--text-md);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
     margin: 0;
   }
   .cta {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--space-3);
+    gap: var(--space-2);
     margin-block-start: var(--space-3);
   }
   .popular {
@@ -531,32 +500,15 @@ const names = surahs.map((s) => surahName(s, locale));
       border-color var(--motion-fast),
       color var(--motion-fast);
   }
-  .hero :global(.btn-primary) {
-    background: linear-gradient(180deg, #e9cd86, #c9a24f);
-    border-color: #c9a24f;
-    color: #1d150a;
+  .hero :global(.btn-lg) {
+    min-block-size: 2.9rem;
+    padding-inline: 1.3rem;
+    font-size: var(--text-md);
   }
   .hero :global(.btn-glass) {
-    background: rgb(255 255 255 / 0.08);
-    border-color: rgb(230 199 125 / 0.45);
-    color: #f6ecd5;
-  }
-  .hero .popular-label {
-    color: #cfc3a4;
-  }
-  .hero .chip-link {
-    background: rgb(255 255 255 / 0.06);
-    border-color: rgb(230 199 125 / 0.3);
-    color: #f6ecd5;
-  }
-  .hero .chip-link:hover {
-    border-color: #e6c77d;
-    color: #e6c77d;
-  }
-  .hero .chip-strong {
-    background: #e6c77d;
-    border-color: #e6c77d;
-    color: #1d150a;
+    background: var(--color-bg);
+    border-color: color-mix(in srgb, #c9a24f 45%, var(--color-border));
+    color: var(--color-text);
   }
   .now-card .now-icon,
   .tile .tile-icon {

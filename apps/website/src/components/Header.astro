@@ -166,6 +166,20 @@ const links = [
     color: var(--color-text);
     border-color: color-mix(in srgb, var(--color-text) 16%, transparent);
   }
+  /* Phones: slimmer round buttons so the name keeps its room. */
+  @media (max-width: 30rem) {
+    .on-band {
+      inline-size: 2.4rem;
+      min-block-size: 2.4rem;
+      block-size: 2.4rem;
+      border-color: transparent;
+      background: color-mix(in srgb, var(--color-text) 5%, transparent);
+    }
+    .on-band :global(svg) {
+      inline-size: 1.15rem;
+      block-size: 1.15rem;
+    }
+  }
   /* On phones the bottom tab bar replaces this menu. */
   @media (max-width: 48rem) {
     .main-nav {
