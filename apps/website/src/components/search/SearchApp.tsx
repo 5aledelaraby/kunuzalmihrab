@@ -40,6 +40,67 @@ interface QfState {
   total: number;
   next: number | null;
 }
+/* Search by root: the index (public/data/roots.json, built by scripts/roots/build_roots.py from the
+   Quranic Arabic Corpus, GNU GPL, corpus.quran.com) is loaded only when the reader asks for it. */
+interface RootIndex {
+  ayahs: string[];
+  r: Record<string, number[]>;
+  f: Record<string, string>;
+}
+let rootIndex: Promise<RootIndex> | null = null;
+const loadRoots = () =>
+  (rootIndex ??= fetch("/data/roots.json")
+    .then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json() as Promise<RootIndex>;
+    })
+    .catch((e) => {
+      rootIndex = null;
+      throw e;
+    }));
+const arNorm = (w: string) =>
+  w
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه");
+/** The root of a word: the word itself when it is a root, else its form, with و/ف, ب/ل/ك and ال taken off. */
+function rootOf(idx: RootIndex, word: string): string | null {
+  const w = arNorm(word);
+  const roots = new Map(Object.keys(idx.r).map((r) => [arNorm(r), r]));
+  if (roots.has(w)) return roots.get(w)!;
+  const tries = [w];
+  for (const re of [/^[وف]/, /^لل/, /^[بلك]/, /^ال/]) {
+    const last = tries[tries.length - 1]!;
+    if (re.test(last) && last.length > 3) tries.push(last.replace(re, re.source === "^لل" ? "ال" : ""));
+  }
+  for (const t of tries) if (idx.f[t]) return idx.f[t]!;
+  return null;
+}
+const surahText = new Map<number, Promise<{ a: number; t: string }[]>>();
+const textOf = (s: number) => {
+  if (!surahText.has(s))
+    surahText.set(
+      s,
+      fetch(`/data/surah/${s}.json`).then((r) => r.json() as Promise<{ a: number; t: string }[]>),
+    );
+  return surahText.get(s)!;
+};
+interface RootState {
+  state: "idle" | "loading" | "done" | "none" | "error";
+  root: string;
+  keys: string[];
+  shown: { id: string; text: string }[];
+}
+const ROOT_EMPTY: RootState = { state: "idle", root: "", keys: [], shown: [] };
+const ROOT_PAGE = 20;
+
+const AR_PLURAL = new Intl.PluralRules("ar");
+const ayahCountAr = (n: number, fmt: Intl.NumberFormat) => {
+  const f = AR_PLURAL.select(n);
+  return `${fmt.format(n)} ${f === "two" ? "آيتان" : f === "few" ? "آيات" : "آية"}`;
+};
+
 const QF_EMPTY: QfState = { state: "idle", verses: [], nav: [], total: 0, next: null };
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", nbsp: " " };
@@ -76,6 +137,8 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
   const [recent, setRecent] = useState<string[]>([]);
   const [suggestions, setSuggestions] = useState<ReturnType<typeof SuggestResponse.parse>["data"]>([]);
   const [qf, setQf] = useState<QfState>(QF_EMPTY);
+  const [searched, setSearched] = useState("");
+  const [rt, setRt] = useState<RootState>(ROOT_EMPTY);
 
   // Typo-tolerant suggestions for surah and reciter names (debounced).
   useEffect(() => {
@@ -198,9 +261,38 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
     }
   }
 
+  async function showMore(keys: string[], from: number) {
+    const page = keys.slice(from, from + ROOT_PAGE);
+    const rows = await Promise.all(
+      page.map(async (id) => {
+        const [s, a] = id.split(":").map(Number) as [number, number];
+        const t = (await textOf(s)).find((x) => x.a === a)?.t ?? "";
+        return { id, text: t.trim() };
+      }),
+    );
+    setRt((o) => ({ ...o, state: "done", shown: [...o.shown, ...rows] }));
+  }
+
+  async function searchRoot(word: string) {
+    setRt({ ...ROOT_EMPTY, state: "loading" });
+    try {
+      const idx = await loadRoots();
+      const root = rootOf(idx, word);
+      if (!root) return setRt({ ...ROOT_EMPTY, state: "none" });
+      const keys = (idx.r[root] ?? []).map((n) => idx.ayahs[n]!).filter(Boolean);
+      setRt({ state: "loading", root, keys, shown: [] });
+      await showMore(keys, 0);
+    } catch (err) {
+      console.warn("[kunuz-al-mihrab] root search unavailable", err);
+      setRt({ ...ROOT_EMPTY, state: "error" });
+    }
+  }
+
   async function run(query: string, phrase: boolean) {
     const term = query.trim();
     if (!term) return;
+    setSearched(term);
+    setRt(ROOT_EMPTY);
     abort.current?.abort();
     const ctrl = new AbortController();
     abort.current = ctrl;
@@ -351,6 +443,63 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
           <p>{L("search.none")}</p>
         )}
       </div>
+      {/^[\u0621-\u0652\u0671]{2,15}$/u.test(searched) && (
+        <section className="root-results" aria-labelledby="root-h">
+          {rt.state === "idle" && (
+            <button type="button" className="btn" onClick={() => void searchRoot(searched)}>
+              {locale === "ar"
+                ? `كل الكلمات من جذر «${searched}»`
+                : `All words from the root of «${searched}»`}
+            </button>
+          )}
+          {rt.state === "loading" && !rt.root && <p className="muted">…</p>}
+          {rt.state === "none" && (
+            <p className="muted">
+              {locale === "ar" ? "لم نجد جذر هذه الكلمة." : "No root found for this word."}
+            </p>
+          )}
+          {rt.state === "error" && (
+            <p className="notice">
+              {locale === "ar" ? "تعذّر البحث بالجذر الآن." : "Root search is unavailable now."}
+            </p>
+          )}
+          {rt.root && (
+            <>
+              <h2 id="root-h">
+                {locale === "ar" ? "جذر" : "Root"} «{[...rt.root].join(" ")}» —{" "}
+                {locale === "ar" ? ayahCountAr(rt.keys.length, fmt) : `${fmt.format(rt.keys.length)} ayahs`}
+              </h2>
+              <ol className="results">
+                {rt.shown.map((v) => {
+                  const [s, a] = v.id.split(":").map(Number) as [number, number];
+                  return (
+                    <li key={v.id} className="card">
+                      <a href={ayahHref(s, a)} className="ref">
+                        {surahNames[s - 1]} · {fmt.format(s)}:{fmt.format(a)}
+                      </a>
+                      <p className="ayah-text" lang="ar" dir="rtl">
+                        {v.text}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ol>
+              {rt.shown.length < rt.keys.length && rt.state === "done" && (
+                <button type="button" className="btn" onClick={() => void showMore(rt.keys, rt.shown.length)}>
+                  {locale === "ar" ? "المزيد" : "More"}
+                </button>
+              )}
+              <p className="muted small">
+                {locale === "ar" ? "الجذور من " : "Roots from "}
+                <a href="https://corpus.quran.com" rel="noopener">
+                  Quranic Arabic Corpus
+                </a>{" "}
+                (GNU GPL)
+              </p>
+            </>
+          )}
+        </section>
+      )}
       <ol className="results">
         {hits.map((h) => {
           const [s, a] = h.id.split(":").map(Number) as [number, number];

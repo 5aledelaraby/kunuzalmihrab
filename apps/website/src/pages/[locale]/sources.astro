@@ -10,6 +10,20 @@ const locale = assertLocale(Astro.params.locale);
 const datasets = [
   { name: locale === "ar" ? "القرآن الكريم" : "Quran", sources: manifest.sources },
   { name: locale === "ar" ? "القرّاء والتلاوات" : "Reciters", sources: recitersManifest.sources },
+  {
+    name: locale === "ar" ? "البحث بجذر الكلمة" : "Search by root",
+    sources: [
+      {
+        id: "quranic-arabic-corpus-0.4",
+        title: "Quranic Arabic Corpus — morphology v0.4 (© 2011 Kais Dukes, GNU GPL)",
+        titleAr: "Quranic Arabic Corpus — الصرف، الإصدار 0.4 (© 2011 Kais Dukes، رخصة GNU GPL)",
+        url: "http://corpus.quran.com",
+        retrievedAt: "2026-12-11T15:30:00Z",
+        licenseStatus: "verified" as const,
+        licenseNote: "GNU GPL; the source is named and linked wherever roots are shown; the root index /data/roots.json is built from the unchanged file and keeps this notice.",
+      },
+    ],
+  },
 ];
 const date = (iso: string) => new Date(iso).toLocaleDateString(locale === "ar" ? "ar-EG" : "en-GB", { year: "numeric", month: "long", day: "numeric" });
 ---

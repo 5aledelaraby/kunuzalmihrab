@@ -507,6 +507,50 @@
       },
       "status": "unknown",
       "action": "Confirm the King Fahd Complex terms for displaying al-Muyassar, or obtain permission, in the final review."
+    },
+    {
+      "path": "data/sources/quranic-corpus-morphology-0.4.txt",
+      "sha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46",
+      "hashed": true,
+      "records": 128219,
+      "contains": [
+        "word-by-word morphology of the Quran (segments, part of speech, lemma, root), Buckwalter letters"
+      ],
+      "sourceIds": [
+        "quranic-arabic-corpus-0.4"
+      ],
+      "provider": "Quranic Arabic Corpus (morphology v0.4), (C) 2011 Kais Dukes — verbatim copy (via the cltk/arabic_morphology_quranic-corpus mirror)",
+      "providerVersion": "0.4",
+      "retrievedAt": "2026-12-11T15:30:00Z",
+      "licence": {
+        "document": "GNU General Public License + terms in the file's copyright block; http://corpus.quran.com/download",
+        "documentDate": "2011",
+        "readOn": "2026-12-11"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "Any website or application, if the Quranic Arabic Corpus is clearly named and linked (http://corpus.quran.com). Owner approved use on 2026-12-11."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "Verbatim copies may be kept and distributed with the copyright block."
+        },
+        "redistribute": {
+          "value": "conditional",
+          "note": "Verbatim only, with the copyright block; works derived from it (public/data/roots.json) reproduce the notice and stay under the GPL."
+        },
+        "modify": {
+          "value": "not_allowed",
+          "note": "The file itself must not be changed; the root index is built from it by scripts."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "Not addressed by the terms."
+        }
+      },
+      "status": "compliant",
+      "action": "Keep the file verbatim; name and link the Quranic Arabic Corpus wherever roots are shown."
     }
   ]
 }
