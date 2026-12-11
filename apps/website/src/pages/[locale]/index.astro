@@ -257,10 +257,11 @@ const names = surahs.map((s) => surahName(s, locale));
     const label = document.querySelector<HTMLElement>("[data-continue-label]");
     const last = read<{ key: string; url: string } | null>(KEYS.lastRead, null);
     if (!link || !label || !last) return;
-    link.href = last.url.replace(/^\/(ar|en)\//, `/${ar ? "ar" : "en"}/`);
+    // The last place read, in this page's language (pages made in fewer languages redirect).
+    link.href = last.url.replace(/^\/[a-z]{2}\//, `/${document.documentElement.lang || "ar"}/`);
     const [s, a] = last.key.split(":").map(Number);
     const name = s ? d.names[s - 1] : undefined;
-    const n = (v: number) => v.toLocaleString(ar ? "ar-EG" : "en");
+    const n = (v: number) => v.toLocaleString(ar ? "ar-EG" : document.documentElement.lang || "en");
     label.textContent = name && a ? `${d.surah} ${name} · ${d.ayah} ${n(a)}` : last.key;
   }
 
@@ -708,6 +709,11 @@ const names = surahs.map((s) => surahName(s, locale));
     display: grid;
     gap: var(--space-3);
     grid-template-columns: repeat(4, 1fr);
+  }
+  @media (min-width: 56rem) {
+    .tiles {
+      grid-template-columns: repeat(8, 1fr);
+    }
   }
   @media (max-width: 40rem) {
     .tiles {

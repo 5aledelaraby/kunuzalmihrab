@@ -12,23 +12,27 @@ interface Props {
 const { locale, path } = Astro.props;
 const pathLocales = localesFor(path);
 const current = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
+// The menu shows the main sections; the rest are under «المزيد».
 const links = [
   { href: `/${locale}/quran`, label: t(locale, "nav.quran") },
   { href: `/${locale}/reciters`, label: t(locale, "nav.reciters") },
   { href: `/${locale}/radio`, label: t(locale, "nav.radio") },
+  { href: `/${locale}/topics`, label: t(locale, "nav.topics") },
   { href: `/${locale}/khatma`, label: t(locale, "nav.khatma") },
   { href: `/${locale}/media`, label: t(locale, "nav.media") },
+  { href: `/${locale}/games`, label: t(locale, "nav.game") },
+  { href: `/${locale}/search`, label: t(locale, "nav.search") },
+];
+const moreLinks = [
   { href: `/${locale}/explore`, label: t(locale, "nav.explore") },
-  { href: `/${locale}/topics`, label: t(locale, "nav.topics") },
   { href: `/${locale}/hadith`, label: t(locale, "nav.hadith") },
   { href: `/${locale}/adhkar`, label: t(locale, "nav.adhkar") },
   { href: `/${locale}/duas`, label: t(locale, "nav.duas") },
-  { href: `/${locale}/games`, label: t(locale, "nav.game") },
   { href: `/${locale}/bookmarks`, label: t(locale, "nav.bookmarks") },
-  { href: `/${locale}/search`, label: t(locale, "nav.search") },
   { href: `/${locale}/library`, label: t(locale, "nav.library") },
   { href: `/${locale}/encyclopedia`, label: t(locale, "nav.encyclopedia") },
 ];
+const isHere = (href: string) => current === href || current.startsWith(`${href}/`);
 ---
 
 <header class="site-header">
@@ -65,7 +69,9 @@ const links = [
         </div>
       </details>
       <button class="btn btn-icon on-band theme-cycle" type="button" data-cycle-theme aria-label={t(locale, "theme.title")} title={t(locale, "theme.title")}>
-        <Icon name="moon" />
+        <span class="tc tc-sepia"><Icon name="book2" /></span>
+        <span class="tc tc-light"><Icon name="sun" /></span>
+        <span class="tc tc-dark"><Icon name="moon" /></span>
       </button>
       <button class="btn btn-icon on-band" type="button" data-open-site-settings aria-label={t(locale, "reader.settings")} title={t(locale, "reader.settings")}>
         <Icon name="gear" />
@@ -77,13 +83,29 @@ const links = [
       {
         links.map((l) => (
           <li>
-            <a href={l.href} aria-current={current === l.href || current.startsWith(`${l.href}/`) ? "page" : undefined}>
+            <a href={l.href} aria-current={isHere(l.href) ? "page" : undefined}>
               {l.label}
             </a>
           </li>
         ))
       }
     </ul>
+    <details class="qc-panel nav-more" data-no-close>
+      <summary aria-current={moreLinks.some((l) => isHere(l.href)) ? "page" : undefined}>
+        {t(locale, "nav.more")} <span aria-hidden="true">▾</span>
+      </summary>
+      <ul class="qc-pop nav-more-list">
+        {
+          moreLinks.map((l) => (
+            <li>
+              <a href={l.href} aria-current={isHere(l.href) ? "page" : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
   </nav>
 </header>
 
@@ -166,6 +188,16 @@ const links = [
     color: var(--color-text);
     border-color: color-mix(in srgb, var(--color-text) 16%, transparent);
   }
+  /* The colour button shows the colours in use: reading (page), light (sun) or dark (moon). */
+  .tc {
+    display: none;
+    line-height: 0;
+  }
+  :global(html:not([data-theme])) .tc-sepia,
+  :global(html[data-theme="light"]) .tc-light,
+  :global(html[data-theme="dark"]) .tc-dark {
+    display: inline-block;
+  }
   /* Phones: slimmer round buttons so the name keeps its room. */
   @media (max-width: 30rem) {
     .on-band {
@@ -185,6 +217,62 @@ const links = [
     .main-nav {
       display: none;
     }
+  }
+  .main-nav {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+  .main-nav > ul {
+    min-inline-size: 0;
+    flex: 0 1 auto;
+  }
+  .nav-more {
+    position: relative;
+    flex: none;
+  }
+  .nav-more > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-block-size: var(--touch);
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    list-style: none;
+    cursor: pointer;
+  }
+  .nav-more > summary::-webkit-details-marker {
+    display: none;
+  }
+  .nav-more > summary:hover,
+  .nav-more[open] > summary,
+  .nav-more > summary[aria-current="page"] {
+    color: var(--color-text);
+    background: color-mix(in srgb, var(--color-text) 7%, transparent);
+  }
+  .main-nav .nav-more-list {
+    position: absolute;
+    z-index: 60;
+    inset-block-start: calc(100% + 4px);
+    inset-inline-end: 0;
+    display: grid;
+    gap: 2px;
+    min-inline-size: 13rem;
+    margin: 0;
+    padding: var(--space-2);
+    overflow: visible;
+    list-style: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+    box-shadow: 0 16px 40px rgb(30 20 10 / 0.15);
+  }
+  .main-nav .nav-more-list a {
+    display: flex;
+    inline-size: 100%;
   }
   .main-nav ul {
     display: flex;

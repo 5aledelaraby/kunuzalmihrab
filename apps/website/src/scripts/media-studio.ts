@@ -446,26 +446,50 @@ async function init(D: Data) {
     return `${base.replace(/^https:\/\/kunuzalmihrab\.com/, "")}${String(surahNo()).padStart(3, "0")}.mp3`;
   };
 
+  /**
+   * Called at the very start of a tap (before anything is awaited): iPhone lets a page start sound
+   * only from a tap, so the audio element and the audio context are created and started here, and
+   * played for real once the ayahs and timings are ready.
+   */
+  function unlock(record: boolean) {
+    stop();
+    const a = new Audio();
+    a.crossOrigin = "anonymous";
+    a.preload = "auto";
+    const url = audioUrl();
+    if (url) {
+      a.src = url;
+      // Paused again at once, unless the real playback has started meanwhile.
+      void a
+        .play()
+        .then(() => {
+          if (a.dataset.live !== "1") a.pause();
+        })
+        .catch(() => undefined);
+    }
+    audio = a;
+    if (record) {
+      audioCtx = new AudioContext();
+      void audioCtx.resume().catch(() => undefined);
+    }
+  }
+
   /** Plays the chosen ayahs; with record=true also records them. Resolves with the video, if any. */
   async function play(record: boolean): Promise<Blob | null> {
     await ready;
     const url = audioUrl();
-    if (!url || !timing.length || !ayahs.length) {
+    if (!url || !timing.length || !ayahs.length || !audio) {
       status.textContent = D.t.failed ?? "";
       return null;
     }
-    stop();
     const id = ++run;
     const start = timing[0]!.start / 1000;
     const end = timing[timing.length - 1]!.end / 1000;
-    audio = new Audio();
-    audio.crossOrigin = "anonymous";
-    audio.preload = "auto";
-    audio.src = url;
+    if (!audio.src.endsWith(url.replace(/^\//, ""))) audio.src = url;
     let recorder: MediaRecorder | null = null;
     const parts: Blob[] = [];
     if (record) {
-      audioCtx = new AudioContext();
+      audioCtx ??= new AudioContext();
       const src = audioCtx.createMediaElementSource(audio);
       const dest = audioCtx.createMediaStreamDestination();
       src.connect(dest);
@@ -484,12 +508,15 @@ async function init(D: Data) {
       });
       recorder.ondataavailable = (e) => e.data.size && parts.push(e.data);
     }
-    await new Promise<void>((ok, fail) => {
-      audio!.addEventListener("loadedmetadata", () => ok(), { once: true });
-      audio!.addEventListener("error", () => fail(new Error("audio")), { once: true });
-    });
+    if (audio.readyState < 1)
+      await new Promise<void>((ok, fail) => {
+        audio!.addEventListener("loadedmetadata", () => ok(), { once: true });
+        audio!.addEventListener("error", () => fail(new Error("audio")), { once: true });
+      });
+    audio.pause();
     audio.currentTime = start;
     await new Promise((ok) => audio!.addEventListener("seeked", ok, { once: true }));
+    audio.dataset.live = "1";
     await audioCtx?.resume();
     recorder?.start(1000);
     await audio.play();
@@ -537,6 +564,7 @@ async function init(D: Data) {
       idle();
       return;
     }
+    unlock(false);
     previewBtn.textContent = `■ ${D.t.stop}`;
     await play(false).catch(() => (status.textContent = D.t.failed ?? ""));
     previewBtn.textContent = previewLabel;
@@ -552,6 +580,7 @@ async function init(D: Data) {
   }
   const name = () => `kunuzalmihrab-${surahNo()}-${sel.from.value}-${sel.to.value}`;
   videoBtn.onclick = async () => {
+    unlock(true);
     videoBtn.disabled = true;
     previewBtn.disabled = true;
     $<HTMLElement>("[data-result]").hidden = true;

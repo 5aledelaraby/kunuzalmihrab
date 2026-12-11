@@ -22,10 +22,11 @@ const assets = [
 ].filter((p) => existsSync(join(dist, p)) && statSync(join(dist, p)).isFile());
 
 const TOOLS = [
-  "prayer-times",
   "adhkar",
   "hadith",
-  "qibla",
+  "khatma",
+  "topics",
+  "duas",
   "search",
   "reciters",
   "library",

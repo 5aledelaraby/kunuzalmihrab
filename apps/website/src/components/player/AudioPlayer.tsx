@@ -112,6 +112,10 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
   }, [muted]);
   /** The full "now playing" view (title tap): surah, reciter, the ayah being recited and big controls. */
   const [full, setFull] = useState(false);
+  const npClose = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (full) npClose.current?.focus();
+  }, [full]);
   useEffect(() => {
     if (!full) return;
     if (!(history.state as { kunuzPanel?: boolean } | null)?.kunuzPanel)
@@ -899,6 +903,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
           <div className="np" role="dialog" aria-modal="true" aria-label={L("player.nowPlaying")}>
             <div className="np-head">
               <button
+                ref={npClose}
                 type="button"
                 className="pbtn"
                 aria-label={L("player.collapse")}
