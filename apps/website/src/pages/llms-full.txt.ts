@@ -1,0 +1,83 @@
+import { t } from "@mihrab/i18n";
+import type { APIRoute } from "astro";
+import { juzIndex, surahs } from "../lib/data";
+import { SITE_URL, policy } from "../lib/site";
+import { TOPICS, TOPIC_CATEGORIES, TOPIC_CATEGORY } from "../lib/topics";
+import { MORE_TOPICS } from "../lib/topics-more";
+
+/**
+ * /llms-full.txt: the full map of the site for AI assistants (llmstxt.org): every surah with its
+ * page in Arabic and English, every juz, every topic, and how ayah addresses are built.
+ */
+export const GET: APIRoute = () => {
+  const site = SITE_URL.replace(/\/$/, "");
+  const place = (p: string) => (p === "makkah" ? "Makki / مكية" : "Madani / مدنية");
+  const topics = [
+    ...TOPICS.map((x) => ({ slug: x.slug, ar: x.ar, en: x.en })),
+    ...MORE_TOPICS.map((x) => ({ slug: x.slug, ar: x.ar, en: "" })),
+  ];
+  const lines = [
+    `# ${t("ar", "brand.name")} — ${t("en", "brand.name")} (full map)`,
+    "",
+    `> ${t("en", "brand.description")} ${t("ar", "brand.description")}`,
+    "",
+    `Short map: ${site}/llms.txt. Sitemap: ${site}/sitemap-index.xml.`,
+    "",
+    "## Addresses",
+    "",
+    `- Surah: ${site}/ar/quran/{surah} (Arabic), ${site}/en/quran/{surah} (English); 17 more languages use their code (/fr, /tr, /ur, /id, /bn, /fa, /ms, /ru, /zh, /es, /pt, /it, /nl, /sq, /th, /sw, /vi).`,
+    ...(policy.quranText
+      ? [
+          `- Ayah: ${site}/ar/quran/{surah}/{ayah} (its own page, with tafsir and listening), e.g. ${site}/ar/quran/2/255; short links ${site}/2:255 work too.`,
+          `- Mushaf page: ${site}/ar/quran/page/{1-604}; juz: ${site}/ar/quran/juz/{1-30}; hizb: ${site}/ar/quran/hizb/{1-60}.`,
+        ]
+      : []),
+    `- Search: ${site}/ar/search?q={words} (Arabic with or without diacritics, or a translation in the page language).`,
+    "",
+    "## Surahs — السور",
+    "",
+    ...surahs.map(
+      (s) =>
+        `- [${s.number}. سورة ${s.nameArabic} — Surah ${s.nameSimple}](${site}/ar/quran/${s.number}) · ${place(s.revelationPlace)} · ${s.versesCount} ayahs · [English](${site}/en/quran/${s.number})`,
+    ),
+    "",
+    ...(policy.quranText
+      ? [
+          "## Juz — الأجزاء",
+          "",
+          ...juzIndex.map(
+            (j) =>
+              `- [الجزء ${j.number} — Juz ${j.number}](${site}/ar/quran/juz/${j.number}) · ${j.start.surah}:${j.start.ayah} – ${j.end.surah}:${j.end.ayah}`,
+          ),
+          "",
+          "## Topics — مواضيع القرآن",
+          "",
+          ...TOPIC_CATEGORIES.flatMap((c) => {
+            const list = topics.filter(
+              (x) => (TOPIC_CATEGORY[x.slug] ?? MORE_TOPICS.find((m) => m.slug === x.slug)?.cat) === c.id,
+            );
+            return list.length
+              ? [
+                  `### ${c.ar} — ${c.en}`,
+                  "",
+                  ...list.map((x) => `- [${x.ar}${x.en ? ` — ${x.en}` : ""}](${site}/ar/topics/${x.slug})`),
+                  "",
+                ]
+              : [];
+          }),
+        ]
+      : []),
+    "## Other sections",
+    "",
+    `- [القرّاء — Reciters](${site}/ar/reciters) · [إذاعة القرآن — Quran radio](${site}/ar/radio) · [ختمة — Khatma planner](${site}/ar/khatma)`,
+    `- [فهرس السور — Surah index](${site}/ar/quran/fahras) · [آيات السجدة — Sajdah ayahs](${site}/ar/quran/sajdah)`,
+    `- [الأحاديث — Hadith](${site}/ar/hadith) · [الأذكار — Adhkar](${site}/ar/adhkar) · [الأدعية — Duas](${site}/ar/duas) · [الموسوعة — Encyclopedia](${site}/ar/encyclopedia)`,
+    `- [صانع فيديو الآيات — Ayah video maker](${site}/ar/media) · [ألعاب قرآنية — Quran games](${site}/ar/games)`,
+    "",
+    "## Sources",
+    "",
+    "- Quran text, tafsir, translations, recitations, qira'at and search: Quran Foundation (quran.foundation) and the sources named on each page.",
+    "",
+  ];
+  return new Response(lines.join("\n"), { headers: { "content-type": "text/markdown; charset=utf-8" } });
+};

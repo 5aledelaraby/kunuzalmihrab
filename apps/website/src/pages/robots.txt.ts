@@ -2,11 +2,50 @@ import { robotsTxt } from "@mihrab/seo";
 import type { APIRoute } from "astro";
 import { ENVIRONMENT, SITE_URL } from "../lib/site";
 
-/** Indexing is allowed only for production builds. */
-export const GET: APIRoute = () =>
-  new Response(
-    robotsTxt(SITE_URL, { allowIndexing: ENVIRONMENT === "production", sitemap: "/sitemap-index.xml" }),
-    {
-      headers: { "content-type": "text/plain; charset=utf-8" },
-    },
-  );
+/*
+ * Indexing is allowed only for production builds. Search engines and AI assistants are welcome on
+ * every page; only the site's helper addresses (API proxies and audio helpers, which answer data,
+ * not pages) are kept out so crawls spend their time on the pages themselves.
+ */
+const HELPERS = ["/v1/", "/qf/", "/qf-audio/", "/offline-audio/", "/audio-timing/", "/t"];
+const BOTS = [
+  "Googlebot",
+  "Bingbot",
+  "Applebot",
+  "DuckDuckBot",
+  "YandexBot",
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "PerplexityBot",
+  "Perplexity-User",
+  "Google-Extended",
+  "Applebot-Extended",
+  "Meta-ExternalAgent",
+  "CCBot",
+];
+
+export const GET: APIRoute = () => {
+  const site = SITE_URL.replace(/\/$/, "");
+  const body =
+    ENVIRONMENT === "production"
+      ? [
+          "# كنوز المحراب — Kunuz Al Mihrab: the Holy Quran with tafsir, recitations and topics.",
+          "# Search engines and AI assistants are welcome. A map of the site for AI assistants:",
+          `# ${site}/llms.txt (short) and ${site}/llms-full.txt (every surah, juz and topic).`,
+          "",
+          ...[...BOTS, "*"].flatMap((bot) => [
+            `User-agent: ${bot}`,
+            "Allow: /",
+            ...HELPERS.map((p) => `Disallow: ${p}`),
+            "",
+          ]),
+          `Sitemap: ${site}/sitemap-index.xml`,
+          "",
+        ].join("\n")
+      : robotsTxt(SITE_URL, { allowIndexing: false, sitemap: "/sitemap-index.xml" });
+  return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });
+};

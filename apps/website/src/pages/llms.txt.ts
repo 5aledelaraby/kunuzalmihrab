@@ -39,6 +39,7 @@ export const GET: APIRoute = () => {
     "",
     "## Optional",
     "",
+    `- [Full map: every surah, juz and topic](${site}/llms-full.txt)`,
     `- [Sitemap](${site}/sitemap-index.xml)`,
     `- [Contact](${site}/ar/contact)`,
     "",
