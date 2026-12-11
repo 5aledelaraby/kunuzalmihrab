@@ -1,18 +1,19 @@
 ---
 /**
- * Memorizing the Quran (الحفظ والتسميع): a full section with four parts.
- *  - احفظ: listen and repeat — each ayah and the whole range repeated as many times as chosen, a
- *    pause after each ayah to repeat it yourself, speed, and the text shown, hinted or hidden.
- *  - سمّع: test yourself — words hidden until you reveal them, then mark each ayah right or wrong;
- *    or type the ayah and see which words were right.
- *  - راجع: the ayahs due for review today (spaced repetition: each right answer spaces the next
- *    review further, a mistake brings it back the next day).
- *  - خطتي: a daily plan (a surah or juz, so many new ayahs a day), progress, and a backup file.
- * Everything is kept on the visitor's device (scripts/hifz.ts); nothing is sent anywhere.
+ * Memorizing the Quran (الحفظ والتسميع) — for students, teachers and Quran schools.
+ *  احفظ  listen and repeat: each ayah or the passage repeated, ayahs linked one by one (الربط),
+ *        a pause to repeat aloud, speed, the text shown, hinted or hidden; by ayahs or a mushaf page.
+ *  سمّع  test yourself: recite aloud and see each word right, wrong or missing (speech to text,
+ *        apps/api/src/recite.ts), reveal the hidden words yourself, or type the ayah; the ayah's
+ *        tajweed rules with the reciter's pronunciation of each word to compare with.
+ *  راجع  spaced repetition of what was memorized.
+ *  خطتي  a daily portion (ayahs or pages) from a juz or surah, progress, a printable report, backup.
+ *  المعلّم assignment links, students sharing one device, checking a student's recording.
+ * Progress stays on the device (scripts/hifz.ts); recordings are sent only to be turned into text.
  */
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
-import { juzIndex, surahs } from "../../lib/data";
+import { ayahs, juzIndex, surahs } from "../../lib/data";
 import { surahName } from "../../lib/names";
 import { assertLocale, localePaths } from "../../lib/site";
 
@@ -20,21 +21,35 @@ export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
 const L = (a: string, e: string) => (ar ? a : e);
+const n = (x: number) => (ar ? x.toLocaleString("ar-EG") : String(x));
 
 const T = {
   title: L("حفظ القرآن الكريم وتسميعه", "Memorize the Quran"),
   intro: L(
-    "احفظ بالاستماع والتكرار، ثم سمّع لنفسك، وراجع ما حفظته في موعده، وتابع خطتك اليومية. كل تقدّمك محفوظ على جهازك.",
-    "Memorize by listening and repeating, test yourself, review what you memorized on time, and follow a daily plan. Your progress stays on your device.",
+    "احفظ بالاستماع والتكرار، وسمّع بصوتك ليظهر لك الصحيح والخطأ، وراجع ما حفظته في موعده، وتابع خطتك اليومية. للطلاب والمعلّمين والمعاهد.",
+    "Memorize by listening and repeating, recite aloud to see what was right and wrong, review on time, and follow a daily plan. For students, teachers and Quran schools.",
   ),
+  me: L("أنا", "Me"),
+  student: L("الطالب", "Student"),
+  addStudent: L("طالب جديد", "New student"),
+  studentName: L("اسم الطالب", "Student's name"),
   tabLearn: L("احفظ", "Memorize"),
   tabTest: L("سمّع", "Recite"),
   tabReview: L("راجع", "Review"),
   tabPlan: L("خطتي", "My plan"),
+  tabTeacher: L("للمعلّم", "Teachers"),
+  byAyahs: L("آيات من سورة", "Ayahs of a surah"),
+  byPage: L("صفحة من المصحف", "A mushaf page"),
   surah: L("السورة", "Surah"),
   from: L("من الآية", "From ayah"),
   to: L("إلى الآية", "To ayah"),
+  page: L("الصفحة", "Page"),
   reciter: L("القارئ", "Reciter"),
+  portion: L("وِرد اليوم", "Today's portion"),
+  cancel: L("إلغاء", "Cancel"),
+  method: L("طريقة التكرار", "How to repeat"),
+  methodSingle: L("آية آية", "Ayah by ayah"),
+  methodChain: L("ربط تراكمي", "Linking (cumulative)"),
   repeatAyah: L("تكرار كل آية", "Repeat each ayah"),
   repeatRange: L("تكرار المقطع كله", "Repeat the whole passage"),
   gap: L("وقت لترديدك بعد كل آية", "Time to repeat after each ayah"),
@@ -50,42 +65,143 @@ const T = {
   pause: L("إيقاف مؤقت", "Pause"),
   prev: L("الآية السابقة", "Previous ayah"),
   next: L("الآية التالية", "Next ayah"),
-  infinite: "∞",
+  keys: L("على الكمبيوتر: المسافة للتشغيل والإيقاف، والأسهم للتنقل.", "On a computer: Space plays and pauses, the arrows move between ayahs."),
   testNow: L("سمّع هذا المقطع الآن", "Recite this passage now"),
-  modeSelf: L("أقرأ وأقيّم نفسي", "I recite and check myself"),
+  learnHelp: L(
+    "استمع وكرّر حتى تحفظ. ابدأ بالنص ظاهرًا، ثم «أول كلمة فقط»، ثم «مخفي». «الربط التراكمي» يقرأ الآية الجديدة ثم يربطها بما قبلها.",
+    "Listen and repeat until you know it. Start with the text shown, then «first word only», then «hidden». «Linking» reads each new ayah, then joins it to the ones before.",
+  ),
+  testHelp: L(
+    "سمّع من حفظك. «بصوتي»: اضغط الميكروفون واقرأ الآية ثم «انتهيت»، فتظهر الكلمات الصحيحة بالأخضر والخطأ بالأحمر والناقصة بالبرتقالي.",
+    "Recite from memory. «My voice»: press the microphone, recite the ayah, then «Done»: right words turn green, wrong ones red, missing ones orange.",
+  ),
+  modeVoice: L("بصوتي 🎤", "My voice 🎤"),
+  modeSelf: L("أكشف بنفسي", "I reveal it myself"),
   modeType: L("أكتب الآية", "I type the ayah"),
+  grainAyah: L("آية آية", "Ayah by ayah"),
+  grainAll: L("المقطع كله مرة واحدة", "The whole passage at once"),
   hintFirst: L("أظهر أول كلمة من كل آية", "Show the first word of each ayah"),
+  showTajweed: L("اعرض أحكام التجويد في كل آية", "Show the tajweed rules of each ayah"),
+  startTest: L("ابدأ التسميع", "Start reciting"),
+  micStart: L("ابدأ التلاوة", "Start reciting"),
+  micStop: L("انتهيت", "Done"),
+  listening: L("جارٍ الاستماع لتلاوتك وتصحيحها…", "Listening to your recitation and checking it…"),
+  heard: L("سمعنا", "We heard"),
+  mine: L("تسجيلي", "My recording"),
+  sheikh: L("الشيخ", "The reciter"),
+  retry: L("أعد المحاولة", "Try again"),
   revealWord: L("اكشف كلمة", "Reveal a word"),
   revealAyah: L("اكشف الآية", "Reveal the ayah"),
-  listen: L("استمع", "Listen"),
+  listen: L("استمع للشيخ", "Listen to the reciter"),
   right: L("حفظتها", "I got it"),
   wrong: L("أخطأت", "I made a mistake"),
+  suggested: L("مقترح", "suggested"),
   check: L("تحقّق", "Check"),
   typeHere: L("اكتب الآية من حفظك هنا…", "Type the ayah from memory here…"),
-  startTest: L("ابدأ التسميع", "Start reciting"),
+  tajweedTitle: L("أحكام التجويد في هذه الآية", "Tajweed rules in this ayah"),
+  tajweedHelp: L("اضغط أي كلمة لتسمع نطق الشيخ لها، وقارن بتلاوتك.", "Tap a word to hear how the reciter says it, and compare."),
   retryWrong: L("كرّر حفظ ما أخطأت فيه", "Practise the ones I missed"),
   again: L("سمّع مرة أخرى", "Recite again"),
-  dueNone: L("لا توجد آيات مستحقة للمراجعة اليوم.", "Nothing is due for review today."),
+  sendReport: L("أرسل النتيجة لمعلّمك", "Send the result to your teacher"),
+  shareRecordings: L("أرسل تسجيلاتي", "Send my recordings"),
+  copied: L("تم النسخ", "Copied"),
+  reviewHelp: L(
+    "كل يوم سمّع الآيات المستحقة. كل إجابة صحيحة تباعد موعد المراجعة التالية، والخطأ يعيدها غدًا.",
+    "Each day, recite what is due. Every right answer spaces the next review further; a mistake brings it back tomorrow.",
+  ),
   startReview: L("ابدأ مراجعة اليوم", "Start today's review"),
+  dueNone: L("لا توجد آيات مستحقة للمراجعة اليوم.", "Nothing is due for review today."),
+  recent: L("آخر التسميعات", "Recent recitations"),
+  planHelp: L("اختر ما تريد حفظه وكم كل يوم، ويظهر لك وِرد اليوم.", "Choose what to memorize and how much a day; today's portion appears below."),
   target: L("ماذا تريد أن تحفظ؟", "What do you want to memorize?"),
-  perDay: L("آيات جديدة كل يوم", "New ayahs a day"),
+  unit: L("الوِرد اليومي", "Daily portion"),
+  unitAyah: L("بالآيات", "In ayahs"),
+  unitPage: L("بالصفحات (أوجه)", "In pages"),
+  amount: L("المقدار كل يوم", "How much a day"),
   order: L("ترتيب الحفظ", "Order"),
   orderStart: L("من أول المقطع", "From the start"),
-  orderEnd: L("من آخر المقطع (كترتيب الكتّاب في جزء عمّ)", "From the end (as children learn Juz Amma)"),
+  orderEnd: L("من آخره (كترتيب الكتّاب في جزء عمّ)", "From the end (as children learn Juz Amma)"),
   today: L("وِرد اليوم الجديد", "Today's new portion"),
   startToday: L("ابدأ حفظ وِرد اليوم", "Start today's portion"),
-  done: L("أتممت حفظ هذا المقطع، بارك الله فيك! انتقل للمراجعة.", "You have memorized all of it — may Allah bless you! Keep reviewing."),
-  progress: L("تقدّمك", "Your progress"),
+  done: L("أتممت حفظ هذا المقطع، بارك الله فيك! واصل المراجعة.", "You have memorized all of it — may Allah bless you! Keep reviewing."),
+  progress: L("التقدّم", "Progress"),
+  print: L("اطبع تقرير الطالب", "Print the student's report"),
   backup: L("نسخة احتياطية", "Backup"),
-  save: L("حفظ تقدّمي في ملف", "Save my progress to a file"),
+  save: L("حفظ التقدّم في ملف", "Save progress to a file"),
   load: L("استرجاع من ملف", "Restore from a file"),
-  reset: L("مسح كل التقدّم", "Erase all progress"),
+  reset: L("مسح تقدّم هذا الطالب", "Erase this student's progress"),
   resetConfirm: L("اضغط مرة أخرى للتأكيد", "Press again to confirm"),
-  local: L("تقدّمك محفوظ على هذا الجهاز فقط. احفظه في ملف لتنقله إلى جهاز آخر.", "Your progress is kept on this device only. Save it to a file to move it to another device."),
+  local: L("التقدّم محفوظ على هذا الجهاز فقط. احفظه في ملف لتنقله إلى جهاز آخر.", "Progress is kept on this device only. Save it to a file to move it."),
+  teacherIntro: L(
+    "أدوات للمعلّم والحلقة: أرسل لطلابك رابط واجب يفتح الصفحة على المقطع المطلوب، ويسمّع الطالب بصوته ويرسل لك النتيجة وتسجيله. وعلى جهاز الحلقة الواحد اجعل لكل طالب ملفًا خاصًا.",
+    "Tools for teachers and circles: send students an assignment link that opens the page on the passage, they recite aloud and send you the result and their recording. On a circle's shared device, give each student their own file.",
+  ),
+  assignTitle: L("أنشئ واجبًا", "Create an assignment"),
+  assignHelp: L("حدّد المقطع من الأعلى، ثم اختر المطلوب واكتب ملاحظتك.", "Choose the passage above, then the task and a note."),
+  teacherName: L("اسم المعلّم (اختياري)", "Teacher's name (optional)"),
+  task: L("المطلوب", "Task"),
+  taskLearn: L("حفظ بالاستماع والتكرار", "Memorize by listening"),
+  taskVoice: L("تسميع بالصوت", "Recite aloud"),
+  taskType: L("تسميع بالكتابة", "Recite by typing"),
+  note: L("ملاحظة للطلاب (اختياري)", "Note for students (optional)"),
+  makeLink: L("أنشئ رابط الواجب", "Create the assignment link"),
+  copyLink: L("نسخ الرابط", "Copy link"),
+  shareLink: L("مشاركة", "Share"),
+  studentsTitle: L("الطلاب على هذا الجهاز", "Students on this device"),
+  removeStudent: L("حذف الطالب المحدد", "Remove the selected student"),
+  checkTitle: L("صحّح تسجيل طالب", "Check a student's recording"),
+  checkHelp: L(
+    "حدّد المقطع من الأعلى، ثم اختر ملف التسجيل الذي أرسله الطالب (رسالة صوتية مثلًا).",
+    "Choose the passage above, then the recording the student sent (a voice message, for example).",
+  ),
+  chooseFile: L("اختر ملف التسجيل", "Choose the recording"),
+  assignment: L("واجب من المعلّم", "Assignment from your teacher"),
+  startAssignment: L("ابدأ الواجب", "Start the assignment"),
+  guideTitle: L("كيف تستخدم صفحة الحفظ؟ (اضغط للشرح)", "How to use this page (tap to read)"),
+  noteTajweed: L(
+    "عن التجويد: التصحيح الآلي هنا يكشف أخطاء الحفظ (كلمة ناقصة أو مختلفة). أما أحكام التجويد فلا يوجد حتى الآن برنامج يحكم عليها بدقة يُعتمد عليها، لذلك تعرض لك الصفحة أحكام كل آية وتُسمعك نطق الشيخ لكل كلمة لتقارن بتلاوتك، ويبقى الحكم على التجويد للمعلّم.",
+    "About tajweed: the automatic check finds memorization mistakes (a missing or different word). No program can yet judge tajweed reliably, so the page shows each ayah's tajweed rules and plays the reciter's pronunciation of each word for you to compare; judging tajweed stays with a teacher.",
+  ),
+  micNote: L(
+    "يُرسل تسجيلك إلى Cloudflare لتحويله إلى نص فقط، ولا يُحفظ.",
+    "Your recording is sent to Cloudflare only to turn it into text; it is not kept.",
+  ),
+  notePrivacy: L(
+    "الخصوصية: تسجيل صوتك يُرسل إلى خدمة Cloudflare لتحويله إلى نص فقط ولا يُحفظ، وتقدّمك محفوظ على جهازك.",
+    "Privacy: your recording is sent to Cloudflare only to turn it into text and is not kept; your progress stays on your device.",
+  ),
 };
+const steps: [string, string][] = [
+  [L("اختر المقطع", "Choose the passage"), L("آيات من سورة أو صفحة من المصحف، واختر القارئ.", "Ayahs of a surah or a mushaf page, and a reciter.")],
+  [L("احفظ", "Memorize"), L("استمع وكرّر: حدّد عدد تكرار كل آية، ووقتًا لترديدك بعد الشيخ، ثم اختبر نفسك بإخفاء النص تدريجيًا.", "Listen and repeat: set how often each ayah repeats and a pause to repeat after the reciter, then hide the text bit by bit.")],
+  [L("سمّع", "Recite"), L("بصوتك: اضغط الميكروفون واقرأ ثم «انتهيت». أو اكشف الكلمات بنفسك، أو اكتب الآية.", "Aloud: press the microphone, recite, then «Done». Or reveal the words yourself, or type the ayah.")],
+  [L("راجع كل يوم", "Review every day"), L("افتح «راجع» وسمّع ما استحق مراجعته، حتى يثبت الحفظ.", "Open «Review» and recite what is due, so it stays.")],
+  [L("خطتي", "My plan"), L("اختر جزءًا أو سورة ومقدارًا يوميًا (آيات أو صفحات)، ويظهر لك وِرد كل يوم.", "Pick a juz or surah and a daily amount (ayahs or pages); each day's portion appears.")],
+];
+const teacherSteps: string[] = [
+  L("من «للمعلّم» أنشئ رابط واجب وأرسله لطلابك في مجموعة الحلقة.", "In «Teachers», create an assignment link and send it to your class group."),
+  L("الطالب يسمّع بصوته ثم يضغط «أرسل النتيجة لمعلّمك» ويرسل تسجيله.", "Students recite aloud, then press «Send the result to your teacher» and send their recording."),
+  L("على جهاز الحلقة: أضف كل طالب باسمه، فيُحفظ تقدّم كل واحد منفصلًا، واطبع تقريره من «خطتي».", "On a shared device: add each student by name so each keeps their own progress, and print their report from «My plan»."),
+  L("وصلتك رسالة صوتية من طالب؟ صحّحها من «صحّح تسجيل طالب».", "Got a voice message from a student? Check it with «Check a student's recording»."),
+];
 const surahList = surahs.map((s) => ({ n: s.number, name: surahName(s, locale), count: s.versesCount }));
 const juz = juzIndex.map((j) => ({ n: j.number, s: [j.start.surah, j.start.ayah], e: [j.end.surah, j.end.ayah] }));
-const data = { locale, t: T, surahs: surahList, juz };
+const pages: [number, number, number, number][] = [];
+for (const a of ayahs) {
+  const p = (pages[a.page - 1] ??= [a.surah, a.ayah, a.surah, a.ayah]);
+  p[2] = a.surah;
+  p[3] = a.ayah;
+}
+const data = { locale, t: T, surahs: surahList, juz, pages };
+const chips = (group: string, items: [string, string][], on: string) => ({ group, items, on });
+const learnChips = [
+  [T.method, chips("method", [["single", T.methodSingle], ["chain", T.methodChain]], "single")],
+  [T.repeatAyah, chips("rep", ["1", "3", "5", "7", "10", "20"].map((v) => [v, n(Number(v))]), "3")],
+  [T.repeatRange, chips("loops", [["1", n(1)], ["2", n(2)], ["3", n(3)], ["5", n(5)], ["0", "∞"]], "1")],
+  [T.gap, chips("gap", [["0", T.gapNone], ["1", T.gapSame], ["2", T.gapDouble]], "1")],
+  [T.speed, chips("speed", [["0.75", "0.75×"], ["1", "1×"], ["1.25", "1.25×"]], "1")],
+  [T.text, chips("show", [["show", T.textShow], ["hint", T.textHint], ["hide", T.textHide]], "show")],
+] as const;
 ---
 
 <Base locale={locale} title={T.title} description={T.intro} path="/hifz">
@@ -94,8 +210,32 @@ const data = { locale, t: T, surahs: surahList, juz };
     <h1>{T.title}</h1>
     <p class="lead">{T.intro}</p>
 
-    <div class="hz-stats" data-stats aria-live="polite">
-      <div><strong data-stat="memorized">٠</strong><span>{L("آية حفظتها", "ayahs memorized")}</span></div>
+    <div class="card hz-assign" data-assign hidden>
+      <strong>📌 {T.assignment}</strong>
+      <p data-assign-text></p>
+      <p class="hz-assign-note" data-assign-note hidden></p>
+      <button type="button" class="btn btn-primary" data-assign-start>{T.startAssignment}</button>
+    </div>
+
+    <details class="card hz-guide" data-guide>
+      <summary>{T.guideTitle}</summary>
+      <ol class="hz-steps">
+        {steps.map(([h, d]) => <li><strong>{h}:</strong> {d}</li>)}
+      </ol>
+      <h2>{L("للمعلّمين والمعاهد", "For teachers and Quran schools")}</h2>
+      <ul class="hz-steps">
+        {teacherSteps.map((s) => <li>{s}</li>)}
+      </ul>
+      <p class="hz-note">{T.noteTajweed}</p>
+      <p class="hz-note">{T.notePrivacy}</p>
+    </details>
+
+    <div class="hz-who">
+      <label class="hz-field hz-who-pick"><span>{T.student}</span><select data-student></select></label>
+      <button type="button" class="btn" data-add-student>＋ {T.addStudent}</button>
+    </div>
+    <div class="hz-stats" aria-live="polite">
+      <div><strong data-stat="memorized">٠</strong><span>{L("آية محفوظة", "ayahs memorized")}</span></div>
       <div><strong data-stat="due">٠</strong><span>{L("للمراجعة اليوم", "due today")}</span></div>
       <div><strong data-stat="streak">٠</strong><span>{L("أيام متتالية", "day streak")}</span></div>
     </div>
@@ -105,58 +245,51 @@ const data = { locale, t: T, surahs: surahList, juz };
       <button type="button" role="tab" aria-selected="false" data-tab="test">{T.tabTest}</button>
       <button type="button" role="tab" aria-selected="false" data-tab="review">{T.tabReview} <span class="hz-badge" data-due-badge hidden></span></button>
       <button type="button" role="tab" aria-selected="false" data-tab="plan">{T.tabPlan}</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="teacher">{T.tabTeacher}</button>
     </div>
 
     <div class="card hz-range" data-range>
-      <label class="hz-field">
-        <span>{T.surah}</span>
-        <select data-surah>
-          {surahList.map((s) => <option value={s.n}>{s.n}. {s.name}</option>)}
-        </select>
-      </label>
-      <div class="hz-two">
-        <label class="hz-field"><span>{T.from}</span><select data-from></select></label>
-        <label class="hz-field"><span>{T.to}</span><select data-to></select></label>
+      <div class="hz-chips" data-group="rkind">
+        <button type="button" class="hz-chip" data-v="ayahs" aria-pressed="true">{T.byAyahs}</button>
+        <button type="button" class="hz-chip" data-v="page" aria-pressed="false">{T.byPage}</button>
       </div>
+      <div class="hz-rk" data-rk="ayahs">
+        <label class="hz-field">
+          <span>{T.surah}</span>
+          <select data-surah>
+            {surahList.map((s) => <option value={s.n}>{n(s.n)}. {s.name}</option>)}
+          </select>
+        </label>
+        <div class="hz-two">
+          <label class="hz-field"><span>{T.from}</span><select data-from></select></label>
+          <label class="hz-field"><span>{T.to}</span><select data-to></select></label>
+        </div>
+      </div>
+      <div class="hz-rk" data-rk="page" hidden>
+        <label class="hz-field"><span>{T.page}</span><select data-page></select></label>
+      </div>
+      <p class="hz-portion" data-portion hidden><span data-portion-text></span> <button type="button" class="btn" data-portion-clear>{T.cancel}</button></p>
       <label class="hz-field"><span>{T.reciter}</span><select data-reciter></select></label>
     </div>
 
     <section data-pane="learn" class="hz-pane">
+      <p class="hz-help">{T.learnHelp}</p>
       <div class="card hz-options">
-        <div class="hz-field">
-          <span>{T.repeatAyah}</span>
-          <div class="hz-chips" data-group="rep">
-            {["1", "3", "5", "10", "20"].map((v) => <button type="button" class="hz-chip" data-v={v} aria-pressed={v === "3" ? "true" : "false"}>{ar ? Number(v).toLocaleString("ar-EG") : v}</button>)}
-          </div>
-        </div>
-        <div class="hz-field">
-          <span>{T.repeatRange}</span>
-          <div class="hz-chips" data-group="loops">
-            {["1", "2", "3", "5", "0"].map((v) => <button type="button" class="hz-chip" data-v={v} aria-pressed={v === "1" ? "true" : "false"}>{v === "0" ? T.infinite : ar ? Number(v).toLocaleString("ar-EG") : v}</button>)}
-          </div>
-        </div>
-        <div class="hz-field">
-          <span>{T.gap}</span>
-          <div class="hz-chips" data-group="gap">
-            <button type="button" class="hz-chip" data-v="0" aria-pressed="false">{T.gapNone}</button>
-            <button type="button" class="hz-chip" data-v="1" aria-pressed="true">{T.gapSame}</button>
-            <button type="button" class="hz-chip" data-v="2" aria-pressed="false">{T.gapDouble}</button>
-          </div>
-        </div>
-        <div class="hz-field">
-          <span>{T.speed}</span>
-          <div class="hz-chips" data-group="speed">
-            {["0.75", "1", "1.25"].map((v) => <button type="button" class="hz-chip" data-v={v} aria-pressed={v === "1" ? "true" : "false"}>{v}×</button>)}
-          </div>
-        </div>
-        <div class="hz-field">
-          <span>{T.text}</span>
-          <div class="hz-chips" data-group="show">
-            <button type="button" class="hz-chip" data-v="show" aria-pressed="true">{T.textShow}</button>
-            <button type="button" class="hz-chip" data-v="hint" aria-pressed="false">{T.textHint}</button>
-            <button type="button" class="hz-chip" data-v="hide" aria-pressed="false">{T.textHide}</button>
-          </div>
-        </div>
+        {
+          learnChips.map(([label, c]) => (
+            <div class="hz-field">
+              <span>{label}</span>
+              <div class="hz-chips" data-group={c.group}>
+                {c.items.map(([v, l]) => (
+                  <button type="button" class="hz-chip" data-v={v} aria-pressed={v === c.on ? "true" : "false"}>
+                    {l}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+        <p class="muted small hz-keys">{T.keys}</p>
       </div>
       <div class="hz-player" data-player>
         <button type="button" class="hz-round hz-flip" data-prev aria-label={T.prev}>⏮</button>
@@ -169,72 +302,117 @@ const data = { locale, t: T, surahs: surahList, juz };
     </section>
 
     <section data-pane="test" class="hz-pane" hidden>
+      <p class="hz-help">{T.testHelp}</p>
       <div class="card hz-options">
         <div class="hz-chips" data-group="tmode">
-          <button type="button" class="hz-chip" data-v="self" aria-pressed="true">{T.modeSelf}</button>
+          <button type="button" class="hz-chip" data-v="voice" aria-pressed="true">{T.modeVoice}</button>
+          <button type="button" class="hz-chip" data-v="self" aria-pressed="false">{T.modeSelf}</button>
           <button type="button" class="hz-chip" data-v="type" aria-pressed="false">{T.modeType}</button>
         </div>
+        <div class="hz-chips" data-group="grain">
+          <button type="button" class="hz-chip" data-v="ayah" aria-pressed="true">{T.grainAyah}</button>
+          <button type="button" class="hz-chip" data-v="all" aria-pressed="false">{T.grainAll}</button>
+        </div>
         <label class="hz-check"><input type="checkbox" data-hint-first checked /> {T.hintFirst}</label>
+        <label class="hz-check"><input type="checkbox" data-show-tajweed /> {T.showTajweed}</label>
+        <p class="hz-warn" data-voice-unsupported hidden>{L("متصفحك لا يتيح التسجيل هنا؛ افتح الصفحة في سفاري أو كروم، أو اختر «أكشف بنفسي».", "Your browser cannot record here; open the page in Safari or Chrome, or choose «I reveal it myself».")}</p>
         <button type="button" class="btn btn-primary" data-start-test>{T.startTest}</button>
       </div>
+
       <div class="hz-test" data-test hidden>
         <p class="hz-count" data-test-count role="status"></p>
         <div class="hz-progress"><span data-test-bar></span></div>
         <div class="card hz-card">
           <p class="hz-ref" data-test-ref></p>
-          <p class="ayah-text hz-words" data-test-words lang="ar" dir="rtl"></p>
+          <div class="ayah-text hz-words" data-test-words lang="ar" dir="rtl"></div>
+
+          <div class="hz-voice" data-voice-box>
+            <button type="button" class="hz-mic" data-mic aria-pressed="false"><span class="hz-mic-dot" aria-hidden="true"></span><span data-mic-label>{T.micStart}</span></button>
+            <p class="hz-status" data-voice-status role="status"></p>
+            <p class="muted small hz-mic-note">{T.micNote}</p>
+            <p class="hz-heard" data-heard hidden></p>
+            <div class="hz-actions" data-compare hidden>
+              <button type="button" class="btn" data-play-mine>▶ {T.mine}</button>
+              <button type="button" class="btn" data-play-sheikh>▶ {T.sheikh}</button>
+              <button type="button" class="btn" data-voice-retry>↻ {T.retry}</button>
+            </div>
+          </div>
+
           <div class="hz-type" data-type-box hidden>
             <textarea rows="3" lang="ar" dir="rtl" data-type placeholder={T.typeHere}></textarea>
             <button type="button" class="btn btn-primary" data-type-check>{T.check}</button>
-            <p class="hz-score" data-type-score role="status"></p>
           </div>
+          <p class="hz-score" data-score role="status"></p>
+
           <div class="hz-actions" data-self-actions>
             <button type="button" class="btn" data-reveal-word>{T.revealWord}</button>
             <button type="button" class="btn" data-reveal-ayah>{T.revealAyah}</button>
             <button type="button" class="btn" data-listen>🔊 {T.listen}</button>
           </div>
+
+          <details class="hz-tajweed" data-tajweed>
+            <summary>{T.tajweedTitle}</summary>
+            <p class="muted small">{T.tajweedHelp}</p>
+            <div class="ayah-text hz-tj-text" data-tj-text lang="ar" dir="rtl"></div>
+            <ul class="hz-tj-rules" data-tj-rules></ul>
+          </details>
+
           <div class="hz-actions hz-grade">
             <button type="button" class="btn hz-right" data-grade="1">✓ {T.right}</button>
             <button type="button" class="btn hz-wrong" data-grade="0">✗ {T.wrong}</button>
           </div>
         </div>
       </div>
+
       <div class="card hz-result" data-result hidden>
         <p class="hz-big" data-result-score></p>
         <ul data-result-wrong class="hz-wrong-list"></ul>
-        <div class="hz-actions">
-          <button type="button" class="btn btn-primary" data-retry-wrong>{T.retryWrong}</button>
+        <div class="hz-actions hz-center">
+          <button type="button" class="btn btn-primary" data-send-report>📤 {T.sendReport}</button>
+          <button type="button" class="btn" data-share-recordings hidden>🎙 {T.shareRecordings}</button>
+          <button type="button" class="btn" data-retry-wrong>{T.retryWrong}</button>
           <button type="button" class="btn" data-again>{T.again}</button>
         </div>
       </div>
     </section>
 
     <section data-pane="review" class="hz-pane" hidden>
-      <div class="card">
+      <p class="hz-help">{T.reviewHelp}</p>
+      <div class="card hz-block">
         <p data-review-summary></p>
         <ul class="hz-due" data-review-list></ul>
         <button type="button" class="btn btn-primary" data-start-review>{T.startReview}</button>
       </div>
+      <div class="card hz-block">
+        <h2>{T.recent}</h2>
+        <ul class="hz-log" data-log></ul>
+      </div>
     </section>
 
     <section data-pane="plan" class="hz-pane" hidden>
+      <p class="hz-help">{T.planHelp}</p>
       <div class="card hz-options">
         <label class="hz-field">
           <span>{T.target}</span>
           <select data-target>
             <optgroup label={L("الأجزاء", "Juz")}>
-              {juz.map((j) => <option value={`j${j.n}`}>{L("الجزء", "Juz")} {ar ? j.n.toLocaleString("ar-EG") : j.n}</option>)}
+              {juz.map((j) => <option value={`j${j.n}`}>{L("الجزء", "Juz")} {n(j.n)}</option>)}
             </optgroup>
             <optgroup label={L("السور", "Surahs")}>
-              {surahList.map((s) => <option value={`s${s.n}`}>{s.n}. {s.name}</option>)}
+              {surahList.map((s) => <option value={`s${s.n}`}>{n(s.n)}. {s.name}</option>)}
             </optgroup>
           </select>
         </label>
         <div class="hz-field">
-          <span>{T.perDay}</span>
-          <div class="hz-chips" data-group="perday">
-            {["3", "5", "10", "15", "20"].map((v) => <button type="button" class="hz-chip" data-v={v} aria-pressed={v === "5" ? "true" : "false"}>{ar ? Number(v).toLocaleString("ar-EG") : v}</button>)}
+          <span>{T.unit}</span>
+          <div class="hz-chips" data-group="unit">
+            <button type="button" class="hz-chip" data-v="ayah" aria-pressed="true">{T.unitAyah}</button>
+            <button type="button" class="hz-chip" data-v="page" aria-pressed="false">{T.unitPage}</button>
           </div>
+        </div>
+        <div class="hz-field">
+          <span>{T.amount}</span>
+          <div class="hz-chips" data-group="amount"></div>
         </div>
         <div class="hz-field">
           <span>{T.order}</span>
@@ -244,27 +422,71 @@ const data = { locale, t: T, surahs: surahList, juz };
           </div>
         </div>
       </div>
-      <div class="card hz-today">
+      <div class="card hz-block hz-today">
         <h2>{T.today}</h2>
         <p data-today></p>
         <button type="button" class="btn btn-primary" data-start-today>{T.startToday}</button>
       </div>
-      <div class="card">
+      <div class="card hz-block">
         <h2>{T.progress}</h2>
         <p data-target-progress></p>
         <div class="hz-progress"><span data-target-bar></span></div>
         <ul class="hz-surahs" data-surah-progress></ul>
+        <button type="button" class="btn" data-print>🖨 {T.print}</button>
       </div>
-      <div class="card">
+      <div class="card hz-block">
         <h2>{T.backup}</h2>
         <p class="muted small">{T.local}</p>
         <div class="hz-actions">
           <button type="button" class="btn" data-export>{T.save}</button>
-          <label class="btn">{T.load}<input type="file" accept="application/json,.json" data-import hidden /></label>
+          <label class="btn hz-file">{T.load}<input type="file" class="visually-hidden" accept="application/json,.json" data-import /></label>
           <button type="button" class="btn hz-wrong" data-reset>{T.reset}</button>
         </div>
       </div>
     </section>
+
+    <section data-pane="teacher" class="hz-pane" hidden>
+      <p class="hz-help">{T.teacherIntro}</p>
+      <div class="card hz-block">
+        <h2>{T.assignTitle}</h2>
+        <p class="muted small">{T.assignHelp}</p>
+        <label class="hz-field"><span>{T.teacherName}</span><input type="text" maxlength="40" data-teacher-name /></label>
+        <div class="hz-field">
+          <span>{T.task}</span>
+          <div class="hz-chips" data-group="task">
+            <button type="button" class="hz-chip" data-v="voice" aria-pressed="true">{T.taskVoice}</button>
+            <button type="button" class="hz-chip" data-v="learn" aria-pressed="false">{T.taskLearn}</button>
+            <button type="button" class="hz-chip" data-v="type" aria-pressed="false">{T.taskType}</button>
+          </div>
+        </div>
+        <label class="hz-field"><span>{T.note}</span><input type="text" maxlength="140" data-assign-note-in /></label>
+        <button type="button" class="btn btn-primary" data-make-link>{T.makeLink}</button>
+        <div class="hz-link" data-link-box hidden>
+          <input type="text" readonly data-link-out dir="ltr" />
+          <div class="hz-actions">
+            <button type="button" class="btn" data-copy-link>{T.copyLink}</button>
+            <button type="button" class="btn" data-share-link>{T.shareLink}</button>
+          </div>
+        </div>
+      </div>
+      <div class="card hz-block">
+        <h2>{T.studentsTitle}</h2>
+        <ul class="hz-students" data-students-list></ul>
+        <div class="hz-actions">
+          <button type="button" class="btn" data-add-student-2>＋ {T.addStudent}</button>
+          <button type="button" class="btn hz-wrong" data-remove-student>{T.removeStudent}</button>
+        </div>
+      </div>
+      <div class="card hz-block">
+        <h2>{T.checkTitle}</h2>
+        <p class="muted small">{T.checkHelp}</p>
+        <label class="btn hz-file">{T.chooseFile}<input type="file" class="visually-hidden" accept="audio/*,video/*,.ogg,.opus,.m4a,.mp3,.wav,.aac" data-check-file /></label>
+        <p class="hz-status" data-check-status role="status"></p>
+        <div class="hz-check-out" data-check-out lang="ar" dir="rtl"></div>
+      </div>
+    </section>
+
+    <section class="hz-print" data-print-area aria-hidden="true"></section>
   </div>
 </Base>
 
@@ -275,7 +497,7 @@ const data = { locale, t: T, surahs: surahList, juz };
 </script>
 
 <style is:global>
-  /* Global (the script builds much of this page), every class starts with hz-. */
+  /* Global (the script builds much of this page); every class starts with hz-. */
   .hifz > h1 {
     margin-block-end: var(--space-1);
   }
@@ -283,11 +505,61 @@ const data = { locale, t: T, surahs: surahList, juz };
     font-size: var(--text-lg);
     margin-block: 0 var(--space-2);
   }
+  .hz-assign {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    margin-block: var(--space-4);
+    border: 2px solid var(--color-link);
+  }
+  .hz-assign p {
+    margin: 0;
+  }
+  .hz-assign-note {
+    font-style: italic;
+  }
+  .hz-guide {
+    padding: var(--space-3) var(--space-4);
+    margin-block: var(--space-4);
+  }
+  .hz-guide summary {
+    font-weight: 800;
+    cursor: pointer;
+    color: var(--color-link);
+  }
+  .hz-steps {
+    display: grid;
+    gap: var(--space-2);
+    padding-inline-start: 1.4rem;
+  }
+  .hz-steps:lang(ar) {
+    list-style-type: arabic-indic;
+  }
+  .hz-guide h2 {
+    margin-block-start: var(--space-4);
+  }
+  .hz-note {
+    margin-block: var(--space-3) 0;
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    font-size: var(--text-sm);
+  }
+  .hz-who {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-3);
+    margin-block-start: var(--space-4);
+  }
+  .hz-who-pick {
+    flex: 1 1 12rem;
+  }
   .hz-stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-2);
-    margin-block: var(--space-4);
+    margin-block: var(--space-3) var(--space-4);
   }
   .hz-stats > div {
     display: grid;
@@ -308,8 +580,8 @@ const data = { locale, t: T, surahs: surahList, juz };
   }
   .hz-tabs {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.25rem;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.2rem;
     padding: 0.25rem;
     margin-block-end: var(--space-4);
     border-radius: 999px;
@@ -317,14 +589,16 @@ const data = { locale, t: T, surahs: surahList, juz };
   }
   .hz-tabs button {
     min-inline-size: 0;
-    padding: 0.6rem 0.3rem;
+    padding: 0.6rem 0.2rem;
     border: 0;
     border-radius: 999px;
     background: transparent;
     color: var(--color-text);
     font: inherit;
+    font-size: var(--text-sm);
     font-weight: 700;
     cursor: pointer;
+    overflow-wrap: anywhere;
   }
   .hz-tabs button[aria-selected="true"] {
     background: var(--color-bg);
@@ -340,11 +614,23 @@ const data = { locale, t: T, surahs: surahList, juz };
     font-size: var(--text-xs);
   }
   .hz-range,
-  .hz-options {
+  .hz-options,
+  .hz-block {
     display: grid;
     gap: var(--space-3);
     padding: var(--space-4);
+  }
+  .hz-range {
     margin-block-end: var(--space-4);
+  }
+  .hz-rk {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .hz-pane,
+  .hz-range,
+  .hz-rk {
+    min-inline-size: 0;
   }
   .hz-pane {
     display: grid;
@@ -352,8 +638,24 @@ const data = { locale, t: T, surahs: surahList, juz };
     margin-block-end: var(--space-7);
   }
   .hz-pane[hidden],
-  .hz-range[hidden] {
+  .hz-range[hidden],
+  .hz-rk[hidden],
+  .hz-print {
     display: none;
+  }
+  .hz-help {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    border-inline-start: 4px solid var(--color-link);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+  .hz-portion {
+    margin: 0;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--color-link) 12%, transparent);
+    font-weight: 700;
   }
   .hz-field {
     display: grid;
@@ -364,7 +666,9 @@ const data = { locale, t: T, surahs: surahList, juz };
     font-weight: 700;
     font-size: var(--text-sm);
   }
-  .hz-field select {
+  .hz-field select,
+  .hz-field input,
+  .hz-link input {
     inline-size: 100%;
     padding: 0.6rem 0.75rem;
     border: 1px solid var(--color-border);
@@ -383,6 +687,9 @@ const data = { locale, t: T, surahs: surahList, juz };
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
+  }
+  .hz-center {
+    justify-content: center;
   }
   .hz-chip {
     padding: 0.45rem 0.95rem;
@@ -403,6 +710,11 @@ const data = { locale, t: T, surahs: surahList, juz };
     display: flex;
     gap: var(--space-2);
     align-items: center;
+  }
+  .hz-warn {
+    margin: 0;
+    color: #b3261e;
+    font-weight: 600;
   }
   .hz-player {
     position: sticky;
@@ -467,6 +779,14 @@ const data = { locale, t: T, surahs: surahList, juz };
     color: var(--color-quran-text);
     cursor: pointer;
   }
+  .hz-ayahs li.hz-sep {
+    padding-block: var(--space-2) 0;
+    font-family: inherit;
+    font-size: var(--text-md);
+    font-weight: 800;
+    color: var(--color-link);
+    cursor: default;
+  }
   .hz-ayahs li.is-now {
     border-color: var(--color-link);
     background: color-mix(in srgb, var(--color-link) 8%, transparent);
@@ -480,6 +800,18 @@ const data = { locale, t: T, surahs: surahList, juz };
     color: transparent;
     border-block-end: 0.12em dotted color-mix(in srgb, var(--color-text) 45%, transparent);
     user-select: none;
+  }
+  .hz-w.hz-ok {
+    color: #1f7a3a;
+  }
+  .hz-w.hz-bad {
+    color: #b3261e;
+    text-decoration: underline wavy #b3261e;
+  }
+  .hz-w.hz-miss {
+    color: #b25e00;
+    background: color-mix(in srgb, #ff9800 18%, transparent);
+    border-radius: 0.25em;
   }
   .hz-end {
     font-size: 0.8em;
@@ -503,6 +835,68 @@ const data = { locale, t: T, surahs: surahList, juz };
     font-size: 1.8rem;
     line-height: 2.4;
   }
+  .hz-voice {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
+  }
+  .hz-mic {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.8rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-link);
+    color: #fff;
+    font: inherit;
+    font-size: var(--text-lg);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .hz-mic-dot {
+    inline-size: 0.8rem;
+    block-size: 0.8rem;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .hz-mic[aria-pressed="true"] {
+    background: #b3261e;
+    box-shadow: 0 0 0 calc(3px + var(--lvl, 0) * 16px) rgb(179 38 30 / 0.22);
+    transition: box-shadow 0.08s linear;
+  }
+  .hz-mic[aria-pressed="true"] .hz-mic-dot {
+    animation: hz-pulse 1s infinite;
+  }
+  .hz-mic:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  @keyframes hz-pulse {
+    50% {
+      opacity: 0.2;
+    }
+  }
+  .hz-file:focus-within {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+  .hz-mic-note {
+    margin: 0;
+    text-align: center;
+  }
+  .hz-status {
+    margin: 0;
+    min-block-size: 1.4em;
+    text-align: center;
+    font-weight: 600;
+  }
+  .hz-heard {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
   .hz-type {
     display: grid;
     gap: var(--space-2);
@@ -517,12 +911,76 @@ const data = { locale, t: T, surahs: surahList, juz };
     font: inherit;
     font-size: 1.2rem;
   }
-  .hz-ok {
-    color: #1f7a3a;
+  .hz-score {
+    margin: 0;
+    font-weight: 800;
+    text-align: center;
   }
-  .hz-miss {
-    color: #b3261e;
-    text-decoration: underline wavy;
+  .hz-tempo {
+    display: block;
+    margin-block-start: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: 400;
+  }
+  .hz-tajweed {
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+  .hz-tajweed summary {
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .hz-tj-text {
+    font-size: 1.8rem;
+    line-height: 2.4;
+  }
+  .hz-tj-text .hz-tw {
+    cursor: pointer;
+    border-radius: 0.25em;
+  }
+  .hz-tj-text .hz-tw:hover,
+  .hz-tj-text .hz-tw.is-word {
+    background: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  }
+  .hz-tj-rules {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .hz-tj-rules li {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .hz-tj-rules strong {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .hz-tj-rules .hz-tj-dot {
+    display: inline-block;
+    inline-size: 0.8rem;
+    block-size: 0.8rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .hz-tj-rules .hz-tj-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+  .hz-tj-rules .hz-tj-words button {
+    padding: 0.1rem 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-bg);
+    color: var(--color-quran-text);
+    font-family: var(--font-quran, "Amiri Quran", serif);
+    font-size: 1.15rem;
+    cursor: pointer;
   }
   .hz-grade {
     justify-content: center;
@@ -536,6 +994,9 @@ const data = { locale, t: T, surahs: surahList, juz };
     border-color: #b3261e;
     color: #b3261e;
     font-weight: 700;
+  }
+  .hz-grade .is-suggested {
+    box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 35%, transparent);
   }
   .hz-progress {
     block-size: 0.5rem;
@@ -563,13 +1024,20 @@ const data = { locale, t: T, surahs: surahList, juz };
   }
   .hz-wrong-list,
   .hz-due,
-  .hz-surahs {
+  .hz-surahs,
+  .hz-log,
+  .hz-students {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
     gap: var(--space-2);
     text-align: start;
+  }
+  .hz-wrong-list li {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
   }
   .hz-surahs li {
     display: grid;
@@ -580,11 +1048,58 @@ const data = { locale, t: T, surahs: surahList, juz };
   .hz-surahs .hz-progress {
     grid-column: 1 / -1;
   }
+  .hz-log li,
+  .hz-students li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-block-end: var(--space-2);
+    border-block-end: 1px solid var(--color-border);
+  }
+  .hz-students li[aria-current="true"] {
+    font-weight: 800;
+    color: var(--color-link);
+  }
   .hz-today h2 + p {
     font-size: var(--text-lg);
   }
-  .hz-score {
-    margin: 0;
-    font-weight: 700;
+  .hz-link {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .hz-check-out {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .hz-check-out .hz-words {
+    font-size: 1.5rem;
+  }
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+    .hz-print,
+    .hz-print * {
+      visibility: visible;
+    }
+    .hz-print {
+      display: block !important;
+      position: absolute;
+      inset: 0;
+      padding: 1cm;
+      background: #fff;
+      color: #000;
+    }
+    .hz-print table {
+      inline-size: 100%;
+      border-collapse: collapse;
+    }
+    .hz-print td,
+    .hz-print th {
+      border: 1px solid #999;
+      padding: 0.2rem 0.4rem;
+      text-align: start;
+    }
   }
 </style>

@@ -107,6 +107,9 @@ const TAJWEED_CLASSES = new Set([
   "qalaqah",
   "ikhfa_shafawi",
   "ikhfa",
+  // Quran Foundation's spelling of the two classes above.
+  "ikhafa_shafawi",
+  "ikhafa",
   "idgham_shafawi",
   "iqlab",
   "idgham_ghunnah",

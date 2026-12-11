@@ -345,22 +345,31 @@ test("memorization: recite with hidden words, grade, and see progress and the da
   page,
 }) => {
   await page.goto("/ar/hifz");
+  // The guide opens by itself on the first visit only.
+  await expect(page.locator("details[data-guide]")).toHaveAttribute("open", "");
   await page.selectOption("[data-surah]", "112");
-  await expect(page.locator("[data-learn-list] li")).toHaveCount(4);
+  await expect(page.locator("[data-learn-list] li[data-i]")).toHaveCount(4);
+  await expect(page.locator("[data-learn-list] .hz-sep")).toHaveText("سورة الإخلاص");
   await page.click('[data-tab="test"]');
+  await page.click("[data-group=tmode] [data-v=self]");
   await page.click("[data-start-test]");
   await expect(page.locator("[data-test-words] .is-masked")).toHaveCount(3);
   for (const g of ["1", "1", "1", "0"]) {
     await page.click("[data-reveal-ayah]");
     await page.click(`[data-grade="${g}"]`);
   }
-  await expect(page.locator("[data-result-score]")).toContainText("٣ من ٤");
+  await expect(page.locator("[data-result-score]")).toContainText("الصحيح ٣ من ٤");
   await expect(page.locator('[data-stat="memorized"]')).toHaveText("٣");
   await page.click("[data-group=tmode] [data-v=type]");
   await page.click("[data-again]");
   await page.fill("[data-type]", "قل هو الله أحد");
   await page.click("[data-type-check]");
-  await expect(page.locator("[data-type-score]")).toContainText("١٠٠٪");
+  await expect(page.locator("[data-score]")).toContainText("١٠٠٪");
+  await expect(page.locator("[data-test-words] .hz-ok")).toHaveCount(4);
   await page.click('[data-tab="plan"]');
   await expect(page.locator("[data-today]")).toContainText("الناس");
+  await page.click('[data-tab="review"]');
+  await expect(page.locator("[data-log] li").first()).toContainText("كشف ذاتي");
+  await page.reload();
+  await expect(page.locator("details[data-guide]")).not.toHaveAttribute("open", "");
 });
