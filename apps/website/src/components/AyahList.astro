@@ -5,6 +5,7 @@ import { ayahs as allAyahs, bismillah, muyassar, surah as surahOf, translation }
 import { PUBLIC_SITE, policy } from "../lib/site";
 import { stripTashkeel } from "../lib/text";
 import Icon from "./Icon.astro";
+import { surahName } from "../lib/names";
 
 interface Props {
   locale: Locale;
@@ -30,11 +31,11 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
       const s = surahOf(g.surah);
       const startsSurah = g.ayahs[0]?.ayah === 1;
       return (
-        <section aria-label={`${t(locale, "quran.surah")} ${locale === "ar" ? s.nameArabic : s.nameSimple}`}>
+        <section aria-label={`${t(locale, "quran.surah")} ${surahName(s, locale)}`}>
           {surahHeaders && startsSurah && (
             <h2 class="surah-divider">
               <a href={`/${locale}/quran/${s.number}`}>
-                {t(locale, "quran.surah")} {locale === "ar" ? s.nameArabic : s.nameSimple}
+                {t(locale, "quran.surah")} {surahName(s, locale)}
               </a>
             </h2>
           )}

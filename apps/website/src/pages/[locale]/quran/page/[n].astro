@@ -9,6 +9,7 @@ import ReaderToolbar from "../../../../components/ReaderToolbar.astro";
 import Base from "../../../../layouts/Base.astro";
 import { ayahs as all, pageIndex, surah as surahOf } from "../../../../lib/data";
 import { assertLocale, policy } from "../../../../lib/site";
+import { surahName } from "../../../../lib/names";
 
 export function getStaticPaths() {
   return FULL_LOCALES.flatMap((locale) => pageIndex.map((p) => ({ params: { locale, n: String(p.number) } })));
@@ -20,7 +21,7 @@ const verses = all.filter((a) => a.page === n);
 const first = verses[0];
 const num = (v: number) => formatNumber(locale, v);
 const title = `${t(locale, "quran.page")} ${num(n)}`;
-const surahNames = [...new Set(verses.map((v) => v.surah))].map((s) => (locale === "ar" ? surahOf(s).nameArabic : surahOf(s).nameSimple));
+const surahNames = [...new Set(verses.map((v) => v.surah))].map((s) => surahName(surahOf(s), locale));
 const description = locale === "ar" ? `الصفحة ${num(n)} من المصحف — ${surahNames.join("، ")} — الجزء ${num(first?.juz ?? 1)}.` : `Mushaf page ${n} — ${surahNames.join(", ")} — juz ${first?.juz ?? 1}.`;
 ---
 

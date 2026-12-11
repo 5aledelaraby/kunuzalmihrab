@@ -7,6 +7,12 @@ import { en } from "./en";
  */
 export const vi: Record<MessageKey, string> = {
   ...en,
+  "quran.surah": "Surah",
+  "quran.ayah": "Câu",
+  "quran.juz": "Juz",
+  "quran.hizb": "Hizb",
+  "quran.page": "Trang",
+  "nav.khatma": "Đọc trọn Qur'an",
   "nav.language": "Chọn ngôn ngữ",
   "brand.name": "Kunuz Al Mihrab",
   "brand.tagline": "Kinh Qur'an và tri thức của bạn, ngay trong túi",

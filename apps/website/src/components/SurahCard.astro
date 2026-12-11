@@ -6,6 +6,7 @@
  */
 import { formatNumber, t, type Locale } from "@mihrab/i18n";
 import type { Surah } from "@mihrab/quran";
+import { surahName } from "../lib/names";
 
 interface Props {
   locale: Locale;
@@ -18,7 +19,7 @@ const num = (v: number) => formatNumber(locale, v);
 <a class="card surah-card" href={`/${locale}/quran/${s.number}`}>
   <span class="surah-num" data-num={num(s.number)} data-rev-num={num(s.revelationOrder)}>{num(s.number)}</span>
   <span class="names">
-    <span class="ar-name" lang="ar">{locale === "ar" ? s.nameArabic : s.nameSimple}</span>
+    <span class="ar-name" lang="ar">{surahName(s, locale)}</span>
     <span class="meta">
       {s.revelationPlace === "makkah" ? t(locale, "quran.makkah") : t(locale, "quran.madinah")} · {num(s.versesCount)} {t(locale, "quran.ayahs")}
       <span class="rev-only"> · {t(locale, "quran.mushafPosition")} {num(s.number)}</span>

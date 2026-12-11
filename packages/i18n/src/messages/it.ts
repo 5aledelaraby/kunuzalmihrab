@@ -7,6 +7,12 @@ import { en } from "./en";
  */
 export const it: Record<MessageKey, string> = {
   ...en,
+  "quran.surah": "Sura",
+  "quran.ayah": "Versetto",
+  "quran.juz": "Juz",
+  "quran.hizb": "Hizb",
+  "quran.page": "Pagina",
+  "nav.khatma": "Completare il Corano",
   "nav.language": "Scegli la lingua",
   "brand.name": "Kunuz Al Mihrab",
   "brand.tagline": "Il tuo Corano e il tuo sapere, in tasca",

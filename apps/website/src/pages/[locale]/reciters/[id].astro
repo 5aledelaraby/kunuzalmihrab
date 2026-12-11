@@ -6,6 +6,7 @@ import Icon from "../../../components/Icon.astro";
 import Base from "../../../layouts/Base.astro";
 import { reciterById, reciters, riwayahById, surah as surahOf } from "../../../lib/data";
 import { PUBLIC_SITE, SITE_URL, assertLocale, policy } from "../../../lib/site";
+import { surahName } from "../../../lib/names";
 
 export function getStaticPaths() {
   return FULL_LOCALES.flatMap((locale) => reciters.map((r) => ({ params: { locale, id: String(r.id) } })));
@@ -75,7 +76,7 @@ const description =
                   {m.surahs.map((n) => (
                     <li>
                       <button type="button" class="btn" data-play-recitation={m.id} data-play-surah={n}>
-                        <span class="sn">{num(n)}</span> {locale === "ar" ? surahOf(n).nameArabic : surahOf(n).nameSimple}
+                        <span class="sn">{num(n)}</span> {surahName(surahOf(n), locale)}
                       </button>
                     </li>
                   ))}

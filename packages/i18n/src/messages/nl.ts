@@ -7,6 +7,12 @@ import { en } from "./en";
  */
 export const nl: Record<MessageKey, string> = {
   ...en,
+  "quran.surah": "Soera",
+  "quran.ayah": "Vers",
+  "quran.juz": "Juz",
+  "quran.hizb": "Hizb",
+  "quran.page": "Pagina",
+  "nav.khatma": "De Koran uitlezen",
   "nav.language": "Kies taal",
   "brand.name": "Kunuz Al Mihrab",
   "brand.tagline": "Jouw Koran en kennis, in je zak",

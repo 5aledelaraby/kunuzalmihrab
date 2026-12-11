@@ -7,6 +7,12 @@ import { en } from "./en";
  */
 export const fa: Record<MessageKey, string> = {
   ...en,
+  "quran.surah": "سوره",
+  "quran.ayah": "آیه",
+  "quran.juz": "جزء",
+  "quran.hizb": "حزب",
+  "quran.page": "صفحه",
+  "nav.khatma": "ختم قرآن",
   "nav.language": "انتخاب زبان",
   "brand.name": "کنوز المحراب",
   "brand.tagline": "قرآن و دانش شما، در جیبتان",

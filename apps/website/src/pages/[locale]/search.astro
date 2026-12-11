@@ -5,11 +5,12 @@ import SearchApp from "../../components/search/SearchApp";
 import Base from "../../layouts/Base.astro";
 import { surahs } from "../../lib/data";
 import { BROWSER_API_URL, assertLocale, localePaths, policy } from "../../lib/site";
+import { surahName } from "../../lib/names";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const labels = Object.fromEntries(Object.entries(messagesFor(locale)).filter(([k]) => k.startsWith("search.")));
-const surahNames = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple));
+const surahNames = surahs.map((s) => surahName(s, locale));
 ---
 
 <Base locale={locale} title={t(locale, "search.title")} path="/search" noindex>

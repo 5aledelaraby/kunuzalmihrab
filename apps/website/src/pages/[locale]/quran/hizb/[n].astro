@@ -9,6 +9,7 @@ import TajweedLegend from "../../../../components/TajweedLegend.astro";
 import Base from "../../../../layouts/Base.astro";
 import { ayahs as all, hizbIndex, surah as surahOf } from "../../../../lib/data";
 import { assertLocale, policy } from "../../../../lib/site";
+import { surahName } from "../../../../lib/names";
 
 export function getStaticPaths() {
   return FULL_LOCALES.flatMap((locale) => hizbIndex.map((j) => ({ params: { locale, n: String(j.number) } })));
@@ -21,7 +22,7 @@ const pages = [...new Set(verses.map((v) => v.page))];
 const info = hizbIndex[n - 1];
 const num = (v: number) => formatNumber(locale, v);
 const title = `${t(locale, "quran.hizb")} ${num(n)}`;
-const startName = info ? (locale === "ar" ? surahOf(info.start.surah).nameArabic : surahOf(info.start.surah).nameSimple) : "";
+const startName = info ? surahName(surahOf(info.start.surah), locale) : "";
 const description = locale === "ar" ? `الحزب ${num(n)} من القرآن الكريم — يبدأ من سورة ${startName} الآية ${num(info?.start.ayah ?? 1)}.` : `Hizb ${n} of the Holy Quran — starts at Surah ${startName}, verse ${info?.start.ayah ?? 1}.`;
 ---
 

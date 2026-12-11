@@ -10,6 +10,7 @@ import TajweedLegend from "../../../components/TajweedLegend.astro";
 import Base from "../../../layouts/Base.astro";
 import { ayahsOfSurah, surah as surahOf, surahs } from "../../../lib/data";
 import { SITE_URL, assertLocale, policy } from "../../../lib/site";
+import { surahName } from "../../../lib/names";
 
 export function getStaticPaths() {
   return LOCALES.flatMap((locale) => surahs.map((s) => ({ params: { locale, surah: String(s.number) } })));
@@ -18,7 +19,7 @@ export function getStaticPaths() {
 const locale = assertLocale(Astro.params.locale);
 const n = Number(Astro.params.surah);
 const s = surahOf(n);
-const name = locale === "ar" ? s.nameArabic : s.nameSimple;
+const name = surahName(s, locale);
 const ayahs = ayahsOfSurah(n);
 const num = (v: number) => formatNumber(locale, v);
 const place = s.revelationPlace === "makkah" ? t(locale, "quran.makkah") : t(locale, "quran.madinah");
@@ -53,7 +54,7 @@ const next = n < 114 ? surahOf(n + 1) : null;
     <section class="surah-intro">
       <div class="intro-head">
         <div class="intro-titles">
-          <h1>{num(n)}. {locale === "ar" ? `سورة ${s.nameArabic}` : `Surah ${s.nameSimple}`}</h1>
+          <h1>{num(n)}. {locale === "ar" ? `سورة ${s.nameArabic}` : `${t(locale, "quran.surah")} ${name}`}</h1>
           <p class="intro-sub">{locale === "ar" ? `${place} · ${num(s.versesCount)} ${t(locale, "quran.ayahs")}` : s.nameComplex}</p>
         </div>
         <span class="surah-callig" aria-hidden="true">{String(n).padStart(3, "0")}</span>
@@ -65,8 +66,8 @@ const next = n < 114 ? surahOf(n + 1) : null;
     {policy.quranText && <MushafPage locale={locale} pages={pages} onlySurah={n} />}
     {policy.quranText ? <AyahList locale={locale} ayahs={ayahs} /> : <p class="notice">{t(locale, "quran.unavailable")}</p>}
     <nav class="pager" aria-label={t(locale, "quran.surahs")}>
-      {prev ? <a class="btn" rel="prev" href={`/${locale}/quran/${prev.number}`}>{t(locale, "quran.prevSurah")}: {locale === "ar" ? prev.nameArabic : prev.nameSimple}</a> : <span />}
-      {next ? <a class="btn" rel="next" href={`/${locale}/quran/${next.number}`}>{t(locale, "quran.nextSurah")}: {locale === "ar" ? next.nameArabic : next.nameSimple}</a> : <span />}
+      {prev ? <a class="btn" rel="prev" href={`/${locale}/quran/${prev.number}`}>{t(locale, "quran.prevSurah")}: {surahName(prev, locale)}</a> : <span />}
+      {next ? <a class="btn" rel="next" href={`/${locale}/quran/${next.number}`}>{t(locale, "quran.nextSurah")}: {surahName(next, locale)}</a> : <span />}
     </nav>
   </div>
 </Base>

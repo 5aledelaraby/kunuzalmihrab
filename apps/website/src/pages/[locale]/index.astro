@@ -9,6 +9,7 @@ import Wordmark from "../../components/Wordmark.astro";
 import Base from "../../layouts/Base.astro";
 import { defaultRecitation, surahs } from "../../lib/data";
 import { PUBLIC_SITE, SITE_URL, assertLocale, localePaths, policy, visibleSections } from "../../lib/site";
+import { surahName } from "../../lib/names";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -24,7 +25,7 @@ const tiles: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Ke
   { href: "/radio", icon: "radio", label: "nav.radio", c: "#8a6a1f" },
   { href: "/khatma", icon: "book", label: "nav.khatma", c: "#45559e" },
 ];
-const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple));
+const names = surahs.map((s) => surahName(s, locale));
 ---
 
 <Base
