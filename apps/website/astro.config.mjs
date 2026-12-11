@@ -24,7 +24,7 @@ function securityHeaders() {
           "img-src 'self' data: blob:",
           "media-src 'self' blob: https://*.mp3quran.net https://audio.qurancdn.com https://download.quranicaudio.com",
           // Prayer times (AlAdhan), tafsir (AlQuran Cloud) and hadith (HadeethEnc) are read in the browser.
-          `connect-src 'self' ${api} https://api.aladhan.com https://api.alquran.cloud https://hadeethenc.com https://api.quran.com https://cloudflareinsights.com`,
+          `connect-src 'self' ${api} https://api.alquran.cloud https://hadeethenc.com https://api.quran.com https://cloudflareinsights.com`,
           "object-src 'none'",
           "base-uri 'self'",
           "frame-ancestors 'none'",
@@ -37,7 +37,7 @@ function securityHeaders() {
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(self), accelerometer=(self), gyroscope=(self), magnetometer=(self), payment=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), accelerometer=(), gyroscope=(), magnetometer=(), payment=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
 /_astro/*

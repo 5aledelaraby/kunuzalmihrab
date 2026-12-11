@@ -25,10 +25,8 @@ const tiles: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Ke
   { href: "/duas", icon: "heart", label: "nav.duas", c: "#b0476b" },
   { href: "/games/complete-ayah", icon: "sparkle", label: "nav.game", c: "#c07a1a" },
   { href: "/bookmarks", icon: "bookmark", label: "nav.bookmarks", c: "#6b5730" },
-  { href: "/prayer-times", icon: "clock", label: "nav.prayer", c: "#b26a12" },
   { href: "/adhkar", icon: "beads", label: "nav.adhkar", c: "#7a4fb0" },
   { href: "/hadith", icon: "scroll", label: "nav.hadith", c: "#a8473f" },
-  { href: "/qibla", icon: "compass", label: "nav.qibla", c: "#14808a" },
   { href: "/explore", icon: "globe", label: "nav.explore", c: "#3d6b9e" },
   { href: "/search", icon: "search", label: "nav.search", c: "#55606e" },
   { href: "/encyclopedia", icon: "library", label: "nav.encyclopedia", c: "#7b5a2e" },
@@ -205,16 +203,6 @@ const names = surahs.map((s) => surahName(s, locale));
           </li>
         )
       }
-      <li>
-        <a class="card now-card" href={`/${locale}/prayer-times`} data-next-prayer style="--c:#b26a12">
-          <span class="now-icon"><Icon name="clock" /></span>
-          <span class="now-text">
-            <strong data-next-title>{t(locale, "home.nextPrayer")}</strong>
-            <span class="muted" data-next-label>{t(locale, "home.setPrayer")}</span>
-          </span>
-          <span class="go"><Icon name="chevron" /></span>
-        </a>
-      </li>
     </ul>
 
 
@@ -246,7 +234,7 @@ const names = surahs.map((s) => surahName(s, locale));
       }
     </ul>
   </div>
-  <script is:inline type="application/json" id="home-data" set:html={JSON.stringify({ names, rec: defaultRecitation.id, surah: t(locale, "quran.surah"), ayah: t(locale, "quran.ayah"), inTime: t(locale, "home.inTime") })} />
+  <script is:inline type="application/json" id="home-data" set:html={JSON.stringify({ names, rec: defaultRecitation.id, surah: t(locale, "quran.surah"), ayah: t(locale, "quran.ayah") })} />
 </Base>
 
 <script>
@@ -257,15 +245,7 @@ const names = surahs.map((s) => surahName(s, locale));
     rec: number;
     surah: string;
     ayah: string;
-    inTime: string;
   }
-  const PRAYERS: Record<string, [string, string]> = {
-    Fajr: ["الفجر", "Fajr"],
-    Dhuhr: ["الظهر", "Dhuhr"],
-    Asr: ["العصر", "Asr"],
-    Maghrib: ["المغرب", "Maghrib"],
-    Isha: ["العشاء", "Isha"],
-  };
 
   function data(): HomeData | null {
     try {
@@ -301,63 +281,6 @@ const names = surahs.map((s) => surahName(s, locale));
     const hero = document.querySelector<HTMLElement>("[data-hero-play-label]");
     const resume = document.querySelector<HTMLElement>("[data-resume] strong");
     if (hero && resume && name) hero.textContent = `${resume.textContent} · ${name}`;
-  }
-
-  async function nextPrayer(d: HomeData, ar: boolean) {
-    const box = document.querySelector<HTMLElement>("[data-next-prayer]");
-    const label = box?.querySelector<HTMLElement>("[data-next-label]");
-    if (!box || !label) return;
-    let saved: { place: { lat: number; lng: number } | { city: string; country: string }; method: number } | null =
-      null;
-    try {
-      saved = JSON.parse(localStorage.getItem("kunuz:v1:prayer") ?? "null");
-    } catch {
-      saved = null;
-    }
-    if (!saved) return;
-    const today = new Date();
-    const date = `${today.getDate()}-${today.getMonth() + 1}-${today.getFullYear()}`;
-    const CACHE = "kunuz:v1:prayer-today";
-    let timings: Record<string, string> | null = null;
-    try {
-      const c = JSON.parse(localStorage.getItem(CACHE) ?? "null") as { date: string; timings: Record<string, string> } | null;
-      if (c?.date === date) timings = c.timings;
-    } catch {
-      // fetch below
-    }
-    if (!timings) {
-      const p = saved.place;
-      const q =
-        "lat" in p
-          ? `timings/${date}?latitude=${p.lat}&longitude=${p.lng}&method=${saved.method}`
-          : `timingsByCity/${date}?city=${encodeURIComponent(p.city)}&country=${encodeURIComponent(p.country)}&method=${saved.method}`;
-      try {
-        const r = (await fetch(`https://api.aladhan.com/v1/${q}`).then((x) => x.json())) as {
-          data?: { timings: Record<string, string> };
-        };
-        timings = r.data?.timings ?? null;
-        if (timings) localStorage.setItem(CACHE, JSON.stringify({ date, timings }));
-      } catch {
-        return;
-      }
-    }
-    if (!timings) return;
-    const now = today.getHours() * 60 + today.getMinutes();
-    const toMin = (v: string) => {
-      const [h, m] = v.slice(0, 5).split(":").map(Number);
-      return (h ?? 0) * 60 + (m ?? 0);
-    };
-    const order = Object.keys(PRAYERS);
-    const next = order.find((k) => timings![k] && toMin(timings![k]!) > now) ?? "Fajr";
-    const at = timings[next]?.slice(0, 5) ?? "";
-    let diff = toMin(at) - now;
-    if (diff < 0) diff += 24 * 60;
-    const h = Math.floor(diff / 60);
-    const m = diff % 60;
-    const n = (v: number) => v.toLocaleString(ar ? "ar-EG" : "en");
-    const span = ar ? `${h ? `${n(h)} س ` : ""}${n(m)} د` : `${h ? `${h}h ` : ""}${m}m`;
-    const name = PRAYERS[next]?.[ar ? 0 : 1] ?? next;
-    label.textContent = `${name} ${at} — ${d.inTime} ${span}`;
   }
 
   async function daily(ar: boolean) {
@@ -413,7 +336,6 @@ const names = surahs.map((s) => surahName(s, locale));
     const ar = document.documentElement.lang === "ar";
     continueReading(d, ar);
     resumeListening(d);
-    void nextPrayer(d, ar);
   }
   document.addEventListener("astro:page-load", init);
 </script>

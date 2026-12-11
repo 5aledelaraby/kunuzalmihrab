@@ -312,19 +312,6 @@ test.describe("daily tools", () => {
     await page.locator("[data-reset]").click();
     await expect(page.locator("[data-count]")).toHaveText("0");
   });
-
-  test("qibla bearing from the visitor's location", async ({ browser }) => {
-    const ctx = await browser.newContext({
-      geolocation: { latitude: 30.0444, longitude: 31.2357 },
-      permissions: ["geolocation"],
-    });
-    const page = await ctx.newPage();
-    await page.goto("/ar/qibla");
-    await page.locator("[data-locate]").click();
-    // Cairo → Kaaba is about 136°.
-    await expect(page.locator("[data-bearing]")).toContainText(/13[5-7]\.\d°/);
-    await ctx.close();
-  });
 });
 
 test("ayah video maker opens with its canvas and controls", async ({ page }) => {
