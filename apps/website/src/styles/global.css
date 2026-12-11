@@ -2129,3 +2129,14 @@ a.surah-card:hover .surah-num {
   content-visibility: auto;
   contain-intrinsic-size: auto 2600px;
 }
+
+/* Long surahs: ayahs and mushaf pages far from the screen are not laid out until they come near
+   (Al-Baqarah has about 13,000 elements). Sizes are estimates that keep the scrollbar steady. */
+.verses article.ayah {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+section.mushaf[data-mushaf] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+}
