@@ -10,15 +10,30 @@ export const GET: APIRoute = () => {
     "",
     `> ${t("en", "brand.description")} ${t("ar", "brand.description")}`,
     "",
-    "Arabic is the default language (/ar); English is under /en.",
+    "Arabic is the default language (/ar); English is under /en; the main pages are also in 17 more languages (/fr, /tr, /ur, /id, /bn, /fa, /ms, /ru, /zh, /es, /pt, /it, /nl, /sq, /th, /sw, /vi).",
     "",
     "## Sections",
     "",
-    `- [القرآن الكريم — The Holy Quran](${site}/ar/quran): the 114 surahs${policy.quranText ? ", with Uthmani and simple script" : ""}`,
-    `- [الأجزاء — Juz index](${site}/ar/quran/juz)`,
+    `- [القرآن الكريم — The Holy Quran](${site}/ar/quran): the 114 surahs${policy.quranText ? ", in the Madinah Mushaf script, with al-Muyassar tafsir and more tafsirs" : ""}`,
+    ...(policy.quranText
+      ? [
+          `- [صفحة لكل آية — One page per ayah](${site}/ar/quran/2/255): e.g. /ar/quran/{surah}/{ayah}, with tafsir, listening and topics`,
+          `- [مواضيع القرآن — Quran topics](${site}/ar/topics): 150+ topics, each the ayahs that mention it or a well-known passage (stories of the prophets, events), with tafsir`,
+          `- [فهرس السور — Surah index](${site}/ar/quran/fahras): ayah counts, Makki/Madani, order of revelation`,
+          `- [آيات السجدة — Sajdah ayahs](${site}/ar/quran/sajdah)`,
+          `- [الأجزاء — Juz index](${site}/ar/quran/juz)`,
+        ]
+      : [`- [الأجزاء — Juz index](${site}/ar/quran/juz)`]),
     ...(policy.reciters
-      ? [`- [القرّاء — Reciters](${site}/ar/reciters): reciters and their recitations`]
+      ? [
+          `- [القرّاء — Reciters](${site}/ar/reciters): reciters and their recitations, by riwayah`,
+          `- [إذاعة القرآن — Quran radio](${site}/ar/radio)`,
+        ]
       : []),
+    `- [ختمة القرآن — Khatma planner](${site}/ar/khatma)`,
+    `- [صانع فيديو الآيات — Ayah video and image maker](${site}/ar/media)`,
+    `- [ألعاب قرآنية — Quran games](${site}/ar/games)`,
+    `- [الأحاديث — Hadith](${site}/ar/hadith) and [الأذكار — Adhkar](${site}/ar/adhkar)`,
     `- [الموسوعة — Encyclopedia](${site}/ar/encyclopedia)`,
     `- [English home](${site}/en)`,
     "",

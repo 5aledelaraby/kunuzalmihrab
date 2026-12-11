@@ -23,11 +23,17 @@ const name = surahName(s, locale);
 const ayahs = ayahsOfSurah(n);
 const num = (v: number) => formatNumber(locale, v);
 const place = s.revelationPlace === "makkah" ? t(locale, "quran.makkah") : t(locale, "quran.madinah");
-const title = `${t(locale, "quran.surah")} ${name}`;
+// Titles follow what people search for («سورة الكهف مكتوبة», «تفسير سورة…», «… mp3»).
+const title =
+  locale === "ar"
+    ? `سورة ${s.nameArabic} مكتوبة كاملة مع التفسير والاستماع`
+    : locale === "en"
+      ? `Surah ${s.nameSimple} (${s.nameArabic}) — Read, Listen & Tafsir`
+      : `${t(locale, "quran.surah")} ${name}`;
 const description =
   locale === "ar"
-    ? `سورة ${s.nameArabic} — ${place}، ${num(s.versesCount)} آية، الصفحات ${num(s.pages[0])}–${num(s.pages[1])}. اقرأ واستمع بالرسم العثماني.`
-    : `Surah ${s.nameSimple} (${s.nameArabic}) — ${place}, ${s.versesCount} verses, pages ${s.pages[0]}–${s.pages[1]}. Read in Uthmani script with English translation, and listen.`;
+    ? `اقرأ سورة ${s.nameArabic} مكتوبة كاملة برسم المصحف (${num(s.versesCount)} آية، ${place}، الصفحات ${num(s.pages[0])}–${num(s.pages[1])})، مع التفسير الميسّر وتفاسير ابن كثير والسعدي والطبري، واستمع إليها بأصوات أشهر القرّاء مع تتبّع الآيات.`
+    : `Read Surah ${s.nameSimple} (${s.nameArabic}) in full in the Mushaf script — ${place}, ${s.versesCount} verses, pages ${s.pages[0]}–${s.pages[1]} — with translation and tafsir, and listen to famous reciters with ayah-by-ayah follow-along.`;
 const path = `/quran/${n}`;
 const firstAyah = ayahs[0];
 const juz = firstAyah?.juz ?? 1;
