@@ -124,7 +124,10 @@ jobs:
               | jq -r '[.result[] | (.message // .my_chat_member // empty) | .chat | select(.type == "private") | .id] | last // empty')
           fi
           if [ -z "$chat" ]; then
-            echo "::error::Open your bot in Telegram, press Start, then run this workflow again."
+            # Telegram keeps a bot's messages for 24 hours only: a chat started earlier is not seen,
+            # so the owner sends the bot any new message (the bot's name is not secret).
+            bot=$(curl -fsS "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getMe" | jq -r '.result.username // empty' || true)
+            echo "::error::Send any message to @${bot:-your bot} in Telegram (Telegram forgets messages after 24 hours), then run this workflow again."
             exit 1
           fi
           echo "::add-mask::$chat"
