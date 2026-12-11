@@ -1963,3 +1963,31 @@ a.surah-card:hover .surah-num {
 .reader-bar:has(.surah-nav[open]) {
   z-index: 70;
 }
+
+/* Ayah image preview (scripts/ayah-image.ts) */
+.img-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: rgb(20 14 6 / 0.6);
+}
+.img-card {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: min(26rem, 100%);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+}
+.img-card img {
+  inline-size: 100%;
+  border-radius: var(--radius-md);
+}
+.img-actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+}

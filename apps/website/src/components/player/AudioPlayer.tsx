@@ -287,6 +287,69 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
     return () => window.removeEventListener("kunuz:recitation", onRecitation);
   }, [switchTo]);
 
+  /**
+   * Quran radio (pages/[locale]/radio.astro): a long, shuffled stream that plays on its own.
+   *   "mix"        — any reciter, any surah;
+   *   "reciter:ID" — one recitation, its surahs in random order;
+   *   "surah:N"    — one surah by many reciters.
+   */
+  const radio = useCallback(
+    async (station: string) => {
+      let catalog: Catalog;
+      try {
+        catalog = await loadCatalog(catalogUrl);
+      } catch {
+        flash(L("player.error"));
+        return;
+      }
+      catalogRef.current = catalog;
+      const all = catalog.recitations.filter((r) => r.surahs.length > 0);
+      const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)]!;
+      const shuffle = <T,>(xs: T[]) => {
+        const a = [...xs];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j]!, a[i]!];
+        }
+        return a;
+      };
+      let tracks: Track[] = [];
+      const [kind, arg] = station.split(":");
+      if (kind === "reciter") {
+        const rec = all.find((r) => r.id === Number(arg));
+        if (rec) tracks = shuffle(buildQueue(rec));
+      } else if (kind === "surah") {
+        const n = Number(arg);
+        tracks = shuffle(all.filter((r) => r.surahs.includes(n)))
+          .slice(0, 40)
+          .flatMap((r) => buildQueue(r).filter((t) => t.surah === n));
+      } else {
+        const seen = new Set<string>();
+        for (let i = 0; i < 400 && tracks.length < 40; i++) {
+          const rec = pick(all);
+          const t = pick(buildQueue(rec));
+          if (!seen.has(t.id)) {
+            seen.add(t.id);
+            tracks.push(t);
+          }
+        }
+      }
+      if (tracks.length === 0) {
+        flash(L("player.error"));
+        return;
+      }
+      dispatch({ type: "load", tracks, startIndex: 0, autoplay: true, resumeAt: 0 });
+      dispatch({ type: "setRepeat", mode: "all" });
+    },
+    [buildQueue, catalogUrl],
+  );
+
+  useEffect(() => {
+    const onRadio = (e: Event) => void radio(String((e as CustomEvent<string>).detail ?? "mix"));
+    window.addEventListener("kunuz:radio", onRadio);
+    return () => window.removeEventListener("kunuz:radio", onRadio);
+  }, [radio]);
+
   // Reciters for the current surah (the player's "choose reciter" list).
   const openReciters = async () => {
     setMenu("reciters");

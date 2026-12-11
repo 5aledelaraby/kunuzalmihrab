@@ -179,6 +179,8 @@ export const ar = {
   "home.surahList": "قائمة السور",
   "rb.searchSurah": "ابحث عن سورة",
   "rb.searchNumber": "اكتب الرقم",
+  "nav.radio": "إذاعة القرآن",
+  "quran.shareImage": "صورة الآية للمشاركة",
   "reader.mode": "وضع القراءة",
   "reader.modeArabic": "النص فقط",
   "reader.modeTranslation": "مع التفسير",

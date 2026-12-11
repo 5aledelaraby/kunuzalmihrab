@@ -1,0 +1,196 @@
+---
+/**
+ * Quran radio (as on quran.com): stations that play on their own, shuffled, without end.
+ * The player builds each station from the audio catalogue (components/player/AudioPlayer.tsx).
+ */
+import { formatNumber } from "@mihrab/i18n";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Icon from "../../components/Icon.astro";
+import Base from "../../layouts/Base.astro";
+import { reciters } from "../../lib/data";
+import { assertLocale, localePaths, policy } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const num = (v: number) => formatNumber(locale, v);
+
+// Well-known reciters: each one's most complete murattal recitation.
+const WANTED = ["العفاسي", "عبد الباسط", "المنشاوي", "الحصري", "السديس", "الشريم", "المعيقلي", "الدوسري", "القطامي", "الغامدي", "العجمي", "الشاطري"];
+const famous = WANTED.flatMap((w) => {
+  const r = reciters.find((x) => x.nameAr.includes(w));
+  if (!r) return [];
+  const best = [...r.recitations].sort((a, b) => b.surahs.length - a.surahs.length)[0];
+  return best && best.surahs.length >= 60 ? [{ id: best.id, nameAr: r.nameAr, nameEn: r.nameEn, count: best.surahs.length }] : [];
+});
+const SURAHS = [
+  { n: 18, ar: "الكهف", en: "Al-Kahf" },
+  { n: 36, ar: "يس", en: "Ya-Sin" },
+  { n: 67, ar: "الملك", en: "Al-Mulk" },
+  { n: 55, ar: "الرحمن", en: "Ar-Rahman" },
+  { n: 56, ar: "الواقعة", en: "Al-Waqi'ah" },
+  { n: 2, ar: "البقرة", en: "Al-Baqarah" },
+];
+const T = ar
+  ? {
+      title: "إذاعة القرآن الكريم",
+      intro: "اختر محطة وتُشغَّل التلاوات وحدها بلا توقف، بترتيب عشوائي.",
+      mixTitle: "تلاوات منوّعة",
+      mixText: "قرّاء وسور مختلفة، واحدة تلو الأخرى.",
+      play: "تشغيل",
+      surahs: "سورة بأصوات القرّاء",
+      surahText: (s: string) => `سورة ${s} بأصوات قرّاء مختلفين`,
+      reciters: "محطات القرّاء",
+      reciterText: (n: number) => `${num(n)} سورة بترتيب عشوائي`,
+    }
+  : {
+      title: "Quran radio",
+      intro: "Pick a station and the recitations play on their own, without end, in random order.",
+      mixTitle: "Mixed recitations",
+      mixText: "Different reciters and surahs, one after another.",
+      play: "Play",
+      surahs: "One surah, many reciters",
+      surahText: (s: string) => `Surah ${s} by different reciters`,
+      reciters: "Reciter stations",
+      reciterText: (n: number) => `${num(n)} surahs in random order`,
+    };
+---
+
+<Base locale={locale} title={T.title} description={T.intro} path="/radio">
+  <div class="container">
+    <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/radio` }]} />
+    <h1>{T.title}</h1>
+    <p class="lead">{T.intro}</p>
+    {
+      !policy.reciters ? null : (
+        <>
+          <button type="button" class="station station-hero" data-radio="mix">
+            <span class="st-icon" aria-hidden="true">
+              <Icon name="play" />
+            </span>
+            <span>
+              <strong>{T.mixTitle}</strong>
+              <span class="st-sub">{T.mixText}</span>
+            </span>
+          </button>
+
+          <h2 class="section-title">{T.surahs}</h2>
+          <div class="stations">
+            {SURAHS.map((s, i) => (
+              <button type="button" class="station" data-radio={`surah:${s.n}`} style={`--c:${["#1f7a5a", "#2f6aa8", "#7a4fb0", "#b26a12", "#14808a", "#a8473f"][i]}`}>
+                <span class="sn-c" aria-hidden="true">
+                  {String(s.n).padStart(3, "0")}
+                </span>
+                <span>
+                  <strong>{ar ? `سورة ${s.ar}` : `Surah ${s.en}`}</strong>
+                  <span class="st-sub">{T.surahText(ar ? s.ar : s.en)}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <h2 class="section-title">{T.reciters}</h2>
+          <div class="stations">
+            {famous.map((r) => (
+              <button type="button" class="station" data-radio={`reciter:${r.id}`}>
+                <span class="st-icon small" aria-hidden="true">
+                  <Icon name="mic" />
+                </span>
+                <span>
+                  <strong>{ar ? r.nameAr : (r.nameEn ?? r.nameAr)}</strong>
+                  <span class="st-sub">{T.reciterText(r.count)}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </>
+      )
+    }
+  </div>
+</Base>
+
+<script>
+  document.addEventListener("click", (e) => {
+    const b = (e.target as Element | null)?.closest<HTMLElement>("[data-radio]");
+    if (!b) return;
+    document.querySelectorAll("[data-radio].is-on").forEach((x) => x.classList.remove("is-on"));
+    b.classList.add("is-on");
+    window.dispatchEvent(new CustomEvent("kunuz:radio", { detail: b.dataset.radio }));
+  });
+</script>
+
+<style>
+  .station {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    inline-size: 100%;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+    color: var(--color-text);
+    text-align: start;
+    cursor: pointer;
+    font: inherit;
+    transition: border-color var(--motion-fast);
+  }
+  .station:hover,
+  .station.is-on {
+    border-color: var(--c, var(--color-accent));
+  }
+  .station strong {
+    display: block;
+    font-size: var(--text-md);
+  }
+  .st-sub {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .station-hero {
+    margin-block: var(--space-4) var(--space-5);
+    padding: var(--space-5);
+    background: linear-gradient(135deg, #0f3d30, #0b2f25);
+    border: 0;
+    color: #f6ecd5;
+  }
+  .station-hero .st-sub {
+    color: #cfc3a4;
+  }
+  .station-hero strong {
+    font-size: var(--text-xl);
+  }
+  .st-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    flex: none;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #e9cd86, #c9a24f);
+    color: #1d150a;
+  }
+  .st-icon.small {
+    inline-size: 2.6rem;
+    block-size: 2.6rem;
+    background: var(--color-surface);
+    color: var(--color-accent);
+  }
+  .st-icon :global(svg) {
+    inline-size: 50%;
+    block-size: 50%;
+  }
+  .stations {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--space-3);
+    margin-block-end: var(--space-6);
+  }
+  .station .sn-c {
+    font-size: 2rem;
+    color: var(--c);
+    min-inline-size: 3.2rem;
+    text-align: center;
+  }
+</style>

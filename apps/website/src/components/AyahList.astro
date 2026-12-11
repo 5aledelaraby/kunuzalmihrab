@@ -98,6 +98,7 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
                           <Icon name="dots" />
                         </summary>
                         <div class="ab-menu" role="menu">
+                          {policy.quranText && <button type="button" role="menuitem" data-ayah-image>{t(locale, "quran.shareImage")}</button>}
                           <button type="button" role="menuitem" data-copy-link={a.key} data-done={t(locale, "quran.linkCopied")}>{t(locale, "quran.copyLink")}</button>
                           <a role="menuitem" href={`/${locale}/quran/page/${a.page}#v${a.surah}-${a.ayah}`}>{t(locale, "quran.openInMushaf")} ({formatNumber(locale, a.page)})</a>
                           <a role="menuitem" href={`/${locale}/quran/juz/${a.juz}`}>{t(locale, "quran.juz")} {formatNumber(locale, a.juz)}</a>
@@ -143,6 +144,7 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
   import "../scripts/tafsir";
   import "../scripts/ayah-extras";
   import "../scripts/qcf-verses";
+  import "../scripts/ayah-image";
 </script>
 
 <style>
