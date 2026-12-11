@@ -36,3 +36,15 @@ describe("site worker", () => {
     expect(await (await get("https://kunuzalmihrab.com/v1x")).text()).toBe("asset /v1x");
   });
 });
+
+describe("pages made only in Arabic and English", () => {
+  it("sends other languages to the English page", async () => {
+    const env = { ASSETS: { fetch: async () => new Response("asset") } } as never;
+    const ctx = { waitUntil: () => undefined } as never;
+    const res = await site.fetch(new Request("https://kunuzalmihrab.com/fr/quran/page/5"), env, ctx);
+    expect(res.status).toBe(302);
+    expect(res.headers.get("location")).toBe("https://kunuzalmihrab.com/en/quran/page/5");
+    const juz = await site.fetch(new Request("https://kunuzalmihrab.com/ur/quran/juz"), env, ctx);
+    expect(juz.headers.get("location")).toBe("https://kunuzalmihrab.com/en/quran/juz");
+  });
+});

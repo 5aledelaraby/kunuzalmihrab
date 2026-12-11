@@ -34,6 +34,17 @@
       "/audio-timing/*",
       "/offline-audio/*",
       "/t",
+      // Pages made only in Arabic and English: other languages are sent to the English page.
+      "/*/quran/page/*",
+      "/*/quran/juz",
+      "/*/quran/juz/*",
+      "/*/quran/hizb/*",
+      "/*/reciters/*",
+      "/*/library",
+      "/*/encyclopedia",
+      "/*/sources",
+      "!/ar/*",
+      "!/en/*",
     ],
   },
   "vars": {
