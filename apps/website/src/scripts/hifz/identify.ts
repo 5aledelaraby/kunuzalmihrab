@@ -3,7 +3,7 @@
  * (/data/plain.json, plain letters). Pairs of neighbouring words find the likely places quickly;
  * each is then aligned word by word over that ayah and the two after it (a recitation may run on).
  */
-import { align, frame, plainWord } from "./align";
+import { align, plainWord, skeleton } from "./align";
 
 interface Index {
   ayahs: string[][];
@@ -25,7 +25,7 @@ function load(): Promise<Index> {
         else if (l[l.length - 1] !== i) l.push(i);
       };
       ayahs.forEach((ws, i) => {
-        const fs = ws.map(frame);
+        const fs = ws.map(skeleton);
         fs.forEach((f, x) => {
           if (f.length >= 3) add(singles, f, i);
           if (x + 1 < fs.length) add(pairs, `${f} ${fs[x + 1]}`, i);
@@ -52,7 +52,7 @@ export async function identify(heard: string[]): Promise<Found[]> {
   const ix = await load();
   const hp = heard.map(plainWord).filter(Boolean);
   if (!hp.length) return [];
-  const hf = hp.map(frame);
+  const hf = hp.map(skeleton);
   const score = new Map<number, number>();
   const bump = (i: number, v: number) => score.set(i, (score.get(i) ?? 0) + v);
   for (let x = 0; x + 1 < hf.length; x++)

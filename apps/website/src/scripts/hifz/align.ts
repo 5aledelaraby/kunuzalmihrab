@@ -34,12 +34,36 @@ export const plainWord = (w: string) =>
 export const frame = (p: string) =>
   p.slice(0, 1) + p.slice(1).replace(/[\u0627\u0648\u064A\u0621\u0649]/g, "");
 
+/**
+ * Letters that speech recognition often confuses, as can a reader's pronunciation (ق/ك، ص/س، ض/د،
+ * ط/ت، ح/ه، ع/ا، ذ، ظ، ث، غ): matched as one sound. This page checks memorization (a missing or
+ * different word), not pronunciation, which stays with the teacher.
+ */
+const SOUND: Record<string, string> = {
+  "\u0642": "\u0643",
+  "\u0635": "\u0633",
+  "\u062B": "\u0633",
+  "\u0636": "\u062F",
+  "\u0638": "\u0632",
+  "\u0630": "\u0632",
+  "\u0637": "\u062A",
+  "\u062D": "\u0647",
+  "\u0639": "\u0627",
+  "\u063A": "\u062E",
+};
+const sound = (f: string) =>
+  f.replace(/[\u0642\u0635\u062B\u0636\u0638\u0630\u0637\u062D\u0639\u063A]/g, (c) => SOUND[c]!);
+
 interface Norm {
   p: string;
   f: string;
+  s: string;
 }
-const norm = (p: string): Norm => ({ p, f: frame(p) });
-const same = (a: Norm, b: Norm) => !!a.p && !!b.p && (a.p === b.p || (a.f === b.f && b.f.length >= 2));
+/** The word's skeleton as heard: its frame with letters often confused taken as one sound. */
+export const skeleton = (p: string) => frame(sound(p));
+const norm = (p: string): Norm => ({ p, f: frame(p), s: skeleton(p) });
+const same = (a: Norm, b: Norm) =>
+  !!a.p && !!b.p && (a.p === b.p || (b.f.length >= 2 && (a.f === b.f || a.s === b.s)));
 
 export function sameWord(heard: string, word: string): boolean {
   return same(norm(plainWord(heard)), norm(plainWord(word)));
