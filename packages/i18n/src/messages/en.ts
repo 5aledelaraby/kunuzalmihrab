@@ -179,6 +179,7 @@ export const en: Record<MessageKey, string> = {
   "rb.searchSurah": "Search surah",
   "rb.searchNumber": "Type a number",
   "nav.radio": "Quran radio",
+  "nav.khatma": "Khatma planner",
   "quran.shareImage": "Share as image",
   "quran.prevHizb": "Previous hizb",
   "quran.nextHizb": "Next hizb",

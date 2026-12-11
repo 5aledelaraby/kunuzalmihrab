@@ -10,6 +10,7 @@ export const KEYS = {
   bookmarks: "bookmarks",
   gameComplete: "game-complete",
   history: "history",
+  khatma: "khatma",
   lastRead: "last-read",
   favReciters: "fav-reciters",
   recent: "recent-audio",

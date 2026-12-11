@@ -1,0 +1,340 @@
+---
+/**
+ * Khatma planner (like quran.com's reading goals): pick how many days to finish the Quran in, and
+ * the 604 mushaf pages are split evenly into a daily portion. Progress stays on this device.
+ */
+import { formatNumber } from "@mihrab/i18n";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Base from "../../layouts/Base.astro";
+import { ayahs, surahs } from "../../lib/data";
+import { assertLocale, localePaths } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const L = (a: string, e: string) => (ar ? a : e);
+const num = (v: number) => formatNumber(locale, v);
+
+// Where each mushaf page starts: [surah, ayah] (index 0 = page 1).
+const pageStart: [number, number][] = [];
+for (const a of ayahs) if (!pageStart[a.page - 1]) pageStart[a.page - 1] = [a.surah, a.ayah];
+const names = surahs.map((s) => (ar ? s.nameArabic : s.nameSimple));
+const PRESETS = [3, 7, 10, 15, 20, 30, 60, 90];
+
+const T = {
+  title: L("ختمة القرآن", "Finish the Quran (khatma)"),
+  intro: L(
+    "اختر عدد الأيام التي تريد أن تختم فيها القرآن، ونقسّم لك صفحات المصحف (٦٠٤ صفحة) على الأيام بالتساوي، ونتابع معك وِردك كل يوم.",
+    "Pick how many days you want to finish the Quran in. We split the 604 mushaf pages evenly across the days and keep track of each day's portion with you.",
+  ),
+  days: L("عدد الأيام", "Number of days"),
+  custom: L("عدد آخر", "Other"),
+  start: L("ابدأ الختمة", "Start"),
+  today: L("وِرد اليوم", "Today's portion"),
+  read: L("اقرأ الآن", "Read now"),
+  markDone: L("قرأته ✓", "Done ✓"),
+  progress: L("التقدّم", "Progress"),
+  all: L("كل الأيام", "All days"),
+  reset: L("ختمة جديدة", "New khatma"),
+  resetAsk: L("هل تريد بدء ختمة جديدة؟ سيُمسح تقدّمك الحالي.", "Start a new khatma? Your current progress will be cleared."),
+  finished: L("ما شاء الله، أتممت الختمة.", "Masha'Allah, you have finished the Quran."),
+  day: L("اليوم", "Day"),
+  pages: L("الصفحات", "Pages"),
+  perDay: L("صفحة في اليوم تقريبًا", "pages a day, about"),
+  local: L("يُحفظ تقدّمك على هذا الجهاز فقط.", "Your progress is kept on this device only."),
+};
+const data = { pageStart, names, locale, digits: ar ? "ar" : "en", t: T };
+---
+
+<Base locale={locale} title={T.title} description={T.intro} path="/khatma">
+  <div class="container narrow">
+    <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/khatma` }]} />
+    <h1>{T.title}</h1>
+    <p class="lead">{T.intro}</p>
+
+    <section class="kh-setup card" data-kh-setup>
+      <h2 class="h3">{T.days}</h2>
+      <div class="kh-chips" role="radiogroup" aria-label={T.days}>
+        {
+          PRESETS.map((d) => (
+            <button type="button" class="kh-chip" role="radio" aria-checked={d === 30 ? "true" : "false"} data-days={d}>
+              {num(d)}
+            </button>
+          ))
+        }
+        <label class="kh-custom">
+          <span>{T.custom}</span>
+          <input type="number" min="1" max="365" inputmode="numeric" data-custom />
+        </label>
+      </div>
+      <p class="muted" data-rate></p>
+      <button type="button" class="btn btn-primary" data-start>{T.start}</button>
+    </section>
+
+    <section class="kh-plan" data-kh-plan hidden>
+      <div class="kh-today card">
+        <h2 class="h3">{T.today}</h2>
+        <p class="kh-portion" data-today></p>
+        <div class="kh-actions">
+          <a class="btn btn-primary" data-read href="#">{T.read}</a>
+          <button type="button" class="btn" data-done>{T.markDone}</button>
+        </div>
+        <p class="kh-finished" data-finished hidden>{T.finished}</p>
+      </div>
+
+      <h2 class="h3">{T.progress}</h2>
+      <div class="kh-bar" aria-hidden="true"><span data-bar></span></div>
+      <p class="muted" data-count></p>
+
+      <details class="kh-all">
+        <summary>{T.all}</summary>
+        <ol class="kh-list plain" data-list></ol>
+      </details>
+      <p class="muted small">{T.local}</p>
+      <button type="button" class="btn" data-reset>{T.reset}</button>
+    </section>
+  </div>
+</Base>
+
+<script is:inline type="application/json" id="kh-data" set:html={JSON.stringify(data)} />
+
+<script>
+  import { KEYS, read, write } from "../../lib/storage";
+
+  type Plan = { days: number; start: string; done: number[] };
+  type Data = {
+    pageStart: [number, number][];
+    names: string[];
+    locale: string;
+    digits: string;
+    t: Record<string, string>;
+  };
+  const el = document.getElementById("kh-data");
+  if (el) init(JSON.parse(el.textContent ?? "{}") as Data);
+
+  function init(D: Data) {
+    const fmt = new Intl.NumberFormat(D.digits === "ar" ? "ar-EG" : "en");
+    const n = (v: number) => fmt.format(v);
+    const pc = new Intl.NumberFormat(D.digits === "ar" ? "ar-EG" : "en", { style: "percent" });
+    const $ = <T extends Element>(s: string) => document.querySelector<T>(s);
+    const setup = $<HTMLElement>("[data-kh-setup]")!;
+    const plan = $<HTMLElement>("[data-kh-plan]")!;
+    const custom = $<HTMLInputElement>("[data-custom]")!;
+    let chosen = 30;
+
+    const portion = (days: number, i: number) => {
+      const from = Math.floor((i * 604) / days) + 1;
+      const to = Math.floor(((i + 1) * 604) / days);
+      return { from, to: Math.max(from, to) };
+    };
+    const where = (page: number) => {
+      const [s, a] = D.pageStart[page - 1] ?? [1, 1];
+      return `${D.names[s - 1]} ${n(a)}`;
+    };
+    const label = (p: { from: number; to: number }) =>
+      `${D.t.pages} ${n(p.from)}${p.to > p.from ? `–${n(p.to)}` : ""} · ${where(p.from)}`;
+    const pageHref = (page: number) => `/${D.locale}/quran/page/${page}`;
+    const dayIndex = (pl: Plan) => {
+      const start = new Date(pl.start + "T00:00:00");
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      return Math.min(pl.days - 1, Math.max(0, Math.round((today.getTime() - start.getTime()) / 86400000)));
+    };
+    const rate = () => {
+      const r = $<HTMLElement>("[data-rate]")!;
+      r.textContent = `${n(Math.round((604 / chosen) * 10) / 10)} ${D.t.perDay}`;
+    };
+
+    setup.addEventListener("click", (e) => {
+      const b = (e.target as Element).closest<HTMLElement>("[data-days]");
+      if (!b) return;
+      chosen = Number(b.dataset.days);
+      custom.value = "";
+      setup.querySelectorAll("[data-days]").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+      rate();
+    });
+    custom.addEventListener("input", () => {
+      const v = Math.round(Number(custom.value));
+      if (v >= 1 && v <= 365) {
+        chosen = v;
+        setup.querySelectorAll("[data-days]").forEach((x) => x.setAttribute("aria-checked", "false"));
+        rate();
+      }
+    });
+    $("[data-start]")!.addEventListener("click", () => {
+      const d = new Date();
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      write(KEYS.khatma, { days: chosen, start: iso, done: [] } satisfies Plan);
+      render();
+    });
+    $("[data-done]")!.addEventListener("click", () => {
+      const pl = read<Plan | null>(KEYS.khatma, null);
+      if (!pl) return;
+      // Mark the first unread day (so a missed day is caught up first).
+      const next = Array.from({ length: pl.days }, (_, i) => i).find((i) => !pl.done.includes(i));
+      if (next !== undefined) pl.done.push(next);
+      write(KEYS.khatma, pl);
+      render();
+    });
+    $("[data-reset]")!.addEventListener("click", () => {
+      if (!confirmReset()) return;
+      write(KEYS.khatma, null);
+      render();
+    });
+    $("[data-list]")!.addEventListener("change", (e) => {
+      const c = e.target as HTMLInputElement;
+      const pl = read<Plan | null>(KEYS.khatma, null);
+      if (!pl || !c.dataset.i) return;
+      const i = Number(c.dataset.i);
+      pl.done = c.checked ? [...new Set([...pl.done, i])] : pl.done.filter((x) => x !== i);
+      write(KEYS.khatma, pl);
+      render();
+    });
+
+    // A plain question in the page (browser dialogs are avoided elsewhere on the site too).
+    function confirmReset() {
+      const b = $<HTMLButtonElement>("[data-reset]")!;
+      if (b.dataset.armed) return true;
+      b.dataset.armed = "1";
+      b.textContent = D.t.resetAsk ?? "";
+      setTimeout(() => {
+        delete b.dataset.armed;
+        b.textContent = D.t.reset ?? "";
+      }, 5000);
+      return false;
+    }
+
+    function render() {
+      const pl = read<Plan | null>(KEYS.khatma, null);
+      setup.hidden = !!pl;
+      plan.hidden = !pl;
+      if (!pl) {
+        rate();
+        return;
+      }
+      const next = Array.from({ length: pl.days }, (_, i) => i).find((i) => !pl.done.includes(i));
+      const finished = next === undefined;
+      const i = finished ? dayIndex(pl) : next;
+      const p = portion(pl.days, i);
+      $<HTMLElement>("[data-today]")!.textContent = `${D.t.day} ${n(i + 1)} / ${n(pl.days)} — ${label(p)}`;
+      $<HTMLAnchorElement>("[data-read]")!.href = pageHref(p.from);
+      $<HTMLElement>("[data-done]")!.hidden = finished;
+      $<HTMLElement>("[data-finished]")!.hidden = !finished;
+      const pct = Math.round((pl.done.length / pl.days) * 100);
+      $<HTMLElement>("[data-bar]")!.style.inlineSize = `${pct}%`;
+      $<HTMLElement>("[data-count]")!.textContent = `\u2068${n(pl.done.length)} / ${n(pl.days)}\u2069 · \u2068${pc.format(pct / 100)}\u2069`;
+      const today = dayIndex(pl);
+      $<HTMLElement>("[data-list]")!.innerHTML = Array.from({ length: pl.days }, (_, d) => {
+        const q = portion(pl.days, d);
+        const on = pl.done.includes(d);
+        return `<li class="${d === today ? "is-today" : ""}"><label><input type="checkbox" data-i="${d}" ${on ? "checked" : ""}> <span>${D.t.day} ${n(d + 1)}</span></label> <a href="${pageHref(q.from)}">${label(q)}</a></li>`;
+      }).join("");
+    }
+    render();
+  }
+</script>
+
+<style>
+  .narrow {
+    max-inline-size: 44rem;
+  }
+  .kh-setup,
+  .kh-today {
+    padding: var(--space-5);
+    margin-block: var(--space-4);
+  }
+  .kh-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    margin-block-end: var(--space-3);
+  }
+  .kh-chip {
+    min-inline-size: 3rem;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+  }
+  .kh-chip[aria-checked="true"] {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-color: var(--color-primary);
+  }
+  .kh-custom {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+  }
+  .kh-custom input {
+    inline-size: 5rem;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+  }
+  .kh-portion {
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+  .kh-actions {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+  .kh-finished {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+  .kh-bar {
+    block-size: 0.6rem;
+    border-radius: 999px;
+    background: var(--color-surface);
+    overflow: hidden;
+  }
+  .kh-bar span {
+    display: block;
+    block-size: 100%;
+    inline-size: 0;
+    background: var(--color-accent);
+    transition: inline-size var(--motion-fast);
+  }
+  .kh-all {
+    margin-block: var(--space-4);
+  }
+  .kh-all summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .kh-list {
+    display: grid;
+    gap: var(--space-1);
+    margin-block-start: var(--space-3);
+  }
+  .kh-list :global(li) {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+  }
+  .kh-list :global(li.is-today) {
+    background: var(--color-surface);
+  }
+  .kh-list :global(label) {
+    display: inline-flex;
+    gap: var(--space-2);
+    min-inline-size: 5.5rem;
+  }
+  .small {
+    font-size: var(--text-sm);
+  }
+</style>
