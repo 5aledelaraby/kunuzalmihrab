@@ -45,7 +45,8 @@ export class Recorder {
   }
   async start() {
     this.stream = await navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
+      // Recitation is melodic: noise suppression and echo cancellation (made for calls) can blur it.
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true, channelCount: 1 },
     });
     try {
       const AC =

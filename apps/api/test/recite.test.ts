@@ -57,6 +57,44 @@ describe("recite (speech to text)", () => {
     ]);
     expect(seen[0]?.language).toBe("ar");
   });
+  it("leaves out what was heard in silence", async () => {
+    const env = {
+      AI: {
+        run: async () => ({
+          text: "الله الصمد اشتركوا في القناة",
+          segments: [
+            {
+              start: 0,
+              end: 2,
+              text: "الله الصمد",
+              words: [
+                { word: "الله", start: 0, end: 1 },
+                { word: "الصمد", start: 1, end: 2 },
+              ],
+            },
+            {
+              start: 2.5,
+              end: 4,
+              text: " اشتركوا في القناة",
+              words: [{ word: "اشتركوا", start: 2.5, end: 3 }],
+            },
+            {
+              start: 4,
+              end: 5,
+              text: " بسم",
+              no_speech_prob: 0.9,
+              avg_logprob: -1.2,
+              words: [{ word: "بسم", start: 4, end: 5 }],
+            },
+          ],
+        }),
+      },
+    };
+    const res = await handleRecite(post(wav(20_000), { "cf-connecting-ip": "5.5.5.5" }), env);
+    const body = (await res.json()) as { text: string; words: [string, number, number][] };
+    expect(body.text).toBe("الله الصمد");
+    expect(body.words.map((w) => w[0])).toEqual(["الله", "الصمد"]);
+  });
   it("spaces calls from one address", async () => {
     const env = { AI: { run: async () => ({ text: "x" }) } };
     let last = 200;

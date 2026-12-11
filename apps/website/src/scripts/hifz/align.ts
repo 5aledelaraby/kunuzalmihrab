@@ -61,11 +61,14 @@ export interface Alignment {
 }
 
 const MATCH = 10;
+/** Each run of skipped ayah words costs GAP; in live mode each skipped word also costs SKIP. */
 const SKIP = 3;
+const GAP = 4;
 
 /**
  * Aligns heard words with ayah words. `open`: the recitation may not have reached the end yet,
- * so ayah words after the last one reached are "pending" (live recitation).
+ * so ayah words after the last one reached are "pending" (live recitation). Skipped words then
+ * cost a little, a run of them a little more, so one skipped ayah is preferred to scattered gaps.
  */
 export function align(heard: string[], words: string[], opts: { open?: boolean } = {}): Alignment {
   const open = !!opts.open;
@@ -77,26 +80,35 @@ export function align(heard: string[], words: string[], opts: { open?: boolean }
   const W = wp.map(norm);
   const H2 = hp.map((p, i) => (i + 1 < n ? norm(p + hp[i + 1]) : null));
   const W2 = wp.map((p, j) => (j + 1 < m ? norm(p + wp[j + 1]) : null));
-  // best[i][j]: the best score using heard[i..] and words[j..]. A matched ayah word scores MATCH;
-  // in open mode an ayah word skipped before a later match costs SKIP (the end stays free).
-  const best = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
-  const skipCost = open ? SKIP : 0;
+  // Both ways, one run of missing words is preferred to several scattered ones.
+  const skip = open ? SKIP : 0;
+  const gap = GAP;
+  const NONE = -1e9;
+  // best0[i][j] / best1[i][j]: the best score using heard[i..] and words[j..], outside or inside a
+  // run of skipped ayah words. A matched ayah word scores MATCH; the end stays free.
+  const best0 = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+  const best1 = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+  const matchHere = (i: number, j: number) => {
+    let v = NONE;
+    if (same(H[i]!, W[j]!)) v = Math.max(v, MATCH + best0[i + 1]![j + 1]!);
+    const h2 = H2[i];
+    if (h2 && same(h2, W[j]!)) v = Math.max(v, MATCH + best0[i + 2]![j + 1]!);
+    const w2 = W2[j];
+    if (w2 && same(H[i]!, w2)) v = Math.max(v, 2 * MATCH + best0[i + 1]![j + 2]!);
+    return v;
+  };
   for (let i = n; i >= 0; i--) {
-    const row = best[i]!;
-    const next = best[i + 1];
-    const next2 = best[i + 2];
+    const r0 = best0[i]!;
+    const r1 = best1[i]!;
     for (let j = m; j >= 0; j--) {
       if (i === n || j === m) {
-        row[j] = 0;
+        r0[j] = 0;
+        r1[j] = 0;
         continue;
       }
-      let v = Math.max(next![j]!, row[j + 1]! - skipCost);
-      if (same(H[i]!, W[j]!)) v = Math.max(v, MATCH + next![j + 1]!);
-      const h2 = H2[i];
-      if (h2 && same(h2, W[j]!)) v = Math.max(v, MATCH + next2![j + 1]!);
-      const w2 = W2[j];
-      if (w2 && same(H[i]!, w2)) v = Math.max(v, 2 * MATCH + next![j + 2]!);
-      row[j] = v;
+      const mt = matchHere(i, j);
+      r0[j] = Math.max(mt, best0[i + 1]![j]!, r1[j + 1]! - skip - gap);
+      r1[j] = Math.max(mt, best1[i + 1]![j]!, r1[j + 1]! - skip);
     }
   }
   const states = new Array<WordState>(m).fill("missing");
@@ -113,22 +125,29 @@ export function align(heard: string[], words: string[], opts: { open?: boolean }
   };
   let i = 0;
   let j = 0;
+  let inGap = false;
   while (i < n && j < m) {
-    const here = best[i]![j]!;
-    if (same(H[i]!, W[j]!) && here === MATCH + best[i + 1]![j + 1]!) {
+    const here = (inGap ? best1 : best0)[i]![j]!;
+    if (same(H[i]!, W[j]!) && here === MATCH + best0[i + 1]![j + 1]!) {
       take(j, 1, i, 1);
       i++;
       j++;
-    } else if (H2[i] && same(H2[i]!, W[j]!) && here === MATCH + best[i + 2]![j + 1]!) {
+      inGap = false;
+    } else if (H2[i] && same(H2[i]!, W[j]!) && here === MATCH + best0[i + 2]![j + 1]!) {
       take(j, 1, i, 2);
       i += 2;
       j++;
-    } else if (W2[j] && same(H[i]!, W2[j]!) && here === 2 * MATCH + best[i + 1]![j + 2]!) {
+      inGap = false;
+    } else if (W2[j] && same(H[i]!, W2[j]!) && here === 2 * MATCH + best0[i + 1]![j + 2]!) {
       take(j, 2, i, 1);
       i++;
       j += 2;
-    } else if (here === best[i + 1]![j]!) i++;
-    else j++;
+      inGap = false;
+    } else if (here === (inGap ? best1 : best0)[i + 1]![j]!) i++;
+    else {
+      j++;
+      inGap = true;
+    }
   }
   // Runs of unmatched ayah words: "wrong" when unmatched heard words sit in their place, else
   // "missing"; in open mode the run after the last word reached is pending, except that heard

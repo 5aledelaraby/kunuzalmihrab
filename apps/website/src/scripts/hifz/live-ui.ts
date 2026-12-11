@@ -89,6 +89,8 @@ export function initLive(c: Ctx) {
   /** Opens the panel on these ayahs, ready to start. */
   async function open(ks: string[]) {
     cancel();
+    // Warms the cache for the microphone's worklet, so listening starts at once.
+    void fetch("/hifz-capture.js").catch(() => undefined);
     keys = ks;
     hide = c.chip("ltext") !== "show";
     hint = c.$<HTMLInputElement>("[data-hint-first]").checked;

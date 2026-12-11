@@ -23,6 +23,17 @@ const ORIGINS = new Set([
   "http://127.0.0.1:4321",
   "http://localhost:8787",
 ]);
+/**
+ * What speech recognition sometimes "hears" in silence or noise (phrases from subtitled videos),
+ * never Quran: such segments are dropped.
+ */
+const NOT_SPEECH = [
+  /اشترك(وا)? في القناة/,
+  /شكرا? (لكم )?(على|ل)ل?مشاهدة/,
+  /لا تنس(وا|ى)? الاشتراك/,
+  /ترجمة نانسي|نانسي قنقر/,
+  /subscribe|thanks? (you )?for watching/i,
+];
 const WINDOW_MS = 60_000;
 const PER_WINDOW = 120;
 const recent = new Map<string, number[]>();
@@ -89,11 +100,29 @@ export async function handleRecite(request: Request, env: ReciteEnv, now = Date.
       segments?: {
         start?: number;
         end?: number;
+        text?: string;
+        no_speech_prob?: number;
+        avg_logprob?: number;
         words?: { word?: string; start?: number; end?: number }[];
       }[];
     };
-    const text = typeof r.text === "string" ? r.text.trim().slice(0, 4000) : "";
-    const seg = Array.isArray(r.segments) ? r.segments : [];
+    const all = Array.isArray(r.segments) ? r.segments : [];
+    // Segments that are most likely silence, or a known phrase heard in noise, are left out.
+    const seg = all.filter(
+      (s) =>
+        !NOT_SPEECH.some((rx) => rx.test(s.text ?? "")) &&
+        !((s.no_speech_prob ?? 0) > 0.6 && (s.avg_logprob ?? 0) < -0.8),
+    );
+    const whole = typeof r.text === "string" ? r.text : "";
+    const text = (
+      all.some((s) => typeof s.text === "string")
+        ? seg.map((s) => (s.text ?? "").trim()).join(" ")
+        : NOT_SPEECH.some((rx) => rx.test(whole))
+          ? ""
+          : whole
+    )
+      .trim()
+      .slice(0, 4000);
     const start = seg.length ? Number(seg[0]?.start ?? 0) : 0;
     const end = seg.length ? Number(seg[seg.length - 1]?.end ?? 0) : 0;
     const round = (x: unknown) => Math.round((Number(x) || 0) * 100) / 100;

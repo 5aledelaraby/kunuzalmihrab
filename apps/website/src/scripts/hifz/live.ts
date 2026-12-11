@@ -12,8 +12,13 @@ import { ReciteError, encodeWav, recognize, recordingType } from "./voice";
 const RATE = 16000;
 /** The longest live session: thirty minutes. */
 export const LIVE_MAX_SECONDS = 30 * 60;
-/** How much recent audio is kept for clips of the mistakes (three minutes). */
-const KEEP_SAMPLES = 3 * 60 * RATE;
+/**
+ * How much audio is kept (16-bit, about 19 MB): for the clips of the mistakes and, when the whole
+ * session fits, a final check of the whole recitation at once (more context, more accurate).
+ */
+const KEEP_SAMPLES = 10 * 60 * RATE;
+/** Parts of the final check: at most 45 seconds, cut at a quiet moment. */
+const FINAL_PART = 450;
 
 type AC = typeof AudioContext;
 const audioContextClass = (): AC | undefined =>
@@ -31,43 +36,57 @@ export interface Heard {
   t1: number;
 }
 
-/** Cuts the microphone stream into parts at the reader's pauses. */
+/**
+ * Cuts the microphone stream into parts at the reader's pauses. Loud and quiet are judged against
+ * the last six seconds (the quietest and loudest moments there), so a voice that grows softer, or
+ * a microphone that adjusts its own level, is still followed. A part is dropped only when nothing
+ * in it stands out from the background.
+ */
 class Segmenter {
   private blocks: Float32Array[] = [];
   private level: number[] = [];
-  private loud: boolean[] = [];
-  private quiet: boolean[] = [];
+  private recent: number[] = [];
   private start = 0;
-  private noise = -1;
-  private speech = 0;
   constructor(private emit: (start: number, pcm: Float32Array) => void) {}
+  private bounds(): [number, number] {
+    const r = [...this.recent].sort((a, b) => a - b);
+    const lo = r[Math.floor(r.length * 0.1)] ?? 0;
+    const hi = r[Math.floor(r.length * 0.9)] ?? 0;
+    return [lo, Math.max(hi, lo)];
+  }
+  private isQuiet(r: number) {
+    const [lo, hi] = this.bounds();
+    return r < 0.004 || (r < lo + 0.08 * (hi - lo) && r < lo * 3 + 0.02);
+  }
+  private isVoice(r: number) {
+    const [lo, hi] = this.bounds();
+    return r > 0.008 && r > lo * 2.5 && r > lo + 0.25 * (hi - lo);
+  }
   /** A block of 16 kHz samples starting at sample `at` of the session. */
   push(b: Float32Array, at: number) {
     if (!this.blocks.length) this.start = at;
     let e = 0;
     for (let i = 0; i < b.length; i++) e += b[i]! * b[i]!;
     const r = Math.sqrt(e / Math.max(1, b.length));
-    if (this.noise < 0) this.noise = r;
-    this.noise = r < this.noise ? r : this.noise + (r - this.noise) * 0.005;
-    this.speech = r > this.speech ? r : this.speech * 0.998;
-    const span = Math.max(0, this.speech - this.noise);
+    this.recent.push(r);
+    if (this.recent.length > 60) this.recent.shift();
     this.blocks.push(b);
     this.level.push(r);
-    this.loud.push(r > 0.012 && r > this.noise + 0.35 * span);
-    this.quiet.push(r < 0.006 || r < this.noise + 0.18 * span);
     const n = this.blocks.length;
-    const spoke = this.loud.some(Boolean);
-    if (n >= 25 && spoke && this.quiet.slice(-4).every(Boolean)) this.cut(n - 2);
+    // A pause: four quiet blocks (0.4 s); the part ends in its middle.
+    const tail = this.level.slice(-4);
+    const spoke = this.level.some((x) => this.isVoice(x));
+    if (n >= 20 && spoke && tail.length === 4 && tail.every((x) => this.isQuiet(x))) this.cut(n - 2);
     else if (n >= 100) {
       // Ten seconds without a pause: cut at the quietest moment of the last three seconds.
       let best = n - 1;
       for (let k = n - 30; k < n; k++) if (this.level[k]! < this.level[best]!) best = k;
       this.cut(best + 1);
-    } else if (n >= 30 && !spoke) this.drop(n - 2);
+    } else if (n >= 40 && !spoke) this.drop(n - 2);
   }
   /** Sends what is left (on pause and at the end). */
   flush() {
-    if (this.blocks.length && this.loud.some(Boolean)) this.cut(this.blocks.length);
+    if (this.blocks.length && this.level.some((x) => this.isVoice(x))) this.cut(this.blocks.length);
     else this.drop(this.blocks.length);
   }
   private cut(k: number) {
@@ -86,8 +105,6 @@ class Segmenter {
     for (const p of this.blocks.slice(0, k)) this.start += p.length;
     this.blocks = this.blocks.slice(k);
     this.level = this.level.slice(k);
-    this.loud = this.loud.slice(k);
-    this.quiet = this.quiet.slice(k);
   }
 }
 
@@ -187,6 +204,8 @@ export class LiveSession {
   private samples = 0;
   private pcm: Int16Array[] = [];
   private pcmStart = 0;
+  /** Loudness of each 100 ms block of the session, to cut the final check at quiet moments. */
+  private levels: number[] = [];
   private seg: Segmenter;
   private seq = 0;
   private applied = 0;
@@ -214,9 +233,17 @@ export class LiveSession {
     const ctx = new Ctx();
     this.ctx = ctx;
     void ctx.resume().catch(() => undefined);
+    // Loaded while the microphone opens, so listening starts at once.
+    const module = ctx.audioWorklet
+      ? ctx.audioWorklet.addModule("/hifz-capture.js").then(
+          () => true,
+          () => false,
+        )
+      : Promise.resolve(false);
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
+        // Recitation is melodic: noise suppression and echo cancellation (made for calls) can blur it.
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true, channelCount: 1 },
       });
     } catch (e) {
       void ctx.close().catch(() => undefined);
@@ -229,7 +256,7 @@ export class LiveSession {
     mute.connect(ctx.destination);
     let node: AudioNode;
     try {
-      await ctx.audioWorklet.addModule("/hifz-capture.js");
+      if (!(await module)) throw new Error("no worklet");
       const w = new AudioWorkletNode(ctx, "hifz-capture");
       w.port.onmessage = (e: MessageEvent<Float32Array>) => this.block(e.data);
       node = w;
@@ -292,8 +319,13 @@ export class LiveSession {
     const at = this.samples;
     this.samples += b.length;
     const q = new Int16Array(b.length);
-    for (let i = 0; i < b.length; i++) q[i] = Math.max(-1, Math.min(1, b[i]!)) * 0x7fff;
+    let e = 0;
+    for (let i = 0; i < b.length; i++) {
+      q[i] = Math.max(-1, Math.min(1, b[i]!)) * 0x7fff;
+      e += b[i]! * b[i]!;
+    }
     this.pcm.push(q);
+    this.levels.push(Math.sqrt(e / Math.max(1, b.length)));
     let kept = this.samples - this.pcmStart;
     while (kept > KEEP_SAMPLES && this.pcm.length > 1) {
       const old = this.pcm.shift()!;
@@ -452,10 +484,68 @@ export class LiveSession {
     const until = Date.now() + 25_000;
     while (this.applied < this.seq && Date.now() < until) await new Promise((r) => setTimeout(r, 150));
     this.stopped = true;
+    await this.finalCheck();
     this.aligner.settleAll();
     this.ev.update();
     this.pcm = [];
     return { audio, seconds: this.seconds };
+  }
+
+  /**
+   * The whole recitation checked again at once (when it was all kept): recognition with the full
+   * context is more accurate than part by part. Its alignment is kept when it finds at least as
+   * many right words as the live one.
+   */
+  private async finalCheck() {
+    if (this.pcmStart > 0 || !this.pcm.length || this.samples < RATE) return;
+    const block = this.pcm[0]!.length;
+    const n = this.pcm.length;
+    const cuts: [number, number][] = [];
+    let from = 0;
+    while (n - from > FINAL_PART) {
+      let best = from + FINAL_PART - 1;
+      for (let k = from + Math.round(FINAL_PART * 0.65); k < from + FINAL_PART; k++)
+        if (this.levels[k]! < this.levels[best]!) best = k;
+      cuts.push([from, best + 1]);
+      from = best + 1;
+    }
+    cuts.push([from, n]);
+    const partWords = await Promise.all(
+      cuts.map(async ([a, b], i) => {
+        // At most three at a time.
+        await new Promise((r) => setTimeout(r, Math.floor(i / 3) * 400));
+        const pcm = new Float32Array((b - a) * block);
+        for (let k = a; k < b; k++) {
+          const c = this.pcm[k]!;
+          for (let x = 0; x < c.length; x++) pcm[(k - a) * block + x] = c[x]! / 0x8000;
+        }
+        const offset = (a * block) / RATE;
+        try {
+          const r = await recognize(encodeWav(pcm));
+          return r.words.map(([w, t0, t1]) => ({ w, t0: offset + t0, t1: offset + t1 }));
+        } catch {
+          return null;
+        }
+      }),
+    );
+    if (partWords.some((x) => x === null)) return;
+    const heard = partWords.flat() as Heard[];
+    if (!heard.length) return;
+    const r = align(
+      heard.map((h) => h.w),
+      this.aligner.words,
+      { open: true },
+    );
+    const okNow = this.aligner.states.filter((x) => x === "ok").length;
+    const okFinal = r.states.filter((x) => x === "ok").length;
+    if (okFinal < okNow) return;
+    this.aligner.heard = heard;
+    this.aligner.states = r.states;
+    this.aligner.heardOf = r.heardOf;
+    this.aligner.baseW = 0;
+    this.aligner.baseH = 0;
+    this.clips.clear();
+    this.clipMistakes(0, this.aligner.words.length);
   }
 
   /** Stops without keeping anything (leaving the page). */
