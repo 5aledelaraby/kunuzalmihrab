@@ -616,6 +616,25 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
     const reason = code === 2 ? "network" : code === 3 ? "decode" : code === 4 ? "not_found" : "unknown";
     dispatch({ type: "mediaError", reason, online: navigator.onLine });
   };
+  /**
+   * "ended" right after a file starts is not a real end (seen on iPhone, inside other apps' browsers,
+   * when the file cannot play there): treat it as a failure instead of jumping to the next track,
+   * and stop if tracks keep "ending" one after another, so the player never races through a queue.
+   */
+  const endedAt = useRef<number[]>([]);
+  const onEnded = () => {
+    const a = audioRef.current;
+    const early = !!a && Number.isFinite(a.duration) && a.duration > 5 && a.currentTime < a.duration - 3;
+    const now = Date.now();
+    endedAt.current = [...endedAt.current.filter((t) => now - t < 20_000), now];
+    if (early || endedAt.current.length >= 3) {
+      endedAt.current = [];
+      dispatch({ type: "pause" });
+      flash(L("player.error"));
+      return;
+    }
+    dispatch({ type: "ended" });
+  };
   const onLoadedMetadata = () => {
     const a = audioRef.current;
     const resume = stateRef.current.resumeAt;
@@ -670,7 +689,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
         preload="metadata"
         onPlaying={onPlaying}
         onPause={() => stateRef.current.status === "playing" && dispatch({ type: "pause" })}
-        onEnded={() => dispatch({ type: "ended" })}
+        onEnded={onEnded}
         onError={onError}
         onTimeUpdate={(e) => {
           const at = e.currentTarget.currentTime;

@@ -31,7 +31,9 @@ function heading(kind: "name" | "bismillah", surah: number, names: Record<string
     const sn = document.createElement("span");
     sn.className = "sn";
     sn.setAttribute("aria-label", `سورة ${names[surah] ?? ""}`);
-    sn.textContent = `surah${String(surah).padStart(3, "0")}`;
+    // The font draws «سورة» from "surah" and the name from its number; written in this order
+    // (left to right) the line reads «سورة الكهف» from the right, as in the printed mushaf.
+    sn.textContent = `${String(surah).padStart(3, "0")} surah`;
     el.append(sn);
   } else el.textContent = BISMILLAH;
   return el;

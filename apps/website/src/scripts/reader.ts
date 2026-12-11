@@ -209,3 +209,26 @@ function ayahUrl(s?: number | string, a?: number | string): string {
     ? `${location.origin}/ar/quran/${s}/${a}`
     : `${location.origin}/en/quran/${s}#v${s}-${a}`;
 }
+
+/** «مشاركة السورة»: the phone's share sheet with the surah's page, or the link copied. */
+document.addEventListener("click", (e) => {
+  const b = (e.target as Element | null)?.closest<HTMLButtonElement>("[data-share-surah]");
+  if (!b) return;
+  const url = location.origin + (b.dataset.shareSurah || location.pathname);
+  const ar = document.documentElement.lang === "ar";
+  const name =
+    document.querySelector<HTMLElement>(".rb-surah summary, .surah-intro h1")?.textContent?.trim() ?? "";
+  const title = name.replace(/^[\d٠-٩]+\.\s*/, "").split(" — ")[0] || document.title;
+  const text = ar ? `${title} — كنوز المحراب` : `${title} — Kunuz Al Mihrab`;
+  if (navigator.share) {
+    void navigator.share({ title: text, text, url }).catch(() => undefined);
+    return;
+  }
+  void navigator.clipboard?.writeText(url).then(() => {
+    const old = b.lastChild?.textContent ?? "";
+    if (b.lastChild) b.lastChild.textContent = b.dataset.done ?? old;
+    setTimeout(() => {
+      if (b.lastChild) b.lastChild.textContent = old;
+    }, 2000);
+  });
+});

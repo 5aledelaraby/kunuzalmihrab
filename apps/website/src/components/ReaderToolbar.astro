@@ -54,6 +54,14 @@ const meanings =
     )
   }
   {
+    playSurah !== undefined && (
+      <button type="button" class="btn" data-share-surah={`/${locale}/quran/${playSurah}`} data-done={t(locale, "quran.linkCopied")}>
+        <Icon name="share" />
+        {locale === "ar" ? "مشاركة السورة" : "Share surah"}
+      </button>
+    )
+  }
+  {
     meanings.length > 0 && (
       <label class="tb-meanings">
         <span>{t(locale, "rb.meanings")}:</span>
