@@ -341,9 +341,7 @@ test("topics page groups topics and a surah index sorts by ayah count", async ({
   await expect(page.locator("[data-fx] tbody tr").first()).toHaveAttribute("data-no", "2");
 });
 
-test("memorization: recite with hidden words, grade, and see progress and the daily plan", async ({
-  page,
-}) => {
+test("memorization: tap to reveal, rate each ayah, and see progress and the daily plan", async ({ page }) => {
   await page.goto("/ar/hifz");
   // The guide opens by itself on the first visit only.
   await expect(page.locator("details[data-guide]")).toHaveAttribute("open", "");
@@ -351,14 +349,29 @@ test("memorization: recite with hidden words, grade, and see progress and the da
   await expect(page.locator("[data-learn-list] li[data-i]")).toHaveCount(4);
   await expect(page.locator("[data-learn-list] .hz-sep")).toHaveText("سورة الإخلاص");
   await page.click('[data-tab="test"]');
-  await page.click("[data-group=tmode] [data-v=self]");
+  await page.click("[data-group=tmode] [data-v=reveal]");
   await page.click("[data-start-test]");
-  await expect(page.locator("[data-test-words] .is-masked")).toHaveCount(3);
-  for (const g of ["1", "1", "1", "0"]) {
-    await page.click("[data-reveal-ayah]");
-    await page.click(`[data-grade="${g}"]`);
+  await expect(page.locator("[data-reveal]")).toBeVisible();
+  // Every word hidden but the first of each ayah.
+  await expect(page.locator("[data-reveal-text] .hz-w")).toHaveCount(15);
+  await expect(page.locator("[data-reveal-text] .is-masked")).toHaveCount(11);
+  // One tap reveals a word (a peek); tapping an ayah's end sign uncovers it to be rated.
+  await page.locator('[data-reveal-text] .hz-w[data-a="0"].is-masked').first().click();
+  await expect(page.locator("[data-reveal-text] .is-masked")).toHaveCount(10);
+  for (const [a, q] of [
+    [0, 2],
+    [1, 3],
+    [2, 1],
+    [3, 0],
+  ]) {
+    await page.click(`[data-reveal-text] .hz-end[data-a="${a}"]`);
+    await expect(page.locator("[data-reveal-rate]")).toBeVisible();
+    await page.click(`[data-reveal-rate] [data-q="${q}"]`);
   }
+  await page.click("[data-reveal-finish]");
+  // Only «forgot it» is a miss; «hard» comes back for review sooner.
   await expect(page.locator("[data-result-score]")).toContainText("الصحيح ٣ من ٤");
+  await expect(page.locator("[data-result-wrong]")).toContainText("نسيتها");
   await expect(page.locator('[data-stat="memorized"]')).toHaveText("٣");
   await page.click("[data-group=tmode] [data-v=type]");
   await page.click("[data-again]");
@@ -373,8 +386,10 @@ test("memorization: recite with hidden words, grade, and see progress and the da
   await expect(page.locator("[data-goals] .hz-goal-today")).toContainText("الناس");
   // The session is in the history; the badge for the first ayah is earned.
   await page.click('[data-tab="progress"]');
-  await expect(page.locator("[data-sessions] li").first()).toContainText("كشف ذاتي");
+  await expect(page.locator("[data-sessions] li").first()).toContainText("اكشف بالضغط");
   await expect(page.locator("[data-badges] li.is-earned").first()).toContainText("أول آية");
   await page.reload();
   await expect(page.locator("details[data-guide]")).not.toHaveAttribute("open", "");
+  // The way of reciting chosen last time is kept.
+  await expect(page.locator("[data-group=tmode] [data-v=type]")).toHaveAttribute("aria-pressed", "true");
 });

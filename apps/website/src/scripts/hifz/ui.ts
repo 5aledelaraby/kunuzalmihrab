@@ -20,16 +20,27 @@ export interface Problem {
   word: string;
   /** A clip of the reader's voice there. */
   clip?: Blob;
+  /** Put right by the reader during the session (strict mode). */
+  fixed?: boolean;
 }
 
 export interface SessionItem {
   key: string;
   ok: boolean;
   problems: Problem[];
+  /** A self-rating (0 again … 3 easy), used for the reviews instead of ok. */
+  q?: 0 | 1 | 2 | 3;
 }
 
+/** Pauses the site's own player (it keeps playing across pages), so two sounds never overlap. */
+export const quietSite = () =>
+  window.dispatchEvent(new CustomEvent("kunuz:control", { detail: { action: "pause" } }));
+
+/** Sessions the reader marked themselves (no listening): left out of the accuracy figures. */
+export const selfRated = (m: string) => m === "self" || m === "reveal";
+
 export interface SessionData {
-  /** live, voice, self, type, external. */
+  /** live, reveal, voice, type, external (self: the former reveal-it-yourself cards). */
   mode: string;
   items: SessionItem[];
   secs?: number;

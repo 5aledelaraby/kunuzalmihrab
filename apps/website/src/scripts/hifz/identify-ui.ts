@@ -4,7 +4,7 @@
  */
 import { toWords } from "./align";
 import { identify } from "./identify";
-import { button, type Ctx } from "./ui";
+import { button, quietSite, type Ctx } from "./ui";
 import { Recorder, ReciteError, prepare, transcribe, voiceSupported } from "./voice";
 
 const MAX = 20;
@@ -108,6 +108,7 @@ export function initIdentify(c: Ctx) {
       return;
     }
     c.stopAudio();
+    quietSite();
     out.replaceChildren();
     try {
       await rec.start();

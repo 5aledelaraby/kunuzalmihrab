@@ -23,9 +23,7 @@ async function answer(page: Page, text: string) {
   });
 }
 
-test("recite aloud ayah by ayah: each word marked right or missing, a report, and an assignment link", async ({
-  page,
-}) => {
+test("recite aloud ayah by ayah: each word marked right or missing, and a report", async ({ page }) => {
   const heard = ["قل هو الله احد", "الله"];
   await page.route("**/recite", (route) => route.fulfill({ json: { text: heard.shift() ?? "", speech: 2 } }));
   await page.goto("/ar/hifz");
@@ -58,20 +56,6 @@ test("recite aloud ayah by ayah: each word marked right or missing, a report, an
   await expect(page.locator("[data-share-recordings]")).toBeVisible();
   // The mistake is kept, with a play button for the reader's voice there.
   await expect(page.locator("[data-result-wrong] .hz-mistake button").first()).toBeVisible();
-
-  // A teacher's assignment link opens the same passage for the student, ready to recite live.
-  await page.click('[data-tab="teacher"]');
-  await page.fill("[data-teacher-name]", "الشيخ أحمد");
-  await page.click("[data-make-link]");
-  const link = await page.locator("[data-link-out]").inputValue();
-  expect(link).toContain("w=1&s=112&f=1&t=2&task=voice");
-  await page.goto(link.replace(/^https?:\/\/[^/]+/, ""));
-  await expect(page.locator("[data-assign]")).toBeVisible();
-  await expect(page.locator("[data-assign-text]")).toContainText("الإخلاص");
-  await expect(page.locator("[data-assign-text]")).toContainText("الشيخ أحمد");
-  await page.click("[data-assign-start]");
-  await expect(page.locator("[data-live]")).toBeVisible();
-  await expect(page.locator("[data-live-ref]")).toContainText("الإخلاص");
 });
 
 test("live recitation: hidden words appear as recited, a session with its result, history and badge", async ({
@@ -108,7 +92,7 @@ test("live recitation marks a wrong word and keeps it in the mistakes overview",
   await page.goto("/ar/hifz");
   await page.selectOption("[data-surah]", "112");
   await page.click('[data-tab="test"]');
-  await page.click("[data-group=ltext] [data-v=show]");
+  await page.click("[data-group=hpat] [data-v=none]");
   await page.click("[data-start-test]");
   await expect(page.locator("[data-live-text] .is-masked")).toHaveCount(0);
   await page.click("[data-live-mic]");

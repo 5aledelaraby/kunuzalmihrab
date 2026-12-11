@@ -14,11 +14,24 @@ import { earnedBadges, BADGES, type BadgeStats } from "./hifz/badges";
 import { playKept, prune, putBlob } from "./hifz/db";
 import { initIdentify } from "./hifz/identify-ui";
 import { initLive } from "./hifz/live-ui";
+import { mushafWords, useGlyph } from "./hifz/mushaf-layout";
+import { initReveal } from "./hifz/reveal-ui";
+import { speechSupported } from "./hifz/speech";
 import { initPlan } from "./hifz/plan-ui";
 import { initProgress } from "./hifz/progress-ui";
 import { Progress, byKey, dayNumber, type Mistake, type Range } from "./hifz/store";
 import { RULES, rulesOf, tajweedHtml, tajweedWords } from "./hifz/tajweed";
-import { button, el, type Ctx, type Data, type Problem, type Saved, type SessionData } from "./hifz/ui";
+import {
+  button,
+  el,
+  quietSite,
+  selfRated,
+  type Ctx,
+  type Data,
+  type Problem,
+  type Saved,
+  type SessionData,
+} from "./hifz/ui";
 import { Recorder, ReciteError, prepare, transcribe, voiceSupported } from "./hifz/voice";
 
 type Timed = { ayah: number; start: number; end: number; words?: [number, number, number][] };
@@ -53,12 +66,19 @@ const timingOf = (rid: string, s: number) => {
 };
 const split = (key: string) => key.split(":").map(Number) as [number, number];
 
-/** The ayah's words for display: each word with any waqf sign that follows it. */
+/**
+ * The ayah's words for display: each word with any waqf sign that follows it; a sign before the
+ * first word (۞, the start of a quarter) goes with that word.
+ */
 const displayWords = (text: string): string[] => {
   const out: string[] = [];
+  let lead = "";
   for (const t of text.split(/\s+/).filter(Boolean)) {
-    if (plainWord(t) || !out.length) out.push(t);
-    else out[out.length - 1] += ` ${t}`;
+    if (plainWord(t)) {
+      out.push(lead ? `${lead} ${t}` : t);
+      lead = "";
+    } else if (out.length) out[out.length - 1] += ` ${t}`;
+    else lead = lead ? `${lead} ${t}` : t;
   }
   return out;
 };
@@ -149,8 +169,9 @@ function init(D: Data) {
       g.dispatchEvent(new CustomEvent("chip", { detail: b.dataset.v }));
     }),
   );
+  // A group may appear in more than one place (the text's look, in both tabs): all stay in step.
   const onChip = (group: string, fn: () => void) =>
-    document.querySelector(`[data-group="${group}"]`)?.addEventListener("chip", fn);
+    document.querySelectorAll(`[data-group="${group}"]`).forEach((g) => g.addEventListener("chip", fn));
 
   const clock = (s: number) => {
     const t = Math.max(0, Math.floor(s));
@@ -190,13 +211,13 @@ function init(D: Data) {
     if (name === "review") renderReview();
     if (name === "progress") progress?.render();
     if (name === "plan") plan?.render();
-    if (name === "teacher") renderStudents();
   };
   document
     .querySelectorAll<HTMLButtonElement>("[data-tab]")
     .forEach((b) => (b.onclick = () => showTab(b.dataset.tab!)));
   // The modules are made once the page's own parts are ready (see the end of init).
   let live: ReturnType<typeof initLive> | null = null;
+  let reveal: ReturnType<typeof initReveal> | null = null;
   let progress: ReturnType<typeof initProgress> | null = null;
   let plan: ReturnType<typeof initPlan> | null = null;
 
@@ -310,9 +331,12 @@ function init(D: Data) {
     return `${base.replace(/^https:\/\/kunuzalmihrab\.com/, "")}${String(s).padStart(3, "0")}.mp3`;
   };
 
-  // One audio element for the page (iPhone allows later plays once a tap has started it).
+  // One audio element for the reciter (iPhone allows later plays once a tap has started it), and
+  // one for the reader's own recordings: a single sound at a time, never one over another.
   const audio = new Audio();
   audio.preload = "auto";
+  const voicePlayer = new Audio();
+
   let segEnd = 0;
   let onSegEnd: (() => void) | null = null;
   let onTick: ((ms: number) => void) | null = null;
@@ -352,6 +376,8 @@ function init(D: Data) {
     };
     if (audio.readyState >= 1) seek();
     else audio.addEventListener("loadedmetadata", seek, { once: true });
+    voicePlayer.pause();
+    quietSite();
     try {
       await audio.play();
     } catch {
@@ -394,6 +420,7 @@ function init(D: Data) {
     onTick = null;
     cancelAnimationFrame(raf);
     audio.pause();
+    voicePlayer.pause();
   };
 
   // Keeps the screen on while listening.
@@ -527,6 +554,21 @@ function init(D: Data) {
     });
     list.replaceChildren(...items);
     mark();
+    void learnGlyphs(prepared);
+  }
+  /** The look of the Madani Mushaf in the list: each word in its page's drawing. */
+  async function learnGlyphs(token: number) {
+    if (chip("look") === "plain") return;
+    const lay = await mushafWords(learnKeys, learnWords);
+    if (!lay || token !== prepared) return;
+    list.querySelectorAll<HTMLElement>("li[data-i]").forEach((li) => {
+      const l = lay[Number(li.dataset.i)];
+      if (!l?.glyphs) return;
+      li.classList.add("hz-glyphs");
+      li.querySelectorAll<HTMLElement>(".hz-w").forEach((w, k) => useGlyph(w, l.words[k]!));
+      const e = li.querySelector<HTMLElement>(".hz-end");
+      if (e && l.end) useGlyph(e, l.end);
+    });
   }
   const mark = () => {
     const now = new Set(units[pos.u] ?? []);
@@ -661,6 +703,7 @@ function init(D: Data) {
   $<HTMLButtonElement>("[data-prev]").onclick = () => move(-1);
   $<HTMLButtonElement>("[data-next]").onclick = () => move(1);
   onChip("show", renderLearn);
+  onChip("look", renderLearn);
   onChip("method", () => {
     stopLearn();
     makeUnits();
@@ -703,17 +746,55 @@ function init(D: Data) {
   const canVoice = voiceSupported();
   const modeHelp: Record<string, string> = {
     live: T.helpLive ?? "",
+    reveal: T.helpReveal ?? "",
     voice: T.helpVoice ?? "",
-    self: T.helpSelf ?? "",
     type: T.helpType ?? "",
   };
+  /** Each option shows only with the ways of reciting it is for. */
   const showModeOptions = () => {
     const m = chip("tmode");
+    const passage = m === "live" || m === "reveal";
+    const show = (sel: string, on: boolean) =>
+      document.querySelectorAll<HTMLElement>(sel).forEach((x) => (x.hidden = !on));
     $("[data-mode-help]").textContent = modeHelp[m] ?? "";
-    $("[data-live-opts]").hidden = m !== "live";
-    $("[data-tajweed-opt]").hidden = m === "live";
+    show("[data-hide-opts]", passage);
+    show("[data-hpct-opts]", passage && chip("hpat") === "random");
+    show("[data-reveal-opts]", m === "reveal");
+    show("[data-live-opts]", m === "live");
+    show("[data-tajweed-opt]", !passage);
+    const browser = chip("engine") === "browser";
+    show("[data-engine-unsupported]", m === "live" && browser && !speechSupported());
   };
-  onChip("tmode", showModeOptions);
+  for (const g of ["tmode", "hpat", "engine"]) onChip(g, showModeOptions);
+
+  // The reciting options chosen last time are kept on this device.
+  const OPTS_KEY = "kunuz-hifz-options";
+  const optGroups = ["tmode", "hpat", "hpct", "hstyle", "hunit", "engine", "look"];
+  const optChecks = ["hide-numbers", "strict", "hint-first"];
+  try {
+    const saved = JSON.parse(localStorage.getItem(OPTS_KEY) ?? "{}") as Record<string, string | boolean>;
+    for (const g of optGroups) {
+      const v = saved[g];
+      if (typeof v === "string" && document.querySelector(`[data-group="${g}"] [data-v="${v}"]`))
+        setChip(g, v);
+    }
+    for (const k of optChecks)
+      if (typeof saved[k] === "boolean") $<HTMLInputElement>(`[data-${k}]`).checked = saved[k] as boolean;
+  } catch {
+    // Nothing kept, or storage unavailable: the defaults stay.
+  }
+  const keepOptions = () => {
+    const o: Record<string, string | boolean> = {};
+    for (const g of optGroups) o[g] = chip(g);
+    for (const k of optChecks) o[k] = $<HTMLInputElement>(`[data-${k}]`).checked;
+    try {
+      localStorage.setItem(OPTS_KEY, JSON.stringify(o));
+    } catch {
+      // Not kept; the page works the same.
+    }
+  };
+  for (const g of optGroups) onChip(g, keepOptions);
+  for (const k of optChecks) $(`[data-${k}]`).addEventListener("change", keepOptions);
   interface Result {
     key: string;
     ok: boolean;
@@ -729,7 +810,6 @@ function init(D: Data) {
   const recordings = new Map<string, Blob>();
   const recorder = new Recorder();
   let recTimer = 0;
-  let assignment: { label: string; by: string; task: string } | null = null;
   /** The last result shown (for the report, the recordings and «again»). */
   let shown: { data: SessionData; saved: Saved | null } | null = null;
 
@@ -747,11 +827,14 @@ function init(D: Data) {
     live?.cancel();
     clearInterval(recTimer);
     if (mode) setChip("tmode", mode);
-    testMode = chip("tmode") || "self";
-    if (testMode === "live" && !live?.supported) testMode = canVoice ? "voice" : "self";
-    if (testMode === "voice" && !canVoice) testMode = "self";
+    testMode = chip("tmode") || "reveal";
+    if (testMode === "self") testMode = "reveal";
+    const liveOk = live?.supported || (chip("engine") === "browser" && speechSupported());
+    if (testMode === "live" && !liveOk) testMode = canVoice ? "voice" : "reveal";
+    if (testMode === "voice" && !canVoice) testMode = "reveal";
     setChip("tmode", testMode);
     showModeOptions();
+    reveal?.close();
     queue = keys;
     qi = 0;
     results = [];
@@ -763,6 +846,11 @@ function init(D: Data) {
       return;
     }
     $("[data-live]").hidden = true;
+    if (testMode === "reveal") {
+      testBox.hidden = true;
+      await reveal!.open(keys);
+      return;
+    }
     testBox.hidden = false;
     await showCard();
     testBox.scrollIntoView({ block: "start", behavior: "smooth" });
@@ -901,6 +989,7 @@ function init(D: Data) {
   };
   mic.onclick = async () => {
     if (!current) return;
+    quietSite();
     if (recorder.active) {
       clearInterval(recTimer);
       mic.disabled = true;
@@ -982,9 +1071,11 @@ function init(D: Data) {
   };
   const playBlob = (blob: Blob) => {
     stopAudio();
-    const a = new Audio(URL.createObjectURL(blob));
-    a.onended = () => URL.revokeObjectURL(a.src);
-    void a.play();
+    quietSite();
+    const url = URL.createObjectURL(blob);
+    voicePlayer.src = url;
+    voicePlayer.onended = () => URL.revokeObjectURL(url);
+    void voicePlayer.play().catch(() => URL.revokeObjectURL(url));
   };
   $<HTMLButtonElement>("[data-play-mine]").onclick = () => {
     const blob = recordings.get(current?.key ?? "");
@@ -1023,7 +1114,10 @@ function init(D: Data) {
       live: ar ? "تسميع مباشر" : "live",
       voice: ar ? "آية آية بالصوت" : "aloud, ayah by ayah",
       type: ar ? "بالكتابة" : "by typing",
-      external: ar ? "مع الشيخ" : "with a teacher",
+      external: ar ? "خارج الموقع" : "elsewhere",
+      reveal: ar ? "اكشف بالضغط" : "tap to reveal",
+      quiz: ar ? "تمرين" : "exercise",
+      random: ar ? "اختبار عشوائي" : "random test",
     })[m] ?? (ar ? "كشف ذاتي" : "self check");
   async function finishTest() {
     current = null;
@@ -1065,7 +1159,7 @@ function init(D: Data) {
       bestStreak: P.bestStreak(),
       sessions: log.length,
       liveSessions: log.filter((e) => e.m === "live").length,
-      perfect: log.filter((e) => e.m !== "self" && e.total >= 5 && e.right === e.total).length,
+      perfect: log.filter((e) => !selfRated(e.m) && e.total >= 5 && e.right === e.total).length,
       noPeek: log.some((e) => e.m === "live" && e.total >= 10 && e.right === e.total && !e.peeks),
       minutes: log.reduce((a, e) => a + (e.secs ?? 0), 0) / 60,
       external: log.filter((e) => e.m === "external").length,
@@ -1075,7 +1169,11 @@ function init(D: Data) {
   /** Saves a session: reviews, the history, the mistakes (with clips) and the recording. */
   async function saveSession(d: SessionData): Promise<Saved> {
     const id = newId();
-    if (d.grade !== false) for (const it of d.items) P.grade(it.key, it.ok);
+    if (d.grade !== false)
+      for (const it of d.items) {
+        if (it.q !== undefined) P.rate(it.key, it.q);
+        else P.grade(it.key, it.ok);
+      }
     const mistakes: Omit<Mistake, "d">[] = [];
     const clips: [string, Blob][] = [];
     const clipIndex = new Map<Blob, number>();
@@ -1136,7 +1234,7 @@ function init(D: Data) {
   const problemText = (p: Problem) =>
     p.t === "peek"
       ? `«${p.word}» ${ar ? "(لمحة)" : "(peek)"}`
-      : `«${p.word}» ${p.t === "wrong" ? (ar ? "(خطأ)" : "(wrong)") : ar ? "(ناقصة)" : "(missing)"}${p.h ? ` ← «${p.h}»` : ""}`;
+      : `«${p.word}» ${p.t === "wrong" ? (ar ? "(خطأ)" : "(wrong)") : ar ? "(ناقصة)" : "(missing)"}${p.h ? ` ← «${p.h}»` : ""}${p.fixed ? (ar ? " (صحّحتها)" : " (put right)") : ""}`;
   /** Shows a session's result: score, new badges, and each mistake with the reader's voice and the reciter's. */
   function showResult(d: SessionData, saved: Saved | null) {
     shown = { data: d, saved };
@@ -1182,7 +1280,13 @@ function init(D: Data) {
             li.append(row);
           }
           if (!x.problems.length)
-            li.append(el("span", "muted small", ar ? " — قيّمتها خطأ" : " — marked wrong"));
+            li.append(
+              el(
+                "span",
+                "muted small",
+                x.q === 0 ? (ar ? " — نسيتها" : " — forgot it") : ar ? " — قيّمتها خطأ" : " — marked wrong",
+              ),
+            );
           return li;
         }),
     );
@@ -1200,10 +1304,7 @@ function init(D: Data) {
     const keys = d.items.map((x) => x.key).sort(byKey);
     const lines = [
       ar ? "📖 تقرير تسميع — كنوز المحراب" : "📖 Recitation report — Kunuz Al Mihrab",
-      `${T.student}: ${P.name}`,
-      ...(assignment
-        ? [`${T.assignment}: ${assignment.label}${assignment.by ? ` (${assignment.by})` : ""}`]
-        : []),
+      ...(P.students().length > 1 ? [`${T.student}: ${P.name}`] : []),
       `${ar ? "المقطع" : "Passage"}: ${label(keys)}`,
       `${ar ? "الطريقة" : "How"}: ${modeName(d.mode)}`,
       `${ar ? "النتيجة" : "Result"}: ${ar ? `الصحيح ${num(right)} من ${num(d.items.length)}` : `${right} of ${d.items.length} right`}`,
@@ -1417,18 +1518,6 @@ function init(D: Data) {
     P.reload();
     studentSel.replaceChildren(...P.students().map((n) => new Option(n, n)));
     studentSel.value = P.name;
-    $("[data-students-list]").replaceChildren(
-      ...P.students().map((n) => {
-        const li = el("li");
-        if (n === P.name) li.setAttribute("aria-current", "true");
-        const memo = Object.values(P.root.students[n]?.cards ?? {}).filter((x) => x.l >= 1).length;
-        li.append(
-          button(n, "btn", () => switchStudent(n)),
-          el("span", "muted small", ar ? `${num(memo)} آية محفوظة` : `${memo} ayahs memorized`),
-        );
-        return li;
-      }),
-    );
   }
   const switchStudent = (name: string) => {
     P.switchTo(name);
@@ -1449,7 +1538,6 @@ function init(D: Data) {
     switchStudent(P.name);
   };
   $<HTMLButtonElement>("[data-add-student]").onclick = addStudent;
-  $<HTMLButtonElement>("[data-add-student-2]").onclick = addStudent;
   twoStep($<HTMLButtonElement>("[data-remove-student]"), T.removeStudent ?? "", () => {
     P.removeStudent(P.name);
     switchStudent(P.name);
@@ -1462,109 +1550,6 @@ function init(D: Data) {
     if (tab === "progress") progress?.render();
     if (tab === "review") renderReview();
   }
-
-  // ---------- للمعلّم ----------
-  $<HTMLButtonElement>("[data-make-link]").onclick = () => {
-    const r = range();
-    const q = new URLSearchParams({ w: "1" });
-    const keys = currentKeys();
-    const [s1, a1] = split(keys[0] ?? "1:1");
-    const [s2, a2] = split(keys[keys.length - 1] ?? "1:1");
-    if (!override && r.kind === "page") q.set("p", String(r.p));
-    else if (s1 === s2) {
-      q.set("s", String(s1));
-      q.set("f", String(a1));
-      q.set("t", String(a2));
-    } else q.set("p", String(pageOfKey(keys[0]!)));
-    q.set("task", chip("task") || "voice");
-    const by = $<HTMLInputElement>("[data-teacher-name]").value.trim().slice(0, 40);
-    const note = $<HTMLInputElement>("[data-assign-note-in]").value.trim().slice(0, 140);
-    if (by) q.set("by", by);
-    if (note) q.set("note", note);
-    $<HTMLInputElement>("[data-link-out]").value = `${location.origin}/${D.locale}/hifz?${q}`;
-    $("[data-link-box]").hidden = false;
-  };
-  $<HTMLButtonElement>("[data-copy-link]").onclick = async () => {
-    const input = $<HTMLInputElement>("[data-link-out]");
-    try {
-      await navigator.clipboard.writeText(input.value);
-      say(T.copied ?? "");
-    } catch {
-      input.select();
-    }
-  };
-  $<HTMLButtonElement>("[data-share-link]").onclick = () => {
-    const url = $<HTMLInputElement>("[data-link-out]").value;
-    const note = $<HTMLInputElement>("[data-assign-note-in]").value.trim();
-    void shareText(
-      `${ar ? "📌 واجب الحفظ" : "📌 Memorization assignment"}${note ? `: ${note}` : ""}\n${url}`,
-    );
-  };
-  // Checking a student's recording from a file.
-  $<HTMLInputElement>("[data-check-file]").addEventListener("change", async (e) => {
-    const input = e.target as HTMLInputElement;
-    const file = input.files?.[0];
-    input.value = "";
-    if (!file) return;
-    const status = $("[data-check-status]");
-    const out = $("[data-check-out]");
-    out.replaceChildren();
-    if (file.size > 60 * 1024 * 1024) {
-      status.textContent = ar
-        ? "الملف كبير جدًا؛ اختر تسجيلًا أقصر من ربع ساعة."
-        : "The file is too large; choose a recording shorter than 15 minutes.";
-      return;
-    }
-    status.textContent = T.listening ?? "";
-    const keys = currentKeys();
-    try {
-      const words: string[][] = [];
-      for (const k of keys) words.push(await wordsOf(k));
-      let audioFile;
-      try {
-        audioFile = await prepare(file);
-      } catch (err) {
-        status.textContent =
-          err instanceof ReciteError && err.code === "long"
-            ? ar
-              ? "التسجيل أطول من ربع ساعة؛ قسّمه إلى مقاطع أقصر."
-              : "The recording is longer than 15 minutes; split it into shorter parts."
-            : ar
-              ? "تعذّر قراءة هذا الملف في متصفحك؛ جرّب ملفًا آخر أو متصفح كروم."
-              : "Your browser cannot read this file; try another file or Chrome.";
-        return;
-      }
-      const { text } = await transcribe(audioFile);
-      const r = align(toWords(text), words.flat());
-      let at = 0;
-      let okAyahs = 0;
-      keys.forEach((k, i) => {
-        const st = r.states.slice(at, at + words[i]!.length);
-        at += words[i]!.length;
-        if (st.every((x) => x === "ok")) okAyahs++;
-        const p = el("p", "ayah-text hz-words");
-        renderWords(p, words[i]!, split(k)[1], () => false);
-        paint(p, st);
-        out.append(p);
-      });
-      out.append(el("p", "hz-heard", `${T.heard}: «${text}»`));
-      status.textContent = `${label(keys)} — ${describe(r.states)} · ${
-        ar
-          ? `${num(okAyahs)} من ${ayahsAr(keys.length, true)} بلا خطأ`
-          : `${okAyahs} of ${keys.length} ayahs without a mistake`
-      }`;
-    } catch (err) {
-      const code = err instanceof ReciteError ? err.code : "";
-      status.textContent =
-        code === "silent"
-          ? ar
-            ? "لم نسمع في الملف تلاوة واضحة."
-            : "No clear recitation was heard in the file."
-          : ar
-            ? "تعذّر التصحيح الآن، جرّب بعد قليل."
-            : "Could not check it now; try again shortly.";
-    }
-  });
 
   // ---------- the parts in their own modules ----------
   const ctx: Ctx = {
@@ -1604,7 +1589,8 @@ function init(D: Data) {
     playBlob,
     playKeptClip: async (sid, n) => {
       stopAudio();
-      return playKept("clips", `${sid}:${n}`, new Audio());
+      quietSite();
+      return playKept("clips", `${sid}:${n}`, voicePlayer);
     },
     renderStats,
     saveSession,
@@ -1615,72 +1601,19 @@ function init(D: Data) {
     canLive: false,
   };
   live = initLive(ctx);
+  reveal = initReveal(ctx);
   ctx.canLive = live.supported;
   progress = initProgress(ctx);
   plan = initPlan(ctx, targetKeys);
   initIdentify(ctx);
-  if (!live.supported) setChip("tmode", canVoice ? "voice" : "self");
+  if (!live.supported && chip("tmode") === "live") setChip("tmode", canVoice ? "voice" : "reveal");
   $("[data-voice-unsupported]").hidden = canVoice || live.supported;
   showModeOptions();
-
-  // ---------- an assignment link ----------
-  {
-    const q = new URLSearchParams(location.search);
-    if (q.get("w") === "1") {
-      const int = (k: string, max: number) => {
-        const v = Number(q.get(k));
-        return Number.isInteger(v) && v >= 1 && v <= max ? v : 0;
-      };
-      const task = ["voice", "learn", "type"].includes(q.get("task") ?? "") ? q.get("task")! : "voice";
-      const p = int("p", 604);
-      const s = int("s", 114);
-      let keys: string[] = [];
-      if (p) keys = keysOfPage(p);
-      else if (s) {
-        const f = Math.min(int("f", 286) || 1, countOf(s));
-        const t = Math.min(Math.max(int("t", 286) || f, f), countOf(s));
-        keys = keysBetween(s, f, s, t);
-      }
-      if (keys.length) {
-        const by = (q.get("by") ?? "").slice(0, 40);
-        const note = (q.get("note") ?? "").slice(0, 140);
-        const taskName = task === "learn" ? T.taskLearn : task === "type" ? T.taskType : T.taskVoice;
-        assignment = { label: label(keys), by, task };
-        $("[data-assign]").hidden = false;
-        $("[data-assign-text]").textContent =
-          `${label(keys)} — ${taskName}${by ? ` · ${ar ? "المعلّم" : "Teacher"}: ${by}` : ""}`;
-        const noteEl = $("[data-assign-note]");
-        noteEl.hidden = !note;
-        noteEl.textContent = note;
-        $<HTMLButtonElement>("[data-assign-start]").onclick = () => {
-          if (p) applyRange({ kind: "page", s: 1, from: 1, to: 1, p });
-          else
-            applyRange({
-              kind: "ayahs",
-              s,
-              from: split(keys[0]!)[1],
-              to: split(keys[keys.length - 1]!)[1],
-              p: 1,
-            });
-          override = null;
-          $("[data-portion]").hidden = true;
-          if (task === "learn") {
-            showTab("learn");
-            void prepareLearn();
-          } else
-            void startTest(
-              keys,
-              task === "type" ? "type" : live?.supported ? "live" : canVoice ? "voice" : "self",
-            );
-        };
-      }
-    }
-  }
 
   // ---------- the guide: open on the first visit ----------
   // (Opened by itself once; it stays one tap away afterwards.)
   const guide = $<HTMLDetailsElement>("[data-guide]");
-  if (!P.root.guideSeen && $("[data-assign]").hidden) {
+  if (!P.root.guideSeen) {
     guide.open = true;
     P.reload();
     P.root.guideSeen = true;
@@ -1702,7 +1635,7 @@ function init(D: Data) {
   renderStats();
   void prepareLearn();
   const hash = location.hash.slice(1);
-  if (["review", "progress", "plan", "teacher", "test"].includes(hash)) showTab(hash);
+  if (["review", "progress", "plan", "test"].includes(hash)) showTab(hash);
 }
 
 // Started last, once every constant above is defined; also on visits reached without a reload.

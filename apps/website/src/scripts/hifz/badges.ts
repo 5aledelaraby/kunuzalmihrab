@@ -205,10 +205,10 @@ export const BADGES: Badge[] = [
   b(
     "teacher",
     "🤝",
-    "مع الشيخ",
-    "With a teacher",
-    "سجّل تسميعًا مع شيخك",
-    "Log a recitation with your teacher",
+    "تسميع خارجي",
+    "Outside session",
+    "سجّل تسميعًا خارج الموقع",
+    "Log a recitation done elsewhere",
     (s) => s.external >= 1,
   ),
   b(

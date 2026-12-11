@@ -6,7 +6,7 @@
 import { BADGES } from "./badges";
 import { clearAll, getBlob } from "./db";
 import { byKey, dayNumber, type LogEntry, type Mistake } from "./store";
-import { button, type Ctx } from "./ui";
+import { button, selfRated, type Ctx } from "./ui";
 
 export function initProgress(c: Ctx) {
   const { ar, T, P } = c;
@@ -65,7 +65,7 @@ export function initProgress(c: Ctx) {
     let r = 0;
     let t = 0;
     for (const e of log)
-      if (e.d >= since && e.m !== "self") {
+      if (e.d >= since && !selfRated(e.m)) {
         r += e.right;
         t += e.total;
       }
@@ -92,7 +92,7 @@ export function initProgress(c: Ctx) {
   function chart() {
     const box = c.$("[data-chart]");
     const list = (P.me.log ?? [])
-      .filter((e) => accuracy(e) !== null && e.m !== "self")
+      .filter((e) => accuracy(e) !== null && !selfRated(e.m))
       .slice(0, 24)
       .reverse();
     if (!list.length) {

@@ -5,11 +5,16 @@
  * the recording) and its result shown. See live.ts for the listening itself.
  */
 import { plainWord } from "./align";
+import { hiddenWords } from "./hide";
 import { LiveSession, liveSupported } from "./live";
-import type { Ctx, Problem, SessionItem } from "./ui";
+import { buildPassage, hiddenClass, hideOptions } from "./passage";
+import { BrowserSession, speechSupported } from "./speech";
+import { quietSite, type Ctx, type Problem, type SessionItem } from "./ui";
 import type { ReciteError } from "./voice";
 
 interface Word {
+  /** Hidden by the chosen pattern until recited. */
+  hidden: boolean;
   /** Index of its ayah in the passage. */
   a: number;
   /** Position in the ayah (from 1). */
@@ -36,9 +41,13 @@ export function initLive(c: Ctx) {
   const bar = c.$("[data-live-bar]");
   let keys: string[] = [];
   let words: Word[] = [];
-  let session: LiveSession | null = null;
-  let hide = true;
-  let hint = true;
+  let session: LiveSession | BrowserSession | null = null;
+  /** The session just finished (its words can be tapped to see what was heard). */
+  let lastSession: LiveSession | BrowserSession | null = null;
+  let opts = hideOptions(c, 1);
+  let strict = false;
+  /** Strict mode: words found wrong (with the reader already past them), and what was heard. */
+  let flagged = new Map<number, string | undefined>();
   let clockTimer = 0;
   let waiting = 0;
   let finishing = false;
@@ -92,30 +101,17 @@ export function initLive(c: Ctx) {
     // Warms the cache for the microphone's worklet, so listening starts at once.
     void fetch("/hifz-capture.js").catch(() => undefined);
     keys = ks;
-    hide = c.chip("ltext") !== "show";
-    hint = c.$<HTMLInputElement>("[data-hint-first]").checked;
-    words = [];
-    const nodes: HTMLElement[] = [];
-    let lastSurah = 0;
+    opts = hideOptions(c, Math.floor(Math.random() * 1e9));
+    strict = c.$<HTMLInputElement>("[data-strict]").checked;
+    flagged = new Map();
+    words = (await buildPassage(c, textBox, keys, opts.pattern === "letter")).words;
+    // The hiding pattern, ayah by ayah.
     for (let a = 0; a < keys.length; a++) {
-      const key = keys[a]!;
-      const [s, n] = c.split(key);
-      if (s !== lastSurah) {
-        nodes.push(c.el("p", "hz-sep-line", ar ? `سورة ${c.surahName(s)}` : `Surah ${c.surahName(s)}`));
-        lastSurah = s;
-      }
-      const line = c.el("p", "hz-ayah-line");
-      line.dataset.k = key;
-      const ws = await c.wordsOf(key);
-      ws.forEach((text, i) => {
-        const span = c.el("span", "hz-w", text);
-        words.push({ a, w: i + 1, text, el: span });
-        line.append(span, " ");
-      });
-      line.append(c.el("span", "hz-end", `﴿${n.toLocaleString("ar-EG")}﴾`));
-      nodes.push(line);
+      const ws = words.filter((w) => w.a === a);
+      const mask = hiddenWords(ws.length, opts, a + 1);
+      ws.forEach((w, k) => (w.hidden = mask[k]! && !(opts.hint && k === 0)));
     }
-    textBox.replaceChildren(...nodes);
+    textBox.classList.toggle("hz-no-numbers", !opts.numbers);
     c.$("[data-live-ref]").textContent = `${c.label(keys)} — ${c.ayahsTxt(keys.length)}`;
     okEl.textContent = c.num(0);
     badEl.textContent = c.num(0);
@@ -143,6 +139,23 @@ export function initLive(c: Ctx) {
     let ok = 0;
     let bad = 0;
     let reached = 0;
+    // Strict mode: nothing after the first unresolved mistake is shown until it is put right.
+    let lastOk = -1;
+    if (st)
+      for (let i = st.length - 1; i >= 0; i--)
+        if (st[i] === "ok") {
+          lastOk = i;
+          break;
+        }
+    if (st && session)
+      st.forEach((x, i) => {
+        if ((x === "wrong" || x === "missing") && i < lastOk && !flagged.has(i)) {
+          const h = session!.aligner.heardOf[i]!;
+          flagged.set(i, x === "wrong" && h >= 0 ? session!.aligner.heard[h]?.w : undefined);
+        }
+      });
+    const stop = strict && st ? st.findIndex((x) => x === "wrong" || x === "missing") : -1;
+    const hide = hiddenClass(opts.pattern, opts.style);
     words.forEach((w, i) => {
       const s = st?.[i] ?? "pending";
       const e = w.el;
@@ -152,13 +165,15 @@ export function initLive(c: Ctx) {
         "hz-miss",
         "hz-pend",
         "is-masked",
+        "is-shadow",
+        "is-letter",
         "is-next",
         "is-peek",
         "was-peek",
       );
-      if (s === "pending") {
-        const shown = !hide || (hint && w.w === 1) || peeks?.has(i);
-        e.classList.add(shown ? (peeks?.has(i) ? "is-peek" : "hz-pend") : "is-masked");
+      if (s === "pending" || (stop >= 0 && i > stop)) {
+        if (peeks?.has(i)) e.classList.add("is-peek");
+        else e.classList.add(w.hidden ? hide : "hz-pend");
       } else {
         reached++;
         if (s === "ok") {
@@ -172,6 +187,10 @@ export function initLive(c: Ctx) {
       }
       if (i === next) e.classList.add("is-next");
     });
+    if (stop >= 0 && session && !finishing)
+      status.textContent = ar
+        ? `صحّح «${words[stop]!.text}» ثم تابع.`
+        : `Put «${words[stop]!.text}» right, then go on.`;
     okEl.textContent = c.num(ok);
     badEl.textContent = c.num(bad);
     peekEl.textContent = c.num(peeks?.size ?? 0);
@@ -198,9 +217,12 @@ export function initLive(c: Ctx) {
   async function begin() {
     if (session || !words.length) return;
     c.stopAudio();
+    quietSite();
     finishing = false;
     waiting = 0;
-    const s = new LiveSession(
+    const instant = c.chip("engine") === "browser" && speechSupported();
+    const Engine = instant ? BrowserSession : LiveSession;
+    const s = new Engine(
       words.map((w) => w.text),
       {
         update: paint,
@@ -291,6 +313,7 @@ export function initLive(c: Ctx) {
     session = s;
     paint();
     session = null;
+    lastSession = s;
     finishing = false;
     const st = s.aligner.states;
     // One item per ayah recited (an ayah left half way counts only if it already had a mistake).
@@ -315,7 +338,9 @@ export function initLive(c: Ctx) {
             word: w.text,
             clip: s.clips.get(i),
           });
-        } else if (x === "ok" && s.peeks.has(i)) problems.push({ w: w.w, t: "peek", word: w.text });
+        } else if (x === "ok" && strict && flagged.has(i))
+          problems.push({ w: w.w, t: "wrong", h: flagged.get(i), word: w.text, fixed: true });
+        else if (x === "ok" && s.peeks.has(i)) problems.push({ w: w.w, t: "peek", word: w.text });
       }
       const complete = reached === states.length;
       if (!complete && !problems.some((p) => p.t !== "peek")) continue;
@@ -366,7 +391,17 @@ export function initLive(c: Ctx) {
     const t = (e.target as Element).closest<HTMLElement>(".hz-w");
     if (!t || session) return;
     const i = words.findIndex((w) => w.el === t);
-    if (i < 0 || t.classList.contains("is-masked")) return;
+    if (i < 0 || t.classList.contains("is-masked") || t.classList.contains("is-shadow")) return;
+    if (t.classList.contains("hz-bad") && lastSession) {
+      const h = lastSession.aligner.heardOf[i]!;
+      const said = h >= 0 ? lastSession.aligner.heard[h]?.w : undefined;
+      if (said)
+        c.say(
+          ar
+            ? `سمعنا «${said}» بدل «${words[i]!.text}»`
+            : `We heard «${said}» instead of «${words[i]!.text}»`,
+        );
+    }
     void c.playWord(keys[words[i]!.a]!, words[i]!.w);
   });
   document.addEventListener("astro:before-swap", cancel, { once: true });

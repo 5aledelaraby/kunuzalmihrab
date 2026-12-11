@@ -160,6 +160,30 @@ export class Progress {
     const d = dayNumber();
     if (!s.days.includes(d)) s.days = [...s.days, d].slice(-400);
   }
+  /**
+   * A self-rating: 0 again (back tomorrow), 1 hard (kept, sooner), 2 good (next interval),
+   * 3 easy (one interval further).
+   */
+  rate(key: string, q: 0 | 1 | 2 | 3) {
+    if (q === 0 || q === 2) {
+      this.grade(key, q === 2);
+      return;
+    }
+    this.update((s) => {
+      const today = dayNumber();
+      const c = s.cards[key] ?? { l: 0, d: today, t: today };
+      if (q === 1) {
+        c.l = Math.max(1, c.l);
+        c.d = today + Math.max(1, Math.round((INTERVALS[c.l - 1] ?? 1) / 2));
+      } else {
+        c.l = Math.min(c.l + 2, INTERVALS.length);
+        c.d = today + INTERVALS[c.l - 1]!;
+      }
+      c.t = today;
+      s.cards[key] = c;
+      this.markDay(s);
+    });
+  }
   grade(key: string, ok: boolean) {
     this.update((s) => {
       const today = dayNumber();
