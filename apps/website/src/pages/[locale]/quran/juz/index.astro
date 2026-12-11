@@ -45,7 +45,7 @@ const quarter = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
               .filter((r) => ayahByKey.get(`${r.start.surah}:${r.start.ayah}`)?.juz === j.number)
               .map((r) => (
                 <li>
-                  <a href={link(r.start)}>
+                  <a href={(r.number - 1) % 4 === 0 ? `/${locale}/quran/hizb/${Math.ceil(r.number / 4)}` : link(r.start)}>
                     {(r.number - 1) % 4 === 0 ? `${t(locale, "quran.hizb")} ${num(Math.ceil(r.number / 4))}` : `${quarter(r.number)} ${t(locale, "quran.hizb")} ${num(Math.ceil(r.number / 4))}`}
                   </a>
                   <span class="muted">

@@ -1,0 +1,100 @@
+---
+/**
+ * Saved ayahs (the bookmark button under each ayah). Kept in this browser only; listed newest first
+ * with their text from Quran Foundation, a link to read them in place, and a remove button.
+ */
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Base from "../../layouts/Base.astro";
+import { surahs } from "../../lib/data";
+import { assertLocale, localePaths } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const title = ar ? "الآيات المحفوظة" : "Saved ayahs";
+const names = surahs.map((s) => (ar ? s.nameArabic : s.nameSimple));
+---
+
+<Base locale={locale} title={title} description={title} path="/bookmarks" noindex>
+  <div class="reading">
+    <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/bookmarks` }]} />
+    <h1>{title}</h1>
+    <p class="muted">{ar ? "الآيات التي حفظتها بزر الحفظ بجانب كل آية. تُحفظ على هذا الجهاز فقط." : "Ayahs you saved with the bookmark button. Kept on this device only."}</p>
+    <ol class="bm-list" data-bookmarks data-locale={locale} data-names={JSON.stringify(names)}></ol>
+    <p class="notice" data-bm-empty hidden>
+      {ar ? "لم تحفظ أي آية بعد. اضغط زر الحفظ بجانب أي آية لتظهر هنا." : "No saved ayahs yet. Tap the bookmark button next to any ayah."}
+    </p>
+  </div>
+</Base>
+
+<script>
+  import { KEYS, read, write, type Bookmark } from "../../lib/storage";
+  import { qget } from "../../lib/qcom";
+
+  function init() {
+    const list = document.querySelector<HTMLOListElement>("[data-bookmarks]");
+    if (!list) return;
+    const locale = list.dataset.locale ?? "ar";
+    const ar = locale === "ar";
+    const names = JSON.parse(list.dataset.names ?? "[]") as string[];
+    const items = [...read<Bookmark[]>(KEYS.bookmarks, [])].sort((a, b) => b.at - a.at);
+    document.querySelector<HTMLElement>("[data-bm-empty]")!.hidden = items.length > 0;
+    list.replaceChildren();
+    for (const b of items) {
+      const [s, a] = b.key.split(":").map(Number) as [number, number];
+      const li = document.createElement("li");
+      li.className = "card bm";
+      const head = document.createElement("div");
+      head.className = "bm-head";
+      const link = document.createElement("a");
+      link.href = `/${locale}/quran/${s}#v${s}-${a}`;
+      link.textContent = ar ? `سورة ${names[s - 1]} — الآية ${a.toLocaleString("ar-EG")}` : `${names[s - 1]} ${b.key}`;
+      const rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "btn";
+      rm.textContent = ar ? "إزالة" : "Remove";
+      rm.addEventListener("click", () => {
+        write(
+          KEYS.bookmarks,
+          read<Bookmark[]>(KEYS.bookmarks, []).filter((x) => x.key !== b.key),
+        );
+        init();
+      });
+      head.append(link, rm);
+      const text = document.createElement("p");
+      text.className = "bm-text";
+      text.lang = "ar";
+      text.dir = "rtl";
+      li.append(head, text);
+      list.append(li);
+      qget<{ verse: { text_uthmani: string } }>(`/verses/by_key/${b.key}?fields=text_uthmani`)
+        .then((r) => (text.textContent = r.verse.text_uthmani))
+        .catch(() => undefined);
+    }
+  }
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .bm-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .bm-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .bm-head a {
+    font-weight: 700;
+  }
+  .bm-text {
+    margin: var(--space-2) 0 0;
+    font-family: var(--font-quran);
+    font-size: 1.4rem;
+    line-height: 2;
+  }
+</style>

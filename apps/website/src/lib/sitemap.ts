@@ -26,6 +26,8 @@ export const SITEMAPS = {
       "/adhkar",
       "/qibla",
       "/radio",
+      "/duas",
+      "/games/complete-ayah",
     ].flatMap(variants),
   // Text pages are listed only when their text may be shown (no thin, empty pages in sitemaps).
   quran: () =>

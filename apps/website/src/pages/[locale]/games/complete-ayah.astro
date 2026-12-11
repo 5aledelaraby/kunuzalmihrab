@@ -1,0 +1,293 @@
+---
+/**
+ * «أكمل الآية»: a memorization review game. An ayah is shown with one word hidden; pick the missing
+ * word from four (the others come from the same surah). Built only from the Quran text
+ * (/data/surah/N.json). Scores are kept on this device.
+ */
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Base from "../../../layouts/Base.astro";
+import { surahs } from "../../../lib/data";
+import { assertLocale, localePaths, policy } from "../../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const T = ar
+  ? {
+      title: "أكمل الآية",
+      intro: "تُعرض آية وفيها كلمة ناقصة: اختر الكلمة الصحيحة. لمراجعة الحفظ.",
+      scope: "من أين الأسئلة؟",
+      juz30: "جزء عمّ (من النبأ إلى الناس)",
+      juz29: "جزء تبارك (من الملك إلى المرسلات)",
+      surah: "سورة:",
+      correct: "صحيح",
+      wrong: "خطأ",
+      next: "السؤال التالي",
+      listen: "استمع للآية",
+      right: "أحسنت! ",
+      answer: "الإجابة: ",
+    }
+  : {
+      title: "Complete the ayah",
+      intro: "An ayah is shown with one word missing: pick the right word. For reviewing what you memorized.",
+      scope: "Questions from",
+      juz30: "Juz ʿAmma (An-Naba to An-Nas)",
+      juz29: "Juz Tabarak (Al-Mulk to Al-Mursalat)",
+      surah: "Surah:",
+      correct: "Correct",
+      wrong: "Wrong",
+      next: "Next question",
+      listen: "Listen",
+      right: "Well done! ",
+      answer: "Answer: ",
+    };
+---
+
+<Base locale={locale} title={T.title} description={T.intro} path="/games/complete-ayah">
+  <div class="reading game" data-game data-labels={JSON.stringify(T)} data-names={JSON.stringify(surahs.map((s) => (ar ? s.nameArabic : s.nameSimple)))}>
+    <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/games/complete-ayah` }]} />
+    <h1>{T.title}</h1>
+    <p class="muted">{T.intro}</p>
+    {
+      policy.quranText && (
+        <>
+          <label class="scope">
+            <span>{T.scope}</span>
+            <select data-scope>
+              <option value="juz30">{T.juz30}</option>
+              <option value="juz29">{T.juz29}</option>
+              {surahs.map((s) => (
+                <option value={`s${s.number}`}>
+                  {T.surah} {ar ? s.nameArabic : s.nameSimple}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p class="score">
+            <span class="ok">
+              ✓ {T.correct}: <b data-ok>0</b>
+            </span>
+            <span class="no">
+              ✗ {T.wrong}: <b data-no>0</b>
+            </span>
+          </p>
+          <div class="card q">
+            <p class="q-ref muted" data-ref />
+            <p class="q-text" lang="ar" dir="rtl" data-text>
+              …
+            </p>
+            <div class="q-options" data-options />
+            <p class="q-result" data-result aria-live="polite" />
+            <div class="q-actions">
+              <button type="button" class="btn" data-listen hidden>
+                ▶ {T.listen}
+              </button>
+              <button type="button" class="btn btn-primary" data-next hidden>
+                {T.next}
+              </button>
+            </div>
+          </div>
+        </>
+      )
+    }
+  </div>
+</Base>
+
+<script>
+  import { KEYS, read, write } from "../../../lib/storage";
+
+  interface A {
+    a: number;
+    t: string;
+  }
+  const cache = new Map<number, Promise<A[]>>();
+  const load = (s: number) => {
+    let p = cache.get(s);
+    if (!p) {
+      p = fetch(`/data/surah/${s}.json`).then((r) => r.json() as Promise<A[]>);
+      cache.set(s, p);
+    }
+    return p;
+  };
+  const LETTER = /\p{L}/u;
+  const plain = (w: string) => w.replace(/[^\p{L}]/gu, "");
+  const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)]!;
+  const shuffle = <T,>(xs: T[]) => [...xs].sort(() => Math.random() - 0.5);
+
+  function scopeSurahs(v: string): number[] {
+    if (v === "juz30") return Array.from({ length: 37 }, (_, i) => 78 + i);
+    if (v === "juz29") return Array.from({ length: 11 }, (_, i) => 67 + i);
+    return [Number(v.slice(1))];
+  }
+
+  async function question(root: HTMLElement) {
+    const L = JSON.parse(root.dataset.labels ?? "{}") as Record<string, string>;
+    const ar = document.documentElement.lang === "ar";
+    const scope = root.querySelector<HTMLSelectElement>("[data-scope]")!.value;
+    const s = pick(scopeSurahs(scope));
+    const list = await load(s);
+    const candidates = list.filter((x) => x.t.split(" ").filter((w) => LETTER.test(w)).length >= 4);
+    const ayah = pick(candidates.length ? candidates : list);
+    const tokens = ayah.t.split(" ");
+    const wordIdx = tokens.map((w, i) => (plain(w).length >= 3 ? i : -1)).filter((i) => i >= 0);
+    const hide = pick(wordIdx.length ? wordIdx : tokens.map((_, i) => i));
+    const answer = tokens[hide]!;
+    // Three other words from the same surah, all different from the answer.
+    // (Words already shown in this ayah would give the answer away.)
+    const shown = new Set(tokens.map(plain));
+    const pool = [...new Set(list.flatMap((x) => x.t.split(" ")).filter((w) => plain(w).length >= 3 && !shown.has(plain(w))))];
+    const options = shuffle([answer, ...shuffle(pool).slice(0, 3)]);
+
+    const names = JSON.parse(root.dataset.names ?? "null") as string[] | null;
+    root.querySelector<HTMLElement>("[data-ref]")!.textContent = ar
+      ? `سورة ${names?.[s - 1] ?? s} — الآية ${ayah.a.toLocaleString("ar-EG")}`
+      : `${s}:${ayah.a}`;
+    const text = root.querySelector<HTMLElement>("[data-text]")!;
+    text.replaceChildren(
+      ...tokens.flatMap((w, i) => {
+        const span = document.createElement("span");
+        if (i === hide) {
+          span.className = "blank";
+          span.textContent = "…………";
+        } else span.textContent = w;
+        return [span, document.createTextNode(" ")];
+      }),
+    );
+    const box = root.querySelector<HTMLElement>("[data-options]")!;
+    const result = root.querySelector<HTMLElement>("[data-result]")!;
+    const next = root.querySelector<HTMLButtonElement>("[data-next]")!;
+    const listen = root.querySelector<HTMLButtonElement>("[data-listen]")!;
+    result.textContent = "";
+    next.hidden = true;
+    listen.hidden = true;
+    listen.dataset.playAyah = `${s}:${ayah.a}`;
+    box.replaceChildren(
+      ...options.map((o) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.lang = "ar";
+        b.textContent = o;
+        b.addEventListener("click", () => {
+          const ok = plain(o) === plain(answer);
+          box.querySelectorAll<HTMLButtonElement>("button").forEach((x) => {
+            x.disabled = true;
+            if (plain(x.textContent ?? "") === plain(answer)) x.classList.add("is-right");
+          });
+          if (!ok) b.classList.add("is-wrong");
+          const blank = text.querySelector<HTMLElement>(".blank");
+          if (blank) {
+            blank.textContent = answer;
+            blank.classList.add(ok ? "is-right" : "is-wrong");
+          }
+          const sc = read<{ ok: number; no: number }>(KEYS.gameComplete, { ok: 0, no: 0 });
+          if (ok) sc.ok++;
+          else sc.no++;
+          write(KEYS.gameComplete, sc);
+          showScore(root);
+          result.textContent = ok ? L.right ?? "" : `${L.answer ?? ""}${answer}`;
+          next.hidden = false;
+          listen.hidden = false;
+          next.focus();
+        });
+        return b;
+      }),
+    );
+  }
+
+  function showScore(root: HTMLElement) {
+    const sc = read<{ ok: number; no: number }>(KEYS.gameComplete, { ok: 0, no: 0 });
+    const f = (n: number) => (document.documentElement.lang === "ar" ? n.toLocaleString("ar-EG") : String(n));
+    root.querySelector<HTMLElement>("[data-ok]")!.textContent = f(sc.ok);
+    root.querySelector<HTMLElement>("[data-no]")!.textContent = f(sc.no);
+  }
+
+  function init() {
+    const root = document.querySelector<HTMLElement>("[data-game]");
+    if (!root || !root.querySelector("[data-scope]")) return;
+    showScore(root);
+    root.querySelector("[data-next]")!.addEventListener("click", () => void question(root));
+    root.querySelector("[data-scope]")!.addEventListener("change", () => void question(root));
+    void question(root);
+  }
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .scope {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block: var(--space-3);
+  }
+  .scope select {
+    min-block-size: 2.6rem;
+    border-radius: var(--radius-pill);
+    padding-inline: var(--space-3);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+  }
+  .score {
+    display: flex;
+    gap: var(--space-4);
+  }
+  .score .ok {
+    color: #1f7a5a;
+  }
+  .score .no {
+    color: #a8473f;
+  }
+  .q-text {
+    font-family: var(--font-quran);
+    font-size: 1.6rem;
+    line-height: 2.2;
+    text-align: center;
+  }
+  .q-text :global(.blank) {
+    color: var(--color-accent);
+    border-block-end: 2px dashed var(--color-accent);
+    padding-inline: 0.2rem;
+  }
+  .q-text :global(.is-right) {
+    color: #1f7a5a;
+    border-color: #1f7a5a;
+  }
+  .q-text :global(.is-wrong) {
+    color: #a8473f;
+  }
+  .q-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+    margin-block: var(--space-3);
+  }
+  .q-options :global(.opt) {
+    min-block-size: 3.2rem;
+    font-family: var(--font-quran);
+    font-size: 1.35rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .q-options :global(.opt.is-right) {
+    background: color-mix(in srgb, #1f7a5a 16%, var(--color-bg));
+    border-color: #1f7a5a;
+  }
+  .q-options :global(.opt.is-wrong) {
+    background: color-mix(in srgb, #a8473f 14%, var(--color-bg));
+    border-color: #a8473f;
+  }
+  .q-result {
+    text-align: center;
+    font-weight: 700;
+    min-block-size: 1.5em;
+  }
+  .q-actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+</style>

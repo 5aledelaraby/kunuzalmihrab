@@ -1,0 +1,36 @@
+---
+/**
+ * «رَبَّنَا» in the Quran: every ayah where people call on their Lord with the vocative «رَبَّنَا»
+ * (found from the Quran text itself: رَبَّ with fatha, followed by نَا). 25:21 is left out — there
+ * the word is the object of a verb ("…or see our Lord"), not a call. Some of these calls are what
+ * the Quran reports from the people of the Fire, so the page says so rather than calling all of
+ * them supplications.
+ */
+import AyahList from "../../components/AyahList.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Base from "../../layouts/Base.astro";
+import { ayahs } from "../../lib/data";
+import { assertLocale, localePaths, policy } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const VOCATIVE = /رَب(?:َّ|َّ)نَا/;
+const NOT_A_CALL = new Set(["25:21"]);
+const list = ayahs.filter((a) => VOCATIVE.test(a.textUthmani) && !NOT_A_CALL.has(a.key));
+const title = ar ? "«ربّنا» في القرآن الكريم" : "“Our Lord” in the Quran";
+const intro = ar
+  ? `كل المواضع التي نادى فيها المتكلمون ربهم بقولهم «رَبَّنَا» — ${list.length.toLocaleString("ar-EG")} آية، منها أدعية الأنبياء والمؤمنين، ومنها ما حكاه القرآن عن غيرهم.`
+  : `Every place where people call on their Lord with “Rabbana” (our Lord) — ${list.length} ayahs: supplications of prophets and believers, and calls the Quran reports from others.`;
+---
+
+<Base locale={locale} title={title} description={intro} path="/duas" noindex={!policy.quranText}>
+  <div class="reading">
+    <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/duas` }]} />
+    <header class="surah-head">
+      <h1>{title}</h1>
+      <p class="muted">{intro}</p>
+    </header>
+    {policy.quranText && <AyahList locale={locale} ayahs={list} surahHeaders />}
+  </div>
+</Base>

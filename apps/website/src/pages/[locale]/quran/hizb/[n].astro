@@ -1,0 +1,45 @@
+---
+import { LOCALES, formatNumber, t } from "@mihrab/i18n";
+import AyahList from "../../../../components/AyahList.astro";
+import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import MushafPage from "../../../../components/MushafPage.astro";
+import ReaderBar from "../../../../components/ReaderBar.astro";
+import ReaderToolbar from "../../../../components/ReaderToolbar.astro";
+import TajweedLegend from "../../../../components/TajweedLegend.astro";
+import Base from "../../../../layouts/Base.astro";
+import { ayahs as all, hizbIndex, surah as surahOf } from "../../../../lib/data";
+import { assertLocale, policy } from "../../../../lib/site";
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale) => hizbIndex.map((j) => ({ params: { locale, n: String(j.number) } })));
+}
+
+const locale = assertLocale(Astro.params.locale);
+const n = Number(Astro.params.n);
+const verses = all.filter((a) => a.hizb === n);
+const pages = [...new Set(verses.map((v) => v.page))];
+const info = hizbIndex[n - 1];
+const num = (v: number) => formatNumber(locale, v);
+const title = `${t(locale, "quran.hizb")} ${num(n)}`;
+const startName = info ? (locale === "ar" ? surahOf(info.start.surah).nameArabic : surahOf(info.start.surah).nameSimple) : "";
+const description = locale === "ar" ? `الحزب ${num(n)} من القرآن الكريم — يبدأ من سورة ${startName} الآية ${num(info?.start.ayah ?? 1)}.` : `Hizb ${n} of the Holy Quran — starts at Surah ${startName}, verse ${info?.start.ayah ?? 1}.`;
+---
+
+<Base locale={locale} title={title} description={description} path={`/quran/hizb/${n}`} noindex={!policy.quranText}>
+  {policy.quranText && <ReaderBar locale={locale} surah={verses[0]?.surah ?? 1} page={verses[0]?.page ?? 1} juz={verses[0]?.juz ?? 1} hizb={n} />}
+  <div class="reading">
+    <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: t(locale, "quran.juzs"), href: `/${locale}/quran/juz` }, { name: title, href: `/${locale}/quran/hizb/${n}` }]} />
+    <header class="surah-head">
+      <h1>{title}</h1>
+      <p class="muted">{t(locale, "quran.startsAt")} {startName} {num(info?.start.ayah ?? 1)} · {num(info?.verseCount ?? 0)} {t(locale, "quran.ayahs")}</p>
+    </header>
+    <ReaderToolbar locale={locale} />
+    {policy.quranText && <TajweedLegend locale={locale} />}
+    {policy.quranText && <MushafPage locale={locale} pages={pages} />}
+    {policy.quranText ? <AyahList locale={locale} ayahs={verses} surahHeaders /> : <p class="notice">{t(locale, "quran.unavailable")}</p>}
+    <nav class="pager" aria-label={t(locale, "quran.juzs")}>
+      {n > 1 ? <a class="btn" rel="prev" href={`/${locale}/quran/hizb/${n - 1}`}>{t(locale, "quran.prevHizb")}</a> : <span />}
+      {n < 60 ? <a class="btn" rel="next" href={`/${locale}/quran/hizb/${n + 1}`}>{t(locale, "quran.nextHizb")}</a> : <span />}
+    </nav>
+  </div>
+</Base>

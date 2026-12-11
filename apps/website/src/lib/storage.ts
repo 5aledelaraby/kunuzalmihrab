@@ -8,6 +8,7 @@ const PREFIX = "kunuz:v1:";
 
 export const KEYS = {
   bookmarks: "bookmarks",
+  gameComplete: "game-complete",
   history: "history",
   lastRead: "last-read",
   favReciters: "fav-reciters",
