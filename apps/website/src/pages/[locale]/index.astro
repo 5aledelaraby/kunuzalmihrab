@@ -18,12 +18,20 @@ type Key = Parameters<typeof t>[1];
 const tiles: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key; c: string }[] = [
   { href: "/quran", icon: "book", label: "nav.quran", c: "#1f7a5a" },
   { href: "/reciters", icon: "mic", label: "nav.reciters", c: "#2f6aa8" },
+  { href: "/radio", icon: "radio", label: "nav.radio", c: "#8a6a1f" },
+  { href: "/khatma", icon: "listView", label: "nav.khatma", c: "#45559e" },
+  { href: "/topics", icon: "grid", label: "nav.topics", c: "#2b7d6e" },
+  { href: "/duas", icon: "heart", label: "nav.duas", c: "#b0476b" },
+  { href: "/games/complete-ayah", icon: "sparkle", label: "nav.game", c: "#c07a1a" },
+  { href: "/bookmarks", icon: "bookmark", label: "nav.bookmarks", c: "#6b5730" },
   { href: "/prayer-times", icon: "clock", label: "nav.prayer", c: "#b26a12" },
   { href: "/adhkar", icon: "beads", label: "nav.adhkar", c: "#7a4fb0" },
   { href: "/hadith", icon: "scroll", label: "nav.hadith", c: "#a8473f" },
   { href: "/qibla", icon: "compass", label: "nav.qibla", c: "#14808a" },
-  { href: "/radio", icon: "radio", label: "nav.radio", c: "#8a6a1f" },
-  { href: "/khatma", icon: "book", label: "nav.khatma", c: "#45559e" },
+  { href: "/explore", icon: "globe", label: "nav.explore", c: "#3d6b9e" },
+  { href: "/search", icon: "search", label: "nav.search", c: "#55606e" },
+  { href: "/encyclopedia", icon: "library", label: "nav.encyclopedia", c: "#7b5a2e" },
+  { href: "/library", icon: "headphones", label: "nav.library", c: "#45559e" },
 ];
 const names = surahs.map((s) => surahName(s, locale));
 ---
@@ -86,6 +94,23 @@ const names = surahs.map((s) => surahName(s, locale));
   </section>
 
   <div class="container">
+    <nav aria-label={locale === "ar" ? "أقسام الموقع" : "Sections"}>
+    <h2 class="section-title sections-title">{locale === "ar" ? "أقسام الموقع" : "Sections"}</h2>
+    <ul class="tiles plain">
+      {
+        tiles.map((tile) => (
+          <li>
+            <a class="tile" href={`/${locale}${tile.href}`} style={`--c:${tile.c}`}>
+              <span class="tile-icon">
+                <Icon name={tile.icon} />
+              </span>
+              <span>{t(locale, tile.label)}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    </nav>
     {
       policy.quranText && (
         <section class="card daily" data-daily data-loading aria-labelledby="daily-title">
@@ -192,21 +217,6 @@ const names = surahs.map((s) => surahName(s, locale));
       </li>
     </ul>
 
-    <h2 class="section-title">{t(locale, "home.explore")}</h2>
-    <ul class="tiles plain">
-      {
-        tiles.map((tile) => (
-          <li>
-            <a class="tile" href={`/${locale}${tile.href}`} style={`--c:${tile.c}`}>
-              <span class="tile-icon">
-                <Icon name={tile.icon} />
-              </span>
-              <span>{t(locale, tile.label)}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
 
     <h2 class="section-title">{t(locale, "home.pillars")}</h2>
     <ul class="grid plain pillars">
@@ -830,6 +840,9 @@ const names = surahs.map((s) => surahName(s, locale));
       grid-template-columns: repeat(4, 1fr);
       gap: var(--space-2);
     }
+  }
+  .sections-title {
+    margin-block-start: var(--space-5);
   }
   .tile {
     display: flex;

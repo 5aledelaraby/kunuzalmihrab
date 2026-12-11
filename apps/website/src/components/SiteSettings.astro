@@ -1,23 +1,157 @@
 ---
 /**
  * Site settings sheet, opened from the gear in the header on pages without reader settings
- * (reading pages open their own, fuller sheet). Everything is visible at once.
+ * (reading pages open their own, fuller sheet): colours, text size and language, all visible at once.
  */
-import { t, type Locale } from "@mihrab/i18n";
+import { LOCALE_INFO, LOCALES, t, type Locale } from "@mihrab/i18n";
+import { localesFor } from "../lib/site";
 import ThemePicker from "./ThemePicker.astro";
 
 interface Props {
   locale: Locale;
+  path: string;
 }
-const { locale } = Astro.props;
+const { locale, path } = Astro.props;
+const ar = locale === "ar";
+const pathLocales = localesFor(path);
+const sizes = [
+  ["sm", ar ? "صغير" : "Small"],
+  ["md", ar ? "متوسط" : "Medium"],
+  ["lg", ar ? "كبير" : "Large"],
+] as const;
 ---
 
 <details class="qc-panel site-settings" data-site-settings>
   <summary class="visually-hidden">{t(locale, "reader.settings")}</summary>
-  <div class="qc-pop card settings-sheet">
+  <div class="qc-pop card settings-sheet" role="dialog" aria-label={t(locale, "reader.settings")}>
+    <div class="ss-head">
+      <strong>{t(locale, "reader.settings")}</strong>
+    </div>
     <div class="set-row">
       <span class="set-label">{t(locale, "theme.title")}</span>
       <ThemePicker locale={locale} />
     </div>
+    <div class="set-row">
+      <span class="set-label">{ar ? "حجم الخط" : "Text size"}</span>
+      <span class="ss-chips" role="radiogroup" aria-label={ar ? "حجم الخط" : "Text size"}>
+        {
+          sizes.map(([v, label]) => (
+            <button type="button" class="ss-chip" role="radio" data-site-size={v} aria-checked={v === "md" ? "true" : "false"}>
+              {label}
+            </button>
+          ))
+        }
+      </span>
+    </div>
+    <div class="set-row ss-langs">
+      <span class="set-label">{t(locale, "nav.language")}</span>
+      <ul class="ss-lang-list">
+        {
+          LOCALES.map((l) => (
+            <li>
+              <a
+                class="ss-chip"
+                href={`/${l}${pathLocales.includes(l) ? path : ""}`}
+                hreflang={l}
+                lang={l}
+                dir={LOCALE_INFO[l].dir}
+                aria-current={l === locale ? "true" : undefined}
+              >
+                {LOCALE_INFO[l].nativeName}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
 </details>
+
+<script>
+  import { KEYS, read, write } from "../lib/storage";
+
+  function sync() {
+    const size = read<string | null>(KEYS.siteSize, null) ?? "md";
+    document.querySelectorAll<HTMLElement>("[data-site-size]").forEach((b) => {
+      b.setAttribute("aria-checked", String(b.dataset.siteSize === size));
+    });
+  }
+  function init() {
+    sync();
+    document.querySelectorAll<HTMLButtonElement>("[data-site-size]").forEach((b) => {
+      b.onclick = () => {
+        const v = b.dataset.siteSize ?? "md";
+        write(KEYS.siteSize, v === "md" ? null : v);
+        if (v === "md") delete document.documentElement.dataset.size;
+        else document.documentElement.dataset.size = v;
+        sync();
+      };
+    });
+  }
+  init();
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .ss-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block-end: var(--space-2);
+    margin-block-end: var(--space-2);
+    border-block-end: 1px solid var(--color-border);
+    font-size: var(--text-lg);
+  }
+  .ss-chips {
+    display: inline-flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+  .ss-chip {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-sm);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .ss-chip[aria-checked="true"],
+  .ss-chip[aria-current="true"] {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-bg);
+    font-weight: 700;
+  }
+  .ss-langs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ss-lang-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>
+<style>
+  .site-settings .set-row {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-3);
+    border-block-end: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  }
+  .site-settings .set-row:last-child {
+    border-block-end: 0;
+  }
+  .site-settings .set-label {
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+</style>

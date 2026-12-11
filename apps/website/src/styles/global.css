@@ -16,6 +16,21 @@ html {
     font-size: 100%;
   }
 }
+/* Text size chosen in the site settings (components/SiteSettings.astro). */
+html[data-size="sm"] {
+  font-size: 87.5%;
+}
+html[data-size="lg"] {
+  font-size: 106.25%;
+}
+@media (min-width: 64rem) {
+  html[data-size="sm"] {
+    font-size: 93.75%;
+  }
+  html[data-size="lg"] {
+    font-size: 112.5%;
+  }
+}
 body {
   margin: 0;
   background: var(--color-bg);
@@ -2139,4 +2154,11 @@ a.surah-card:hover .surah-num {
 section.mushaf[data-mushaf] {
   content-visibility: auto;
   contain-intrinsic-size: auto 1000px;
+}
+
+/* iPhone (Safari) keeps a fixed sheet inside a blurred parent: blurred cards drop the blur while a
+   panel inside them is open, so settings and menus cover the screen as intended. */
+.card:has(details.qc-panel[open]) {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }

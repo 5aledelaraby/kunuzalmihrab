@@ -92,6 +92,9 @@ const pageJsonLd = webPageJsonLd({ url: canonical, name: fullTitle, description:
             if (r.mode === "arabic" || r.mode === "translation") d.dataset.readerMode = r.mode;
             if (r.script === "simple" || r.script === "uthmani") d.dataset.script = r.script;
             if (typeof r.scale === "number" && r.scale >= 0.8 && r.scale <= 1.8) d.style.setProperty("--quran-scale", String(r.scale));
+            var size = JSON.parse(localStorage.getItem("kunuz:v1:site-size") || "null");
+            if (size === "sm" || size === "lg") d.dataset.size = size;
+            else delete d.dataset.size;
           } catch (e) {
             console.warn("[kunuz-al-mihrab] reader preferences unavailable", e);
           }
@@ -120,7 +123,7 @@ const pageJsonLd = webPageJsonLd({ url: canonical, name: fullTitle, description:
     <a class="skip-link" href="#content">{t(locale, "nav.skip")}</a>
     {policy.pendingBanner && <div class="dev-banner" role="note">{t(locale, "sources.pendingBanner")} <a href={`/${locale}/sources`}>{t(locale, "nav.sources")}</a></div>}
     <Header locale={locale} path={path} />
-    <SiteSettings locale={locale} />
+    <SiteSettings locale={locale} path={path} />
     <main id="content" tabindex="-1">
       <slot />
     </main>

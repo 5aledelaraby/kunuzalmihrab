@@ -11,6 +11,7 @@ export const KEYS = {
   gameComplete: "game-complete",
   history: "history",
   khatma: "khatma",
+  siteSize: "site-size",
   lastRead: "last-read",
   favReciters: "fav-reciters",
   recent: "recent-audio",

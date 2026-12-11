@@ -115,6 +115,14 @@ const links = [
     /* Installed on iPhone, the page runs under the status bar: keep the header clear of it. */
     padding-block-start: env(safe-area-inset-top);
   }
+  /* On iPhone (Safari), a blurred header traps fixed sheets inside it: while a panel of the header
+     is open (languages, settings), the header drops the blur so the sheet covers the screen. */
+  .site-header:has(details[open]) {
+    z-index: 70;
+    background: var(--color-bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
   .bar {
     display: flex;
     align-items: center;
