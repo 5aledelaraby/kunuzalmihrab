@@ -2054,3 +2054,53 @@ a.surah-card:hover .surah-num {
   color: var(--color-link);
   font-weight: 700;
 }
+
+/* Word by word card (scripts/word-info.ts) */
+.ayah-text.is-qcf .w {
+  cursor: pointer;
+  border-radius: 0.3em;
+}
+.ayah-text.is-qcf .w:hover,
+.ayah-text.is-qcf .w.is-word {
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+}
+.word-pop {
+  position: absolute;
+  z-index: 80;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  min-inline-size: 8rem;
+  max-inline-size: min(18rem, calc(100vw - 16px));
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.14);
+  text-align: center;
+}
+.word-pop .wp-ar {
+  font-family: var(--font-quran, "Amiri Quran", serif);
+  font-size: 1.6rem;
+  line-height: 1.6;
+}
+.word-pop .wp-tr {
+  font-weight: 600;
+}
+.word-pop .wp-tl {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+.word-pop .wp-play {
+  margin-block-start: 0.2rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}

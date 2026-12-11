@@ -12,6 +12,10 @@ export interface QWord {
   text_qpc_hafs: string;
   line_number: number;
   page_number: number;
+  /** Only in chapterVerses: the word's meaning, its reading in Latin letters, and its audio. */
+  translation?: { text: string | null; language_name?: string };
+  transliteration?: { text: string | null };
+  audio_url?: string | null;
 }
 export interface QVerse {
   verse_key: string;
@@ -50,10 +54,10 @@ export async function pageVerses(page: number): Promise<QVerse[]> {
 }
 
 /** Up to 50 verses of a surah (chunk 1 = ayahs 1–50, 2 = 51–100…) with their words. */
-export async function chapterVerses(surah: number, chunk: number): Promise<QVerse[]> {
+export async function chapterVerses(surah: number, chunk: number, language = "en"): Promise<QVerse[]> {
   return (
     await qget<{ verses: QVerse[] }>(
-      `/verses/by_chapter/${surah}?words=true&word_fields=code_v2,text_qpc_hafs,line_number,page_number&mushaf=1&per_page=50&page=${chunk}`,
+      `/verses/by_chapter/${surah}?words=true&word_fields=code_v2,text_qpc_hafs,line_number,page_number&mushaf=1&per_page=50&page=${chunk}&language=${language}`,
     )
   ).verses;
 }

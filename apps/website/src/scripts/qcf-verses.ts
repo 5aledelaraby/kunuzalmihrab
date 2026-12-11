@@ -15,7 +15,11 @@ function wordsOf(surah: number, ayah: number): Promise<Map<string, QWord[]>> {
   const key = `${surah}:${chunk}`;
   let p = byChunk.get(key);
   if (!p) {
-    p = chapterVerses(surah, chunk).then((vs) => new Map(vs.map((v) => [v.verse_key, v.words])));
+    // Word meanings come in the page's language (Arabic pages get the words and their audio only).
+    const lang = document.documentElement.lang || "en";
+    p = chapterVerses(surah, chunk, lang === "ar" ? "en" : lang).then(
+      (vs) => new Map(vs.map((v) => [v.verse_key, v.words])),
+    );
     p.catch(() => byChunk.delete(key));
     byChunk.set(key, p);
   }
@@ -55,6 +59,10 @@ async function draw(article: HTMLElement) {
     else {
       span.className = "w";
       span.dataset.w = String(w.position);
+      span.dataset.ar = w.text_qpc_hafs;
+      if (w.translation?.text) span.dataset.tr = w.translation.text;
+      if (w.transliteration?.text) span.dataset.tl = w.transliteration.text;
+      if (w.audio_url) span.dataset.au = w.audio_url;
       n++;
     }
     frag.append(span, " ");
