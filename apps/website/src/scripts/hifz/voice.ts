@@ -14,6 +14,17 @@ const PART_SECONDS = 140;
 /** The longest recording checked at once (a page or a long passage fits well within it). */
 export const MAX_SECONDS = 15 * 60;
 
+/** The recording format: Safari (and every browser on iPhone) records MP4 best; the others WebM with Opus. */
+export function recordingType(): string | undefined {
+  if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function")
+    return undefined;
+  const webkit =
+    /Safari\//.test(navigator.userAgent) && !/Chrome\/|Chromium\/|Android/.test(navigator.userAgent);
+  const types = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"];
+  if (webkit) types.unshift("audio/mp4");
+  return types.find((t) => MediaRecorder.isTypeSupported(t));
+}
+
 export class Recorder {
   private rec: MediaRecorder | null = null;
   private stream: MediaStream | null = null;
@@ -49,14 +60,7 @@ export class Recorder {
     } catch {
       this.meter = null;
     }
-    // Safari (and every browser on iPhone) records MP4 best; the others WebM with Opus.
-    const webkit =
-      /Safari\//.test(navigator.userAgent) && !/Chrome\/|Chromium\/|Android/.test(navigator.userAgent);
-    const types = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"];
-    if (webkit) types.unshift("audio/mp4");
-    const type = types.find(
-      (t) => typeof MediaRecorder.isTypeSupported === "function" && MediaRecorder.isTypeSupported(t),
-    );
+    const type = recordingType();
     this.rec = new MediaRecorder(this.stream, type ? { mimeType: type } : undefined);
     this.chunks = [];
     this.rec.ondataavailable = (e) => {
@@ -96,7 +100,7 @@ export class Recorder {
   }
 }
 
-function encodeWav(pcm: Float32Array): Blob {
+export function encodeWav(pcm: Float32Array): Blob {
   const out = new DataView(new ArrayBuffer(44 + pcm.length * 2));
   const text = (o: number, s: string) => [...s].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
   text(0, "RIFF");
@@ -182,27 +186,41 @@ export class ReciteError extends Error {
   }
 }
 
+/** A recognized word and its time in the recording, in seconds. */
+export type TimedWord = [word: string, start: number, end: number];
+
+/** Sends one 16 kHz WAV part to /recite: its text, words with times, and how long the speech lasted. */
+export async function recognize(part: Blob): Promise<{ text: string; speech: number; words: TimedWord[] }> {
+  let res: Response;
+  try {
+    res = await fetch("/recite", { method: "POST", headers: { "content-type": "audio/wav" }, body: part });
+  } catch {
+    throw new ReciteError("network");
+  }
+  if (res.status === 429) throw new ReciteError("slow");
+  if (res.status === 503 || res.status === 404) {
+    const body = (await res.json().catch(() => ({}))) as { error?: string };
+    throw new ReciteError(body.error === "busy" ? "busy" : "unavailable");
+  }
+  if (!res.ok) throw new ReciteError("busy");
+  const body = (await res.json().catch(() => ({}))) as { text?: string; speech?: number; words?: unknown };
+  const words = Array.isArray(body.words)
+    ? (body.words as unknown[])
+        .filter((w): w is TimedWord => Array.isArray(w) && typeof w[0] === "string")
+        .map((w) => [w[0], Number(w[1]) || 0, Number(w[2]) || 0] as TimedWord)
+    : [];
+  return { text: typeof body.text === "string" ? body.text : "", speech: Number(body.speech) || 0, words };
+}
+
 /** The text of a recitation, and how long the speech itself lasted (seconds). */
 export async function transcribe(p: Prepared): Promise<{ text: string; speech: number }> {
   if (p.level < 0.02) throw new ReciteError("silent");
   const texts: string[] = [];
   let speech = 0;
   for (const part of p.parts) {
-    let res: Response;
-    try {
-      res = await fetch("/recite", { method: "POST", headers: { "content-type": "audio/wav" }, body: part });
-    } catch {
-      throw new ReciteError("network");
-    }
-    if (res.status === 429) throw new ReciteError("slow");
-    if (res.status === 503 || res.status === 404) {
-      const body = (await res.json().catch(() => ({}))) as { error?: string };
-      throw new ReciteError(body.error === "busy" ? "busy" : "unavailable");
-    }
-    if (!res.ok) throw new ReciteError("busy");
-    const body = (await res.json()) as { text?: string; speech?: number };
-    if (body.text) texts.push(body.text);
-    speech += Number(body.speech) || 0;
+    const r = await recognize(part);
+    if (r.text) texts.push(r.text);
+    speech += r.speech;
   }
   return { text: texts.join(" ").trim(), speech: speech || p.seconds };
 }

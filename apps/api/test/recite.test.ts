@@ -26,21 +26,41 @@ describe("recite (speech to text)", () => {
       AI: {
         run: async (_m: string, input: Record<string, unknown>) => {
           seen.push(input);
-          return { text: " قل هو الله احد ", segments: [{ start: 0.4, end: 3.1 }] };
+          return {
+            text: " قل هو الله احد ",
+            segments: [
+              {
+                start: 0.4,
+                end: 3.1,
+                words: [
+                  { word: " قل", start: 0.4, end: 0.71 },
+                  { word: " هو", start: 0.71, end: 1.0 },
+                  { word: " الله", start: 1.0, end: 2.0 },
+                  { word: " احد", start: 2.0, end: 3.1 },
+                ],
+              },
+            ],
+          };
         },
       },
     };
     const res = await handleRecite(post(wav(20_000), { "cf-connecting-ip": "1.2.3.4" }), env);
     expect(res.status).toBe(200);
-    const body = (await res.json()) as { text: string; speech: number };
+    const body = (await res.json()) as { text: string; speech: number; words: [string, number, number][] };
     expect(body.text).toBe("قل هو الله احد");
     expect(body.speech).toBeCloseTo(2.7);
+    expect(body.words).toEqual([
+      ["قل", 0.4, 0.71],
+      ["هو", 0.71, 1],
+      ["الله", 1, 2],
+      ["احد", 2, 3.1],
+    ]);
     expect(seen[0]?.language).toBe("ar");
   });
   it("spaces calls from one address", async () => {
     const env = { AI: { run: async () => ({ text: "x" }) } };
     let last = 200;
-    for (let i = 0; i < 25; i++)
+    for (let i = 0; i < 125; i++)
       last = (await handleRecite(post(wav(20_000), { "cf-connecting-ip": "9.9.9.9" }), env, 1_000_000))
         .status;
     expect(last).toBe(429);

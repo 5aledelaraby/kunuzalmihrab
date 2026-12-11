@@ -33,12 +33,57 @@ export interface Range {
 export interface LogEntry {
   /** Day number. */
   d: number;
-  /** How: voice, self, type. */
+  /** How: live, voice, self, type, external (with a teacher). */
   m: string;
   /** What was recited, as a short label. */
   what: string;
+  /** Ayahs right, of those recited. */
   right: number;
   total: number;
+  /** A session's id (its recording and the clips of its mistakes are kept under it). */
+  id?: string;
+  /** When it ended (ms). */
+  ts?: number;
+  /** Seconds recited. */
+  secs?: number;
+  /** Words recited, right, wrong and missing. */
+  words?: number;
+  okWords?: number;
+  wrong?: number;
+  missing?: number;
+  peeks?: number;
+  /** Its recording is kept on this device. */
+  audio?: boolean;
+  /** The first and last ayah. */
+  keys?: [string, string];
+  note?: string;
+}
+/** A mistaken word of an ayah. */
+export interface Mistake {
+  /** The ayah ("2:255"). */
+  k: string;
+  /** The word's position in the ayah (from 1). */
+  w: number;
+  /** wrong: something else was said; missing: skipped; peek: shown before it was recited. */
+  t: "wrong" | "missing" | "peek";
+  /** What was heard instead. */
+  h?: string;
+  /** Day number. */
+  d: number;
+  /** The session; its clip is kept under `${s}:${c}`. */
+  s?: string;
+  c?: number;
+}
+export interface Goal {
+  id: string;
+  /** j30 (a juz) or s18 (a surah). */
+  target: string;
+  unit: "ayah" | "page";
+  amount: number;
+  order: "start" | "end";
+  /** Optional date to finish by (YYYY-MM-DD). */
+  until?: string;
+  created: number;
 }
 export interface Student {
   cards: Record<string, CardState>;
@@ -47,7 +92,16 @@ export interface Student {
   range?: Range;
   reciter?: string;
   log?: LogEntry[];
+  mistakes?: Mistake[];
+  goals?: Goal[];
+  /** Badges earned: id → day number. */
+  badges?: Record<string, number>;
+  /** Daily reminder time (HH:MM). */
+  reminder?: string;
 }
+
+export const LOG_MAX = 300;
+export const MISTAKES_MAX = 3000;
 export interface Root {
   v: 2;
   current: string;
@@ -122,11 +176,49 @@ export class Progress {
       this.markDay(s);
     });
   }
-  log(entry: Omit<LogEntry, "d">) {
+  log(entry: Omit<LogEntry, "d">, mistakes: Omit<Mistake, "d">[] = []) {
     this.update((s) => {
-      s.log = [{ d: dayNumber(), ...entry }, ...(s.log ?? [])].slice(0, 100);
+      const d = dayNumber();
+      s.log = [{ d, ts: Date.now(), ...entry }, ...(s.log ?? [])].slice(0, LOG_MAX);
+      if (mistakes.length)
+        s.mistakes = [...mistakes.map((m) => ({ ...m, d })), ...(s.mistakes ?? [])].slice(0, MISTAKES_MAX);
       this.markDay(s);
     });
+  }
+  /** The student's goals (the first version's single plan becomes the first goal). */
+  goals(): Goal[] {
+    const s = this.me;
+    if (!s.goals) {
+      const p = s.plan as (Partial<Plan> & { perDay?: number }) | undefined;
+      s.goals = p
+        ? [
+            {
+              id: "g1",
+              target: p.target ?? "j30",
+              unit: p.unit ?? "ayah",
+              amount: p.amount ?? p.perDay ?? 5,
+              order: p.order ?? "end",
+              created: dayNumber(),
+            },
+          ]
+        : [];
+    }
+    return s.goals;
+  }
+  saveGoals(goals: Goal[]) {
+    this.update((s) => {
+      s.goals = goals.slice(0, 20);
+    });
+  }
+  /** Records badges earned now; returns the ones that are new. */
+  earn(ids: string[]): string[] {
+    const fresh = ids.filter((id) => !this.me.badges?.[id]);
+    if (fresh.length)
+      this.update((s) => {
+        s.badges ??= {};
+        for (const id of fresh) s.badges[id] ??= dayNumber();
+      });
+    return fresh;
   }
   memorized(): string[] {
     return Object.entries(this.me.cards)
@@ -184,7 +276,20 @@ export class Progress {
       s.cards = {};
       s.days = [];
       s.log = [];
+      s.mistakes = [];
+      s.badges = {};
     });
+  }
+  /** The longest run of consecutive days. */
+  bestStreak(): number {
+    const days = [...new Set(this.me.days)].sort((a, b) => a - b);
+    let best = 0;
+    let run = 0;
+    for (let i = 0; i < days.length; i++) {
+      run = i > 0 && days[i]! === days[i - 1]! + 1 ? run + 1 : 1;
+      best = Math.max(best, run);
+    }
+    return best;
   }
   /** Merges a backup file: for each student and ayah the most recent answer wins. */
   merge(got: unknown): boolean {
@@ -211,8 +316,23 @@ export class Progress {
         .sort((a, b) => a - b)
         .slice(-400);
       mine.plan ??= st.plan;
-      if (Array.isArray(st.log))
-        mine.log = [...(mine.log ?? []), ...st.log].sort((a, b) => b.d - a.d).slice(0, 100);
+      if (Array.isArray(st.log)) {
+        const id = (e: LogEntry) => e.id ?? `${e.d}|${e.what}|${e.right}`;
+        const seen = new Set((mine.log ?? []).map(id));
+        const more = st.log.filter((e) => e && typeof e.what === "string" && !seen.has(id(e)));
+        mine.log = [...(mine.log ?? []), ...more]
+          .sort((a, b) => (b.ts ?? b.d * 864e5) - (a.ts ?? a.d * 864e5))
+          .slice(0, LOG_MAX);
+      }
+      if (Array.isArray(st.mistakes)) {
+        const id = (x: Mistake) => `${x.k}|${x.w}|${x.d}|${x.s ?? ""}`;
+        const seen = new Set((mine.mistakes ?? []).map(id));
+        const more = st.mistakes.filter((x) => x && typeof x.k === "string" && !seen.has(id(x)));
+        mine.mistakes = [...(mine.mistakes ?? []), ...more].sort((a, b) => b.d - a.d).slice(0, MISTAKES_MAX);
+      }
+      if (Array.isArray(st.goals) && !mine.goals?.length) mine.goals = st.goals.slice(0, 20);
+      if (st.badges && typeof st.badges === "object")
+        for (const [b, d] of Object.entries(st.badges)) if (Number.isFinite(d)) (mine.badges ??= {})[b] ??= d;
     }
     this.save();
     return true;

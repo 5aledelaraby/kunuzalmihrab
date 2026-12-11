@@ -1,24 +1,26 @@
 /**
- * The memorization section (pages/[locale]/hifz.astro): احفظ، سمّع، راجع، خطتي، للمعلّم.
- * Helpers: hifz/store.ts (students, spaced repetition), hifz/align.ts (comparing words),
- * hifz/voice.ts (recording and speech to text), hifz/tajweed.ts (the tajweed rules of an ayah).
+ * The memorization section (pages/[locale]/hifz.astro): احفظ، سمّع، راجع، تقدّمي، خطتي، للمعلّم.
+ * Helpers: hifz/store.ts (students, spaced repetition, sessions, mistakes, goals, badges),
+ * hifz/align.ts (comparing words), hifz/voice.ts (recording, speech to text), hifz/live.ts and
+ * hifz/live-ui.ts (live recitation), hifz/tajweed.ts (an ayah's tajweed rules), hifz/db.ts
+ * (recordings kept on the device), hifz/progress-ui.ts, hifz/plan-ui.ts, hifz/identify-ui.ts.
  * Audio is the chosen reciter's surah recording with ayah and word timings
  * (/audio-timing/{recitation}/{surah}.json); ayah texts are /data/surah/{n}.json (Uthmani).
  */
 import { loadCatalog, type CatalogRecitation } from "../lib/catalog";
 import { tajweedNodes } from "../lib/qcom";
 import { align, plainWord, toWords, type WordState } from "./hifz/align";
-import { Progress, byKey, dayNumber, type Plan, type Range } from "./hifz/store";
+import { earnedBadges, BADGES, type BadgeStats } from "./hifz/badges";
+import { playKept, prune, putBlob } from "./hifz/db";
+import { initIdentify } from "./hifz/identify-ui";
+import { initLive } from "./hifz/live-ui";
+import { initPlan } from "./hifz/plan-ui";
+import { initProgress } from "./hifz/progress-ui";
+import { Progress, byKey, dayNumber, type Mistake, type Range } from "./hifz/store";
 import { RULES, rulesOf, tajweedHtml, tajweedWords } from "./hifz/tajweed";
+import { button, el, type Ctx, type Data, type Problem, type Saved, type SessionData } from "./hifz/ui";
 import { Recorder, ReciteError, prepare, transcribe, voiceSupported } from "./hifz/voice";
 
-type Data = {
-  locale: string;
-  t: Record<string, string>;
-  surahs: { n: number; name: string; count: number }[];
-  juz: { n: number; s: [number, number]; e: [number, number] }[];
-  pages: [number, number, number, number][];
-};
 type Timed = { ayah: number; start: number; end: number; words?: [number, number, number][] };
 
 const texts = new Map<number, Promise<string[]>>();
@@ -59,6 +61,10 @@ const displayWords = (text: string): string[] => {
     else out[out.length - 1] += ` ${t}`;
   }
   return out;
+};
+const wordsOf = async (key: string) => {
+  const [s, a] = split(key);
+  return displayWords((await textsOf(s).catch(() => [] as string[]))[a - 1] ?? "");
 };
 
 function init(D: Data) {
@@ -145,6 +151,27 @@ function init(D: Data) {
   );
   const onChip = (group: string, fn: () => void) =>
     document.querySelector(`[data-group="${group}"]`)?.addEventListener("chip", fn);
+
+  const clock = (s: number) => {
+    const t = Math.max(0, Math.floor(s));
+    return `${num(Math.floor(t / 60))}:${num(t % 60).padStart(2, num(0))}`;
+  };
+  /** A date (and time) in the page's language; without a time, `ms` is a day (UTC midnight or noon). */
+  const dateText = (ms: number, withTime = false) =>
+    withTime
+      ? new Date(ms).toLocaleString(ar ? "ar-EG" : "en-GB", {
+          month: "short",
+          day: "numeric",
+          hour: "numeric",
+          minute: "2-digit",
+        })
+      : new Date(ms).toLocaleDateString(ar ? "ar-EG" : "en-GB", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+          timeZone: "UTC",
+        });
+
   let tab = "learn";
   const showTab = (name: string) => {
     tab = name;
@@ -154,16 +181,24 @@ function init(D: Data) {
     document
       .querySelectorAll<HTMLElement>("[data-pane]")
       .forEach((p) => (p.hidden = p.dataset.pane !== name));
-    $("[data-range]").hidden = name === "review" || name === "plan";
+    $("[data-range]").hidden = name === "review" || name === "plan" || name === "progress";
     if (name !== "learn") stopLearn();
-    if (name !== "test") stopAudio();
+    if (name !== "test") {
+      stopAudio();
+      live?.cancel();
+    }
     if (name === "review") renderReview();
-    if (name === "plan") renderPlan();
+    if (name === "progress") progress?.render();
+    if (name === "plan") plan?.render();
     if (name === "teacher") renderStudents();
   };
   document
     .querySelectorAll<HTMLButtonElement>("[data-tab]")
     .forEach((b) => (b.onclick = () => showTab(b.dataset.tab!)));
+  // The modules are made once the page's own parts are ready (see the end of init).
+  let live: ReturnType<typeof initLive> | null = null;
+  let progress: ReturnType<typeof initProgress> | null = null;
+  let plan: ReturnType<typeof initPlan> | null = null;
 
   // ---------- the passage ----------
   const sel = {
@@ -664,101 +699,109 @@ function init(D: Data) {
   const heardEl = $("[data-heard]");
   const compareBox = $("[data-compare]");
   const tjBox = $<HTMLDetailsElement>("[data-tajweed]");
-  const gradeBox = $(".hz-grade");
   const gradeBtns = [...document.querySelectorAll<HTMLButtonElement>("[data-grade]")];
   const canVoice = voiceSupported();
-  $("[data-voice-unsupported]").hidden = canVoice;
-  if (!canVoice) setChip("tmode", "self");
+  const modeHelp: Record<string, string> = {
+    live: T.helpLive ?? "",
+    voice: T.helpVoice ?? "",
+    self: T.helpSelf ?? "",
+    type: T.helpType ?? "",
+  };
+  const showModeOptions = () => {
+    const m = chip("tmode");
+    $("[data-mode-help]").textContent = modeHelp[m] ?? "";
+    $("[data-live-opts]").hidden = m !== "live";
+    $("[data-tajweed-opt]").hidden = m === "live";
+  };
+  onChip("tmode", showModeOptions);
   interface Result {
     key: string;
     ok: boolean;
-    problems: string[];
+    problems: Problem[];
   }
   let queue: string[] = [];
   let qi = 0;
   let results: Result[] = [];
-  let testMode = "voice";
-  let whole = false;
-  let current: { keys: string[]; words: string[][] } | null = null;
-  let lastStates: WordState[][] | null = null;
+  let testMode = "live";
+  let current: { key: string; words: string[] } | null = null;
+  let lastStates: WordState[] | null = null;
+  let lastHeard: string[] = [];
   const recordings = new Map<string, Blob>();
   const recorder = new Recorder();
   let recTimer = 0;
   let assignment: { label: string; by: string; task: string } | null = null;
+  /** The last result shown (for the report, the recordings and «again»). */
+  let shown: { data: SessionData; saved: Saved | null } | null = null;
 
   const setGradeSuggestion = (ok: boolean | null) =>
     gradeBtns.forEach((b) =>
       b.classList.toggle("is-suggested", ok !== null && (b.dataset.grade === "1") === ok),
     );
-  async function startTest(keys: string[]) {
+  /** Starts reciting these ayahs: live (the whole passage), or one ayah at a time. */
+  async function startTest(keys: string[], mode?: string) {
+    if (!keys.length) return;
+    if (tab !== "test") showTab("test");
     stopLearn();
     stopAudio();
     recorder.cancel();
+    live?.cancel();
     clearInterval(recTimer);
+    if (mode) setChip("tmode", mode);
+    testMode = chip("tmode") || "self";
+    if (testMode === "live" && !live?.supported) testMode = canVoice ? "voice" : "self";
+    if (testMode === "voice" && !canVoice) testMode = "self";
+    setChip("tmode", testMode);
+    showModeOptions();
     queue = keys;
     qi = 0;
     results = [];
     recordings.clear();
-    testMode = chip("tmode") || "self";
-    if (testMode === "voice" && !canVoice) testMode = "self";
-    whole = testMode === "voice" && chip("grain") === "all" && keys.length > 1;
     resultBox.hidden = true;
+    if (testMode === "live") {
+      testBox.hidden = true;
+      await live!.open(keys);
+      return;
+    }
+    $("[data-live]").hidden = true;
     testBox.hidden = false;
     await showCard();
     testBox.scrollIntoView({ block: "start", behavior: "smooth" });
   }
   async function showCard() {
-    const keys = whole ? (qi === 0 ? queue : []) : queue[qi] ? [queue[qi]!] : [];
-    if (!keys.length) {
-      finishTest();
+    const key = queue[qi];
+    if (!key) {
+      await finishTest();
       return;
     }
-    const words: string[][] = [];
-    for (const k of keys) {
-      const [s, a] = split(k);
-      words.push(displayWords((await textsOf(s).catch(() => [] as string[]))[a - 1] ?? ""));
-    }
-    current = { keys, words };
+    const words = await wordsOf(key);
+    current = { key, words };
     lastStates = null;
+    lastHeard = [];
     const hint = $<HTMLInputElement>("[data-hint-first]").checked;
-    if (whole) {
-      wordsBox.replaceChildren(
-        ...keys.map((k, i) => {
-          const p = document.createElement("p");
-          p.className = "hz-ayah-line";
-          renderWords(p, words[i]!, split(k)[1], (w) => !(hint && w === 0));
-          return p;
-        }),
-      );
-    } else renderWords(wordsBox, words[0]!, split(keys[0]!)[1], (w) => !(hint && w === 0));
-    $("[data-test-ref]").textContent = label(keys);
-    $("[data-test-count]").textContent = whole
-      ? ayahsTxt(keys.length)
-      : ar
-        ? `${num(qi + 1)} من ${num(queue.length)}`
-        : `${qi + 1} of ${queue.length}`;
+    renderWords(wordsBox, words, split(key)[1], (w) => !(hint && w === 0));
+    $("[data-test-ref]").textContent = label([key]);
+    $("[data-test-count]").textContent = ar
+      ? `${num(qi + 1)} من ${num(queue.length)}`
+      : `${qi + 1} of ${queue.length}`;
     $("[data-test-bar]").style.inlineSize = `${(qi / Math.max(1, queue.length)) * 100}%`;
     voiceBox.hidden = testMode !== "voice";
     typeBox.hidden = testMode !== "type";
     document
       .querySelectorAll<HTMLElement>("[data-reveal-word],[data-reveal-ayah]")
       .forEach((b) => (b.hidden = testMode !== "self"));
-    $<HTMLButtonElement>("[data-listen]").hidden = whole;
     mic.disabled = false;
     mic.setAttribute("aria-pressed", "false");
     micLabel.textContent = T.micStart ?? "";
     vStatus.textContent = "";
     heardEl.hidden = true;
     compareBox.hidden = true;
-    compareBox.querySelectorAll("[data-see-result]").forEach((b) => b.remove());
     typeArea.value = "";
     scoreEl.textContent = "";
     setGradeSuggestion(null);
-    gradeBox.hidden = whole;
     // The tajweed panel shows the whole ayah, so it opens only once the ayah has been recited.
     tjBox.hidden = true;
     tjBox.open = false;
-    if (!whole) void renderTajweed(keys[0]!, words[0]!.length);
+    void renderTajweed(key, words.length);
   }
 
   async function renderTajweed(key: string, wordCount: number) {
@@ -767,46 +810,36 @@ function init(D: Data) {
     textBox.replaceChildren();
     rulesBox.replaceChildren();
     const html = await tajweedHtml(key);
-    if (!html || current?.keys[0] !== key) return;
+    if (!html || current?.key !== key) return;
     const tw = tajweedWords(html, wordCount);
     if (!tw) {
       textBox.append(...tajweedNodes(html));
       return;
     }
     tw.forEach((w, i) => {
-      const span = document.createElement("span");
-      span.className = "hz-tw";
+      const span = el("span", "hz-tw");
       span.append(...w.nodes);
       span.onclick = () => void playWord(key, i + 1);
       textBox.append(span, " ");
     });
     for (const r of rulesOf(tw)) {
       const info = RULES[r.rule]!;
-      const li = document.createElement("li");
-      const head = document.createElement("strong");
-      const dot = document.createElement("span");
-      dot.className = `hz-tj-dot tj-${r.rule}`;
-      head.append(dot, ar ? info.ar : info.en);
-      const desc = document.createElement("span");
-      desc.className = "muted small";
-      desc.textContent = ar ? info.dAr : info.dEn;
-      const ws = document.createElement("span");
-      ws.className = "hz-tj-words";
+      const li = el("li");
+      const head = el("strong");
+      head.append(el("span", `hz-tj-dot tj-${r.rule}`), ar ? info.ar : info.en);
+      const ws = el("span", "hz-tj-words");
       for (const i of r.words) {
-        const b = document.createElement("button");
-        b.type = "button";
+        const b = button(tw[i]!.text, "", () => void playWord(key, i + 1));
         b.lang = "ar";
-        b.textContent = tw[i]!.text;
-        b.onclick = () => void playWord(key, i + 1);
         ws.append(b);
       }
-      li.append(head, desc, ws);
+      li.append(head, el("span", "muted small", ar ? info.dAr : info.dEn), ws);
       rulesBox.append(li);
     }
   }
 
   const showTajweed = () => {
-    if (whole || !current || !tjBox.hidden) return;
+    if (!current || !tjBox.hidden) return;
     tjBox.hidden = false;
     tjBox.open = $<HTMLInputElement>("[data-show-tajweed]").checked;
   };
@@ -822,19 +855,21 @@ function init(D: Data) {
   $<HTMLButtonElement>("[data-listen]").onclick = () => {
     if (!current) return;
     stopAudio();
-    void playAyah(current.keys[0]!, 1, () => undefined);
+    void playAyah(current.key, 1, () => undefined);
   };
   // Typing.
   $<HTMLButtonElement>("[data-type-check]").onclick = () => {
     if (!current) return;
-    const r = align(toWords(typeArea.value), current.words[0]!);
-    lastStates = [r.states];
+    const heard = toWords(typeArea.value);
+    const r = align(heard, current.words);
+    lastStates = r.states;
+    lastHeard = r.heardOf.map((h) => (h >= 0 ? (heard[h] ?? "") : ""));
     paint(wordsBox, r.states);
     scoreEl.textContent = describe(r.states);
     setGradeSuggestion(r.states.every((s) => s === "ok"));
     showTajweed();
   };
-  // Voice.
+  // Voice, one ayah.
   const voiceError = (e: unknown) => {
     const code = e instanceof ReciteError ? e.code : (e as { name?: string })?.name;
     const msg: Record<string, [string, string]> = {
@@ -875,44 +910,37 @@ function init(D: Data) {
       const card = current;
       try {
         const blob = await recorder.stop();
-        recordings.set(whole ? "all" : card.keys[0]!, blob);
+        recordings.set(card.key, blob);
         const { text, speech } = await transcribe(await prepare(blob));
         if (!text) throw new ReciteError("silent");
         if (current !== card) return;
-        const r = align(toWords(text), card.words.flat());
-        const per: WordState[][] = [];
-        let at = 0;
-        for (const w of card.words) {
-          per.push(r.states.slice(at, at + w.length));
-          at += w.length;
-        }
-        lastStates = per;
-        if (whole)
-          wordsBox.querySelectorAll<HTMLElement>(".hz-ayah-line").forEach((p, i) => paint(p, per[i] ?? []));
-        else paint(wordsBox, per[0]!);
+        const heard = toWords(text);
+        const r = align(heard, card.words);
+        lastStates = r.states;
+        lastHeard = r.heardOf.map((h) => (h >= 0 ? (heard[h] ?? "") : ""));
+        paint(wordsBox, r.states);
         heardEl.hidden = false;
         heardEl.textContent = `${T.heard}: «${text}»`;
         scoreEl.textContent = describe(r.states);
-        if (!whole) {
-          // How long the recitation took beside the reciter's: a hint for the prolongations, not a verdict.
-          const t = await timed(card.keys[0]!);
-          if (t && speech > 0) {
-            const sheikh = (t.end - t.start) / 1000;
-            const fast = speech < sheikh * 0.5;
-            const note = document.createElement("span");
-            note.className = "hz-tempo";
-            note.textContent = ar
-              ? `مدة تلاوتك ${secs(speech)}، ومدة تلاوة الشيخ ${secs(sheikh)}.${fast ? " تلاوتك أسرع بكثير؛ تأكّد من إعطاء المدود والغنن حقّها." : ""}`
-              : `You took ${secs(speech)}; the reciter took ${secs(sheikh)}.${fast ? " You were much faster; make sure the prolongations and ghunnah get their full length." : ""}`;
-            scoreEl.append(note);
-          }
+        // How long the recitation took beside the reciter's: a hint for the prolongations, not a verdict.
+        const t = await timed(card.key);
+        if (t && speech > 0) {
+          const sheikh = (t.end - t.start) / 1000;
+          const fast = speech < sheikh * 0.5;
+          scoreEl.append(
+            el(
+              "span",
+              "hz-tempo",
+              ar
+                ? `مدة تلاوتك ${secs(speech)}، ومدة تلاوة الشيخ ${secs(sheikh)}.${fast ? " تلاوتك أسرع بكثير؛ تأكّد من إعطاء المدود والغنن حقّها." : ""}`
+                : `You took ${secs(speech)}; the reciter took ${secs(sheikh)}.${fast ? " You were much faster; make sure the prolongations and ghunnah get their full length." : ""}`,
+            ),
+          );
         }
         vStatus.textContent = "";
         compareBox.hidden = false;
-        $<HTMLButtonElement>("[data-play-sheikh]").hidden = whole;
         setGradeSuggestion(r.states.every((s) => s === "ok"));
         showTajweed();
-        if (whole) finishWhole(per);
       } catch (e) {
         voiceError(e);
       } finally {
@@ -932,7 +960,6 @@ function init(D: Data) {
     heardEl.hidden = true;
     compareBox.hidden = true;
     scoreEl.textContent = "";
-    const limit = whole ? 600 : 180;
     const meter = () => {
       if (!recorder.active) {
         mic.style.removeProperty("--lvl");
@@ -944,146 +971,265 @@ function init(D: Data) {
     requestAnimationFrame(meter);
     recTimer = window.setInterval(() => {
       const s = Math.floor((Date.now() - recorder.started) / 1000);
-      vStatus.textContent = `⏺ \u2066${num(Math.floor(s / 60))}:${num(s % 60).padStart(2, num(0))}\u2069`;
-      if (s >= limit) mic.click();
+      vStatus.textContent = `⏺ ⁦${num(Math.floor(s / 60))}:${num(s % 60).padStart(2, num(0))}⁩`;
+      if (s >= 180) mic.click();
     }, 500);
   };
   $<HTMLButtonElement>("[data-voice-retry]").onclick = () => {
     if (!current) return;
     stopAudio();
-    if (whole) {
-      results = [];
-      qi = 0;
-    }
     void showCard();
   };
-  $<HTMLButtonElement>("[data-play-mine]").onclick = () => {
-    const blob = recordings.get(whole ? "all" : (current?.keys[0] ?? ""));
-    if (!blob) return;
+  const playBlob = (blob: Blob) => {
     stopAudio();
     const a = new Audio(URL.createObjectURL(blob));
     a.onended = () => URL.revokeObjectURL(a.src);
     void a.play();
   };
+  $<HTMLButtonElement>("[data-play-mine]").onclick = () => {
+    const blob = recordings.get(current?.key ?? "");
+    if (blob) playBlob(blob);
+  };
   $<HTMLButtonElement>("[data-play-sheikh]").onclick = () => {
     if (!current) return;
     stopAudio();
-    void playAyah(current.keys[0]!, 1, () => undefined);
+    void playAyah(current.key, 1, () => undefined);
   };
-  const problemsOf = (words: string[], states: WordState[]) =>
-    states
-      .map((s, i) =>
-        s === "ok"
-          ? ""
-          : `«${words[i]}» ${s === "wrong" ? (ar ? "(خطأ)" : "(wrong)") : ar ? "(ناقصة)" : "(missing)"}`,
-      )
-      .filter(Boolean);
   gradeBtns.forEach(
     (b) =>
       (b.onclick = () => {
-        if (!current || whole) return;
+        if (!current) return;
         const ok = b.dataset.grade === "1";
-        const key = current.keys[0]!;
-        P.grade(key, ok);
-        results.push({ key, ok, problems: lastStates ? problemsOf(current.words[0]!, lastStates[0]!) : [] });
+        const problems: Problem[] = [];
+        if (lastStates)
+          lastStates.forEach((s, i) => {
+            if (s === "wrong" || s === "missing")
+              problems.push({
+                w: i + 1,
+                t: s,
+                h: s === "wrong" ? lastHeard[i] || undefined : undefined,
+                word: current!.words[i] ?? "",
+                clip: recordings.get(current!.key),
+              });
+          });
+        results.push({ key: current.key, ok, problems });
         stopAudio();
         qi++;
-        renderStats();
         void showCard();
       }),
   );
-  function finishWhole(per: WordState[][]) {
-    const card = current;
-    if (!card) return;
-    results = [];
-    card.keys.forEach((key, i) => {
-      const states = per[i] ?? [];
-      const ok = states.length > 0 && states.every((s) => s === "ok");
-      P.grade(key, ok);
-      results.push({ key, ok, problems: problemsOf(card.words[i]!, states) });
-    });
-    renderStats();
-    const done = document.createElement("button");
-    done.type = "button";
-    done.className = "btn btn-primary";
-    done.dataset.seeResult = "1";
-    done.textContent = ar ? "اعرض النتيجة" : "See the result";
-    done.onclick = () => {
-      qi = queue.length;
-      finishTest();
-    };
-    compareBox.append(done);
-  }
   const modeName = (m: string) =>
-    m === "voice"
-      ? ar
-        ? "بالصوت"
-        : "aloud"
-      : m === "type"
-        ? ar
-          ? "بالكتابة"
-          : "by typing"
-        : ar
-          ? "كشف ذاتي"
-          : "self check";
-  function finishTest() {
+    ({
+      live: ar ? "تسميع مباشر" : "live",
+      voice: ar ? "آية آية بالصوت" : "aloud, ayah by ayah",
+      type: ar ? "بالكتابة" : "by typing",
+      external: ar ? "مع الشيخ" : "with a teacher",
+    })[m] ?? (ar ? "كشف ذاتي" : "self check");
+  async function finishTest() {
+    current = null;
+    testBox.hidden = true;
+    if (!results.length) return;
+    const data: SessionData = { mode: testMode, items: results };
+    const saved = await saveSession(data);
+    showResult(data, saved);
+  }
+
+  // ---------- sessions: saving and the result ----------
+  const newId = () => `s${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  function targetKeys(target: string, order: "start" | "end" = "start") {
+    const parts: { s: number; from: number; to: number }[] = [];
+    if (target.startsWith("j")) {
+      const j = D.juz.find((x) => x.n === Number(target.slice(1)));
+      if (j)
+        for (let s = j.s[0]; s <= j.e[0]; s++)
+          parts.push({ s, from: s === j.s[0] ? j.s[1] : 1, to: s === j.e[0] ? j.e[1] : countOf(s) });
+    } else {
+      const s = Number(target.slice(1));
+      parts.push({ s, from: 1, to: countOf(s) });
+    }
+    if (order === "end") parts.reverse();
+    return parts.flatMap((r) => Array.from({ length: r.to - r.from + 1 }, (_, i) => `${r.s}:${r.from + i}`));
+  }
+  function badgeStats(): BadgeStats {
+    const mem = new Set(P.memorized());
+    const by = new Map<number, number>();
+    for (const k of mem) by.set(split(k)[0], (by.get(split(k)[0]) ?? 0) + 1);
+    const surahsDone = [...by].filter(([s, n]) => n >= countOf(s)).length;
+    const juzDone = D.juz.filter((j) => targetKeys(`j${j.n}`).every((k) => mem.has(k)));
+    const log = P.me.log ?? [];
+    return {
+      memorized: mem.size,
+      surahsDone,
+      juzDone: juzDone.length,
+      juz30: juzDone.some((j) => j.n === 30),
+      bestStreak: P.bestStreak(),
+      sessions: log.length,
+      liveSessions: log.filter((e) => e.m === "live").length,
+      perfect: log.filter((e) => e.m !== "self" && e.total >= 5 && e.right === e.total).length,
+      noPeek: log.some((e) => e.m === "live" && e.total >= 10 && e.right === e.total && !e.peeks),
+      minutes: log.reduce((a, e) => a + (e.secs ?? 0), 0) / 60,
+      external: log.filter((e) => e.m === "external").length,
+      goalsDone: P.goals().filter((g) => targetKeys(g.target).every((k) => mem.has(k))).length,
+    };
+  }
+  /** Saves a session: reviews, the history, the mistakes (with clips) and the recording. */
+  async function saveSession(d: SessionData): Promise<Saved> {
+    const id = newId();
+    if (d.grade !== false) for (const it of d.items) P.grade(it.key, it.ok);
+    const mistakes: Omit<Mistake, "d">[] = [];
+    const clips: [string, Blob][] = [];
+    const clipIndex = new Map<Blob, number>();
+    for (const it of d.items)
+      for (const p of it.problems) {
+        const m: Omit<Mistake, "d"> = { k: it.key, w: p.w, t: p.t, s: id };
+        if (p.h) m.h = p.h.slice(0, 40);
+        if (p.clip) {
+          let c = clipIndex.get(p.clip);
+          if (c === undefined) {
+            c = clipIndex.size;
+            clipIndex.set(p.clip, c);
+            clips.push([`${id}:${c}`, p.clip]);
+          }
+          m.c = c;
+        }
+        mistakes.push(m);
+      }
+    const keys = d.items.map((x) => x.key).sort(byKey);
+    const right = d.items.filter((x) => x.ok).length;
+    P.log(
+      {
+        m: d.mode,
+        what: label(keys),
+        right,
+        total: d.items.length,
+        id,
+        ...(d.secs ? { secs: d.secs } : {}),
+        ...(d.words ? { words: d.words, okWords: d.okWords ?? 0 } : {}),
+        ...(d.peeks ? { peeks: d.peeks } : {}),
+        ...(d.note ? { note: d.note } : {}),
+        wrong: mistakes.filter((m) => m.t === "wrong").length,
+        missing: mistakes.filter((m) => m.t === "missing").length,
+        ...(d.audio ? { audio: true } : {}),
+        ...(keys.length ? { keys: [keys[0]!, keys[keys.length - 1]!] as [string, string] } : {}),
+      },
+      mistakes,
+    );
+    // Recordings stay on the device; old ones go.
+    if (d.audio) await putBlob("audio", id, d.audio);
+    for (const [k, b] of clips) await putBlob("clips", k, b);
+    P.reload();
+    const all = Object.values(P.root.students);
+    const sessions = all
+      .flatMap((s) => (s.log ?? []).filter((e) => e.audio && e.id))
+      .sort((a, b) => (b.ts ?? 0) - (a.ts ?? 0))
+      .map((e) => e.id!);
+    const clipKeys = all
+      .flatMap((s) => (s.mistakes ?? []).filter((m) => m.s && m.c !== undefined))
+      .sort((a, b) => b.d - a.d)
+      .map((m) => `${m.s}:${m.c}`);
+    void prune(sessions, [...new Set(clipKeys)]);
+    const badges = P.earn(earnedBadges(badgeStats()));
+    renderStats();
+    return { id, badges };
+  }
+
+  const problemText = (p: Problem) =>
+    p.t === "peek"
+      ? `«${p.word}» ${ar ? "(لمحة)" : "(peek)"}`
+      : `«${p.word}» ${p.t === "wrong" ? (ar ? "(خطأ)" : "(wrong)") : ar ? "(ناقصة)" : "(missing)"}${p.h ? ` ← «${p.h}»` : ""}`;
+  /** Shows a session's result: score, new badges, and each mistake with the reader's voice and the reciter's. */
+  function showResult(d: SessionData, saved: Saved | null) {
+    shown = { data: d, saved };
     current = null;
     testBox.hidden = true;
     resultBox.hidden = false;
-    const right = results.filter((r) => r.ok).length;
-    $("[data-result-score]").textContent = ar
-      ? `الصحيح ${num(right)} من ${num(results.length)}`
-      : `${right} of ${results.length} right`;
+    const right = d.items.filter((x) => x.ok).length;
+    $("[data-result-score]").textContent = d.items.length
+      ? ar
+        ? `الصحيح ${num(right)} من ${num(d.items.length)}`
+        : `${right} of ${d.items.length} right`
+      : "";
+    const meta: string[] = [];
+    if (d.words)
+      meta.push(
+        ar
+          ? `${num(d.okWords ?? 0)} من ${num(d.words)} كلمة صحيحة (${num(Math.round(((d.okWords ?? 0) / d.words) * 100))}٪)`
+          : `${d.okWords ?? 0} of ${d.words} words right (${Math.round(((d.okWords ?? 0) / d.words) * 100)}%)`,
+      );
+    if (d.peeks) meta.push(ar ? `${num(d.peeks)} لمحة` : `${d.peeks} peeks`);
+    if (d.secs) meta.push(`${ar ? "المدة" : "Time"} ${clock(d.secs)}`);
+    $("[data-result-meta]").textContent = meta.join(" · ");
+    const badgeBox = $("[data-result-badges]");
+    const fresh = (saved?.badges ?? []).map((id) => BADGES.find((b) => b.id === id)).filter(Boolean);
+    badgeBox.hidden = !fresh.length;
+    badgeBox.replaceChildren(
+      ...fresh.map((b) =>
+        el("span", "", `${b!.icon} ${ar ? "وسام جديد" : "New badge"}: ${ar ? b!.ar : b!.en}`),
+      ),
+    );
     $("[data-result-wrong]").replaceChildren(
-      ...results
-        .filter((r) => !r.ok)
-        .map((r) => {
-          const [s, a] = split(r.key);
-          const li = document.createElement("li");
-          li.textContent = `${surahName(s)} ${num(a)}${r.problems.length ? `: ${r.problems.join(ar ? "، " : ", ")}` : ""}`;
+      ...d.items
+        .filter((x) => !x.ok)
+        .map((x) => {
+          const [s, a] = split(x.key);
+          const li = el("li");
+          li.append(el("strong", "", `${surahName(s)} ${num(a)}`));
+          for (const p of x.problems) {
+            const row = el("div", "hz-mistake");
+            row.append(el("span", "", problemText(p)));
+            if (p.clip) row.append(button(`▶ ${T.myVoice}`, "btn hz-play-mini", () => playBlob(p.clip!)));
+            row.append(button(`▶ ${T.sheikh}`, "btn hz-play-mini", () => void playWord(x.key, p.w)));
+            li.append(row);
+          }
+          if (!x.problems.length)
+            li.append(el("span", "muted small", ar ? " — قيّمتها خطأ" : " — marked wrong"));
           return li;
         }),
     );
-    $<HTMLButtonElement>("[data-retry-wrong]").hidden = right === results.length;
-    $<HTMLButtonElement>("[data-share-recordings]").hidden = recordings.size === 0;
-    if (results.length)
-      P.log({
-        m: testMode,
-        what: label(results.map((r) => r.key).sort(byKey)),
-        right,
-        total: results.length,
-      });
-    renderStats();
+    $<HTMLButtonElement>("[data-retry-wrong]").hidden = right === d.items.length;
+    $<HTMLButtonElement>("[data-play-session]").hidden = !d.audio;
+    $<HTMLButtonElement>("[data-share-recordings]").hidden = !d.audio && recordings.size === 0;
+    $<HTMLButtonElement>("[data-again]").hidden = !d.items.length;
+    $<HTMLButtonElement>("[data-send-report]").hidden = !d.items.length;
     resultBox.scrollIntoView({ block: "center", behavior: "smooth" });
   }
   const reportText = () => {
-    const right = results.filter((r) => r.ok).length;
-    const date = new Date().toLocaleDateString(ar ? "ar-EG" : "en-GB", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
+    const d = shown?.data;
+    if (!d) return "";
+    const right = d.items.filter((x) => x.ok).length;
+    const keys = d.items.map((x) => x.key).sort(byKey);
     const lines = [
       ar ? "📖 تقرير تسميع — كنوز المحراب" : "📖 Recitation report — Kunuz Al Mihrab",
       `${T.student}: ${P.name}`,
       ...(assignment
         ? [`${T.assignment}: ${assignment.label}${assignment.by ? ` (${assignment.by})` : ""}`]
         : []),
-      `${ar ? "المقطع" : "Passage"}: ${label(results.map((r) => r.key).sort(byKey))}`,
-      `${ar ? "الطريقة" : "How"}: ${modeName(testMode)}`,
-      `${ar ? "النتيجة" : "Result"}: ${ar ? `الصحيح ${num(right)} من ${num(results.length)}` : `${right} of ${results.length} right`}`,
+      `${ar ? "المقطع" : "Passage"}: ${label(keys)}`,
+      `${ar ? "الطريقة" : "How"}: ${modeName(d.mode)}`,
+      `${ar ? "النتيجة" : "Result"}: ${ar ? `الصحيح ${num(right)} من ${num(d.items.length)}` : `${right} of ${d.items.length} right`}`,
     ];
-    const bad = results.filter((r) => !r.ok);
+    if (d.words)
+      lines.push(
+        ar
+          ? `الكلمات: ${num(d.okWords ?? 0)} من ${num(d.words)} صحيحة`
+          : `Words: ${d.okWords ?? 0} of ${d.words} right`,
+      );
+    if (d.peeks) lines.push(ar ? `اللمحات: ${num(d.peeks)}` : `Peeks: ${d.peeks}`);
+    if (d.secs) lines.push(`${ar ? "المدة" : "Time"}: ${clock(d.secs)}`);
+    const bad = d.items.filter((x) => !x.ok);
     if (bad.length) {
       lines.push(ar ? "الأخطاء:" : "Mistakes:");
-      for (const r of bad) {
-        const [s, a] = split(r.key);
+      for (const x of bad) {
+        const [s, a] = split(x.key);
         lines.push(
-          `• ${surahName(s)} ${num(a)}${r.problems.length ? `: ${r.problems.join(ar ? "، " : ", ")}` : ""}`,
+          `• ${surahName(s)} ${num(a)}${x.problems.length ? `: ${x.problems.map(problemText).join(ar ? "، " : ", ")}` : ""}`,
         );
       }
     }
-    lines.push(`${ar ? "التاريخ" : "Date"}: ${date}`, `${location.origin}/${D.locale}/hifz`);
+    lines.push(
+      `${ar ? "التاريخ" : "Date"}: ${dateText(Date.now(), true)}`,
+      `${location.origin}/${D.locale}/hifz`,
+    );
     return lines.join("\n");
   };
   const shareText = async (text: string) => {
@@ -1104,12 +1250,24 @@ function init(D: Data) {
     }
   };
   $<HTMLButtonElement>("[data-send-report]").onclick = () => void shareText(reportText());
+  $<HTMLButtonElement>("[data-play-session]").onclick = () => {
+    if (shown?.data.audio) playBlob(shown.data.audio);
+  };
   $<HTMLButtonElement>("[data-share-recordings]").onclick = async () => {
     const ext = (b: Blob) => (b.type.includes("mp4") ? "m4a" : b.type.includes("ogg") ? "ogg" : "webm");
-    const files = [...recordings].map(([k, b]) => {
-      const name = k === "all" ? label(queue) : `${surahName(split(k)[0])}-${split(k)[1]}`;
-      return new File([b], `${P.name}-${name}.${ext(b)}`.replace(/[\\/:*?"<>|]/g, "-"), { type: b.type });
-    });
+    const safe = (n: string) => n.replace(/[\\/:*?"<>|]/g, "-");
+    const files = shown?.data.audio
+      ? [
+          new File([shown.data.audio], safe(`${P.name}-${label(queue)}.${ext(shown.data.audio)}`), {
+            type: shown.data.audio.type,
+          }),
+        ]
+      : [...recordings].map(
+          ([k, b]) =>
+            new File([b], safe(`${P.name}-${surahName(split(k)[0])}-${split(k)[1]}.${ext(b)}`), {
+              type: b.type,
+            }),
+        );
     const nav = navigator as Navigator & {
       canShare?: (d: ShareData) => boolean;
       share?: (d: ShareData) => Promise<void>;
@@ -1131,9 +1289,12 @@ function init(D: Data) {
     }
   };
   $<HTMLButtonElement>("[data-start-test]").onclick = () => void startTest(currentKeys());
-  $<HTMLButtonElement>("[data-again]").onclick = () => void startTest(queue);
+  $<HTMLButtonElement>("[data-again]").onclick = () => {
+    const keys = shown?.data.items.map((x) => x.key).sort(byKey) ?? [];
+    void startTest(keys.length ? keys : queue.length ? queue : currentKeys());
+  };
   $<HTMLButtonElement>("[data-retry-wrong]").onclick = () => {
-    const keys = results
+    const keys = (shown?.data.items ?? [])
       .filter((r) => !r.ok)
       .map((r) => r.key)
       .sort(byKey);
@@ -1154,15 +1315,8 @@ function init(D: Data) {
   }
 
   // ---------- راجع ----------
-  const logLine = (e: { d: number; m: string; what: string; right: number; total: number }) => {
-    const date = new Date((e.d + 0.5) * 86400000).toLocaleDateString(ar ? "ar-EG" : "en-GB", {
-      month: "short",
-      day: "numeric",
-      timeZone: "UTC",
-    });
-    return [date, e.what, `${num(e.right)}/${num(e.total)}`, modeName(e.m)];
-  };
   function renderReview() {
+    P.reload();
     const due = P.due();
     const summary = $("[data-review-summary]");
     const ul = $("[data-review-list]");
@@ -1187,250 +1341,32 @@ function init(D: Data) {
         by.set(s, [...(by.get(s) ?? []), a]);
       }
       ul.replaceChildren(
-        ...[...by].map(([s, as]) => {
-          const li = document.createElement("li");
-          li.textContent = `${surahName(s)}: ${as.map(num).join(ar ? "، " : ", ")}`;
-          return li;
-        }),
+        ...[...by].map(([s, as]) => el("li", "", `${surahName(s)}: ${as.map(num).join(ar ? "، " : ", ")}`)),
       );
     }
-    const log = P.me.log ?? [];
-    const rows = log.slice(0, 12).map((e) => {
-      const li = document.createElement("li");
-      for (const part of logLine(e)) {
-        const s = document.createElement("span");
-        s.textContent = part;
-        li.append(s);
-      }
-      return li;
-    });
-    if (!rows.length) {
-      const li = document.createElement("li");
-      li.textContent = ar ? "لم تسمّع بعد." : "No recitations yet.";
-      rows.push(li);
-    }
-    $("[data-log]").replaceChildren(...rows);
+    const weak = progress?.weakAyahs(5) ?? [];
+    $("[data-review-weak]").replaceChildren(
+      ...(weak.length
+        ? weak.map(({ key, n }) => {
+            const li = el("li");
+            const row = el("div");
+            row.append(
+              el("span", "", progress!.ref(key)),
+              el("span", "hz-count-pill", `×${num(Math.ceil(n))}`),
+              button(ar ? "سمّعها" : "Recite", "btn hz-play-mini", () => void startTest([key])),
+            );
+            li.append(row);
+            return li;
+          })
+        : [el("li", "muted", T.noMistakes)]),
+    );
   }
   $<HTMLButtonElement>("[data-start-review]").onclick = () => {
     const due = P.due();
-    if (!due.length) return;
-    showTab("test");
-    void startTest(due);
+    if (due.length) void startTest(due);
   };
 
-  // ---------- خطتي ----------
-  const targetSel = $<HTMLSelectElement>("[data-target]");
-  const targetKeys = (target: string, order: "start" | "end") => {
-    const parts: { s: number; from: number; to: number }[] = [];
-    if (target.startsWith("j")) {
-      const j = D.juz.find((x) => x.n === Number(target.slice(1)));
-      if (j)
-        for (let s = j.s[0]; s <= j.e[0]; s++)
-          parts.push({ s, from: s === j.s[0] ? j.s[1] : 1, to: s === j.e[0] ? j.e[1] : countOf(s) });
-    } else {
-      const s = Number(target.slice(1));
-      parts.push({ s, from: 1, to: countOf(s) });
-    }
-    if (order === "end") parts.reverse();
-    return parts.flatMap((r) => Array.from({ length: r.to - r.from + 1 }, (_, i) => `${r.s}:${r.from + i}`));
-  };
-  const plan = (): Plan => {
-    const p = P.me.plan as (Partial<Plan> & { perDay?: number }) | undefined;
-    return {
-      target: p?.target ?? "j30",
-      unit: p?.unit ?? "ayah",
-      amount: p?.amount ?? p?.perDay ?? 5,
-      order: p?.order ?? "end",
-    };
-  };
-  const amounts = (unit: string) => (unit === "page" ? ["1", "2"] : ["3", "5", "10", "15", "20"]);
-  const fillAmounts = (unit: string, value: number) => {
-    const box = $("[data-group=amount]");
-    const list = amounts(unit);
-    const v = list.includes(String(value)) ? String(value) : list[unit === "page" ? 0 : 1]!;
-    box.replaceChildren(
-      ...list.map((x) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "hz-chip";
-        b.dataset.v = x;
-        b.setAttribute("aria-pressed", String(x === v));
-        b.textContent =
-          unit === "page"
-            ? ar
-              ? x === "1"
-                ? "صفحة واحدة"
-                : "صفحتان"
-              : `${x} page${x === "1" ? "" : "s"}`
-            : num(Number(x));
-        return b;
-      }),
-    );
-  };
-  const savePlan = () => {
-    P.update((s) => {
-      s.plan = {
-        target: targetSel.value,
-        unit: chip("unit") === "page" ? "page" : "ayah",
-        amount: Number(chip("amount")) || (chip("unit") === "page" ? 1 : 5),
-        order: chip("order") === "start" ? "start" : "end",
-      };
-    });
-    renderPlan();
-  };
-  targetSel.addEventListener("change", savePlan);
-  onChip("unit", () => {
-    fillAmounts(chip("unit"), chip("unit") === "page" ? 1 : 5);
-    savePlan();
-  });
-  for (const g of ["amount", "order"]) onChip(g, savePlan);
-  let todayPortion: { keys: string[]; label: string } | null = null;
-  function renderPlan() {
-    const p = plan();
-    targetSel.value = p.target;
-    setChip("unit", p.unit);
-    fillAmounts(p.unit, p.amount);
-    setChip("order", p.order);
-    const keys = targetKeys(p.target, p.order);
-    const mem = new Set(P.memorized());
-    const done = keys.filter((k) => mem.has(k)).length;
-    const first = keys.find((k) => !mem.has(k));
-    const today = $("[data-today]");
-    const startBtn = $<HTMLButtonElement>("[data-start-today]");
-    if (!first) {
-      todayPortion = null;
-      today.textContent = T.done ?? "";
-      startBtn.hidden = true;
-    } else {
-      let portion: string[];
-      let what: string;
-      const inTarget = new Set(keys);
-      if (p.unit === "page") {
-        const pages: number[] = [];
-        for (const k of keys.slice(keys.indexOf(first))) {
-          const pg = pageOfKey(k);
-          if (!pages.includes(pg) && keysOfPage(pg).some((x) => inTarget.has(x) && !mem.has(x)))
-            pages.push(pg);
-          if (pages.length >= p.amount) break;
-        }
-        portion = pages.flatMap((pg) => keysOfPage(pg).filter((x) => inTarget.has(x)));
-        what = `${ar ? (pages.length > 1 ? "الصفحتان" : "الصفحة") : pages.length > 1 ? "Pages" : "Page"} ${pages
-          .map(num)
-          .join(ar ? " و" : " & ")} — ${label(portion)}`;
-      } else {
-        const [s, a] = split(first);
-        let to = a;
-        while (
-          to - a + 1 < p.amount &&
-          to < countOf(s) &&
-          inTarget.has(`${s}:${to + 1}`) &&
-          !mem.has(`${s}:${to + 1}`)
-        )
-          to++;
-        portion = keysBetween(s, a, s, to);
-        what = label(portion);
-      }
-      todayPortion = { keys: portion, label: `${T.portion}: ${what}` };
-      today.textContent = what;
-      startBtn.hidden = false;
-    }
-    $("[data-target-progress]").textContent = ar
-      ? `${P.name}: حفظ ${num(done)} من ${ayahsAr(keys.length, true)} في هذا المقطع (${num(Math.round((done / keys.length) * 100))}٪)، وفي القرآن كله ${num(mem.size)} من ٦٢٣٦.`
-      : `${P.name}: ${done} of ${keys.length} ayahs memorized here (${Math.round((done / keys.length) * 100)}%); ${mem.size} of 6236 in the whole Quran.`;
-    $("[data-target-bar]").style.inlineSize = `${(done / Math.max(1, keys.length)) * 100}%`;
-    const by = new Map<number, number>();
-    for (const k of mem) {
-      const s = split(k)[0];
-      by.set(s, (by.get(s) ?? 0) + 1);
-    }
-    $("[data-surah-progress]").replaceChildren(
-      ...[...by]
-        .sort((x, y) => x[0] - y[0])
-        .map(([s, c]) => {
-          const li = document.createElement("li");
-          const name = document.createElement("span");
-          name.textContent = surahName(s);
-          const cnt = document.createElement("span");
-          cnt.className = "muted small";
-          cnt.textContent = `${num(c)} / ${num(countOf(s))}`;
-          const bar = document.createElement("div");
-          bar.className = "hz-progress";
-          const fill = document.createElement("span");
-          fill.style.inlineSize = `${(c / countOf(s)) * 100}%`;
-          bar.append(fill);
-          li.append(name, cnt, bar);
-          return li;
-        }),
-    );
-  }
-  $<HTMLButtonElement>("[data-start-today]").onclick = () => {
-    if (!todayPortion) return;
-    showTab("learn");
-    setOverride(todayPortion);
-  };
-
-  // Printable report.
-  $<HTMLButtonElement>("[data-print]").onclick = () => {
-    const area = $("[data-print-area]");
-    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text = "") => {
-      const x = document.createElement(tag);
-      x.textContent = text;
-      return x;
-    };
-    const mem = P.memorized();
-    const by = new Map<number, number>();
-    for (const k of mem) by.set(split(k)[0], (by.get(split(k)[0]) ?? 0) + 1);
-    const table = el("table");
-    const head = el("tr");
-    head.append(
-      el("th", ar ? "السورة" : "Surah"),
-      el("th", ar ? "المحفوظ" : "Memorized"),
-      el("th", ar ? "عدد الآيات" : "Ayahs"),
-    );
-    table.append(head);
-    for (const [s, c] of [...by].sort((a, b) => a[0] - b[0])) {
-      const tr = el("tr");
-      tr.append(el("td", surahName(s)), el("td", num(c)), el("td", num(countOf(s))));
-      table.append(tr);
-    }
-    const log = el("table");
-    const lh = el("tr");
-    lh.append(
-      el("th", ar ? "التاريخ" : "Date"),
-      el("th", ar ? "المقطع" : "Passage"),
-      el("th", ar ? "النتيجة" : "Result"),
-      el("th", ar ? "الطريقة" : "How"),
-    );
-    log.append(lh);
-    for (const e of (P.me.log ?? []).slice(0, 30)) {
-      const tr = el("tr");
-      for (const part of logLine(e)) tr.append(el("td", part));
-      log.append(tr);
-    }
-    const date = new Date().toLocaleDateString(ar ? "ar-EG" : "en-GB", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
-    area.replaceChildren(
-      el("h1", ar ? "تقرير الحفظ — كنوز المحراب" : "Memorization report — Kunuz Al Mihrab"),
-      el("p", `${T.student}: ${P.name} · ${date}`),
-      el(
-        "p",
-        ar
-          ? `المحفوظ: ${ayahsAr(mem.length)} من ٦٢٣٦ · للمراجعة اليوم: ${num(P.due().length)} · أيام متتالية: ${num(P.streak())}`
-          : `Memorized: ${mem.length} of 6236 ayahs · Due today: ${P.due().length} · Day streak: ${P.streak()}`,
-      ),
-      el("h2", ar ? "المحفوظ حسب السورة" : "By surah"),
-      table,
-      el("h2", ar ? "آخر التسميعات" : "Recent recitations"),
-      log,
-    );
-    area.dir = document.documentElement.dir;
-    window.print();
-  };
-
-  // Backup.
+  // ---------- backup ----------
   $<HTMLButtonElement>("[data-export]").onclick = () => {
     P.reload();
     const blob = new Blob([JSON.stringify(P.root)], { type: "application/json" });
@@ -1483,18 +1419,13 @@ function init(D: Data) {
     studentSel.value = P.name;
     $("[data-students-list]").replaceChildren(
       ...P.students().map((n) => {
-        const li = document.createElement("li");
+        const li = el("li");
         if (n === P.name) li.setAttribute("aria-current", "true");
-        const a = document.createElement("button");
-        a.type = "button";
-        a.className = "btn";
-        a.textContent = n;
-        a.onclick = () => switchStudent(n);
         const memo = Object.values(P.root.students[n]?.cards ?? {}).filter((x) => x.l >= 1).length;
-        const c = document.createElement("span");
-        c.className = "muted small";
-        c.textContent = ar ? `${num(memo)} آية محفوظة` : `${memo} ayahs memorized`;
-        li.append(a, c);
+        li.append(
+          button(n, "btn", () => switchStudent(n)),
+          el("span", "muted small", ar ? `${num(memo)} آية محفوظة` : `${memo} ayahs memorized`),
+        );
         return li;
       }),
     );
@@ -1527,7 +1458,8 @@ function init(D: Data) {
     P.reload();
     renderStudents();
     renderStats();
-    if (tab === "plan") renderPlan();
+    if (tab === "plan") plan?.render();
+    if (tab === "progress") progress?.render();
     if (tab === "review") renderReview();
   }
 
@@ -1585,12 +1517,9 @@ function init(D: Data) {
     }
     status.textContent = T.listening ?? "";
     const keys = currentKeys();
-    const words: string[][] = [];
     try {
-      for (const k of keys) {
-        const [s, a] = split(k);
-        words.push(displayWords((await textsOf(s))[a - 1] ?? ""));
-      }
+      const words: string[][] = [];
+      for (const k of keys) words.push(await wordsOf(k));
       let audioFile;
       try {
         audioFile = await prepare(file);
@@ -1613,16 +1542,12 @@ function init(D: Data) {
         const st = r.states.slice(at, at + words[i]!.length);
         at += words[i]!.length;
         if (st.every((x) => x === "ok")) okAyahs++;
-        const p = document.createElement("p");
-        p.className = "ayah-text hz-words";
+        const p = el("p", "ayah-text hz-words");
         renderWords(p, words[i]!, split(k)[1], () => false);
         paint(p, st);
         out.append(p);
       });
-      const heard = document.createElement("p");
-      heard.className = "hz-heard";
-      heard.textContent = `${T.heard}: «${text}»`;
-      out.append(heard);
+      out.append(el("p", "hz-heard", `${T.heard}: «${text}»`));
       status.textContent = `${label(keys)} — ${describe(r.states)} · ${
         ar
           ? `${num(okAyahs)} من ${ayahsAr(keys.length, true)} بلا خطأ`
@@ -1640,6 +1565,63 @@ function init(D: Data) {
             : "Could not check it now; try again shortly.";
     }
   });
+
+  // ---------- the parts in their own modules ----------
+  const ctx: Ctx = {
+    ar,
+    locale: D.locale,
+    T,
+    D,
+    P,
+    $,
+    el,
+    num,
+    ayahsAr,
+    ayahsTxt,
+    secs,
+    clock,
+    inDays,
+    dateText,
+    surahName,
+    countOf,
+    split,
+    label,
+    keysBetween,
+    keysOfPage,
+    pageOfKey,
+    wordsOf,
+    say,
+    chip,
+    setChip,
+    onChip,
+    showTab,
+    setOverride,
+    currentKeys,
+    applyRange,
+    startTest: (keys, mode) => void startTest(keys, mode),
+    playWord,
+    stopAudio,
+    playBlob,
+    playKeptClip: async (sid, n) => {
+      stopAudio();
+      return playKept("clips", `${sid}:${n}`, new Audio());
+    },
+    renderStats,
+    saveSession,
+    showResult,
+    modeName,
+    refreshAll,
+    canVoice,
+    canLive: false,
+  };
+  live = initLive(ctx);
+  ctx.canLive = live.supported;
+  progress = initProgress(ctx);
+  plan = initPlan(ctx, targetKeys);
+  initIdentify(ctx);
+  if (!live.supported) setChip("tmode", canVoice ? "voice" : "self");
+  $("[data-voice-unsupported]").hidden = canVoice || live.supported;
+  showModeOptions();
 
   // ---------- an assignment link ----------
   {
@@ -1685,11 +1667,11 @@ function init(D: Data) {
           if (task === "learn") {
             showTab("learn");
             void prepareLearn();
-          } else {
-            setChip("tmode", task === "type" ? "type" : canVoice ? "voice" : "self");
-            showTab("test");
-            void startTest(keys);
-          }
+          } else
+            void startTest(
+              keys,
+              task === "type" ? "type" : live?.supported ? "live" : canVoice ? "voice" : "self",
+            );
         };
       }
     }
@@ -1719,9 +1701,8 @@ function init(D: Data) {
   renderStudents();
   renderStats();
   void prepareLearn();
-  if (location.hash === "#review") showTab("review");
-  else if (location.hash === "#plan") showTab("plan");
-  else if (location.hash === "#teacher") showTab("teacher");
+  const hash = location.hash.slice(1);
+  if (["review", "progress", "plan", "teacher", "test"].includes(hash)) showTab(hash);
 }
 
 // Started last, once every constant above is defined; also on visits reached without a reload.

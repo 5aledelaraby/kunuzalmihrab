@@ -13,8 +13,9 @@ const assets = [
     .filter((f) => !f.endsWith(".map"))
     .map((f) => `/_astro/${f}`),
   ...files("brand").map((f) => `/brand/${f}`),
+  // plain.json only serves «identify an ayah by voice», which needs the internet anyway.
   ...files("data")
-    .filter((f) => f.endsWith(".json"))
+    .filter((f) => f.endsWith(".json") && f !== "plain.json")
     .map((f) => `/data/${f}`),
   "/manifest.webmanifest",
   "/favicon.svg",

@@ -2,10 +2,13 @@
  * POST /recite — speech to text for the memorization page's «سمّع بصوتك» (owner request
  * 2026-12-12). The page records the reader, converts the recording to 16 kHz mono WAV in the
  * browser, and sends it here; Cloudflare Workers AI (Whisper large v3 turbo) returns the text, which
- * the page compares with the ayah word by word. Nothing is stored. Only the site's own pages may
- * call it (Origin check), recordings are capped in size, and each Worker instance spaces calls
- * from one address. Workers AI's free daily allowance is the hard ceiling: past it the page says
- * the service is busy instead of costing anything.
+ * the page compares with the ayah word by word. Each recognized word comes with its time in the
+ * recording ([word, start, end] in seconds), so the page can play the reader's own voice at a
+ * mistake and follow a live recitation sent in short parts. Nothing is stored. Only the site's own
+ * pages may call it (Origin check), recordings are capped in size, and each Worker instance spaces
+ * calls from one address (generous enough for a class reciting on one network). Workers AI's free
+ * daily allowance is the hard ceiling: past it the page says the service is busy instead of
+ * costing anything.
  */
 export interface ReciteEnv {
   AI?: { run(model: string, input: Record<string, unknown>): Promise<unknown> };
@@ -21,7 +24,7 @@ const ORIGINS = new Set([
   "http://localhost:8787",
 ]);
 const WINDOW_MS = 60_000;
-const PER_WINDOW = 20;
+const PER_WINDOW = 120;
 const recent = new Map<string, number[]>();
 
 const json = (body: unknown, status = 200) =>
@@ -81,12 +84,26 @@ export async function handleRecite(request: Request, env: ReciteEnv, now = Date.
         vad_filter: true,
       });
     }
-    const r = out as { text?: string; segments?: { start?: number; end?: number }[] };
+    const r = out as {
+      text?: string;
+      segments?: {
+        start?: number;
+        end?: number;
+        words?: { word?: string; start?: number; end?: number }[];
+      }[];
+    };
     const text = typeof r.text === "string" ? r.text.trim().slice(0, 4000) : "";
     const seg = Array.isArray(r.segments) ? r.segments : [];
     const start = seg.length ? Number(seg[0]?.start ?? 0) : 0;
     const end = seg.length ? Number(seg[seg.length - 1]?.end ?? 0) : 0;
-    return json({ text, speech: Math.max(0, end - start) });
+    const round = (x: unknown) => Math.round((Number(x) || 0) * 100) / 100;
+    const words: [string, number, number][] = [];
+    for (const s of seg)
+      for (const w of Array.isArray(s.words) ? s.words : []) {
+        const word = typeof w.word === "string" ? w.word.trim() : "";
+        if (word && words.length < 1500) words.push([word.slice(0, 40), round(w.start), round(w.end)]);
+      }
+    return json({ text, speech: Math.max(0, end - start), words });
   } catch (err) {
     console.error(JSON.stringify({ level: "error", route: "recite", error: String(err).slice(0, 300) }));
     return json({ error: "busy" }, 503);

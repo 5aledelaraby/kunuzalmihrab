@@ -366,10 +366,15 @@ test("memorization: recite with hidden words, grade, and see progress and the da
   await page.click("[data-type-check]");
   await expect(page.locator("[data-score]")).toContainText("١٠٠٪");
   await expect(page.locator("[data-test-words] .hz-ok")).toHaveCount(4);
+  // A goal (Juz Amma from its end) gives today's portion.
   await page.click('[data-tab="plan"]');
-  await expect(page.locator("[data-today]")).toContainText("الناس");
-  await page.click('[data-tab="review"]');
-  await expect(page.locator("[data-log] li").first()).toContainText("كشف ذاتي");
+  await page.click("[data-add-goal]");
+  await expect(page.locator("[data-goals] .hz-goal")).toHaveCount(1);
+  await expect(page.locator("[data-goals] .hz-goal-today")).toContainText("الناس");
+  // The session is in the history; the badge for the first ayah is earned.
+  await page.click('[data-tab="progress"]');
+  await expect(page.locator("[data-sessions] li").first()).toContainText("كشف ذاتي");
+  await expect(page.locator("[data-badges] li.is-earned").first()).toContainText("أول آية");
   await page.reload();
   await expect(page.locator("details[data-guide]")).not.toHaveAttribute("open", "");
 });
