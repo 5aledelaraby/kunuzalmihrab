@@ -59,7 +59,7 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
                 <article class="ayah" id={verseAnchor(a)} data-verse={a.key} data-page={a.page} data-juz={a.juz} data-hizb={a.hizb} data-surah={a.surah}>
                   <div class="ayah-bar">
                     <div class="ab-group">
-                      <a class="ab-key" href={`#${verseAnchor(a)}`} aria-label={`${t(locale, "quran.ayah")} ${a.key}`}>
+                      <a class="ab-key" href={locale === "ar" && policy.quranText ? `/ar/quran/${a.surah}/${a.ayah}` : `#${verseAnchor(a)}`} aria-label={`${t(locale, "quran.ayah")} ${a.key}`}>
                         {locale === "ar" ? `${formatNumber("ar", a.surah)}\u200F:\u200F${formatNumber("ar", a.ayah)}` : a.key}
                       </a>
                       {policy.reciters && (

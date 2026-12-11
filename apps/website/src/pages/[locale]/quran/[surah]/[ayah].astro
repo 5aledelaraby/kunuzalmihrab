@@ -1,0 +1,84 @@
+---
+/**
+ * One page per ayah (as quran.com/2/255), in Arabic only: the ayah in the Uthmani script, its
+ * explanation from al-Muyassar (other tafsirs can be picked), listening, and the ayahs around it.
+ * Other languages reach the ayah inside its surah page (pages/404.astro sends them there).
+ */
+import { formatNumber, t } from "@mihrab/i18n";
+import AyahList from "../../../../components/AyahList.astro";
+import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import ReaderToolbar from "../../../../components/ReaderToolbar.astro";
+import Base from "../../../../layouts/Base.astro";
+import { ayahs, muyassar, surah as surahOf } from "../../../../lib/data";
+import { assertLocale, policy } from "../../../../lib/site";
+import { stripTashkeel } from "../../../../lib/text";
+
+export function getStaticPaths() {
+  if (!policy.quranText) return [];
+  return ayahs.map((a, i) => ({
+    params: { locale: "ar", surah: String(a.surah), ayah: String(a.ayah) },
+    props: { index: i },
+  }));
+}
+
+const locale = assertLocale(Astro.params.locale);
+const { index } = Astro.props as { index: number };
+const a = ayahs[index]!;
+const s = surahOf(a.surah);
+const num = (v: number) => formatNumber(locale, v);
+const prev = ayahs[index - 1];
+const next = ayahs[index + 1];
+const path = `/quran/${a.surah}/${a.ayah}`;
+const tafsir = muyassar?.verses[a.key] ? stripTashkeel(muyassar.verses[a.key]!) : "";
+const cut = (x: string, n: number) => (x.length > n ? `${x.slice(0, n).replace(/\s+\S*$/, "")}…` : x);
+const title = `سورة ${s.nameArabic} الآية ${num(a.ayah)} (${a.key}) — تفسير واستماع`;
+// The ayah is quoted whole (never cut); a long ayah leaves the description to its explanation.
+const description =
+  a.textUthmani.length <= 180
+    ? `﴿${a.textUthmani}﴾${tafsir ? ` — التفسير الميسر: ${cut(tafsir, 300 - a.textUthmani.length)}` : ""}`
+    : `تفسير الآية ${num(a.ayah)} من سورة ${s.nameArabic}${tafsir ? `: ${cut(tafsir, 260)}` : ""}`;
+const label = (x: (typeof ayahs)[number]) => `${surahOf(x.surah).nameArabic} ${num(x.ayah)}`;
+---
+
+<Base locale={locale} title={title} description={description} path={path}>
+  <div class="reading">
+    <Breadcrumbs
+      locale={locale}
+      items={[
+        { name: t(locale, "nav.quran"), href: `/${locale}/quran` },
+        { name: `سورة ${s.nameArabic}`, href: `/${locale}/quran/${a.surah}` },
+        { name: `الآية ${num(a.ayah)}`, href: `/${locale}${path}` },
+      ]}
+    />
+    <section class="surah-intro ayah-intro">
+      <h1>سورة {s.nameArabic} — الآية {num(a.ayah)}</h1>
+      <p class="intro-sub">
+        {s.revelationPlace === "makkah" ? t(locale, "quran.makkah") : t(locale, "quran.madinah")} · {t(locale, "quran.juz")}
+        {num(a.juz)} · {t(locale, "quran.hizb")}
+        {num(a.hizb)} · الصفحة {num(a.page)}
+      </p>
+      <ReaderToolbar locale={locale} playSurah={a.surah} ayahCount={s.versesCount} />
+    </section>
+    <AyahList locale={locale} ayahs={[a]} />
+    <p class="ayah-context">
+      <a class="btn btn-primary" href={`/${locale}/quran/${a.surah}#v${a.surah}-${a.ayah}`}>اقرأ الآية في سورة {s.nameArabic}</a>
+      <a class="btn" href={`/${locale}/quran/page/${a.page}`}>الصفحة {num(a.page)} في المصحف</a>
+    </p>
+    <nav class="pager" aria-label="الآيات">
+      {prev ? <a class="btn" rel="prev" href={`/${locale}/quran/${prev.surah}/${prev.ayah}`}>→ {label(prev)}</a> : <span />}
+      {next ? <a class="btn" rel="next" href={`/${locale}/quran/${next.surah}/${next.ayah}`}>{label(next)} ←</a> : <span />}
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .ayah-intro h1 {
+    margin-block-end: var(--space-1);
+  }
+  .ayah-context {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block: var(--space-5);
+  }
+</style>

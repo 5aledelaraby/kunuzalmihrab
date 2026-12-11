@@ -86,11 +86,13 @@ export function visibleSections<T extends { status: string; children?: T[] }>(no
 export const localePaths = () => LOCALES.map((locale) => ({ params: { locale } }));
 /** Pages made only in the full languages (Arabic, English): see FULL_LOCALES. */
 export const fullLocalePaths = () => FULL_LOCALES.map((locale) => ({ params: { locale } }));
-/** Paths that exist only in the full languages (other languages are redirected, public/_redirects). */
+/** Paths that exist only in the full languages (other languages are redirected by the site worker). */
 export const FULL_ONLY = /^\/(quran\/(page|juz|hizb)(\/|$)|reciters\/|library$|encyclopedia$|sources$)/;
 /** The languages a path (such as "/quran/page/5") exists in. */
 export const localesFor = (path: string): readonly Locale[] =>
-  FULL_ONLY.test(path) ? FULL_LOCALES : LOCALES;
+  AR_ONLY.test(path) ? ["ar"] : FULL_ONLY.test(path) ? FULL_LOCALES : LOCALES;
+/** Paths made in Arabic only: one page per ayah (pages/[locale]/quran/[surah]/[ayah].astro). */
+export const AR_ONLY = /^\/quran\/\d{1,3}\/\d{1,3}$/;
 
 export function assertLocale(value: string | undefined): Locale {
   if (!isLocale(value)) throw new Error(`Unknown locale ${value}`);

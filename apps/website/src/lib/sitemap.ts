@@ -1,5 +1,5 @@
 import { alternates, localizedUrl, type SitemapUrl } from "@mihrab/seo";
-import { pageIndex, reciters, surahs } from "./data";
+import { ayahs, pageIndex, reciters, surahs } from "./data";
 import { SITE_URL, localesFor, policy } from "./site";
 import { TOPICS } from "./topics";
 
@@ -43,5 +43,6 @@ export const SITEMAPS = {
           ...TOPICS.flatMap((tp) => variants(`/topics/${tp.slug}`)),
         ]
       : [],
+  ayahs: () => (policy.quranText ? ayahs.flatMap((a) => variants(`/quran/${a.surah}/${a.ayah}`)) : []),
   reciters: () => (policy.reciters ? reciters.flatMap((r) => variants(`/reciters/${r.id}`)) : []),
 } as const;
