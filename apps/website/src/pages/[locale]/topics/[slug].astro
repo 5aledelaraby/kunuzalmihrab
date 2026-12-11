@@ -1,0 +1,76 @@
+---
+/** One Quran topic: its ayahs with text, tafsir (Arabic) or translation (English). See lib/topics.ts. */
+import { LOCALES, formatNumber } from "@mihrab/i18n";
+import AyahList from "../../../components/AyahList.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import ReaderToolbar from "../../../components/ReaderToolbar.astro";
+import TajweedLegend from "../../../components/TajweedLegend.astro";
+import Base from "../../../layouts/Base.astro";
+import { ayahs, surah as surahOf } from "../../../lib/data";
+import { assertLocale, policy } from "../../../lib/site";
+import { TOPICS } from "../../../lib/topics";
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale) => TOPICS.map((tp) => ({ params: { locale, slug: tp.slug } })));
+}
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const tp = TOPICS.find((x) => x.slug === Astro.params.slug)!;
+const byKey = new Map(ayahs.map((a) => [a.key, a]));
+const order = (k: string) => {
+  const [s, a] = k.split(":").map(Number) as [number, number];
+  return s * 1000 + a;
+};
+const list = [...new Set(tp.keys)].sort((a, b) => order(a) - order(b)).flatMap((k) => (byKey.get(k) ? [byKey.get(k)!] : []));
+const surahNames = [...new Set(list.map((a) => a.surah))].map((s) => (ar ? surahOf(s).nameArabic : surahOf(s).nameSimple));
+const name = ar ? tp.ar : tp.en;
+const title = ar ? `${tp.ar} في القرآن الكريم` : `${tp.en} in the Quran`;
+const description = ar
+  ? `${formatNumber("ar", list.length)} آية من القرآن الكريم عن ${tp.ar}، من سور ${surahNames.slice(0, 6).join("، ")}، مع التفسير الميسّر لكل آية.`
+  : `${list.length} ayahs of the Quran about ${tp.en.toLowerCase()}, from Surahs ${surahNames.slice(0, 6).join(", ")}, each with its English meaning.`;
+const others = TOPICS.filter((x) => x.slug !== tp.slug);
+---
+
+<Base locale={locale} title={title} description={description} path={`/topics/${tp.slug}`} noindex={!policy.quranText}>
+  <div class="reading">
+    <Breadcrumbs locale={locale} items={[{ name: ar ? "مواضيع القرآن" : "Topics", href: `/${locale}/topics` }, { name, href: `/${locale}/topics/${tp.slug}` }]} />
+    <header class="surah-head">
+      <h1>{title}</h1>
+      <p class="muted">{description}</p>
+    </header>
+    <ReaderToolbar locale={locale} />
+    {policy.quranText && <TajweedLegend locale={locale} />}
+    {policy.quranText && <AyahList locale={locale} ayahs={list} surahHeaders />}
+    <nav class="related" aria-label={ar ? "مواضيع أخرى" : "More topics"}>
+      <h2 class="section-title">{ar ? "مواضيع أخرى" : "More topics"}</h2>
+      <ul>
+        {
+          others.map((o) => (
+            <li>
+              <a href={`/${locale}/topics/${o.slug}`}>{ar ? o.ar : o.en}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .related ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .related a {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    text-decoration: none;
+    font-weight: 600;
+  }
+</style>

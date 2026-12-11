@@ -187,6 +187,8 @@ export const ar = {
   "nav.duas": "«ربّنا» في القرآن",
   "nav.game": "أكمل الآية",
   "nav.explore": "استكشف",
+  "nav.topics": "مواضيع القرآن",
+  "home.all": "عرض الكل",
   "reader.mode": "وضع القراءة",
   "reader.modeArabic": "النص فقط",
   "reader.modeTranslation": "مع التفسير",

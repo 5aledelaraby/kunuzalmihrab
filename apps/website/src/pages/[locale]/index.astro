@@ -4,6 +4,7 @@ import { taxonomy } from "@mihrab/content/taxonomy";
 import { organizationJsonLd, websiteJsonLd } from "@mihrab/seo";
 import Icon from "../../components/Icon.astro";
 import SurahCard from "../../components/SurahCard.astro";
+import { TOPICS } from "../../lib/topics";
 import Wordmark from "../../components/Wordmark.astro";
 import Base from "../../layouts/Base.astro";
 import { defaultRecitation, surahs } from "../../lib/data";
@@ -125,6 +126,27 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
             {surahs.map((s) => (
               <li>
                 <SurahCard locale={locale} s={s} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    {
+      policy.quranText && (
+        <section class="home-topics" aria-labelledby="home-topics-title">
+          <div class="hq-head">
+            <h2 id="home-topics-title" class="section-title">
+              {t(locale, "nav.topics")}
+            </h2>
+            <a href={`/${locale}/topics`}>{t(locale, "home.all")}</a>
+          </div>
+          <ul class="ht-list">
+            {TOPICS.slice(0, 12).map((tp, i) => (
+              <li>
+                <a class="ht" href={`/${locale}/topics/${tp.slug}`} style={`--c:${["#1f7a5a", "#2f6aa8", "#7a4fb0", "#b26a12", "#14808a", "#a8473f"][i % 6]}`}>
+                  {locale === "ar" ? tp.ar : tp.en}
+                </a>
               </li>
             ))}
           </ul>
@@ -634,6 +656,28 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
     inline-size: 4px;
     border-radius: 4px;
     background: linear-gradient(180deg, #c9a24f, #1f7a5a);
+  }
+  .ht-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-end: var(--space-5);
+  }
+  .ht {
+    display: inline-block;
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--c) 11%, var(--color-bg));
+    border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+    color: color-mix(in srgb, var(--c) 85%, var(--color-text));
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .ht:hover {
+    background: var(--c);
+    color: #fff;
   }
   .chip-strong {
     background: var(--color-primary);

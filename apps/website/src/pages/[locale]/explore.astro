@@ -8,6 +8,7 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Icon from "../../components/Icon.astro";
 import Base from "../../layouts/Base.astro";
 import { assertLocale, localePaths } from "../../lib/site";
+import { TOPICS } from "../../lib/topics";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -48,6 +49,7 @@ const topics = [
   ["العدل", "Justice", "#8a6a1f", "عدل"],
 ];
 const sections: { href: string; icon: Parameters<typeof Icon>[0]["name"]; ar: string; en: string; c: string }[] = [
+  { href: "/topics", icon: "sparkle", ar: "مواضيع القرآن", en: "Quran topics", c: "#1f7a5a" },
   { href: "/radio", icon: "radio", ar: "إذاعة القرآن", en: "Quran radio", c: "#8a6a1f" },
   { href: "/reciters", icon: "mic", ar: "القرّاء", en: "Reciters", c: "#2f6aa8" },
   { href: "/duas", icon: "sparkle", ar: "«ربّنا» في القرآن", en: "“Our Lord” in the Quran", c: "#7a4fb0" },
@@ -90,8 +92,20 @@ const intro = L("سور وآيات يكثر الناس قراءتها، وموا
       }
     </ul>
 
-    <h2 class="section-title">{L("مواضيع في القرآن", "Topics in the Quran")}</h2>
-    <p class="muted">{L("اضغط على موضوع لتظهر لك الآيات التي ورد فيها.", "Tap a topic to see the ayahs where it appears.")}</p>
+    <h2 class="section-title">{L("مواضيع القرآن الكريم", "Topics in the Quran")}</h2>
+    <p class="muted">{L("آيات كل موضوع مع تفسيرها.", "Each topic's ayahs with their meaning.")}</p>
+    <ul class="ex-topics plain">
+      {
+        TOPICS.map((tp, i) => (
+          <li>
+            <a class="topic" href={`/${locale}/topics/${tp.slug}`} style={`--c:${["#1f7a5a", "#2f6aa8", "#7a4fb0", "#b26a12", "#14808a", "#a8473f", "#45559e", "#8a6a1f"][i % 8]}`}>
+              {ar ? tp.ar : tp.en}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <h3>{L("ابحث عن كلمة في القرآن", "Look up a word in the Quran")}</h3>
     <ul class="ex-topics plain">
       {
         topics.map(([a, e, c, q]) => (

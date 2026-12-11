@@ -186,6 +186,8 @@ export const en: Record<MessageKey, string> = {
   "nav.duas": "“Our Lord” in the Quran",
   "nav.game": "Complete the ayah",
   "nav.explore": "Explore",
+  "nav.topics": "Quran topics",
+  "home.all": "See all",
   "reader.mode": "Reading mode",
   "reader.modeArabic": "Arabic only",
   "reader.modeTranslation": "With translation",

@@ -2,6 +2,7 @@ import { LOCALES } from "@mihrab/i18n";
 import { alternates, localizedUrl, type SitemapUrl } from "@mihrab/seo";
 import { pageIndex, reciters, surahs } from "./data";
 import { SITE_URL, policy } from "./site";
+import { TOPICS } from "./topics";
 
 /** Every locale variant of a path, each listing all alternates (hreflang in sitemaps). */
 const variants = (path: string): SitemapUrl[] =>
@@ -37,6 +38,9 @@ export const SITEMAPS = {
           ...surahs.flatMap((s) => variants(`/quran/${s.number}`)),
           ...Array.from({ length: 30 }, (_, i) => variants(`/quran/juz/${i + 1}`)).flat(),
           ...pageIndex.flatMap((p) => variants(`/quran/page/${p.number}`)),
+          ...Array.from({ length: 60 }, (_, i) => variants(`/quran/hizb/${i + 1}`)).flat(),
+          ...variants("/topics"),
+          ...TOPICS.flatMap((tp) => variants(`/topics/${tp.slug}`)),
         ]
       : [],
   reciters: () => (policy.reciters ? reciters.flatMap((r) => variants(`/reciters/${r.id}`)) : []),
