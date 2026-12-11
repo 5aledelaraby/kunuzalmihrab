@@ -20,7 +20,21 @@
     "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": true,
+    // Built for heavy traffic: pages, images, fonts and scripts are served straight from Cloudflare's
+    // network (no code runs, no request counted against the Workers plan). Only these addresses
+    // run src/site.ts: the API, the Quran Foundation and audio helpers, and visit notifications.
+    // The "/" → "/ar" redirect and the www → apex redirect (for "/") run here too; other www
+    // addresses are sent to the apex by a small script in the page head (Base.astro).
+    "run_worker_first": [
+      "/",
+      "/v1",
+      "/v1/*",
+      "/qf/*",
+      "/qf-audio/*",
+      "/audio-timing/*",
+      "/offline-audio/*",
+      "/t",
+    ],
   },
   "vars": {
     "ENVIRONMENT": "production",

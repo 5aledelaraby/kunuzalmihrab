@@ -7,6 +7,8 @@
  *   /audio-timing/…, /offline-audio/… → follow-along timing and offline audio (src/audio-proxy.ts)
  *   /qf/…                    → Quran Foundation Content API with our credentials (src/qf-proxy.ts)
  *   POST /t               → visit notifications to the owner's Telegram (src/notify.ts)
+ * In production only these addresses reach this code (run_worker_first in wrangler.production.jsonc);
+ * everything else is served as static files by Cloudflare directly.
  */
 import { handleQf, handleQfAudio, isQfAudioRoute, isQfRoute, type QfEnv } from "./qf-proxy";
 import { handleAudioRoute, isAudioRoute } from "./audio-proxy";
@@ -24,6 +26,29 @@ interface SiteEnv extends Env, QfEnv {
 
 const CANONICAL_HOST = "kunuzalmihrab.com";
 
+/**
+ * Edge cache for GET answers that are the same for everyone (API lists and search, follow-along
+ * timing, Quran Foundation audio redirects): a cached answer is returned from the Cloudflare
+ * location near the visitor without touching the database or the upstream services. Only 200
+ * answers marked public are kept, for as long as their cache-control allows.
+ */
+async function edgeCached(
+  request: Request,
+  ctx: ExecutionContext,
+  run: () => Promise<Response>,
+): Promise<Response> {
+  if (request.method !== "GET") return run();
+  const cache = (caches as unknown as { default: Cache }).default;
+  const key = new Request(request.url, { method: "GET" });
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  const res = await run();
+  const cc = res.headers.get("cache-control") ?? "";
+  if ((res.status === 200 || res.status === 302) && /public/.test(cc) && !/no-store|private/.test(cc))
+    ctx.waitUntil(cache.put(key, res.clone()).catch(() => undefined));
+  return res;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -36,9 +61,16 @@ export default {
       url.pathname = "/ar";
       return Response.redirect(url.toString(), 301);
     }
-    if (url.pathname === "/v1" || url.pathname.startsWith("/v1/")) return api.fetch(request, env, ctx);
-    if (request.method === "GET" && isQfAudioRoute(url.pathname)) return handleQfAudio(request, env, ctx);
-    if (request.method === "GET" && isAudioRoute(url.pathname)) return handleAudioRoute(request, env);
+    if (url.pathname === "/v1" || url.pathname.startsWith("/v1/"))
+      return edgeCached(request, ctx, () => Promise.resolve(api.fetch(request, env, ctx)));
+    if (request.method === "GET" && isQfAudioRoute(url.pathname))
+      return url.pathname.startsWith("/offline-audio/")
+        ? handleQfAudio(request, env, ctx)
+        : edgeCached(request, ctx, () => handleQfAudio(request, env, ctx));
+    if (request.method === "GET" && isAudioRoute(url.pathname))
+      return url.pathname.startsWith("/offline-audio/")
+        ? handleAudioRoute(request, env)
+        : edgeCached(request, ctx, () => handleAudioRoute(request, env));
     if (url.pathname === "/t") return handleNotify(request, env, ctx);
     if (isQfRoute(url.pathname)) return handleQf(request, env, ctx);
     const res = await env.ASSETS.fetch(request);

@@ -43,6 +43,11 @@ const pageJsonLd = webPageJsonLd({ url: canonical, name: fullTitle, description:
 <!doctype html>
 <html lang={locale} dir={info.dir}>
   <head>
+    <script is:inline>
+      // www.kunuzalmihrab.com → kunuzalmihrab.com (pages are served without running site code).
+      if (location.hostname.indexOf("www.") === 0)
+        location.replace("https://" + location.hostname.slice(4) + location.pathname + location.search + location.hash);
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
