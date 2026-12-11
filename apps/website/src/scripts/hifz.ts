@@ -783,6 +783,10 @@ function init(D: Data) {
   } catch {
     // Nothing kept, or storage unavailable: the defaults stay.
   }
+  // A link may ask for a way of reciting (the articles: /hifz?mode=reveal#test).
+  const asked = new URLSearchParams(location.search).get("mode");
+  if (asked && document.querySelector(`[data-group="tmode"] [data-v="${CSS.escape(asked)}"]`))
+    setChip("tmode", asked);
   const keepOptions = () => {
     const o: Record<string, string | boolean> = {};
     for (const g of optGroups) o[g] = chip(g);

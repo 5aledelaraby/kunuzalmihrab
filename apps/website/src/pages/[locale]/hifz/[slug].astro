@@ -1,0 +1,135 @@
+---
+/**
+ * An article on the memorization page (lib/hifz-articles.ts): how to use one of its parts, with a
+ * button that opens the page in that way, and links to the other articles. Arabic and English.
+ */
+import { FULL_LOCALES } from "@mihrab/i18n";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Base from "../../../layouts/Base.astro";
+import { HIFZ_ARTICLES, type HifzArticle } from "../../../lib/hifz-articles";
+import { SITE_URL, assertLocale } from "../../../lib/site";
+
+export function getStaticPaths() {
+  return FULL_LOCALES.flatMap((locale) =>
+    HIFZ_ARTICLES.map((article) => ({ params: { locale, slug: article.slug }, props: { article } })),
+  );
+}
+const { article } = Astro.props as { article: HifzArticle };
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const a = ar ? article.ar : article.en;
+const L = (x: string, y: string) => (ar ? x : y);
+const hifzName = L("حفظ القرآن وتسميعه", "Memorize the Quran");
+const path = `/hifz/${article.slug}`;
+const url = `${SITE_URL.replace(/\/$/, "")}/${locale}${path}`;
+const q = article.open.mode ? `?mode=${article.open.mode}` : "";
+const hash = article.open.tab ? `#${article.open.tab}` : "";
+const open = `/${locale}/hifz${q}${hash}`;
+const others = HIFZ_ARTICLES.filter((x) => x.slug !== article.slug);
+const brand = L("كنوز المحراب", "Kunuz Al Mihrab");
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.title,
+    description: a.description,
+    inLanguage: locale,
+    datePublished: article.date,
+    dateModified: article.date,
+    mainEntityOfPage: url,
+    url,
+    keywords: a.keywords.join(", "),
+    author: { "@type": "Organization", name: brand, url: SITE_URL },
+    publisher: { "@type": "Organization", name: brand, url: SITE_URL },
+    about: { "@type": "WebApplication", name: hifzName, url: `${SITE_URL.replace(/\/$/, "")}/${locale}/hifz` },
+  },
+];
+---
+
+<Base locale={locale} title={a.title} description={a.description} path={path} jsonLd={jsonLd} keywords={a.keywords}>
+  <article class="container hz-article">
+    <Breadcrumbs
+      locale={locale}
+      items={[
+        { name: hifzName, href: `/${locale}/hifz` },
+        { name: a.title, href: `/${locale}${path}` },
+      ]}
+    />
+    <h1>{a.title}</h1>
+    <p class="lead">{a.lead}</p>
+    <p><a class="btn btn-primary" href={open}>{a.cta}</a></p>
+    {
+      a.blocks.map((b) => (
+        <section>
+          {b.h && <h2>{b.h}</h2>}
+          {b.p?.map((t) => <p>{t}</p>)}
+          {b.ul && (
+            <ul>
+              {b.ul.map((t) => <li>{t}</li>)}
+            </ul>
+          )}
+          {b.ol && (
+            <ol>
+              {b.ol.map((t) => <li>{t}</li>)}
+            </ol>
+          )}
+        </section>
+      ))
+    }
+    {
+      a.faq && (
+        <section>
+          <h2>{L("أسئلة شائعة", "Questions")}</h2>
+          {a.faq.map(([qq, aa]) => (
+            <>
+              <h3>{qq}</h3>
+              <p>{aa}</p>
+            </>
+          ))}
+        </section>
+      )
+    }
+    <p class="hz-article-cta"><a class="btn btn-primary" href={open}>{a.cta}</a></p>
+    <nav class="card hz-article-more" aria-label={L("مقالات أخرى", "More articles")}>
+      <h2>{L("مقالات أخرى عن الحفظ والتسميع", "More on memorizing and reciting")}</h2>
+      <ul>
+        {
+          others.map((o) => (
+            <li>
+              <a href={`/${locale}/hifz/${o.slug}`}>{ar ? o.ar.title : o.en.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .hz-article {
+    max-inline-size: 46rem;
+  }
+  .hz-article h2 {
+    margin-block-start: var(--space-6, 2rem);
+  }
+  .hz-article:lang(ar) ol {
+    list-style-type: arabic-indic;
+  }
+  .hz-article li {
+    margin-block: 0.35em;
+    line-height: 1.8;
+  }
+  .hz-article p {
+    line-height: 1.9;
+  }
+  .hz-article-cta {
+    margin-block: var(--space-6, 2rem);
+    text-align: center;
+  }
+  .hz-article-more {
+    padding: var(--space-4);
+  }
+  .hz-article-more h2 {
+    margin-block-start: 0;
+  }
+</style>

@@ -14,7 +14,8 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { ayahs, juzIndex, surahs } from "../../lib/data";
 import { surahName } from "../../lib/names";
-import { assertLocale, localePaths } from "../../lib/site";
+import { HIFZ_ARTICLES } from "../../lib/hifz-articles";
+import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -245,10 +246,39 @@ const T = {
   chooseThis: L("احفظ من هنا", "Memorize from here"),
   openAyah: L("افتح الآية", "Open the ayah"),
 };
+// Search: the words people use for memorizing and reciting the Quran online.
+const articles = HIFZ_ARTICLES.map((a) => ({ slug: a.slug, ...(locale === "ar" ? a.ar : a.en) }));
+const seo = {
+  title: L("حفظ القرآن وتسميعه أونلاين مجانًا — تسميع بالصوت وتصحيح الحفظ", "Memorize and recite the Quran online for free — check your memorization aloud"),
+  description: L(
+    "تحفيظ القرآن أونلاين مجانًا: احفظ بالاستماع والتكرار، وسمّع بصوتك ليكشف الذكاء الاصطناعي الصحيح والخطأ والناقص، واختبر حفظك بإخفاء الكلمات، وراجع في موعدك.",
+    "Memorize the Quran online for free: listen and repeat, recite aloud while AI marks right, wrong and skipped words, test yourself by hiding words, and review on time.",
+  ),
+  keywords: ar
+    ? ["حفظ القرآن", "تحفيظ القرآن أونلاين", "تسميع القرآن", "تسميع القرآن بالصوت", "تصحيح حفظ القرآن", "اختبار حفظ القرآن", "مراجعة حفظ القرآن", "خطة حفظ القرآن", "حفظ جزء عم"]
+    : ["memorize Quran online", "Quran memorization", "Quran recitation checker", "hifz", "test Quran memorization", "Quran revision"],
+  jsonLd: [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: T.title,
+      url: `${SITE_URL.replace(/\/$/, "")}/${locale}/hifz`,
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Any",
+      browserRequirements: "Requires JavaScript; microphone for reciting aloud",
+      inLanguage: locale,
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      featureList: ar
+        ? ["الحفظ بالاستماع والتكرار والربط", "التسميع المباشر بالصوت", "اكشف بالضغط وتقييم كل آية", "آية آية مع أحكام التجويد", "المراجعة المتباعدة", "خطة يومية وأهداف", "خريطة الأخطاء والأوسمة", "اعرف الآية بصوتك", "شكل مصحف المدينة"]
+        : ["Listen, repeat and link", "Live recitation aloud", "Tap to reveal with ratings", "Ayah by ayah with tajweed rules", "Spaced review", "Daily plan and goals", "Mistakes overview and badges", "Identify an ayah by voice", "Madani Mushaf look"],
+    },
+  ],
+};
 const steps: [string, string][] = [
   [L("اختر المقطع", "Choose the passage"), L("آيات من سورة أو صفحة من المصحف، واختر القارئ.", "Ayahs of a surah or a mushaf page, and a reciter.")],
   [L("احفظ", "Memorize"), L("استمع وكرّر: حدّد عدد تكرار كل آية، ووقتًا لترديدك بعد الشيخ، ثم اختبر نفسك بإخفاء النص تدريجيًا.", "Listen and repeat: set how often each ayah repeats and a pause to repeat after the reciter, then hide the text bit by bit.")],
-  [L("سمّع", "Recite"), L("«التسميع المباشر»: اقرأ المقطع كله، فتظهر الكلمات وأنت تقرأ ويتلوّن الخطأ فورًا. أو آية آية مع أحكام التجويد، أو اكشف بنفسك، أو اكتب الآية.", "«Live recitation»: recite the whole passage; words appear as you go and mistakes are marked at once. Or ayah by ayah with the tajweed rules, reveal it yourself, or type it.")],
+  [L("سمّع", "Recite"), L("«التسميع المباشر»: اقرأ المقطع كله، فتظهر الكلمات وأنت تقرأ ويتلوّن الخطأ فورًا. أو «اكشف بالضغط» بإخفاء الكلمات وتقييم كل آية، أو آية آية مع أحكام التجويد، أو اكتب الآية.", "«Live recitation»: recite the whole passage; words appear as you go and mistakes are marked at once. Or «Tap to reveal» with hidden words and a rating for each ayah, ayah by ayah with the tajweed rules, or type it.")],
   [L("راجع كل يوم", "Review every day"), L("افتح «راجع» وسمّع ما استحق مراجعته، حتى يثبت الحفظ.", "Open «Review» and recite what is due, so it stays.")],
   [L("تقدّمي", "Progress"), L("أخطاؤك المتكررة في كل آية وكلمة واسمع صوتك عندها، وسجل جلساتك وتسجيلاتها، والأوسمة.", "Your recurring mistakes in each ayah and word with your voice at each, your sessions and their recordings, and badges.")],
   [L("خطتي", "My plan"), L("أهداف: جزء أو سورة ومقدار يومي (آيات أو صفحات) وموعد، ويظهر وِرد كل يوم، مع تذكير في تقويمك.", "Goals: a juz or surah, a daily amount (ayahs or pages) and a date; each day's portion appears, with a reminder in your calendar.")],
@@ -283,7 +313,7 @@ const learnChips = [
 ] as const;
 ---
 
-<Base locale={locale} title={T.title} description={T.intro} path="/hifz">
+<Base locale={locale} title={seo.title} description={seo.description} path="/hifz" keywords={seo.keywords} jsonLd={seo.jsonLd}>
   <div class="container hifz">
     <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/hifz` }]} />
     <h1>{T.title}</h1>
@@ -645,6 +675,19 @@ const learnChips = [
       </div>
     </section>
 
+
+    <nav class="card hz-articles" aria-label={L("شرح صفحة الحفظ", "About this page")}>
+      <h2>{L("شرح صفحة الحفظ والتسميع", "How to use this page")}</h2>
+      <ul>
+        {
+          articles.map((a) => (
+            <li>
+              <a href={`/${ar ? "ar" : "en"}/hifz/${a.slug}`}>{a.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
 
     <section class="hz-print" data-print-area aria-hidden="true"></section>
   </div>
@@ -1363,6 +1406,17 @@ const learnChips = [
   .hz-rate-bar [aria-pressed="true"] {
     outline: 2px solid var(--color-link);
     outline-offset: 1px;
+  }
+  .hz-articles {
+    margin-block-start: var(--space-6, 2rem);
+    padding: var(--space-4);
+  }
+  .hz-articles h2 {
+    margin-block-start: 0;
+    font-size: var(--text-lg, 1.2rem);
+  }
+  .hz-articles li {
+    margin-block: 0.4em;
   }
   /* The look of the Madani Mushaf: its printed lines, each word in its page's drawing. */
   .hz-live-text.hz-mushaf {

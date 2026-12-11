@@ -1,5 +1,6 @@
 import { alternates, localizedUrl, type SitemapUrl } from "@mihrab/seo";
 import { ayahs, pageIndex, reciters, riwayat, surahs } from "./data";
+import { HIFZ_ARTICLES } from "./hifz-articles";
 import { SITE_URL, localesFor, policy } from "./site";
 import { TOPICS } from "./topics";
 import { MORE_TOPICS } from "./topics-more";
@@ -35,6 +36,7 @@ export const SITEMAPS = {
       "/games/which-surah",
       "/quran/fahras",
       "/quran/sajdah",
+      ...HIFZ_ARTICLES.map((a) => `/hifz/${a.slug}`),
     ].flatMap(variants),
   // Text pages are listed only when their text may be shown (no thin, empty pages in sitemaps).
   quran: () =>

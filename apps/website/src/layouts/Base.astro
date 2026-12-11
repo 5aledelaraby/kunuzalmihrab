@@ -26,8 +26,10 @@ interface Props {
   path: string;
   jsonLd?: unknown[];
   noindex?: boolean;
+  /** Words people search for, for this page. */
+  keywords?: string[];
 }
-const { locale, title, description, path, jsonLd = [], noindex = false } = Astro.props;
+const { locale, title, description, path, jsonLd = [], noindex = false, keywords = [] } = Astro.props;
 const info = LOCALE_INFO[locale];
 const fullTitle = `${title} · ${t(locale, "brand.name")}`;
 const desc = description ?? t(locale, "brand.description");
@@ -52,6 +54,7 @@ const pageJsonLd = webPageJsonLd({ url: canonical, name: fullTitle, description:
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
+    {keywords.length > 0 && <meta name="keywords" content={keywords.join(locale === "ar" ? "، " : ", ")} />}
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
     {alts.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}

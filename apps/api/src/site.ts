@@ -36,7 +36,7 @@ interface SiteEnv extends Env, QfEnv, ReciteEnv {
 const CANONICAL_HOST = "kunuzalmihrab.com";
 /** /{lang}/{path} for pages made only in Arabic and English (FULL_LOCALES in @mihrab/i18n). */
 const FULL_ONLY_PATH =
-  /^\/([a-z]{2})\/(quran\/(?:page|juz|hizb)(?:\/.*)?|reciters\/.+|library|encyclopedia|sources)$/;
+  /^\/([a-z]{2})\/(quran\/(?:page|juz|hizb)(?:\/.*)?|reciters\/.+|hifz\/.+|library|encyclopedia|sources)$/;
 
 /**
  * Edge cache for GET answers that are the same for everyone (API lists and search, follow-along

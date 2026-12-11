@@ -46,5 +46,10 @@ describe("pages made only in Arabic and English", () => {
     expect(res.headers.get("location")).toBe("https://kunuzalmihrab.com/en/quran/page/5");
     const juz = await site.fetch(new Request("https://kunuzalmihrab.com/ur/quran/juz"), env, ctx);
     expect(juz.headers.get("location")).toBe("https://kunuzalmihrab.com/en/quran/juz");
+    // The memorization articles; the memorization page itself exists in every language.
+    const article = await site.fetch(new Request("https://kunuzalmihrab.com/fr/hifz/guide"), env, ctx);
+    expect(article.headers.get("location")).toBe("https://kunuzalmihrab.com/en/hifz/guide");
+    const page = await site.fetch(new Request("https://kunuzalmihrab.com/fr/hifz"), env, ctx);
+    expect(page.status).toBe(200);
   });
 });

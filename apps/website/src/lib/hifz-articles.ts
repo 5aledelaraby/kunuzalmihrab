@@ -1,0 +1,695 @@
+/**
+ * Articles on the memorization page (pages/[locale]/hifz/[slug].astro): how to use each of its
+ * parts, written for people searching for Quran memorization, recitation checking (تسميع) and
+ * review online. They describe the page's own features only (no religious rulings), in Arabic and
+ * English (the full languages).
+ */
+export interface Block {
+  h?: string;
+  p?: string[];
+  ul?: string[];
+  ol?: string[];
+}
+export interface ArticleText {
+  /** The title (h1 and the page title). */
+  title: string;
+  /** The search result description (about 150 characters). */
+  description: string;
+  lead: string;
+  blocks: Block[];
+  faq?: [string, string][];
+  /** The button that opens the page in the matching way. */
+  cta: string;
+  keywords: string[];
+}
+export interface HifzArticle {
+  slug: string;
+  /** The way of reciting the button opens («?mode=»), and the tab. */
+  open: { mode?: string; tab?: string };
+  date: string;
+  ar: ArticleText;
+  en: ArticleText;
+}
+
+const NOTE_AR = "صفحة الحفظ مساعد ذاتي للتدريب، وليست بديلًا عن شيخ في مراجعة التجويد.";
+const NOTE_EN =
+  "The memorization page is a self-study aid for practice, not a replacement for a teacher in checking tajweed.";
+
+export const HIFZ_ARTICLES: HifzArticle[] = [
+  {
+    slug: "guide",
+    open: {},
+    date: "2026-12-12",
+    ar: {
+      title: "حفظ القرآن وتسميعه أونلاين مجانًا: دليل كل مزايا صفحة الحفظ",
+      description:
+        "تحفيظ القرآن أونلاين مجانًا: احفظ بالاستماع والتكرار، وسمّع بصوتك ليكشف الذكاء الاصطناعي أخطاءك كلمة بكلمة، واختبر حفظك، وراجع في موعدك.",
+      lead: "صفحة الحفظ في كنوز المحراب مكان واحد لمن يحفظ القرآن الكريم بنفسه: تحفظ بالاستماع والتكرار، ثم تسمّع حفظك بصوتك أو بإخفاء الكلمات، وتراجع ما حفظته في موعده، وتتابع خطتك وتقدّمك. كل ذلك مجانًا ومن غير تسجيل حساب، على الجوال والكمبيوتر.",
+      blocks: [
+        {
+          h: "١. احفظ: الاستماع والتكرار",
+          ul: [
+            "اختر آيات من سورة أو صفحة كاملة من المصحف، واختر القارئ الذي تحب.",
+            "حدّد عدد تكرار كل آية (حتى ٢٠ مرة) وعدد تكرار المقطع كله، أو التكرار بلا توقف.",
+            "طريقة «الربط التراكمي»: الآية الأولى، ثم الأولى والثانية، ثم الثلاث الأولى… حتى يترابط المقطع.",
+            "وقت بعد كل آية لترديدها بعد الشيخ، وسرعة التلاوة، والنص ظاهرًا أو بأول كلمة أو مخفيًا.",
+          ],
+        },
+        {
+          h: "٢. سمّع: أربع طرق لاختبار حفظك",
+          ul: [
+            "التسميع المباشر بالصوت: اقرأ المقطع كله من حفظك، فتظهر الكلمات وأنت تقرأ: الصحيح بالأخضر، والخطأ بالأحمر، والناقص بالبرتقالي.",
+            "اكشف بالضغط: النص مخفي كله أو بعضه، تضغط الكلمة لتكشفها، ثم تقيّم حفظك لكل آية.",
+            "آية آية بالصوت: تسمّع آية، فترى كل كلمة صحيحة أو ناقصة، مع أحكام التجويد في الآية ونطق الشيخ لكل كلمة.",
+            "بالكتابة: تكتب الآية من حفظك ثم تتحقق منها.",
+          ],
+        },
+        {
+          h: "٣. راجع: كل آية في موعدها",
+          p: [
+            "كل آية تسمّعها تأخذ موعد مراجعة: كلما أتقنتها تباعد موعدها، وإن أخطأت فيها عادت إليك في اليوم التالي. تبويب «راجع» يجمع لك ما استحق مراجعته اليوم، ومعه أضعف الآيات عندك.",
+          ],
+        },
+        {
+          h: "٤. تقدّمي: أخطاؤك وجلساتك وأوسمتك",
+          ul: [
+            "أرقام سريعة: الآيات المحفوظة، ونسبة الصحة، وعدد الجلسات ودقائقها، وأطول مواظبة.",
+            "خريطة أخطائك: أكثر الآيات والكلمات التي تخطئ فيها، مع صوتك عند كل خطأ.",
+            "سجل الجلسات وتسجيلاتها، وتسجيل تسميع خارج الموقع (في الحلقة أو المسجد).",
+            "أوسمة تشجّعك على المواظبة.",
+          ],
+        },
+        {
+          h: "٥. خطتي: هدف ووِرد يومي",
+          p: [
+            "اختر جزءًا أو سورة، والمقدار كل يوم بالآيات أو بالصفحات، والترتيب من أول المقطع أو من آخره كترتيب الكتّاب في جزء عمّ، وموعدًا لإتمامه إن شئت. يظهر لك وِرد كل يوم، ويمكنك إضافة تذكير يومي إلى تقويم هاتفك وطباعة تقرير بتقدّمك.",
+          ],
+        },
+        {
+          h: "مزايا أخرى",
+          ul: [
+            "اعرف الآية بصوتك: اقرأ آية أو جزءًا منها فيدلّك الموقع على موضعها، ثم احفظ من هناك.",
+            "شكل مصحف المدينة: الكلمات بخط المصحف وعلى سطوره، أو نص عادي إن فضّلت.",
+            "ملفات لأكثر من شخص على الجهاز نفسه، كأفراد الأسرة، لكلٍّ تقدّمه.",
+            "التقدّم محفوظ على جهازك، مع نسخة احتياطية في ملف لتنقله إلى جهاز آخر.",
+            "شارك نتيجتك وتسجيلك مع من تحب.",
+          ],
+        },
+        { p: [NOTE_AR] },
+      ],
+      faq: [
+        ["هل صفحة الحفظ مجانية؟", "نعم، كل مزاياها مجانية ومن غير تسجيل حساب."],
+        [
+          "هل تعمل على الجوال؟",
+          "نعم، على الجوال والكمبيوتر من المتصفح، والتسميع بالصوت يحتاج إذن الميكروفون.",
+        ],
+        [
+          "هل تصحّح التجويد؟",
+          "لا. التسميع بالصوت يقارن الكلمات التي قرأتها بالآيات، ولا يحكم على أحكام التجويد.",
+        ],
+      ],
+      cta: "افتح صفحة الحفظ",
+      keywords: [
+        "حفظ القرآن",
+        "تحفيظ القرآن أونلاين",
+        "تسميع القرآن",
+        "تسميع القرآن بالصوت",
+        "تصحيح حفظ القرآن",
+        "اختبار حفظ القرآن",
+        "مراجعة حفظ القرآن",
+        "موقع تحفيظ القرآن مجانا",
+      ],
+    },
+    en: {
+      title: "Memorize and recite the Quran online for free: every feature of the memorization page",
+      description:
+        "Memorize the Quran online for free: listen and repeat, recite aloud while AI marks each word right or wrong, test yourself, and review on time.",
+      lead: "The memorization page of Kunuz Al Mihrab is one place for anyone memorizing the Quran on their own: memorize by listening and repeating, then test yourself aloud or by hiding words, review what you know on time, and follow your plan and progress. Free, with no account, on phone and computer.",
+      blocks: [
+        {
+          h: "1. Memorize: listen and repeat",
+          ul: [
+            "Choose ayahs of a surah or a whole mushaf page, and a reciter.",
+            "Repeat each ayah up to 20 times and the whole passage as often as you like, or without end.",
+            "«Linking»: ayah 1, then 1–2, then 1–3… until the passage holds together.",
+            "A pause after each ayah to repeat after the reciter, the speed, and the text shown, hinted or hidden.",
+          ],
+        },
+        {
+          h: "2. Recite: four ways to test yourself",
+          ul: [
+            "Live recitation: recite the whole passage from memory; words appear as you go, right in green, wrong in red, skipped in orange.",
+            "Tap to reveal: all or some of the text hidden; tap a word to reveal it, then rate each ayah.",
+            "Ayah by ayah aloud: each word marked right or missing, with the ayah's tajweed rules and the reciter's pronunciation of each word.",
+            "By typing: type the ayah from memory and check it.",
+          ],
+        },
+        {
+          h: "3. Review: each ayah on its day",
+          p: [
+            "Every ayah you recite gets a review date: the better you know it, the further away it moves; a mistake brings it back the next day. The Review tab gathers what is due today, with your weakest ayahs.",
+          ],
+        },
+        {
+          h: "4. Progress: mistakes, sessions and badges",
+          ul: [
+            "Key figures: ayahs memorized, accuracy, sessions and minutes, best streak.",
+            "Your mistakes: the ayahs and words you miss most, with your voice at each mistake.",
+            "Your sessions and their recordings, and recitations done elsewhere (a class or mosque).",
+            "Badges that encourage you to keep going.",
+          ],
+        },
+        {
+          h: "5. My plan: a goal and a daily portion",
+          p: [
+            "Choose a juz or surah, how much a day in ayahs or pages, the order (from the start, or from the end as children learn Juz Amma) and a date to finish by. Each day's portion appears; add a daily reminder to your calendar and print a progress report.",
+          ],
+        },
+        {
+          h: "More",
+          ul: [
+            "Identify an ayah by voice: recite it and the page finds where it is.",
+            "The look of the Madani Mushaf: the words in the mushaf's script and on its lines, or plain text.",
+            "Profiles for more than one person on the same device, each with their own progress.",
+            "Progress kept on your device, with a backup file to move it to another.",
+            "Share your result and your recording.",
+          ],
+        },
+        { p: [NOTE_EN] },
+      ],
+      faq: [
+        ["Is the memorization page free?", "Yes, every feature is free and needs no account."],
+        [
+          "Does it work on a phone?",
+          "Yes, in the browser on phones and computers; reciting aloud needs microphone permission.",
+        ],
+        [
+          "Does it check tajweed?",
+          "No. Reciting aloud compares the words you said with the ayahs; it does not judge tajweed.",
+        ],
+      ],
+      cta: "Open the memorization page",
+      keywords: [
+        "memorize Quran online",
+        "Quran memorization app",
+        "Quran recitation checker",
+        "hifz",
+        "test Quran memorization",
+        "Quran revision",
+      ],
+    },
+  },
+  {
+    slug: "recite-aloud",
+    open: { mode: "live", tab: "test" },
+    date: "2026-12-12",
+    ar: {
+      title: "تسميع القرآن بالصوت أونلاين: سمّع حفظك واعرف أخطاءك كلمة بكلمة",
+      description:
+        "سمّع القرآن من حفظك بصوتك، فيكشف الذكاء الاصطناعي الكلمة الصحيحة والخطأ والناقصة وأنت تقرأ، ويحفظ صوتك عند كل خطأ لتراجعه. مجانًا.",
+      lead: "التسميع المباشر يسمعك وأنت تقرأ المقطع من حفظك، فتظهر الكلمات واحدة بعد واحدة، ويتلوّن الخطأ فورًا. كأن معك من يتابعك وأنت تسمّع، في أي وقت.",
+      blocks: [
+        {
+          h: "كيف تبدأ؟",
+          ol: [
+            "افتح صفحة الحفظ واختر السورة والآيات (أو صفحة من المصحف).",
+            "افتح «سمّع» واختر «التسميع المباشر»، ثم «ابدأ التسميع».",
+            "اضغط الميكروفون واسمح للموقع باستخدامه، ثم اقرأ بصوت واضح.",
+            "اضغط «إنهاء» حين تنتهي لتظهر نتيجتك.",
+          ],
+        },
+        {
+          h: "ماذا تعني الألوان؟",
+          ul: [
+            "الأخضر: كلمة قرأتها صحيحة.",
+            "الأحمر: كلمة قرأتها بغير لفظها. اضغطها بعد الانتهاء لترى ما سُمع منك.",
+            "البرتقالي: كلمة تجاوزتها.",
+            "البنفسجي: كلمة كشفتها بـ«لمحة» حين نسيتها.",
+          ],
+        },
+        {
+          h: "خيارات تناسب طريقتك",
+          ul: [
+            "ما يُخفى: كل الكلمات، أو كلمات عشوائية بنسبة تختارها، أو كل الكلمة إلا أول حرف، أو لا شيء لتقرأ مع النص.",
+            "«توقّف عند أول خطأ حتى أصحّحه»: لا يظهر ما بعده حتى تعيد الكلمة صحيحة.",
+            "«لمحة» تكشف الكلمة التالية إن توقفت، و«إيقاف مؤقت» إن احتجت.",
+            "التعرّف على الصوت بالذكاء الاصطناعي (الأدق)، أو بالمتصفح (الأسرع).",
+            "شكل مصحف المدينة أو نص عادي، وإخفاء أرقام الآيات إن شئت.",
+          ],
+        },
+        {
+          h: "بعد الانتهاء",
+          p: [
+            "ترى عدد الآيات الصحيحة والكلمات، وكل خطأ مع مقطع من صوتك عنده لتسمعه، وتسجيل الجلسة كلها. ويمكنك إعادة الآيات التي أخطأت فيها مباشرة، ومشاركة نتيجتك وتسجيلك. وتُحفظ أخطاؤك في «تقدّمي» لتعرف أكثر الكلمات التي تتكرر فيها.",
+          ],
+        },
+        {
+          h: "آية آية مع أحكام التجويد",
+          p: [
+            "إن أردت التمهّل، اختر «بصوتي» لتسمّع آية آية: تضغط الميكروفون وتقرأ الآية، فترى كل كلمة صحيحة أو ناقصة، وتقارن تسجيلك بتلاوة الشيخ، وتفتح أحكام التجويد في الآية وتسمع نطق الشيخ لأي كلمة بالضغط عليها.",
+          ],
+        },
+        {
+          h: "لنتيجة أدق",
+          ul: [
+            "اقرأ في مكان هادئ وقريبًا من الميكروفون.",
+            "اقرأ بصوت واضح، ولا بأس بالتوقف بين الآيات.",
+            "أوقف أي صوت آخر يعمل على الجهاز.",
+          ],
+        },
+        { p: [NOTE_AR] },
+      ],
+      faq: [
+        [
+          "هل التسميع بالصوت يصحّح التجويد؟",
+          "لا. هو يقارن الكلمات التي قرأتها بكلمات الآيات، ولا يحكم على المدود والغنن ومخارج الحروف.",
+        ],
+        ["هل أحتاج إلى حساب؟", "لا، افتح الصفحة وابدأ مباشرة."],
+        ["هل يعمل على الآيفون والأندرويد؟", "نعم، من المتصفح بعد السماح باستخدام الميكروفون."],
+      ],
+      cta: "ابدأ التسميع بالصوت",
+      keywords: [
+        "تسميع القرآن بالصوت",
+        "تسميع القرآن اونلاين",
+        "تصحيح التلاوة بالذكاء الاصطناعي",
+        "تسميع الحفظ",
+        "اكتشاف أخطاء الحفظ",
+        "تطبيق تسميع القرآن",
+      ],
+    },
+    en: {
+      title: "Recite the Quran aloud online: check your memorization word by word",
+      description:
+        "Recite the Quran from memory aloud and AI marks each word right, wrong or skipped as you go, keeping your voice at each mistake to review. Free.",
+      lead: "Live recitation listens as you recite a passage from memory: the words appear one by one and a mistake shows at once, like having someone follow along whenever you recite.",
+      blocks: [
+        {
+          h: "How to start",
+          ol: [
+            "Open the memorization page and choose a surah and ayahs (or a mushaf page).",
+            "Open «Recite», choose «Live recitation», then «Start reciting».",
+            "Press the microphone, allow it, and recite clearly.",
+            "Press «Finish» when you are done to see your result.",
+          ],
+        },
+        {
+          h: "What the colours mean",
+          ul: [
+            "Green: a word recited right.",
+            "Red: a word said differently; tap it afterwards to see what was heard.",
+            "Orange: a word skipped.",
+            "Purple: a word revealed with «Peek» when you forgot it.",
+          ],
+        },
+        {
+          h: "Options to suit you",
+          ul: [
+            "What is hidden: every word, a share of random words, all but the first letter, or nothing to read along.",
+            "«Stop at the first mistake until I put it right».",
+            "«Peek» shows the next word, and «Pause» when you need it.",
+            "Speech recognition by AI (more accurate) or by the browser (faster).",
+            "The look of the Madani Mushaf or plain text, and the ayah numbers hidden if you like.",
+          ],
+        },
+        {
+          h: "Afterwards",
+          p: [
+            "You see the ayahs and words right, each mistake with a clip of your voice, and the whole session's recording. Recite the missed ayahs again at once, and share your result and recording. Your mistakes are kept in «Progress» so you see the words you miss most.",
+          ],
+        },
+        {
+          h: "Ayah by ayah, with tajweed",
+          p: [
+            "To take it slowly, choose «My voice»: recite one ayah at a time, see each word right or missing, compare your recording with the reciter, and open the ayah's tajweed rules; tap any word to hear the reciter say it.",
+          ],
+        },
+        {
+          h: "For a better result",
+          ul: [
+            "Recite somewhere quiet, close to the microphone.",
+            "Recite clearly; pausing between ayahs is fine.",
+            "Stop any other sound on the device.",
+          ],
+        },
+        { p: [NOTE_EN] },
+      ],
+      faq: [
+        [
+          "Does reciting aloud check tajweed?",
+          "No. It compares the words you said with the ayahs' words; it does not judge elongation, nasalization or articulation.",
+        ],
+        ["Do I need an account?", "No, open the page and start."],
+        ["Does it work on iPhone and Android?", "Yes, in the browser once the microphone is allowed."],
+      ],
+      cta: "Start reciting aloud",
+      keywords: [
+        "Quran recitation checker",
+        "recite Quran online",
+        "Quran memorization test aloud",
+        "AI Quran recitation",
+        "check Quran memorization",
+      ],
+    },
+  },
+  {
+    slug: "hide-and-reveal",
+    open: { mode: "reveal", tab: "test" },
+    date: "2026-12-12",
+    ar: {
+      title: "اختبار حفظ القرآن بإخفاء الكلمات والآيات: اكشف بالضغط وقيّم حفظك",
+      description:
+        "اختبر حفظك للقرآن بإخفاء الآيات أو كلمات عشوائية أو كل الكلمة إلا أول حرف، واكشف بالضغط، وقيّم كل آية لتُرتَّب مراجعتك.",
+      lead: "«اكشف بالضغط» يخفي النص كله أو بعضه، فتقرأ من حفظك، وتضغط الكلمة التي نسيتها لتكشفها، ثم تقيّم حفظك لكل آية. لا يحتاج ميكروفونًا، فيصلح في أي مكان.",
+      blocks: [
+        {
+          h: "ما الذي يُخفى؟",
+          ul: [
+            "كل الكلمات: الاختبار الكامل.",
+            "كلمات عشوائية: ١٠٪ أو ٢٠٪ أو ٣٠٪ أو ٥٠٪ أو ٧٠٪ من الكلمات، وتتغير مع كل «أخفِ من جديد».",
+            "كل الكلمة إلا أول حرف: تلميح خفيف يذكّرك بالكلمة.",
+            "لا شيء: للقراءة والمراجعة بالنظر.",
+          ],
+        },
+        {
+          h: "كيف يظهر المخفي؟",
+          ul: [
+            "فراغ مكان الكلمة، أو «ظل خفيف» تُرى منه هيئة الكلمة دون حروفها.",
+            "ضغطة واحدة تكشف الكلمة، وضغطتان سريعتان تكشفان الآية كلها، ويمكن جعل الضغطة تكشف الآية دائمًا.",
+            "اضغط رقم الآية لتكشفها كلها.",
+            "خيار لإخفاء أرقام الآيات، وخيار لإظهار أول كلمة من كل آية.",
+          ],
+        },
+        {
+          h: "قيّم حفظك لكل آية",
+          p: ["حين تنكشف الآية يسألك الموقع: كيف كان حفظك لها؟ وتقييمك يحدد موعد مراجعتها:"],
+          ul: [
+            "نسيتها: تعود إليك غدًا.",
+            "صعبة: تعود إليك قبل موعدها المعتاد.",
+            "جيدة: تتباعد مراجعتها خطوة.",
+            "سهلة: تتباعد مراجعتها خطوتين.",
+          ],
+        },
+        {
+          h: "تدرّج في الاختبار",
+          p: [
+            "يمكنك أن تبدأ بإخفاء جزء قليل من الكلمات بظل خفيف، ثم تزيد النسبة، ثم تخفي الكلمات كلها. وحين تطمئن إلى حفظك انتقل إلى التسميع المباشر بصوتك.",
+          ],
+        },
+        {
+          h: "بشكل مصحف المدينة",
+          p: [
+            "يظهر المقطع بخط مصحف المدينة وعلى سطوره وصفحاته، فتحفظ الآيات في مواضعها كما تراها في مصحفك، ويمكنك اختيار النص العادي.",
+          ],
+        },
+        { p: [NOTE_AR] },
+      ],
+      cta: "اختبر حفظك الآن",
+      keywords: [
+        "اختبار حفظ القرآن",
+        "إخفاء الآيات للحفظ",
+        "اختبار الحفظ بإخفاء الكلمات",
+        "مراجعة الحفظ",
+        "تثبيت حفظ القرآن",
+      ],
+    },
+    en: {
+      title: "Test your Quran memorization by hiding words and ayahs: tap to reveal and rate",
+      description:
+        "Test your Quran memorization by hiding ayahs, random words, or all but the first letter; tap to reveal and rate each ayah to schedule its review.",
+      lead: "«Tap to reveal» hides all or some of the text: recite from memory, tap a word you forgot to reveal it, then rate how well you knew each ayah. No microphone needed, so it works anywhere.",
+      blocks: [
+        {
+          h: "What is hidden",
+          ul: [
+            "Every word: the full test.",
+            "Random words: 10, 20, 30, 50 or 70% of the words, different each time you «Hide again».",
+            "All but the first letter: a light hint.",
+            "Nothing: to read and review by sight.",
+          ],
+        },
+        {
+          h: "How hidden words show",
+          ul: [
+            "A blank, or a «light shadow» that shows the word's shape without its letters.",
+            "One tap reveals a word, two quick taps the whole ayah; a tap can be set to reveal the ayah.",
+            "Tap the ayah number to reveal it all.",
+            "Hide the ayah numbers, or show the first word of each ayah.",
+          ],
+        },
+        {
+          h: "Rate each ayah",
+          p: [
+            "Once an ayah is uncovered, the page asks how well you knew it; your rating sets its next review:",
+          ],
+          ul: [
+            "Forgot it: back tomorrow.",
+            "Hard: back sooner than usual.",
+            "Good: one step further.",
+            "Easy: two steps further.",
+          ],
+        },
+        {
+          h: "Step by step",
+          p: [
+            "Start with a few words hidden under a light shadow, hide more, then hide every word. When you are sure, move on to live recitation aloud.",
+          ],
+        },
+        {
+          h: "In the look of the Madani Mushaf",
+          p: [
+            "The passage appears in the Madani Mushaf's script, lines and pages, so you learn each ayah where you see it in your mushaf; plain text is a choice too.",
+          ],
+        },
+        { p: [NOTE_EN] },
+      ],
+      cta: "Test yourself now",
+      keywords: [
+        "test Quran memorization",
+        "hide ayahs to memorize",
+        "Quran memorization quiz",
+        "Quran revision",
+      ],
+    },
+  },
+  {
+    slug: "listen-and-repeat",
+    open: { tab: "learn" },
+    date: "2026-12-12",
+    ar: {
+      title: "طريقة حفظ القرآن بالاستماع والتكرار والربط",
+      description:
+        "احفظ القرآن بالاستماع لقارئك المفضل وتكرار كل آية، والربط التراكمي بين الآيات، ووقت لترديدك بعد الشيخ، ثم سمّع ما حفظته مباشرة.",
+      lead: "تبويب «احفظ» يكرر عليك الآيات بصوت القارئ الذي تختاره، بالطريقة والعدد اللذين تحددهما، حتى تثبت في ذهنك، ثم تنتقل إلى التسميع بضغطة.",
+      blocks: [
+        {
+          h: "خطوات الحفظ",
+          ol: [
+            "اختر آيات من سورة أو صفحة من المصحف، واختر القارئ.",
+            "اختر طريقة التكرار: آية آية، أو الربط التراكمي.",
+            "حدّد عدد تكرار كل آية وعدد تكرار المقطع.",
+            "اختر وقتًا بعد كل آية لترديدها: بقدر الآية أو ضعفها.",
+            "اضغط تشغيل، وردّد مع الشيخ.",
+            "حين تشعر أنك حفظت المقطع اضغط «سمّع هذا المقطع الآن».",
+          ],
+        },
+        {
+          h: "الربط التراكمي",
+          p: [
+            "تُقرأ الآية الأولى، ثم الأولى والثانية معًا، ثم الثلاث الأولى… فيترابط المقطع ولا تحفظ كل آية منفصلة عن التي قبلها.",
+          ],
+        },
+        {
+          h: "النص أثناء الحفظ",
+          ul: [
+            "ظاهر: تقرأ مع الشيخ.",
+            "أول كلمة فقط: تلميح يساعدك على الاسترجاع.",
+            "مخفي: تعتمد على حفظك.",
+            "تُضاء الكلمة التي يقرؤها الشيخ عند القرّاء الذين تتوفر لهم مواضع الكلمات.",
+          ],
+        },
+        {
+          h: "تفاصيل تريحك",
+          ul: [
+            "السرعة: أبطأ قليلًا أو أسرع.",
+            "اضغط أي آية لتبدأ منها.",
+            "على الكمبيوتر: المسافة للتشغيل والإيقاف، والأسهم للتنقل بين الآيات.",
+            "تبقى الشاشة مضاءة أثناء الاستماع.",
+          ],
+        },
+        { p: [NOTE_AR] },
+      ],
+      cta: "ابدأ الحفظ",
+      keywords: [
+        "طريقة حفظ القرآن",
+        "حفظ القرآن بالتكرار",
+        "تكرار الآيات للحفظ",
+        "الربط بين الآيات",
+        "حفظ القرآن بالاستماع",
+        "حفظ جزء عم",
+      ],
+    },
+    en: {
+      title: "How to memorize the Quran by listening, repeating and linking",
+      description:
+        "Memorize the Quran by listening to your favourite reciter, repeating each ayah, linking ayahs cumulatively, with time to repeat after the reciter.",
+      lead: "The «Memorize» tab repeats the ayahs in the reciter's voice you choose, as you set it, until they stay, then takes you to reciting with one tap.",
+      blocks: [
+        {
+          h: "Steps",
+          ol: [
+            "Choose ayahs of a surah or a mushaf page, and a reciter.",
+            "Choose how to repeat: ayah by ayah, or linking.",
+            "Set how often each ayah and the whole passage repeat.",
+            "Choose a pause after each ayah to repeat it: as long as the ayah, or twice.",
+            "Press play and repeat after the reciter.",
+            "When you know it, press «Recite this passage now».",
+          ],
+        },
+        {
+          h: "Linking",
+          p: [
+            "Ayah 1, then 1 and 2 together, then the first three… so the passage holds together instead of each ayah on its own.",
+          ],
+        },
+        {
+          h: "The text while memorizing",
+          ul: [
+            "Shown: read along with the reciter.",
+            "First word only: a hint to recall.",
+            "Hidden: rely on your memory.",
+            "The word being recited lights up, for reciters with word timings.",
+          ],
+        },
+        {
+          h: "Small comforts",
+          ul: [
+            "Speed: a little slower or faster.",
+            "Tap any ayah to start from it.",
+            "On a computer: Space plays and pauses, the arrows move between ayahs.",
+            "The screen stays on while listening.",
+          ],
+        },
+        { p: [NOTE_EN] },
+      ],
+      cta: "Start memorizing",
+      keywords: [
+        "how to memorize the Quran",
+        "Quran memorization by repetition",
+        "memorize Juz Amma",
+        "listen and repeat Quran",
+      ],
+    },
+  },
+  {
+    slug: "review-and-plan",
+    open: { tab: "plan" },
+    date: "2026-12-12",
+    ar: {
+      title: "خطة حفظ القرآن ومراجعته: وِرد يومي ومراجعة في موعدها ومتابعة التقدّم",
+      description:
+        "ضع هدفًا لحفظ جزء أو سورة بمقدار يومي، وراجع كل آية في موعدها بالتكرار المتباعد، وتابع أخطاءك وتقدّمك وأوسمتك.",
+      lead: "الحفظ يثبت بالمراجعة. صفحة الحفظ ترتّب لك ما تحفظه كل يوم، وما تراجعه كل يوم، وتريك أين تخطئ أكثر.",
+      blocks: [
+        {
+          h: "ضع هدفك",
+          ol: [
+            "افتح «خطتي» ثم «هدف جديد».",
+            "اختر جزءًا أو سورة.",
+            "اختر المقدار كل يوم بالآيات أو بالصفحات.",
+            "اختر الترتيب: من أول المقطع، أو من آخره كترتيب الكتّاب في جزء عمّ.",
+            "حدّد موعدًا لإتمامه إن شئت، ثم «أضف الهدف».",
+          ],
+          p: ["يظهر لك وِرد اليوم مع زر لحفظه وزر لتسميعه، ويمكنك إضافة تذكير يومي إلى تقويم هاتفك."],
+        },
+        {
+          h: "المراجعة في موعدها",
+          p: [
+            "كل آية تسمّعها تأخذ موعدًا للمراجعة يتباعد كلما أتقنتها: بعد يوم، ثم يومين، ثم أربعة، ثم أسبوع، حتى أربعة أشهر. وإن أخطأت فيها عادت إليك غدًا. افتح «راجع» كل يوم واضغط «ابدأ مراجعة اليوم».",
+          ],
+        },
+        {
+          h: "تابع تقدّمك",
+          ul: [
+            "الآيات المحفوظة، ونسبة الصحة في آخر أسبوع، والجلسات ودقائقها، وأطول مواظبة.",
+            "منحنى دقتك في التسميع جلسة بعد جلسة.",
+            "أكثر الآيات والكلمات التي تخطئ فيها، مع زر للتدرّب عليها.",
+            "سجل جلساتك مع تسجيلاتها.",
+            "سجّل تسميعك خارج الموقع، في الحلقة أو المسجد، ليدخل في تقدّمك.",
+            "أوسمة على المواظبة والإتقان.",
+          ],
+        },
+        {
+          h: "لك ولأسرتك",
+          p: [
+            "أضف ملفًا لكل فرد من الأسرة على الجهاز نفسه، لكلٍّ خطته وتقدّمه. والتقدّم محفوظ على الجهاز، ويمكنك حفظه في ملف لنقله إلى جهاز آخر، وطباعة تقرير به.",
+          ],
+        },
+        { p: [NOTE_AR] },
+      ],
+      cta: "ضع خطتك",
+      keywords: [
+        "خطة حفظ القرآن",
+        "جدول حفظ القرآن",
+        "مراجعة حفظ القرآن",
+        "ورد يومي للحفظ",
+        "متابعة حفظ القرآن",
+        "حفظ القرآن للأطفال",
+      ],
+    },
+    en: {
+      title: "A Quran memorization and review plan: a daily portion, reviews on time, and progress",
+      description:
+        "Set a goal to memorize a juz or surah with a daily amount, review each ayah on time with spaced repetition, and follow your mistakes and progress.",
+      lead: "Memorization stays through review. The page sets what to memorize and what to review each day, and shows where you slip most.",
+      blocks: [
+        {
+          h: "Set your goal",
+          ol: [
+            "Open «My plan», then «New goal».",
+            "Choose a juz or a surah.",
+            "Choose how much a day, in ayahs or pages.",
+            "Choose the order: from the start, or from the end as children learn Juz Amma.",
+            "Set a date to finish by if you like, then «Add the goal».",
+          ],
+          p: [
+            "Today's portion appears with buttons to memorize and recite it; add a daily reminder to your phone's calendar.",
+          ],
+        },
+        {
+          h: "Reviews on time",
+          p: [
+            "Every ayah you recite gets a review date that moves further as you master it: a day, two, four, a week, up to four months. A mistake brings it back tomorrow. Open «Review» each day and press «Start today's review».",
+          ],
+        },
+        {
+          h: "Follow your progress",
+          ul: [
+            "Ayahs memorized, last week's accuracy, sessions and minutes, best streak.",
+            "Your accuracy session after session.",
+            "The ayahs and words you miss most, with a button to practise them.",
+            "Your sessions with their recordings.",
+            "Log recitations done elsewhere, in a class or mosque.",
+            "Badges for keeping at it.",
+          ],
+        },
+        {
+          h: "For you and your family",
+          p: [
+            "Add a profile for each family member on the same device, each with their own plan and progress, kept on the device; save it to a file to move it, and print a report.",
+          ],
+        },
+        { p: [NOTE_EN] },
+      ],
+      cta: "Make your plan",
+      keywords: [
+        "Quran memorization plan",
+        "Quran memorization schedule",
+        "Quran revision",
+        "spaced repetition Quran",
+        "hifz tracker",
+      ],
+    },
+  },
+];
+
+export const hifzArticle = (slug: string) => HIFZ_ARTICLES.find((a) => a.slug === slug);
