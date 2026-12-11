@@ -109,8 +109,15 @@ const data = { pageStart, names, locale, digits: ar ? "ar" : "en", t: T };
     digits: string;
     t: Record<string, string>;
   };
-  const el = document.getElementById("kh-data");
-  if (el) init(JSON.parse(el.textContent ?? "{}") as Data);
+  // Runs on every visit to this page, including ones reached without a full reload.
+  const start = () => {
+    const el = document.getElementById("kh-data");
+    if (!el || el.dataset.ready) return;
+    el.dataset.ready = "1";
+    init(JSON.parse(el.textContent ?? "{}") as Data);
+  };
+  start();
+  document.addEventListener("astro:page-load", start);
 
   function init(D: Data) {
     const fmt = new Intl.NumberFormat(D.digits === "ar" ? "ar-EG" : "en");

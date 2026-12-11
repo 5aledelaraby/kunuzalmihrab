@@ -167,6 +167,17 @@ const pageJsonLd = webPageJsonLd({ url: canonical, name: fullTitle, description:
           syncTheme();
           return;
         }
+        // Header colour button: reading → light → dark → reading.
+        if (el?.closest("[data-cycle-theme]")) {
+          const d = document.documentElement;
+          const cur = d.dataset.theme ?? "sepia";
+          const next = cur === "sepia" ? "light" : cur === "light" ? "dark" : "sepia";
+          if (next === "sepia") delete d.dataset.theme;
+          else d.dataset.theme = next;
+          write(KEYS.theme, next);
+          syncTheme();
+          return;
+        }
         // Header gear: the reader settings on reading pages, the site settings elsewhere.
         if (el?.closest("[data-open-site-settings]")) {
           const panel =

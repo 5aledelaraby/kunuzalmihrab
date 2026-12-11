@@ -401,8 +401,8 @@ async function init(D: Data) {
     g.addColorStop(1, `${shade}0)`);
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, topH);
-    const m = 54 * u;
-    ctx.font = `700 ${30 * u}px Amiri, ${ui}`;
+    const m = 60 * u;
+    ctx.font = `700 ${36 * u}px Amiri, ${ui}`;
     ctx.direction = "rtl";
     ctx.textAlign = "center";
     const name = "كنوز المحراب";
@@ -411,16 +411,16 @@ async function init(D: Data) {
     if (mark.complete && mark.naturalWidth) ctx.drawImage(mark, cx + nw / 2 + 10 * u, 28 * u, m, m);
     ctx.fillStyle = light ? "#6B5730" : "#E6C77D";
     ctx.fillText(name, cx - m / 2 + 4 * u, 66 * u);
-    const botH = 70 * u;
+    const botH = 96 * u;
     const g2 = ctx.createLinearGradient(0, H - botH, 0, H);
     g2.addColorStop(0, `${shade}0)`);
     g2.addColorStop(1, `${shade}0.45)`);
     ctx.fillStyle = g2;
     ctx.fillRect(0, H - botH, W, botH);
-    ctx.font = `600 ${20 * u}px ${ui}`;
+    ctx.font = `700 ${30 * u}px ${ui}`;
     ctx.direction = "ltr";
     ctx.fillStyle = light ? "#3F2D0C" : "rgba(255,255,255,0.9)";
-    ctx.fillText("kunuzalmihrab.com", W / 2, H - 28 * u);
+    ctx.fillText("kunuzalmihrab.com", W / 2, H - 34 * u);
     return { top: topH, bottom: botH };
   }
 
@@ -782,5 +782,12 @@ function background(ctx: CanvasRenderingContext2D, kind: string, W: number, H: n
 }
 
 // Started last, once every constant above is defined.
-const el = document.getElementById("studio-data");
-if (el) void init(JSON.parse(el.textContent ?? "{}") as Data);
+// Also on visits reached without a full reload (the site moves between pages in place).
+function start() {
+  const el = document.getElementById("studio-data");
+  if (!el || el.dataset.ready) return;
+  el.dataset.ready = "1";
+  void init(JSON.parse(el.textContent ?? "{}") as Data);
+}
+start();
+document.addEventListener("astro:page-load", start);
