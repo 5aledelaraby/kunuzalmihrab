@@ -22,7 +22,7 @@ const tiles: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Ke
   { href: "/hadith", icon: "scroll", label: "nav.hadith", c: "#a8473f" },
   { href: "/qibla", icon: "compass", label: "nav.qibla", c: "#14808a" },
   { href: "/radio", icon: "radio", label: "nav.radio", c: "#8a6a1f" },
-  { href: "/library", icon: "library", label: "nav.library", c: "#45559e" },
+  { href: "/khatma", icon: "book", label: "nav.khatma", c: "#45559e" },
 ];
 const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple));
 ---
@@ -369,7 +369,7 @@ const names = surahs.map((s) => (locale === "ar" ? s.nameArabic : s.nameSimple))
       box.querySelector<HTMLElement>("[data-daily-text]")!.textContent = v.text;
       const ref = box.querySelector<HTMLAnchorElement>("[data-daily-ref]")!;
       ref.textContent = ar ? `سورة ${v.surahAr} · ${n(v.ayah)}` : `${v.surahEn} ${v.key}`;
-      ref.href = `/${ar ? "ar" : "en"}/quran/${v.surah}#v${v.surah}-${v.ayah}`;
+      ref.href = ar ? `/ar/quran/${v.surah}/${v.ayah}` : `/en/quran/${v.surah}#v${v.surah}-${v.ayah}`;
       const note = ar ? v.tafsir : v.translation;
       const tf = box.querySelector<HTMLElement>("[data-daily-tafsir]")!;
       tf.textContent = note ?? "";

@@ -146,7 +146,7 @@ test.describe("search (API)", () => {
     const first = page.locator(".results li").first();
     await expect(first).toContainText("112:1");
     await first.locator("a").click();
-    await expect(page).toHaveURL(/\/ar\/quran\/112#v112-1$/);
+    await expect(page).toHaveURL(/\/ar\/quran\/112\/1$/);
   });
 
   test("shows a clear error when the API is unreachable", async ({ page }) => {

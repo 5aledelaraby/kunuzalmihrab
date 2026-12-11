@@ -173,7 +173,10 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
           const [s, a] = h.id.split(":").map(Number) as [number, number];
           return (
             <li key={`${h.id}-${h.matched}`} className="card">
-              <a href={`/${locale}/quran/${s}#v${s}-${a}`} className="ref">
+              <a
+                href={locale === "ar" ? `/ar/quran/${s}/${a}` : `/${locale}/quran/${s}#v${s}-${a}`}
+                className="ref"
+              >
                 {surahNames[s - 1]} · {h.id}
               </a>
               <p className="ayah-text" lang="ar" dir="rtl">

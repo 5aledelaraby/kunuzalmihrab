@@ -47,7 +47,7 @@ const names = surahs.map((s) => (ar ? s.nameArabic : s.nameSimple));
       const head = document.createElement("div");
       head.className = "bm-head";
       const link = document.createElement("a");
-      link.href = `/${locale}/quran/${s}#v${s}-${a}`;
+      link.href = locale === "ar" ? `/ar/quran/${s}/${a}` : `/${locale}/quran/${s}#v${s}-${a}`;
       link.textContent = ar ? `سورة ${names[s - 1]} — الآية ${a.toLocaleString("ar-EG")}` : `${names[s - 1]} ${b.key}`;
       const rm = document.createElement("button");
       rm.type = "button";

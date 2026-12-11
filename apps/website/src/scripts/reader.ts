@@ -98,7 +98,7 @@ function done(btn: HTMLElement) {
 
 async function copyLink(btn: HTMLButtonElement) {
   const [s, a] = (btn.dataset.copyLink ?? "").split(":");
-  const url = `${location.origin}/${document.documentElement.lang === "ar" ? "ar" : "en"}/quran/${s}#v${s}-${a}`;
+  const url = ayahUrl(s, a);
   try {
     await navigator.clipboard.writeText(url);
     const more = btn.closest<HTMLDetailsElement>("details");
@@ -124,7 +124,7 @@ async function shareVerse(btn: HTMLButtonElement) {
   const [s, a] = key.split(":");
   const article = btn.closest<HTMLElement>("[data-verse]");
   const text = verseText(article);
-  const url = `${location.origin}/${document.documentElement.lang === "ar" ? "ar" : "en"}/quran/${s}#v${s}-${a}`;
+  const url = ayahUrl(s, a);
   const body = `﴿${text}﴾ ${btn.dataset.shareRef ?? ""}`;
   try {
     if (navigator.share) await navigator.share({ text: body, url });
@@ -202,3 +202,10 @@ function init() {
 }
 
 document.addEventListener("astro:page-load", init);
+
+/** The link shared for an ayah: its own page in Arabic, its place in the surah otherwise. */
+function ayahUrl(s?: number | string, a?: number | string): string {
+  return document.documentElement.lang === "ar"
+    ? `${location.origin}/ar/quran/${s}/${a}`
+    : `${location.origin}/en/quran/${s}#v${s}-${a}`;
+}

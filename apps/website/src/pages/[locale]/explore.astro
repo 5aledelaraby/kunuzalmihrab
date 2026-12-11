@@ -79,7 +79,7 @@ const intro = L("سور وآيات يكثر الناس قراءتها، وموا
       {
         passages.map((p) => (
           <li>
-            <a class="card ex-pass" href={`/${locale}/quran/${p.n}${p.at ? `#v${p.n}-${p.at}` : ""}`}>
+            <a class="card ex-pass" href={p.at && ar ? `/ar/quran/${p.n}/${p.at}` : `/${locale}/quran/${p.n}${p.at ? `#v${p.n}-${p.at}` : ""}`}>
               <span class="sn-c" aria-hidden="true">
                 {String(p.n).padStart(3, "0")}
               </span>
