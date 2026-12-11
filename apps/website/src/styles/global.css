@@ -2104,3 +2104,22 @@ a.surah-card:hover .surah-num {
   font-size: var(--text-sm);
   cursor: pointer;
 }
+
+/* Long tafsir text folded (scripts/meanings.ts) */
+.ayah-tafsir.is-folded .tx {
+  display: block;
+  max-block-size: 14rem;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+.tx-more {
+  margin-block-start: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-link, var(--color-accent));
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
