@@ -1,5 +1,6 @@
 ---
-import { LOCALE_INFO, otherLocales, t, type Locale } from "@mihrab/i18n";
+import { LOCALES, LOCALE_INFO, t, type Locale } from "@mihrab/i18n";
+import { localesFor } from "../lib/site";
 import Icon from "./Icon.astro";
 import Wordmark from "./Wordmark.astro";
 
@@ -9,7 +10,7 @@ interface Props {
   path: string;
 }
 const { locale, path } = Astro.props;
-const other = otherLocales(locale)[0] ?? locale;
+const pathLocales = localesFor(path);
 const current = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
 const links = [
   { href: `/${locale}/quran`, label: t(locale, "nav.quran") },
@@ -43,9 +44,25 @@ const links = [
           </a>
         )
       }
-      <a class="btn btn-icon on-band" href={`/${other}${path}`} hreflang={other} lang={other} aria-label={LOCALE_INFO[other].nativeName} title={LOCALE_INFO[other].nativeName}>
-        <Icon name="globe" />
-      </a>
+      <details class="qc-panel lang-pick">
+        <summary class="btn btn-icon on-band" aria-label={t(locale, "nav.language")} title={t(locale, "nav.language")}>
+          <Icon name="globe" />
+        </summary>
+        <div class="qc-pop lang-sheet" role="dialog" aria-label={t(locale, "nav.language")}>
+          <strong class="lang-title">{t(locale, "nav.language")}</strong>
+          <ul>
+            {
+              LOCALES.map((l) => (
+                <li>
+                  <a href={`/${l}${pathLocales.includes(l) ? path : ""}`} hreflang={l} lang={l} dir={LOCALE_INFO[l].dir} aria-current={l === locale ? "true" : undefined}>
+                    {LOCALE_INFO[l].nativeName}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </details>
       <button class="btn btn-icon on-band" type="button" data-open-site-settings aria-label={t(locale, "reader.settings")} title={t(locale, "reader.settings")}>
         <Icon name="gear" />
       </button>

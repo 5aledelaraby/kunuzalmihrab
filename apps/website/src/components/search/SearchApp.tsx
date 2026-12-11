@@ -1,9 +1,10 @@
+import type { Locale } from "@mihrab/i18n";
 import { SearchResponse, SuggestResponse } from "@mihrab/contracts";
 import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import { KEYS, pushCapped, read } from "../../lib/storage";
 
 interface Props {
-  locale: "ar" | "en";
+  locale: Locale;
   apiUrl: string;
   labels: Record<string, string>;
   surahNames: string[];

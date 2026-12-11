@@ -1,5 +1,5 @@
 ---
-import { LOCALES, formatNumber, t } from "@mihrab/i18n";
+import { FULL_LOCALES, formatNumber, t } from "@mihrab/i18n";
 import AyahList from "../../../../components/AyahList.astro";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
 import MushafPage from "../../../../components/MushafPage.astro";
@@ -11,7 +11,7 @@ import { ayahs as all, hizbIndex, surah as surahOf } from "../../../../lib/data"
 import { assertLocale, policy } from "../../../../lib/site";
 
 export function getStaticPaths() {
-  return LOCALES.flatMap((locale) => hizbIndex.map((j) => ({ params: { locale, n: String(j.number) } })));
+  return FULL_LOCALES.flatMap((locale) => hizbIndex.map((j) => ({ params: { locale, n: String(j.number) } })));
 }
 
 const locale = assertLocale(Astro.params.locale);

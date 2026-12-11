@@ -1,5 +1,5 @@
 ---
-import { LOCALES, formatNumber, t } from "@mihrab/i18n";
+import { FULL_LOCALES, formatNumber, t } from "@mihrab/i18n";
 import { personJsonLd } from "@mihrab/seo";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Icon from "../../../components/Icon.astro";
@@ -8,7 +8,7 @@ import { reciterById, reciters, riwayahById, surah as surahOf } from "../../../l
 import { PUBLIC_SITE, SITE_URL, assertLocale, policy } from "../../../lib/site";
 
 export function getStaticPaths() {
-  return LOCALES.flatMap((locale) => reciters.map((r) => ({ params: { locale, id: String(r.id) } })));
+  return FULL_LOCALES.flatMap((locale) => reciters.map((r) => ({ params: { locale, id: String(r.id) } })));
 }
 
 const locale = assertLocale(Astro.params.locale);

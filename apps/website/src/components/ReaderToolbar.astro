@@ -23,7 +23,7 @@ const meanings =
           ["none", t(locale, "rb.hideMeanings")],
         ]
       : []
-    : canTranslate
+    : locale === "en" && canTranslate
       ? [
           ["translation", "Saheeh International"],
           ["none", t(locale, "rb.hideMeanings")],

@@ -3,9 +3,9 @@ import { t } from "@mihrab/i18n";
 import { taxonomy, type TaxonomyNode } from "@mihrab/content/taxonomy";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
-import { PUBLIC_SITE, assertLocale, localePaths, visibleSections } from "../../lib/site";
+import { PUBLIC_SITE, assertLocale, fullLocalePaths, visibleSections } from "../../lib/site";
 
-export const getStaticPaths = localePaths;
+export const getStaticPaths = fullLocalePaths;
 const locale = assertLocale(Astro.params.locale);
 const label = (n: TaxonomyNode) => (locale === "ar" ? n.ar : n.en);
 ---

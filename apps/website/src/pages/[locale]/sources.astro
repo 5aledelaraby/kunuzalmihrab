@@ -3,9 +3,9 @@ import { t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { manifest, recitersManifest } from "../../lib/data";
-import { PUBLIC_SITE, assertLocale, localePaths } from "../../lib/site";
+import { PUBLIC_SITE, assertLocale, fullLocalePaths } from "../../lib/site";
 
-export const getStaticPaths = localePaths;
+export const getStaticPaths = fullLocalePaths;
 const locale = assertLocale(Astro.params.locale);
 const datasets = [
   { name: locale === "ar" ? "القرآن الكريم" : "Quran", sources: manifest.sources },

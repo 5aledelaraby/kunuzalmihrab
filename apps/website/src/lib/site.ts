@@ -1,4 +1,4 @@
-import { LOCALES, isLocale, type Locale } from "@mihrab/i18n";
+import { FULL_LOCALES, LOCALES, isLocale, type Locale } from "@mihrab/i18n";
 import { manifest, recitersManifest } from "./data";
 
 /** Build environment. Production builds show only content whose licence is verified. */
@@ -84,6 +84,13 @@ export function visibleSections<T extends { status: string; children?: T[] }>(no
 }
 
 export const localePaths = () => LOCALES.map((locale) => ({ params: { locale } }));
+/** Pages made only in the full languages (Arabic, English): see FULL_LOCALES. */
+export const fullLocalePaths = () => FULL_LOCALES.map((locale) => ({ params: { locale } }));
+/** Paths that exist only in the full languages (other languages are redirected, public/_redirects). */
+export const FULL_ONLY = /^\/(quran\/(page|juz|hizb)(\/|$)|reciters\/|library$|encyclopedia$|sources$)/;
+/** The languages a path (such as "/quran/page/5") exists in. */
+export const localesFor = (path: string): readonly Locale[] =>
+  FULL_ONLY.test(path) ? FULL_LOCALES : LOCALES;
 
 export function assertLocale(value: string | undefined): Locale {
   if (!isLocale(value)) throw new Error(`Unknown locale ${value}`);

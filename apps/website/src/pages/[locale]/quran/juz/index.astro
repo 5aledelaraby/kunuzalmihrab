@@ -4,9 +4,9 @@ import { verseAnchor } from "@mihrab/quran";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
 import Base from "../../../../layouts/Base.astro";
 import { ayahByKey, juzIndex, openingWords, rubIndex, surah as surahOf } from "../../../../lib/data";
-import { assertLocale, localePaths, policy } from "../../../../lib/site";
+import { assertLocale, fullLocalePaths, policy } from "../../../../lib/site";
 
-export const getStaticPaths = localePaths;
+export const getStaticPaths = fullLocalePaths;
 const locale = assertLocale(Astro.params.locale);
 const num = (v: number) => formatNumber(locale, v);
 const name = (s: number) => (locale === "ar" ? surahOf(s).nameArabic : surahOf(s).nameSimple);

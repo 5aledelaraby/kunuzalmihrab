@@ -1,14 +1,13 @@
-import { LOCALES } from "@mihrab/i18n";
 import { alternates, localizedUrl, type SitemapUrl } from "@mihrab/seo";
 import { pageIndex, reciters, surahs } from "./data";
-import { SITE_URL, policy } from "./site";
+import { SITE_URL, localesFor, policy } from "./site";
 import { TOPICS } from "./topics";
 
 /** Every locale variant of a path, each listing all alternates (hreflang in sitemaps). */
 const variants = (path: string): SitemapUrl[] =>
-  LOCALES.map((l) => ({
+  localesFor(path).map((l) => ({
     loc: localizedUrl(SITE_URL, l, path),
-    alternates: alternates(SITE_URL, LOCALES, path, "ar"),
+    alternates: alternates(SITE_URL, localesFor(path), path, "ar"),
   }));
 
 export const SITEMAPS = {

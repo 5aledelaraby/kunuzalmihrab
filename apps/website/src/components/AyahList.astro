@@ -45,7 +45,7 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
           )}
           {g.ayahs.map((a) => {
             const m = markers.get(a.key);
-            const tr = !showTafsir && showTranslation ? translation?.verses[a.key] : undefined;
+            const tr = locale === "en" && showTranslation ? translation?.verses[a.key] : undefined;
             const tfRaw = showTafsir ? muyassar?.verses[a.key] : undefined;
             const tf = tfRaw ? stripTashkeel(tfRaw) : undefined;
             const ref = `[${s.nameArabic}: ${formatNumber("ar", a.ayah)}]`;

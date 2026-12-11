@@ -188,6 +188,7 @@ export const en: Record<MessageKey, string> = {
   "nav.explore": "Explore",
   "nav.topics": "Quran topics",
   "home.all": "See all",
+  "nav.language": "Select language",
   "reader.mode": "Reading mode",
   "reader.modeArabic": "Arabic only",
   "reader.modeTranslation": "With translation",

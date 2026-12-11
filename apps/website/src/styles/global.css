@@ -1991,3 +1991,66 @@ a.surah-card:hover .surah-num {
   gap: var(--space-2);
   justify-content: center;
 }
+
+/* Language list (header globe) */
+.lang-pick > summary {
+  list-style: none;
+}
+.lang-pick > summary::-webkit-details-marker {
+  display: none;
+}
+.lang-pick .lang-sheet {
+  position: fixed;
+  z-index: 60;
+  inset-inline: 0;
+  inset-block-end: 0;
+  margin-inline: auto;
+  inline-size: min(100%, 24rem);
+  max-block-size: 80vh;
+  overflow: auto;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: var(--color-bg);
+  padding: var(--space-4) var(--space-3) calc(var(--space-5) + env(safe-area-inset-bottom));
+  color: var(--color-text);
+}
+@media (min-width: 48.01rem) {
+  .lang-pick .lang-sheet {
+    inset-block: 4.5rem auto;
+    inset-inline: auto 1rem;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 16px 50px rgb(30 20 10 / 0.2);
+  }
+}
+.lang-pick[open] > summary::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgb(30 20 10 / 0.3);
+}
+.lang-title {
+  display: block;
+  font-size: var(--text-lg);
+  padding-block-end: var(--space-2);
+  border-block-end: 1px solid var(--color-border);
+}
+.lang-sheet ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lang-sheet a {
+  display: block;
+  padding: 0.7rem var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: var(--text-md);
+}
+.lang-sheet a:hover {
+  background: var(--color-surface);
+}
+.lang-sheet a[aria-current="true"] {
+  color: var(--color-link);
+  font-weight: 700;
+}

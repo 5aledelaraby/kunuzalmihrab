@@ -37,7 +37,11 @@ test.describe("layout, language and SEO", () => {
 
   test("language switch keeps the page", async ({ page }) => {
     await page.goto("/ar/quran/18");
-    await page.locator('header a[hreflang="en"]').click();
+    await page.locator("header .lang-pick > summary").click();
+    await page.locator('header .lang-sheet a[hreflang="fr"]').click();
+    await expect(page).toHaveURL(/\/fr\/quran\/18$/);
+    await page.locator("header .lang-pick > summary").click();
+    await page.locator('header .lang-sheet a[hreflang="en"]').click();
     await expect(page).toHaveURL(/\/en\/quran\/18$/);
   });
 

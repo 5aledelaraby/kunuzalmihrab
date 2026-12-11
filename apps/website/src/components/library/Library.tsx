@@ -1,9 +1,10 @@
+import type { Locale } from "@mihrab/i18n";
 import { useEffect, useState } from "react";
 import { loadCatalog, type Catalog } from "../../lib/catalog";
 import { KEYS, read, write, type Bookmark, type HistoryEntry, type RecentAudio } from "../../lib/storage";
 
 interface Props {
-  locale: "ar" | "en";
+  locale: Locale;
   labels: Record<string, string>;
   surahNames: string[];
 }

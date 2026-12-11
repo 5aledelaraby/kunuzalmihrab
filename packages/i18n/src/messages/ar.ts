@@ -189,6 +189,7 @@ export const ar = {
   "nav.explore": "استكشف",
   "nav.topics": "مواضيع القرآن",
   "home.all": "عرض الكل",
+  "nav.language": "اختر اللغة",
   "reader.mode": "وضع القراءة",
   "reader.modeArabic": "النص فقط",
   "reader.modeTranslation": "مع التفسير",

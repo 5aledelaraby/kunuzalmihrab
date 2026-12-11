@@ -21,16 +21,39 @@ interface Prefs {
   tajweed: boolean;
 }
 const KEY = "kunuz:v1:qcom";
+/** Default translation for each interface language (Arabic and English have theirs in the page). */
+const LOCALE_TRANSLATION: Record<string, number> = {
+  fr: 31,
+  es: 83,
+  id: 33,
+  tr: 77,
+  ur: 54,
+  bn: 161,
+  fa: 29,
+  ms: 39,
+  ru: 79,
+  zh: 56,
+  pt: 43,
+  it: 153,
+  nl: 144,
+  sq: 89,
+  th: 51,
+  sw: 793,
+  vi: 220,
+};
 const read = (): Prefs => {
+  // Each language opens with its own translation of the meanings (Quran Foundation ids).
+  const lang = document.documentElement.lang;
+  const own = LOCALE_TRANSLATION[lang];
   try {
     return {
-      translations: [],
+      translations: own ? [own] : [],
       wbw: false,
       tajweed: false,
       ...(JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<Prefs>),
     };
   } catch {
-    return { translations: [], wbw: false, tajweed: false };
+    return { translations: own ? [own] : [], wbw: false, tajweed: false };
   }
 };
 const save = (p: Prefs) => {

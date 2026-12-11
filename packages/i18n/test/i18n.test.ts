@@ -10,7 +10,8 @@ describe("locales", () => {
 
   it("validates locale codes", () => {
     expect(isLocale("ar")).toBe(true);
-    expect(isLocale("fr")).toBe(false);
+    expect(isLocale("fr")).toBe(true);
+    expect(isLocale("xx")).toBe(false);
     expect(isLocale(undefined)).toBe(false);
   });
 });

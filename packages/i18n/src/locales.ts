@@ -4,11 +4,33 @@
  * PLANNED_LOCALES documents what the architecture is prepared for; they are not
  * served until their messages exist and have been reviewed.
  */
-export const LOCALES = ["ar", "en"] as const;
+export const LOCALES = [
+  "ar",
+  "en",
+  "fr",
+  "es",
+  "id",
+  "tr",
+  "ur",
+  "bn",
+  "fa",
+  "ms",
+  "ru",
+  "zh",
+  "pt",
+  "it",
+  "nl",
+  "sq",
+  "th",
+  "sw",
+  "vi",
+] as const;
+
+/** Languages that have every page (mushaf pages, juz, hizb, reciter pages…). The others have the
+ *  main pages; links to the rest go to the English version. */
+export const FULL_LOCALES = ["ar", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "ar";
-
-export const PLANNED_LOCALES = ["id", "ur", "tr", "fr", "es", "ms", "bn"] as const;
 
 export type TextDirection = "rtl" | "ltr";
 
@@ -26,10 +48,31 @@ export interface LocaleInfo {
 export const LOCALE_INFO: Record<Locale, LocaleInfo> = {
   ar: { code: "ar", nativeName: "العربية", dir: "rtl", intl: "ar-EG-u-nu-arab", ogLocale: "ar_EG" },
   en: { code: "en", nativeName: "English", dir: "ltr", intl: "en", ogLocale: "en_US" },
+  fr: { code: "fr", nativeName: "Français", dir: "ltr", intl: "fr", ogLocale: "fr_FR" },
+  es: { code: "es", nativeName: "Español", dir: "ltr", intl: "es", ogLocale: "es_ES" },
+  id: { code: "id", nativeName: "Indonesia", dir: "ltr", intl: "id", ogLocale: "id_ID" },
+  tr: { code: "tr", nativeName: "Türkçe", dir: "ltr", intl: "tr", ogLocale: "tr_TR" },
+  ur: { code: "ur", nativeName: "اردو", dir: "rtl", intl: "ur", ogLocale: "ur_PK" },
+  bn: { code: "bn", nativeName: "বাংলা", dir: "ltr", intl: "bn", ogLocale: "bn_BD" },
+  fa: { code: "fa", nativeName: "فارسی", dir: "rtl", intl: "fa", ogLocale: "fa_IR" },
+  ms: { code: "ms", nativeName: "Melayu", dir: "ltr", intl: "ms", ogLocale: "ms_MY" },
+  ru: { code: "ru", nativeName: "Русский", dir: "ltr", intl: "ru", ogLocale: "ru_RU" },
+  zh: { code: "zh", nativeName: "简体中文", dir: "ltr", intl: "zh-CN", ogLocale: "zh_CN" },
+  pt: { code: "pt", nativeName: "Português", dir: "ltr", intl: "pt", ogLocale: "pt_BR" },
+  it: { code: "it", nativeName: "Italiano", dir: "ltr", intl: "it", ogLocale: "it_IT" },
+  nl: { code: "nl", nativeName: "Nederlands", dir: "ltr", intl: "nl", ogLocale: "nl_NL" },
+  sq: { code: "sq", nativeName: "Shqip", dir: "ltr", intl: "sq", ogLocale: "sq_AL" },
+  th: { code: "th", nativeName: "ภาษาไทย", dir: "ltr", intl: "th", ogLocale: "th_TH" },
+  sw: { code: "sw", nativeName: "Kiswahili", dir: "ltr", intl: "sw", ogLocale: "sw_KE" },
+  vi: { code: "vi", nativeName: "Tiếng Việt", dir: "ltr", intl: "vi", ogLocale: "vi_VN" },
 };
 
 export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && (LOCALES as readonly string[]).includes(value);
+}
+
+export function isFullLocale(locale: Locale): boolean {
+  return (FULL_LOCALES as readonly string[]).includes(locale);
 }
 
 export function dirOf(locale: Locale): TextDirection {

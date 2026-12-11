@@ -1,3 +1,4 @@
+import type { Locale } from "@mihrab/i18n";
 import {
   SPEEDS,
   currentTrack,
@@ -19,7 +20,7 @@ import { KEYS, pushCapped, read, write, type RecentAudio } from "../../lib/stora
 import "./player.css";
 
 interface Props {
-  locale: "ar" | "en";
+  locale: Locale;
   labels: Record<string, string>;
   catalogUrl: string;
   defaultRecitationId: number;
