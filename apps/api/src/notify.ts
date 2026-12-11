@@ -12,16 +12,19 @@
  * map link to the approximate area), device, system, browser and screen, language, whether the
  * visitor is new or returning (visit number and days since the first visit, kept in their own
  * browser), where they came from, the pages they opened and how long the visit lasted, what they
- * listened to or downloaded, and daily/total visit counts (one KV key, counts only).
+ * listened to or downloaded, and daily/total visit counts (kept by the notification hub, counts only).
+ * Messages go through the hub (src/notify-hub.ts): instant up to a limit a minute, then a summary.
  * Never the IP address. The only free text is what a visitor types into the contact form.
  * Sent only when TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set; otherwise /t does nothing.
  */
 
+import type { HubEvent } from "./notify-hub";
+
 type Fetcher = (input: Request | string, init?: RequestInit) => Promise<Response>;
 export interface NotifyEnv {
   ASSETS: { fetch: (r: Request) => Promise<Response> };
-  /** Small key-value store; holds one key with the daily visit totals (counts only). */
-  WATCH?: KVNamespace;
+  /** The notification hub (src/notify-hub.ts): rate, summaries and visit counts for the whole site. */
+  NOTIFY_HUB?: DurableObjectNamespace;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
 }
@@ -44,7 +47,6 @@ type Geo = {
 };
 
 const PATH = /^\/[a-z0-9/-]{0,120}$/;
-const OWNER_TZ = "Asia/Ho_Chi_Minh"; // the owner's day, for the daily counts
 const MAX_BODY = 2048;
 const PER_MINUTE = 20;
 const recent = new Map<string, { minute: number; count: number }>();
@@ -118,6 +120,16 @@ export function deviceOf(ua: string, model?: string, platformVersion?: string): 
         ? "📱 موبايل"
         : "💻 كمبيوتر";
   return [kind, os, phone, browser].filter(Boolean).join(" · ").trim();
+}
+
+/** Country name in Arabic (summaries group visits by it). */
+function countryOf(geo: Geo): string {
+  if (!geo.country) return "غير معروف";
+  try {
+    return new Intl.DisplayNames(["ar"], { type: "region" }).of(geo.country) ?? geo.country;
+  } catch {
+    return geo.country;
+  }
 }
 
 export function placeOf(geo: Geo): string {
@@ -205,41 +217,6 @@ function pageName(path: string, c: CatalogData): string {
   return (AR_PAGES[rest] ?? path) + (AR_PAGES[rest] ? lang : "");
 }
 
-function today(now = new Date()): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: OWNER_TZ }).format(now);
-}
-
-/** Counts this visit and returns the totals line (or null without the store). One write per visit. */
-interface Stats {
-  days: Record<string, [number, number]>; // day -> [visits, new visitors], last 60 days
-  visits: number;
-  visitors: number;
-}
-const STATS_KEY = "visit-stats";
-async function countVisit(env: NotifyEnv, isNew: boolean): Promise<string | null> {
-  if (!env.WATCH) return null;
-  try {
-    const day = today();
-    const s = ((await env.WATCH.get(STATS_KEY, "json")) as Stats | null) ?? {
-      days: {},
-      visits: 0,
-      visitors: 0,
-    };
-    const d = s.days[day] ?? [0, 0];
-    d[0] += 1;
-    if (isNew) d[1] += 1;
-    s.days[day] = d;
-    s.visits += 1;
-    if (isNew) s.visitors += 1;
-    for (const k of Object.keys(s.days).sort().slice(0, -60)) delete s.days[k];
-    await env.WATCH.put(STATS_KEY, JSON.stringify(s));
-    return `📊 اليوم: ${num(d[0])} زيارة (${num(d[1])} زائر جديد) · الإجمالي: ${num(s.visits)} زيارة من ${num(s.visitors)} زائر`;
-  } catch (err) {
-    console.error(JSON.stringify({ level: "error", route: "notify", error: String(err) }));
-    return null;
-  }
-}
-
 /** Visitor text: plain, no control characters, trimmed and capped. */
 function clean(v: unknown, max: number): string {
   if (typeof v !== "string") return "";
@@ -277,6 +254,15 @@ export async function messageFor(
   request: Request,
   env: NotifyEnv,
 ): Promise<string | null> {
+  return (await eventFor(body, request, env))?.text ?? null;
+}
+
+/** The event for the hub: its message, and what a summary needs (kind, new visitor, place, label). */
+export async function eventFor(
+  body: Record<string, unknown>,
+  request: Request,
+  env: NotifyEnv,
+): Promise<HubEvent | null> {
   const geo = ((request as unknown as { cf?: Geo }).cf ?? {}) as Geo;
   const where = `📍 ${placeOf(geo)}`;
   const ua = request.headers.get("user-agent") ?? "";
@@ -306,8 +292,7 @@ export async function messageFor(
       .filter(Boolean)
       .join(" · ");
     const c = await catalog(env, request);
-    const totals = await countVisit(env, isNew);
-    return [
+    const text = [
       who,
       where,
       ...placeDetails(geo),
@@ -315,10 +300,10 @@ export async function messageFor(
       extra ? `🖥️ ${extra}` : null,
       `🔗 ${from ? `جاء من: ${from}` : "دخول مباشر"}`,
       `📄 فتح: ${pageName(path, c)}`,
-      totals,
     ]
       .filter((x): x is string => Boolean(x))
       .join("\n");
+    return { text, kind: "visit", isNew, place: countryOf(geo), label: pageName(path, c) };
   }
   if (body.e === "leave") {
     const d = Number(body.d);
@@ -329,21 +314,32 @@ export async function messageFor(
       .filter((p): p is string => typeof p === "string" && PATH.test(p))
       .slice(-8)
       .map((p) => `• ${pageName(p, c)}`);
-    return [
+    const text = [
       `⏱️ مدة الزيارة: ${durationOf(Math.round(d))}${Number.isInteger(count) && count > 0 ? ` · ${num(count)} صفحة` : ""}`,
       ...pages,
       where,
       device,
     ].join("\n");
+    return { text, kind: "leave" };
   }
   if (body.e === "message") {
     const m = clean(body.m, 1000);
     if (!m) return null;
     const n = clean(body.n, 80);
     const c = clean(body.c, 120);
-    return ["💬 رسالة من صفحة التواصل", n ? `👤 ${n}` : null, c ? `📞 ${c}` : null, "", m, "", where, device]
+    const text = [
+      "💬 رسالة من صفحة التواصل",
+      n ? `👤 ${n}` : null,
+      c ? `📞 ${c}` : null,
+      "",
+      m,
+      "",
+      where,
+      device,
+    ]
       .filter((x) => x !== null)
       .join("\n");
+    return { text, kind: "message" };
   }
   if (body.e === "play" || body.e === "download") {
     const s = Number(body.s);
@@ -354,7 +350,8 @@ export async function messageFor(
     const rec = c.recitations?.find((r) => r.id === rid && r.surahs.includes(s));
     if (!surah || !rec) return null;
     const what = body.e === "play" ? "🎧 بدأ يسمع" : "⬇️ حمّل للاستماع بدون إنترنت";
-    return [what, `سورة ${surah} — ${rec.reciterAr}`, where, device].join("\n");
+    const text = [what, `سورة ${surah} — ${rec.reciterAr}`, where, device].join("\n");
+    return { text, kind: body.e === "play" ? "play" : "download", label: `${surah} — ${rec.reciterAr}` };
   }
   return null;
 }
@@ -384,8 +381,20 @@ export async function handleNotify(
   } catch {
     return noContent();
   }
-  const text = await messageFor(body, request, env);
-  if (!text) return noContent();
+  const event = await eventFor(body, request, env);
+  if (!event) return noContent();
+  if (env.NOTIFY_HUB) {
+    const hub = env.NOTIFY_HUB.get(env.NOTIFY_HUB.idFromName("hub"));
+    ctx.waitUntil(
+      hub
+        .fetch("https://hub/event", { method: "POST", body: JSON.stringify(event) })
+        .catch((err: unknown) =>
+          console.error(JSON.stringify({ level: "error", route: "notify", error: String(err) })),
+        ),
+    );
+    return noContent();
+  }
+  const text = event.text;
   ctx.waitUntil(
     upstream(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
       method: "POST",

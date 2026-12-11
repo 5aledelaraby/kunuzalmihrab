@@ -1,20 +1,23 @@
 /**
  * Verse-by-verse text in the Madani Mushaf font (QCF V2), as on quran.com: when an ayah comes near
- * the screen, its words are fetched for its mushaf page and drawn with that page's font, each word
+ * the screen, its words are fetched (50 ayahs per request) and drawn with its page's font, each word
  * a glyph exactly as printed, ending with the ornate ayah number. The plain Uthmani text stays in
  * the page (search engines, copying, offline) and is shown until the font is ready or if the
  * service cannot be reached. Words keep Quran Foundation's positions (follow-along uses them).
  */
-import { pageFont, pageVerses, type QWord } from "../lib/qcf";
+import { chapterVerses, pageFont, type QWord } from "../lib/qcf";
 
-const byPage = new Map<number, Promise<Map<string, QWord[]>>>();
+/** Words are asked for 50 ayahs of a surah at a time (one request instead of one per page). */
+const byChunk = new Map<string, Promise<Map<string, QWord[]>>>();
 
-function wordsOf(page: number): Promise<Map<string, QWord[]>> {
-  let p = byPage.get(page);
+function wordsOf(surah: number, ayah: number): Promise<Map<string, QWord[]>> {
+  const chunk = Math.ceil(ayah / 50);
+  const key = `${surah}:${chunk}`;
+  let p = byChunk.get(key);
   if (!p) {
-    p = pageVerses(page).then((vs) => new Map(vs.map((v) => [v.verse_key, v.words])));
-    p.catch(() => byPage.delete(page));
-    byPage.set(page, p);
+    p = chapterVerses(surah, chunk).then((vs) => new Map(vs.map((v) => [v.verse_key, v.words])));
+    p.catch(() => byChunk.delete(key));
+    byChunk.set(key, p);
   }
   return p;
 }
@@ -23,13 +26,13 @@ async function draw(article: HTMLElement) {
   if (article.dataset.qcf) return;
   article.dataset.qcf = "loading";
   const key = article.dataset.verse ?? "";
-  const page = Number(article.dataset.page);
+  const [surah, ayah] = key.split(":").map(Number) as [number, number];
   const box = article.querySelector<HTMLElement>('.ayah-text[data-script="uthmani"]');
   const t = box?.querySelector<HTMLElement>(".t");
-  if (!box || !t || !page) return;
+  if (!box || !t || !surah || !ayah) return;
   let words: QWord[] | undefined;
   try {
-    words = (await wordsOf(page)).get(key);
+    words = (await wordsOf(surah, ayah)).get(key);
   } catch {
     delete article.dataset.qcf;
     return;

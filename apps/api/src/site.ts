@@ -16,12 +16,16 @@ import api, { type Env } from "./index";
 import { handleNotify } from "./notify";
 import { runWatch } from "./watch";
 
+export { NotifyHub } from "./notify-hub-do";
+
 interface SiteEnv extends Env, QfEnv {
   ASSETS: Fetcher;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
   /** Site watch state (production only). */
   WATCH?: KVNamespace;
+  /** Notification hub (production only, src/notify-hub.ts). */
+  NOTIFY_HUB?: DurableObjectNamespace;
 }
 
 const CANONICAL_HOST = "kunuzalmihrab.com";

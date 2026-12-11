@@ -48,3 +48,12 @@ export async function pageVerses(page: number): Promise<QVerse[]> {
     )
   ).verses;
 }
+
+/** Up to 50 verses of a surah (chunk 1 = ayahs 1–50, 2 = 51–100…) with their words. */
+export async function chapterVerses(surah: number, chunk: number): Promise<QVerse[]> {
+  return (
+    await qget<{ verses: QVerse[] }>(
+      `/verses/by_chapter/${surah}?words=true&word_fields=code_v2,text_qpc_hafs,line_number,page_number&mushaf=1&per_page=50&page=${chunk}`,
+    )
+  ).verses;
+}

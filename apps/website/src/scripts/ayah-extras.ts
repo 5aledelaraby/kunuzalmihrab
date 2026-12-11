@@ -60,35 +60,74 @@ function addButton(key: string, kind: Kind, total?: number) {
   tools.append(b);
 }
 
-/** Reflections are offered only when the service answers (the permission can take time to apply). */
+/** Reflections are offered only when the service answers (the permission can take time to apply).
+ *  Asked once per browsing session. */
 let reflectOk: Promise<boolean> | null = null;
 const reflectAvailable = () =>
-  (reflectOk ??= fetch("/qf/quran-reflect/v1/posts/feed?tab=popular&limit=1")
-    .then((r) => r.ok)
-    .catch(() => false));
-
-async function counts() {
-  const pages = ayahKeys();
-  const reflect = await reflectAvailable();
-  for (const { surah, ayahs } of pages) {
-    for (let i = 0; i < ayahs.length; i += 30) {
-      const range = `from=${surah}:${ayahs[i]}&to=${surah}:${ayahs[Math.min(i + 29, ayahs.length - 1)]}`;
-      const [qa, hadith] = await Promise.all([
-        qget<Record<string, { total: number }>>(
-          `/answers/count_within_range?${range}&language=${lang()}`,
-        ).catch(() => ({}) as Record<string, { total: number }>),
-        qget<Record<string, number>>(`/hadith_references/count_within_range?${range}`).catch(
-          () => ({}) as Record<string, number>,
-        ),
-      ]);
-      for (const a of ayahs.slice(i, i + 30)) {
-        const key = `${surah}:${a}`;
-        if ((qa[key]?.total ?? 0) > 0) addButton(key, "qa", qa[key]!.total);
-        if ((hadith[key] ?? 0) > 0) addButton(key, "hadith", hadith[key]);
-        if (reflect) addButton(key, "reflect");
-      }
+  (reflectOk ??= (() => {
+    try {
+      const v = sessionStorage.getItem("kunuz:reflect");
+      if (v) return Promise.resolve(v === "1");
+    } catch {
+      // ask the service
     }
+    return fetch("/qf/quran-reflect/v1/posts/feed?tab=popular&limit=1")
+      .then((r) => r.ok)
+      .catch(() => false)
+      .then((ok) => {
+        try {
+          sessionStorage.setItem("kunuz:reflect", ok ? "1" : "0");
+        } catch {
+          // fine
+        }
+        return ok;
+      });
+  })());
+
+async function loadChunk(surah: number, ayahs: number[]) {
+  const reflect = await reflectAvailable();
+  const range = `from=${surah}:${ayahs[0]}&to=${surah}:${ayahs[ayahs.length - 1]}`;
+  const [qa, hadith] = await Promise.all([
+    qget<Record<string, { total: number }>>(`/answers/count_within_range?${range}&language=${lang()}`).catch(
+      () => ({}) as Record<string, { total: number }>,
+    ),
+    qget<Record<string, number>>(`/hadith_references/count_within_range?${range}`).catch(
+      () => ({}) as Record<string, number>,
+    ),
+  ]);
+  for (const a of ayahs) {
+    const key = `${surah}:${a}`;
+    if ((qa[key]?.total ?? 0) > 0) addButton(key, "qa", qa[key]!.total);
+    if ((hadith[key] ?? 0) > 0) addButton(key, "hadith", hadith[key]);
+    if (reflect) addButton(key, "reflect");
   }
+}
+
+let io: IntersectionObserver | null = null;
+
+/** Counts are asked for 30 ayahs at a time, only as the reader comes near them (fewer requests). */
+function counts() {
+  io?.disconnect();
+  const chunks = new Map<Element, { surah: number; ayahs: number[] }>();
+  for (const { surah, ayahs } of ayahKeys())
+    for (let i = 0; i < ayahs.length; i += 30) {
+      const part = ayahs.slice(i, i + 30);
+      const first = document.getElementById(`v${surah}-${part[0]}`);
+      if (first) chunks.set(first, { surah, ayahs: part });
+    }
+  if (chunks.size === 0) return;
+  io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        io?.unobserve(e.target);
+        const c = chunks.get(e.target);
+        if (c) void loadChunk(c.surah, c.ayahs);
+      }
+    },
+    { rootMargin: "1500px 0px" },
+  );
+  chunks.forEach((_, el) => io?.observe(el));
 }
 
 interface Question {
@@ -221,4 +260,4 @@ document.addEventListener("click", (e) => {
   const btn = (e.target as Element | null)?.closest<HTMLButtonElement>("[data-extra]");
   if (btn) void toggle(btn);
 });
-document.addEventListener("astro:page-load", () => void counts());
+document.addEventListener("astro:page-load", counts);
