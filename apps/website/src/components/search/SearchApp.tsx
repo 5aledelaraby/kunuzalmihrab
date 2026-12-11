@@ -100,8 +100,28 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
     }
   }, []);
 
+  // An ayah reference such as "2:255" or "٢:٢٥٥" goes straight to the ayah.
+  const ref = (() => {
+    const m = /^\s*(\d{1,3})\s*[:：/.-]\s*(\d{1,3})\s*$/.exec(
+      q
+        .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+        .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0)),
+    );
+    const s = m ? Number(m[1]) : 0;
+    const a = m ? Number(m[2]) : 0;
+    if (s < 1 || s > 114 || a < 1) return null;
+    return {
+      label: `${surahNames[s - 1] ?? s} ${fmt.format(s)}:${fmt.format(a)}`,
+      href: locale === "ar" ? `/ar/quran/${s}/${a}` : `/${locale}/quran/${s}#v${s}-${a}`,
+    };
+  })();
+
   const submit = (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (ref) {
+      location.href = ref.href;
+      return;
+    }
     void run(q, exact);
   };
 
@@ -128,6 +148,13 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
           {L("search.exact")}
         </label>
       </form>
+      {ref && (
+        <p className="search-ref">
+          <a className="btn btn-primary" href={ref.href}>
+            {locale === "ar" ? "اذهب إلى الآية" : "Go to ayah"} {ref.label}
+          </a>
+        </p>
+      )}
       {suggestions.length > 0 && (
         <ul className="suggestions" aria-label={L("search.suggestions")}>
           {suggestions.map((x) => (
