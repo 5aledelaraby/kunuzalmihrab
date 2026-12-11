@@ -1524,13 +1524,27 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
   color: var(--color-text-muted);
   font-size: var(--text-md);
 }
+/* The surah's name in Quran Foundation's calligraphy, «سورة» included, large and centred as on
+   quran.com; the plain name under it stays for readers and search engines. */
+.surah-intro .intro-head {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-2);
+}
 .surah-callig {
   font-family: "SurahNames";
-  font-size: clamp(2.6rem, 13vw, 4rem);
-  line-height: 1.2;
+  font-size: clamp(3.4rem, 17vw, 5.4rem);
+  line-height: 1.15;
   color: var(--color-quran-text);
   direction: ltr;
+  unicode-bidi: isolate;
   flex: none;
+  max-inline-size: 100%;
+  overflow: hidden;
+}
+.surah-intro .intro-desc {
+  text-align: start;
 }
 .surah-intro {
   padding: var(--space-4) var(--space-4) var(--space-4);
@@ -1797,13 +1811,15 @@ a.surah-card:hover .surah-num {
   direction: ltr;
   flex: none;
 }
-/* On phones the calligraphy carries the name (as on quran.com); the text name stays for readers. */
-@media (max-width: 40rem) {
-  .surah-card .ar-name {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    font-weight: 600;
-  }
+/* In lists the plain name is the one to read (clear and bold); the calligraphy is a light ornament. */
+.surah-card .ar-name {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--color-text);
+}
+.surah-card .sn-c {
+  font-size: 1.85rem;
+  color: color-mix(in srgb, var(--color-quran-text) 55%, transparent);
 }
 
 /* Verse-by-verse in the Madani Mushaf font (scripts/qcf-verses.ts). */
@@ -2161,4 +2177,72 @@ section.mushaf[data-mushaf] {
 .card:has(details.qc-panel[open]) {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+}
+
+/* Ayah toolbar icons as one element each (CSS masks): long surahs have hundreds of toolbars,
+   so this keeps the page light. Same drawings as components/Icon.astro. */
+.mi {
+  display: block;
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  background: currentColor;
+  -webkit-mask: var(--m) center / contain no-repeat;
+  mask: var(--m) center / contain no-repeat;
+}
+.mi-play {
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4.5v15l12-7.5z'/%3E%3C/svg%3E");
+}
+.mi-bookmark-add {
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 3.5h11v17l-5.5-3.8-5.5 3.8zM12 7.5v6M9 10.5h6'/%3E%3C/svg%3E");
+}
+.mi-bookmark {
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3h12v18l-6-4-6 4z'/%3E%3C/svg%3E");
+}
+.mi-copy {
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 9h9.5a1.5 1.5 0 0 1 1.5 1.5V20a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 20v-9.5A1.5 1.5 0 0 1 9 9zM15.5 9V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v9.5A1.5 1.5 0 0 0 5 16h2.5'/%3E%3C/svg%3E");
+}
+.mi-share {
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM6 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm12 6a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1'/%3E%3C/svg%3E");
+}
+.mi-tafsir {
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4.5h12.5V20H4zM16.5 7.5H20V20H7M7.5 8.5h5.5M7.5 11.5h5.5M7.5 14.5h3.5'/%3E%3C/svg%3E");
+}
+.mi-dots {
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'/%3E%3C/svg%3E");
+}
+
+/* Qira'at panel (scripts/ayah-extras.ts) */
+.qiraat-word {
+  margin: 0;
+  font-family: var(--font-quran);
+  font-size: 1.35rem;
+  color: var(--color-quran-text);
+}
+.qiraat-readings {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.qiraat-readings li {
+  display: grid;
+  gap: 0.15rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+}
+.qiraat-reading {
+  font-family: var(--font-quran);
+  font-size: 1.25rem;
+  color: var(--color-link);
+}
+.qiraat-who {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.qiraat-note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }

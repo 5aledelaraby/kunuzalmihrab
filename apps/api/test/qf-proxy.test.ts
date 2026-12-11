@@ -17,5 +17,11 @@ describe("Quran Foundation route", () => {
     expect((await call("/qf/users/me")).status).toBe(404);
     expect((await call("/qf/../oauth2/token")).status).toBe(404);
     expect((await call("/qf/qiraat/readers")).status).toBe(404);
+    expect((await call("/qf/qiraat/junctures/1")).status).toBe(404);
+  });
+
+  it("asks for search words before calling the search service", async () => {
+    expect((await call("/qf/search")).status).toBe(400);
+    expect((await call("/qf/search?query=%3Cscript%3E")).status).toBe(400);
   });
 });

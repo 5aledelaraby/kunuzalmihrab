@@ -4,7 +4,6 @@ import { divisionMarkers, groupBySurah, verseAnchor, type Ayah } from "@mihrab/q
 import { ayahs as allAyahs, bismillah, muyassar, surah as surahOf, translation } from "../lib/data";
 import { PUBLIC_SITE, policy } from "../lib/site";
 import { stripTashkeel } from "../lib/text";
-import Icon from "./Icon.astro";
 import { surahName } from "../lib/names";
 
 interface Props {
@@ -65,7 +64,7 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
                       </a>
                       {policy.reciters && (
                         <button type="button" class="ab-btn" data-play-ayah={a.key} title={t(locale, "quran.listenFromAyah")} aria-label={t(locale, "quran.listenFromAyah")}>
-                          <Icon name="lPlay" />
+                          <i class="mi mi-play" aria-hidden="true" />
                         </button>
                       )}
                       <button
@@ -78,33 +77,27 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
                         data-label-on={t(locale, "quran.bookmarked")}
                         data-label-off={t(locale, "quran.bookmark")}
                       >
-                        <span class="ic-off"><Icon name="lBookmarkAdd" /></span>
-                        <span class="ic-on"><Icon name="bookmark" /></span>
+                        <i class="mi mi-bookmark-add ic-off" aria-hidden="true" />
+                        <i class="mi mi-bookmark ic-on" aria-hidden="true" />
                       </button>
                     </div>
                     <div class="ab-group">
                       <button type="button" class="ab-btn" data-copy-ref={ref} data-done={t(locale, "quran.copied")} title={t(locale, "quran.copy")} aria-label={t(locale, "quran.copy")}>
-                        <Icon name="lCopy" />
+                        <i class="mi mi-copy" aria-hidden="true" />
                       </button>
                       <button type="button" class="ab-btn" data-share-ayah={a.key} data-share-ref={ref} data-done={t(locale, "quran.linkCopied")} title={t(locale, "quran.share")} aria-label={t(locale, "quran.share")}>
-                        <Icon name="lShare" />
+                        <i class="mi mi-share" aria-hidden="true" />
                       </button>
                       {policy.quranText && (
                         <button type="button" class="ab-btn" data-tafsir={a.key} aria-expanded="false" title={t(locale, "quran.tafsir")} aria-label={t(locale, "quran.tafsir")}>
-                          <Icon name="lTafsir" />
+                          <i class="mi mi-tafsir" aria-hidden="true" />
                         </button>
                       )}
                       <details class="ab-more">
                         <summary class="ab-btn" title={t(locale, "quran.more")} aria-label={t(locale, "quran.more")}>
-                          <Icon name="dots" />
+                          <i class="mi mi-dots" aria-hidden="true" />
                         </summary>
-                        <div class="ab-menu" role="menu">
-                          {policy.quranText && <button type="button" role="menuitem" data-ayah-image>{t(locale, "quran.shareImage")}</button>}
-                          {policy.quranText && <a role="menuitem" href={`/${locale}/media?s=${a.surah}&a=${a.ayah}`}>{t(locale, "nav.media")}</a>}
-                          <button type="button" role="menuitem" data-copy-link={a.key} data-done={t(locale, "quran.linkCopied")}>{t(locale, "quran.copyLink")}</button>
-                          <a role="menuitem" href={`/${locale}/quran/page/${a.page}#v${a.surah}-${a.ayah}`}>{t(locale, "quran.openInMushaf")} ({formatNumber(locale, a.page)})</a>
-                          <a role="menuitem" href={`/${locale}/quran/juz/${a.juz}`}>{t(locale, "quran.juz")} {formatNumber(locale, a.juz)}</a>
-                        </div>
+                        <div class="ab-menu" role="menu" />
                       </details>
                     </div>
                   </div>
@@ -139,9 +132,32 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
       );
     })
   }
+  {/* The «⋯» menu of every ayah, filled in only when opened (scripts/ayah-menu.ts). */}
+  <template id="ab-menu-tpl">
+    {policy.quranText && (
+      <button type="button" role="menuitem" data-ayah-image>
+        {t(locale, "quran.shareImage")}
+      </button>
+    )}
+    {policy.quranText && (
+      <a role="menuitem" href={`/${locale}/media?s=__S__&a=__A__`}>
+        {t(locale, "nav.media")}
+      </a>
+    )}
+    <button type="button" role="menuitem" data-copy-link="__KEY__" data-done={t(locale, "quran.linkCopied")}>
+      {t(locale, "quran.copyLink")}
+    </button>
+    <a role="menuitem" href={`/${locale}/quran/page/__PAGE__#v__S__-__A__`}>
+      {t(locale, "quran.openInMushaf")} (__PAGEN__)
+    </a>
+    <a role="menuitem" href={`/${locale}/quran/juz/__JUZ__`}>
+      {t(locale, "quran.juz")} __JUZN__
+    </a>
+  </template>
 </div>
 
 <script>
+  import "../scripts/ayah-menu";
   import "../scripts/follow-along";
   import "../scripts/tafsir";
   import "../scripts/ayah-extras";

@@ -2,13 +2,15 @@
  * More about an ayah, from Quran Foundation (through /qf/…):
  *  - «أسئلة وأجوبة»: published questions and answers (button only where there are any, with the count);
  *  - «أحاديث»: hadith that mention the ayah (button only where there are any, with the count);
- *  - «تدبّرات»: verified QuranReflect reflections in the page's language.
+ *  - «تدبّرات»: verified QuranReflect reflections in the page's language;
+ *  - «القراءات»: the differences between the ten readers in the ayah (Qira'at matrix), each
+ *    reading with the readers and transmitters who read it (button only where there are any).
  * Counts are read for the ayahs on the page, 30 at a time (the API's limit). Everything is shown as
  * plain text.
  */
 import { htmlToBlocks, qget, renderBlocks } from "../lib/qcom";
 
-type Kind = "qa" | "hadith" | "reflect";
+type Kind = "qa" | "hadith" | "reflect" | "qiraat";
 const ar = () => document.documentElement.lang === "ar";
 const lang = () => (ar() ? "ar" : "en");
 const n = (x: number) => x.toLocaleString(ar() ? "ar-EG" : "en");
@@ -16,6 +18,7 @@ const LABEL: Record<Kind, [string, string]> = {
   qa: ["أسئلة وأجوبة", "Q&A"],
   hadith: ["أحاديث", "Hadith"],
   reflect: ["تدبّرات", "Reflections"],
+  qiraat: ["القراءات", "Qira'at"],
 };
 
 /** API text → paragraphs: HTML is reduced to text; plain text is split on its line breaks. */
@@ -95,11 +98,14 @@ const reflectAvailable = () =>
 async function loadChunk(surah: number, ayahs: number[]) {
   const reflect = await reflectAvailable();
   const range = `from=${surah}:${ayahs[0]}&to=${surah}:${ayahs[ayahs.length - 1]}`;
-  const [qa, hadith] = await Promise.all([
+  const [qa, hadith, qiraat] = await Promise.all([
     qget<Record<string, { total: number }>>(`/answers/count_within_range?${range}&language=${lang()}`).catch(
       () => ({}) as Record<string, { total: number }>,
     ),
     qget<Record<string, number>>(`/hadith_references/count_within_range?${range}`).catch(
+      () => ({}) as Record<string, number>,
+    ),
+    qget<Record<string, number>>(`/qiraat/matrix/count_within_range?${range}`).catch(
       () => ({}) as Record<string, number>,
     ),
   ]);
@@ -107,6 +113,7 @@ async function loadChunk(surah: number, ayahs: number[]) {
     const key = `${surah}:${a}`;
     if ((qa[key]?.total ?? 0) > 0) addButton(key, "qa", qa[key]!.total);
     if ((hadith[key] ?? 0) > 0) addButton(key, "hadith", hadith[key]);
+    if ((qiraat[key] ?? 0) > 0) addButton(key, "qiraat", qiraat[key]);
     if (reflect) addButton(key, "reflect");
   }
 }
@@ -165,8 +172,96 @@ const note = (box: HTMLElement, ar_: string, en: string): void => {
   box.textContent = ar() ? ar_ : en;
 };
 
+type QName = { name?: string } | string | null | undefined;
+interface QReading {
+  text: string | null;
+  text_uthmani?: string | null;
+  translation?: string;
+  explanation?: { text?: string } | null;
+  explanations?: { text?: string }[];
+  matrix: { readers: number[]; transmitters: number[] };
+}
+interface QJuncture {
+  text?: string | null;
+  readings: QReading[];
+}
+interface QMatrix {
+  readers: { id: number; name: string; translated_name?: QName }[];
+  transmitters: { id: number; name: string; reader_id: number; translated_name?: QName }[];
+  junctures: QJuncture[];
+}
+const nameOf = (x: { name: string; translated_name?: QName }): string => {
+  const t = x.translated_name;
+  return (typeof t === "string" ? t : t?.name) || x.name;
+};
+
+/** The readings of one ayah: for each place that differs, who reads it how. */
+async function fillQiraat(key: string, box: HTMLElement): Promise<void> {
+  const r = await qget<QMatrix>(`/qiraat/matrix/by_verse/${key}?language=${lang()}&text_field=text_uthmani`);
+  if (!r.junctures?.length)
+    return void note(
+      box,
+      "لا يوجد اختلاف بين القراءات في هذه الآية.",
+      "No differences between the readings in this ayah.",
+    );
+  const readerName = new Map(r.readers.map((x) => [x.id, nameOf(x)]));
+  const transmitter = new Map(r.transmitters.map((x) => [x.id, x]));
+  box.replaceChildren();
+  for (const j of r.junctures) {
+    const item = document.createElement("div");
+    item.className = "qa qiraat-item";
+    if (j.text) {
+      const head = document.createElement("p");
+      head.className = "qiraat-word";
+      head.lang = "ar";
+      head.textContent = j.text;
+      item.append(head);
+    }
+    const list = document.createElement("ul");
+    list.className = "qiraat-readings";
+    for (const rd of j.readings) {
+      const li = document.createElement("li");
+      const word = document.createElement("span");
+      word.className = "qiraat-reading";
+      word.lang = "ar";
+      word.textContent = rd.text_uthmani || rd.text || "";
+      const who = document.createElement("span");
+      who.className = "qiraat-who";
+      // Whole readers first, then single transmitters of the other readers.
+      const whole = rd.matrix.readers.map((id) => readerName.get(id)).filter(Boolean);
+      const single = rd.matrix.transmitters
+        .map((id) => transmitter.get(id))
+        .filter((t) => t && !rd.matrix.readers.includes(t.reader_id))
+        .map((t) => nameOf(t!));
+      who.textContent = [...whole, ...single].join(ar() ? "، " : ", ");
+      li.append(word, who);
+      const notes = (rd.explanations?.length ? rd.explanations : rd.explanation ? [rd.explanation] : [])
+        .map((e) => e.text?.trim())
+        .filter(Boolean);
+      if (!notes.length && !ar() && rd.translation) notes.push(rd.translation);
+      for (const text of notes) {
+        const p = document.createElement("p");
+        p.className = "qiraat-note";
+        p.dir = "auto";
+        p.textContent = text!;
+        li.append(p);
+      }
+      list.append(li);
+    }
+    item.append(list);
+    box.append(item);
+  }
+  const src = document.createElement("p");
+  src.className = "qa-by";
+  src.textContent = ar()
+    ? "المصدر: Quran Foundation — القراءات العشر المتواترة"
+    : "Source: Quran Foundation — the ten readings";
+  box.append(src);
+}
+
 async function fill(kind: Kind, key: string, box: HTMLElement): Promise<void> {
   const [surah, ayah] = key.split(":");
+  if (kind === "qiraat") return fillQiraat(key, box);
   if (kind === "qa") {
     const r = await qget<{ questions: Question[] }>(
       `/answers/by_ayah/${key}?language=${lang()}&page=1&pageSize=10`,

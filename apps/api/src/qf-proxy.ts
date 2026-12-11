@@ -5,7 +5,10 @@
  * If the credentials are missing or Quran Foundation is unavailable, the same path is read from
  * the public Quran.com v4 API, so readers keep their tafsir and translations either way.
  *
- * Only read endpoints the site uses are allowed (see ALLOWED).
+ * Only read endpoints the site uses are allowed (see ALLOWED). Two more services, granted to the
+ * site's account on 2026-12-11, use their own tokens so that a problem with one never affects
+ * the others: Search (GET /qf/search?query=…, scope "search") and Qira'at (GET /qf/qiraat/…, scope
+ * "qiraat.read"); these have no public fallback.
  */
 export interface QfEnv {
   QF_CLIENT_ID?: string;
@@ -15,6 +18,7 @@ export interface QfEnv {
 const AUTH = "https://oauth2.quran.foundation/oauth2/token";
 const API = "https://apis.quran.foundation/content/api/v4";
 const PUBLIC_API = "https://api.quran.com/api/v4";
+const SEARCH_API = "https://apis.quran.foundation/search";
 /** The read scopes a new server app holds by default (Quran Foundation docs, Dec 2026). */
 const SCOPES = [
   "content.quran.read",
@@ -38,34 +42,69 @@ const ALLOWED = [
   /^answers\/(by_ayah\/\d{1,3}:\d{1,3}|count_within_range)$/,
   /^hadith_references\/(by_ayah\/\d{1,3}:\d{1,3}\/hadiths|count_within_range)$/,
   /^quran-reflect\/v1\/posts\/feed$/,
+  /^qiraat\/matrix\/(by_verse\/\d{1,3}:\d{1,3}|count_within_range)$/,
+  /^search$/,
 ];
+
+type Service = "content" | "search" | "qiraat";
+/** The scopes asked for each service, in order (the first one the account accepts is kept). */
+const SERVICE_SCOPES: Record<Service, string[]> = {
+  content: [SCOPES],
+  search: ["search"],
+  qiraat: ["qiraat.read", "qiraat"],
+};
+const serviceOf = (path: string): Service =>
+  path === "search" ? "search" : path.startsWith("qiraat/") ? "qiraat" : "content";
 
 export const isQfRoute = (path: string) => path.startsWith("/qf/");
 
-let cached: { token: string; until: number } | null = null;
+const tokens = new Map<Service, { token: string; until: number }>();
 
-async function token(env: QfEnv): Promise<string | null> {
+async function token(env: QfEnv, service: Service = "content"): Promise<string | null> {
   if (!env.QF_CLIENT_ID || !env.QF_CLIENT_SECRET) return null;
-  if (cached && cached.until > Date.now()) return cached.token;
-  const res = await fetch(AUTH, {
-    method: "POST",
-    headers: {
-      authorization: `Basic ${btoa(`${env.QF_CLIENT_ID}:${env.QF_CLIENT_SECRET}`)}`,
-      "content-type": "application/x-www-form-urlencoded",
-    },
-    body: new URLSearchParams({ grant_type: "client_credentials", scope: SCOPES }),
-  });
-  if (!res.ok) {
-    console.error(JSON.stringify({ level: "error", route: "qf", error: `token HTTP ${res.status}` }));
-    return null;
+  const saved = tokens.get(service);
+  if (saved && saved.until > Date.now()) return saved.token;
+  for (const scope of SERVICE_SCOPES[service]) {
+    const res = await fetch(AUTH, {
+      method: "POST",
+      headers: {
+        authorization: `Basic ${btoa(`${env.QF_CLIENT_ID}:${env.QF_CLIENT_SECRET}`)}`,
+        "content-type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({ grant_type: "client_credentials", scope }),
+    }).catch(() => null);
+    if (!res?.ok) {
+      console.error(
+        JSON.stringify({ level: "error", route: "qf", service, error: `token HTTP ${res?.status ?? 0}` }),
+      );
+      continue;
+    }
+    const body = (await res.json()) as { access_token: string; expires_in?: number };
+    const entry = {
+      token: body.access_token,
+      until: Date.now() + Math.max(60, (body.expires_in ?? 3600) - 120) * 1000,
+    };
+    tokens.set(service, entry);
+    return entry.token;
   }
-  const body = (await res.json()) as { access_token: string; expires_in?: number };
-  cached = {
-    token: body.access_token,
-    until: Date.now() + Math.max(60, (body.expires_in ?? 3600) - 120) * 1000,
-  };
-  return cached.token;
+  return null;
 }
+
+/** Search words: letters (any script), marks, digits and spaces, up to 100 characters. */
+const SEARCH_WORDS = /^[\p{L}\p{M}\p{N}\s'’-]{1,100}$/u;
+const SEARCH_PARAMS = new Set([
+  "mode",
+  "get_text",
+  "highlight",
+  "versesResultsNumber",
+  "navigationalResultsNumber",
+  "translation_ids",
+  "filter_translations",
+  "exact_matches_only",
+  "indexes",
+  "page",
+  "size",
+]);
 
 const json = (body: unknown, status: number) =>
   new Response(JSON.stringify(body), {
@@ -78,13 +117,22 @@ export async function handleQf(request: Request, env: QfEnv, ctx: ExecutionConte
   const url = new URL(request.url);
   const path = url.pathname.slice("/qf/".length);
   if (!ALLOWED.some((r) => r.test(path))) return json({ error: "not found" }, 404);
-  // Keep only simple query parameters.
+  const service = serviceOf(path);
+  // Keep only simple query parameters (search words may be in any script).
   const query = new URLSearchParams();
   for (const [k, v] of url.searchParams) {
+    if (service === "search") {
+      if (k === "query") {
+        const words = v.normalize("NFC").replace(/\s+/g, " ").trim();
+        if (SEARCH_WORDS.test(words)) query.set("query", words);
+      } else if (SEARCH_PARAMS.has(k) && /^[\w,]{0,60}$/.test(v)) query.set(k, v);
+      continue;
+    }
     const key =
       /^[A-Za-z_]{1,30}$/.test(k) || /^filter\[[A-Za-z]{1,30}\](\[\d\]\[[A-Za-z]{1,20}\])?$/.test(k);
     if (key && /^[\w,.:-]{0,200}$/.test(v)) query.set(k, v);
   }
+  if (service === "search" && !query.get("query")) return json({ error: "query needed" }, 400);
   const qs = query.toString();
   const cacheKey = new Request(`https://kunuzalmihrab.com/qf/${path}${qs ? `?${qs}` : ""}`);
   const cache = (caches as unknown as { default: Cache }).default;
@@ -94,14 +142,24 @@ export async function handleQf(request: Request, env: QfEnv, ctx: ExecutionConte
   let upstream: Response | null = null;
   let source = "qf";
   let qfStatus = 0;
-  const access = await token(env);
+  const access = await token(env, service);
   if (access) {
-    upstream = await fetch(`${API}/${path}${qs ? `?${qs}` : ""}`, {
-      headers: { "x-auth-token": access, "x-client-id": env.QF_CLIENT_ID!, accept: "application/json" },
-    }).catch(() => null);
-    if (upstream?.status === 401) cached = null; // the next request asks for a new token
+    const target =
+      service === "search" ? `${SEARCH_API}/api/v1/search?${qs}` : `${API}/${path}${qs ? `?${qs}` : ""}`;
+    const headers = { "x-auth-token": access, "x-client-id": env.QF_CLIENT_ID!, accept: "application/json" };
+    upstream = await fetch(target, { headers }).catch(() => null);
+    // The search service is also served under /search/v1 (the path the official SDK uses).
+    if (service === "search" && upstream?.status === 404)
+      upstream = await fetch(`${SEARCH_API}/v1/search?${qs}`, { headers }).catch(() => null);
+    if (upstream?.status === 401) tokens.delete(service); // the next request asks for a new token
     qfStatus = upstream?.status ?? 0;
   }
+  // Search and Qira'at have no public copy: answer with what Quran Foundation said.
+  if (service !== "content" && (!upstream || !upstream.ok))
+    return json(
+      { error: qfStatus === 404 ? "not found" : "unavailable", qf: qfStatus },
+      qfStatus === 404 ? 404 : 502,
+    );
   if (!upstream || !upstream.ok) {
     source = "public";
     upstream = await fetch(`${PUBLIC_API}/${path}${qs ? `?${qs}` : ""}`, {

@@ -3,6 +3,7 @@
  * One Quran topic: its ayahs with text, tafsir (Arabic) or translation (English). See lib/topics.ts
  * (hand-picked, every language) and lib/topics-more.ts (built from the Quran text, Arabic only).
  */
+import { ayahWord } from "../../../lib/count";
 import { LOCALES, formatNumber } from "@mihrab/i18n";
 import AyahList from "../../../components/AyahList.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
@@ -56,12 +57,12 @@ const where = surahNames.slice(0, 6).join("، ");
 const description = !ar
   ? `${list.length} ayahs of the Quran about ${tp.en.toLowerCase()}, from Surahs ${surahNames.slice(0, 6).join(", ")}, each with its English meaning.`
   : tp.kind === "passage"
-    ? `${tp.ar} كما وردت في القرآن الكريم: ${n(list.length)} آية من سورة ${where}، مع التفسير الميسّر لكل آية والاستماع إليها.`
+    ? `${tp.ar} كما وردت في القرآن الكريم: ${n(list.length)} ${ayahWord(list.length)} من سورة ${where}، مع التفسير الميسّر لكل آية والاستماع إليها.`
     : tp.kind === "words"
       ? tp.total > list.length
-        ? `${n(list.length)} آية مختارة من ${n(tp.total)} آية ورد فيها ذكر ${tp.ar} في القرآن الكريم، من سور ${where}، مع التفسير الميسّر لكل آية.`
-        : `الآيات التي ورد فيها ذكر ${tp.ar} في القرآن الكريم (${n(list.length)} آية) من سور ${where}، مع التفسير الميسّر لكل آية.`
-      : `${n(list.length)} آية من القرآن الكريم عن ${tp.ar}، من سور ${where}، مع التفسير الميسّر لكل آية.`;
+        ? `${n(list.length)} ${ayahWord(list.length)} مختارة من ${n(tp.total)} ${ayahWord(tp.total)} ورد فيها ذكر ${tp.ar} في القرآن الكريم، من سور ${where}، مع التفسير الميسّر لكل آية.`
+        : `الآيات التي ورد فيها ذكر ${tp.ar} في القرآن الكريم (${n(list.length)} ${ayahWord(list.length)}) من سور ${where}، مع التفسير الميسّر لكل آية.`
+      : `${n(list.length)} ${ayahWord(list.length)} من القرآن الكريم عن ${tp.ar}، من سور ${where}، مع التفسير الميسّر لكل آية.`;
 // Related topics: the same group first (in this page's language), then the topics page.
 const shownHere = ALL.filter((x) => ar || x.kind === "list");
 const others = shownHere.filter((x) => x.slug !== tp.slug && x.cat === tp.cat).slice(0, 18);

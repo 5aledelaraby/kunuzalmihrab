@@ -433,9 +433,11 @@
 }
 .np-name {
   font-family: "SurahNames";
-  font-size: clamp(3rem, 16vw, 4.4rem);
+  font-size: clamp(3rem, 15vw, 4.6rem);
   line-height: 1.1;
   direction: ltr;
+  unicode-bidi: isolate;
+  max-inline-size: 100%;
   color: var(--color-quran-text, var(--color-text));
 }
 .np-title {

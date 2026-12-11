@@ -3,6 +3,7 @@
  * Index of the surahs (فهرس السور): number, name, Makki or Madani, number of ayahs, order of
  * revelation and pages in the Mushaf; sortable and filterable. Facts from data/quran/surahs.json.
  */
+import { ayahWord } from "../../../lib/count";
 import { formatNumber, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Base from "../../../layouts/Base.astro";
@@ -20,7 +21,7 @@ const makki = surahs.filter((s) => s.revelationPlace === "makkah").length;
 const total = surahs.reduce((x, s) => x + s.versesCount, 0);
 const title = ar ? "فهرس سور القرآن الكريم وعدد آياتها" : "Index of the surahs of the Quran";
 const description = ar
-  ? `فهرس سور القرآن الكريم الـ${n(114)}: اسم كل سورة وعدد آياتها، ومكية أم مدنية (${n(makki)} مكية و${n(114 - makki)} مدنية)، وترتيب نزولها، وجزؤها وصفحاتها في المصحف — ${n(total)} آية.`
+  ? `فهرس سور القرآن الكريم الـ${n(114)}: اسم كل سورة وعدد آياتها، ومكية أم مدنية (${n(makki)} مكية و${n(114 - makki)} مدنية)، وترتيب نزولها، وجزؤها وصفحاتها في المصحف — ${n(total)} ${ayahWord(total)}.`
   : `All 114 surahs of the Quran: number of ayahs, Makki or Madani (${makki} Makki, ${114 - makki} Madani), order of revelation, juz and pages in the Mushaf — ${total} ayahs in all.`;
 const L = ar
   ? { no: "الرقم", name: "السورة", place: "النزول", ayahs: "الآيات", order: "ترتيب النزول", juz: "الجزء", pages: "الصفحات", makkah: "مكية", madinah: "مدنية", all: "الكل", sort: "ترتيب حسب" }

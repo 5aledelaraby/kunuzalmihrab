@@ -6,6 +6,7 @@
  * the Quran reports from the people of the Fire, so the page says so rather than calling all of
  * them supplications.
  */
+import { ayahWord } from "../../lib/count";
 import AyahList from "../../components/AyahList.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
@@ -20,7 +21,7 @@ const NOT_A_CALL = new Set(["25:21"]);
 const list = ayahs.filter((a) => VOCATIVE.test(a.textUthmani) && !NOT_A_CALL.has(a.key));
 const title = ar ? "«ربّنا» في القرآن الكريم" : "“Our Lord” in the Quran";
 const intro = ar
-  ? `كل المواضع التي نادى فيها المتكلمون ربهم بقولهم «رَبَّنَا» — ${list.length.toLocaleString("ar-EG")} آية، منها أدعية الأنبياء والمؤمنين، ومنها ما حكاه القرآن عن غيرهم.`
+  ? `كل المواضع التي نادى فيها المتكلمون ربهم بقولهم «رَبَّنَا» — ${list.length.toLocaleString("ar-EG")} ${ayahWord(list.length)}، منها أدعية الأنبياء والمؤمنين، ومنها ما حكاه القرآن عن غيرهم.`
   : `Every place where people call on their Lord with “Rabbana” (our Lord) — ${list.length} ayahs: supplications of prophets and believers, and calls the Quran reports from others.`;
 ---
 

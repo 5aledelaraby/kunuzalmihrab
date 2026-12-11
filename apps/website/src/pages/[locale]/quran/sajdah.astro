@@ -1,5 +1,6 @@
 ---
 /** The ayahs of prostration (sajdah) in the Mushaf, as marked in the Quran data (ayah.sajdah). */
+import { ayahWord } from "../../../lib/count";
 import { formatNumber, t } from "@mihrab/i18n";
 import AyahList from "../../../components/AyahList.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
@@ -15,9 +16,9 @@ const ar = locale === "ar";
 const list = ayahs.filter((a) => a.sajdah !== null);
 const n = (v: number) => formatNumber(locale, v);
 const names = [...new Set(list.map((a) => surahName(surahOf(a.surah), locale)))];
-const title = ar ? `آيات السجدة في القرآن الكريم (${n(list.length)} آية)` : `The ${list.length} ayahs of prostration (sajdah) in the Quran`;
+const title = ar ? `آيات السجدة في القرآن الكريم (${n(list.length)} ${ayahWord(list.length)})` : `The ${list.length} ayahs of prostration (sajdah) in the Quran`;
 const description = ar
-  ? `آيات السجدة في المصحف الشريف، ${n(list.length)} آية في سور ${names.join("، ")}، كما هي معلّمة في مصحف المدينة، مع التفسير الميسّر والاستماع لكل آية.`
+  ? `آيات السجدة في المصحف الشريف، ${n(list.length)} ${ayahWord(list.length)} في سور ${names.join("، ")}، كما هي معلّمة في مصحف المدينة، مع التفسير الميسّر والاستماع لكل آية.`
   : `The ${list.length} ayahs of prostration marked in the Madinah Mushaf, in Surahs ${names.join(", ")}, each with its meaning and recitation.`;
 ---
 

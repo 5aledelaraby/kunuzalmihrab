@@ -927,7 +927,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
               </button>
             </div>
             <div className="np-name" aria-hidden="true">
-              {String(track.surah).padStart(3, "0")}
+              {`${String(track.surah).padStart(3, "0")} surah`}
             </div>
             <p className="np-title">{track.title}</p>
             <p className="np-reciter">

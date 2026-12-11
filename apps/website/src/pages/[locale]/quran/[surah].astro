@@ -1,4 +1,5 @@
 ---
+import { ayahCount, ayahWord } from "../../../lib/count";
 import { LOCALES, formatNumber, t } from "@mihrab/i18n";
 import { surahJsonLd } from "@mihrab/seo";
 import AyahList from "../../../components/AyahList.astro";
@@ -32,7 +33,7 @@ const title =
       : `${t(locale, "quran.surah")} ${name}`;
 const description =
   locale === "ar"
-    ? `اقرأ سورة ${s.nameArabic} مكتوبة كاملة برسم المصحف (${num(s.versesCount)} آية، ${place}، الصفحات ${num(s.pages[0])}–${num(s.pages[1])})، مع التفسير الميسّر وتفاسير ابن كثير والسعدي والطبري، واستمع إليها بأصوات أشهر القرّاء مع تتبّع الآيات.`
+    ? `اقرأ سورة ${s.nameArabic} مكتوبة كاملة برسم المصحف (${num(s.versesCount)} ${ayahWord(s.versesCount)}، ${place}، الصفحات ${num(s.pages[0])}–${num(s.pages[1])})، مع التفسير الميسّر وتفاسير ابن كثير والسعدي والطبري، واستمع إليها بأصوات أشهر القرّاء مع تتبّع الآيات.`
     : `Read Surah ${s.nameSimple} (${s.nameArabic}) in full in the Mushaf script — ${place}, ${s.versesCount} verses, pages ${s.pages[0]}–${s.pages[1]} — with translation and tafsir, and listen to famous reciters with ayah-by-ayah follow-along.`;
 const path = `/quran/${n}`;
 const firstAyah = ayahs[0];
@@ -56,14 +57,14 @@ const next = n < 114 ? surahOf(n + 1) : null;
 >
   {policy.quranText && <ReaderBar locale={locale} surah={n} page={s.pages[0]} juz={juz} hizb={firstAyah?.hizb ?? 1} />}
   <div class="reading">
-    <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: title, href: `/${locale}${path}` }]} />
+    <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: locale === "ar" ? `سورة ${s.nameArabic}` : `${t(locale, "quran.surah")} ${name}`, href: `/${locale}${path}` }]} />
     <section class="surah-intro">
       <div class="intro-head">
+        <span class="surah-callig" aria-hidden="true">{`${String(n).padStart(3, "0")} surah`}</span>
         <div class="intro-titles">
           <h1>{num(n)}. {locale === "ar" ? `سورة ${s.nameArabic}` : `${t(locale, "quran.surah")} ${name}`}</h1>
-          <p class="intro-sub">{locale === "ar" ? `${place} · ${num(s.versesCount)} ${t(locale, "quran.ayahs")}` : s.nameComplex}</p>
+          <p class="intro-sub">{locale === "ar" ? `${place} · ${ayahCount(locale, s.versesCount)}` : `${s.nameComplex} · ${place} · ${ayahCount(locale, s.versesCount)}`}</p>
         </div>
-        <span class="surah-callig" aria-hidden="true">{String(n).padStart(3, "0")}</span>
       </div>
       <p class="intro-desc">{intro}</p>
       <ReaderToolbar locale={locale} playSurah={n} ayahCount={s.versesCount} />

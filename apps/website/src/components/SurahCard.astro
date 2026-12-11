@@ -4,6 +4,7 @@
  * calligraphic surah-name font (the plain name stays for search and screen readers), and its ayah
  * count. Used on the homepage and the Quran index.
  */
+import { ayahCount } from "../lib/count";
 import { formatNumber, t, type Locale } from "@mihrab/i18n";
 import type { Surah } from "@mihrab/quran";
 import { surahName } from "../lib/names";
@@ -21,7 +22,7 @@ const num = (v: number) => formatNumber(locale, v);
   <span class="names">
     <span class="ar-name" lang="ar">{surahName(s, locale)}</span>
     <span class="meta">
-      {s.revelationPlace === "makkah" ? t(locale, "quran.makkah") : t(locale, "quran.madinah")} · {num(s.versesCount)} {t(locale, "quran.ayahs")}
+      {s.revelationPlace === "makkah" ? t(locale, "quran.makkah") : t(locale, "quran.madinah")} · {ayahCount(locale, s.versesCount)}
       <span class="rev-only"> · {t(locale, "quran.mushafPosition")} {num(s.number)}</span>
     </span>
   </span>
