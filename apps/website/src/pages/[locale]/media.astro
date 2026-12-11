@@ -1,0 +1,433 @@
+---
+/**
+ * Ayah video and image maker (like quran.com's "Generate media"): choose ayahs, a reciter, a
+ * moving background drawn by the site itself, text colours and sizes, and the shape of the frame;
+ * the video is recorded in the visitor's browser while the recitation plays, so nothing is uploaded.
+ */
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Base from "../../layouts/Base.astro";
+import { surahs } from "../../lib/data";
+import { surahName } from "../../lib/names";
+import { assertLocale, localePaths } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const L = (a: string, e: string) => (ar ? a : e);
+
+const T = {
+  title: L("صانع فيديو وصور الآيات", "Ayah video & image maker"),
+  intro: L(
+    "اختر الآيات والقارئ والخلفية، ثم نزّل فيديو بالتلاوة أو صورة لمشاركتها. الفيديو يُصنع على جهازك أنت، ولا يُرفع إلى أي مكان.",
+    "Choose ayahs, a reciter and a background, then download a video with the recitation or an image to share. The video is made on your own device and never uploaded.",
+  ),
+  tabAyahs: L("الآيات والقارئ", "Ayahs & reciter"),
+  tabBg: L("الخلفية", "Background"),
+  tabText: L("النص", "Text"),
+  tabStyle: L("الشكل", "Style"),
+  surah: L("السورة", "Surah"),
+  from: L("من الآية", "From ayah"),
+  to: L("إلى الآية", "To ayah"),
+  max: L("حتى ٢٠ آية في الفيديو الواحد", "Up to 20 ayahs per video"),
+  reciter: L("القارئ", "Reciter"),
+  orientation: L("الاتجاه", "Orientation"),
+  portrait: L("طولي (ستوري)", "Portrait (story)"),
+  square: L("مربع", "Square"),
+  landscape: L("عرضي", "Landscape"),
+  quranSize: L("حجم خط القرآن", "Quran text size"),
+  transSize: L("حجم خط الترجمة", "Translation size"),
+  translation: L("الترجمة تحت الآية", "Translation under the ayah"),
+  none: L("بدون", "None"),
+  textColor: L("لون النص", "Text colour"),
+  boxOpacity: L("خلفية النص وشفافيتها", "Text background opacity"),
+  border: L("الإطار", "Border"),
+  showRef: L("اسم السورة ورقم الآية", "Surah name and ayah number"),
+  highlight: L("تلوين الكلمة أثناء التلاوة", "Highlight the word being recited"),
+  preview: L("معاينة بالصوت", "Preview with sound"),
+  stop: L("إيقاف", "Stop"),
+  video: L("تنزيل فيديو", "Download video"),
+  image: L("تنزيل صورة", "Download image"),
+  reset: L("إعادة الضبط", "Reset"),
+  recording: L("جارٍ تسجيل الفيديو… اترك الصفحة مفتوحة حتى ينتهي.", "Recording the video… keep this page open until it ends."),
+  ready: L("الفيديو جاهز", "Your video is ready"),
+  save: L("حفظ الفيديو", "Save video"),
+  share: L("مشاركة", "Share"),
+  loading: L("جارٍ تجهيز الآيات…", "Preparing the ayahs…"),
+  failed: L("تعذّر التجهيز، حاول مرة أخرى.", "Could not prepare it, please try again."),
+  noVideo: L("متصفحك لا يدعم صنع الفيديو، يمكنك تنزيل صورة.", "Your browser cannot make videos here; you can download an image."),
+  on: L("نعم", "On"),
+  off: L("لا", "Off"),
+};
+const BGS: [string, string][] = [
+  ["night", L("ليل ونجوم", "Starry night")],
+  ["sunset", L("غروب", "Sunset")],
+  ["emerald", L("زمرّدي", "Emerald")],
+  ["dawn", L("فجر وسحاب", "Dawn clouds")],
+  ["sea", L("بحر", "Sea")],
+  ["aurora", L("شفق", "Aurora")],
+  ["sand", L("رملي هادئ", "Soft sand")],
+  ["black", L("أسود", "Black")],
+];
+const COLORS: [string, string][] = [
+  ["#FFFFFF", L("أبيض", "White")],
+  ["#F6ECD5", L("كريمي", "Cream")],
+  ["#E6C77D", L("ذهبي", "Gold")],
+  ["#1A1612", L("داكن", "Dark")],
+];
+const surahList = surahs.map((s) => ({ n: s.number, name: surahName(s, locale), count: s.versesCount, ar: s.nameArabic }));
+const data = { locale, t: T, surahs: surahList };
+---
+
+<Base locale={locale} title={T.title} description={T.intro} path="/media">
+  <div class="container studio">
+    <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/media` }]} />
+    <h1>{T.title}</h1>
+    <p class="lead">{T.intro}</p>
+
+    <div class="st-layout">
+      <div class="st-stage">
+        <canvas class="st-canvas" data-canvas width="720" height="1280" aria-label={T.title}></canvas>
+        <p class="st-status" data-status role="status"></p>
+        <div class="st-actions">
+          <button type="button" class="btn" data-preview>▶ {T.preview}</button>
+          <button type="button" class="btn btn-primary" data-video>{T.video}</button>
+          <button type="button" class="btn" data-image>{T.image}</button>
+        </div>
+        <div class="st-result" data-result hidden>
+          <strong>{T.ready}</strong>
+          <video controls playsinline data-out></video>
+          <div class="st-actions">
+            <a class="btn btn-primary" data-save>{T.save}</a>
+            <button type="button" class="btn" data-share>{T.share}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="st-panel card">
+        <div class="st-tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-tab="ayahs">{T.tabAyahs}</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="bg">{T.tabBg}</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="text">{T.tabText}</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="style">{T.tabStyle}</button>
+        </div>
+
+        <section data-pane="ayahs">
+          <label class="st-field">
+            <span>{T.surah}</span>
+            <select data-surah>
+              {surahList.map((s) => <option value={s.n}>{s.n}. {s.name}</option>)}
+            </select>
+          </label>
+          <div class="st-two">
+            <label class="st-field"><span>{T.from}</span><select data-from></select></label>
+            <label class="st-field"><span>{T.to}</span><select data-to></select></label>
+          </div>
+          <p class="muted small">{T.max}</p>
+          <label class="st-field"><span>{T.reciter}</span><select data-reciter></select></label>
+          <div class="st-field">
+            <span>{T.orientation}</span>
+            <div class="st-chips" data-group="orient">
+              <button type="button" class="st-chip" data-v="portrait" aria-pressed="true">{T.portrait}</button>
+              <button type="button" class="st-chip" data-v="square" aria-pressed="false">{T.square}</button>
+              <button type="button" class="st-chip" data-v="landscape" aria-pressed="false">{T.landscape}</button>
+            </div>
+          </div>
+        </section>
+
+        <section data-pane="bg" hidden>
+          <div class="st-bgs" data-group="bg">
+            {
+              BGS.map(([v, label], i) => (
+                <button type="button" class="st-bg" data-v={v} aria-pressed={i === 0 ? "true" : "false"}>
+                  <span class={`sw sw-${v}`} />
+                  <span>{label}</span>
+                </button>
+              ))
+            }
+          </div>
+        </section>
+
+        <section data-pane="text" hidden>
+          <div class="st-field">
+            <span>{T.quranSize}</span>
+            <div class="st-step"><button type="button" data-step="quran:-1">−</button><output data-out-quran>5</output><button type="button" data-step="quran:1">+</button></div>
+          </div>
+          <label class="st-field">
+            <span>{T.translation}</span>
+            <select data-translation>
+              <option value="0">{T.none}</option>
+            </select>
+          </label>
+          <div class="st-field">
+            <span>{T.transSize}</span>
+            <div class="st-step"><button type="button" data-step="trans:-1">−</button><output data-out-trans>3</output><button type="button" data-step="trans:1">+</button></div>
+          </div>
+          <div class="st-field">
+            <span>{T.showRef}</span>
+            <div class="st-chips" data-group="ref">
+              <button type="button" class="st-chip" data-v="1" aria-pressed="true">{T.on}</button>
+              <button type="button" class="st-chip" data-v="0" aria-pressed="false">{T.off}</button>
+            </div>
+          </div>
+          <div class="st-field">
+            <span>{T.highlight}</span>
+            <div class="st-chips" data-group="hl">
+              <button type="button" class="st-chip" data-v="1" aria-pressed="true">{T.on}</button>
+              <button type="button" class="st-chip" data-v="0" aria-pressed="false">{T.off}</button>
+            </div>
+          </div>
+        </section>
+
+        <section data-pane="style" hidden>
+          <div class="st-field">
+            <span>{T.textColor}</span>
+            <div class="st-chips" data-group="color">
+              {
+                COLORS.map(([v, label], i) => (
+                  <button type="button" class="st-chip" data-v={v} aria-pressed={i === 0 ? "true" : "false"}>
+                    <span class="dot" style={`background:${v}`} />
+                    {label}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+          <div class="st-field">
+            <span>{T.boxOpacity}</span>
+            <div class="st-step"><button type="button" data-step="box:-10">−</button><output data-out-box>40%</output><button type="button" data-step="box:10">+</button></div>
+          </div>
+          <div class="st-field">
+            <span>{T.border}</span>
+            <div class="st-step"><button type="button" data-step="border:-4">−</button><output data-out-border>0</output><button type="button" data-step="border:4">+</button></div>
+          </div>
+          <button type="button" class="btn" data-reset>{T.reset}</button>
+        </section>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script is:inline type="application/json" id="studio-data" set:html={JSON.stringify(data)} />
+
+<script>
+  import "../../scripts/media-studio";
+</script>
+
+<style>
+  .studio h1 {
+    margin-block-end: var(--space-1);
+  }
+  .st-layout {
+    display: grid;
+    gap: var(--space-5);
+    margin-block: var(--space-4) var(--space-7);
+  }
+  @media (min-width: 56rem) {
+    .st-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      align-items: start;
+    }
+    .st-stage {
+      position: sticky;
+      inset-block-start: 5rem;
+    }
+  }
+  .st-stage,
+  .st-panel,
+  .st-field,
+  .st-two > * {
+    min-inline-size: 0;
+  }
+  .st-field select {
+    inline-size: 100%;
+  }
+  .st-canvas {
+    display: block;
+    margin-inline: auto;
+    max-inline-size: 100%;
+    max-block-size: 62vh;
+    inline-size: auto;
+    block-size: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+    background: #0b1a2a;
+  }
+  .st-status {
+    min-block-size: 1.4em;
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .st-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: center;
+  }
+  .st-result {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: center;
+    margin-block-start: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  .st-result video {
+    max-inline-size: 100%;
+    max-block-size: 50vh;
+    border-radius: var(--radius-md);
+  }
+  .st-panel {
+    padding: var(--space-4);
+  }
+  .st-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.25rem;
+    padding: 0.25rem;
+    margin-block-end: var(--space-4);
+    border-radius: 999px;
+    background: var(--color-surface);
+  }
+  .st-tabs button {
+    padding: 0.55rem 0.3rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .st-tabs button[aria-selected="true"] {
+    background: var(--color-bg);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+  }
+  .st-panel section {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .st-field {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .st-field > span {
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+  .st-field select {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+  }
+  .st-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+  }
+  .st-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .st-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+  .st-chip[aria-pressed="true"],
+  .st-bg[aria-pressed="true"] {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-primary);
+    font-weight: 700;
+  }
+  .dot {
+    inline-size: 1rem;
+    block-size: 1rem;
+    border-radius: 50%;
+    border: 1px solid rgb(0 0 0 / 0.2);
+  }
+  .st-step {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .st-step button {
+    inline-size: 2.4rem;
+    block-size: 2.4rem;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .st-step output {
+    min-inline-size: 3rem;
+    text-align: center;
+    font-weight: 700;
+  }
+  .st-bgs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-2);
+  }
+  .st-bg {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.3rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-xs, 0.75rem);
+    cursor: pointer;
+  }
+  .sw {
+    display: block;
+    aspect-ratio: 3 / 4;
+    border-radius: calc(var(--radius-md) - 2px);
+  }
+  .sw-night {
+    background: radial-gradient(circle at 70% 25%, #f6ecd5 0 4%, transparent 5%), linear-gradient(#0b1430, #1c2f5e);
+  }
+  .sw-sunset {
+    background: radial-gradient(circle at 50% 70%, #ffd27a 0 12%, transparent 13%), linear-gradient(#3b1d4a, #c2536b 55%, #f4a259);
+  }
+  .sw-emerald {
+    background: linear-gradient(#0f3d30, #0a291f);
+    box-shadow: inset 0 0 0 3px rgb(230 199 125 / 0.6);
+  }
+  .sw-dawn {
+    background: linear-gradient(#9fb8de, #f3c6cf 70%, #fbe6d4);
+  }
+  .sw-sea {
+    background: linear-gradient(#7ec8e3 0 45%, #1d5c8a 46%, #0b2f4f);
+  }
+  .sw-aurora {
+    background: linear-gradient(160deg, #04101a 20%, #0d6b5c 45%, #4bd3a4 55%, #13213a 75%);
+  }
+  .sw-sand {
+    background: linear-gradient(#f6ecd5, #e8d6b0);
+  }
+  .sw-black {
+    background: #000;
+  }
+  .small {
+    font-size: var(--text-sm);
+  }
+</style>

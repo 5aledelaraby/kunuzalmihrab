@@ -180,6 +180,7 @@ export const en: Record<MessageKey, string> = {
   "rb.searchNumber": "Type a number",
   "nav.radio": "Quran radio",
   "nav.khatma": "Khatma planner",
+  "nav.media": "Ayah video maker",
   "quran.shareImage": "Share as image",
   "quran.prevHizb": "Previous hizb",
   "quran.nextHizb": "Next hizb",

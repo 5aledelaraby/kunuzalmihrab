@@ -181,6 +181,7 @@ export const ar = {
   "rb.searchNumber": "اكتب الرقم",
   "nav.radio": "إذاعة القرآن",
   "nav.khatma": "ختمة القرآن",
+  "nav.media": "فيديو الآيات",
   "quran.shareImage": "صورة الآية للمشاركة",
   "quran.prevHizb": "الحزب السابق",
   "quran.nextHizb": "الحزب التالي",

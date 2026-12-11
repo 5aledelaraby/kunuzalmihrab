@@ -27,6 +27,7 @@ export const SITEMAPS = {
       "/qibla",
       "/radio",
       "/khatma",
+      "/media",
       "/explore",
       "/duas",
       "/games/complete-ayah",

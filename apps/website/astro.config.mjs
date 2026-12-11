@@ -21,8 +21,8 @@ function securityHeaders() {
           "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
           "style-src 'self' 'unsafe-inline'",
           "font-src 'self' https://verses.quran.foundation",
-          "img-src 'self' data:",
-          "media-src 'self' https://*.mp3quran.net https://audio.qurancdn.com https://download.quranicaudio.com",
+          "img-src 'self' data: blob:",
+          "media-src 'self' blob: https://*.mp3quran.net https://audio.qurancdn.com https://download.quranicaudio.com",
           // Prayer times (AlAdhan), tafsir (AlQuran Cloud) and hadith (HadeethEnc) are read in the browser.
           `connect-src 'self' ${api} https://api.aladhan.com https://api.alquran.cloud https://hadeethenc.com https://api.quran.com https://cloudflareinsights.com`,
           "object-src 'none'",

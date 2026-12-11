@@ -100,6 +100,7 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
                         </summary>
                         <div class="ab-menu" role="menu">
                           {policy.quranText && <button type="button" role="menuitem" data-ayah-image>{t(locale, "quran.shareImage")}</button>}
+                          {policy.quranText && <a role="menuitem" href={`/${locale}/media?s=${a.surah}&a=${a.ayah}`}>{t(locale, "nav.media")}</a>}
                           <button type="button" role="menuitem" data-copy-link={a.key} data-done={t(locale, "quran.linkCopied")}>{t(locale, "quran.copyLink")}</button>
                           <a role="menuitem" href={`/${locale}/quran/page/${a.page}#v${a.surah}-${a.ayah}`}>{t(locale, "quran.openInMushaf")} ({formatNumber(locale, a.page)})</a>
                           <a role="menuitem" href={`/${locale}/quran/juz/${a.juz}`}>{t(locale, "quran.juz")} {formatNumber(locale, a.juz)}</a>

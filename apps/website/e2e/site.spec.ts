@@ -326,3 +326,12 @@ test.describe("daily tools", () => {
     await ctx.close();
   });
 });
+
+test("ayah video maker opens with its canvas and controls", async ({ page }) => {
+  await page.goto("/ar/media");
+  await expect(page.locator("h1")).toContainText("فيديو");
+  await expect(page.locator("[data-canvas]")).toBeVisible();
+  await expect(page.locator("[data-surah] option")).toHaveCount(114);
+  await page.locator('[data-tab="bg"]').click();
+  await expect(page.locator('[data-group="bg"] [data-v]')).toHaveCount(8);
+});
