@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+// The pages' Content Security Policy forbids eval: parse without compiled validators, so zod never
+// probes `new Function` (the probe is caught, but browsers still report a CSP violation).
+z.config({ jitless: true });
+
 /**
  * Versioned API contracts (v1). Responses are validated against these schemas in
  * contract tests, and clients may parse with them. Breaking changes require /v2.
