@@ -108,6 +108,8 @@ const plain = (html: string) =>
   html
     .replace(/<sup[^>]*>[\s\S]*?<\/sup>/g, "")
     .replace(/<[^>]*>/g, "")
+    // Any bracket left from a broken tag goes too (the text is shown as text, never as HTML).
+    .replace(/[<>]/g, "")
     .replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_, e: string) => ENTITIES[e] ?? "");
 
 /** The text of a result with the matched words marked (<em> in the answer); no HTML is inserted. */

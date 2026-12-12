@@ -30,11 +30,23 @@ export interface SessionItem {
   problems: Problem[];
   /** A self-rating (0 again … 3 easy), used for the reviews instead of ok. */
   q?: 0 | 1 | 2 | 3;
+  /** What went wrong, in words (the exercises). */
+  note?: string;
 }
 
 /** Pauses the site's own player (it keeps playing across pages), so two sounds never overlap. */
 export const quietSite = () =>
   window.dispatchEvent(new CustomEvent("kunuz:control", { detail: { action: "pause" } }));
+
+/**
+ * An Arabic count with its noun in the right form: one, two, three to ten, eleven and more
+ * (e.g. «آية واحدة», «آيتان», «٣ آيات», «١٢ آية»).
+ */
+export function arCount(n: number, num: (x: number) => string, forms: [string, string, string, string]) {
+  if (n === 1) return forms[0];
+  if (n === 2) return forms[1];
+  return `${num(n)} ${n >= 3 && n <= 10 ? forms[2] : forms[3]}`;
+}
 
 /** Sessions the reader marked themselves (no listening): left out of the accuracy figures. */
 export const selfRated = (m: string) => m === "self" || m === "reveal";

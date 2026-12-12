@@ -166,15 +166,18 @@ function splitWords(html: string): string[] {
   return out;
 }
 
+/** A chunk's text without its tags (and without any bracket of a broken tag). */
+const textOf = (html: string) => html.replace(/<[^>]*>/g, "").replace(/[<>]/g, "");
+
 /** The ayah's words with their tajweed colours and rules; null when the words cannot be matched. */
 export function tajweedWords(html: string, wordCount: number): TajweedWord[] | null {
-  const chunks = splitWords(html).filter((c) => c.replace(/<[^>]*>/g, "").replace(/[ۖ-ۭ\s]/g, ""));
+  const chunks = splitWords(html).filter((c) => textOf(c).replace(/[ۖ-ۭ\s]/g, ""));
   if (chunks.length !== wordCount) return null;
   return chunks.map((c) => {
     const rules = [...new Set([...c.matchAll(/class=([a-z_]+)/g)].map((m) => ALIAS[m[1]!] ?? m[1]!))].filter(
       (r) => RULES[r],
     );
-    return { nodes: tajweedNodes(c), rules, text: c.replace(/<[^>]*>/g, "") };
+    return { nodes: tajweedNodes(c), rules, text: textOf(c) };
   });
 }
 

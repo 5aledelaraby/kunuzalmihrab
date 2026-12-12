@@ -341,6 +341,47 @@ test("topics page groups topics and a surah index sorts by ayah count", async ({
   await expect(page.locator("[data-fx] tbody tr").first()).toHaveAttribute("data-no", "2");
 });
 
+test("memorization: similar ayahs, exercises, a random place, and the memorization map", async ({ page }) => {
+  await page.goto("/ar/hifz");
+  await page.selectOption("[data-surah]", "2");
+  await page.selectOption("[data-from]", "47");
+  await page.selectOption("[data-to]", "52");
+  // Al-Baqarah 49 resembles Al-A'raf 141 and Ibrahim 6: the words that differ are coloured.
+  const li = page.locator('[data-learn-list] li[data-i="2"]');
+  await li.locator(".hz-sim-btn").click();
+  await expect(li.locator(".hz-sim-item").first()).toContainText("الأعراف");
+  await expect(li.locator(".hz-diff").first()).toBeVisible();
+
+  await page.click('[data-tab="test"]');
+  await page.click("[data-group=tmode] [data-v=quiz]");
+  await page.click("[data-start-test]");
+  await expect(page.locator("[data-quiz-options] button").first()).toBeVisible();
+  for (let i = 0; i < 12; i++) {
+    if (await page.locator("[data-result]").isVisible()) break;
+    const opts = page.locator("[data-quiz-options] button");
+    if ((await page.locator("[data-quiz-kind]").textContent())?.includes("رتّب")) {
+      const n = await opts.count();
+      for (let k = 0; k < n; k++) await opts.nth(k).click();
+      await page.click("[data-quiz-check]");
+    } else await opts.first().click();
+    await expect(page.locator("[data-quiz-feedback]")).toContainText(/أحسنت|الصحيحة/);
+    await page.click("[data-quiz-next]");
+  }
+  await expect(page.locator("[data-result-score]")).toContainText("من ١٠");
+
+  // Three ayahs from a random place, in the way chosen (exercises here).
+  await page.click("[data-random-test]");
+  await expect(page.locator("[data-quiz-progress]")).toContainText("سؤال ١ من");
+
+  await page.click('[data-tab="progress"]');
+  await expect(page.locator("[data-hifz-map] button")).toHaveCount(114);
+  await expect(page.locator('[data-heatmap] .hz-heat-cell:not([data-l="0"])')).toHaveCount(1);
+  // A surah on the map opens it to memorize.
+  await page.locator("[data-hifz-map] button").nth(17).click();
+  await expect(page.locator("[data-surah]")).toHaveValue("18");
+  await expect(page.locator('[data-pane="learn"]')).toBeVisible();
+});
+
 test("memorization: tap to reveal, rate each ayah, and see progress and the daily plan", async ({ page }) => {
   await page.goto("/ar/hifz");
   // The guide opens by itself on the first visit only.

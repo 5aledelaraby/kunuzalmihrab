@@ -255,7 +255,8 @@ async function init(D: Data) {
         words: v.words.map((w) => ({ text: w.code_v2, font: `qcf-p${w.page_number}`, pos: w.position })),
         translation: (tmap.get(v.verse_key) ?? "")
           .replace(/<sup[^>]*>.*?<\/sup>/g, "")
-          .replace(/<[^>]+>/g, ""),
+          .replace(/<[^>]+>/g, "")
+          .replace(/[<>]/g, ""),
       }));
       timing = tm.filter((x) => x.ayah >= from && x.ayah <= to);
       status.textContent = "";

@@ -56,13 +56,15 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
           ],
         },
         {
-          h: "٢. سمّع: أربع طرق لاختبار حفظك",
+          h: "٢. سمّع: خمس طرق لاختبار حفظك",
           ul: [
             "التسميع المباشر بالصوت: اقرأ المقطع كله من حفظك، فتظهر الكلمات وأنت تقرأ: الصحيح بالأخضر، والخطأ بالأحمر، والناقص بالبرتقالي.",
             "اكشف بالضغط: النص مخفي كله أو بعضه، تضغط الكلمة لتكشفها، ثم تقيّم حفظك لكل آية.",
             "آية آية بالصوت: تسمّع آية، فترى كل كلمة صحيحة أو ناقصة، مع أحكام التجويد في الآية ونطق الشيخ لكل كلمة.",
             "بالكتابة: تكتب الآية من حفظك ثم تتحقق منها.",
+            "تمارين: أكمل الآية، والآية التالية، والكلمة الناقصة، ورتّب الكلمات، وفي أي سورة، والإجابات الخاطئة من الآيات المتشابهة.",
           ],
+          p: ["وزر «من موضع عشوائي» يختار لك ثلاث آيات مما حفظت لتكمل منها، كما يسألك الشيخ من أي موضع."],
         },
         {
           h: "٣. راجع: كل آية في موعدها",
@@ -74,6 +76,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
           h: "٤. تقدّمي: أخطاؤك وجلساتك وأوسمتك",
           ul: [
             "أرقام سريعة: الآيات المحفوظة، ونسبة الصحة، وعدد الجلسات ودقائقها، وأطول مواظبة.",
+            "خريطة حفظك: كل سور القرآن، وكل سورة ممتلئة بقدر ما حفظت منها، وأيام نشاطك في آخر ١٨ أسبوعًا.",
             "خريطة أخطائك: أكثر الآيات والكلمات التي تخطئ فيها، مع صوتك عند كل خطأ.",
             "سجل الجلسات وتسجيلاتها، وتسجيل تسميع خارج الموقع (في الحلقة أو المسجد).",
             "أوسمة تشجّعك على المواظبة.",
@@ -88,6 +91,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
         {
           h: "مزايا أخرى",
           ul: [
+            "الآيات المتشابهة: بجانب كل آية لها شبيه زر يعرض الآيات التي تشبهها، والكلمات المختلفة ملوّنة.",
             "اعرف الآية بصوتك: اقرأ آية أو جزءًا منها فيدلّك الموقع على موضعها، ثم احفظ من هناك.",
             "شكل مصحف المدينة: الكلمات بخط المصحف وعلى سطوره، أو نص عادي إن فضّلت.",
             "ملفات لأكثر من شخص على الجهاز نفسه، كأفراد الأسرة، لكلٍّ تقدّمه.",
@@ -136,13 +140,15 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
           ],
         },
         {
-          h: "2. Recite: four ways to test yourself",
+          h: "2. Recite: five ways to test yourself",
           ul: [
             "Live recitation: recite the whole passage from memory; words appear as you go, right in green, wrong in red, skipped in orange.",
             "Tap to reveal: all or some of the text hidden; tap a word to reveal it, then rate each ayah.",
             "Ayah by ayah aloud: each word marked right or missing, with the ayah's tajweed rules and the reciter's pronunciation of each word.",
             "By typing: type the ayah from memory and check it.",
+            "Exercises: finish the ayah, the next ayah, the missing word, word order, and which surah, with wrong answers from similar ayahs.",
           ],
+          p: ["«From a random place» picks three ayahs you know for you to go on from, as a teacher would."],
         },
         {
           h: "3. Review: each ayah on its day",
@@ -154,6 +160,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
           h: "4. Progress: mistakes, sessions and badges",
           ul: [
             "Key figures: ayahs memorized, accuracy, sessions and minutes, best streak.",
+            "Your memorization map: every surah, each filled as far as you know it, and your active days over 18 weeks.",
             "Your mistakes: the ayahs and words you miss most, with your voice at each mistake.",
             "Your sessions and their recordings, and recitations done elsewhere (a class or mosque).",
             "Badges that encourage you to keep going.",
@@ -168,6 +175,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
         {
           h: "More",
           ul: [
+            "Similar ayahs: next to each ayah that has a look-alike, a button shows them with the differing words coloured.",
             "Identify an ayah by voice: recite it and the page finds where it is.",
             "The look of the Madani Mushaf: the words in the mushaf's script and on its lines, or plain text.",
             "Profiles for more than one person on the same device, each with their own progress.",
@@ -581,6 +589,99 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
     },
   },
   {
+    slug: "similar-ayahs",
+    open: { mode: "quiz", tab: "test" },
+    date: "2026-12-12",
+    ar: {
+      title: "الآيات المتشابهة في الحفظ: اعرفها وتدرّب على التمييز بينها",
+      description:
+        "اعرف الآيات المتشابهة لفظًا مع الكلمات التي تختلف فيها ملوّنة، وتدرّب عليها بتمارين: أكمل الآية، والكلمة الناقصة، وفي أي سورة.",
+      lead: "من أكثر ما يُتعب الحافظ آيات تتشابه ألفاظها في مواضع مختلفة، فينتقل من آية إلى شبيهتها دون أن يشعر. صفحة الحفظ تريك هذه الآيات وتدرّبك على التفريق بينها.",
+      blocks: [
+        {
+          h: "كيف تعرف الآيات المتشابهة؟",
+          ol: [
+            "اختر المقطع في تبويب «احفظ».",
+            "بجانب كل آية لها شبيه يظهر زر «≈ آيات متشابهة».",
+            "اضغطه لترى الآيات التي تشبهها، والكلمات التي تختلف فيها ملوّنة، مع رابط لكل آية.",
+          ],
+          p: [
+            "التشابه هنا محسوب من نص الآيات نفسه: آيتان تشتركان في عبارات من ثلاث كلمات أو أكثر، أو آيتان قصيرتان شبه متطابقتين. وهو للمساعدة في الحفظ، وليس تصنيفًا علميًا للمتشابه اللفظي.",
+          ],
+        },
+        {
+          h: "تمارين على المتشابهات",
+          p: [
+            "في «سمّع» اختر «تمارين»، فتأتيك أسئلة من المقطع، والإجابات الخاطئة فيها مأخوذة من الآيات المتشابهة، فتتدرّب على المواضع التي تخطئ فيها فعلًا:",
+          ],
+          ul: [
+            "أكمل الآية: بداية الآية، واختر تكملتها.",
+            "الآية التالية: اختر الآية التي بعدها.",
+            "الكلمة الناقصة: آية فيها كلمة محذوفة، واختر الكلمة.",
+            "رتّب الكلمات: كلمات من الآية مخلوطة، فرتّبها.",
+            "في أي سورة؟: آية لها شبيه في سورة أخرى، فاختر سورتها.",
+          ],
+        },
+        {
+          h: "بعد كل إجابة",
+          p: [
+            "تُعلَّم الإجابة الصحيحة بالأخضر، وتظهر الآية كاملة مع موضعها لتثبت في ذهنك. وفي النهاية ترى نتيجتك وما أخطأت فيه، ويمكنك إعادة تمارين الآيات التي أخطأت فيها. التمارين للتدريب فقط، فلا تغيّر مواعيد مراجعتك.",
+          ],
+        },
+        { p: [NOTE_AR] },
+      ],
+      cta: "ابدأ تمارين المقطع",
+      keywords: [
+        "الآيات المتشابهة",
+        "متشابهات الحفظ",
+        "المتشابه اللفظي في القرآن",
+        "تمارين حفظ القرآن",
+        "أسئلة على حفظ القرآن",
+      ],
+    },
+    en: {
+      title: "Similar ayahs in memorization: find them and practise telling them apart",
+      description:
+        "See the ayahs that resemble each other with the differing words coloured, and practise them: finish the ayah, the missing word, and which surah.",
+      lead: "One of the hardest things for a memorizer is ayahs with nearly the same wording in different places: you slip from one into its look-alike without noticing. The memorization page shows these ayahs and trains you to tell them apart.",
+      blocks: [
+        {
+          h: "Finding similar ayahs",
+          ol: [
+            "Choose your passage in «Memorize».",
+            "Next to each ayah that has a look-alike, a «≈ similar» button appears.",
+            "Tap it to see the ayahs it resembles, with the differing words coloured and a link to each.",
+          ],
+          p: [
+            "Similarity is worked out from the text itself: two ayahs sharing phrases of three words or more, or two short ayahs that are nearly the same. It is a memorization aid, not a scholarly classification.",
+          ],
+        },
+        {
+          h: "Exercises on similar ayahs",
+          p: [
+            "In «Recite» choose «Exercises»: questions on the passage whose wrong answers come from similar ayahs, so you practise exactly where you slip:",
+          ],
+          ul: [
+            "Finish the ayah.",
+            "Which ayah comes next.",
+            "The missing word.",
+            "Put the words in order.",
+            "Which surah: an ayah with a twin elsewhere.",
+          ],
+        },
+        {
+          h: "After each answer",
+          p: [
+            "The right answer turns green and the whole ayah is shown with its place. At the end you see your result and your mistakes, and can redo the ayahs you missed. Exercises are practice only: they do not move your review dates.",
+          ],
+        },
+        { p: [NOTE_EN] },
+      ],
+      cta: "Start exercises on the passage",
+      keywords: ["similar ayahs Quran", "mutashabihat", "Quran memorization exercises", "Quran quiz"],
+    },
+  },
+  {
     slug: "review-and-plan",
     open: { tab: "plan" },
     date: "2026-12-12",
@@ -612,6 +713,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
           ul: [
             "الآيات المحفوظة، ونسبة الصحة في آخر أسبوع، والجلسات ودقائقها، وأطول مواظبة.",
             "منحنى دقتك في التسميع جلسة بعد جلسة.",
+            "خريطة لسور القرآن كلها تمتلئ كل سورة فيها بقدر حفظك، اضغط سورة لتبدأ حفظها، ومربعات لأيام نشاطك.",
             "أكثر الآيات والكلمات التي تخطئ فيها، مع زر للتدرّب عليها.",
             "سجل جلساتك مع تسجيلاتها.",
             "سجّل تسميعك خارج الموقع، في الحلقة أو المسجد، ليدخل في تقدّمك.",
@@ -666,6 +768,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
           ul: [
             "Ayahs memorized, last week's accuracy, sessions and minutes, best streak.",
             "Your accuracy session after session.",
+            "A map of all the surahs, each filled as far as you know it (tap one to memorize it), and a square for each active day.",
             "The ayahs and words you miss most, with a button to practise them.",
             "Your sessions with their recordings.",
             "Log recitations done elsewhere, in a class or mosque.",

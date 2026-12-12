@@ -6,7 +6,7 @@
 import { BADGES } from "./badges";
 import { clearAll, getBlob } from "./db";
 import { byKey, dayNumber, type LogEntry, type Mistake } from "./store";
-import { button, selfRated, type Ctx } from "./ui";
+import { arCount, button, selfRated, type Ctx } from "./ui";
 
 export function initProgress(c: Ctx) {
   const { ar, T, P } = c;
@@ -365,9 +365,96 @@ export function initProgress(c: Ctx) {
   for (const b of document.querySelectorAll<HTMLButtonElement>("[data-practice-weak],[data-practice-weak-2]"))
     b.onclick = practice;
 
+  /** Each surah as a square, filled as far as its ayahs are memorized; a tap opens it to memorize. */
+  function hifzMap() {
+    const box = c.$("[data-hifz-map]");
+    const known = new Map<number, number>();
+    for (const k of P.memorized()) {
+      const s = c.split(k)[0];
+      known.set(s, (known.get(s) ?? 0) + 1);
+    }
+    let total = 0;
+    let all = 0;
+    let whole = 0;
+    const cells: HTMLElement[] = [];
+    for (let s = 1; s <= 114; s++) {
+      const n = c.countOf(s);
+      const k = Math.min(n, known.get(s) ?? 0);
+      total += k;
+      all += n;
+      if (n && k === n) whole++;
+      const pct = n ? k / n : 0;
+      const cell = button(c.num(s), `hz-map-cell${k === n && n ? " is-full" : ""}`);
+      cell.style.setProperty("--fill", `${Math.round(pct * 100)}%`);
+      cell.title = ar ? `${c.surahName(s)}: ${c.num(k)} من ${c.num(n)}` : `${c.surahName(s)}: ${k} of ${n}`;
+      cell.setAttribute("aria-label", cell.title);
+      cell.onclick = () => {
+        document.querySelector<HTMLButtonElement>('[data-group="rkind"] [data-v="ayahs"]')?.click();
+        const sel = c.$<HTMLSelectElement>("[data-surah]");
+        sel.value = String(s);
+        sel.dispatchEvent(new Event("change"));
+        c.showTab("learn");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+      cells.push(cell);
+    }
+    box.replaceChildren(...cells);
+    const pct = all ? Math.round((total / all) * 1000) / 10 : 0;
+    c.$("[data-map-summary]").textContent = ar
+      ? `حفظت ${c.num(total)} آية من ${c.num(all)} (${c.num(pct)}٪) · ${c.num(whole)} سورة كاملة. اضغط سورة لتحفظها.`
+      : `${total} of ${all} ayahs memorized (${pct}%) · ${whole} whole surahs. Tap a surah to memorize it.`;
+  }
+
+  /** The last 18 weeks, a square a day, darker the more was recited. */
+  function heatmap() {
+    const box = c.$("[data-heatmap]");
+    const by = new Map<number, { n: number; secs: number }>();
+    for (const e of P.me.log ?? []) {
+      const x = by.get(e.d) ?? { n: 0, secs: 0 };
+      x.n++;
+      x.secs += e.secs ?? 0;
+      by.set(e.d, x);
+    }
+    for (const d of P.me.days ?? []) if (!by.has(d)) by.set(d, { n: 1, secs: 0 });
+    const today = dayNumber();
+    // Weeks start on Saturday; the last column ends today.
+    const weekday = (new Date().getDay() + 1) % 7;
+    const first = today - 17 * 7 - weekday;
+    const cells: HTMLElement[] = [];
+    let active = 0;
+    const fmt = new Intl.DateTimeFormat(ar ? "ar-EG" : "en", {
+      day: "numeric",
+      month: "long",
+      timeZone: "UTC",
+    });
+    for (let d = first; d <= today; d++) {
+      const x = by.get(d);
+      const score = x ? x.n + x.secs / 300 : 0;
+      const level = !x ? 0 : score < 1.5 ? 1 : score < 3 ? 2 : score < 6 ? 3 : 4;
+      if (x) active++;
+      const cell = c.el("span", "hz-heat-cell");
+      cell.dataset.l = String(level);
+      const date = fmt.format(new Date(d * 86400000));
+      cell.title = x
+        ? ar
+          ? `${date}: ${arCount(x.n, c.num, ["جلسة واحدة", "جلستان", "جلسات", "جلسة"])}${x.secs ? `، ${c.num(Math.round(x.secs / 60))} د` : ""}`
+          : `${date}: ${x.n} sessions${x.secs ? `, ${Math.round(x.secs / 60)} min` : ""}`
+        : date;
+      cells.push(cell);
+    }
+    box.replaceChildren(...cells);
+    c.$("[data-heat-summary]").textContent = ar
+      ? active
+        ? `نشطت ${arCount(active, c.num, ["يومًا واحدًا", "يومين", "أيام", "يومًا"])} في آخر ١٨ أسبوعًا.`
+        : "لا نشاط في آخر ١٨ أسبوعًا بعد."
+      : `Active on ${active} days in the last 18 weeks.`;
+  }
+
   function render() {
     P.reload();
     kpis();
+    hifzMap();
+    heatmap();
     chart();
     mistakes();
     sessions();

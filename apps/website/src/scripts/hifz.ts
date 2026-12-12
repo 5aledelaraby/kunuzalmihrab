@@ -15,7 +15,9 @@ import { playKept, prune, putBlob } from "./hifz/db";
 import { initIdentify } from "./hifz/identify-ui";
 import { initLive } from "./hifz/live-ui";
 import { mushafWords, useGlyph } from "./hifz/mushaf-layout";
+import { initQuiz } from "./hifz/quiz-ui";
 import { initReveal } from "./hifz/reveal-ui";
+import { differentWords, keyIndex, similarTo } from "./hifz/similar";
 import { speechSupported } from "./hifz/speech";
 import { initPlan } from "./hifz/plan-ui";
 import { initProgress } from "./hifz/progress-ui";
@@ -24,6 +26,7 @@ import { RULES, rulesOf, tajweedHtml, tajweedWords } from "./hifz/tajweed";
 import {
   button,
   el,
+  arCount,
   quietSite,
   selfRated,
   type Ctx,
@@ -218,6 +221,7 @@ function init(D: Data) {
   // The modules are made once the page's own parts are ready (see the end of init).
   let live: ReturnType<typeof initLive> | null = null;
   let reveal: ReturnType<typeof initReveal> | null = null;
+  let quiz: ReturnType<typeof initQuiz> | null = null;
   let progress: ReturnType<typeof initProgress> | null = null;
   let plan: ReturnType<typeof initPlan> | null = null;
 
@@ -555,6 +559,60 @@ function init(D: Data) {
     list.replaceChildren(...items);
     mark();
     void learnGlyphs(prepared);
+    void learnSimilar(prepared);
+  }
+  /** Ayahs that resemble each ayah of the list (المتشابهات), with the words that differ. */
+  const ki = keyIndex(D.surahs.map((x) => x.count));
+  async function learnSimilar(token: number) {
+    const sims = await Promise.all(learnKeys.map((k) => similarTo(k, ki).catch(() => [] as string[])));
+    if (token !== prepared) return;
+    list.querySelectorAll<HTMLElement>("li[data-i]").forEach((li) => {
+      const i = Number(li.dataset.i);
+      const sim = sims[i] ?? [];
+      if (!sim.length) return;
+      const panel = el("div", "hz-sim");
+      panel.hidden = true;
+      panel.addEventListener("click", (e) => e.stopPropagation());
+      const b = button(
+        ar
+          ? `≈ ${arCount(sim.length, num, ["آية متشابهة", "آيتان متشابهتان", "آيات متشابهة", "آية متشابهة"])}`
+          : `≈ ${sim.length} similar`,
+        "hz-sim-btn",
+      );
+      b.setAttribute("aria-expanded", "false");
+      b.onclick = async (e) => {
+        e.stopPropagation();
+        const open = panel.hidden;
+        panel.hidden = !open;
+        b.setAttribute("aria-expanded", String(open));
+        if (!open || panel.childElementCount) return;
+        const base = learnWords[i] ?? [];
+        for (const k of sim) {
+          const ws = await wordsOf(k);
+          const diff = differentWords(base, ws);
+          const [s, a] = split(k);
+          const item = el("div", "hz-sim-item");
+          const link = el("a", "", ar ? `سورة ${surahName(s)}، الآية ${num(a)}` : `${surahName(s)} ${a}`);
+          (link as HTMLAnchorElement).href = `/${D.locale}/quran/${s}/${a}`;
+          const text = el("p", "hz-sim-text");
+          text.lang = "ar";
+          text.dir = "rtl";
+          ws.forEach((w, j) => text.append(el("span", diff[j] ? "hz-diff" : "", w), " "));
+          item.append(link, text);
+          panel.append(item);
+        }
+        panel.prepend(
+          el(
+            "p",
+            "muted small",
+            ar
+              ? "الكلمات الملوّنة هي ما يختلف عن هذه الآية."
+              : "The coloured words are where it differs from this ayah.",
+          ),
+        );
+      };
+      li.append(" ", b, panel);
+    });
   }
   /** The look of the Madani Mushaf in the list: each word in its page's drawing. */
   async function learnGlyphs(token: number) {
@@ -747,6 +805,7 @@ function init(D: Data) {
   const modeHelp: Record<string, string> = {
     live: T.helpLive ?? "",
     reveal: T.helpReveal ?? "",
+    quiz: T.helpQuiz ?? "",
     voice: T.helpVoice ?? "",
     type: T.helpType ?? "",
   };
@@ -761,11 +820,23 @@ function init(D: Data) {
     show("[data-hpct-opts]", passage && chip("hpat") === "random");
     show("[data-reveal-opts]", m === "reveal");
     show("[data-live-opts]", m === "live");
-    show("[data-tajweed-opt]", !passage);
+    show("[data-tajweed-opt]", !passage && m !== "quiz");
+    show("[data-hint-opt]", m !== "quiz");
     const browser = chip("engine") === "browser";
     show("[data-engine-unsupported]", m === "live" && browser && !speechSupported());
   };
   for (const g of ["tmode", "hpat", "engine"]) onChip(g, showModeOptions);
+
+  // «From a random place»: three ayahs from somewhere already memorized (or in the passage), as a
+  // teacher asks a student to go on from wherever they say.
+  $<HTMLButtonElement>("[data-random-test]").onclick = () => {
+    const known = P.memorized();
+    const pool = known.length >= 3 ? known : currentKeys();
+    if (!pool.length) return;
+    const start = pool[Math.floor(Math.random() * pool.length)]!;
+    const [s, a] = split(start);
+    void startTest(keysBetween(s, a, s, Math.min(countOf(s), a + 2)));
+  };
 
   // The reciting options chosen last time are kept on this device.
   const OPTS_KEY = "kunuz-hifz-options";
@@ -839,6 +910,7 @@ function init(D: Data) {
     setChip("tmode", testMode);
     showModeOptions();
     reveal?.close();
+    quiz?.close();
     queue = keys;
     qi = 0;
     results = [];
@@ -853,6 +925,11 @@ function init(D: Data) {
     if (testMode === "reveal") {
       testBox.hidden = true;
       await reveal!.open(keys);
+      return;
+    }
+    if (testMode === "quiz") {
+      testBox.hidden = true;
+      await quiz!.open(keys);
       return;
     }
     testBox.hidden = false;
@@ -1283,7 +1360,8 @@ function init(D: Data) {
             row.append(button(`▶ ${T.sheikh}`, "btn hz-play-mini", () => void playWord(x.key, p.w)));
             li.append(row);
           }
-          if (!x.problems.length)
+          if (x.note) li.append(el("span", "muted small", ` — ${x.note}`));
+          else if (!x.problems.length)
             li.append(
               el(
                 "span",
@@ -1606,6 +1684,7 @@ function init(D: Data) {
   };
   live = initLive(ctx);
   reveal = initReveal(ctx);
+  quiz = initQuiz(ctx);
   ctx.canLive = live.supported;
   progress = initProgress(ctx);
   plan = initPlan(ctx, targetKeys);
