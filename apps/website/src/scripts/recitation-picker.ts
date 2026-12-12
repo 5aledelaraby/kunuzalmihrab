@@ -1,6 +1,6 @@
 /**
- * Reciter picker on surah pages. Lists the recitations that contain this surah, those with ayah
- * follow-along first; the choice is remembered (the player and the download buttons use it).
+ * Reciter picker on surah pages. Lists the recitations that contain this surah in one alphabetical
+ * list (Quran.com word-by-word recitations in their own group first); the choice is remembered (the player and the download buttons use it).
  * Changing it while something plays switches the voice and continues from the same ayah (the
  * player listens for RECITATION_EVENT); a choice made in the player updates this list too.
  */
@@ -8,16 +8,6 @@ import { loadCatalog, type CatalogRecitation } from "../lib/catalog";
 import { KEYS, read, write } from "../lib/storage";
 
 export const RECITATION_EVENT = "kunuz:recitation";
-let withTiming: Promise<Set<number>> | null = null;
-
-function timingIds(): Promise<Set<number>> {
-  withTiming ??= fetch("/audio-timing/reads.json")
-    .then((r) => (r.ok ? (r.json() as Promise<{ recitations: number[] }>) : { recitations: [] }))
-    .then((b) => new Set(b.recitations))
-    .catch(() => new Set<number>());
-  return withTiming;
-}
-
 function option(r: CatalogRecitation, ar: boolean, selected: number): HTMLOptionElement {
   const o = document.createElement("option");
   o.value = String(r.id);
@@ -42,7 +32,6 @@ async function init() {
     return;
   }
   const recs = catalog.recitations.filter((r) => r.surahs.includes(surah));
-  const timed = await timingIds();
   const chosen = read<number | null>(KEYS.recitation, null);
   const selected = recs.some((r) => r.id === chosen) ? (chosen as number) : fallback;
   const name = (r: CatalogRecitation) => (ar ? r.reciterAr : (r.reciterEn ?? r.reciterAr));
@@ -51,8 +40,7 @@ async function init() {
   const words = (r: CatalogRecitation) => r.id >= 900_000; // Quran.com, word by word
   for (const [label, items] of [
     [select.dataset.labelWords ?? "", sorted.filter(words)],
-    [select.dataset.labelFollow ?? "", sorted.filter((r) => timed.has(r.id) && !words(r))],
-    [select.dataset.labelOther ?? "", sorted.filter((r) => !timed.has(r.id))],
+    [select.dataset.labelAll ?? "", sorted.filter((r) => !words(r))],
   ] as const) {
     if (items.length === 0) continue;
     const group = document.createElement("optgroup");

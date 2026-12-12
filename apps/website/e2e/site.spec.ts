@@ -245,20 +245,19 @@ test.describe("follow along and offline audio", () => {
 });
 
 test.describe("reciter picker and listening from an ayah", () => {
-  test("lists recitations with follow-along first and remembers the choice", async ({ page }) => {
-    await page.route("**/audio-timing/reads.json", (r) => r.fulfill({ json: { recitations: [123] } }));
+  test("lists recitations in one alphabetical list and remembers the choice", async ({ page }) => {
     await page.goto("/ar/quran/36");
     const select = page.locator("[data-recitation-picker] select");
     await expect(select).toBeVisible();
-    // Quran.com recitations (word by word) first, then ayah follow-along, then the rest.
+    // Quran.com recitations (word by word) first, then every other reciter in one list.
     await expect(select.locator("optgroup").first()).toHaveAttribute(
       "label",
       "مع تتبّع كلمة بكلمة (Quran.com)",
     );
-    await expect(select.locator("optgroup").nth(1)).toHaveAttribute("label", "مع تتبّع الآيات");
-    await expect(select.locator("optgroup").nth(1).locator("option")).toHaveCount(1);
-    expect(await select.locator("option").count()).toBeGreaterThan(50);
-    const other = await select.locator("optgroup").nth(2).locator("option").first().getAttribute("value");
+    await expect(select.locator("optgroup").nth(1)).toHaveAttribute("label", "القرّاء");
+    await expect(select.locator("optgroup")).toHaveCount(2);
+    expect(await select.locator("optgroup").nth(1).locator("option").count()).toBeGreaterThan(50);
+    const other = await select.locator("optgroup").nth(1).locator("option").nth(3).getAttribute("value");
     await select.selectOption(other ?? "");
     await page.reload();
     await expect(page.locator("[data-recitation-picker] select")).toHaveValue(other ?? "");

@@ -77,7 +77,7 @@ const meanings =
     playSurah !== undefined && policy.reciters && (
       <label class="picker" hidden data-recitation-picker data-surah={playSurah} data-default-recitation={defaultRecitation.id}>
         <span class="visually-hidden">{t(locale, "audio.reciter")}</span>
-        <select class="input" data-label-words={t(locale, "audio.wordByWord")} data-label-follow={t(locale, "audio.followAlong")} data-label-other={t(locale, "audio.otherRecitations")} data-locale={locale}></select>
+        <select class="input" data-label-words={t(locale, "audio.wordByWord")} data-label-all={t(locale, "nav.reciters")} data-locale={locale}></select>
       </label>
     )
   }

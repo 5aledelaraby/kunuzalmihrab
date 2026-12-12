@@ -87,8 +87,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
   const [menu, setMenu] = useState<null | "main" | "reciters">(null);
   const [reciters, setReciters] = useState<{
     words: CatalogRecitation[];
-    follow: CatalogRecitation[];
-    other: CatalogRecitation[];
+    all: CatalogRecitation[];
   } | null>(null);
   const [duration, setDuration] = useState(0);
   // The options sheet; the phone Back button closes it.
@@ -428,13 +427,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
     const t = currentTrack(stateRef.current);
     if (!t) return;
     try {
-      const [catalog, timed] = await Promise.all([
-        loadCatalog(catalogUrl),
-        fetch("/audio-timing/reads.json")
-          .then((r) => (r.ok ? (r.json() as Promise<{ recitations: number[] }>) : { recitations: [] }))
-          .then((b) => new Set(b.recitations))
-          .catch(() => new Set<number>()),
-      ]);
+      const catalog = await loadCatalog(catalogUrl);
       const name = (r: CatalogRecitation) => (locale === "ar" ? r.reciterAr : (r.reciterEn ?? r.reciterAr));
       const list = catalog.recitations
         .filter((r) => r.surahs.includes(t.surah))
@@ -442,8 +435,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
       const words = (r: CatalogRecitation) => r.id >= 900_000;
       setReciters({
         words: list.filter(words),
-        follow: list.filter((r) => timed.has(r.id) && !words(r)),
-        other: list.filter((r) => !timed.has(r.id) && !words(r)),
+        all: list.filter((r) => !words(r)),
       });
     } catch {
       flash(L("player.error"));
@@ -1158,8 +1150,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
                   (
                     [
                       ["audio.wordByWord", reciters.words],
-                      ["audio.followAlong", reciters.follow],
-                      ["audio.otherRecitations", reciters.other],
+                      ["nav.reciters", reciters.all],
                     ] as const
                   ).map(([label, list]) =>
                     list.length === 0 ? null : (
