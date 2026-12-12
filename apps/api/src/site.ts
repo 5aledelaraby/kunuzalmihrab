@@ -39,7 +39,7 @@ const FULL_ONLY_PATH =
   /^\/([a-z]{2})\/(quran\/(?:page|juz|hizb)(?:\/.*)?|reciters\/.+|library|encyclopedia|sources)$/;
 /** /{lang}/{path} for the memorization articles and the guides, written in a few more languages. */
 const ARTICLE_PATH = /^\/([a-z]{2})\/(hifz\/.+|guides(?:\/.+)?)$/;
-const ARTICLE_LANGS = new Set(["ar", "en", "id", "ur", "tr", "fr", "bn", "ms", "es"]);
+const ARTICLE_LANGS = new Set(["ar", "en", "id", "ur", "tr", "fr", "bn", "ms", "es", "ru"]);
 
 /**
  * Edge cache for GET answers that are the same for everyone (API lists and search, follow-along

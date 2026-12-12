@@ -55,7 +55,7 @@ describe("pages made only in Arabic and English", () => {
       ctx,
     );
     expect(guide.headers.get("location")).toBe("https://kunuzalmihrab.com/en/guides/khatma-planner");
-    for (const lang of ["fr", "id", "ur", "tr", "bn", "ms", "es"]) {
+    for (const lang of ["fr", "id", "ur", "tr", "bn", "ms", "es", "ru"]) {
       const own = await site.fetch(new Request(`https://kunuzalmihrab.com/${lang}/hifz/guide`), env, ctx);
       expect(own.status).toBe(200);
     }
