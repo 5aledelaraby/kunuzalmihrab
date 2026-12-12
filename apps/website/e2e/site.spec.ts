@@ -321,7 +321,7 @@ test("ayah video maker opens with its canvas and controls", async ({ page }) => 
   await expect(page.locator("[data-canvas]")).toBeVisible();
   await expect(page.locator("[data-surah] option")).toHaveCount(114);
   await page.locator('[data-tab="bg"]').click();
-  await expect(page.locator('[data-group="bg"] [data-v]')).toHaveCount(8);
+  await expect(page.locator('[data-group="bg"] [data-v]')).toHaveCount(9);
 });
 
 test("games hub lists both games and which-surah asks a question", async ({ page }) => {
