@@ -33,6 +33,8 @@
       "/qf-audio/*",
       "/audio-timing/*",
       "/offline-audio/*",
+      // Recitations hosted on the site, served with byte ranges (src/hosted-audio.ts).
+      "/audio/*",
       "/t",
       "/recite",
       // Pages made only in Arabic and English: other languages are sent to the English page.
