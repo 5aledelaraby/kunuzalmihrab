@@ -1,1 +1,714 @@
-{ "ui": {}, "hifz": {}, "guides": {} }
+{
+  "ui": {
+    "Memorize the Quran": "Kur'an ezberle",
+    "Questions": "Sorular",
+    "More articles": "Diğer yazılar",
+    "More on memorizing and reciting": "Ezber ve dinletme üzerine diğer yazılar",
+    "Kunuz Al Mihrab guides: how to use the site": "Kunuz Al Mihrab rehberleri: site nasıl kullanılır",
+    "Simple guides to every part of Kunuz Al Mihrab: reading the Quran, memorizing and reciting, khatma, ayah videos, radio, adhkar and search.": "Kunuz Al Mihrab'ın her bölümü için sade rehberler: Kur'an okuma, ezber ve dinletme, hatim, ayet videoları, radyo, zikirler ve arama.",
+    "Memorizing and reciting": "Ezber ve dinletme",
+    "The site's sections": "Sitenin bölümleri",
+    "Guides": "Rehberler",
+    "Kunuz Al Mihrab guides": "Kunuz Al Mihrab rehberleri",
+    "More guides": "Diğer rehberler",
+    "Kunuz Al Mihrab": "Kunuz Al Mihrab"
+  },
+  "hifz": {
+    "guide": {
+      "title": "İnternetten ücretsiz Kur'an ezberleme ve dinletme: ezber sayfasının tüm özellikleri",
+      "description": "Kur'an'ı internetten ücretsiz ezberle: dinle ve tekrar et, sesli oku; yapay zekâ her kelimeyi doğru ya da yanlış işaretlesin, kendini sına ve zamanında tekrar et.",
+      "lead": "Kunuz Al Mihrab'ın ezber sayfası, Kur'an'ı kendi başına ezberleyen herkes için tek bir yer: dinleyip tekrar ederek ezberle, sonra sesli okuyarak ya da kelimeleri gizleyerek kendini sına, bildiklerini zamanında tekrar et, planını ve ilerlemeni takip et. Ücretsiz, hesap gerektirmez, telefonda ve bilgisayarda çalışır.",
+      "blocks": [
+        {
+          "h": "1. Ezberle: dinle ve tekrar et",
+          "ul": [
+            "Bir surenin ayetlerini ya da bütün bir mushaf sayfasını ve bir kâriyi seç.",
+            "Her ayeti 20 kereye kadar, bütün bölümü istediğin kadar ya da durmadan tekrarla.",
+            "«Bağlayarak»: 1. ayet, sonra 1–2, sonra 1–3… bölüm bütünleşene kadar.",
+            "Her ayetten sonra kâriyi tekrarlamak için ara, okuma hızı ve metnin görünür, ipuçlu ya da gizli olması."
+          ]
+        },
+        {
+          "h": "2. Dinlet: kendini sınamanın beş yolu",
+          "ul": [
+            "Canlı dinletme: bütün bölümü ezberden oku; kelimeler okudukça görünür, doğrular yeşil, yanlışlar kırmızı, atlananlar turuncu.",
+            "Dokunarak aç: metnin tamamı ya da bir kısmı gizli; açmak için kelimeye dokun, sonra her ayeti değerlendir.",
+            "Ayet ayet sesli: her kelime doğru ya da eksik olarak işaretlenir; ayetin tecvit kuralları ve kârinin her kelimeyi okuyuşu da yanında.",
+            "Yazarak: ayeti ezberden yaz ve kontrol et.",
+            "Alıştırmalar: ayeti tamamla, sonraki ayet, eksik kelime, kelime sırası ve hangi sure; yanlış şıklar benzer ayetlerden."
+          ],
+          "p": [
+            "«Rastgele bir yerden», bir hocanın yapacağı gibi, bildiğin ayetlerden üçünü seçer ve oradan devam etmeni ister."
+          ]
+        },
+        {
+          "h": "3. Tekrar: her ayet kendi gününde",
+          "p": [
+            "Dinlettiğin her ayet bir tekrar tarihi alır: ne kadar iyi bilirsen o kadar uzağa gider; bir hata onu ertesi güne getirir. Tekrar sekmesi bugün vakti gelenleri en zayıf ayetlerinle birlikte toplar."
+          ]
+        },
+        {
+          "h": "4. İlerleme: hatalar, oturumlar ve rozetler",
+          "ul": [
+            "Temel rakamlar: ezberlenen ayetler, doğruluk, oturum sayısı ve dakikalar, en uzun seri.",
+            "Ezber haritan: her sure, bildiğin kadarıyla dolu, ve 18 haftadaki aktif günlerin.",
+            "Hataların: en sık yanlış yaptığın ayetler ve kelimeler, her hatada kendi sesinle.",
+            "Oturumların ve kayıtları, başka yerde yapılan dinletmeler (ders ya da cami).",
+            "Devam etmen için seni teşvik eden rozetler."
+          ]
+        },
+        {
+          "h": "5. Planım: hedef ve günlük bölüm",
+          "p": [
+            "Bir cüz ya da sure, günde ayet veya sayfa olarak ne kadar, sıra (baştan, ya da çocukların Amme cüzünü öğrendiği gibi sondan) ve bir bitiş tarihi seç. Her günün bölümü görünür; takvimine günlük hatırlatıcı ekle ve ilerleme raporu yazdır."
+          ]
+        },
+        {
+          "h": "Dahası",
+          "ul": [
+            "Benzer ayetler: benzeri olan her ayetin yanında bir düğme, farklı kelimeleri renklendirerek onları gösterir.",
+            "Ayeti sesle bul: ayeti oku, sayfa yerini bulsun.",
+            "Medine Mushafı görünümü: kelimeler mushafın hattı ve satırlarıyla, ya da düz metin.",
+            "Aynı cihazda birden fazla kişi için profil, her birinin kendi ilerlemesi.",
+            "İlerleme cihazında saklanır; başka cihaza taşımak için yedek dosyası.",
+            "Sonucunu ve kaydını paylaş."
+          ]
+        },
+        {
+          "p": [
+            "Ezber sayfası kendi kendine çalışma yardımcısıdır; tecvidi kontrol etmede hocanın yerini tutmaz."
+          ]
+        }
+      ],
+      "faq": [
+        ["Ezber sayfası ücretsiz mi?", "Evet, tüm özellikler ücretsizdir ve hesap gerekmez."],
+        [
+          "Telefonda çalışır mı?",
+          "Evet, telefon ve bilgisayar tarayıcısında; sesli dinletme için mikrofon izni gerekir."
+        ],
+        [
+          "Tecvidi kontrol eder mi?",
+          "Hayır. Sesli dinletme söylediğin kelimeleri ayetlerle karşılaştırır; tecvit hakkında hüküm vermez."
+        ]
+      ],
+      "cta": "Ezber sayfasını aç",
+      "keywords": [
+        "online Kur'an ezberleme",
+        "hafızlık uygulaması",
+        "Kur'an ezber kontrolü",
+        "ezber dinletme",
+        "Kur'an ezber tekrarı",
+        "hafızlık programı"
+      ]
+    },
+    "recite-aloud": {
+      "title": "Kur'an'ı internetten sesli dinlet: ezberini kelime kelime kontrol et",
+      "description": "Kur'an'ı ezberden sesli oku; yapay zekâ okudukça her kelimeyi doğru, yanlış ya da atlanmış olarak işaretlesin ve her hatada sesini saklasın. Ücretsiz.",
+      "lead": "Canlı dinletme, bir bölümü ezberden okurken seni dinler: kelimeler tek tek görünür ve hata anında belli olur; her okuyuşunda seni takip eden biri varmış gibi.",
+      "blocks": [
+        {
+          "h": "Nasıl başlanır",
+          "ol": [
+            "Ezber sayfasını aç, bir sure ve ayetler (ya da bir mushaf sayfası) seç.",
+            "«Dinlet»i aç, «Canlı dinletme»yi seç, sonra «Dinletmeye başla».",
+            "Mikrofona bas, izin ver ve net oku.",
+            "Bitince sonucunu görmek için «Bitir»e bas."
+          ]
+        },
+        {
+          "h": "Renklerin anlamı",
+          "ul": [
+            "Yeşil: doğru okunan kelime.",
+            "Kırmızı: farklı söylenen kelime; ne duyulduğunu görmek için sonra ona dokun.",
+            "Turuncu: atlanan kelime.",
+            "Mor: unuttuğunda «Göz at» ile açılan kelime."
+          ]
+        },
+        {
+          "h": "Sana uygun seçenekler",
+          "ul": [
+            "Ne gizlensin: her kelime, rastgele bir kısım kelime, ilk harf hariç hepsi ya da bakarak okumak için hiçbiri.",
+            "«Düzeltene kadar ilk hatada dur».",
+            "«Göz at» sonraki kelimeyi gösterir; gerektiğinde «Duraklat».",
+            "Yapay zekâ ile (daha doğru) ya da tarayıcı ile (daha hızlı) ses tanıma.",
+            "Medine Mushafı görünümü ya da düz metin; istersen ayet numaraları gizli."
+          ]
+        },
+        {
+          "h": "Sonrasında",
+          "p": [
+            "Doğru ayetleri ve kelimeleri, her hatayı sesinden bir parçayla ve bütün oturumun kaydını görürsün. Yanlış ayetleri hemen yeniden dinlet, sonucunu ve kaydını paylaş. Hataların «İlerleme»de saklanır; en sık yanlış yaptığın kelimeleri görürsün."
+          ]
+        },
+        {
+          "h": "Ayet ayet, tecvitle",
+          "p": [
+            "Yavaş ilerlemek için «Sesim»i seç: her seferinde bir ayet dinlet, her kelimenin doğru ya da eksik olduğunu gör, kaydını kâriyle karşılaştır ve ayetin tecvit kurallarını aç; kârinin okuyuşunu duymak için herhangi bir kelimeye dokun."
+          ]
+        },
+        {
+          "h": "Daha iyi bir sonuç için",
+          "ul": [
+            "Sessiz bir yerde, mikrofona yakın oku.",
+            "Net oku; ayetler arasında durmak sorun değil.",
+            "Cihazdaki diğer sesleri kapat."
+          ]
+        },
+        {
+          "p": [
+            "Ezber sayfası kendi kendine çalışma yardımcısıdır; tecvidi kontrol etmede hocanın yerini tutmaz."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Sesli dinletme tecvidi kontrol eder mi?",
+          "Hayır. Söylediğin kelimeleri ayetlerin kelimeleriyle karşılaştırır; med, gunne ya da mahreç hakkında hüküm vermez."
+        ],
+        ["Hesap gerekir mi?", "Hayır, sayfayı aç ve başla."],
+        ["iPhone ve Android'de çalışır mı?", "Evet, mikrofona izin verdikten sonra tarayıcıda."]
+      ],
+      "cta": "Sesli dinletmeye başla",
+      "keywords": [
+        "Kur'an ezber kontrolü",
+        "online ezber dinletme",
+        "sesli Kur'an okuma kontrolü",
+        "yapay zekâ ile Kur'an",
+        "ezber testi"
+      ]
+    },
+    "hide-and-reveal": {
+      "title": "Kelimeleri ve ayetleri gizleyerek Kur'an ezberini sına: dokunarak aç ve değerlendir",
+      "description": "Kur'an ezberini ayetleri, rastgele kelimeleri ya da ilk harf hariç hepsini gizleyerek sına; dokunarak aç ve tekrarını planlamak için her ayeti değerlendir.",
+      "lead": "«Dokunarak aç» metnin tamamını ya da bir kısmını gizler: ezberden oku, unuttuğun kelimeye dokunup aç, sonra her ayeti ne kadar bildiğini değerlendir. Mikrofon gerekmez, her yerde çalışır.",
+      "blocks": [
+        {
+          "h": "Ne gizlenir",
+          "ul": [
+            "Her kelime: tam sınav.",
+            "Rastgele kelimeler: kelimelerin %10, 20, 30, 50 ya da 70'i; her «Yeniden gizle»de farklı.",
+            "İlk harf hariç hepsi: hafif bir ipucu.",
+            "Hiçbiri: bakarak okumak ve tekrar etmek için."
+          ]
+        },
+        {
+          "h": "Gizli kelimeler nasıl görünür",
+          "ul": [
+            "Boş ya da harfleri olmadan kelimenin şeklini gösteren «hafif gölge».",
+            "Bir dokunuş bir kelimeyi, iki hızlı dokunuş bütün ayeti açar; dokunuş ayeti açacak şekilde de ayarlanabilir.",
+            "Hepsini açmak için ayet numarasına dokun.",
+            "Ayet numaralarını gizle ya da her ayetin ilk kelimesini göster."
+          ]
+        },
+        {
+          "h": "Her ayeti değerlendir",
+          "p": [
+            "Bir ayet açılınca sayfa onu ne kadar bildiğini sorar; verdiğin not bir sonraki tekrarı belirler:"
+          ],
+          "ul": [
+            "Unuttum: yarın tekrar.",
+            "Zor: her zamankinden erken tekrar.",
+            "İyi: bir adım ileri.",
+            "Kolay: iki adım ileri."
+          ]
+        },
+        {
+          "h": "Adım adım",
+          "p": [
+            "Hafif gölge altında birkaç kelime gizleyerek başla, daha fazlasını gizle, sonra bütün kelimeleri. Emin olunca sesli canlı dinletmeye geç."
+          ]
+        },
+        {
+          "h": "Medine Mushafı görünümünde",
+          "p": [
+            "Bölüm Medine Mushafı'nın hattı, satırları ve sayfalarıyla görünür; böylece her ayeti mushafında gördüğün yerde ezberlersin. Düz metin de seçilebilir."
+          ]
+        },
+        {
+          "p": [
+            "Ezber sayfası kendi kendine çalışma yardımcısıdır; tecvidi kontrol etmede hocanın yerini tutmaz."
+          ]
+        }
+      ],
+      "cta": "Şimdi kendini sına",
+      "keywords": ["Kur'an ezber testi", "ayet gizleyerek ezber", "ezber quiz", "Kur'an tekrarı"]
+    },
+    "listen-and-repeat": {
+      "title": "Dinleyerek, tekrar ederek ve bağlayarak Kur'an nasıl ezberlenir",
+      "description": "Sevdiğin kâriyi dinleyerek, her ayeti tekrar ederek, ayetleri birikimli olarak bağlayarak ve kâriden sonra tekrar etme süresiyle Kur'an ezberle.",
+      "lead": "«Ezberle» sekmesi ayetleri seçtiğin kârinin sesiyle, ayarladığın şekilde, akılda kalana kadar tekrarlar; sonra tek dokunuşla seni dinletmeye götürür.",
+      "blocks": [
+        {
+          "h": "Adımlar",
+          "ol": [
+            "Bir surenin ayetlerini ya da bir mushaf sayfasını ve bir kâriyi seç.",
+            "Tekrar şeklini seç: ayet ayet ya da bağlayarak.",
+            "Her ayetin ve bütün bölümün kaç kez tekrarlanacağını ayarla.",
+            "Her ayetten sonra tekrar için ara seç: ayet kadar ya da iki katı.",
+            "Oynat ve kâriden sonra tekrar et.",
+            "Ezberleyince «Bu bölümü şimdi dinlet»e bas."
+          ]
+        },
+        {
+          "h": "Bağlayarak",
+          "p": [
+            "1. ayet, sonra 1 ve 2 birlikte, sonra ilk üç ayet… böylece her ayet tek başına kalmaz, bölüm bütünleşir."
+          ]
+        },
+        {
+          "h": "Ezberlerken metin",
+          "ul": [
+            "Görünür: kâriyle birlikte oku.",
+            "Yalnızca ilk kelime: hatırlamak için ipucu.",
+            "Gizli: hafızana güven.",
+            "Kelime zamanlaması olan kâriler için okunan kelime yanar."
+          ]
+        },
+        {
+          "h": "Küçük kolaylıklar",
+          "ul": [
+            "Hız: biraz daha yavaş ya da hızlı.",
+            "Başlamak için herhangi bir ayete dokun.",
+            "Bilgisayarda: Boşluk tuşu oynatır ve durdurur, ok tuşları ayetler arasında gezinir.",
+            "Dinlerken ekran açık kalır."
+          ]
+        },
+        {
+          "p": [
+            "Ezber sayfası kendi kendine çalışma yardımcısıdır; tecvidi kontrol etmede hocanın yerini tutmaz."
+          ]
+        }
+      ],
+      "cta": "Ezberlemeye başla",
+      "keywords": [
+        "Kur'an nasıl ezberlenir",
+        "tekrar ederek ezber",
+        "Amme cüzü ezberleme",
+        "dinleyerek Kur'an ezberleme"
+      ]
+    },
+    "similar-ayahs": {
+      "title": "Ezberde benzer ayetler (müteşâbihât): onları bul ve ayırt etmeyi çalış",
+      "description": "Birbirine benzeyen ayetleri farklı kelimeleri renklendirilmiş olarak gör ve çalış: ayeti tamamla, eksik kelime ve hangi sure.",
+      "lead": "Hafızlar için en zor şeylerden biri, farklı yerlerde neredeyse aynı lafızla gelen ayetlerdir: farkında olmadan birinden benzerine geçersin. Ezber sayfası bu ayetleri gösterir ve onları ayırt etmeyi öğretir.",
+      "blocks": [
+        {
+          "h": "Benzer ayetleri bulmak",
+          "ol": [
+            "«Ezberle»de bölümünü seç.",
+            "Benzeri olan her ayetin yanında «≈ benzer» düğmesi görünür.",
+            "Benzediği ayetleri, farklı kelimeler renkli ve her birine bağlantıyla görmek için ona dokun."
+          ],
+          "p": [
+            "Benzerlik metnin kendisinden hesaplanır: üç ya da daha fazla kelimelik ifadeyi paylaşan iki ayet, ya da neredeyse aynı olan iki kısa ayet. Bu bir ezber yardımcısıdır, ilmî bir sınıflandırma değildir."
+          ]
+        },
+        {
+          "h": "Benzer ayetlerle alıştırmalar",
+          "p": [
+            "«Dinlet»te «Alıştırmalar»ı seç: yanlış şıkları benzer ayetlerden gelen sorularla tam da karıştırdığın yerde çalışırsın:"
+          ],
+          "ul": [
+            "Ayeti tamamla.",
+            "Sonraki ayet hangisi.",
+            "Eksik kelime.",
+            "Kelimeleri sırala.",
+            "Hangi sure: başka yerde ikizi olan bir ayet."
+          ]
+        },
+        {
+          "h": "Her cevaptan sonra",
+          "p": [
+            "Doğru cevap yeşile döner ve ayetin tamamı yeriyle birlikte gösterilir. Sonunda sonucunu ve hatalarını görür, yanlış yaptığın ayetleri yeniden çalışabilirsin. Alıştırmalar yalnızca pratik içindir: tekrar tarihlerini değiştirmez."
+          ]
+        },
+        {
+          "p": [
+            "Ezber sayfası kendi kendine çalışma yardımcısıdır; tecvidi kontrol etmede hocanın yerini tutmaz."
+          ]
+        }
+      ],
+      "cta": "Bölümle alıştırmalara başla",
+      "keywords": [
+        "müteşabih ayetler",
+        "Kur'an'da benzer ayetler",
+        "hafızlık alıştırmaları",
+        "Kur'an bilgi yarışması"
+      ]
+    },
+    "daily-routine": {
+      "title": "Kur'an'ı kendi başına ezberlemek: 20 dakikalık basit bir günlük düzen",
+      "description": "Kur'an'ı kendi başına ezberlemek için günlük düzen: vakti gelenleri tekrar et, bugünün bölümünü dinleyip tekrar ederek öğren, sonra sesli dinlet.",
+      "lead": "Ezberi en iyi koruyan şey her gün biraz çalışmaktır. İşte ezber sayfasını adım adım kullanan önerilen bir düzen; süreleri kendine göre ayarla.",
+      "blocks": [
+        {
+          "h": "Bir kez, başlamadan önce",
+          "ol": [
+            "«Planım»ı aç ve bir hedef belirle: bir cüz ya da sure ve küçük bir günlük miktar.",
+            "Telefonunun takvimine günlük hatırlatıcıyı ekle."
+          ]
+        },
+        {
+          "h": "Her gün",
+          "ol": [
+            "Önce tekrar (5 dakika): «Tekrar»ı aç ve «Bugünkü tekrarı başlat»a bas.",
+            "Yeni bölüm (10 dakika): «Planım»da «Bugünkü bölümü başlat»a bas, dinle ve tekrar et, «bağlayarak»ı dene.",
+            "Dinlet (5 dakika): «Dinlet»e bas ve ezberden sesli oku; sesli okuyamadığın yerde «Dokunarak aç»ı kullan.",
+            "Yanlış yaptığın ayetler varsa sonuçta «Yanlış yaptıklarımı çalış»a bas."
+          ]
+        },
+        {
+          "h": "Haftada bir",
+          "ul": [
+            "«Rastgele bir yerden»i dene.",
+            "«İlerleme»yi aç ve «En zayıf ayetleri dinlet»e bas.",
+            "Benzer ayetlerle «Alıştırmalar» yap."
+          ]
+        },
+        {
+          "p": [
+            "Ezber sayfası kendi kendine çalışma yardımcısıdır; tecvidi kontrol etmede hocanın yerini tutmaz."
+          ]
+        }
+      ],
+      "cta": "Bugünkü düzene başla",
+      "keywords": ["günlük hafızlık programı", "her gün Kur'an ezberlemek", "kendi kendine Kur'an ezberleme"]
+    },
+    "juz-amma-kids": {
+      "title": "Çocuklara evde Amme cüzü öğretmek: pratik adımlar",
+      "description": "Çocuğunun evde Amme cüzünü ezberlemesine yardım et: her çocuğa bir profil, cüzün sonundan başlayan sıra, kısa günlük bölüm ve rozetler.",
+      "lead": "Ezber sayfası çocuklar için anne babalarıyla birlikte çalışır: her çocuğun bir profili ve ilerlemesi vardır, kısa ayetler kârinin sesiyle tekrarlanır ve rozetler başarılarını kutlar.",
+      "blocks": [
+        {
+          "h": "Çocuğunun profilini oluştur",
+          "ol": [
+            "«＋ Başka biri»ne bas ve çocuğunun adını yaz.",
+            "«Planım»da 30. cüzü, küçük bir günlük miktarı ve çocukların geleneksel olarak öğrendiği gibi «sondan» sırasını seç."
+          ]
+        },
+        {
+          "h": "Ezberleme",
+          "ul": [
+            "Çocuğunun sevdiği bir kâri seç ve her ayeti defalarca tekrarla.",
+            "Her ayetten sonra tekrar etmesi için ara bırak.",
+            "Metni göster, sonra yalnızca ilk kelimeyi, sonra gizle."
+          ]
+        },
+        {
+          "h": "Dinletme",
+          "ul": [
+            "«Dokunarak aç» çocuklar için eğlencelidir: unutulan kelimeye dokunup görürler.",
+            "Ya da kelimelerin tek tek yeşile döndüğü sesli canlı dinletme.",
+            "Rozetler ve ezber haritası onları devam ettirir."
+          ]
+        },
+        {
+          "h": "Anne babalar için",
+          "ul": [
+            "Her gün kısa bir süre, uzun ve düzensiz oturumlardan iyidir.",
+            "Çoğaltmadan önce sağlamlaştır: önceki bölüm iyi dinletilince ilerle.",
+            "Sen de dinle: araç kelimeleri karşılaştırır, tecvit hakkında hüküm vermez."
+          ]
+        },
+        {
+          "p": [
+            "Ezber sayfası kendi kendine çalışma yardımcısıdır; tecvidi kontrol etmede hocanın yerini tutmaz."
+          ]
+        }
+      ],
+      "cta": "Çocuğun için plan yap",
+      "keywords": [
+        "çocuklara Kur'an öğretmek",
+        "çocuklar için Amme cüzü",
+        "çocuklarda Kur'an ezberi",
+        "evde hafızlık"
+      ]
+    },
+    "mushaf-page-a-day": {
+      "title": "Medine Mushafı görünümünde günde bir sayfa ezberlemek",
+      "description": "Kur'an'ı Medine Mushafı'nda göründüğü gibi sayfa sayfa ezberle; sayfa olarak günlük plan ve bütün sayfayı dinletme.",
+      "lead": "Pek çok hafız sayfa sayfa ezberler: sayfanın görüntüsü akılda kalır ve bir ayetin yerini hatırlamak kolaylaşır. Sayfa, ayetleri Medine Mushafı'nın hattı, satırları ve sayfalarıyla gösterir.",
+      "blocks": [
+        {
+          "h": "Sayfayı seç",
+          "ol": [
+            "«Ezberle»de «Bir mushaf sayfası»nı seç ve numarasını yaz.",
+            "Metin görünümü olarak «Medine Mushafı»nı seç.",
+            "Dinle ve tekrar et, sonra «Dinlet»e geç."
+          ]
+        },
+        {
+          "h": "Sayfayı dinlet",
+          "ul": [
+            "Canlı dinletme ve «Dokunarak aç» sayfayı satırlarıyla, sayfanın döndüğü yerde bir ayraçla gösterir.",
+            "Daha zor bir sınav için ayet numaralarını gizle."
+          ]
+        },
+        {
+          "h": "Sayfa olarak plan",
+          "p": ["«Planım»da miktarı sayfa olarak ayarla; her günün bölümü bütün bir sayfa olur."]
+        },
+        {
+          "p": [
+            "Ezber sayfası kendi kendine çalışma yardımcısıdır; tecvidi kontrol etmede hocanın yerini tutmaz."
+          ]
+        }
+      ],
+      "cta": "Bugünün sayfasını ezberle",
+      "keywords": ["günde bir sayfa ezber", "Medine Mushafı", "sayfa sayfa hafızlık"]
+    },
+    "ai-recitation": {
+      "title": "Yapay zekâ ile Kur'an dinletme: nasıl çalışır ve sınırları",
+      "description": "Sesli dinletme söylediğini nasıl tanır ve ayetlerle kelime kelime karşılaştırır, anında ve yapay zekâ motorları, ve neleri yapamaz.",
+      "lead": "Ezberden okurken sayfa sesini kelimelere çevirir ve onları sırayla ayetlerin kelimeleriyle karşılaştırarak her kelimenin doğru, yanlış ya da atlanmış olduğunu bulur.",
+      "blocks": [
+        {
+          "h": "Seçebileceğin iki motor",
+          "ul": [
+            "Anında ⚡: tarayıcının ses tanıması; kelimeler söyledikçe görünür. İlk tercih.",
+            "Yapay zekâ: tilavet ve medlerde daha doğru, biraz daha yavaş, ve her hatada sesinden bir parça saklar.",
+            "Tarayıcında anında motor yoksa yapay zekâ kullanılır."
+          ]
+        },
+        {
+          "h": "Kelimeler nasıl eşleştirilir",
+          "p": [
+            "Harfler harekesiz karşılaştırılır ve sesi benzeyen harfler (kaf ve kef, sad ve sin, dad ve dal) tek ses sayılır; böylece doğru bir kelime yazılışı yüzünden yanlış işaretlenmez. Okudukça bölümdeki yerin takip edilir."
+          ]
+        },
+        {
+          "h": "Neleri yapamaz",
+          "ul": [
+            "Tecvit hakkında hüküm vermez: med, gunne, mahreç.",
+            "Gürültülü yerlerde ya da çok hızlı okuyuşta yanılabilir.",
+            "Doğru kelimeye çok yakın bir hata gözden kaçabilir."
+          ]
+        },
+        {
+          "p": [
+            "Ezber sayfası kendi kendine çalışma yardımcısıdır; tecvidi kontrol etmede hocanın yerini tutmaz."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Hangisini seçmeliyim?",
+          "Günlük dinletmede hız için Anında; daha fazla doğruluk ve her hatada sesin için yapay zekâ."
+        ],
+        ["İnternetsiz çalışır mı?", "Hayır, iki motor da internet bağlantısı gerektirir."]
+      ],
+      "cta": "Sesli dinletmeyi dene",
+      "keywords": ["yapay zekâ ile Kur'an", "Kur'an okuma kontrolü", "Kur'an ses tanıma"]
+    },
+    "review-and-plan": {
+      "title": "Kur'an ezber ve tekrar planı: günlük bölüm, zamanında tekrar ve ilerleme",
+      "description": "Günlük miktarla bir cüz ya da sure ezberleme hedefi koy, aralıklı tekrarla her ayeti zamanında tekrar et, hatalarını ve ilerlemeni takip et.",
+      "lead": "Ezber tekrarla kalıcı olur. Sayfa her gün neyin ezberleneceğini ve neyin tekrar edileceğini belirler, en çok nerede yanıldığını gösterir.",
+      "blocks": [
+        {
+          "h": "Hedefini belirle",
+          "ol": [
+            "«Planım»ı aç, sonra «Yeni hedef».",
+            "Bir cüz ya da sure seç.",
+            "Günde ne kadar, ayet ya da sayfa olarak, seç.",
+            "Sırayı seç: baştan, ya da çocukların Amme cüzünü öğrendiği gibi sondan.",
+            "İstersen bir bitiş tarihi belirle, sonra «Hedefi ekle»."
+          ],
+          "p": [
+            "Bugünün bölümü, ezberleme ve dinletme düğmeleriyle görünür; telefonunun takvimine günlük hatırlatıcı ekle."
+          ]
+        },
+        {
+          "h": "Zamanında tekrar",
+          "p": [
+            "Dinlettiğin her ayet, onu sağlamlaştırdıkça uzaklaşan bir tekrar tarihi alır: bir gün, iki, dört, bir hafta, dört aya kadar. Bir hata onu yarına getirir. Her gün «Tekrar»ı aç ve «Bugünkü tekrarı başlat»a bas."
+          ]
+        },
+        {
+          "h": "İlerlemeni takip et",
+          "ul": [
+            "Ezberlenen ayetler, geçen haftanın doğruluğu, oturumlar ve dakikalar, en uzun seri.",
+            "Oturumdan oturuma doğruluğun.",
+            "Bütün surelerin haritası, her biri bildiğin kadar dolu (ezberlemek için dokun), ve her aktif gün için bir kare.",
+            "En sık yanlış yaptığın ayetler ve kelimeler, çalışmak için bir düğmeyle.",
+            "Oturumların ve kayıtları.",
+            "Başka yerde, derste ya da camide yapılan dinletmeleri kaydet.",
+            "Devamlılık için rozetler."
+          ]
+        },
+        {
+          "h": "Senin ve ailen için",
+          "p": [
+            "Aynı cihazda her aile üyesi için bir profil ekle; her birinin kendi planı ve ilerlemesi cihazda saklanır. Taşımak için dosyaya kaydet ve rapor yazdır."
+          ]
+        },
+        {
+          "p": [
+            "Ezber sayfası kendi kendine çalışma yardımcısıdır; tecvidi kontrol etmede hocanın yerini tutmaz."
+          ]
+        }
+      ],
+      "cta": "Planını yap",
+      "keywords": [
+        "hafızlık planı",
+        "Kur'an ezber programı",
+        "Kur'an tekrarı",
+        "aralıklı tekrar",
+        "ezber takip"
+      ]
+    }
+  },
+  "guides": {
+    "read-quran-online": {
+      "title": "Kur'an'ı Medine Mushafı hattıyla internetten oku, tefsir ve tilavetle",
+      "description": "Kur'an'ı Medine Mushafı hattıyla sayfa sayfa ya da ayet ayet oku; tefsir, mealler, tecvit renkleri, kelime anlamları ve tilavetle.",
+      "lead": "Kunuz Al Mihrab'ın Kur'an bölümü okumak, dinlemek ve anlamak için tek bir yer: elinde tuttuğun gibi mushaf; anlamları, mealleri ve seçtiğin kârinin tilavetiyle.",
+      "blocks": [
+        {
+          "h": "İki okuma şekli",
+          "ul": [
+            "Okuma (mushaf): Medine Mushafı'nın sayfaları, hattı ve satırlarıyla.",
+            "Ayet ayet: her ayet ayrı, seçtiğin eklerle."
+          ]
+        },
+        {
+          "h": "Her ayetin altındaki ekler",
+          "ul": [
+            "Anlamlar: El-Müyesser ya da mevcut başka bir tefsir.",
+            "Mealler: her ayetin altında beşe kadar.",
+            "Kelime kelime: her kelimenin anlamı; duymak için kelimeye dokun.",
+            "Tecvit renkleri: her kural kendi renginde, açıklamasıyla."
+          ]
+        },
+        {
+          "h": "Dinleme",
+          "ul": [
+            "Bir kâri seç ve sureyi oynat, ya da herhangi bir ayetten «Buradan dinle».",
+            "Okunan ayet yanar.",
+            "Oynatıcı site boyunca seninle kalır."
+          ]
+        },
+        {
+          "h": "Rahatlık",
+          "ul": [
+            "Kur'an sayfaları sakin okuma renkleriyle açılır; açık ve koyu da seçilebilir.",
+            "Yazı boyutunu ve Osmanî ya da sade hattı değiştir.",
+            "Oradan dinlemek ya da resim olarak paylaşmak için mushafta bir ayete dokun."
+          ]
+        }
+      ],
+      "cta": "Kur'an'ı aç",
+      "keywords": ["online Kur'an oku", "Medine Mushafı", "tefsirli Kur'an", "renkli tecvitli Kur'an"]
+    },
+    "khatma-planner": {
+      "title": "Hatim: mushafı günlere bölen günlük plan",
+      "description": "Kur'an'ı kaç günde hatmetmek istediğini seç; mushafın 604 sayfası eşit bölünür, her günün bölümü ve ilerlemen gösterilir.",
+      "lead": "Hatim sayfası bütün mushafı seçtiğin sürede okumayı planlar ve okuduklarını takip eder.",
+      "blocks": [
+        {
+          "h": "Nasıl başlanır",
+          "ol": [
+            "«Hatim»i aç.",
+            "Gün sayısını seç: 3, 7, 10, 15, 20, 30, 60 ya da 90.",
+            "Sayfalar eşit bölünür ve bugünün bölümü görünür.",
+            "Aç, oku ve tamamlandı olarak işaretle."
+          ]
+        },
+        {
+          "h": "Takip",
+          "ul": [
+            "Her günü ve hangilerinin tamamlandığını gör.",
+            "İlerlemen cihazında kalır.",
+            "Bir ay (30 gün) günde yaklaşık 20 sayfadır."
+          ]
+        }
+      ],
+      "cta": "Hatmine başla",
+      "keywords": ["hatim programı", "bir ayda hatim", "günlük Kur'an okuma planı", "cüz takibi"]
+    },
+    "ayah-video-maker": {
+      "title": "Tilavetli ayet videoları ve görselleri hazırla, paylaş",
+      "description": "Sevdiğin kârinin sesiyle Medine Mushafı hattında ayet videosu ya da herhangi bir ayetin hazır görselini yap ve her yerde paylaş.",
+      "lead": "Herhangi bir ayeti tek dokunuşla hazır bir görsel olarak paylaş ya da okunan kelimenin yandığı tilavetli bir video yap; hepsi kendi cihazında.",
+      "blocks": [
+        {
+          "h": "Tek dokunuşla görsel",
+          "ol": [
+            "Mushafı aç ve bir ayete dokun.",
+            "«Paylaş»a bas: ayet Kunuz Al Mihrab tasarımında, ışıklı bir mihrabın içinde görünür.",
+            "«Görseli paylaş» ya da «İndir»e bas."
+          ]
+        },
+        {
+          "h": "Tilavetli video",
+          "ol": [
+            "«Ayet videoları»nı ya da paylaşım menüsünden «Tilavetli video»yu aç.",
+            "Sureyi, ayetleri (20'ye kadar) ve kâriyi seç.",
+            "Dikey, kare ya da yatay seç.",
+            "Videoyu indir ve bitene kadar sayfayı açık tut."
+          ],
+          "p": ["Ayetin altında meal göster, okunan kelimeyi vurgula, arka planı ve yazı rengini seç."]
+        }
+      ],
+      "cta": "Ayet videosu yap",
+      "keywords": ["Kur'an video yapma", "ayet görselleri", "tilavetli ayet videosu"]
+    },
+    "quran-radio": {
+      "title": "Online Kur'an radyosu: kesintisiz tilavet",
+      "description": "Online Kur'an radyosu dinle: bir kârinin istasyonunu ya da karışık bir istasyon seç; sureler kendiliğinden, karışık ve kesintisiz çalar.",
+      "lead": "Evde ya da işte her seferinde seçim yapmadan Kur'an'ın çalmaya devam etmesi için radyo tilavetleri kendiliğinden çalar.",
+      "blocks": [
+        {
+          "h": "Nasıl çalışır",
+          "ul": [
+            "«Karışık tilavetler»: farklı kâriler ve sureler, art arda.",
+            "Kâri istasyonları: bir kârinin sureleri, karışık.",
+            "Sitede gezinirken çalmaya devam eder."
+          ]
+        }
+      ],
+      "cta": "Radyoyu aç",
+      "keywords": ["online Kur'an radyosu", "kesintisiz Kur'an", "Kur'an tilavet radyosu"]
+    },
+    "adhkar-counter": {
+      "title": "Zikir sayacı ve dijital tesbih",
+      "description": "Her zikrin kaynağı ve sayısıyla günlük zikir sayacı ve sayını cihazında saklayan dijital tesbih.",
+      "lead": "Zikir sayfası senin yerine sayar; saymayı kendin takip etmen gerekmez.",
+      "blocks": [
+        {
+          "h": "İçinde neler var",
+          "ul": [
+            "Günlük zikirler, her biri sayısı ve kaynağıyla.",
+            "Saymak için dokun; sayısı tamamlanınca işaretlenir.",
+            "Senin için sayan dijital tesbih.",
+            "Her günün sayısı cihazında kalır."
+          ]
+        }
+      ],
+      "cta": "Zikirleri aç",
+      "keywords": ["zikir sayacı", "dijital tesbih", "zikirmatik", "sabah akşam zikirleri"]
+    },
+    "quran-search": {
+      "title": "Kur'an'da kelime ya da ifadeyle arama, harekeli ya da harekesiz",
+      "description": "Kur'an'da herhangi bir kelime ya da ifadeyi harekeli, harekesiz ya da tam ifade olarak ara; anlamlarının mealleri de dahil.",
+      "lead": "Bir ayetin kelimelerini hatırlıyor ama yerini bilmiyor musun? Aramaya yaz ya da ezber sayfasında oku.",
+      "blocks": [
+        {
+          "h": "Arama yolları",
+          "ul": [
+            "Harekeli ya da harekesiz yaz.",
+            "«Tam ifade» kelimeleri sırasıyla bulur.",
+            "Arama Kur'an metnini ve anlamlarının meallerini kapsar.",
+            "Öneriler ve son aramaların görünür."
+          ]
+        },
+        {
+          "h": "Sesle",
+          "p": ["Ezber sayfasında «Ayeti sesle bul»: ayeti oku, sayfa yerini bulsun."]
+        }
+      ],
+      "cta": "Kur'an'da ara",
+      "keywords": ["Kur'an'da arama", "ayet bulma", "kelimeyle ayet arama"]
+    }
+  }
+}
