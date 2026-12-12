@@ -64,7 +64,7 @@ const SIZES = { portrait: [720, 1280], square: [1080, 1080], landscape: [1280, 7
 type Orient = keyof typeof SIZES;
 const DEFAULTS = {
   orient: "portrait" as Orient,
-  bg: "night",
+  bg: "mihrab",
   quran: 5,
   trans: 3,
   ref: true,
@@ -633,6 +633,12 @@ async function init(D: Data) {
 }
 
 // ---- backgrounds (drawn by the site; no outside pictures or videos) -----------------------------
+const palmImg = typeof Image === "undefined" ? ({} as HTMLImageElement) : new Image();
+const wheatImg = typeof Image === "undefined" ? ({} as HTMLImageElement) : new Image();
+if (typeof Image !== "undefined") {
+  palmImg.src = "/brand/share-palm.png";
+  wheatImg.src = "/brand/share-wheat.png";
+}
 const rand = (i: number) => {
   const x = Math.sin(i * 12.9898) * 43758.5453;
   return x - Math.floor(x);
@@ -705,6 +711,89 @@ function background(ctx: CanvasRenderingContext2D, kind: string, W: number, H: n
       ctx.lineTo(W, H);
       ctx.fill();
     }
+  } else if (kind === "mihrab") {
+    // The site's share template (scripts/share-card.ts): an emerald night, a gold mihrab with a
+    // lantern whose light breathes, and palm and wheat at its foot.
+    lin([
+      [0, "#0c4335"],
+      [1, "#05221b"],
+    ]);
+    const u = Math.min(W, H);
+    const flick = 0.85 + 0.15 * Math.sin(t * 2.1) * Math.sin(t * 3.3 + 1);
+    const lx = W / 2;
+    const ly = H * 0.17;
+    const glow = ctx.createRadialGradient(lx, ly, 4, lx, ly + H * 0.05, u * 0.7);
+    glow.addColorStop(0, `rgba(255,214,140,${0.3 * flick})`);
+    glow.addColorStop(1, "rgba(255,214,140,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+    // The arch.
+    const l = W * 0.07;
+    const r = W - l;
+    const bottom = H * 0.86;
+    const spring = H * 0.3;
+    const apex = H * 0.075;
+    const arch = (d: number) => {
+      ctx.beginPath();
+      ctx.moveTo(l + d, bottom - d);
+      ctx.lineTo(l + d, spring + d * 0.3);
+      ctx.bezierCurveTo(l + d, H * 0.18 + d, lx - W * 0.14, H * 0.13 + d, lx, apex + d * 1.25);
+      ctx.bezierCurveTo(lx + W * 0.14, H * 0.13 + d, r - d, H * 0.18 + d, r - d, spring + d * 0.3);
+      ctx.lineTo(r - d, bottom - d);
+      ctx.closePath();
+    };
+    arch(0);
+    ctx.fillStyle = "rgba(255,236,190,0.05)";
+    ctx.fill();
+    ctx.strokeStyle = "#e6c77d";
+    ctx.lineWidth = Math.max(2, u * 0.004);
+    ctx.stroke();
+    arch(u * 0.017);
+    ctx.strokeStyle = "rgba(230,199,125,0.5)";
+    ctx.lineWidth = Math.max(1, u * 0.0016);
+    ctx.stroke();
+    // The lantern.
+    const k = u / 1080;
+    ctx.strokeStyle = "#e6c77d";
+    ctx.lineWidth = 2 * k;
+    ctx.beginPath();
+    ctx.moveTo(lx, apex + 14 * k);
+    ctx.lineTo(lx, ly - 30 * k);
+    ctx.stroke();
+    const lg = ctx.createRadialGradient(lx, ly, 2, lx, ly, 110 * k);
+    lg.addColorStop(0, `rgba(255,226,160,${0.75 * flick})`);
+    lg.addColorStop(1, "rgba(255,226,160,0)");
+    ctx.fillStyle = lg;
+    ctx.beginPath();
+    ctx.arc(lx, ly, 110 * k, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#e6c77d";
+    ctx.fillRect(lx - 18 * k, ly - 30 * k, 36 * k, 10 * k);
+    ctx.fillStyle = `rgba(255,232,170,${0.9 * flick + 0.1})`;
+    ctx.fillRect(lx - 20 * k, ly - 20 * k, 40 * k, 46 * k);
+    ctx.strokeRect(lx - 20 * k, ly - 20 * k, 40 * k, 46 * k);
+    ctx.fillStyle = "#e6c77d";
+    ctx.beginPath();
+    ctx.moveTo(lx - 12 * k, ly + 28 * k);
+    ctx.lineTo(lx + 12 * k, ly + 28 * k);
+    ctx.lineTo(lx, ly + 42 * k);
+    ctx.fill();
+    // Palm and wheat.
+    const ph = H * 0.24;
+    ctx.globalAlpha = 0.8;
+    if (palmImg.complete && palmImg.naturalWidth)
+      ctx.drawImage(
+        palmImg,
+        W * 0.01,
+        bottom + H * 0.02 - ph,
+        (palmImg.naturalWidth / palmImg.naturalHeight) * ph,
+        ph,
+      );
+    if (wheatImg.complete && wheatImg.naturalWidth) {
+      const ww = (wheatImg.naturalWidth / wheatImg.naturalHeight) * ph;
+      ctx.drawImage(wheatImg, W * 0.99 - ww, bottom + H * 0.02 - ph, ww, ph);
+    }
+    ctx.globalAlpha = 1;
   } else if (kind === "emerald") {
     lin([
       [0, "#0f3d30"],

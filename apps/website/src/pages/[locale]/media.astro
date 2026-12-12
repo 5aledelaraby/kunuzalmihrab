@@ -59,6 +59,7 @@ const T = {
   off: L("لا", "Off"),
 };
 const BGS: [string, string][] = [
+  ["mihrab", L("محراب كنوز المحراب", "The Mihrab")],
   ["night", L("ليل ونجوم", "Starry night")],
   ["sunset", L("غروب", "Sunset")],
   ["emerald", L("زمرّدي", "Emerald")],
@@ -404,6 +405,12 @@ const data = { locale, t: T, surahs: surahList };
     display: block;
     aspect-ratio: 3 / 4;
     border-radius: calc(var(--radius-md) - 2px);
+  }
+  .sw-mihrab {
+    background:
+      radial-gradient(circle at 50% 22%, #ffe2a0 0 5%, transparent 18%),
+      radial-gradient(ellipse 38% 46% at 50% 58%, transparent 92%, #e6c77d 93% 96%, transparent 97%),
+      linear-gradient(#0c4335, #05221b);
   }
   .sw-night {
     background: radial-gradient(circle at 70% 25%, #f6ecd5 0 4%, transparent 5%), linear-gradient(#0b1430, #1c2f5e);
