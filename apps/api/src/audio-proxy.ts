@@ -12,6 +12,8 @@
  *
  * Only recitations listed in the site's own audio catalogue (/data/catalog.json) are served,
  * and only from https://*.mp3quran.net, so neither route can be used to fetch anything else.
+ * Recitations the site hosts itself (server https://<this site>/audio/<folder>/) are read from the
+ * static files instead: the surah file /audio/<folder>/NNN.mp3 and its timing NNN.json next to it.
  */
 
 export interface CatalogRecitation {
@@ -64,6 +66,42 @@ function surahFileUrl(server: string, surah: number): string | null {
     return null;
   const base = u.href.endsWith("/") ? u.href : `${u.href}/`;
   return `${base}${String(surah).padStart(3, "0")}.mp3`;
+}
+
+/** "/audio/<folder>/" when the recitation is hosted by this site itself, else null. */
+export function hostedFolder(server: string, requestUrl: string): string | null {
+  let u: URL;
+  try {
+    u = new URL(server);
+  } catch {
+    return null;
+  }
+  if (u.origin !== new URL(requestUrl).origin && u.hostname !== "kunuzalmihrab.com") return null;
+  return /^\/audio\/[a-z0-9-]{1,40}\/$/.test(u.pathname) ? u.pathname : null;
+}
+
+const pad3 = (n: number) => String(n).padStart(3, "0");
+
+/** Timing kept next to a hosted surah file (written by scripts/align-timing.py). */
+async function hostedTiming(
+  env: Env,
+  request: Request,
+  folder: string,
+  surah: number,
+): Promise<TimedAyah[] | null> {
+  const res = await env.ASSETS.fetch(new Request(new URL(`${folder}${pad3(surah)}.json`, request.url)));
+  if (!res.ok) return null;
+  const raw = (await res.json()) as unknown;
+  if (!Array.isArray(raw)) return null;
+  const ayahs = (raw as Partial<TimedAyah>[]).filter(
+    (x): x is TimedAyah =>
+      Number.isInteger(x.ayah) &&
+      (x.ayah as number) >= 1 &&
+      typeof x.start === "number" &&
+      typeof x.end === "number" &&
+      x.end > x.start,
+  );
+  return ayahs.length > 0 ? ayahs.sort((a, b) => a.start - b.start) : null;
 }
 
 const sameFolder = (a: string, b: string) => a.replace(/\/+$/, "") === b.replace(/\/+$/, "");
@@ -139,6 +177,12 @@ export async function handleAudioRoute(
       const ids = recs
         .filter((r) => r.id >= 900_000 || reads.some((x) => sameFolder(x.folder, r.server)))
         .map((r) => r.id);
+      // Hosted recitations count once their first surah has timing.
+      for (const r of recs) {
+        const folder = hostedFolder(r.server, request.url);
+        const first = r.surahs[0];
+        if (folder && first && (await hostedTiming(env, request, folder, first))) ids.push(r.id);
+      }
       return json({ recitations: ids }, 200, DAY);
     } catch (err) {
       console.error(JSON.stringify({ level: "error", route: "audio-timing-reads", error: String(err) }));
@@ -153,6 +197,24 @@ export async function handleAudioRoute(
   const surah = Number(m[2]);
   const rec = await catalogRecitation(env, request, id, surah);
   if (!rec) return notFound("No such recitation or surah");
+
+  const hosted = hostedFolder(rec.server, request.url);
+  if (hosted) {
+    if (timing) {
+      const ayahs = await hostedTiming(env, request, hosted, surah);
+      if (!ayahs) return notFound("No ayah timing for this recitation");
+      return json({ recitation: id, surah, ayahs }, 200, DAY);
+    }
+    const res = await env.ASSETS.fetch(new Request(new URL(`${hosted}${pad3(surah)}.mp3`, request.url)));
+    if (!res.ok || !res.body) return notFound("No such surah file");
+    const headers = new Headers({
+      "content-type": "audio/mpeg",
+      "cache-control": `public, max-age=${7 * DAY}`,
+    });
+    const length = res.headers.get("content-length");
+    if (length) headers.set("content-length", length);
+    return new Response(res.body, { status: 200, headers });
+  }
 
   if (timing) {
     try {
