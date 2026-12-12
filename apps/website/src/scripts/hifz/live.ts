@@ -251,9 +251,17 @@ export class LiveSession {
       throw e;
     }
     const source = ctx.createMediaStreamSource(this.stream);
-    const mute = ctx.createGain();
-    mute.gain.value = 0;
-    mute.connect(ctx.destination);
+    // The listening runs into a stream that goes nowhere, never to the speakers: on some phones any
+    // path to the speakers, even a silent one, lets the reader hear their own voice back.
+    let sink: AudioNode;
+    try {
+      sink = ctx.createMediaStreamDestination();
+    } catch {
+      const mute = ctx.createGain();
+      mute.gain.value = 0;
+      mute.connect(ctx.destination);
+      sink = mute;
+    }
     let node: AudioNode;
     try {
       if (!(await module)) throw new Error("no worklet");
@@ -291,8 +299,8 @@ export class LiveSession {
       node = sp;
     }
     source.connect(node);
-    node.connect(mute);
-    this.nodes = [source, node, mute];
+    node.connect(sink);
+    this.nodes = [source, node, sink];
     // The compressed recording, to listen to later and to send to a teacher.
     try {
       const type = recordingType();
