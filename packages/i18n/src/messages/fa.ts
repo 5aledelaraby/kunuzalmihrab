@@ -63,6 +63,7 @@ export const fa: Record<MessageKey, string> = {
   "rb.readingShort": "خواندن",
   "rb.searchSurah": "جستجوی سوره",
   "theme.title": "پوسته",
+  "theme.auto": "خودکار",
   "theme.light": "روشن",
   "theme.sepia": "سپیا",
   "theme.dark": "تیره",

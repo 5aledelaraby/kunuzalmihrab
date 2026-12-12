@@ -63,6 +63,7 @@ export const bn: Record<MessageKey, string> = {
   "rb.readingShort": "তিলাওয়াত",
   "rb.searchSurah": "সূরা খুঁজুন",
   "theme.title": "থিম",
+  "theme.auto": "স্বয়ংক্রিয়",
   "theme.light": "উজ্জ্বল",
   "theme.sepia": "সেপিয়া",
   "theme.dark": "অন্ধকার",

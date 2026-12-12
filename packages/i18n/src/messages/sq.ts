@@ -63,6 +63,7 @@ export const sq: Record<MessageKey, string> = {
   "rb.readingShort": "Leximi",
   "rb.searchSurah": "Kërko suren",
   "theme.title": "Pamja",
+  "theme.auto": "Automatik",
   "theme.light": "E çelët",
   "theme.sepia": "Sepia",
   "theme.dark": "E errët",

@@ -20,7 +20,8 @@ export const KEYS = {
   player: "player",
   recitation: "recitation",
   reader: "reader",
-  theme: "theme",
+  // v2 (2026-12-12): «auto» became the default (light site, reading mode on Quran pages).
+  theme: "theme2",
   searches: "searches",
 } as const;
 type Key = (typeof KEYS)[keyof typeof KEYS];

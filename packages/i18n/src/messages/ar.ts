@@ -167,6 +167,7 @@ export const ar = {
   "rb.readingShort": "القراءة",
   "home.popular": "الأكثر قراءة:",
   "theme.title": "المظهر",
+  "theme.auto": "تلقائي",
   "theme.light": "فاتح",
   "theme.sepia": "القراءة",
   "theme.dark": "داكن",

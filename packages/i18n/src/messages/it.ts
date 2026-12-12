@@ -63,6 +63,7 @@ export const it: Record<MessageKey, string> = {
   "rb.readingShort": "Lettura",
   "rb.searchSurah": "Cerca una sura",
   "theme.title": "Tema",
+  "theme.auto": "Automatico",
   "theme.light": "Chiaro",
   "theme.sepia": "Seppia",
   "theme.dark": "Scuro",

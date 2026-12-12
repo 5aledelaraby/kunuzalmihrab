@@ -63,6 +63,7 @@ export const ur: Record<MessageKey, string> = {
   "rb.readingShort": "تلاوت",
   "rb.searchSurah": "سورت تلاش کریں",
   "theme.title": "انداز",
+  "theme.auto": "خودکار",
   "theme.light": "روشن",
   "theme.sepia": "سیپیا",
   "theme.dark": "تاریک",

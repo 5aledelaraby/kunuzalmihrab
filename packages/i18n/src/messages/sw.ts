@@ -63,6 +63,7 @@ export const sw: Record<MessageKey, string> = {
   "rb.readingShort": "Kusoma",
   "rb.searchSurah": "Tafuta sura",
   "theme.title": "Mwonekano",
+  "theme.auto": "Otomatiki",
   "theme.light": "Angavu",
   "theme.sepia": "Sepia",
   "theme.dark": "Giza",

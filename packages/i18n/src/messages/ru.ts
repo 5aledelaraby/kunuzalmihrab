@@ -63,6 +63,7 @@ export const ru: Record<MessageKey, string> = {
   "rb.readingShort": "Чтение",
   "rb.searchSurah": "Найти суру",
   "theme.title": "Оформление",
+  "theme.auto": "Авто",
   "theme.light": "Светлое",
   "theme.sepia": "Сепия",
   "theme.dark": "Тёмное",

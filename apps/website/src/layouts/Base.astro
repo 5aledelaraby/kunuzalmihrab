@@ -89,9 +89,12 @@ import { sectionStyle } from "../lib/section-style";
         function apply() {
           var d = document.documentElement;
           try {
-            var theme = JSON.parse(localStorage.getItem("kunuz:v1:theme") || "null");
-            if (theme === "dark" || theme === "light") d.dataset.theme = theme;
-            else delete d.dataset.theme;
+            // «auto» (the default): light, and the calm reading colours on Quran pages.
+            var theme = JSON.parse(localStorage.getItem("kunuz:v1:theme2") || "null");
+            var reading = /^\/[a-z]{2}\/quran\/./.test(location.pathname);
+            var eff = theme === "dark" || theme === "light" || theme === "sepia" ? theme : reading ? "sepia" : "light";
+            if (eff === "sepia") delete d.dataset.theme;
+            else d.dataset.theme = eff;
             var r = JSON.parse(localStorage.getItem("kunuz:v1:reader") || "{}") || {};
             if (r.mode === "arabic" || r.mode === "translation") d.dataset.readerMode = r.mode;
             if (r.script === "simple" || r.script === "uthmani") d.dataset.script = r.script;
@@ -148,8 +151,24 @@ import { sectionStyle } from "../lib/section-style";
     <script>
       import { KEYS, write } from "../lib/storage";
       /** Theme buttons anywhere (settings sheets): light, sepia (reading, the default) or dark. */
+      const storedTheme = () => {
+        try {
+          const v = JSON.parse(localStorage.getItem("kunuz:v1:theme2") ?? "null");
+          return v === "light" || v === "dark" || v === "sepia" ? v : "auto";
+        } catch {
+          return "auto";
+        }
+      };
+      /** The colours for a choice on this page: «auto» is light, and reading mode on Quran pages. */
+      function applyTheme(v: string) {
+        const d = document.documentElement;
+        const reading = /^\/[a-z]{2}\/quran\/./.test(location.pathname);
+        const eff = v === "auto" ? (reading ? "sepia" : "light") : v;
+        if (eff === "sepia") delete d.dataset.theme;
+        else d.dataset.theme = eff;
+      }
       function syncTheme() {
-        const cur = document.documentElement.dataset.theme ?? "sepia";
+        const cur = storedTheme();
         document.querySelectorAll<HTMLButtonElement>("[data-set-theme]").forEach((b) => {
           b.setAttribute("aria-pressed", String(b.dataset.setTheme === cur));
         });
@@ -163,21 +182,16 @@ import { sectionStyle } from "../lib/section-style";
         const el = e.target as Element | null;
         const b = el?.closest<HTMLButtonElement>("[data-set-theme]");
         if (b) {
-          const v = b.dataset.setTheme;
-          const d = document.documentElement;
-          if (v === "light" || v === "dark") d.dataset.theme = v;
-          else delete d.dataset.theme;
-          write(KEYS.theme, v === "light" || v === "dark" ? v : "sepia");
+          const v = b.dataset.setTheme ?? "auto";
+          applyTheme(v);
+          write(KEYS.theme, v);
           syncTheme();
           return;
         }
-        // Header colour button: reading → light → dark → reading.
         if (el?.closest("[data-cycle-theme]")) {
-          const d = document.documentElement;
-          const cur = d.dataset.theme ?? "sepia";
-          const next = cur === "sepia" ? "light" : cur === "light" ? "dark" : "sepia";
-          if (next === "sepia") delete d.dataset.theme;
-          else d.dataset.theme = next;
+          // Header colour button: auto → dark → auto (the other choices are in the settings).
+          const next = storedTheme() === "dark" ? "auto" : "dark";
+          applyTheme(next);
           write(KEYS.theme, next);
           syncTheme();
           return;

@@ -63,6 +63,7 @@ export const th: Record<MessageKey, string> = {
   "rb.readingShort": "การอ่าน",
   "rb.searchSurah": "ค้นหาซูเราะห์",
   "theme.title": "ธีม",
+  "theme.auto": "อัตโนมัติ",
   "theme.light": "สว่าง",
   "theme.sepia": "ซีเปีย",
   "theme.dark": "มืด",

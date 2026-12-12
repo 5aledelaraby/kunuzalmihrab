@@ -63,6 +63,7 @@ export const vi: Record<MessageKey, string> = {
   "rb.readingShort": "Đọc",
   "rb.searchSurah": "Tìm chương",
   "theme.title": "Giao diện",
+  "theme.auto": "Tự động",
   "theme.light": "Sáng",
   "theme.sepia": "Sepia",
   "theme.dark": "Tối",

@@ -166,6 +166,7 @@ export const en: Record<MessageKey, string> = {
   "rb.readingShort": "Reading",
   "home.popular": "Popular:",
   "theme.title": "Theme",
+  "theme.auto": "Auto",
   "theme.light": "Light",
   "theme.sepia": "Sepia",
   "theme.dark": "Dark",
