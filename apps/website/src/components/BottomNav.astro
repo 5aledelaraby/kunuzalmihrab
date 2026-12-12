@@ -18,6 +18,7 @@ const tabs: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key
   { href: `/${locale}/reciters`, icon: "mic", label: "nav.reciters" },
 ];
 const more: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key }[] = [
+  { href: `/${locale}/hifz`, icon: "mic", label: "nav.hifz" },
   { href: `/${locale}/explore`, icon: "sparkle", label: "nav.explore" },
   { href: `/${locale}/topics`, icon: "library", label: "nav.topics" },
   { href: `/${locale}/khatma`, icon: "book", label: "nav.khatma" },
@@ -57,7 +58,7 @@ const moreActive = more.some((m) => active(m.href));
           more.map((m) => (
             <li>
               <a href={m.href} aria-current={active(m.href) ? "page" : undefined}>
-                <span class="mi">
+                <span class="more-ic">
                   <Icon name={m.icon} />
                 </span>
                 {t(locale, m.label)}
@@ -96,6 +97,10 @@ const moreActive = more.some((m) => active(m.href));
       -webkit-backdrop-filter: blur(18px) saturate(140%);
       border-block-start: 1px solid color-mix(in srgb, var(--color-text) 9%, transparent);
     }
+  }
+  /* The "More" sheet lives in the tab bar: while it is open the bar goes above the player bar. */
+  .tabbar:has(.tab-more[open]) {
+    z-index: 65;
   }
   .tab {
     display: flex;
@@ -152,12 +157,12 @@ const moreActive = more.some((m) => active(m.href));
   .more-sheet a[aria-current="page"] {
     background: color-mix(in srgb, var(--color-primary) 16%, transparent);
   }
-  .mi {
+  .more-ic {
     display: grid;
     place-items: center;
     color: var(--color-link);
   }
-  .mi :global(svg) {
+  .more-ic :global(svg) {
     inline-size: 1.25rem;
     block-size: 1.25rem;
   }
