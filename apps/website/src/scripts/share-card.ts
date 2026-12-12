@@ -1,8 +1,8 @@
 /**
- * Quick share of an ayah as a ready-made picture: a sheet with a live preview, a few modern
- * designs and sizes (post, square, story), and one tap to share it through the phone's share
- * sheet (or download it), copy the text or copy the link. The ayah is drawn in the Madani Mushaf's
- * own glyphs when the page has them; «كنوز المحراب» and the site's address are on every picture.
+ * Quick share of an ayah: one ready-made picture in the site's template (the ayah inside a lit
+ * mihrab with palm and wheat, after the owner's «كنوز المحراب» poster), shared in one tap through
+ * the phone's share sheet (or downloaded), plus a video with the recitation (the media studio)
+ * and «copy the text». The ayah is drawn in the Madani Mushaf's own glyphs when the page has them.
  */
 export interface CardWord {
   text: string;
@@ -17,119 +17,50 @@ export interface CardInput {
   plain: string;
 }
 
-type Theme = {
-  id: string;
-  ar: string;
-  en: string;
-  bg: [string, string];
-  ink: string;
-  accent: string;
-  soft: string;
-  pattern: "stars" | "dots" | "arcs" | "none";
-};
-const THEMES: Theme[] = [
-  {
-    id: "emerald",
-    ar: "زمردي",
-    en: "Emerald",
-    bg: ["#0f3d30", "#08251c"],
-    ink: "#f6ecd5",
-    accent: "#e6c77d",
-    soft: "rgba(230,199,125,0.10)",
-    pattern: "stars",
-  },
-  {
-    id: "dawn",
-    ar: "فجر",
-    en: "Dawn",
-    bg: ["#fff4e8", "#f4d9c4"],
-    ink: "#2b1d12",
-    accent: "#b5652b",
-    soft: "rgba(181,101,43,0.10)",
-    pattern: "arcs",
-  },
-  {
-    id: "night",
-    ar: "ليل",
-    en: "Night",
-    bg: ["#121c3d", "#0a1027"],
-    ink: "#eef1ff",
-    accent: "#e3c27a",
-    soft: "rgba(227,194,122,0.14)",
-    pattern: "dots",
-  },
-  {
-    id: "sage",
-    ar: "ريحان",
-    en: "Sage",
-    bg: ["#eef4ec", "#d3e2cf"],
-    ink: "#16301f",
-    accent: "#2b7d5e",
-    soft: "rgba(43,125,94,0.10)",
-    pattern: "arcs",
-  },
-  {
-    id: "plain",
-    ar: "بسيط",
-    en: "Plain",
-    bg: ["#ffffff", "#f3f3f1"],
-    ink: "#151515",
-    accent: "#14808a",
-    soft: "rgba(20,128,138,0.08)",
-    pattern: "none",
-  },
-];
-const SIZES = [
-  { id: "post", ar: "منشور", en: "Post", w: 1080, h: 1350 },
-  { id: "square", ar: "مربع", en: "Square", w: 1080, h: 1080 },
-  { id: "story", ar: "ستوري", en: "Story", w: 1080, h: 1920 },
-];
-const KEY = "kunuz-share-card";
-
 const ar = () => document.documentElement.lang === "ar";
+const W = 1080;
+const H = 1350;
+const GOLD = "#e6c77d";
+const CREAM = "#f7eedb";
 
-function pattern(ctx: CanvasRenderingContext2D, t: Theme, W: number, H: number) {
-  ctx.save();
-  ctx.strokeStyle = t.soft;
-  ctx.fillStyle = t.soft;
-  ctx.lineWidth = 2;
-  if (t.pattern === "stars")
-    for (let y = 0; y < H + 140; y += 140)
-      for (let x = (y / 140) % 2 ? 70 : 0; x < W + 140; x += 140)
-        for (const r of [0, Math.PI / 4]) {
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.rotate(r);
-          ctx.strokeRect(-24, -24, 48, 48);
-          ctx.restore();
-        }
-  if (t.pattern === "dots")
-    for (let y = 30; y < H; y += 46)
-      for (let x = (y / 46) % 2 ? 23 : 0; x < W; x += 46) {
-        ctx.beginPath();
-        ctx.arc(x, y, 2.2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-  if (t.pattern === "arcs")
-    for (let i = 1; i <= 7; i++) {
-      ctx.beginPath();
-      ctx.arc(W, 0, i * 150, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(0, H, i * 150, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-  ctx.restore();
+function img(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((ok) => {
+    const i = new Image();
+    i.onload = () => ok(i);
+    i.onerror = () => ok(null);
+    i.src = src;
+  });
+}
+let art: Promise<(HTMLImageElement | null)[]> | null = null;
+const loadArt = () =>
+  (art ??= Promise.all(["/brand/share-palm.png", "/brand/share-wheat.png", "/brand/mark.svg"].map(img)));
+
+/** The mihrab's outline: straight sides and a pointed arch, `d` pixels inside the outer line. */
+function archPath(ctx: CanvasRenderingContext2D, d: number) {
+  const l = 96 + d;
+  const r = W - 96 - d;
+  const bottom = 1060 - d;
+  const spring = 440 + d * 0.3;
+  const apex = 130 + d * 1.25;
+  ctx.beginPath();
+  ctx.moveTo(l, bottom);
+  ctx.lineTo(l, spring);
+  ctx.bezierCurveTo(l, 262 + d * 0.6, W / 2 - 150 + d * 0.4, 210 + d, W / 2, apex);
+  ctx.bezierCurveTo(W / 2 + 150 - d * 0.4, 210 + d, r, 262 + d * 0.6, r, spring);
+  ctx.lineTo(r, bottom);
+  ctx.closePath();
 }
 
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
+function star(ctx: CanvasRenderingContext2D, x: number, y: number, r: number) {
+  ctx.save();
+  ctx.translate(x, y);
+  for (const a of [0, Math.PI / 4]) {
+    ctx.save();
+    ctx.rotate(a);
+    ctx.strokeRect(-r, -r, 2 * r, 2 * r);
+    ctx.restore();
+  }
+  ctx.restore();
 }
 
 function layout(ctx: CanvasRenderingContext2D, words: CardWord[], size: number, maxWidth: number) {
@@ -151,60 +82,112 @@ function layout(ctx: CanvasRenderingContext2D, words: CardWord[], size: number, 
   return { lines, space };
 }
 
-let markImg: Promise<HTMLImageElement | null> | null = null;
-const mark = () =>
-  (markImg ??= new Promise((ok) => {
-    const img = new Image();
-    img.onload = () => ok(img);
-    img.onerror = () => ok(null);
-    img.src = "/brand/mark.svg";
-  }));
-
-async function render(input: CardInput, t: Theme, size: (typeof SIZES)[number]): Promise<HTMLCanvasElement> {
-  const { w: W, h: H } = size;
+/** The site's one share template: an ayah inside a lit mihrab, palm and wheat, the brand below. */
+async function render(input: CardInput): Promise<HTMLCanvasElement> {
   const ui = getComputedStyle(document.body).fontFamily;
   await Promise.all(
     [...new Set(input.words.map((w) => w.font))].map((f) => document.fonts.load(`40px ${f}`).catch(() => [])),
   );
-  await document.fonts.load(`700 40px ${ui}`).catch(() => []);
+  await Promise.all([
+    document.fonts.load(`700 40px ${ui}`).catch(() => []),
+    document.fonts.load(`80px "Amiri Quran"`).catch(() => []),
+  ]);
+  const [palm, wheat, logo] = await loadArt();
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext("2d")!;
-  const g = ctx.createLinearGradient(0, 0, W * 0.4, H);
-  g.addColorStop(0, t.bg[0]);
-  g.addColorStop(1, t.bg[1]);
+
+  // Deep emerald with a warm light from the lantern.
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#0c4335");
+  g.addColorStop(1, "#05221b");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
-  pattern(ctx, t, W, H);
+  const glow = ctx.createRadialGradient(W / 2, 300, 10, W / 2, 360, 620);
+  glow.addColorStop(0, "rgba(255,214,140,0.28)");
+  glow.addColorStop(1, "rgba(255,214,140,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(230,199,125,0.07)";
+  ctx.lineWidth = 1.5;
+  for (let y = 40; y < H; y += 120)
+    for (let x = (y / 120) % 2 ? 60 : 0; x < W + 60; x += 120) star(ctx, x, y, 20);
 
-  // A soft card with a thin accent border.
-  const m = 64;
-  roundRect(ctx, m, m, W - 2 * m, H - 2 * m, 48);
-  ctx.fillStyle = t.soft;
+  // The mihrab: a soft inner light and a double gold line.
+  archPath(ctx, 0);
+  ctx.fillStyle = "rgba(255,236,190,0.06)";
   ctx.fill();
-  ctx.strokeStyle = t.accent;
-  ctx.globalAlpha = 0.55;
-  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = 4;
   ctx.stroke();
+  archPath(ctx, 18);
+  ctx.strokeStyle = "rgba(230,199,125,0.55)";
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+  ctx.strokeStyle = "rgba(230,199,125,0.7)";
+  ctx.lineWidth = 1.6;
+  star(ctx, W / 2, 92, 14);
+  for (const x of [60, W - 60]) star(ctx, x, 440, 10);
+
+  // The lantern, hanging from the arch.
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(W / 2, 150);
+  ctx.lineTo(W / 2, 196);
+  ctx.stroke();
+  const lg = ctx.createRadialGradient(W / 2, 236, 4, W / 2, 236, 120);
+  lg.addColorStop(0, "rgba(255,226,160,0.75)");
+  lg.addColorStop(1, "rgba(255,226,160,0)");
+  ctx.fillStyle = lg;
+  ctx.beginPath();
+  ctx.arc(W / 2, 236, 120, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - 16, 206);
+  ctx.lineTo(W / 2 + 16, 206);
+  ctx.lineTo(W / 2 + 26, 222);
+  ctx.lineTo(W / 2 - 26, 222);
+  ctx.closePath();
+  ctx.fillStyle = GOLD;
+  ctx.fill();
+  roundRect(ctx, W / 2 - 22, 224, 44, 52, 10);
+  ctx.fillStyle = "rgba(255,232,170,0.95)";
+  ctx.fill();
+  ctx.strokeStyle = GOLD;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - 14, 280);
+  ctx.lineTo(W / 2 + 14, 280);
+  ctx.lineTo(W / 2, 296);
+  ctx.closePath();
+  ctx.fillStyle = GOLD;
+  ctx.fill();
+
+  // Palm and wheat at the foot of the mihrab.
+  ctx.globalAlpha = 0.85;
+  if (palm) ctx.drawImage(palm, 40, 1088 - 360, (palm.width / palm.height) * 360, 360);
+  if (wheat) {
+    const ww = (wheat.width / wheat.height) * 360;
+    ctx.drawImage(wheat, W - 40 - ww, 1088 - 360, ww, 360);
+  }
   ctx.globalAlpha = 1;
 
-  const logo = await mark();
-  const top = m + 70;
-  if (logo) ctx.drawImage(logo, W / 2 - 52, top, 104, 104);
-
-  // The ayah: as large as fits.
-  const area = { top: top + 160, bottom: H - m - 230, width: W - 2 * (m + 70) };
-  let fs = H > 1500 ? 92 : 82;
+  // The ayah: as large as fits inside the mihrab.
+  const area = { top: 330, bottom: 860, width: 760 };
+  let fs = 96;
   let lay = layout(ctx, input.words, fs, area.width);
-  while (fs > 28 && lay.lines.length * fs * 1.8 > area.bottom - area.top) {
-    fs -= 3;
+  while (fs > 26 && lay.lines.length * fs * 1.8 > area.bottom - area.top) {
+    fs -= 2;
     lay = layout(ctx, input.words, fs, area.width);
   }
   const lineH = fs * 1.8;
   let y = area.top + (area.bottom - area.top - lay.lines.length * lineH) / 2 + fs;
-  ctx.fillStyle = t.ink;
+  ctx.fillStyle = CREAM;
   ctx.textBaseline = "alphabetic";
+  ctx.shadowColor = "rgba(0,0,0,0.35)";
+  ctx.shadowBlur = 8;
   for (const line of lay.lines) {
     let x = W / 2 + line.width / 2;
     for (const { w, width } of line.words) {
@@ -214,44 +197,51 @@ async function render(input: CardInput, t: Theme, size: (typeof SIZES)[number]):
     }
     y += lineH;
   }
+  ctx.shadowBlur = 0;
 
-  // The reference in a pill, then the site.
+  // The reference in a gold pill.
   ctx.direction = "rtl";
   ctx.textAlign = "center";
-  ctx.font = `700 40px ${ui}`;
-  const rw = ctx.measureText(input.ref).width + 80;
-  const ry = H - m - 190;
-  roundRect(ctx, W / 2 - rw / 2, ry, rw, 76, 38);
-  ctx.fillStyle = t.accent;
-  ctx.globalAlpha = 0.16;
+  ctx.font = `700 36px ${ui}`;
+  const rw = ctx.measureText(input.ref).width + 70;
+  roundRect(ctx, W / 2 - rw / 2, 930, rw, 68, 34);
+  ctx.fillStyle = "rgba(230,199,125,0.16)";
   ctx.fill();
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = t.accent;
-  ctx.fillText(input.ref, W / 2, ry + 52);
-  ctx.fillStyle = t.ink;
-  ctx.globalAlpha = 0.7;
-  ctx.font = `600 30px ${ui}`;
-  ctx.fillText("كنوز المحراب · kunuzalmihrab.com", W / 2, H - m - 50);
-  ctx.globalAlpha = 1;
+  ctx.strokeStyle = "rgba(230,199,125,0.6)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.fillStyle = GOLD;
+  ctx.fillText(input.ref, W / 2, 976);
+
+  // The brand.
+  if (logo) ctx.drawImage(logo, W / 2 - 34, 1104, 68, 68);
+  ctx.fillStyle = GOLD;
+  ctx.font = `76px "Amiri Quran", serif`;
+  ctx.fillText("كنوز المحراب", W / 2, 1250);
+  ctx.fillStyle = "rgba(247,238,219,0.72)";
+  ctx.font = `600 28px ${ui}`;
+  ctx.fillText("kunuzalmihrab.com", W / 2, 1302);
   return canvas;
+}
+
+function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
 }
 
 const toBlob = (c: HTMLCanvasElement) =>
   new Promise<Blob | null>((ok) => c.toBlob((b) => ok(b), "image/png"));
 
-function saved(): { theme: string; size: string } {
-  try {
-    return { theme: "emerald", size: "post", ...JSON.parse(localStorage.getItem(KEY) ?? "{}") };
-  } catch {
-    return { theme: "emerald", size: "post" };
-  }
-}
-
-/** Opens the share sheet for an ayah. */
+/** Opens the share sheet for an ayah: the picture, ready to share, and a video with the recitation. */
 export async function openShare(input: CardInput) {
   document.querySelector(".sc-sheet")?.remove();
   const A = ar();
-  const choice = saved();
+  const [s, n] = input.key.split(":");
   const box = document.createElement("div");
   box.className = "sc-sheet";
   box.setAttribute("role", "dialog");
@@ -259,77 +249,30 @@ export async function openShare(input: CardInput) {
   box.innerHTML = `<div class="sc-panel">
     <div class="sc-head"><strong></strong><button type="button" class="btn btn-icon sc-x">✕</button></div>
     <div class="sc-preview"><img alt=""><span class="sc-wait"></span></div>
-    <div class="sc-row sc-themes"></div>
-    <div class="sc-row sc-sizes"></div>
     <div class="sc-actions">
       <button type="button" class="btn btn-primary sc-share"></button>
+      <a class="btn sc-video"></a>
       <button type="button" class="btn sc-dl"></button>
       <button type="button" class="btn sc-text"></button>
-      <button type="button" class="btn sc-link"></button>
     </div>
   </div>`;
-  const $ = <T extends HTMLElement>(s: string) => box.querySelector<T>(s)!;
+  const $ = <T extends HTMLElement>(q: string) => box.querySelector<T>(q)!;
   $("strong").textContent = input.ref;
-  $(".sc-share").textContent = A ? "↗ شارك الصورة" : "↗ Share image";
+  $(".sc-share").textContent = A ? "↗ شارك الصورة" : "↗ Share the picture";
+  const video = $<HTMLAnchorElement>(".sc-video");
+  video.textContent = A ? "🎬 فيديو بصوت القارئ" : "🎬 Video with the recitation";
+  video.href = `/${A ? "ar" : "en"}/media?s=${s}&a=${n}`;
   $(".sc-dl").textContent = A ? "⬇ تحميل" : "⬇ Download";
   $(".sc-text").textContent = A ? "انسخ النص" : "Copy text";
-  $(".sc-link").textContent = A ? "انسخ الرابط" : "Copy link";
-  const img = $<HTMLImageElement>("img");
+  const im = $<HTMLImageElement>("img");
   const wait = $(".sc-wait");
+  wait.textContent = A ? "يجهّز الصورة…" : "Preparing…";
   let canvas: HTMLCanvasElement | null = null;
-  let token = 0;
-  const chip = (row: HTMLElement, id: string, label: string, on: boolean, swatch?: Theme) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "sc-chip";
-    b.dataset.v = id;
-    b.setAttribute("aria-pressed", String(on));
-    if (swatch) {
-      const s = document.createElement("i");
-      s.style.background = `linear-gradient(135deg, ${swatch.bg[0]}, ${swatch.bg[1]})`;
-      s.style.borderColor = swatch.accent;
-      b.append(s);
-    }
-    b.append(label);
-    row.append(b);
-  };
-  for (const t of THEMES) chip($(".sc-themes"), t.id, A ? t.ar : t.en, t.id === choice.theme, t);
-  for (const s of SIZES) chip($(".sc-sizes"), s.id, A ? s.ar : s.en, s.id === choice.size);
-
-  async function draw() {
-    const my = ++token;
-    wait.textContent = A ? "يجهّز التصميم…" : "Preparing…";
-    const t = THEMES.find((x) => x.id === choice.theme) ?? THEMES[0]!;
-    const s = SIZES.find((x) => x.id === choice.size) ?? SIZES[0]!;
-    const c = await render(input, t, s);
-    if (my !== token) return;
-    canvas = c;
-    img.src = c.toDataURL("image/jpeg", 0.82);
-    img.style.aspectRatio = `${s.w} / ${s.h}`;
-    wait.textContent = "";
-  }
+  const url = `${location.origin}/${A ? "ar" : "en"}/quran/${s}/${n}`;
+  const name = `kunuz-${input.key.replace(":", "-")}.png`;
   box.addEventListener("click", async (e) => {
     const el = e.target as HTMLElement;
     if (el === box || el.closest(".sc-x")) return box.remove();
-    const c = el.closest<HTMLButtonElement>(".sc-chip");
-    if (c) {
-      const row = c.parentElement!;
-      row.querySelectorAll(".sc-chip").forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
-      if (row.classList.contains("sc-themes")) choice.theme = c.dataset.v!;
-      else choice.size = c.dataset.v!;
-      try {
-        localStorage.setItem(KEY, JSON.stringify(choice));
-      } catch {
-        // for this visit only
-      }
-      return void draw();
-    }
-    const name = `kunuz-${input.key.replace(":", "-")}.png`;
-    const done = (b: HTMLElement, text: string) => {
-      const old = b.textContent;
-      b.textContent = text;
-      setTimeout(() => (b.textContent = old), 1600);
-    };
     if (el.closest(".sc-share") || el.closest(".sc-dl")) {
       if (!canvas) return;
       const blob = await toBlob(canvas);
@@ -337,7 +280,7 @@ export async function openShare(input: CardInput) {
       const file = new File([blob], name, { type: "image/png" });
       if (el.closest(".sc-share") && navigator.canShare?.({ files: [file] })) {
         try {
-          await navigator.share({ files: [file], text: `${input.ref}\n${location.origin}` });
+          await navigator.share({ files: [file], text: `${input.ref}\n${url}` });
           return;
         } catch (err) {
           if (err instanceof DOMException && err.name === "AbortError") return;
@@ -349,15 +292,11 @@ export async function openShare(input: CardInput) {
       a.click();
       return;
     }
-    const [s, n] = input.key.split(":");
-    const url = `${location.origin}/${A ? "ar" : "en"}/quran/${s}/${n}`;
     if (el.closest(".sc-text")) {
       await navigator.clipboard?.writeText(`${input.plain}\n[${input.ref}]\n${url}`).catch(() => undefined);
-      return done(el, A ? "✓ نُسخ" : "✓ Copied");
-    }
-    if (el.closest(".sc-link")) {
-      await navigator.clipboard?.writeText(url).catch(() => undefined);
-      return done(el, A ? "✓ نُسخ" : "✓ Copied");
+      const old = el.textContent;
+      el.textContent = A ? "✓ نُسخ" : "✓ Copied";
+      setTimeout(() => (el.textContent = old), 1600);
     }
   });
   document.addEventListener(
@@ -368,7 +307,9 @@ export async function openShare(input: CardInput) {
     { once: true },
   );
   document.body.append(box);
-  await draw();
+  canvas = await render(input);
+  im.src = canvas.toDataURL("image/jpeg", 0.85);
+  wait.textContent = "";
 }
 
 let names: Promise<{ n: number; ar: string; en: string }[]> | null = null;

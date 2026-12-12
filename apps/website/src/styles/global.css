@@ -2365,7 +2365,8 @@ main h1.page-title::after {
   grid-template-columns: 1fr 1fr;
   gap: var(--space-2);
 }
-.sc-actions .sc-share {
+.sc-actions .sc-share,
+.sc-actions .sc-video {
   grid-column: 1 / -1;
   font-size: var(--text-lg);
 }
