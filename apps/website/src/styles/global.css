@@ -2271,3 +2271,104 @@ main h1.page-title::after {
     color-mix(in srgb, var(--sec, var(--color-primary)) 35%, transparent)
   );
 }
+
+/* Quick share of an ayah as a picture (scripts/share-card.ts). */
+.sc-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  background: rgb(15 12 8 / 0.5);
+  backdrop-filter: blur(3px);
+}
+@media (min-width: 48rem) {
+  .sc-sheet {
+    align-items: center;
+  }
+}
+.sc-panel {
+  display: grid;
+  gap: var(--space-3);
+  inline-size: min(100%, 30rem);
+  max-block-size: 94dvh;
+  overflow: auto;
+  padding: var(--space-4) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: var(--color-bg);
+  box-shadow: 0 -12px 40px rgb(0 0 0 / 0.3);
+}
+@media (min-width: 48rem) {
+  .sc-panel {
+    border-radius: 1.5rem;
+  }
+}
+.sc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.sc-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: 12rem;
+}
+.sc-preview img {
+  display: block;
+  max-block-size: 46dvh;
+  max-inline-size: 100%;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.22);
+}
+.sc-wait {
+  position: absolute;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.sc-row {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-block: 0.15rem;
+  scrollbar-width: none;
+}
+.sc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: none;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.sc-chip i {
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  border-radius: 50%;
+  border: 2px solid;
+}
+.sc-chip[aria-pressed="true"] {
+  border-color: var(--color-link);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-link) 25%, transparent);
+}
+.sc-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+.sc-actions .sc-share {
+  grid-column: 1 / -1;
+  font-size: var(--text-lg);
+}
+.mushaf-bar .btn-share {
+  font-weight: 700;
+}

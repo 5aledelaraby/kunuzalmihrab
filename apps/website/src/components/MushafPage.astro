@@ -44,6 +44,7 @@ const names = Object.fromEntries([...nums].map((s) => [s, surahs.find((x) => x.n
 <div class="mushaf-bar card" data-mushaf-bar hidden>
   <span data-bar-label></span>
   <button type="button" class="btn btn-primary" data-bar-play>▶ {t(locale, "quran.listenFromAyah")}</button>
+  <button type="button" class="btn btn-share" data-bar-share>↗ {locale === "ar" ? "شارك" : "Share"}</button>
   <a class="btn" data-bar-tafsir href="#">{t(locale, "quran.tafsir")}</a>
   <button type="button" class="btn btn-icon" data-bar-close aria-label={t(locale, "player.close")}>✕</button>
 </div>

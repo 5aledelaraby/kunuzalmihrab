@@ -6,6 +6,7 @@
  * Tapping a word selects its ayah (listen from there, open its tafsir).
  */
 import { pageFont, pageVerses, type QVerse, type QWord } from "../lib/qcf";
+import { openShare, refOf } from "./share-card";
 
 const VIEW_KEY = "kunuz:v1:page-view";
 const BISMILLAH = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ";
@@ -176,6 +177,7 @@ function select(word: HTMLElement) {
     ? `الآية ${Number(a).toLocaleString("ar-EG")}`
     : `Ayah ${key}`;
   bar.querySelector<HTMLElement>("[data-bar-play]")!.dataset.playAyah = key;
+  bar.querySelector<HTMLElement>("[data-bar-share]")!.dataset.key = key;
   bar.querySelector<HTMLAnchorElement>("[data-bar-tafsir]")!.href =
     `/${ar ? "ar" : "en"}/quran/${s}#v${s}-${a}`;
   bar.hidden = false;
@@ -194,6 +196,11 @@ document.addEventListener("click", (e) => {
     show(mode);
     return;
   }
+  const share = el?.closest<HTMLElement>("[data-bar-share]");
+  if (share?.dataset.key) {
+    void shareAyah(share.dataset.key);
+    return;
+  }
   const w = el?.closest<HTMLElement>(".mushaf .mw");
   if (w) return select(w);
   if (el?.closest("[data-bar-close]")) {
@@ -205,3 +212,15 @@ document.addEventListener("click", (e) => {
 document.addEventListener("astro:page-load", () => {
   if (document.querySelector("[data-mushaf-wrap]")) show(view());
 });
+
+/** The ayah in the page's own glyphs (or its text while the page font loads), to share. */
+async function shareAyah(key: string) {
+  const spans = [...document.querySelectorAll<HTMLElement>(`.mushaf .mw[data-key="${key}"]`)];
+  const words = spans.map((s) => ({ text: s.textContent ?? "", font: getComputedStyle(s).fontFamily }));
+  const [s, a] = key.split(":").map(Number) as [number, number];
+  const plain = await fetch(`/data/surah/${s}.json`)
+    .then((r) => r.json() as Promise<{ a: number; t: string }[]>)
+    .then((d) => d.find((x) => x.a === a)?.t.trim() ?? "")
+    .catch(() => "");
+  void openShare({ key, words, ref: await refOf(key), plain });
+}
