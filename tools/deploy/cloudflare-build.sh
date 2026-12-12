@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Build command for Cloudflare Workers Builds (Settings > Builds of the kunuz-al-mihrab Worker,
+# root directory apps/api). Same steps as .github/workflows/deploy-production.yml, which needs
+# GitHub Actions minutes; the full checks (pnpm check, browser tests) run before each push.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+export MIHRAB_ENV=production MIHRAB_PUBLISH_PENDING=true
+export SITE_URL=https://kunuzalmihrab.com PUBLIC_API_URL=https://kunuzalmihrab.com
+command -v pnpm >/dev/null || npm install -g pnpm@10.28.0
+pnpm install --frozen-lockfile
+pnpm db:seed:generate
+pnpm --filter @mihrab/website build
+
+cd apps/website/dist
+fail() { echo "BUILD CHECK FAILED: $1"; exit 1; }
+test -f ar.html && test -f en.html && test -f 404.html || fail "main pages missing"
+grep -q "كنوز المحراب" ar.html || fail "Arabic brand name missing"
+grep -q 'rel="canonical" href="https://kunuzalmihrab.com/ar"' ar.html || fail "canonical URL is not the production domain"
+grep -q 'content="index, follow"' ar.html || fail "production pages must be indexable"
+grep -q "ٱلْحَمْدُ" ar/quran/1.html || fail "Quran text missing from the surah pages"
+grep -q "connect-src 'self' https://kunuzalmihrab.com" _headers || fail "CSP does not allow the production API"
+echo "build checks passed"
