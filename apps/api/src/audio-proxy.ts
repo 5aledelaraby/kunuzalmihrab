@@ -183,7 +183,7 @@ export async function handleAudioRoute(
         const first = r.surahs[0];
         if (folder && first && (await hostedTiming(env, request, folder, first))) ids.push(r.id);
       }
-      return json({ recitations: ids }, 200, DAY);
+      return json({ recitations: ids }, 200, 3600); // an hour: a newly timed recitation shows up soon
     } catch (err) {
       console.error(JSON.stringify({ level: "error", route: "audio-timing-reads", error: String(err) }));
       return json({ title: "Timing unavailable", status: 502 }, 502);

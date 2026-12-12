@@ -138,7 +138,7 @@ async function init(D: Data) {
   try {
     const [cat, reads] = await Promise.all([
       loadCatalog(),
-      fetch("/audio-timing/reads.json").then((r) => r.json() as Promise<{ recitations: number[] }>),
+      fetch("/audio-timing/reads.json?v=2").then((r) => r.json() as Promise<{ recitations: number[] }>),
     ]);
     const ok = new Set(reads.recitations);
     recs = cat.recitations.filter((r) => ok.has(r.id));

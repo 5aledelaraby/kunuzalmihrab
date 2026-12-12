@@ -316,7 +316,7 @@ function init(D: Data) {
   let recs: CatalogRecitation[] = [];
   const ready = Promise.all([
     loadCatalog(),
-    fetch("/audio-timing/reads.json").then((r) => r.json() as Promise<{ recitations: number[] }>),
+    fetch("/audio-timing/reads.json?v=2").then((r) => r.json() as Promise<{ recitations: number[] }>),
   ])
     .then(([cat, reads]) => {
       const ok = new Set(reads.recitations);
