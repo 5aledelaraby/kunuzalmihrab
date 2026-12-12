@@ -551,6 +551,49 @@
       },
       "status": "compliant",
       "action": "Keep the file verbatim; name and link the Quranic Arabic Corpus wherever roots are shown."
+    },
+    {
+      "path": "data/reciters/local.json",
+      "sha256": "937d8d2fa6be7287f46c5b28c1078b9934462c7de296ae7c41b9f1647f3a42f7",
+      "hashed": true,
+      "records": 1,
+      "contains": [
+        "recitations the site hosts itself: reciter names, riwayah, server URL, available surahs"
+      ],
+      "sourceIds": [],
+      "provider": "Owner (Kunuz Al Mihrab)",
+      "providerVersion": "1",
+      "retrievedAt": "2026-12-12T09:45:00Z",
+      "licence": {
+        "document": null,
+        "documentDate": null,
+        "readOn": "2026-12-12",
+        "note": "Ali Al-Naqrashi Wahman's murattal recitation (originally published by Midad, midad.com/collection/461156). The owner states the reciter gave him permission to publish it (2026-12-12) and keeps the written permission."
+      },
+      "rights": {
+        "display": {
+          "value": "conditional",
+          "note": "With the reciter's permission, as stated by the owner."
+        },
+        "store": {
+          "value": "conditional",
+          "note": "With the reciter's permission, as stated by the owner."
+        },
+        "redistribute": {
+          "value": "conditional",
+          "note": "Served from this site only, with the reciter's permission as stated by the owner."
+        },
+        "modify": {
+          "value": "not_allowed",
+          "note": "Audio stored as received."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "Not covered by the permission."
+        }
+      },
+      "status": "unknown",
+      "action": "Owner keeps the reciter's written permission; also tell Midad, the original publisher, if they ask."
     }
   ]
 }
