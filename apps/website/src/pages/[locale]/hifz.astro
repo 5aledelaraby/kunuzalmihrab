@@ -14,6 +14,7 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { ayahs, juzIndex, surahs } from "../../lib/data";
 import { surahName } from "../../lib/names";
+import Icon from "../../components/Icon.astro";
 import { HIFZ_ARTICLES } from "../../lib/hifz-articles";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 
@@ -362,11 +363,11 @@ const learnChips = [
       <button type="button" class="btn" data-add-student>＋ {T.addStudent}</button>
     </div>
     <div class="hz-tabs" role="tablist">
-      <button type="button" role="tab" aria-selected="true" data-tab="learn"><span class="hz-tab-ic" aria-hidden="true">📖</span>{T.tabLearn}</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="test"><span class="hz-tab-ic" aria-hidden="true">🎙️</span>{T.tabTest}</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="review"><span class="hz-tab-ic" aria-hidden="true">🔁</span>{T.tabReview} <span class="hz-badge" data-due-badge hidden></span></button>
-      <button type="button" role="tab" aria-selected="false" data-tab="progress"><span class="hz-tab-ic" aria-hidden="true">📈</span>{T.tabProgress}</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="plan"><span class="hz-tab-ic" aria-hidden="true">🗓️</span>{T.tabPlan}</button>
+      <button type="button" role="tab" aria-selected="true" data-tab="learn"><span class="hz-tab-ic" style="--c:#1f7a5a" aria-hidden="true"><Icon name="book" /></span>{T.tabLearn}</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="test"><span class="hz-tab-ic" style="--c:#2f6aa8" aria-hidden="true"><Icon name="mic" /></span>{T.tabTest}</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="review"><span class="hz-tab-ic" style="--c:#b26a12" aria-hidden="true"><Icon name="clock" /></span>{T.tabReview} <span class="hz-badge" data-due-badge hidden></span></button>
+      <button type="button" role="tab" aria-selected="false" data-tab="progress"><span class="hz-tab-ic" style="--c:#7a4fb0" aria-hidden="true"><Icon name="compass" /></span>{T.tabProgress}</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="plan"><span class="hz-tab-ic" style="--c:#a8473f" aria-hidden="true"><Icon name="listView" /></span>{T.tabPlan}</button>
     </div>
 
     <div class="card hz-range" data-range>
@@ -2100,8 +2101,21 @@ const learnChips = [
     font-size: 0.8rem;
   }
   .hz-tab-ic {
-    font-size: 1.15rem;
-    line-height: 1;
+    display: grid;
+    place-items: center;
+    inline-size: 1.9rem;
+    block-size: 1.9rem;
+    border-radius: 0.6rem;
+    background: color-mix(in srgb, var(--c) 16%, var(--color-bg));
+    color: var(--c);
+  }
+  .hz-tab-ic svg {
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
+  }
+  .hifz .hz-tabs button[aria-selected="true"] .hz-tab-ic {
+    background: rgb(255 255 255 / 0.22);
+    color: #fff;
   }
   .hifz .hz-tabs button[aria-selected="true"] {
     background: linear-gradient(135deg, var(--hz-brand), var(--hz-brand-2));

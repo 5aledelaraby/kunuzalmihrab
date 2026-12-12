@@ -40,6 +40,7 @@ const playerLabels = Object.fromEntries(Object.entries(messages).filter(([k]) =>
 const robots = noindex || ENVIRONMENT !== "production" ? "noindex, nofollow" : "index, follow";
 const ogImage = `${SITE_URL.replace(/\/$/, "")}/brand/og-${locale === "ar" ? "ar" : "en"}.png`;
 const pageJsonLd = webPageJsonLd({ url: canonical, name: fullTitle, description: desc, inLanguage: locale, site: `${SITE_URL.replace(/\/$/, "")}/${locale}` });
+import { sectionStyle } from "../lib/section-style";
 ---
 
 <!doctype html>
@@ -127,7 +128,7 @@ const pageJsonLd = webPageJsonLd({ url: canonical, name: fullTitle, description:
     {policy.pendingBanner && <div class="dev-banner" role="note">{t(locale, "sources.pendingBanner")} <a href={`/${locale}/sources`}>{t(locale, "nav.sources")}</a></div>}
     <Header locale={locale} path={path} />
     <SiteSettings locale={locale} path={path} />
-    <main id="content" tabindex="-1">
+    <main id="content" tabindex="-1" style={`--sec:${sectionStyle(path).c}`}>
       <slot />
     </main>
     <Footer locale={locale} />

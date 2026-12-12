@@ -2254,3 +2254,20 @@ section.mushaf[data-mushaf] {
   border-radius: 999px;
   background: color-mix(in srgb, var(--color-accent) 22%, transparent);
 }
+
+/* Each section's own colour (lib/section-style.ts, set on <main> as --sec): a short bar under the
+   page title, so sections are told apart at a glance. */
+main > .container > h1::after,
+main h1.page-title::after {
+  content: "";
+  display: block;
+  inline-size: 3rem;
+  block-size: 0.28rem;
+  margin-block-start: 0.45rem;
+  border-radius: 1rem;
+  background: linear-gradient(
+    90deg,
+    var(--sec, var(--color-primary)),
+    color-mix(in srgb, var(--sec, var(--color-primary)) 35%, transparent)
+  );
+}

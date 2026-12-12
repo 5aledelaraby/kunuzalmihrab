@@ -3,6 +3,7 @@ import { t } from "@mihrab/i18n";
 import { taxonomy } from "@mihrab/content/taxonomy";
 import { organizationJsonLd, websiteJsonLd } from "@mihrab/seo";
 import Icon from "../../components/Icon.astro";
+import { PALETTE, sectionStyle } from "../../lib/section-style";
 import SurahCard from "../../components/SurahCard.astro";
 import { TOPICS } from "../../lib/topics";
 import Wordmark from "../../components/Wordmark.astro";
@@ -207,12 +208,12 @@ const names = surahs.map((s) => surahName(s, locale));
     <h2 class="section-title">{t(locale, "home.pillars")}</h2>
     <ul class="grid plain pillars">
       {
-        visibleSections(taxonomy.pillars).map((p) => (
-          <li>
+        visibleSections(taxonomy.pillars).map((p, i) => (
+          <li style={`--c:${p.href ? sectionStyle(p.href).c : PALETTE[i % PALETTE.length]}`}>
             {p.href ? (
               <a class="card pillar" href={`/${locale}${p.href}`}>
                 <span class="pillar-name">
-                  <Icon name="sparkle" />
+                  <span class="pillar-ic"><Icon name={sectionStyle(p.href).icon} /></span>
                   {locale === "ar" ? p.ar : p.en}
                 </span>
                 {!PUBLIC_SITE && <span class="badge" data-status={p.status}>{t(locale, `status.${p.status}`)}</span>}
@@ -221,7 +222,7 @@ const names = surahs.map((s) => surahName(s, locale));
             ) : (
               <div class="card pillar">
                 <span class="pillar-name">
-                  <Icon name="sparkle" />
+                  <span class="pillar-ic"><Icon name="sparkle" /></span>
                   {locale === "ar" ? p.ar : p.en}
                 </span>
                 {!PUBLIC_SITE && <span class="badge" data-status={p.status}>{t(locale, `status.${p.status}`)}</span>}
@@ -762,9 +763,26 @@ const names = surahs.map((s) => surahName(s, locale));
     align-items: center;
     gap: var(--space-2);
   }
+  .pillar-ic {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: 0.65rem;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--c) 22%, var(--color-bg)), color-mix(in srgb, var(--c) 9%, var(--color-bg)));
+    border: 1px solid color-mix(in srgb, var(--c) 25%, transparent);
+    color: var(--c);
+  }
+  :global(:root[data-theme="dark"]) .pillar-ic {
+    color: color-mix(in srgb, var(--c) 55%, #fff);
+  }
   .pillar-name :global(svg) {
-    inline-size: 1rem;
-    color: var(--color-accent);
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
+  }
+  .pillar {
+    border-inline-start: 3px solid color-mix(in srgb, var(--c) 55%, transparent);
   }
   div.pillar {
     color: var(--color-text-muted);

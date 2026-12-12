@@ -5,6 +5,7 @@
  */
 import { t, type Locale } from "@mihrab/i18n";
 import Icon from "./Icon.astro";
+import { sectionStyle } from "../lib/section-style";
 
 interface Props {
   locale: Locale;
@@ -41,7 +42,7 @@ const moreActive = more.some((m) => active(m.href));
 <nav class="tabbar" aria-label={t(locale, "nav.menu")}>
   {
     tabs.map((tab) => (
-      <a href={tab.href} class="tab" aria-current={active(tab.href, tab.exact) ? "page" : undefined}>
+      <a href={tab.href} class="tab" aria-current={active(tab.href, tab.exact) ? "page" : undefined} style={`--c:${sectionStyle(tab.href).c}`}>
         <Icon name={tab.icon} />
         <span>{t(locale, tab.label)}</span>
       </a>
@@ -57,9 +58,9 @@ const moreActive = more.some((m) => active(m.href));
         {
           more.map((m) => (
             <li>
-              <a href={m.href} aria-current={active(m.href) ? "page" : undefined}>
+              <a href={m.href} aria-current={active(m.href) ? "page" : undefined} style={`--c:${sectionStyle(m.href).c}`}>
                 <span class="more-ic">
-                  <Icon name={m.icon} />
+                  <Icon name={sectionStyle(m.href).icon} />
                 </span>
                 {t(locale, m.label)}
               </a>
@@ -123,9 +124,16 @@ const moreActive = more.some((m) => active(m.href));
   .tab :global(svg) {
     inline-size: 1.4rem;
     block-size: 1.4rem;
+    color: color-mix(in srgb, var(--c, var(--color-text-muted)) 75%, var(--color-text-muted));
+  }
+  .tab-more > .tab {
+    --c: #7a4fb0;
   }
   .tab[aria-current="page"] {
-    color: var(--color-link);
+    color: var(--c, var(--color-link));
+  }
+  :global(:root[data-theme="dark"]) .tab[aria-current="page"] {
+    color: color-mix(in srgb, var(--c, var(--color-link)) 55%, #fff);
   }
   .tab[aria-current="page"] :global(svg) {
     filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-primary) 25%, transparent));
@@ -157,13 +165,23 @@ const moreActive = more.some((m) => active(m.href));
   .more-sheet a[aria-current="page"] {
     background: color-mix(in srgb, var(--color-primary) 16%, transparent);
   }
+  /* A small tile in the section's own colour. */
   .more-ic {
     display: grid;
     place-items: center;
-    color: var(--color-link);
+    flex: none;
+    inline-size: 2.1rem;
+    block-size: 2.1rem;
+    border-radius: 0.7rem;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--c) 22%, var(--color-bg)), color-mix(in srgb, var(--c) 10%, var(--color-bg)));
+    border: 1px solid color-mix(in srgb, var(--c) 25%, transparent);
+    color: var(--c);
+  }
+  :global(:root[data-theme="dark"]) .more-ic {
+    color: color-mix(in srgb, var(--c) 55%, #fff);
   }
   .more-ic :global(svg) {
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
   }
 </style>
