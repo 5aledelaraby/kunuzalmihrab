@@ -23,6 +23,8 @@ const { locale } = Astro.props;
         <p class="muted links">
           <a href={`/${locale}/encyclopedia`}>{t(locale, "nav.encyclopedia")}</a>
           <span aria-hidden="true">·</span>
+          <a href={`/${locale === "ar" ? "ar" : "en"}/guides`}>{locale === "ar" ? "الأدلة" : "Guides"}</a>
+          <span aria-hidden="true">·</span>
           <a href={`/${locale}/contact`}>{t(locale, "nav.contact")}</a>
         </p>
       ) : (

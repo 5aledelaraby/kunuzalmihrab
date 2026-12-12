@@ -49,6 +49,12 @@ describe("pages made only in Arabic and English", () => {
     // The memorization articles; the memorization page itself exists in every language.
     const article = await site.fetch(new Request("https://kunuzalmihrab.com/fr/hifz/guide"), env, ctx);
     expect(article.headers.get("location")).toBe("https://kunuzalmihrab.com/en/hifz/guide");
+    const guide = await site.fetch(
+      new Request("https://kunuzalmihrab.com/fr/guides/khatma-planner"),
+      env,
+      ctx,
+    );
+    expect(guide.headers.get("location")).toBe("https://kunuzalmihrab.com/en/guides/khatma-planner");
     const page = await site.fetch(new Request("https://kunuzalmihrab.com/fr/hifz"), env, ctx);
     expect(page.status).toBe(200);
   });

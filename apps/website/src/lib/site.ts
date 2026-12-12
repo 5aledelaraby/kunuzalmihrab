@@ -89,7 +89,7 @@ export const localePaths = () => LOCALES.map((locale) => ({ params: { locale } }
 export const fullLocalePaths = () => FULL_LOCALES.map((locale) => ({ params: { locale } }));
 /** Paths that exist only in the full languages (other languages are redirected by the site worker). */
 export const FULL_ONLY =
-  /^\/(quran\/(page|juz|hizb)(\/|$)|reciters\/|hifz\/|library$|encyclopedia$|sources$)/;
+  /^\/(quran\/(page|juz|hizb)(\/|$)|reciters\/|hifz\/|guides(\/|$)|library$|encyclopedia$|sources$)/;
 /** The languages a path (such as "/quran/page/5") exists in. */
 export const localesFor = (path: string): readonly Locale[] =>
   AR_ONLY.test(path) || AR_TOPICS.has(path) ? ["ar"] : FULL_ONLY.test(path) ? FULL_LOCALES : LOCALES;
