@@ -1,1 +1,752 @@
-{ "ui": {}, "hifz": {}, "guides": {} }
+{
+  "ui": {
+    "Memorize the Quran": "Mémoriser le Coran",
+    "Questions": "Questions fréquentes",
+    "More articles": "Autres articles",
+    "More on memorizing and reciting": "Autres articles sur la mémorisation et la récitation",
+    "Kunuz Al Mihrab guides: how to use the site": "Guides de Kunuz Al Mihrab : comment utiliser le site",
+    "Simple guides to every part of Kunuz Al Mihrab: reading the Quran, memorizing and reciting, khatma, ayah videos, radio, adhkar and search.": "Des guides simples pour chaque partie de Kunuz Al Mihrab : lire le Coran, mémoriser et réciter, la khatma, les vidéos de versets, la radio, les adhkar et la recherche.",
+    "Memorizing and reciting": "Mémoriser et réciter",
+    "The site's sections": "Les sections du site",
+    "Guides": "Guides",
+    "Kunuz Al Mihrab guides": "Guides de Kunuz Al Mihrab",
+    "More guides": "Autres guides",
+    "Kunuz Al Mihrab": "Kunuz Al Mihrab"
+  },
+  "hifz": {
+    "guide": {
+      "title": "Mémoriser et réciter le Coran en ligne gratuitement : toutes les fonctions de la page de mémorisation",
+      "description": "Mémorisez le Coran en ligne gratuitement : écoutez et répétez, récitez à voix haute pendant que l'IA marque chaque mot juste ou faux, testez-vous et révisez à temps.",
+      "lead": "La page de mémorisation de Kunuz Al Mihrab réunit en un seul endroit tout ce qu'il faut pour mémoriser le Coran par soi-même : mémoriser en écoutant et en répétant, se tester à voix haute ou en cachant des mots, réviser ce que l'on sait au bon moment, et suivre son plan et ses progrès. Gratuit, sans compte, sur téléphone et ordinateur.",
+      "blocks": [
+        {
+          "h": "1. Mémoriser : écouter et répéter",
+          "ul": [
+            "Choisissez des versets d'une sourate ou une page entière du mushaf, et un récitateur.",
+            "Répétez chaque verset jusqu'à 20 fois et tout le passage autant que vous voulez, ou sans fin.",
+            "« Enchaînement » : verset 1, puis 1–2, puis 1–3… jusqu'à ce que le passage tienne d'un bloc.",
+            "Une pause après chaque verset pour répéter après le récitateur, la vitesse, et le texte affiché, en indice ou caché."
+          ]
+        },
+        {
+          "h": "2. Réciter : cinq façons de vous tester",
+          "ul": [
+            "Récitation en direct : récitez tout le passage de mémoire ; les mots apparaissent au fur et à mesure, justes en vert, faux en rouge, sautés en orange.",
+            "Toucher pour dévoiler : tout ou partie du texte est caché ; touchez un mot pour le dévoiler, puis notez chaque verset.",
+            "Verset par verset à voix haute : chaque mot marqué juste ou manquant, avec les règles de tajwid du verset et la prononciation de chaque mot par le récitateur.",
+            "En tapant : tapez le verset de mémoire et vérifiez-le.",
+            "Exercices : compléter le verset, le verset suivant, le mot manquant, l'ordre des mots et quelle sourate, avec des mauvaises réponses tirées de versets semblables."
+          ],
+          "p": [
+            "« À partir d'un endroit au hasard » choisit trois versets que vous connaissez pour que vous continuiez à partir de là, comme le ferait un enseignant."
+          ]
+        },
+        {
+          "h": "3. Réviser : chaque verset le bon jour",
+          "p": [
+            "Chaque verset récité reçoit une date de révision : mieux vous le connaissez, plus elle s'éloigne ; une erreur le ramène au lendemain. L'onglet Réviser rassemble ce qui est dû aujourd'hui, avec vos versets les plus fragiles."
+          ]
+        },
+        {
+          "h": "4. Progrès : erreurs, séances et badges",
+          "ul": [
+            "Chiffres clés : versets mémorisés, précision, nombre de séances et de minutes, meilleure série.",
+            "Votre carte de mémorisation : chaque sourate, remplie selon ce que vous en savez, et vos jours d'activité sur 18 semaines.",
+            "Vos erreurs : les versets et les mots que vous manquez le plus, avec votre voix à chaque erreur.",
+            "Vos séances et leurs enregistrements, et les récitations faites ailleurs (cours ou mosquée).",
+            "Des badges qui vous encouragent à continuer."
+          ]
+        },
+        {
+          "h": "5. Mon plan : un objectif et une portion quotidienne",
+          "p": [
+            "Choisissez un juz ou une sourate, une quantité par jour en versets ou en pages, l'ordre (depuis le début, ou depuis la fin comme les enfants apprennent Juz Amma) et une date d'échéance. La portion de chaque jour s'affiche ; ajoutez un rappel quotidien à votre calendrier et imprimez un rapport de progrès."
+          ]
+        },
+        {
+          "h": "Et aussi",
+          "ul": [
+            "Versets semblables : à côté de chaque verset qui a un sosie, un bouton les affiche avec les mots qui diffèrent en couleur.",
+            "Identifier un verset par la voix : récitez-le et la page trouve où il se trouve.",
+            "L'aspect du Mushaf de Médine : les mots dans l'écriture du mushaf et sur ses lignes, ou en texte simple.",
+            "Des profils pour plusieurs personnes sur le même appareil, chacune avec ses progrès.",
+            "Les progrès restent sur votre appareil, avec un fichier de sauvegarde pour les transférer.",
+            "Partagez votre résultat et votre enregistrement."
+          ]
+        },
+        {
+          "p": [
+            "La page de mémorisation est une aide à l'entraînement personnel, pas un substitut à un enseignant pour vérifier le tajwid."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "La page de mémorisation est-elle gratuite ?",
+          "Oui, toutes les fonctions sont gratuites et aucun compte n'est nécessaire."
+        ],
+        [
+          "Fonctionne-t-elle sur téléphone ?",
+          "Oui, dans le navigateur, sur téléphone comme sur ordinateur ; la récitation à voix haute demande l'autorisation du micro."
+        ],
+        [
+          "Vérifie-t-elle le tajwid ?",
+          "Non. La récitation à voix haute compare les mots prononcés aux versets ; elle ne juge pas le tajwid."
+        ]
+      ],
+      "cta": "Ouvrir la page de mémorisation",
+      "keywords": [
+        "mémoriser le Coran en ligne",
+        "application hifz",
+        "apprendre le Coran par cœur",
+        "réciter le Coran en ligne",
+        "vérifier sa mémorisation du Coran",
+        "révision du Coran"
+      ]
+    },
+    "recite-aloud": {
+      "title": "Réciter le Coran à voix haute en ligne : vérifiez votre mémorisation mot par mot",
+      "description": "Récitez le Coran de mémoire à voix haute : l'IA marque chaque mot juste, faux ou sauté au fil de la récitation et garde votre voix à chaque erreur. Gratuit.",
+      "lead": "La récitation en direct vous écoute pendant que vous récitez un passage de mémoire : les mots apparaissent un à un et une erreur se voit aussitôt, comme si quelqu'un vous suivait à chaque récitation.",
+      "blocks": [
+        {
+          "h": "Pour commencer",
+          "ol": [
+            "Ouvrez la page de mémorisation et choisissez une sourate et des versets (ou une page du mushaf).",
+            "Ouvrez « Réciter », choisissez « Récitation en direct », puis « Commencer la récitation ».",
+            "Appuyez sur le micro, autorisez-le et récitez clairement.",
+            "Appuyez sur « Terminer » à la fin pour voir votre résultat."
+          ]
+        },
+        {
+          "h": "Ce que signifient les couleurs",
+          "ul": [
+            "Vert : un mot récité juste.",
+            "Rouge : un mot prononcé différemment ; touchez-le ensuite pour voir ce qui a été entendu.",
+            "Orange : un mot sauté.",
+            "Violet : un mot dévoilé avec « Coup d'œil » quand vous l'aviez oublié."
+          ]
+        },
+        {
+          "h": "Des options à votre mesure",
+          "ul": [
+            "Ce qui est caché : chaque mot, une part de mots au hasard, tout sauf la première lettre, ou rien pour lire en même temps.",
+            "« M'arrêter à la première erreur jusqu'à ce que je la corrige ».",
+            "« Coup d'œil » montre le mot suivant, et « Pause » quand vous en avez besoin.",
+            "Reconnaissance vocale par l'IA (plus précise) ou par le navigateur (plus rapide).",
+            "L'aspect du Mushaf de Médine ou le texte simple, et les numéros de versets cachés si vous le souhaitez."
+          ]
+        },
+        {
+          "h": "Ensuite",
+          "p": [
+            "Vous voyez les versets et les mots justes, chaque erreur avec un extrait de votre voix, et l'enregistrement de toute la séance. Récitez aussitôt à nouveau les versets manqués, et partagez votre résultat et votre enregistrement. Vos erreurs sont gardées dans « Progrès » pour que vous voyiez les mots que vous manquez le plus."
+          ]
+        },
+        {
+          "h": "Verset par verset, avec le tajwid",
+          "p": [
+            "Pour avancer lentement, choisissez « Ma voix » : récitez un verset à la fois, voyez chaque mot juste ou manquant, comparez votre enregistrement à celui du récitateur et ouvrez les règles de tajwid du verset ; touchez n'importe quel mot pour l'entendre par le récitateur."
+          ]
+        },
+        {
+          "h": "Pour un meilleur résultat",
+          "ul": [
+            "Récitez dans un endroit calme, près du micro.",
+            "Récitez clairement ; marquer une pause entre les versets ne pose pas de problème.",
+            "Coupez tout autre son sur l'appareil."
+          ]
+        },
+        {
+          "p": [
+            "La page de mémorisation est une aide à l'entraînement personnel, pas un substitut à un enseignant pour vérifier le tajwid."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "La récitation à voix haute vérifie-t-elle le tajwid ?",
+          "Non. Elle compare les mots prononcés aux mots des versets ; elle ne juge ni les prolongations, ni la ghunna, ni les points d'articulation."
+        ],
+        ["Faut-il un compte ?", "Non, ouvrez la page et commencez."],
+        [
+          "Cela fonctionne-t-il sur iPhone et Android ?",
+          "Oui, dans le navigateur, une fois le micro autorisé."
+        ]
+      ],
+      "cta": "Commencer à réciter à voix haute",
+      "keywords": [
+        "réciter le Coran en ligne",
+        "vérifier sa récitation du Coran",
+        "test de mémorisation du Coran",
+        "récitation du Coran avec IA",
+        "correcteur de récitation"
+      ]
+    },
+    "hide-and-reveal": {
+      "title": "Testez votre mémorisation du Coran en cachant mots et versets : touchez pour dévoiler et notez",
+      "description": "Testez votre mémorisation du Coran en cachant des versets, des mots au hasard ou tout sauf la première lettre ; touchez pour dévoiler et notez chaque verset pour planifier sa révision.",
+      "lead": "« Toucher pour dévoiler » cache tout ou partie du texte : récitez de mémoire, touchez un mot oublié pour le dévoiler, puis notez votre maîtrise de chaque verset. Pas besoin de micro : cela fonctionne partout.",
+      "blocks": [
+        {
+          "h": "Ce qui est caché",
+          "ul": [
+            "Chaque mot : le test complet.",
+            "Des mots au hasard : 10, 20, 30, 50 ou 70 % des mots, différents à chaque « Cacher à nouveau ».",
+            "Tout sauf la première lettre : un léger indice.",
+            "Rien : pour lire et réviser à vue."
+          ]
+        },
+        {
+          "h": "Comment s'affichent les mots cachés",
+          "ul": [
+            "Un blanc, ou une « ombre légère » qui montre la forme du mot sans ses lettres.",
+            "Un toucher dévoile un mot, deux touchers rapides tout le verset ; le toucher peut aussi être réglé pour dévoiler le verset.",
+            "Touchez le numéro du verset pour tout dévoiler.",
+            "Cachez les numéros de versets, ou affichez le premier mot de chaque verset."
+          ]
+        },
+        {
+          "h": "Notez chaque verset",
+          "p": [
+            "Une fois un verset découvert, la page vous demande dans quelle mesure vous le connaissiez ; votre note fixe sa prochaine révision :"
+          ],
+          "ul": [
+            "Oublié : retour demain.",
+            "Difficile : retour plus tôt que d'habitude.",
+            "Bien : un pas plus loin.",
+            "Facile : deux pas plus loin."
+          ]
+        },
+        {
+          "h": "Pas à pas",
+          "p": [
+            "Commencez avec quelques mots cachés sous une ombre légère, cachez-en davantage, puis cachez tous les mots. Une fois sûr de vous, passez à la récitation en direct à voix haute."
+          ]
+        },
+        {
+          "h": "Avec l'aspect du Mushaf de Médine",
+          "p": [
+            "Le passage s'affiche dans l'écriture, les lignes et les pages du Mushaf de Médine, pour que vous appreniez chaque verset là où vous le voyez dans votre mushaf ; le texte simple est aussi possible."
+          ]
+        },
+        {
+          "p": [
+            "La page de mémorisation est une aide à l'entraînement personnel, pas un substitut à un enseignant pour vérifier le tajwid."
+          ]
+        }
+      ],
+      "cta": "Testez-vous maintenant",
+      "keywords": [
+        "tester sa mémorisation du Coran",
+        "cacher les versets pour mémoriser",
+        "quiz de mémorisation du Coran",
+        "révision du Coran"
+      ]
+    },
+    "listen-and-repeat": {
+      "title": "Comment mémoriser le Coran en écoutant, en répétant et en enchaînant",
+      "description": "Mémorisez le Coran en écoutant votre récitateur préféré, en répétant chaque verset et en enchaînant les versets, avec un temps pour répéter après le récitateur.",
+      "lead": "L'onglet « Mémoriser » répète les versets avec la voix du récitateur de votre choix, selon vos réglages, jusqu'à ce qu'ils restent, puis vous emmène à la récitation d'un seul toucher.",
+      "blocks": [
+        {
+          "h": "Les étapes",
+          "ol": [
+            "Choisissez des versets d'une sourate ou une page du mushaf, et un récitateur.",
+            "Choisissez la façon de répéter : verset par verset, ou en enchaînement.",
+            "Réglez le nombre de répétitions de chaque verset et du passage entier.",
+            "Choisissez une pause après chaque verset pour le répéter : aussi longue que le verset, ou le double.",
+            "Lancez la lecture et répétez après le récitateur.",
+            "Quand vous le savez, appuyez sur « Réciter ce passage maintenant »."
+          ]
+        },
+        {
+          "h": "L'enchaînement",
+          "p": [
+            "Verset 1, puis 1 et 2 ensemble, puis les trois premiers… pour que le passage tienne d'un bloc au lieu de versets isolés."
+          ]
+        },
+        {
+          "h": "Le texte pendant la mémorisation",
+          "ul": [
+            "Affiché : lisez en même temps que le récitateur.",
+            "Premier mot seulement : un indice pour vous souvenir.",
+            "Caché : comptez sur votre mémoire.",
+            "Le mot récité s'illumine, pour les récitateurs dont le minutage des mots est disponible."
+          ]
+        },
+        {
+          "h": "Petits conforts",
+          "ul": [
+            "Vitesse : un peu plus lente ou plus rapide.",
+            "Touchez n'importe quel verset pour commencer à partir de lui.",
+            "Sur ordinateur : Espace lance et met en pause, les flèches passent d'un verset à l'autre.",
+            "L'écran reste allumé pendant l'écoute."
+          ]
+        },
+        {
+          "p": [
+            "La page de mémorisation est une aide à l'entraînement personnel, pas un substitut à un enseignant pour vérifier le tajwid."
+          ]
+        }
+      ],
+      "cta": "Commencer à mémoriser",
+      "keywords": [
+        "comment mémoriser le Coran",
+        "apprendre le Coran par la répétition",
+        "mémoriser Juz Amma",
+        "écouter et répéter le Coran"
+      ]
+    },
+    "similar-ayahs": {
+      "title": "Les versets semblables (mutashabihat) dans la mémorisation : les repérer et apprendre à les distinguer",
+      "description": "Voyez les versets qui se ressemblent avec les mots qui diffèrent en couleur, et entraînez-vous : compléter le verset, le mot manquant, et quelle sourate.",
+      "lead": "L'une des plus grandes difficultés du mémorisateur, ce sont les versets presque identiques à différents endroits : on glisse de l'un à son sosie sans s'en rendre compte. La page de mémorisation montre ces versets et vous entraîne à les distinguer.",
+      "blocks": [
+        {
+          "h": "Repérer les versets semblables",
+          "ol": [
+            "Choisissez votre passage dans « Mémoriser ».",
+            "À côté de chaque verset qui a un sosie, un bouton « ≈ semblables » apparaît.",
+            "Touchez-le pour voir les versets qui lui ressemblent, avec les mots qui diffèrent en couleur et un lien vers chacun."
+          ],
+          "p": [
+            "La ressemblance est calculée à partir du texte lui-même : deux versets qui partagent des expressions de trois mots ou plus, ou deux versets courts presque identiques. C'est une aide à la mémorisation, pas une classification savante."
+          ]
+        },
+        {
+          "h": "Exercices sur les versets semblables",
+          "p": [
+            "Dans « Réciter », choisissez « Exercices » : des questions sur le passage dont les mauvaises réponses viennent de versets semblables, pour vous entraîner exactement là où vous glissez :"
+          ],
+          "ul": [
+            "Compléter le verset.",
+            "Quel verset vient ensuite.",
+            "Le mot manquant.",
+            "Remettre les mots dans l'ordre.",
+            "Quelle sourate : un verset qui a un jumeau ailleurs."
+          ]
+        },
+        {
+          "h": "Après chaque réponse",
+          "p": [
+            "La bonne réponse passe au vert et le verset entier s'affiche avec sa place. À la fin, vous voyez votre résultat et vos erreurs, et pouvez refaire les versets manqués. Les exercices servent seulement à s'entraîner : ils ne modifient pas vos dates de révision."
+          ]
+        },
+        {
+          "p": [
+            "La page de mémorisation est une aide à l'entraînement personnel, pas un substitut à un enseignant pour vérifier le tajwid."
+          ]
+        }
+      ],
+      "cta": "Commencer les exercices sur le passage",
+      "keywords": [
+        "versets semblables du Coran",
+        "mutashabihat",
+        "exercices de mémorisation du Coran",
+        "quiz sur le Coran"
+      ]
+    },
+    "daily-routine": {
+      "title": "Mémoriser le Coran seul : une routine quotidienne simple de 20 minutes",
+      "description": "Une routine quotidienne pour mémoriser le Coran seul : réviser ce qui est dû, apprendre la portion du jour en écoutant et en répétant, puis la réciter à voix haute.",
+      "lead": "Ce qui fixe le mieux la mémorisation, c'est un peu chaque jour. Voici une routine suggérée qui utilise la page de mémorisation pas à pas ; adaptez les durées à votre rythme.",
+      "blocks": [
+        {
+          "h": "Une fois, avant de commencer",
+          "ol": [
+            "Ouvrez « Mon plan » et fixez un objectif : un juz ou une sourate et une petite quantité quotidienne.",
+            "Ajoutez le rappel quotidien au calendrier de votre téléphone."
+          ]
+        },
+        {
+          "h": "Chaque jour",
+          "ol": [
+            "D'abord la révision (5 minutes) : ouvrez « Réviser » et appuyez sur « Commencer la révision du jour ».",
+            "Nouvelle portion (10 minutes) : dans « Mon plan », appuyez sur « Commencer la portion du jour », écoutez et répétez, et essayez « l'enchaînement ».",
+            "Réciter (5 minutes) : appuyez sur « Le réciter » et récitez de mémoire à voix haute, ou utilisez « Toucher pour dévoiler » là où vous ne pouvez pas réciter à voix haute.",
+            "Si vous avez manqué des versets, appuyez sur « Travailler ceux que j'ai manqués » dans le résultat."
+          ]
+        },
+        {
+          "h": "Une fois par semaine",
+          "ul": [
+            "Essayez « À partir d'un endroit au hasard ».",
+            "Ouvrez « Progrès » et appuyez sur « Réciter les versets les plus fragiles ».",
+            "Faites des « Exercices » sur les versets semblables."
+          ]
+        },
+        {
+          "p": [
+            "La page de mémorisation est une aide à l'entraînement personnel, pas un substitut à un enseignant pour vérifier le tajwid."
+          ]
+        }
+      ],
+      "cta": "Commencer la routine du jour",
+      "keywords": [
+        "routine de mémorisation du Coran",
+        "mémoriser le Coran chaque jour",
+        "comment mémoriser le Coran seul"
+      ]
+    },
+    "juz-amma-kids": {
+      "title": "Apprendre Juz Amma aux enfants à la maison : étapes pratiques",
+      "description": "Aidez votre enfant à mémoriser Juz Amma à la maison : un profil pour chaque enfant, l'ordre depuis la fin du juz, une courte portion quotidienne et des badges.",
+      "lead": "La page de mémorisation convient aux enfants accompagnés de leurs parents : chaque enfant a son profil et ses progrès, les versets courts sont répétés avec la voix du récitateur, et des badges célèbrent leurs réussites.",
+      "blocks": [
+        {
+          "h": "Créez le profil de votre enfant",
+          "ol": [
+            "Appuyez sur « ＋ Une autre personne » et tapez le prénom de votre enfant.",
+            "Dans « Mon plan », choisissez le juz 30, une petite quantité quotidienne et l'ordre « depuis la fin », comme les enfants l'apprennent traditionnellement."
+          ]
+        },
+        {
+          "h": "Mémoriser",
+          "ul": [
+            "Choisissez un récitateur que votre enfant aime et répétez chaque verset de nombreuses fois.",
+            "Laissez une pause après chaque verset pour qu'il le répète.",
+            "Affichez le texte, puis le premier mot seulement, puis cachez-le."
+          ]
+        },
+        {
+          "h": "Réciter",
+          "ul": [
+            "« Toucher pour dévoiler » amuse les enfants : touchez un mot oublié pour le voir.",
+            "Ou la récitation en direct à voix haute, avec des mots qui passent au vert au fur et à mesure.",
+            "Les badges et la carte de mémorisation les motivent."
+          ]
+        },
+        {
+          "h": "Pour les parents",
+          "ul": [
+            "Un peu de temps chaque jour vaut mieux que de longues séances irrégulières.",
+            "La maîtrise avant la quantité : passez à la suite une fois la portion précédente bien récitée.",
+            "Écoutez aussi vous-même : l'outil compare les mots et ne juge pas le tajwid."
+          ]
+        },
+        {
+          "p": [
+            "La page de mémorisation est une aide à l'entraînement personnel, pas un substitut à un enseignant pour vérifier le tajwid."
+          ]
+        }
+      ],
+      "cta": "Faire un plan pour votre enfant",
+      "keywords": [
+        "apprendre le Coran aux enfants",
+        "Juz Amma pour enfants",
+        "mémorisation du Coran pour enfants",
+        "Coran à la maison"
+      ]
+    },
+    "mushaf-page-a-day": {
+      "title": "Mémoriser une page du mushaf par jour avec l'aspect du Mushaf de Médine",
+      "description": "Mémorisez le Coran page par page tel qu'il apparaît dans le Mushaf de Médine, avec un plan quotidien en pages et la récitation de la page entière.",
+      "lead": "Beaucoup de mémorisateurs apprennent par page : son image reste en tête et retrouver l'emplacement d'un verset devient plus facile. La page affiche les versets dans l'écriture, les lignes et les pages du Mushaf de Médine.",
+      "blocks": [
+        {
+          "h": "Choisir la page",
+          "ol": [
+            "Dans « Mémoriser », choisissez « Une page du mushaf » et tapez son numéro.",
+            "Choisissez l'aspect du texte « Mushaf de Médine ».",
+            "Écoutez et répétez, puis passez à « Réciter »."
+          ]
+        },
+        {
+          "h": "Réciter la page",
+          "ul": [
+            "La récitation en direct et « Toucher pour dévoiler » affichent la page sur ses lignes, avec une séparation là où la page tourne.",
+            "Cachez les numéros de versets pour un test plus difficile."
+          ]
+        },
+        {
+          "h": "Un plan en pages",
+          "p": [
+            "Dans « Mon plan », réglez la quantité en pages : la portion de chaque jour est alors une page entière."
+          ]
+        },
+        {
+          "p": [
+            "La page de mémorisation est une aide à l'entraînement personnel, pas un substitut à un enseignant pour vérifier le tajwid."
+          ]
+        }
+      ],
+      "cta": "Mémoriser la page du jour",
+      "keywords": ["mémoriser une page du Coran par jour", "Mushaf de Médine", "mémoriser le Coran par page"]
+    },
+    "ai-recitation": {
+      "title": "Réciter le Coran avec l'IA : comment cela fonctionne et ses limites",
+      "description": "Comment la récitation à voix haute reconnaît ce que vous dites et le compare aux versets mot par mot, les moteurs instantané et IA, et ce qu'elle ne peut pas faire.",
+      "lead": "Pendant que vous récitez de mémoire, la page transforme votre voix en mots et les compare dans l'ordre aux mots des versets, pour trouver chaque mot juste, faux ou sauté.",
+      "blocks": [
+        {
+          "h": "Deux moteurs au choix",
+          "ul": [
+            "Instantané ⚡ : la reconnaissance vocale de votre navigateur ; les mots apparaissent à mesure que vous les dites. Le premier choix.",
+            "IA : plus précise avec la récitation et les prolongations, un peu plus lente, et elle garde un extrait de votre voix à chaque erreur.",
+            "Si votre navigateur n'a pas de moteur instantané, l'IA est utilisée."
+          ]
+        },
+        {
+          "h": "Comment les mots sont comparés",
+          "p": [
+            "Les lettres sont comparées sans voyelles, et les lettres qui se ressemblent à l'oreille (qâf et kâf, sâd et sîn, dâd et dâl) comptent comme un même son, pour qu'un mot juste ne soit pas marqué faux à cause de sa graphie. Votre position dans le passage est suivie pendant la récitation."
+          ]
+        },
+        {
+          "h": "Ce qu'elle ne peut pas faire",
+          "ul": [
+            "Elle ne juge pas le tajwid : prolongations, ghunna, points d'articulation.",
+            "Elle peut se tromper dans un endroit bruyant ou avec une récitation très rapide.",
+            "Une erreur très proche du mot juste peut passer inaperçue."
+          ]
+        },
+        {
+          "p": [
+            "La page de mémorisation est une aide à l'entraînement personnel, pas un substitut à un enseignant pour vérifier le tajwid."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Lequel choisir ?",
+          "L'instantané pour la rapidité dans la récitation quotidienne ; l'IA pour plus de précision et votre voix à chaque erreur."
+        ],
+        ["Cela fonctionne-t-il hors ligne ?", "Non, les deux moteurs ont besoin d'une connexion Internet."]
+      ],
+      "cta": "Essayer la récitation à voix haute",
+      "keywords": [
+        "récitation du Coran avec IA",
+        "correcteur de récitation du Coran",
+        "reconnaissance vocale Coran"
+      ]
+    },
+    "review-and-plan": {
+      "title": "Un plan de mémorisation et de révision du Coran : portion quotidienne, révisions à temps et progrès",
+      "description": "Fixez-vous l'objectif de mémoriser un juz ou une sourate avec une quantité quotidienne, révisez chaque verset à temps grâce à la répétition espacée, et suivez vos erreurs et vos progrès.",
+      "lead": "La mémorisation tient grâce à la révision. La page fixe ce qu'il faut mémoriser et réviser chaque jour, et montre où vous glissez le plus.",
+      "blocks": [
+        {
+          "h": "Fixer votre objectif",
+          "ol": [
+            "Ouvrez « Mon plan », puis « Nouvel objectif ».",
+            "Choisissez un juz ou une sourate.",
+            "Choisissez la quantité par jour, en versets ou en pages.",
+            "Choisissez l'ordre : depuis le début, ou depuis la fin comme les enfants apprennent Juz Amma.",
+            "Fixez une date d'échéance si vous le souhaitez, puis « Ajouter l'objectif »."
+          ],
+          "p": [
+            "La portion du jour s'affiche avec des boutons pour la mémoriser et la réciter ; ajoutez un rappel quotidien au calendrier de votre téléphone."
+          ]
+        },
+        {
+          "h": "Des révisions à temps",
+          "p": [
+            "Chaque verset récité reçoit une date de révision qui s'éloigne à mesure que vous le maîtrisez : un jour, deux, quatre, une semaine, jusqu'à quatre mois. Une erreur le ramène au lendemain. Ouvrez « Réviser » chaque jour et appuyez sur « Commencer la révision du jour »."
+          ]
+        },
+        {
+          "h": "Suivre vos progrès",
+          "ul": [
+            "Versets mémorisés, précision de la semaine passée, séances et minutes, meilleure série.",
+            "Votre précision séance après séance.",
+            "Une carte de toutes les sourates, chacune remplie selon ce que vous en savez (touchez-en une pour la mémoriser), et un carré pour chaque jour d'activité.",
+            "Les versets et les mots que vous manquez le plus, avec un bouton pour les travailler.",
+            "Vos séances avec leurs enregistrements.",
+            "Noter les récitations faites ailleurs, en cours ou à la mosquée.",
+            "Des badges pour votre persévérance."
+          ]
+        },
+        {
+          "h": "Pour vous et votre famille",
+          "p": [
+            "Ajoutez un profil pour chaque membre de la famille sur le même appareil, chacun avec son plan et ses progrès, gardés sur l'appareil ; enregistrez-les dans un fichier pour les transférer, et imprimez un rapport."
+          ]
+        },
+        {
+          "p": [
+            "La page de mémorisation est une aide à l'entraînement personnel, pas un substitut à un enseignant pour vérifier le tajwid."
+          ]
+        }
+      ],
+      "cta": "Faire votre plan",
+      "keywords": [
+        "plan de mémorisation du Coran",
+        "programme de mémorisation du Coran",
+        "révision du Coran",
+        "répétition espacée Coran",
+        "suivi hifz"
+      ]
+    }
+  },
+  "guides": {
+    "read-quran-online": {
+      "title": "Lire le Coran en ligne dans l'écriture du Mushaf de Médine, avec tafsir et récitation",
+      "description": "Lisez le Coran page par page dans l'écriture du Mushaf de Médine ou verset par verset, avec tafsir, traductions, couleurs du tajwid, sens des mots et récitation.",
+      "lead": "La section Coran de Kunuz Al Mihrab réunit la lecture, l'écoute et la compréhension : le mushaf tel que vous le tenez en main, avec les sens, les traductions et la récitation de votre choix.",
+      "blocks": [
+        {
+          "h": "Deux façons de lire",
+          "ul": [
+            "Lecture (mushaf) : les pages du Mushaf de Médine, dans son écriture et sur ses lignes.",
+            "Verset par verset : chaque verset séparément, avec les compléments que vous choisissez."
+          ]
+        },
+        {
+          "h": "Compléments sous chaque verset",
+          "ul": [
+            "Sens : Al-Muyassar ou un autre tafsir disponible.",
+            "Traductions : jusqu'à cinq sous chaque verset.",
+            "Mot à mot : le sens de chaque mot ; touchez un mot pour l'entendre.",
+            "Couleurs du tajwid : chaque règle dans sa couleur, avec une légende."
+          ]
+        },
+        {
+          "h": "Écouter",
+          "ul": [
+            "Choisissez un récitateur et lancez la sourate, ou « Écouter à partir d'ici » depuis n'importe quel verset.",
+            "Le verset récité s'illumine.",
+            "Le lecteur vous suit dans tout le site."
+          ]
+        },
+        {
+          "h": "Confort",
+          "ul": [
+            "Les pages du Coran s'ouvrent dans des couleurs de lecture apaisantes ; clair et sombre sont aussi possibles.",
+            "Changez la taille du texte, et l'écriture uthmani ou simple.",
+            "Touchez un verset dans le mushaf pour écouter à partir de lui ou le partager en image."
+          ]
+        }
+      ],
+      "cta": "Ouvrir le Coran",
+      "keywords": [
+        "lire le Coran en ligne",
+        "Mushaf de Médine",
+        "Coran avec tafsir",
+        "Coran avec tajwid en couleur"
+      ]
+    },
+    "khatma-planner": {
+      "title": "Terminer le Coran : un plan quotidien qui répartit le mushaf sur les jours",
+      "description": "Choisissez en combien de jours vous voulez terminer le Coran ; les 604 pages du mushaf sont réparties à parts égales, avec la portion de chaque jour et vos progrès.",
+      "lead": "La page de khatma planifie la lecture du mushaf entier dans le délai que vous choisissez, et suit ce que vous avez lu.",
+      "blocks": [
+        {
+          "h": "Pour commencer",
+          "ol": [
+            "Ouvrez « Terminer le Coran ».",
+            "Choisissez le nombre de jours : 3, 7, 10, 15, 20, 30, 60 ou 90.",
+            "Les pages sont réparties à parts égales et la portion du jour s'affiche.",
+            "Ouvrez-la, lisez et marquez-la comme faite."
+          ]
+        },
+        {
+          "h": "Le suivi",
+          "ul": [
+            "Voyez chaque jour et ceux qui sont faits.",
+            "Vos progrès restent sur votre appareil.",
+            "Un mois (30 jours), c'est environ 20 pages par jour."
+          ]
+        }
+      ],
+      "cta": "Commencer votre khatma",
+      "keywords": [
+        "planificateur de khatma",
+        "terminer le Coran en un mois",
+        "plan de lecture quotidienne du Coran"
+      ]
+    },
+    "ayah-video-maker": {
+      "title": "Créer des vidéos et des images de versets avec la récitation, à partager",
+      "description": "Créez une vidéo de versets avec votre récitateur préféré dans l'écriture du Mushaf de Médine, ou une image prête de n'importe quel verset, et partagez-la partout.",
+      "lead": "Partagez n'importe quel verset en image prête d'un seul toucher, ou créez une vidéo avec la récitation où le mot récité s'illumine, le tout sur votre propre appareil.",
+      "blocks": [
+        {
+          "h": "Une image en un toucher",
+          "ol": [
+            "Ouvrez le mushaf et touchez un verset.",
+            "Appuyez sur « Partager » : le verset apparaît dans le design de Kunuz Al Mihrab, à l'intérieur d'un mihrab illuminé.",
+            "Appuyez sur « Partager l'image » ou « Télécharger »."
+          ]
+        },
+        {
+          "h": "Une vidéo avec la récitation",
+          "ol": [
+            "Ouvrez « Vidéos de versets », ou « Vidéo avec la récitation » depuis le menu de partage.",
+            "Choisissez la sourate, les versets (jusqu'à 20) et le récitateur.",
+            "Choisissez portrait, carré ou paysage.",
+            "Téléchargez la vidéo et gardez la page ouverte jusqu'à la fin."
+          ],
+          "p": [
+            "Affichez une traduction sous le verset, mettez en évidence le mot récité, et choisissez le fond et la couleur du texte."
+          ]
+        }
+      ],
+      "cta": "Créer une vidéo de versets",
+      "keywords": [
+        "créer une vidéo du Coran",
+        "images de versets du Coran",
+        "vidéo de verset avec récitation"
+      ]
+    },
+    "quran-radio": {
+      "title": "Radio Coran en ligne : la récitation sans interruption",
+      "description": "Écoutez la radio Coran en ligne : choisissez la station d'un récitateur ou une station mixte, et les sourates s'enchaînent seules, au hasard, sans fin.",
+      "lead": "Pour que le Coran continue de résonner à la maison ou au travail sans avoir à choisir à chaque fois, la radio diffuse des récitations d'elle-même.",
+      "blocks": [
+        {
+          "h": "Comment ça marche",
+          "ul": [
+            "« Récitations variées » : différents récitateurs et sourates, l'un après l'autre.",
+            "Stations de récitateurs : les sourates d'un même récitateur, au hasard.",
+            "La lecture continue pendant que vous naviguez sur le site."
+          ]
+        }
+      ],
+      "cta": "Lancer la radio",
+      "keywords": ["radio Coran en ligne", "Coran sans interruption", "radio de récitation du Coran"]
+    },
+    "adhkar-counter": {
+      "title": "Compteur d'adhkar et tasbih numérique",
+      "description": "Un compteur pour les adhkar quotidiens avec la source et le nombre de chacun, et un tasbih numérique qui garde votre compte sur votre appareil.",
+      "lead": "La page des adhkar compte pour vous, pour que vous n'ayez pas à tenir le compte vous-même.",
+      "blocks": [
+        {
+          "h": "Ce qu'elle contient",
+          "ul": [
+            "Les adhkar quotidiens, chacun avec son nombre et sa source.",
+            "Touchez pour compter ; le dhikr est marqué une fois son nombre atteint.",
+            "Un tasbih numérique qui compte pour vous.",
+            "Le compte de chaque jour reste sur votre appareil."
+          ]
+        }
+      ],
+      "cta": "Ouvrir les adhkar",
+      "keywords": ["compteur d'adhkar", "tasbih numérique", "compteur de dhikr", "adhkar du matin et du soir"]
+    },
+    "quran-search": {
+      "title": "Rechercher dans le Coran par un mot ou une expression, avec ou sans voyelles",
+      "description": "Recherchez n'importe quel mot ou expression dans le Coran, avec ou sans voyelles ou en expression exacte, y compris dans les traductions de ses sens.",
+      "lead": "Vous vous souvenez des mots d'un verset mais pas de son emplacement ? Tapez-les dans la recherche, ou récitez-les sur la page de mémorisation.",
+      "blocks": [
+        {
+          "h": "Les façons de chercher",
+          "ul": [
+            "Tapez avec ou sans voyelles.",
+            "« Expression exacte » trouve les mots dans l'ordre.",
+            "La recherche couvre le texte du Coran et les traductions de ses sens.",
+            "Des suggestions et vos recherches récentes s'affichent."
+          ]
+        },
+        {
+          "h": "Par la voix",
+          "p": [
+            "Sur la page de mémorisation, « Identifier un verset par la voix » : récitez-le et la page trouve où il se trouve."
+          ]
+        }
+      ],
+      "cta": "Rechercher dans le Coran",
+      "keywords": ["recherche dans le Coran", "trouver un verset", "chercher un mot dans le Coran"]
+    }
+  }
+}

@@ -90,7 +90,15 @@ export const fullLocalePaths = () => FULL_LOCALES.map((locale) => ({ params: { l
 /** Paths that exist only in the full languages (other languages are redirected by the site worker). */
 export const FULL_ONLY = /^\/(quran\/(page|juz|hizb)(\/|$)|reciters\/|library$|encyclopedia$|sources$)/;
 /** The languages the memorization articles and the guides are written in (lib/articles-i18n.ts). */
-export const ARTICLE_LOCALES = ["ar", "en", "id", "ur", "tr"] as const satisfies readonly Locale[];
+export const ARTICLE_LOCALES = [
+  "ar",
+  "en",
+  "id",
+  "ur",
+  "tr",
+  "fr",
+  "bn",
+] as const satisfies readonly Locale[];
 /** The memorization articles and the guides (other languages are redirected by the site worker). */
 export const ARTICLE_PATH = /^\/(hifz\/|guides(\/|$))/;
 /** The languages a path (such as "/quran/page/5") exists in. */
