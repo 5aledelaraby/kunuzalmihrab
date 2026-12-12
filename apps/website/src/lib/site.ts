@@ -99,6 +99,7 @@ export const ARTICLE_LOCALES = [
   "fr",
   "bn",
   "ms",
+  "es",
 ] as const satisfies readonly Locale[];
 /** The memorization articles and the guides (other languages are redirected by the site worker). */
 export const ARTICLE_PATH = /^\/(hifz\/|guides(\/|$))/;

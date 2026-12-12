@@ -1,0 +1,754 @@
+{
+  "ui": {
+    "Memorize the Quran": "Memorizar el Corán",
+    "Questions": "Preguntas frecuentes",
+    "More articles": "Más artículos",
+    "More on memorizing and reciting": "Más sobre memorizar y recitar",
+    "Kunuz Al Mihrab guides: how to use the site": "Guías de Kunuz Al Mihrab: cómo usar el sitio",
+    "Simple guides to every part of Kunuz Al Mihrab: reading the Quran, memorizing and reciting, khatma, ayah videos, radio, adhkar and search.": "Guías sencillas de cada parte de Kunuz Al Mihrab: leer el Corán, memorizar y recitar, la jatma, vídeos de aleyas, la radio, los adkar y la búsqueda.",
+    "Memorizing and reciting": "Memorizar y recitar",
+    "The site's sections": "Las secciones del sitio",
+    "Guides": "Guías",
+    "Kunuz Al Mihrab guides": "Guías de Kunuz Al Mihrab",
+    "More guides": "Más guías",
+    "Kunuz Al Mihrab": "Kunuz Al Mihrab"
+  },
+  "hifz": {
+    "guide": {
+      "title": "Memorizar y recitar el Corán en línea gratis: todas las funciones de la página de memorización",
+      "description": "Memoriza el Corán en línea gratis: escucha y repite, recita en voz alta mientras la IA marca cada palabra como correcta o errónea, ponte a prueba y repasa a tiempo.",
+      "lead": "La página de memorización de Kunuz Al Mihrab reúne en un solo lugar todo lo que necesita quien memoriza el Corán por su cuenta: memorizar escuchando y repitiendo, ponerse a prueba en voz alta u ocultando palabras, repasar lo aprendido a tiempo y seguir su plan y su progreso. Gratis, sin cuenta, en el teléfono y en el ordenador.",
+      "blocks": [
+        {
+          "h": "1. Memorizar: escuchar y repetir",
+          "ul": [
+            "Elige aleyas de una sura o una página completa del mushaf, y un recitador.",
+            "Repite cada aleya hasta 20 veces y el pasaje completo tantas veces como quieras, o sin fin.",
+            "«Encadenando»: aleya 1, luego 1–2, luego 1–3… hasta que el pasaje quede unido.",
+            "Una pausa tras cada aleya para repetir después del recitador, la velocidad y el texto visible, con pistas u oculto."
+          ]
+        },
+        {
+          "h": "2. Recitar: cinco formas de ponerte a prueba",
+          "ul": [
+            "Recitación en directo: recita todo el pasaje de memoria; las palabras aparecen mientras avanzas, correctas en verde, erróneas en rojo, saltadas en naranja.",
+            "Tocar para mostrar: todo o parte del texto oculto; toca una palabra para mostrarla y luego califica cada aleya.",
+            "Aleya por aleya en voz alta: cada palabra marcada como correcta u omitida, con las reglas de tajwid de la aleya y la pronunciación del recitador de cada palabra.",
+            "Escribiendo: escribe la aleya de memoria y compruébala.",
+            "Ejercicios: completar la aleya, la aleya siguiente, la palabra que falta, el orden de las palabras y en qué sura está, con respuestas incorrectas tomadas de aleyas parecidas."
+          ],
+          "p": [
+            "«Desde un lugar al azar» elige tres aleyas que ya sabes para que continúes desde ahí, como haría un maestro."
+          ]
+        },
+        {
+          "h": "3. Repasar: cada aleya en su día",
+          "p": [
+            "Cada aleya que recitas recibe una fecha de repaso: cuanto mejor la sabes, más se aleja; un error la trae de vuelta al día siguiente. La pestaña Repasar reúne lo que toca hoy, junto con tus aleyas más débiles."
+          ]
+        },
+        {
+          "h": "4. Progreso: errores, sesiones e insignias",
+          "ul": [
+            "Cifras clave: aleyas memorizadas, precisión, sesiones y minutos, mejor racha.",
+            "Tu mapa de memorización: cada sura, rellena según lo que sabes de ella, y tus días activos en 18 semanas.",
+            "Tus errores: las aleyas y palabras que más fallas, con tu voz en cada error.",
+            "Tus sesiones y sus grabaciones, y las recitaciones hechas en otro lugar (una clase o la mezquita).",
+            "Insignias que te animan a seguir."
+          ]
+        },
+        {
+          "h": "5. Mi plan: una meta y una porción diaria",
+          "p": [
+            "Elige un yuz o una sura, cuánto al día en aleyas o páginas, el orden (desde el principio, o desde el final como los niños aprenden Yuz Amma) y una fecha límite. Aparece la porción de cada día; añade un recordatorio diario a tu calendario e imprime un informe de progreso."
+          ]
+        },
+        {
+          "h": "Además",
+          "ul": [
+            "Aleyas parecidas: junto a cada aleya que tiene otra semejante, un botón las muestra con las palabras que difieren en color.",
+            "Identificar una aleya por la voz: recítala y la página encuentra dónde está.",
+            "El aspecto del Mushaf de Medina: las palabras en la escritura del mushaf y en sus líneas, o texto simple.",
+            "Perfiles para varias personas en el mismo dispositivo, cada una con su progreso.",
+            "El progreso se guarda en tu dispositivo, con un archivo de copia de seguridad para trasladarlo a otro.",
+            "Comparte tu resultado y tu grabación."
+          ]
+        },
+        {
+          "p": [
+            "La página de memorización es una ayuda para practicar por tu cuenta, no un sustituto de un maestro para revisar el tajwid."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "¿La página de memorización es gratis?",
+          "Sí, todas las funciones son gratuitas y no necesitas cuenta."
+        ],
+        [
+          "¿Funciona en el teléfono?",
+          "Sí, en el navegador del teléfono y del ordenador; recitar en voz alta requiere permiso del micrófono."
+        ],
+        [
+          "¿Revisa el tajwid?",
+          "No. Recitar en voz alta compara las palabras que dices con las aleyas; no juzga el tajwid."
+        ]
+      ],
+      "cta": "Abrir la página de memorización",
+      "keywords": [
+        "memorizar el Corán en línea",
+        "aplicación para memorizar el Corán",
+        "hifz en español",
+        "recitar el Corán en línea",
+        "comprobar memorización del Corán",
+        "repaso del Corán"
+      ]
+    },
+    "recite-aloud": {
+      "title": "Recitar el Corán en voz alta en línea: comprueba tu memorización palabra por palabra",
+      "description": "Recita el Corán de memoria en voz alta y la IA marca cada palabra como correcta, errónea u omitida mientras avanzas, guardando tu voz en cada error. Gratis.",
+      "lead": "La recitación en directo te escucha mientras recitas un pasaje de memoria: las palabras aparecen una a una y un error se ve al instante, como si alguien te siguiera cada vez que recitas.",
+      "blocks": [
+        {
+          "h": "Cómo empezar",
+          "ol": [
+            "Abre la página de memorización y elige una sura y unas aleyas (o una página del mushaf).",
+            "Abre «Recitar», elige «Recitación en directo» y luego «Empezar a recitar».",
+            "Pulsa el micrófono, permítelo y recita con claridad.",
+            "Pulsa «Terminar» al acabar para ver tu resultado."
+          ]
+        },
+        {
+          "h": "Qué significan los colores",
+          "ul": [
+            "Verde: una palabra recitada correctamente.",
+            "Rojo: una palabra dicha de otra forma; tócala después para ver qué se oyó.",
+            "Naranja: una palabra saltada.",
+            "Morado: una palabra mostrada con «Vistazo» porque la olvidaste."
+          ]
+        },
+        {
+          "h": "Opciones a tu medida",
+          "ul": [
+            "Qué se oculta: cada palabra, una parte de palabras al azar, todo menos la primera letra, o nada para leer a la vez.",
+            "«Detenerme en el primer error hasta corregirlo».",
+            "«Vistazo» muestra la siguiente palabra, y «Pausa» cuando la necesites.",
+            "Reconocimiento de voz con IA (más preciso) o con el navegador (más rápido).",
+            "El aspecto del Mushaf de Medina o texto simple, y los números de aleya ocultos si lo prefieres."
+          ]
+        },
+        {
+          "h": "Después",
+          "p": [
+            "Ves las aleyas y palabras correctas, cada error con un fragmento de tu voz y la grabación de toda la sesión. Recita de nuevo enseguida las aleyas falladas y comparte tu resultado y tu grabación. Tus errores se guardan en «Progreso» para que veas las palabras que más fallas."
+          ]
+        },
+        {
+          "h": "Aleya por aleya, con tajwid",
+          "p": [
+            "Para ir despacio, elige «Mi voz»: recita una aleya cada vez, mira cada palabra correcta u omitida, compara tu grabación con la del recitador y abre las reglas de tajwid de la aleya; toca cualquier palabra para oírla del recitador."
+          ]
+        },
+        {
+          "h": "Para un mejor resultado",
+          "ul": [
+            "Recita en un lugar tranquilo, cerca del micrófono.",
+            "Recita con claridad; hacer pausas entre aleyas no es problema.",
+            "Detén cualquier otro sonido del dispositivo."
+          ]
+        },
+        {
+          "p": [
+            "La página de memorización es una ayuda para practicar por tu cuenta, no un sustituto de un maestro para revisar el tajwid."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "¿Recitar en voz alta revisa el tajwid?",
+          "No. Compara las palabras que dices con las palabras de las aleyas; no juzga las prolongaciones, la ghunna ni los puntos de articulación."
+        ],
+        ["¿Necesito una cuenta?", "No, abre la página y empieza."],
+        ["¿Funciona en iPhone y Android?", "Sí, en el navegador, una vez permitido el micrófono."]
+      ],
+      "cta": "Empezar a recitar en voz alta",
+      "keywords": [
+        "recitar el Corán en línea",
+        "comprobar recitación del Corán",
+        "prueba de memorización del Corán",
+        "recitación del Corán con IA",
+        "corrector de recitación"
+      ]
+    },
+    "hide-and-reveal": {
+      "title": "Pon a prueba tu memorización del Corán ocultando palabras y aleyas: toca para mostrar y califica",
+      "description": "Pon a prueba tu memorización del Corán ocultando aleyas, palabras al azar o todo menos la primera letra; toca para mostrar y califica cada aleya para programar su repaso.",
+      "lead": "«Tocar para mostrar» oculta todo o parte del texto: recita de memoria, toca una palabra olvidada para mostrarla y luego califica lo bien que sabías cada aleya. No necesita micrófono, así que funciona en cualquier lugar.",
+      "blocks": [
+        {
+          "h": "Qué se oculta",
+          "ul": [
+            "Cada palabra: la prueba completa.",
+            "Palabras al azar: el 10, 20, 30, 50 o 70 % de las palabras, distintas cada vez que pulsas «Ocultar de nuevo».",
+            "Todo menos la primera letra: una pista ligera.",
+            "Nada: para leer y repasar a la vista."
+          ]
+        },
+        {
+          "h": "Cómo se ven las palabras ocultas",
+          "ul": [
+            "En blanco, o con una «sombra ligera» que muestra la forma de la palabra sin sus letras.",
+            "Un toque muestra una palabra, dos toques rápidos toda la aleya; también puedes hacer que un toque muestre la aleya.",
+            "Toca el número de la aleya para mostrarla entera.",
+            "Oculta los números de aleya, o muestra la primera palabra de cada aleya."
+          ]
+        },
+        {
+          "h": "Califica cada aleya",
+          "p": [
+            "Una vez descubierta una aleya, la página te pregunta qué tan bien la sabías; tu calificación fija su próximo repaso:"
+          ],
+          "ul": [
+            "La olvidé: vuelve mañana.",
+            "Difícil: vuelve antes de lo habitual.",
+            "Bien: un paso más allá.",
+            "Fácil: dos pasos más allá."
+          ]
+        },
+        {
+          "h": "Paso a paso",
+          "p": [
+            "Empieza con unas pocas palabras ocultas bajo una sombra ligera, oculta más y luego todas las palabras. Cuando estés seguro, pasa a la recitación en directo en voz alta."
+          ]
+        },
+        {
+          "h": "Con el aspecto del Mushaf de Medina",
+          "p": [
+            "El pasaje aparece con la escritura, las líneas y las páginas del Mushaf de Medina, para que aprendas cada aleya donde la ves en tu mushaf; también puedes elegir texto simple."
+          ]
+        },
+        {
+          "p": [
+            "La página de memorización es una ayuda para practicar por tu cuenta, no un sustituto de un maestro para revisar el tajwid."
+          ]
+        }
+      ],
+      "cta": "Ponte a prueba ahora",
+      "keywords": [
+        "prueba de memorización del Corán",
+        "ocultar aleyas para memorizar",
+        "cuestionario de memorización del Corán",
+        "repaso del Corán"
+      ]
+    },
+    "listen-and-repeat": {
+      "title": "Cómo memorizar el Corán escuchando, repitiendo y encadenando",
+      "description": "Memoriza el Corán escuchando a tu recitador favorito, repitiendo cada aleya y encadenando las aleyas de forma acumulativa, con tiempo para repetir tras el recitador.",
+      "lead": "La pestaña «Memorizar» repite las aleyas con la voz del recitador que elijas, como lo configures, hasta que se quedan, y luego te lleva a recitar con un solo toque.",
+      "blocks": [
+        {
+          "h": "Pasos",
+          "ol": [
+            "Elige aleyas de una sura o una página del mushaf, y un recitador.",
+            "Elige cómo repetir: aleya por aleya, o encadenando.",
+            "Fija cuántas veces se repite cada aleya y el pasaje completo.",
+            "Elige una pausa tras cada aleya para repetirla: lo que dura la aleya, o el doble.",
+            "Pulsa reproducir y repite tras el recitador.",
+            "Cuando lo sepas, pulsa «Recitar este pasaje ahora»."
+          ]
+        },
+        {
+          "h": "Encadenando",
+          "p": [
+            "Aleya 1, luego 1 y 2 juntas, luego las tres primeras… para que el pasaje quede unido en lugar de aleyas sueltas."
+          ]
+        },
+        {
+          "h": "El texto mientras memorizas",
+          "ul": [
+            "Visible: lee junto al recitador.",
+            "Solo la primera palabra: una pista para recordar.",
+            "Oculto: confía en tu memoria.",
+            "La palabra que se recita se ilumina, en los recitadores que tienen tiempos por palabra."
+          ]
+        },
+        {
+          "h": "Pequeñas comodidades",
+          "ul": [
+            "Velocidad: un poco más lenta o más rápida.",
+            "Toca cualquier aleya para empezar desde ella.",
+            "En el ordenador: Espacio reproduce y pausa, las flechas pasan de una aleya a otra.",
+            "La pantalla permanece encendida mientras escuchas."
+          ]
+        },
+        {
+          "p": [
+            "La página de memorización es una ayuda para practicar por tu cuenta, no un sustituto de un maestro para revisar el tajwid."
+          ]
+        }
+      ],
+      "cta": "Empezar a memorizar",
+      "keywords": [
+        "cómo memorizar el Corán",
+        "memorizar el Corán por repetición",
+        "memorizar Yuz Amma",
+        "escuchar y repetir el Corán"
+      ]
+    },
+    "similar-ayahs": {
+      "title": "Aleyas parecidas (mutashabihat) en la memorización: encuéntralas y practica distinguirlas",
+      "description": "Mira las aleyas que se parecen entre sí con las palabras que difieren en color, y practica: completar la aleya, la palabra que falta y en qué sura está.",
+      "lead": "Una de las cosas más difíciles para quien memoriza son las aleyas casi iguales en distintos lugares: pasas de una a su gemela sin darte cuenta. La página de memorización muestra estas aleyas y te entrena para distinguirlas.",
+      "blocks": [
+        {
+          "h": "Encontrar aleyas parecidas",
+          "ol": [
+            "Elige tu pasaje en «Memorizar».",
+            "Junto a cada aleya que tiene otra semejante aparece un botón «≈ parecidas».",
+            "Tócalo para ver las aleyas a las que se parece, con las palabras que difieren en color y un enlace a cada una."
+          ],
+          "p": [
+            "El parecido se calcula a partir del propio texto: dos aleyas que comparten frases de tres palabras o más, o dos aleyas cortas casi iguales. Es una ayuda para memorizar, no una clasificación académica."
+          ]
+        },
+        {
+          "h": "Ejercicios con aleyas parecidas",
+          "p": [
+            "En «Recitar» elige «Ejercicios»: preguntas sobre el pasaje cuyas respuestas incorrectas vienen de aleyas parecidas, para practicar justo donde te confundes:"
+          ],
+          "ul": [
+            "Completar la aleya.",
+            "Qué aleya viene después.",
+            "La palabra que falta.",
+            "Ordenar las palabras.",
+            "En qué sura: una aleya que tiene una gemela en otro lugar."
+          ]
+        },
+        {
+          "h": "Después de cada respuesta",
+          "p": [
+            "La respuesta correcta se pone en verde y se muestra la aleya completa con su lugar. Al final ves tu resultado y tus errores, y puedes repetir las aleyas falladas. Los ejercicios son solo práctica: no cambian tus fechas de repaso."
+          ]
+        },
+        {
+          "p": [
+            "La página de memorización es una ayuda para practicar por tu cuenta, no un sustituto de un maestro para revisar el tajwid."
+          ]
+        }
+      ],
+      "cta": "Empezar los ejercicios del pasaje",
+      "keywords": [
+        "aleyas parecidas del Corán",
+        "mutashabihat",
+        "ejercicios de memorización del Corán",
+        "preguntas sobre el Corán"
+      ]
+    },
+    "daily-routine": {
+      "title": "Memorizar el Corán por tu cuenta: una rutina diaria sencilla de 20 minutos",
+      "description": "Una rutina diaria para memorizar el Corán por tu cuenta: repasa lo que toca, aprende la porción de hoy escuchando y repitiendo, y luego recítala en voz alta.",
+      "lead": "Lo que mejor mantiene la memorización es un poco cada día. Esta es una rutina sugerida que usa la página de memorización paso a paso; ajusta los tiempos a tu ritmo.",
+      "blocks": [
+        {
+          "h": "Una vez, antes de empezar",
+          "ol": [
+            "Abre «Mi plan» y fija una meta: un yuz o una sura y una cantidad diaria pequeña.",
+            "Añade el recordatorio diario al calendario de tu teléfono."
+          ]
+        },
+        {
+          "h": "Cada día",
+          "ol": [
+            "Primero el repaso (5 minutos): abre «Repasar» y pulsa «Empezar el repaso de hoy».",
+            "Porción nueva (10 minutos): en «Mi plan» pulsa «Empezar la porción de hoy», escucha y repite, y prueba «encadenando».",
+            "Recitar (5 minutos): pulsa «Recitarla» y recita de memoria en voz alta, o usa «Tocar para mostrar» donde no puedas recitar en voz alta.",
+            "Si fallaste aleyas, pulsa «Practicar las que fallé» en el resultado."
+          ]
+        },
+        {
+          "h": "Una vez por semana",
+          "ul": [
+            "Prueba «Desde un lugar al azar».",
+            "Abre «Progreso» y pulsa «Recitar las aleyas más débiles».",
+            "Haz «Ejercicios» con aleyas parecidas."
+          ]
+        },
+        {
+          "p": [
+            "La página de memorización es una ayuda para practicar por tu cuenta, no un sustituto de un maestro para revisar el tajwid."
+          ]
+        }
+      ],
+      "cta": "Empezar la rutina de hoy",
+      "keywords": [
+        "rutina para memorizar el Corán",
+        "memorizar el Corán cada día",
+        "cómo memorizar el Corán solo"
+      ]
+    },
+    "juz-amma-kids": {
+      "title": "Enseñar Yuz Amma a los niños en casa: pasos prácticos",
+      "description": "Ayuda a tu hijo a memorizar Yuz Amma en casa: un perfil para cada niño, el orden desde el final del yuz, una porción diaria corta e insignias.",
+      "lead": "La página de memorización funciona para los niños junto a sus padres: cada niño tiene su perfil y su progreso, las aleyas cortas se repiten con la voz del recitador y las insignias celebran sus logros.",
+      "blocks": [
+        {
+          "h": "Crea el perfil de tu hijo",
+          "ol": [
+            "Pulsa «＋ Otra persona» y escribe el nombre de tu hijo.",
+            "En «Mi plan» elige el yuz 30, una cantidad diaria pequeña y el orden «desde el final», como lo aprenden tradicionalmente los niños."
+          ]
+        },
+        {
+          "h": "Memorizar",
+          "ul": [
+            "Elige un recitador que le guste a tu hijo y repite cada aleya muchas veces.",
+            "Deja una pausa tras cada aleya para que la repita.",
+            "Muestra el texto, luego solo la primera palabra y después ocúltalo."
+          ]
+        },
+        {
+          "h": "Recitar",
+          "ul": [
+            "«Tocar para mostrar» es divertido para los niños: tocan una palabra olvidada para verla.",
+            "O la recitación en directo en voz alta, con palabras que se ponen en verde sobre la marcha.",
+            "Las insignias y el mapa de memorización los animan a seguir."
+          ]
+        },
+        {
+          "h": "Para los padres",
+          "ul": [
+            "Un rato corto cada día es mejor que sesiones largas e irregulares.",
+            "Dominio antes que cantidad: avanza cuando la porción anterior se recite bien.",
+            "Escucha tú también: la herramienta compara palabras y no juzga el tajwid."
+          ]
+        },
+        {
+          "p": [
+            "La página de memorización es una ayuda para practicar por tu cuenta, no un sustituto de un maestro para revisar el tajwid."
+          ]
+        }
+      ],
+      "cta": "Hacer un plan para tu hijo",
+      "keywords": [
+        "enseñar el Corán a los niños",
+        "Yuz Amma para niños",
+        "memorización del Corán para niños",
+        "Corán en casa"
+      ]
+    },
+    "mushaf-page-a-day": {
+      "title": "Memorizar una página del mushaf al día con el aspecto del Mushaf de Medina",
+      "description": "Memoriza el Corán página a página tal como aparece en el Mushaf de Medina, con un plan diario en páginas y la recitación de la página completa.",
+      "lead": "Muchos memorizan por páginas: su imagen se queda en la mente y recordar dónde está una aleya resulta más fácil. La página muestra las aleyas con la escritura, las líneas y las páginas del Mushaf de Medina.",
+      "blocks": [
+        {
+          "h": "Elige la página",
+          "ol": [
+            "En «Memorizar» elige «Una página del mushaf» y escribe su número.",
+            "Elige el aspecto del texto «Mushaf de Medina».",
+            "Escucha y repite, y luego pasa a «Recitar»."
+          ]
+        },
+        {
+          "h": "Recita la página",
+          "ul": [
+            "La recitación en directo y «Tocar para mostrar» muestran la página en sus líneas, con una separación donde cambia la página.",
+            "Oculta los números de aleya para una prueba más difícil."
+          ]
+        },
+        {
+          "h": "Un plan en páginas",
+          "p": [
+            "En «Mi plan» fija la cantidad en páginas, y la porción de cada día será una página completa."
+          ]
+        },
+        {
+          "p": [
+            "La página de memorización es una ayuda para practicar por tu cuenta, no un sustituto de un maestro para revisar el tajwid."
+          ]
+        }
+      ],
+      "cta": "Memorizar la página de hoy",
+      "keywords": [
+        "memorizar una página del Corán al día",
+        "Mushaf de Medina",
+        "memorizar el Corán por páginas"
+      ]
+    },
+    "ai-recitation": {
+      "title": "Recitar el Corán con IA: cómo funciona y sus límites",
+      "description": "Cómo recitar en voz alta reconoce lo que dices y lo compara con las aleyas palabra por palabra, los motores instantáneo y de IA, y lo que no puede hacer.",
+      "lead": "Mientras recitas de memoria, la página convierte tu voz en palabras y las compara en orden con las palabras de las aleyas, para determinar si cada palabra es correcta, errónea u omitida.",
+      "blocks": [
+        {
+          "h": "Dos motores para elegir",
+          "ul": [
+            "Instantáneo ⚡: el reconocimiento de voz de tu navegador; las palabras aparecen mientras las dices. La primera opción.",
+            "IA: más precisa con la recitación y las prolongaciones, algo más lenta, y guarda un fragmento de tu voz en cada error.",
+            "Si tu navegador no tiene motor instantáneo, se usa la IA."
+          ]
+        },
+        {
+          "h": "Cómo se comparan las palabras",
+          "p": [
+            "Las letras se comparan sin vocales, y las letras que suenan parecido (qaf y kaf, sad y sin, dad y dal) cuentan como un mismo sonido, para que una palabra correcta no se marque como errónea por cómo se escribe. Tu posición en el pasaje se sigue mientras recitas."
+          ]
+        },
+        {
+          "h": "Lo que no puede hacer",
+          "ul": [
+            "No juzga el tajwid: prolongaciones, ghunna, puntos de articulación.",
+            "Puede equivocarse en lugares ruidosos o con una recitación muy rápida.",
+            "Un error muy parecido a la palabra correcta puede pasar inadvertido."
+          ]
+        },
+        {
+          "p": [
+            "La página de memorización es una ayuda para practicar por tu cuenta, no un sustituto de un maestro para revisar el tajwid."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "¿Cuál debo elegir?",
+          "El instantáneo para la rapidez en la recitación diaria; la IA para más precisión y tu voz en cada error."
+        ],
+        ["¿Funciona sin conexión?", "No, ambos motores necesitan conexión a internet."]
+      ],
+      "cta": "Probar a recitar en voz alta",
+      "keywords": [
+        "recitación del Corán con IA",
+        "corrector de recitación del Corán",
+        "reconocimiento de voz Corán"
+      ]
+    },
+    "review-and-plan": {
+      "title": "Un plan de memorización y repaso del Corán: porción diaria, repasos a tiempo y progreso",
+      "description": "Fija la meta de memorizar un yuz o una sura con una cantidad diaria, repasa cada aleya a tiempo con repetición espaciada y sigue tus errores y tu progreso.",
+      "lead": "La memorización se mantiene con el repaso. La página fija qué memorizar y qué repasar cada día, y muestra dónde fallas más.",
+      "blocks": [
+        {
+          "h": "Fija tu meta",
+          "ol": [
+            "Abre «Mi plan» y luego «Nueva meta».",
+            "Elige un yuz o una sura.",
+            "Elige cuánto al día, en aleyas o en páginas.",
+            "Elige el orden: desde el principio, o desde el final como los niños aprenden Yuz Amma.",
+            "Fija una fecha límite si quieres y luego «Añadir la meta»."
+          ],
+          "p": [
+            "La porción de hoy aparece con botones para memorizarla y recitarla; añade un recordatorio diario al calendario de tu teléfono."
+          ]
+        },
+        {
+          "h": "Repasos a tiempo",
+          "p": [
+            "Cada aleya que recitas recibe una fecha de repaso que se aleja a medida que la dominas: un día, dos, cuatro, una semana, hasta cuatro meses. Un error la trae de vuelta mañana. Abre «Repasar» cada día y pulsa «Empezar el repaso de hoy»."
+          ]
+        },
+        {
+          "h": "Sigue tu progreso",
+          "ul": [
+            "Aleyas memorizadas, precisión de la última semana, sesiones y minutos, mejor racha.",
+            "Tu precisión sesión tras sesión.",
+            "Un mapa de todas las suras, cada una rellena según lo que sabes (toca una para memorizarla), y un cuadro por cada día activo.",
+            "Las aleyas y palabras que más fallas, con un botón para practicarlas.",
+            "Tus sesiones con sus grabaciones.",
+            "Registra las recitaciones hechas en otro lugar, en una clase o en la mezquita.",
+            "Insignias por tu constancia."
+          ]
+        },
+        {
+          "h": "Para ti y tu familia",
+          "p": [
+            "Añade un perfil para cada miembro de la familia en el mismo dispositivo, cada uno con su plan y su progreso, guardados en el dispositivo; guárdalos en un archivo para trasladarlos e imprime un informe."
+          ]
+        },
+        {
+          "p": [
+            "La página de memorización es una ayuda para practicar por tu cuenta, no un sustituto de un maestro para revisar el tajwid."
+          ]
+        }
+      ],
+      "cta": "Haz tu plan",
+      "keywords": [
+        "plan de memorización del Corán",
+        "horario para memorizar el Corán",
+        "repaso del Corán",
+        "repetición espaciada Corán",
+        "seguimiento de hifz"
+      ]
+    }
+  },
+  "guides": {
+    "read-quran-online": {
+      "title": "Leer el Corán en línea con la escritura del Mushaf de Medina, con tafsir y recitación",
+      "description": "Lee el Corán página a página con la escritura del Mushaf de Medina o aleya por aleya, con tafsir, traducciones, colores del tajwid, significado de las palabras y recitación.",
+      "lead": "La sección del Corán de Kunuz Al Mihrab reúne leer, escuchar y comprender: el mushaf tal como lo tienes en la mano, con los significados, las traducciones y la recitación que elijas.",
+      "blocks": [
+        {
+          "h": "Dos formas de leer",
+          "ul": [
+            "Lectura (mushaf): las páginas del Mushaf de Medina, con su escritura y sus líneas.",
+            "Aleya por aleya: cada aleya por separado, con los complementos que elijas."
+          ]
+        },
+        {
+          "h": "Complementos bajo cada aleya",
+          "ul": [
+            "Significados: Al-Muyassar u otro tafsir disponible.",
+            "Traducciones: hasta cinco bajo cada aleya.",
+            "Palabra por palabra: el significado de cada palabra; tócala para oírla.",
+            "Colores del tajwid: cada regla en su color, con una leyenda."
+          ]
+        },
+        {
+          "h": "Escuchar",
+          "ul": [
+            "Elige un recitador y reproduce la sura, o «Escuchar desde aquí» en cualquier aleya.",
+            "La aleya que se recita se ilumina.",
+            "El reproductor te acompaña por todo el sitio."
+          ]
+        },
+        {
+          "h": "Comodidad",
+          "ul": [
+            "Las páginas del Corán se abren con colores de lectura tranquilos; claro y oscuro también se pueden elegir.",
+            "Cambia el tamaño del texto y la escritura uthmani o simple.",
+            "Toca una aleya en el mushaf para escuchar desde ella o compartirla como imagen."
+          ]
+        }
+      ],
+      "cta": "Abrir el Corán",
+      "keywords": [
+        "leer el Corán en línea",
+        "Mushaf de Medina",
+        "Corán con tafsir",
+        "Corán con tajwid en colores"
+      ]
+    },
+    "khatma-planner": {
+      "title": "Completar el Corán: un plan diario que reparte el mushaf entre los días",
+      "description": "Elige en cuántos días quieres completar el Corán; las 604 páginas del mushaf se reparten por igual y se muestran la porción de cada día y tu progreso.",
+      "lead": "La página de la jatma planifica la lectura del mushaf completo en el tiempo que elijas y lleva la cuenta de lo que has leído.",
+      "blocks": [
+        {
+          "h": "Cómo empezar",
+          "ol": [
+            "Abre «Completar el Corán».",
+            "Elige los días: 3, 7, 10, 15, 20, 30, 60 o 90.",
+            "Las páginas se reparten por igual y aparece la porción de hoy.",
+            "Ábrela, léela y márcala como hecha."
+          ]
+        },
+        {
+          "h": "El seguimiento",
+          "ul": [
+            "Mira cada día y cuáles están hechos.",
+            "Tu progreso se queda en tu dispositivo.",
+            "Un mes (30 días) son unas 20 páginas al día."
+          ]
+        }
+      ],
+      "cta": "Empezar tu jatma",
+      "keywords": [
+        "planificador de jatma",
+        "completar el Corán en un mes",
+        "plan de lectura diaria del Corán"
+      ]
+    },
+    "ayah-video-maker": {
+      "title": "Crear vídeos e imágenes de aleyas con la recitación, para compartir",
+      "description": "Crea un vídeo de aleyas con tu recitador favorito en la escritura del Mushaf de Medina, o una imagen lista de cualquier aleya, y compártela donde quieras.",
+      "lead": "Comparte cualquier aleya como imagen lista con un solo toque, o crea un vídeo con la recitación donde se ilumina la palabra que se recita, todo en tu propio dispositivo.",
+      "blocks": [
+        {
+          "h": "Una imagen en un toque",
+          "ol": [
+            "Abre el mushaf y toca una aleya.",
+            "Pulsa «Compartir»: la aleya aparece con el diseño de Kunuz Al Mihrab, dentro de un mihrab iluminado.",
+            "Pulsa «Compartir la imagen» o «Descargar»."
+          ]
+        },
+        {
+          "h": "Un vídeo con la recitación",
+          "ol": [
+            "Abre «Vídeos de aleyas», o «Vídeo con la recitación» desde el menú de compartir.",
+            "Elige la sura, las aleyas (hasta 20) y el recitador.",
+            "Elige vertical, cuadrado u horizontal.",
+            "Descarga el vídeo y mantén la página abierta hasta que termine."
+          ],
+          "p": [
+            "Muestra una traducción bajo la aleya, resalta la palabra que se recita y elige el fondo y el color del texto."
+          ]
+        }
+      ],
+      "cta": "Crear un vídeo de aleyas",
+      "keywords": ["crear vídeo del Corán", "imágenes de aleyas del Corán", "vídeo de aleya con recitación"]
+    },
+    "quran-radio": {
+      "title": "Radio del Corán en línea: recitación sin fin",
+      "description": "Escucha la radio del Corán en línea: elige la emisora de un recitador o una mixta, y las suras suenan solas, al azar, sin fin.",
+      "lead": "Para que el Corán siga sonando en casa o en el trabajo sin tener que elegir cada vez, la radio reproduce recitaciones por sí sola.",
+      "blocks": [
+        {
+          "h": "Cómo funciona",
+          "ul": [
+            "«Recitaciones variadas»: distintos recitadores y suras, una tras otra.",
+            "Emisoras de recitadores: las suras de un recitador, al azar.",
+            "Sigue sonando mientras navegas por el sitio."
+          ]
+        }
+      ],
+      "cta": "Poner la radio",
+      "keywords": ["radio del Corán en línea", "Corán sin interrupción", "radio de recitación del Corán"]
+    },
+    "adhkar-counter": {
+      "title": "Contador de adkar y tasbih digital",
+      "description": "Un contador para los adkar diarios con la fuente y el número de cada uno, y un tasbih digital que guarda tu cuenta en tu dispositivo.",
+      "lead": "La página de adkar cuenta por ti, para que no tengas que llevar la cuenta tú mismo.",
+      "blocks": [
+        {
+          "h": "Qué contiene",
+          "ul": [
+            "Los adkar diarios, cada uno con su número y su fuente.",
+            "Toca para contar; se marca cuando se completa su número.",
+            "Un tasbih digital que cuenta por ti.",
+            "La cuenta de cada día se queda en tu dispositivo."
+          ]
+        }
+      ],
+      "cta": "Abrir los adkar",
+      "keywords": [
+        "contador de adkar",
+        "tasbih digital",
+        "contador de dhikr",
+        "adkar de la mañana y la tarde"
+      ]
+    },
+    "quran-search": {
+      "title": "Buscar en el Corán por una palabra o frase, con o sin vocales",
+      "description": "Busca cualquier palabra o frase en el Corán, con o sin vocales o como frase exacta, incluidas las traducciones de sus significados.",
+      "lead": "¿Recuerdas palabras de una aleya pero no dónde está? Escríbelas en la búsqueda o recítalas en la página de memorización.",
+      "blocks": [
+        {
+          "h": "Formas de buscar",
+          "ul": [
+            "Escribe con o sin vocales.",
+            "«Frase exacta» encuentra las palabras en orden.",
+            "La búsqueda abarca el texto del Corán y las traducciones de sus significados.",
+            "Aparecen sugerencias y tus búsquedas recientes."
+          ]
+        },
+        {
+          "h": "Por voz",
+          "p": [
+            "En la página de memorización, «Identificar una aleya por la voz»: recítala y la página encuentra dónde está."
+          ]
+        }
+      ],
+      "cta": "Buscar en el Corán",
+      "keywords": ["buscar en el Corán", "encontrar una aleya", "buscar palabra en el Corán"]
+    }
+  }
+}
