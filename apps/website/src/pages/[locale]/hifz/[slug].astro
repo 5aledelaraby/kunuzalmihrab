@@ -1,24 +1,23 @@
 ---
 /**
  * An article on the memorization page (lib/hifz-articles.ts): how to use one of its parts, with a
- * button that opens the page in that way, and links to the other articles. Arabic and English.
+ * button that opens the page in that way, and links to the other articles. In ARTICLE_LOCALES.
  */
-import { FULL_LOCALES } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Base from "../../../layouts/Base.astro";
+import { articleText, articleWords } from "../../../lib/articles-i18n";
 import { HIFZ_ARTICLES, type HifzArticle } from "../../../lib/hifz-articles";
-import { SITE_URL, assertLocale } from "../../../lib/site";
+import { ARTICLE_LOCALES, SITE_URL, assertLocale } from "../../../lib/site";
 
 export function getStaticPaths() {
-  return FULL_LOCALES.flatMap((locale) =>
+  return ARTICLE_LOCALES.flatMap((locale) =>
     HIFZ_ARTICLES.map((article) => ({ params: { locale, slug: article.slug }, props: { article } })),
   );
 }
 const { article } = Astro.props as { article: HifzArticle };
 const locale = assertLocale(Astro.params.locale);
-const ar = locale === "ar";
-const a = ar ? article.ar : article.en;
-const L = (x: string, y: string) => (ar ? x : y);
+const a = articleText(article, "hifz", locale);
+const L = articleWords(locale);
 const hifzName = L("حفظ القرآن وتسميعه", "Memorize the Quran");
 const path = `/hifz/${article.slug}`;
 const url = `${SITE_URL.replace(/\/$/, "")}/${locale}${path}`;
@@ -96,7 +95,7 @@ const jsonLd = [
         {
           others.map((o) => (
             <li>
-              <a href={`/${locale}/hifz/${o.slug}`}>{ar ? o.ar.title : o.en.title}</a>
+              <a href={`/${locale}/hifz/${o.slug}`}>{articleText(o, "hifz", locale).title}</a>
             </li>
           ))
         }

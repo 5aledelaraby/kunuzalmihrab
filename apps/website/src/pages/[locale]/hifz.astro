@@ -15,6 +15,7 @@ import Base from "../../layouts/Base.astro";
 import { ayahs, juzIndex, surahs } from "../../lib/data";
 import { surahName } from "../../lib/names";
 import Icon from "../../components/Icon.astro";
+import { articleText } from "../../lib/articles-i18n";
 import { HIFZ_ARTICLES } from "../../lib/hifz-articles";
 import { HIFZ_TR } from "../../lib/hifz-tr";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
@@ -269,7 +270,7 @@ const T = {
   openAyah: L("افتح الآية", "Open the ayah"),
 };
 // Search: the words people use for memorizing and reciting the Quran online.
-const articles = HIFZ_ARTICLES.map((a) => ({ slug: a.slug, ...(locale === "ar" ? a.ar : a.en) }));
+const articles = HIFZ_ARTICLES.map((a) => ({ slug: a.slug, ...articleText(a, "hifz", locale) }));
 const seo = {
   title: L("حفظ القرآن وتسميعه أونلاين مجانًا — تسميع بالصوت وتصحيح الحفظ", "Memorize and recite the Quran online for free — check your memorization aloud"),
   description: L(

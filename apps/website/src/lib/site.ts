@@ -88,11 +88,20 @@ export const localePaths = () => LOCALES.map((locale) => ({ params: { locale } }
 /** Pages made only in the full languages (Arabic, English): see FULL_LOCALES. */
 export const fullLocalePaths = () => FULL_LOCALES.map((locale) => ({ params: { locale } }));
 /** Paths that exist only in the full languages (other languages are redirected by the site worker). */
-export const FULL_ONLY =
-  /^\/(quran\/(page|juz|hizb)(\/|$)|reciters\/|hifz\/|guides(\/|$)|library$|encyclopedia$|sources$)/;
+export const FULL_ONLY = /^\/(quran\/(page|juz|hizb)(\/|$)|reciters\/|library$|encyclopedia$|sources$)/;
+/** The languages the memorization articles and the guides are written in (lib/articles-i18n.ts). */
+export const ARTICLE_LOCALES = ["ar", "en", "id"] as const satisfies readonly Locale[];
+/** The memorization articles and the guides (other languages are redirected by the site worker). */
+export const ARTICLE_PATH = /^\/(hifz\/|guides(\/|$))/;
 /** The languages a path (such as "/quran/page/5") exists in. */
 export const localesFor = (path: string): readonly Locale[] =>
-  AR_ONLY.test(path) || AR_TOPICS.has(path) ? ["ar"] : FULL_ONLY.test(path) ? FULL_LOCALES : LOCALES;
+  AR_ONLY.test(path) || AR_TOPICS.has(path)
+    ? ["ar"]
+    : FULL_ONLY.test(path)
+      ? FULL_LOCALES
+      : ARTICLE_PATH.test(path)
+        ? ARTICLE_LOCALES
+        : LOCALES;
 /** Topics made in Arabic only (lib/topics-more.ts). */
 const AR_TOPICS = new Set(MORE_TOPICS.map((t) => `/topics/${t.slug}`));
 /** Paths made in Arabic only: one page per ayah (pages/[locale]/quran/[surah]/[ayah].astro). */

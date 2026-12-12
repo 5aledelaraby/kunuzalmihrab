@@ -1,0 +1,750 @@
+{
+  "ui": {
+    "Memorize the Quran": "Hafalan Al-Qur'an",
+    "Questions": "Pertanyaan",
+    "More articles": "Artikel lainnya",
+    "More on memorizing and reciting": "Artikel lain tentang hafalan dan setoran",
+    "Kunuz Al Mihrab guides: how to use the site": "Panduan Kunuz Al Mihrab: cara memakai situs",
+    "Simple guides to every part of Kunuz Al Mihrab: reading the Quran, memorizing and reciting, khatma, ayah videos, radio, adhkar and search.": "Panduan sederhana untuk setiap bagian Kunuz Al Mihrab: membaca Al-Qur'an, hafalan dan setoran, khatam, video ayat, radio, zikir, dan pencarian.",
+    "Memorizing and reciting": "Hafalan dan setoran",
+    "The site's sections": "Bagian-bagian situs",
+    "Guides": "Panduan",
+    "Kunuz Al Mihrab guides": "Panduan Kunuz Al Mihrab",
+    "More guides": "Panduan lainnya",
+    "Kunuz Al Mihrab": "Kunuz Al Mihrab"
+  },
+  "hifz": {
+    "guide": {
+      "title": "Hafalan dan setoran Al-Qur'an online gratis: semua fitur halaman hafalan",
+      "description": "Hafalan Al-Qur'an online gratis: dengarkan dan ulangi, setorkan dengan suara sementara AI menandai setiap kata benar atau salah, uji dirimu, dan murajaah tepat waktu.",
+      "lead": "Halaman hafalan Kunuz Al Mihrab adalah satu tempat bagi siapa saja yang menghafal Al-Qur'an secara mandiri: hafalkan dengan mendengar dan mengulang, lalu uji dirimu dengan suara atau dengan menyembunyikan kata, murajaah yang sudah hafal tepat waktu, dan pantau rencana serta kemajuanmu. Gratis, tanpa akun, di ponsel maupun komputer.",
+      "blocks": [
+        {
+          "h": "1. Hafalkan: dengarkan dan ulangi",
+          "ul": [
+            "Pilih ayat dari sebuah surah atau satu halaman mushaf penuh, dan seorang qari.",
+            "Ulangi tiap ayat hingga 20 kali dan seluruh bagian sesering yang kamu mau, atau tanpa henti.",
+            "«Menyambung»: ayat 1, lalu 1–2, lalu 1–3… sampai bagian itu menyatu.",
+            "Jeda setelah tiap ayat untuk menirukan qari, kecepatan bacaan, dan teks yang ditampilkan, diberi petunjuk, atau disembunyikan."
+          ]
+        },
+        {
+          "h": "2. Setor: lima cara menguji diri",
+          "ul": [
+            "Setoran langsung: bacakan seluruh bagian dari hafalan; kata-kata muncul saat kamu membaca, yang benar hijau, yang salah merah, yang terlewat oranye.",
+            "Ketuk untuk membuka: seluruh atau sebagian teks disembunyikan; ketuk kata untuk membukanya, lalu nilai tiap ayat.",
+            "Ayat per ayat dengan suara: setiap kata ditandai benar atau terlewat, dengan hukum tajwid ayat itu dan pelafalan qari untuk setiap kata.",
+            "Dengan mengetik: ketik ayat dari hafalan lalu periksa.",
+            "Latihan: lanjutkan ayat, ayat berikutnya, kata yang hilang, susunan kata, dan surah mana, dengan jawaban salah dari ayat-ayat yang mirip."
+          ],
+          "p": [
+            "«Dari tempat acak» memilih tiga ayat yang sudah kamu hafal untuk kamu lanjutkan, seperti yang dilakukan seorang guru."
+          ]
+        },
+        {
+          "h": "3. Murajaah: setiap ayat pada harinya",
+          "p": [
+            "Setiap ayat yang kamu setorkan mendapat tanggal murajaah: semakin baik hafalanmu, semakin jauh jadwalnya; kesalahan mengembalikannya keesokan hari. Tab Murajaah mengumpulkan yang jatuh tempo hari ini, beserta ayat-ayat terlemahmu."
+          ]
+        },
+        {
+          "h": "4. Kemajuan: kesalahan, sesi, dan lencana",
+          "ul": [
+            "Angka utama: ayat yang dihafal, ketepatan, jumlah sesi dan menit, rentetan hari terpanjang.",
+            "Peta hafalanmu: setiap surah, terisi sejauh yang kamu hafal, dan hari-hari aktifmu selama 18 minggu.",
+            "Kesalahanmu: ayat dan kata yang paling sering salah, dengan suaramu di setiap kesalahan.",
+            "Sesi-sesimu beserta rekamannya, dan setoran yang dilakukan di tempat lain (halaqah atau masjid).",
+            "Lencana yang menyemangatimu untuk terus berlatih."
+          ]
+        },
+        {
+          "h": "5. Rencana: target dan bagian harian",
+          "p": [
+            "Pilih satu juz atau surah, berapa banyak sehari dalam ayat atau halaman, urutannya (dari awal, atau dari akhir seperti anak-anak menghafal Juz Amma) dan tanggal selesai. Bagian setiap hari akan muncul; tambahkan pengingat harian ke kalendermu dan cetak laporan kemajuan."
+          ]
+        },
+        {
+          "h": "Fitur lainnya",
+          "ul": [
+            "Ayat-ayat mirip: di samping setiap ayat yang punya kemiripan, sebuah tombol menampilkannya dengan kata-kata yang berbeda diberi warna.",
+            "Kenali ayat dengan suara: bacakan ayatnya dan halaman ini menemukan letaknya.",
+            "Tampilan Mushaf Madinah: kata-kata dengan khat mushaf dan pada barisnya, atau teks biasa.",
+            "Profil untuk lebih dari satu orang di perangkat yang sama, masing-masing dengan kemajuannya sendiri.",
+            "Kemajuan disimpan di perangkatmu, dengan file cadangan untuk memindahkannya ke perangkat lain.",
+            "Bagikan hasil dan rekamanmu."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafalan adalah alat bantu latihan mandiri, bukan pengganti guru dalam memeriksa tajwid."
+          ]
+        }
+      ],
+      "faq": [
+        ["Apakah halaman hafalan gratis?", "Ya, semua fiturnya gratis dan tidak perlu akun."],
+        [
+          "Apakah bisa dipakai di ponsel?",
+          "Ya, di browser ponsel maupun komputer; setoran dengan suara memerlukan izin mikrofon."
+        ],
+        [
+          "Apakah halaman ini memeriksa tajwid?",
+          "Tidak. Setoran dengan suara membandingkan kata-kata yang kamu ucapkan dengan ayat; tidak menilai tajwid."
+        ]
+      ],
+      "cta": "Buka halaman hafalan",
+      "keywords": [
+        "hafalan Al-Quran online",
+        "aplikasi hafalan Quran",
+        "setoran hafalan online",
+        "cek hafalan Quran",
+        "tahfidz online gratis",
+        "murajaah hafalan"
+      ]
+    },
+    "recite-aloud": {
+      "title": "Setoran hafalan Al-Qur'an dengan suara secara online: periksa hafalanmu kata demi kata",
+      "description": "Setorkan hafalan Al-Qur'an dengan suara dan AI menandai setiap kata benar, salah, atau terlewat saat kamu membaca, sambil menyimpan suaramu di setiap kesalahan. Gratis.",
+      "lead": "Setoran langsung mendengarkan saat kamu membaca satu bagian dari hafalan: kata-kata muncul satu per satu dan kesalahan langsung terlihat, seperti ada yang menyimak setiap kali kamu menyetor.",
+      "blocks": [
+        {
+          "h": "Cara memulai",
+          "ol": [
+            "Buka halaman hafalan lalu pilih surah dan ayat (atau satu halaman mushaf).",
+            "Buka «Setor», pilih «Setoran langsung», lalu «Mulai setoran».",
+            "Tekan mikrofon, izinkan, lalu bacalah dengan jelas.",
+            "Tekan «Selesai» setelah selesai untuk melihat hasilnya."
+          ]
+        },
+        {
+          "h": "Arti warna-warna",
+          "ul": [
+            "Hijau: kata yang dibaca dengan benar.",
+            "Merah: kata yang diucapkan berbeda; ketuk sesudahnya untuk melihat apa yang terdengar.",
+            "Oranye: kata yang terlewat.",
+            "Ungu: kata yang dibuka dengan «Intip» karena lupa."
+          ]
+        },
+        {
+          "h": "Pilihan sesuai kebutuhanmu",
+          "ul": [
+            "Yang disembunyikan: semua kata, sebagian kata acak, semua kecuali huruf pertama, atau tidak ada untuk membaca sambil melihat.",
+            "«Berhenti di kesalahan pertama sampai saya membetulkannya».",
+            "«Intip» menampilkan kata berikutnya, dan «Jeda» saat kamu perlu.",
+            "Pengenalan suara dengan AI (lebih akurat) atau dengan browser (lebih cepat).",
+            "Tampilan Mushaf Madinah atau teks biasa, dan nomor ayat bisa disembunyikan."
+          ]
+        },
+        {
+          "h": "Sesudahnya",
+          "p": [
+            "Kamu melihat ayat dan kata yang benar, setiap kesalahan dengan potongan suaramu, dan rekaman seluruh sesi. Ulangi langsung ayat yang salah, dan bagikan hasil serta rekamanmu. Kesalahanmu disimpan di «Kemajuan» agar kamu melihat kata-kata yang paling sering salah."
+          ]
+        },
+        {
+          "h": "Ayat per ayat, dengan tajwid",
+          "p": [
+            "Untuk lebih pelan, pilih «Suaraku»: setorkan satu ayat setiap kali, lihat setiap kata benar atau terlewat, bandingkan rekamanmu dengan qari, dan buka hukum tajwid ayat itu; ketuk kata mana pun untuk mendengar qari mengucapkannya."
+          ]
+        },
+        {
+          "h": "Agar hasilnya lebih baik",
+          "ul": [
+            "Bacalah di tempat yang tenang, dekat dengan mikrofon.",
+            "Bacalah dengan jelas; berhenti di antara ayat tidak masalah.",
+            "Matikan suara lain di perangkat."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafalan adalah alat bantu latihan mandiri, bukan pengganti guru dalam memeriksa tajwid."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Apakah setoran dengan suara memeriksa tajwid?",
+          "Tidak. Ia membandingkan kata-kata yang kamu ucapkan dengan kata-kata ayat; tidak menilai mad, dengung, atau makhraj."
+        ],
+        ["Apakah perlu akun?", "Tidak, buka halamannya dan mulai."],
+        ["Apakah bisa di iPhone dan Android?", "Ya, di browser setelah mikrofon diizinkan."]
+      ],
+      "cta": "Mulai setoran dengan suara",
+      "keywords": [
+        "setoran hafalan online",
+        "cek bacaan Quran dengan suara",
+        "tes hafalan Quran",
+        "setor hafalan AI",
+        "koreksi bacaan Al-Quran online"
+      ]
+    },
+    "hide-and-reveal": {
+      "title": "Uji hafalan Al-Qur'an dengan menyembunyikan kata dan ayat: ketuk untuk membuka dan beri nilai",
+      "description": "Uji hafalan Al-Qur'an dengan menyembunyikan ayat, kata acak, atau semua kecuali huruf pertama; ketuk untuk membuka dan nilai tiap ayat untuk menjadwalkan murajaahnya.",
+      "lead": "«Ketuk untuk membuka» menyembunyikan seluruh atau sebagian teks: bacalah dari hafalan, ketuk kata yang kamu lupa untuk membukanya, lalu nilai seberapa hafal kamu tiap ayat. Tidak perlu mikrofon, jadi bisa dipakai di mana saja.",
+      "blocks": [
+        {
+          "h": "Yang disembunyikan",
+          "ul": [
+            "Semua kata: ujian penuh.",
+            "Kata acak: 10, 20, 30, 50 atau 70% dari kata-kata, berbeda setiap kali kamu menekan «Sembunyikan lagi».",
+            "Semua kecuali huruf pertama: petunjuk ringan.",
+            "Tidak ada: untuk membaca dan murajaah dengan melihat."
+          ]
+        },
+        {
+          "h": "Cara kata tersembunyi ditampilkan",
+          "ul": [
+            "Kosong, atau «bayangan tipis» yang memperlihatkan bentuk kata tanpa hurufnya.",
+            "Satu ketukan membuka satu kata, dua ketukan cepat membuka seluruh ayat; ketukan juga bisa diatur untuk membuka ayat.",
+            "Ketuk nomor ayat untuk membuka semuanya.",
+            "Sembunyikan nomor ayat, atau tampilkan kata pertama tiap ayat."
+          ]
+        },
+        {
+          "h": "Nilai tiap ayat",
+          "p": [
+            "Setelah sebuah ayat terbuka, halaman bertanya seberapa hafal kamu; nilaimu menentukan murajaah berikutnya:"
+          ],
+          "ul": [
+            "Lupa: kembali besok.",
+            "Sulit: kembali lebih cepat dari biasanya.",
+            "Baik: maju satu langkah.",
+            "Mudah: maju dua langkah."
+          ]
+        },
+        {
+          "h": "Bertahap",
+          "p": [
+            "Mulailah dengan sedikit kata tersembunyi di bawah bayangan tipis, tambah jumlahnya, lalu sembunyikan semua kata. Setelah yakin, beralihlah ke setoran langsung dengan suara."
+          ]
+        },
+        {
+          "h": "Dengan tampilan Mushaf Madinah",
+          "p": [
+            "Bagian yang dipilih tampil dengan khat, baris, dan halaman Mushaf Madinah, sehingga kamu menghafal tiap ayat di tempat yang kamu lihat di mushafmu; teks biasa juga bisa dipilih."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafalan adalah alat bantu latihan mandiri, bukan pengganti guru dalam memeriksa tajwid."
+          ]
+        }
+      ],
+      "cta": "Uji dirimu sekarang",
+      "keywords": [
+        "tes hafalan Quran",
+        "menyembunyikan ayat untuk menghafal",
+        "kuis hafalan Al-Quran",
+        "murajaah hafalan"
+      ]
+    },
+    "listen-and-repeat": {
+      "title": "Cara menghafal Al-Qur'an dengan mendengar, mengulang, dan menyambung",
+      "description": "Hafalkan Al-Qur'an dengan mendengarkan qari favoritmu, mengulang setiap ayat, menyambung ayat secara bertahap, dengan waktu untuk menirukan qari.",
+      "lead": "Tab «Hafalkan» mengulang ayat-ayat dengan suara qari pilihanmu, sesuai pengaturanmu, sampai melekat, lalu membawamu ke setoran dengan satu ketukan.",
+      "blocks": [
+        {
+          "h": "Langkah-langkah",
+          "ol": [
+            "Pilih ayat dari sebuah surah atau satu halaman mushaf, dan seorang qari.",
+            "Pilih cara mengulang: ayat per ayat, atau menyambung.",
+            "Atur berapa kali tiap ayat dan seluruh bagian diulang.",
+            "Pilih jeda setelah tiap ayat untuk mengulanginya: sepanjang ayat, atau dua kali lipat.",
+            "Tekan putar dan tirukan qari.",
+            "Setelah hafal, tekan «Setorkan bagian ini sekarang»."
+          ]
+        },
+        {
+          "h": "Menyambung",
+          "p": [
+            "Ayat 1, lalu ayat 1 dan 2 bersama, lalu tiga ayat pertama… sehingga bagian itu menyatu, bukan tiap ayat terpisah."
+          ]
+        },
+        {
+          "h": "Teks saat menghafal",
+          "ul": [
+            "Ditampilkan: membaca bersama qari.",
+            "Kata pertama saja: petunjuk untuk mengingat.",
+            "Disembunyikan: mengandalkan hafalanmu.",
+            "Kata yang sedang dibaca menyala, untuk qari yang memiliki waktu per kata."
+          ]
+        },
+        {
+          "h": "Kemudahan kecil",
+          "ul": [
+            "Kecepatan: sedikit lebih lambat atau lebih cepat.",
+            "Ketuk ayat mana pun untuk memulai darinya.",
+            "Di komputer: Spasi untuk putar dan jeda, tanda panah untuk berpindah ayat.",
+            "Layar tetap menyala selama mendengarkan."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafalan adalah alat bantu latihan mandiri, bukan pengganti guru dalam memeriksa tajwid."
+          ]
+        }
+      ],
+      "cta": "Mulai menghafal",
+      "keywords": [
+        "cara menghafal Al-Quran",
+        "menghafal Quran dengan mengulang",
+        "hafalan Juz Amma",
+        "metode tikrar",
+        "mendengar dan mengulang Quran"
+      ]
+    },
+    "similar-ayahs": {
+      "title": "Ayat-ayat mirip (mutasyabihat) dalam hafalan: temukan dan latih untuk membedakannya",
+      "description": "Lihat ayat-ayat yang mirip satu sama lain dengan kata yang berbeda diberi warna, dan latih: lanjutkan ayat, kata yang hilang, dan surah mana.",
+      "lead": "Salah satu hal tersulit bagi penghafal adalah ayat yang lafalnya hampir sama di tempat berbeda: kamu berpindah dari satu ayat ke ayat yang mirip tanpa sadar. Halaman hafalan menampilkan ayat-ayat ini dan melatihmu membedakannya.",
+      "blocks": [
+        {
+          "h": "Menemukan ayat-ayat mirip",
+          "ol": [
+            "Pilih bagianmu di «Hafalkan».",
+            "Di samping setiap ayat yang punya kemiripan, muncul tombol «≈ mirip».",
+            "Ketuk untuk melihat ayat-ayat yang mirip dengannya, dengan kata yang berbeda diberi warna dan tautan ke masing-masing."
+          ],
+          "p": [
+            "Kemiripan dihitung dari teks itu sendiri: dua ayat yang berbagi frasa tiga kata atau lebih, atau dua ayat pendek yang hampir sama. Ini alat bantu hafalan, bukan klasifikasi ilmiah."
+          ]
+        },
+        {
+          "h": "Latihan ayat-ayat mirip",
+          "p": [
+            "Di «Setor» pilih «Latihan»: soal-soal dari bagianmu yang jawaban salahnya diambil dari ayat-ayat mirip, sehingga kamu berlatih tepat di tempat kamu sering keliru:"
+          ],
+          "ul": [
+            "Lanjutkan ayat.",
+            "Ayat mana yang berikutnya.",
+            "Kata yang hilang.",
+            "Susun kata-katanya.",
+            "Surah mana: ayat yang punya kembaran di tempat lain."
+          ]
+        },
+        {
+          "h": "Setelah setiap jawaban",
+          "p": [
+            "Jawaban yang benar menjadi hijau dan seluruh ayat ditampilkan beserta letaknya. Di akhir kamu melihat hasil dan kesalahanmu, dan bisa mengulang ayat yang salah. Latihan hanya untuk berlatih: tidak mengubah jadwal murajaahmu."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafalan adalah alat bantu latihan mandiri, bukan pengganti guru dalam memeriksa tajwid."
+          ]
+        }
+      ],
+      "cta": "Mulai latihan bagian ini",
+      "keywords": [
+        "ayat mutasyabihat",
+        "ayat-ayat mirip dalam Al-Quran",
+        "latihan hafalan Quran",
+        "kuis Al-Quran"
+      ]
+    },
+    "daily-routine": {
+      "title": "Menghafal Al-Qur'an secara mandiri: rutinitas harian sederhana 20 menit",
+      "description": "Rutinitas harian untuk menghafal Al-Qur'an secara mandiri: murajaah yang jatuh tempo, hafalkan bagian hari ini dengan mendengar dan mengulang, lalu setorkan dengan suara.",
+      "lead": "Yang paling menjaga hafalan adalah sedikit setiap hari. Berikut rutinitas yang disarankan dengan memakai halaman hafalan langkah demi langkah; sesuaikan waktunya dengan kebutuhanmu.",
+      "blocks": [
+        {
+          "h": "Sekali, sebelum memulai",
+          "ol": [
+            "Buka «Rencana» dan buat target: satu juz atau surah dan jumlah harian yang kecil.",
+            "Tambahkan pengingat harian ke kalender ponselmu."
+          ]
+        },
+        {
+          "h": "Setiap hari",
+          "ol": [
+            "Murajaah dulu (5 menit): buka «Murajaah» dan tekan «Mulai murajaah hari ini».",
+            "Bagian baru (10 menit): di «Rencana» tekan «Mulai bagian hari ini», dengarkan dan ulangi, dan coba «menyambung».",
+            "Setor (5 menit): tekan «Setorkan» dan bacakan dari hafalan dengan suara, atau pakai «Ketuk untuk membuka» di tempat yang tidak memungkinkan membaca keras.",
+            "Jika ada ayat yang salah, tekan «Ulangi yang saya salah» pada hasilnya."
+          ]
+        },
+        {
+          "h": "Sekali seminggu",
+          "ul": [
+            "Coba «Dari tempat acak».",
+            "Buka «Kemajuan» dan tekan «Setorkan ayat-ayat terlemah».",
+            "Kerjakan «Latihan» tentang ayat-ayat mirip."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafalan adalah alat bantu latihan mandiri, bukan pengganti guru dalam memeriksa tajwid."
+          ]
+        }
+      ],
+      "cta": "Mulai rutinitas hari ini",
+      "keywords": [
+        "jadwal hafalan Quran harian",
+        "menghafal Quran setiap hari",
+        "cara menghafal Al-Quran sendiri"
+      ]
+    },
+    "juz-amma-kids": {
+      "title": "Mengajarkan Juz Amma kepada anak di rumah: langkah praktis",
+      "description": "Bantu anakmu menghafal Juz Amma di rumah: profil untuk setiap anak, urutan dari akhir juz, bagian harian yang singkat, dan lencana.",
+      "lead": "Halaman hafalan cocok untuk anak-anak bersama orang tuanya: setiap anak punya profil dan kemajuan sendiri, ayat-ayat pendek diulang dengan suara qari, dan lencana merayakan pencapaian mereka.",
+      "blocks": [
+        {
+          "h": "Siapkan profil anakmu",
+          "ol": [
+            "Tekan «＋ Orang lain» dan ketik nama anakmu.",
+            "Di «Rencana» pilih Juz 30, jumlah harian yang kecil, dan urutan «dari akhir», seperti biasanya anak-anak menghafal."
+          ]
+        },
+        {
+          "h": "Menghafal",
+          "ul": [
+            "Pilih qari yang disukai anakmu dan ulangi setiap ayat berkali-kali.",
+            "Beri jeda setelah tiap ayat untuk menirukannya.",
+            "Tampilkan teksnya, lalu kata pertama saja, lalu sembunyikan."
+          ]
+        },
+        {
+          "h": "Menyetor",
+          "ul": [
+            "«Ketuk untuk membuka» menyenangkan bagi anak-anak: ketuk kata yang terlupa untuk melihatnya.",
+            "Atau setoran langsung dengan suara, kata-katanya berubah hijau satu per satu.",
+            "Lencana dan peta hafalan membuat mereka semangat."
+          ]
+        },
+        {
+          "h": "Untuk orang tua",
+          "ul": [
+            "Waktu singkat setiap hari lebih baik daripada sesi panjang yang tidak teratur.",
+            "Kuasai dulu sebelum menambah: lanjutkan setelah bagian sebelumnya disetor dengan baik.",
+            "Ikut menyimak juga: alat ini membandingkan kata dan tidak menilai tajwid."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafalan adalah alat bantu latihan mandiri, bukan pengganti guru dalam memeriksa tajwid."
+          ]
+        }
+      ],
+      "cta": "Buat rencana untuk anakmu",
+      "keywords": [
+        "hafalan Juz Amma anak",
+        "mengajarkan Al-Quran kepada anak",
+        "tahfidz anak di rumah",
+        "hafalan Quran untuk anak"
+      ]
+    },
+    "mushaf-page-a-day": {
+      "title": "Menghafal satu halaman mushaf sehari dengan tampilan Mushaf Madinah",
+      "description": "Hafalkan Al-Qur'an halaman demi halaman seperti yang tampil di Mushaf Madinah, dengan rencana harian dalam halaman dan setoran satu halaman penuh.",
+      "lead": "Banyak penghafal menghafal per halaman: gambarnya tertanam di ingatan dan mengingat letak ayat jadi lebih mudah. Halaman ini menampilkan ayat dengan khat, baris, dan halaman Mushaf Madinah.",
+      "blocks": [
+        {
+          "h": "Pilih halamannya",
+          "ol": [
+            "Di «Hafalkan» pilih «Satu halaman mushaf» dan ketik nomornya.",
+            "Pilih tampilan teks «Mushaf Madinah».",
+            "Dengarkan dan ulangi, lalu pindah ke «Setor»."
+          ]
+        },
+        {
+          "h": "Setorkan halamannya",
+          "ul": [
+            "Setoran langsung dan «Ketuk untuk membuka» menampilkan halaman pada barisnya, dengan pemisah di tempat halaman berganti.",
+            "Sembunyikan nomor ayat untuk ujian yang lebih sulit."
+          ]
+        },
+        {
+          "h": "Rencana dalam halaman",
+          "p": [
+            "Di «Rencana» atur jumlahnya dalam halaman, maka bagian setiap hari adalah satu halaman penuh."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafalan adalah alat bantu latihan mandiri, bukan pengganti guru dalam memeriksa tajwid."
+          ]
+        }
+      ],
+      "cta": "Hafalkan halaman hari ini",
+      "keywords": [
+        "hafalan satu halaman sehari",
+        "Mushaf Madinah",
+        "menghafal Quran per halaman",
+        "Quran pojok"
+      ]
+    },
+    "ai-recitation": {
+      "title": "Setoran Al-Qur'an dengan AI: cara kerjanya dan batasannya",
+      "description": "Bagaimana setoran dengan suara mengenali ucapanmu dan membandingkannya dengan ayat kata demi kata, mesin instan dan AI, dan apa yang tidak bisa dilakukannya.",
+      "lead": "Saat kamu membaca dari hafalan, halaman ini mengubah suaramu menjadi kata-kata dan membandingkannya dengan kata-kata ayat secara berurutan, lalu menentukan setiap kata benar, salah, atau terlewat.",
+      "blocks": [
+        {
+          "h": "Dua mesin untuk dipilih",
+          "ul": [
+            "Instan ⚡: pengenalan suara dari browsermu; kata-kata muncul saat kamu mengucapkannya. Pilihan utama.",
+            "AI: lebih akurat untuk bacaan Al-Qur'an dan mad, sedikit lebih lambat, dan menyimpan potongan suaramu di setiap kesalahan.",
+            "Jika browsermu tidak punya mesin instan, AI yang dipakai."
+          ]
+        },
+        {
+          "h": "Cara kata dicocokkan",
+          "p": [
+            "Huruf dibandingkan tanpa harakat, dan huruf yang bunyinya mirip (qaf dan kaf, shad dan sin, dhad dan dal) dihitung satu bunyi, sehingga kata yang benar tidak dianggap salah karena cara penulisannya. Posisimu dalam bagian itu diikuti saat kamu membaca."
+          ]
+        },
+        {
+          "h": "Yang tidak bisa dilakukannya",
+          "ul": [
+            "Tidak menilai tajwid: mad, dengung, makhraj.",
+            "Bisa keliru di tempat yang bising atau bacaan yang sangat cepat.",
+            "Kesalahan yang sangat dekat dengan kata yang benar bisa lolos."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafalan adalah alat bantu latihan mandiri, bukan pengganti guru dalam memeriksa tajwid."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Mana yang sebaiknya saya pilih?",
+          "Instan untuk kecepatan dalam setoran harian; AI untuk ketepatan lebih dan suaramu di setiap kesalahan."
+        ],
+        ["Apakah bisa tanpa internet?", "Tidak, kedua mesin memerlukan koneksi internet."]
+      ],
+      "cta": "Coba setoran dengan suara",
+      "keywords": ["setoran Quran dengan AI", "cek bacaan Al-Quran", "pengenalan suara Al-Quran"]
+    },
+    "review-and-plan": {
+      "title": "Rencana hafalan dan murajaah Al-Qur'an: bagian harian, murajaah tepat waktu, dan kemajuan",
+      "description": "Buat target menghafal satu juz atau surah dengan jumlah harian, murajaah setiap ayat tepat waktu dengan pengulangan berjarak, dan pantau kesalahan serta kemajuanmu.",
+      "lead": "Hafalan terjaga dengan murajaah. Halaman ini menentukan apa yang dihafal dan apa yang dimurajaah setiap hari, dan menunjukkan di mana kamu paling sering keliru.",
+      "blocks": [
+        {
+          "h": "Buat targetmu",
+          "ol": [
+            "Buka «Rencana», lalu «Target baru».",
+            "Pilih satu juz atau surah.",
+            "Pilih berapa banyak sehari, dalam ayat atau halaman.",
+            "Pilih urutannya: dari awal, atau dari akhir seperti anak-anak menghafal Juz Amma.",
+            "Tentukan tanggal selesai jika mau, lalu «Tambahkan target»."
+          ],
+          "p": [
+            "Bagian hari ini muncul dengan tombol untuk menghafal dan menyetorkannya; tambahkan pengingat harian ke kalender ponselmu."
+          ]
+        },
+        {
+          "h": "Murajaah tepat waktu",
+          "p": [
+            "Setiap ayat yang kamu setorkan mendapat tanggal murajaah yang semakin jauh seiring kamu menguasainya: sehari, dua hari, empat hari, seminggu, hingga empat bulan. Kesalahan mengembalikannya besok. Buka «Murajaah» setiap hari dan tekan «Mulai murajaah hari ini»."
+          ]
+        },
+        {
+          "h": "Pantau kemajuanmu",
+          "ul": [
+            "Ayat yang dihafal, ketepatan minggu lalu, sesi dan menit, rentetan hari terpanjang.",
+            "Ketepatanmu dari sesi ke sesi.",
+            "Peta semua surah, masing-masing terisi sejauh yang kamu hafal (ketuk untuk menghafalnya), dan satu kotak untuk setiap hari aktif.",
+            "Ayat dan kata yang paling sering salah, dengan tombol untuk melatihnya.",
+            "Sesi-sesimu beserta rekamannya.",
+            "Catat setoran yang dilakukan di tempat lain, di halaqah atau masjid.",
+            "Lencana untuk ketekunanmu."
+          ]
+        },
+        {
+          "h": "Untukmu dan keluargamu",
+          "p": [
+            "Tambahkan profil untuk setiap anggota keluarga di perangkat yang sama, masing-masing dengan rencana dan kemajuannya sendiri, tersimpan di perangkat; simpan ke file untuk memindahkannya, dan cetak laporan."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafalan adalah alat bantu latihan mandiri, bukan pengganti guru dalam memeriksa tajwid."
+          ]
+        }
+      ],
+      "cta": "Buat rencanamu",
+      "keywords": [
+        "target hafalan Quran",
+        "jadwal hafalan Al-Quran",
+        "murajaah hafalan",
+        "metode pengulangan berjarak",
+        "aplikasi tahfidz"
+      ]
+    }
+  },
+  "guides": {
+    "read-quran-online": {
+      "title": "Baca Al-Qur'an online dengan khat Mushaf Madinah, beserta tafsir dan murattal",
+      "description": "Baca Al-Qur'an halaman demi halaman dengan khat Mushaf Madinah atau ayat per ayat, dengan tafsir, terjemahan, warna tajwid, arti per kata, dan murattal.",
+      "lead": "Bagian Al-Qur'an di Kunuz Al Mihrab adalah satu tempat untuk membaca, mendengar, dan memahami: mushaf seperti yang kamu pegang, dengan makna, terjemahan, dan bacaan qari pilihanmu.",
+      "blocks": [
+        {
+          "h": "Dua cara membaca",
+          "ul": [
+            "Membaca (mushaf): halaman-halaman Mushaf Madinah, dengan khat dan barisnya.",
+            "Ayat per ayat: setiap ayat tersendiri, dengan tambahan yang kamu pilih."
+          ]
+        },
+        {
+          "h": "Tambahan di bawah setiap ayat",
+          "ul": [
+            "Makna: Tafsir Al-Muyassar atau tafsir lain yang tersedia.",
+            "Terjemahan: hingga lima di bawah setiap ayat.",
+            "Kata per kata: arti setiap kata; ketuk kata untuk mendengarnya.",
+            "Warna tajwid: setiap hukum dengan warnanya, beserta keterangannya."
+          ]
+        },
+        {
+          "h": "Mendengarkan",
+          "ul": [
+            "Pilih qari lalu putar surahnya, atau «Dengarkan dari sini» dari ayat mana pun.",
+            "Ayat yang sedang dibaca menyala.",
+            "Pemutar tetap bersamamu di seluruh situs."
+          ]
+        },
+        {
+          "h": "Kenyamanan",
+          "ul": [
+            "Halaman Al-Qur'an terbuka dengan warna baca yang tenang; terang dan gelap juga bisa dipilih.",
+            "Ubah ukuran teks, dan khat Utsmani atau sederhana.",
+            "Ketuk ayat di mushaf untuk mendengarkan darinya atau membagikannya sebagai gambar."
+          ]
+        }
+      ],
+      "cta": "Buka Al-Qur'an",
+      "keywords": [
+        "baca Al-Quran online",
+        "Mushaf Madinah",
+        "Al-Quran dan tafsir",
+        "Al-Quran tajwid berwarna"
+      ]
+    },
+    "khatma-planner": {
+      "title": "Khatam Al-Qur'an: rencana harian yang membagi mushaf ke beberapa hari",
+      "description": "Pilih dalam berapa hari kamu ingin khatam Al-Qur'an; 604 halaman mushaf dibagi rata dan bagian setiap hari serta kemajuanmu ditampilkan.",
+      "lead": "Halaman khatam merencanakan bacaan seluruh mushaf dalam waktu yang kamu pilih, dan mencatat yang sudah kamu baca.",
+      "blocks": [
+        {
+          "h": "Cara memulai",
+          "ol": [
+            "Buka «Khatam Al-Qur'an».",
+            "Pilih jumlah hari: 3, 7, 10, 15, 20, 30, 60 atau 90.",
+            "Halaman dibagi rata dan bagian hari ini muncul.",
+            "Buka, baca, dan tandai selesai."
+          ]
+        },
+        {
+          "h": "Memantaunya",
+          "ul": [
+            "Lihat setiap hari dan mana yang sudah selesai.",
+            "Kemajuanmu tersimpan di perangkatmu.",
+            "Sebulan (30 hari) kira-kira 20 halaman sehari."
+          ]
+        }
+      ],
+      "cta": "Mulai khatammu",
+      "keywords": [
+        "jadwal khatam Quran",
+        "khatam Al-Quran sebulan",
+        "one day one juz",
+        "target baca Quran harian"
+      ]
+    },
+    "ayah-video-maker": {
+      "title": "Buat video dan gambar ayat dengan murattal untuk dibagikan",
+      "description": "Buat video ayat dengan qari favoritmu dalam khat Mushaf Madinah, atau gambar siap pakai dari ayat mana pun, dan bagikan di mana saja.",
+      "lead": "Bagikan ayat mana pun sebagai gambar siap pakai dengan satu ketukan, atau buat video dengan murattal yang menyalakan kata yang sedang dibaca, semuanya di perangkatmu sendiri.",
+      "blocks": [
+        {
+          "h": "Gambar dengan satu ketukan",
+          "ol": [
+            "Buka mushaf dan ketuk sebuah ayat.",
+            "Tekan «Bagikan»: ayat tampil dalam desain Kunuz Al Mihrab, di dalam mihrab yang bercahaya.",
+            "Tekan «Bagikan gambar», atau «Unduh»."
+          ]
+        },
+        {
+          "h": "Video dengan murattal",
+          "ol": [
+            "Buka «Pembuat video ayat», atau «Video dengan murattal» dari menu bagikan.",
+            "Pilih surah, ayat (hingga 20), dan qari.",
+            "Pilih tegak, persegi, atau mendatar.",
+            "Unduh videonya dan biarkan halaman terbuka sampai selesai."
+          ],
+          "p": [
+            "Tampilkan terjemahan di bawah ayat, sorot kata yang sedang dibaca, dan pilih latar serta warna teks."
+          ]
+        }
+      ],
+      "cta": "Buat video ayat",
+      "keywords": [
+        "pembuat video Al-Quran",
+        "gambar ayat Al-Quran",
+        "video ayat dengan murattal",
+        "story ayat Quran"
+      ]
+    },
+    "quran-radio": {
+      "title": "Radio Al-Qur'an online: murattal tanpa henti",
+      "description": "Dengarkan radio Al-Qur'an online: pilih stasiun seorang qari atau stasiun campuran, dan surah-surah diputar sendiri secara acak tanpa henti.",
+      "lead": "Agar Al-Qur'an terus terdengar di rumah atau di tempat kerja tanpa harus memilih setiap kali, radio memutar murattal dengan sendirinya.",
+      "blocks": [
+        {
+          "h": "Cara kerjanya",
+          "ul": [
+            "«Bacaan campuran»: qari dan surah yang berbeda, satu demi satu.",
+            "Stasiun qari: surah-surah dari satu qari, diacak.",
+            "Tetap diputar saat kamu berpindah halaman di situs."
+          ]
+        }
+      ],
+      "cta": "Putar radio",
+      "keywords": ["radio Al-Quran online", "murattal nonstop", "radio murattal Quran"]
+    },
+    "adhkar-counter": {
+      "title": "Penghitung zikir dan tasbih digital",
+      "description": "Penghitung zikir harian dengan sumber dan jumlah setiap zikir, dan tasbih digital yang menyimpan hitunganmu di perangkatmu.",
+      "lead": "Halaman zikir menghitung untukmu, sehingga kamu tidak perlu menghitung sendiri.",
+      "blocks": [
+        {
+          "h": "Isinya",
+          "ul": [
+            "Zikir harian, masing-masing dengan jumlah dan sumbernya.",
+            "Ketuk untuk menghitung; zikir ditandai setelah jumlahnya lengkap.",
+            "Tasbih digital yang menghitung untukmu.",
+            "Hitungan setiap hari tersimpan di perangkatmu."
+          ]
+        }
+      ],
+      "cta": "Buka zikir",
+      "keywords": ["penghitung zikir", "tasbih digital", "aplikasi dzikir", "dzikir pagi petang"]
+    },
+    "quran-search": {
+      "title": "Cari di Al-Qur'an dengan kata atau frasa, dengan atau tanpa harakat",
+      "description": "Cari kata atau frasa apa pun di Al-Qur'an, dengan atau tanpa harakat atau sebagai frasa persis, termasuk di terjemahan maknanya.",
+      "lead": "Ingat kata-kata sebuah ayat tetapi tidak tahu letaknya? Ketik di pencarian, atau bacakan di halaman hafalan.",
+      "blocks": [
+        {
+          "h": "Cara mencari",
+          "ul": [
+            "Ketik dengan atau tanpa harakat.",
+            "«Frasa persis» menemukan kata-kata sesuai urutannya.",
+            "Pencarian mencakup teks Al-Qur'an dan terjemahan maknanya.",
+            "Saran dan pencarian terakhirmu ditampilkan."
+          ]
+        },
+        {
+          "h": "Dengan suara",
+          "p": [
+            "Di halaman hafalan, «Kenali ayat dengan suara»: bacakan ayatnya dan halaman ini menemukan letaknya."
+          ]
+        }
+      ],
+      "cta": "Cari di Al-Qur'an",
+      "keywords": ["cari ayat Al-Quran", "pencarian Al-Quran", "mencari ayat dengan kata"]
+    }
+  }
+}

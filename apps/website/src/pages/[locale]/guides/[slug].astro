@@ -1,24 +1,23 @@
 ---
 /**
  * A guide to one of the site's sections (lib/guides.ts): how to use it, with a
- * button that opens the page in that way, and links to the other articles. Arabic and English.
+ * button that opens the page in that way, and links to the other articles. In ARTICLE_LOCALES.
  */
-import { FULL_LOCALES } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Base from "../../../layouts/Base.astro";
+import { articleText, articleWords } from "../../../lib/articles-i18n";
 import { GUIDES, type Guide } from "../../../lib/guides";
-import { SITE_URL, assertLocale } from "../../../lib/site";
+import { ARTICLE_LOCALES, SITE_URL, assertLocale } from "../../../lib/site";
 
 export function getStaticPaths() {
-  return FULL_LOCALES.flatMap((locale) =>
+  return ARTICLE_LOCALES.flatMap((locale) =>
     GUIDES.map((article) => ({ params: { locale, slug: article.slug }, props: { article } })),
   );
 }
 const { article } = Astro.props as { article: Guide };
 const locale = assertLocale(Astro.params.locale);
-const ar = locale === "ar";
-const a = ar ? article.ar : article.en;
-const L = (x: string, y: string) => (ar ? x : y);
+const a = articleText(article, "guides", locale);
+const L = articleWords(locale);
 const hubName = L("أدلة كنوز المحراب", "Kunuz Al Mihrab guides");
 const path = `/guides/${article.slug}`;
 const url = `${SITE_URL.replace(/\/$/, "")}/${locale}${path}`;
@@ -93,7 +92,7 @@ const jsonLd = [
         {
           others.map((o) => (
             <li>
-              <a href={`/${locale}/guides/${o.slug}`}>{ar ? o.ar.title : o.en.title}</a>
+              <a href={`/${locale}/guides/${o.slug}`}>{articleText(o, "guides", locale).title}</a>
             </li>
           ))
         }

@@ -1,0 +1,35 @@
+/**
+ * The memorization articles (lib/hifz-articles.ts) and the guides (lib/guides.ts) in more
+ * languages than Arabic and English: each file in articles-tr/ holds one language's articles and
+ * the few words around them. A language or article missing there shows the English.
+ */
+import type { Locale } from "@mihrab/i18n";
+import type { ArticleText } from "./hifz-articles";
+import bn from "./articles-tr/bn.json";
+import fr from "./articles-tr/fr.json";
+import id from "./articles-tr/id.json";
+import tr from "./articles-tr/tr.json";
+import ur from "./articles-tr/ur.json";
+
+interface Pack {
+  ui: Record<string, string>;
+  hifz: Record<string, ArticleText>;
+  guides: Record<string, ArticleText>;
+}
+const PACKS = { id, ur, tr, fr, bn } as unknown as Partial<Record<Locale, Pack>>;
+
+/** One article in a language: its own text, else the English. */
+export function articleText(
+  article: { slug: string; ar: ArticleText; en: ArticleText },
+  kind: "hifz" | "guides",
+  locale: Locale,
+): ArticleText {
+  if (locale === "ar") return article.ar;
+  return PACKS[locale]?.[kind][article.slug] ?? article.en;
+}
+
+/** The words around the articles: Arabic, else this language's, else the English. */
+export const articleWords =
+  (locale: Locale) =>
+  (arabic: string, english: string): string =>
+    locale === "ar" ? arabic : (PACKS[locale]?.ui[english] ?? english);

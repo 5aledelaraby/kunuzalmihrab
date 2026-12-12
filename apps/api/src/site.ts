@@ -36,7 +36,10 @@ interface SiteEnv extends Env, QfEnv, ReciteEnv {
 const CANONICAL_HOST = "kunuzalmihrab.com";
 /** /{lang}/{path} for pages made only in Arabic and English (FULL_LOCALES in @mihrab/i18n). */
 const FULL_ONLY_PATH =
-  /^\/([a-z]{2})\/(quran\/(?:page|juz|hizb)(?:\/.*)?|reciters\/.+|hifz\/.+|guides(?:\/.+)?|library|encyclopedia|sources)$/;
+  /^\/([a-z]{2})\/(quran\/(?:page|juz|hizb)(?:\/.*)?|reciters\/.+|library|encyclopedia|sources)$/;
+/** /{lang}/{path} for the memorization articles and the guides, written in a few more languages. */
+const ARTICLE_PATH = /^\/([a-z]{2})\/(hifz\/.+|guides(?:\/.+)?)$/;
+const ARTICLE_LANGS = new Set(["ar", "en", "id"]);
 
 /**
  * Edge cache for GET answers that are the same for everyone (API lists and search, follow-along
@@ -77,6 +80,11 @@ export default {
     const fullOnly = FULL_ONLY_PATH.exec(url.pathname);
     if (fullOnly && fullOnly[1] !== "ar" && fullOnly[1] !== "en") {
       url.pathname = `/en/${fullOnly[2]}`;
+      return Response.redirect(url.toString(), 302);
+    }
+    const article = ARTICLE_PATH.exec(url.pathname);
+    if (article && !ARTICLE_LANGS.has(article[1]!)) {
+      url.pathname = `/en/${article[2]}`;
       return Response.redirect(url.toString(), 302);
     }
     if (url.pathname === "/v1" || url.pathname.startsWith("/v1/"))

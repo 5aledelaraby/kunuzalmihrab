@@ -1,19 +1,18 @@
 ---
 /** All the guides: the site's sections (lib/guides.ts) and the memorization articles. */
-import { FULL_LOCALES } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Base from "../../../layouts/Base.astro";
+import { articleText, articleWords } from "../../../lib/articles-i18n";
 import { GUIDES } from "../../../lib/guides";
 import { HIFZ_ARTICLES } from "../../../lib/hifz-articles";
 import { sectionStyle } from "../../../lib/section-style";
-import { assertLocale } from "../../../lib/site";
+import { ARTICLE_LOCALES, assertLocale } from "../../../lib/site";
 
 export function getStaticPaths() {
-  return FULL_LOCALES.map((locale) => ({ params: { locale } }));
+  return ARTICLE_LOCALES.map((locale) => ({ params: { locale } }));
 }
 const locale = assertLocale(Astro.params.locale);
-const ar = locale === "ar";
-const L = (x: string, y: string) => (ar ? x : y);
+const L = articleWords(locale);
 const title = L("أدلة كنوز المحراب: كيف تستخدم أقسام الموقع", "Kunuz Al Mihrab guides: how to use the site");
 const description = L(
   "شرح مبسّط لكل أقسام كنوز المحراب: قراءة القرآن، والحفظ والتسميع، والختمة، وفيديو الآيات، والإذاعة، والأذكار، والبحث.",
@@ -22,11 +21,11 @@ const description = L(
 const groups = [
   {
     name: L("الحفظ والتسميع", "Memorizing and reciting"),
-    items: HIFZ_ARTICLES.map((a) => ({ href: `/${locale}/hifz/${a.slug}`, t: ar ? a.ar : a.en, c: sectionStyle("/hifz").c })),
+    items: HIFZ_ARTICLES.map((a) => ({ href: `/${locale}/hifz/${a.slug}`, t: articleText(a, "hifz", locale), c: sectionStyle("/hifz").c })),
   },
   {
     name: L("أقسام الموقع", "The site's sections"),
-    items: GUIDES.map((g) => ({ href: `/${locale}/guides/${g.slug}`, t: ar ? g.ar : g.en, c: sectionStyle(g.open).c })),
+    items: GUIDES.map((g) => ({ href: `/${locale}/guides/${g.slug}`, t: articleText(g, "guides", locale), c: sectionStyle(g.open).c })),
   },
 ];
 ---

@@ -1,12 +1,15 @@
 ---
 import { t, type Locale } from "@mihrab/i18n";
 import { OWNER } from "../lib/owner";
-import { PUBLIC_SITE } from "../lib/site";
+import { articleWords } from "../lib/articles-i18n";
+import { ARTICLE_LOCALES, PUBLIC_SITE } from "../lib/site";
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
+const guidesLocale: Locale = (ARTICLE_LOCALES as readonly Locale[]).includes(locale) ? locale : "en";
+const guidesWord = articleWords(guidesLocale);
 ---
 
 <footer class="site-footer">
@@ -23,7 +26,7 @@ const { locale } = Astro.props;
         <p class="muted links">
           <a href={`/${locale}/encyclopedia`}>{t(locale, "nav.encyclopedia")}</a>
           <span aria-hidden="true">·</span>
-          <a href={`/${locale === "ar" ? "ar" : "en"}/guides`}>{locale === "ar" ? "الأدلة" : "Guides"}</a>
+          <a href={`/${guidesLocale}/guides`}>{guidesWord("الأدلة", "Guides")}</a>
           <span aria-hidden="true">·</span>
           <a href={`/${locale}/contact`}>{t(locale, "nav.contact")}</a>
         </p>
