@@ -1,0 +1,735 @@
+{
+  "ui": {
+    "Memorize the Quran": "Hafazan Al-Quran",
+    "Questions": "Soalan lazim",
+    "More articles": "Artikel lain",
+    "More on memorizing and reciting": "Artikel lain tentang hafazan dan tasmik",
+    "Kunuz Al Mihrab guides: how to use the site": "Panduan Kunuz Al Mihrab: cara menggunakan laman",
+    "Simple guides to every part of Kunuz Al Mihrab: reading the Quran, memorizing and reciting, khatma, ayah videos, radio, adhkar and search.": "Panduan ringkas untuk setiap bahagian Kunuz Al Mihrab: membaca Al-Quran, hafazan dan tasmik, khatam, video ayat, radio, zikir dan carian.",
+    "Memorizing and reciting": "Hafazan dan tasmik",
+    "The site's sections": "Bahagian-bahagian laman",
+    "Guides": "Panduan",
+    "Kunuz Al Mihrab guides": "Panduan Kunuz Al Mihrab",
+    "More guides": "Panduan lain",
+    "Kunuz Al Mihrab": "Kunuz Al Mihrab"
+  },
+  "hifz": {
+    "guide": {
+      "title": "Hafazan dan tasmik Al-Quran dalam talian percuma: semua ciri halaman hafazan",
+      "description": "Hafaz Al-Quran dalam talian secara percuma: dengar dan ulang, tasmik dengan suara sementara AI menanda setiap perkataan betul atau salah, uji diri dan ulang kaji tepat pada masanya.",
+      "lead": "Halaman hafazan Kunuz Al Mihrab ialah satu tempat bagi sesiapa yang menghafaz Al-Quran secara kendiri: hafaz dengan mendengar dan mengulang, kemudian uji diri dengan suara atau dengan menyembunyikan perkataan, ulang kaji yang telah dihafaz tepat pada masanya, dan ikuti pelan serta kemajuan anda. Percuma, tanpa akaun, di telefon dan komputer.",
+      "blocks": [
+        {
+          "h": "1. Hafaz: dengar dan ulang",
+          "ul": [
+            "Pilih ayat daripada surah atau satu halaman mushaf penuh, dan seorang qari.",
+            "Ulang setiap ayat hingga 20 kali dan seluruh bahagian sebanyak yang anda mahu, atau tanpa henti.",
+            "«Bersambung»: ayat 1, kemudian 1–2, kemudian 1–3… sehingga bahagian itu bercantum.",
+            "Jeda selepas setiap ayat untuk mengikut qari, kelajuan bacaan, dan teks dipaparkan, berpetunjuk atau disembunyikan."
+          ]
+        },
+        {
+          "h": "2. Tasmik: lima cara menguji diri",
+          "ul": [
+            "Tasmik langsung: baca seluruh bahagian daripada hafazan; perkataan muncul semasa anda membaca, betul hijau, salah merah, tertinggal jingga.",
+            "Ketik untuk buka: seluruh atau sebahagian teks disembunyikan; ketik perkataan untuk membukanya, kemudian nilai setiap ayat.",
+            "Ayat demi ayat dengan suara: setiap perkataan ditanda betul atau tertinggal, bersama hukum tajwid ayat dan sebutan qari bagi setiap perkataan.",
+            "Dengan menaip: taip ayat daripada hafazan dan semak.",
+            "Latihan: sambung ayat, ayat seterusnya, perkataan yang hilang, susunan perkataan, dan surah mana, dengan jawapan salah daripada ayat-ayat serupa."
+          ],
+          "p": [
+            "«Dari tempat rawak» memilih tiga ayat yang telah anda hafaz untuk anda sambung, seperti yang dilakukan oleh seorang guru."
+          ]
+        },
+        {
+          "h": "3. Ulang kaji: setiap ayat pada harinya",
+          "p": [
+            "Setiap ayat yang anda tasmik mendapat tarikh ulang kaji: semakin baik hafazan anda, semakin jauh tarikhnya; kesilapan mengembalikannya keesokan hari. Tab Ulang kaji mengumpulkan yang tiba masanya hari ini, bersama ayat-ayat paling lemah anda."
+          ]
+        },
+        {
+          "h": "4. Kemajuan: kesilapan, sesi dan lencana",
+          "ul": [
+            "Angka utama: ayat dihafaz, ketepatan, bilangan sesi dan minit, rentetan hari terpanjang.",
+            "Peta hafazan anda: setiap surah, terisi sejauh yang anda hafaz, dan hari-hari aktif anda dalam 18 minggu.",
+            "Kesilapan anda: ayat dan perkataan yang paling kerap salah, dengan suara anda pada setiap kesilapan.",
+            "Sesi-sesi anda dan rakamannya, serta tasmik yang dibuat di tempat lain (kelas atau masjid).",
+            "Lencana yang menggalakkan anda untuk terus berusaha."
+          ]
+        },
+        {
+          "h": "5. Pelan saya: sasaran dan bahagian harian",
+          "p": [
+            "Pilih satu juzuk atau surah, berapa banyak sehari dalam ayat atau halaman, susunannya (dari awal, atau dari akhir seperti kanak-kanak menghafaz Juzuk Amma) dan tarikh tamat. Bahagian setiap hari akan dipaparkan; tambah peringatan harian ke kalendar anda dan cetak laporan kemajuan."
+          ]
+        },
+        {
+          "h": "Ciri lain",
+          "ul": [
+            "Ayat-ayat serupa: di sebelah setiap ayat yang mempunyai persamaan, satu butang memaparkannya dengan perkataan yang berbeza diwarnakan.",
+            "Kenal pasti ayat dengan suara: bacakan ayat dan halaman ini menemui kedudukannya.",
+            "Paparan Mushaf Madinah: perkataan dengan khat mushaf dan pada barisnya, atau teks biasa.",
+            "Profil untuk lebih daripada seorang dalam peranti yang sama, masing-masing dengan kemajuan sendiri.",
+            "Kemajuan disimpan dalam peranti anda, dengan fail sandaran untuk memindahkannya ke peranti lain.",
+            "Kongsi keputusan dan rakaman anda."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafazan ialah alat bantu latihan kendiri, bukan pengganti guru dalam menyemak tajwid."
+          ]
+        }
+      ],
+      "faq": [
+        ["Adakah halaman hafazan percuma?", "Ya, semua ciri percuma dan tidak memerlukan akaun."],
+        [
+          "Adakah ia berfungsi di telefon?",
+          "Ya, dalam pelayar telefon dan komputer; tasmik dengan suara memerlukan kebenaran mikrofon."
+        ],
+        [
+          "Adakah ia menyemak tajwid?",
+          "Tidak. Tasmik dengan suara membandingkan perkataan yang anda sebut dengan ayat; ia tidak menilai tajwid."
+        ]
+      ],
+      "cta": "Buka halaman hafazan",
+      "keywords": [
+        "hafazan Al-Quran online",
+        "aplikasi hafazan Quran",
+        "tasmik online",
+        "semak hafazan Quran",
+        "tahfiz online percuma",
+        "ulang kaji hafazan"
+      ]
+    },
+    "recite-aloud": {
+      "title": "Tasmik Al-Quran dengan suara dalam talian: semak hafazan anda perkataan demi perkataan",
+      "description": "Tasmik Al-Quran daripada hafazan dengan suara dan AI menanda setiap perkataan betul, salah atau tertinggal semasa anda membaca, serta menyimpan suara anda pada setiap kesilapan. Percuma.",
+      "lead": "Tasmik langsung mendengar semasa anda membaca satu bahagian daripada hafazan: perkataan muncul satu demi satu dan kesilapan kelihatan serta-merta, seolah-olah ada yang menyemak setiap kali anda bertasmik.",
+      "blocks": [
+        {
+          "h": "Cara bermula",
+          "ol": [
+            "Buka halaman hafazan dan pilih surah serta ayat (atau satu halaman mushaf).",
+            "Buka «Tasmik», pilih «Tasmik langsung», kemudian «Mula tasmik».",
+            "Tekan mikrofon, benarkan, dan baca dengan jelas.",
+            "Tekan «Tamat» apabila selesai untuk melihat keputusan."
+          ]
+        },
+        {
+          "h": "Maksud warna",
+          "ul": [
+            "Hijau: perkataan dibaca dengan betul.",
+            "Merah: perkataan disebut berbeza; ketik selepas itu untuk melihat apa yang didengar.",
+            "Jingga: perkataan tertinggal.",
+            "Ungu: perkataan dibuka dengan «Intai» kerana terlupa."
+          ]
+        },
+        {
+          "h": "Pilihan mengikut keperluan anda",
+          "ul": [
+            "Apa yang disembunyikan: setiap perkataan, sebahagian perkataan rawak, semua kecuali huruf pertama, atau tiada untuk membaca sambil melihat.",
+            "«Berhenti pada kesilapan pertama sehingga saya membetulkannya».",
+            "«Intai» memaparkan perkataan seterusnya, dan «Jeda» apabila perlu.",
+            "Pengecaman suara dengan AI (lebih tepat) atau dengan pelayar (lebih pantas).",
+            "Paparan Mushaf Madinah atau teks biasa, dan nombor ayat boleh disembunyikan."
+          ]
+        },
+        {
+          "h": "Selepas itu",
+          "p": [
+            "Anda melihat ayat dan perkataan yang betul, setiap kesilapan dengan petikan suara anda, dan rakaman seluruh sesi. Tasmik semula ayat yang salah serta-merta, dan kongsi keputusan serta rakaman anda. Kesilapan anda disimpan dalam «Kemajuan» supaya anda melihat perkataan yang paling kerap salah."
+          ]
+        },
+        {
+          "h": "Ayat demi ayat, dengan tajwid",
+          "p": [
+            "Untuk lebih perlahan, pilih «Suara saya»: tasmik satu ayat pada satu masa, lihat setiap perkataan betul atau tertinggal, bandingkan rakaman anda dengan qari, dan buka hukum tajwid ayat; ketik mana-mana perkataan untuk mendengar qari menyebutnya."
+          ]
+        },
+        {
+          "h": "Untuk hasil lebih baik",
+          "ul": [
+            "Baca di tempat yang tenang, dekat dengan mikrofon.",
+            "Baca dengan jelas; berhenti antara ayat tidak mengapa.",
+            "Matikan bunyi lain pada peranti."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafazan ialah alat bantu latihan kendiri, bukan pengganti guru dalam menyemak tajwid."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Adakah tasmik dengan suara menyemak tajwid?",
+          "Tidak. Ia membandingkan perkataan yang anda sebut dengan perkataan ayat; ia tidak menilai mad, dengung atau makhraj."
+        ],
+        ["Perlukah akaun?", "Tidak, buka halaman dan mulakan."],
+        ["Adakah ia berfungsi di iPhone dan Android?", "Ya, dalam pelayar selepas mikrofon dibenarkan."]
+      ],
+      "cta": "Mula tasmik dengan suara",
+      "keywords": [
+        "tasmik online",
+        "semak bacaan Quran dengan suara",
+        "ujian hafazan Quran",
+        "tasmik dengan AI",
+        "semak bacaan Al-Quran"
+      ]
+    },
+    "hide-and-reveal": {
+      "title": "Uji hafazan Al-Quran dengan menyembunyikan perkataan dan ayat: ketik untuk buka dan nilai",
+      "description": "Uji hafazan Al-Quran dengan menyembunyikan ayat, perkataan rawak, atau semua kecuali huruf pertama; ketik untuk buka dan nilai setiap ayat untuk menjadualkan ulang kajinya.",
+      "lead": "«Ketik untuk buka» menyembunyikan seluruh atau sebahagian teks: baca daripada hafazan, ketik perkataan yang anda lupa untuk membukanya, kemudian nilai sejauh mana anda ingat setiap ayat. Tidak perlu mikrofon, jadi boleh digunakan di mana-mana.",
+      "blocks": [
+        {
+          "h": "Apa yang disembunyikan",
+          "ul": [
+            "Setiap perkataan: ujian penuh.",
+            "Perkataan rawak: 10, 20, 30, 50 atau 70% perkataan, berbeza setiap kali anda menekan «Sembunyikan semula».",
+            "Semua kecuali huruf pertama: petunjuk ringan.",
+            "Tiada: untuk membaca dan mengulang kaji dengan melihat."
+          ]
+        },
+        {
+          "h": "Cara perkataan tersembunyi dipaparkan",
+          "ul": [
+            "Kosong, atau «bayang nipis» yang menunjukkan bentuk perkataan tanpa hurufnya.",
+            "Satu ketikan membuka satu perkataan, dua ketikan pantas membuka seluruh ayat; ketikan juga boleh ditetapkan untuk membuka ayat.",
+            "Ketik nombor ayat untuk membuka semuanya.",
+            "Sembunyikan nombor ayat, atau paparkan perkataan pertama setiap ayat."
+          ]
+        },
+        {
+          "h": "Nilai setiap ayat",
+          "p": [
+            "Selepas sesuatu ayat dibuka, halaman bertanya sejauh mana anda ingat; nilaian anda menentukan ulang kaji seterusnya:"
+          ],
+          "ul": [
+            "Lupa: kembali esok.",
+            "Sukar: kembali lebih awal daripada biasa.",
+            "Baik: satu langkah ke hadapan.",
+            "Mudah: dua langkah ke hadapan."
+          ]
+        },
+        {
+          "h": "Berperingkat",
+          "p": [
+            "Mulakan dengan sedikit perkataan tersembunyi di bawah bayang nipis, tambah bilangannya, kemudian sembunyikan semua perkataan. Apabila yakin, beralih kepada tasmik langsung dengan suara."
+          ]
+        },
+        {
+          "h": "Dengan paparan Mushaf Madinah",
+          "p": [
+            "Bahagian dipaparkan dengan khat, baris dan halaman Mushaf Madinah, supaya anda menghafaz setiap ayat di tempat anda melihatnya dalam mushaf anda; teks biasa juga boleh dipilih."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafazan ialah alat bantu latihan kendiri, bukan pengganti guru dalam menyemak tajwid."
+          ]
+        }
+      ],
+      "cta": "Uji diri anda sekarang",
+      "keywords": [
+        "ujian hafazan Quran",
+        "sembunyi ayat untuk menghafaz",
+        "kuiz hafazan Al-Quran",
+        "ulang kaji hafazan"
+      ]
+    },
+    "listen-and-repeat": {
+      "title": "Cara menghafaz Al-Quran dengan mendengar, mengulang dan menyambung",
+      "description": "Hafaz Al-Quran dengan mendengar qari kegemaran anda, mengulang setiap ayat, menyambung ayat secara kumulatif, dengan masa untuk mengikut qari.",
+      "lead": "Tab «Hafaz» mengulang ayat dengan suara qari pilihan anda, mengikut tetapan anda, sehingga melekat, kemudian membawa anda ke tasmik dengan satu ketikan.",
+      "blocks": [
+        {
+          "h": "Langkah-langkah",
+          "ol": [
+            "Pilih ayat daripada surah atau satu halaman mushaf, dan seorang qari.",
+            "Pilih cara mengulang: ayat demi ayat, atau bersambung.",
+            "Tetapkan berapa kali setiap ayat dan seluruh bahagian diulang.",
+            "Pilih jeda selepas setiap ayat untuk mengulangnya: sepanjang ayat, atau dua kali ganda.",
+            "Tekan main dan ikut qari.",
+            "Apabila sudah hafal, tekan «Tasmik bahagian ini sekarang»."
+          ]
+        },
+        {
+          "h": "Bersambung",
+          "p": [
+            "Ayat 1, kemudian ayat 1 dan 2 bersama, kemudian tiga ayat pertama… supaya bahagian itu bercantum, bukan setiap ayat berasingan."
+          ]
+        },
+        {
+          "h": "Teks semasa menghafaz",
+          "ul": [
+            "Dipaparkan: membaca bersama qari.",
+            "Perkataan pertama sahaja: petunjuk untuk mengingat.",
+            "Disembunyikan: bergantung pada hafazan anda.",
+            "Perkataan yang sedang dibaca menyala, bagi qari yang mempunyai masa perkataan."
+          ]
+        },
+        {
+          "h": "Kemudahan kecil",
+          "ul": [
+            "Kelajuan: sedikit lebih perlahan atau lebih pantas.",
+            "Ketik mana-mana ayat untuk bermula daripadanya.",
+            "Di komputer: Space untuk main dan jeda, anak panah untuk beralih antara ayat.",
+            "Skrin kekal menyala semasa mendengar."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafazan ialah alat bantu latihan kendiri, bukan pengganti guru dalam menyemak tajwid."
+          ]
+        }
+      ],
+      "cta": "Mula menghafaz",
+      "keywords": [
+        "cara menghafaz Al-Quran",
+        "hafazan Quran dengan mengulang",
+        "hafaz Juzuk Amma",
+        "kaedah tikrar",
+        "dengar dan ulang Quran"
+      ]
+    },
+    "similar-ayahs": {
+      "title": "Ayat-ayat mutasyabihat dalam hafazan: kenal pasti dan latih untuk membezakannya",
+      "description": "Lihat ayat-ayat yang menyerupai satu sama lain dengan perkataan berbeza diwarnakan, dan latih: sambung ayat, perkataan yang hilang, dan surah mana.",
+      "lead": "Salah satu perkara paling sukar bagi penghafaz ialah ayat yang lafaznya hampir sama di tempat berbeza: anda beralih daripada satu ayat kepada ayat yang serupa tanpa sedar. Halaman hafazan memaparkan ayat-ayat ini dan melatih anda membezakannya.",
+      "blocks": [
+        {
+          "h": "Mencari ayat-ayat serupa",
+          "ol": [
+            "Pilih bahagian anda dalam «Hafaz».",
+            "Di sebelah setiap ayat yang mempunyai persamaan, butang «≈ serupa» muncul.",
+            "Ketik untuk melihat ayat-ayat yang menyerupainya, dengan perkataan berbeza diwarnakan dan pautan ke setiap satu."
+          ],
+          "p": [
+            "Persamaan dikira daripada teks itu sendiri: dua ayat yang berkongsi frasa tiga perkataan atau lebih, atau dua ayat pendek yang hampir sama. Ini alat bantu hafazan, bukan klasifikasi ilmiah."
+          ]
+        },
+        {
+          "h": "Latihan ayat-ayat serupa",
+          "p": [
+            "Dalam «Tasmik» pilih «Latihan»: soalan tentang bahagian anda yang jawapan salahnya diambil daripada ayat-ayat serupa, supaya anda berlatih tepat di tempat anda sering tersilap:"
+          ],
+          "ul": [
+            "Sambung ayat.",
+            "Ayat mana yang seterusnya.",
+            "Perkataan yang hilang.",
+            "Susun perkataan.",
+            "Surah mana: ayat yang mempunyai kembar di tempat lain."
+          ]
+        },
+        {
+          "h": "Selepas setiap jawapan",
+          "p": [
+            "Jawapan yang betul menjadi hijau dan seluruh ayat dipaparkan bersama kedudukannya. Pada akhirnya anda melihat keputusan dan kesilapan anda, dan boleh mengulang ayat yang salah. Latihan hanya untuk berlatih: ia tidak mengubah tarikh ulang kaji anda."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafazan ialah alat bantu latihan kendiri, bukan pengganti guru dalam menyemak tajwid."
+          ]
+        }
+      ],
+      "cta": "Mula latihan bahagian ini",
+      "keywords": [
+        "ayat mutasyabihat",
+        "ayat serupa dalam Al-Quran",
+        "latihan hafazan Quran",
+        "kuiz Al-Quran"
+      ]
+    },
+    "daily-routine": {
+      "title": "Menghafaz Al-Quran secara kendiri: rutin harian ringkas 20 minit",
+      "description": "Rutin harian untuk menghafaz Al-Quran secara kendiri: ulang kaji yang tiba masanya, hafaz bahagian hari ini dengan mendengar dan mengulang, kemudian tasmik dengan suara.",
+      "lead": "Yang paling menjaga hafazan ialah sedikit setiap hari. Berikut rutin yang dicadangkan menggunakan halaman hafazan langkah demi langkah; sesuaikan masanya dengan keperluan anda.",
+      "blocks": [
+        {
+          "h": "Sekali, sebelum bermula",
+          "ol": [
+            "Buka «Pelan saya» dan tetapkan sasaran: satu juzuk atau surah dan jumlah harian yang kecil.",
+            "Tambah peringatan harian ke kalendar telefon anda."
+          ]
+        },
+        {
+          "h": "Setiap hari",
+          "ol": [
+            "Ulang kaji dahulu (5 minit): buka «Ulang kaji» dan tekan «Mula ulang kaji hari ini».",
+            "Bahagian baharu (10 minit): dalam «Pelan saya» tekan «Mula bahagian hari ini», dengar dan ulang, dan cuba «bersambung».",
+            "Tasmik (5 minit): tekan «Tasmik» dan baca daripada hafazan dengan suara, atau gunakan «Ketik untuk buka» di tempat yang tidak sesuai membaca kuat.",
+            "Jika ada ayat yang salah, tekan «Latih yang saya tersilap» pada keputusan."
+          ]
+        },
+        {
+          "h": "Sekali seminggu",
+          "ul": [
+            "Cuba «Dari tempat rawak».",
+            "Buka «Kemajuan» dan tekan «Tasmik ayat paling lemah».",
+            "Buat «Latihan» tentang ayat-ayat serupa."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafazan ialah alat bantu latihan kendiri, bukan pengganti guru dalam menyemak tajwid."
+          ]
+        }
+      ],
+      "cta": "Mula rutin hari ini",
+      "keywords": [
+        "jadual hafazan Quran harian",
+        "menghafaz Quran setiap hari",
+        "cara menghafaz Al-Quran sendiri"
+      ]
+    },
+    "juz-amma-kids": {
+      "title": "Mengajar Juzuk Amma kepada kanak-kanak di rumah: langkah praktikal",
+      "description": "Bantu anak anda menghafaz Juzuk Amma di rumah: profil untuk setiap anak, susunan dari akhir juzuk, bahagian harian yang pendek, dan lencana.",
+      "lead": "Halaman hafazan sesuai untuk kanak-kanak bersama ibu bapa: setiap anak mempunyai profil dan kemajuan sendiri, ayat-ayat pendek diulang dengan suara qari, dan lencana meraikan pencapaian mereka.",
+      "blocks": [
+        {
+          "h": "Sediakan profil anak anda",
+          "ol": [
+            "Tekan «＋ Orang lain» dan taip nama anak anda.",
+            "Dalam «Pelan saya» pilih Juzuk 30, jumlah harian yang kecil, dan susunan «dari akhir», seperti kebiasaan kanak-kanak menghafaz."
+          ]
+        },
+        {
+          "h": "Menghafaz",
+          "ul": [
+            "Pilih qari yang disukai anak anda dan ulang setiap ayat berkali-kali.",
+            "Beri jeda selepas setiap ayat untuk mengulangnya.",
+            "Paparkan teks, kemudian perkataan pertama sahaja, kemudian sembunyikan."
+          ]
+        },
+        {
+          "h": "Bertasmik",
+          "ul": [
+            "«Ketik untuk buka» menyeronokkan bagi kanak-kanak: ketik perkataan yang terlupa untuk melihatnya.",
+            "Atau tasmik langsung dengan suara, perkataan bertukar hijau satu demi satu.",
+            "Lencana dan peta hafazan memberi mereka semangat."
+          ]
+        },
+        {
+          "h": "Untuk ibu bapa",
+          "ul": [
+            "Masa singkat setiap hari lebih baik daripada sesi panjang yang tidak teratur.",
+            "Kukuhkan sebelum menambah: teruskan selepas bahagian sebelumnya ditasmik dengan baik.",
+            "Dengar juga sendiri: alat ini membandingkan perkataan dan tidak menilai tajwid."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafazan ialah alat bantu latihan kendiri, bukan pengganti guru dalam menyemak tajwid."
+          ]
+        }
+      ],
+      "cta": "Buat pelan untuk anak anda",
+      "keywords": [
+        "hafazan Juzuk Amma kanak-kanak",
+        "mengajar Al-Quran kepada anak",
+        "tahfiz kanak-kanak di rumah",
+        "hafazan Quran untuk kanak-kanak"
+      ]
+    },
+    "mushaf-page-a-day": {
+      "title": "Menghafaz satu halaman mushaf sehari dengan paparan Mushaf Madinah",
+      "description": "Hafaz Al-Quran halaman demi halaman seperti dalam Mushaf Madinah, dengan pelan harian dalam halaman dan tasmik satu halaman penuh.",
+      "lead": "Ramai penghafaz menghafaz mengikut halaman: gambarannya melekat dalam ingatan dan mengingat kedudukan ayat menjadi lebih mudah. Halaman ini memaparkan ayat dengan khat, baris dan halaman Mushaf Madinah.",
+      "blocks": [
+        {
+          "h": "Pilih halaman",
+          "ol": [
+            "Dalam «Hafaz» pilih «Satu halaman mushaf» dan taip nombornya.",
+            "Pilih paparan teks «Mushaf Madinah».",
+            "Dengar dan ulang, kemudian beralih ke «Tasmik»."
+          ]
+        },
+        {
+          "h": "Tasmik halaman",
+          "ul": [
+            "Tasmik langsung dan «Ketik untuk buka» memaparkan halaman pada barisnya, dengan pemisah di tempat halaman bertukar.",
+            "Sembunyikan nombor ayat untuk ujian yang lebih sukar."
+          ]
+        },
+        {
+          "h": "Pelan dalam halaman",
+          "p": [
+            "Dalam «Pelan saya» tetapkan jumlah dalam halaman, maka bahagian setiap hari ialah satu halaman penuh."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafazan ialah alat bantu latihan kendiri, bukan pengganti guru dalam menyemak tajwid."
+          ]
+        }
+      ],
+      "cta": "Hafaz halaman hari ini",
+      "keywords": ["hafaz satu muka surat sehari", "Mushaf Madinah", "menghafaz Quran mengikut halaman"]
+    },
+    "ai-recitation": {
+      "title": "Tasmik Al-Quran dengan AI: cara ia berfungsi dan hadnya",
+      "description": "Bagaimana tasmik dengan suara mengecam apa yang anda sebut dan membandingkannya dengan ayat perkataan demi perkataan, enjin segera dan AI, serta perkara yang tidak dapat dilakukannya.",
+      "lead": "Semasa anda membaca daripada hafazan, halaman ini menukar suara anda kepada perkataan dan membandingkannya dengan perkataan ayat mengikut urutan, lalu menentukan setiap perkataan betul, salah atau tertinggal.",
+      "blocks": [
+        {
+          "h": "Dua enjin untuk dipilih",
+          "ul": [
+            "Segera ⚡: pengecaman suara pelayar anda; perkataan muncul semasa anda menyebutnya. Pilihan utama.",
+            "AI: lebih tepat untuk bacaan Al-Quran dan mad, sedikit lebih perlahan, dan menyimpan petikan suara anda pada setiap kesilapan.",
+            "Jika pelayar anda tiada enjin segera, AI digunakan."
+          ]
+        },
+        {
+          "h": "Cara perkataan dipadankan",
+          "p": [
+            "Huruf dibandingkan tanpa baris, dan huruf yang bunyinya hampir (qaf dan kaf, sod dan sin, dhod dan dal) dikira satu bunyi, supaya perkataan yang betul tidak ditanda salah kerana cara penulisannya. Kedudukan anda dalam bahagian diikuti semasa anda membaca."
+          ]
+        },
+        {
+          "h": "Yang tidak dapat dilakukannya",
+          "ul": [
+            "Ia tidak menilai tajwid: mad, dengung, makhraj.",
+            "Ia boleh tersilap di tempat bising atau bacaan yang sangat laju.",
+            "Kesilapan yang sangat hampir dengan perkataan betul mungkin terlepas."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafazan ialah alat bantu latihan kendiri, bukan pengganti guru dalam menyemak tajwid."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Yang mana patut saya pilih?",
+          "Segera untuk kepantasan dalam tasmik harian; AI untuk ketepatan lebih dan suara anda pada setiap kesilapan."
+        ],
+        ["Adakah ia berfungsi tanpa internet?", "Tidak, kedua-dua enjin memerlukan sambungan internet."]
+      ],
+      "cta": "Cuba tasmik dengan suara",
+      "keywords": ["tasmik Quran dengan AI", "semak bacaan Al-Quran", "pengecaman suara Al-Quran"]
+    },
+    "review-and-plan": {
+      "title": "Pelan hafazan dan ulang kaji Al-Quran: bahagian harian, ulang kaji tepat pada masanya, dan kemajuan",
+      "description": "Tetapkan sasaran menghafaz satu juzuk atau surah dengan jumlah harian, ulang kaji setiap ayat tepat pada masanya dengan ulangan berjarak, dan ikuti kesilapan serta kemajuan anda.",
+      "lead": "Hafazan kekal dengan ulang kaji. Halaman ini menentukan apa yang perlu dihafaz dan diulang kaji setiap hari, dan menunjukkan di mana anda paling kerap tersilap.",
+      "blocks": [
+        {
+          "h": "Tetapkan sasaran anda",
+          "ol": [
+            "Buka «Pelan saya», kemudian «Sasaran baharu».",
+            "Pilih satu juzuk atau surah.",
+            "Pilih berapa banyak sehari, dalam ayat atau halaman.",
+            "Pilih susunan: dari awal, atau dari akhir seperti kanak-kanak menghafaz Juzuk Amma.",
+            "Tetapkan tarikh tamat jika mahu, kemudian «Tambah sasaran»."
+          ],
+          "p": [
+            "Bahagian hari ini dipaparkan dengan butang untuk menghafaz dan menasmiknya; tambah peringatan harian ke kalendar telefon anda."
+          ]
+        },
+        {
+          "h": "Ulang kaji tepat pada masanya",
+          "p": [
+            "Setiap ayat yang anda tasmik mendapat tarikh ulang kaji yang semakin jauh apabila anda menguasainya: sehari, dua hari, empat hari, seminggu, hingga empat bulan. Kesilapan mengembalikannya esok. Buka «Ulang kaji» setiap hari dan tekan «Mula ulang kaji hari ini»."
+          ]
+        },
+        {
+          "h": "Ikuti kemajuan anda",
+          "ul": [
+            "Ayat dihafaz, ketepatan minggu lepas, sesi dan minit, rentetan hari terpanjang.",
+            "Ketepatan anda dari sesi ke sesi.",
+            "Peta semua surah, setiap satu terisi sejauh yang anda hafaz (ketik untuk menghafaznya), dan satu petak untuk setiap hari aktif.",
+            "Ayat dan perkataan yang paling kerap salah, dengan butang untuk melatihnya.",
+            "Sesi-sesi anda bersama rakamannya.",
+            "Rekod tasmik yang dibuat di tempat lain, di kelas atau masjid.",
+            "Lencana untuk ketekunan anda."
+          ]
+        },
+        {
+          "h": "Untuk anda dan keluarga",
+          "p": [
+            "Tambah profil untuk setiap ahli keluarga dalam peranti yang sama, masing-masing dengan pelan dan kemajuan sendiri, disimpan dalam peranti; simpan ke fail untuk memindahkannya, dan cetak laporan."
+          ]
+        },
+        {
+          "p": [
+            "Halaman hafazan ialah alat bantu latihan kendiri, bukan pengganti guru dalam menyemak tajwid."
+          ]
+        }
+      ],
+      "cta": "Buat pelan anda",
+      "keywords": [
+        "sasaran hafazan Quran",
+        "jadual hafazan Al-Quran",
+        "ulang kaji hafazan",
+        "ulangan berjarak",
+        "aplikasi tahfiz"
+      ]
+    }
+  },
+  "guides": {
+    "read-quran-online": {
+      "title": "Baca Al-Quran dalam talian dengan khat Mushaf Madinah, bersama tafsir dan bacaan",
+      "description": "Baca Al-Quran halaman demi halaman dengan khat Mushaf Madinah atau ayat demi ayat, bersama tafsir, terjemahan, warna tajwid, makna perkataan dan bacaan qari.",
+      "lead": "Bahagian Al-Quran di Kunuz Al Mihrab ialah satu tempat untuk membaca, mendengar dan memahami: mushaf seperti yang anda pegang, bersama makna, terjemahan dan bacaan qari pilihan anda.",
+      "blocks": [
+        {
+          "h": "Dua cara membaca",
+          "ul": [
+            "Bacaan (mushaf): halaman Mushaf Madinah, dengan khat dan barisnya.",
+            "Ayat demi ayat: setiap ayat berasingan, dengan tambahan yang anda pilih."
+          ]
+        },
+        {
+          "h": "Tambahan di bawah setiap ayat",
+          "ul": [
+            "Makna: Tafsir Al-Muyassar atau tafsir lain yang tersedia.",
+            "Terjemahan: hingga lima di bawah setiap ayat.",
+            "Perkataan demi perkataan: makna setiap perkataan; ketik perkataan untuk mendengarnya.",
+            "Warna tajwid: setiap hukum dengan warnanya, bersama petunjuk."
+          ]
+        },
+        {
+          "h": "Mendengar",
+          "ul": [
+            "Pilih qari dan mainkan surah, atau «Dengar dari sini» dari mana-mana ayat.",
+            "Ayat yang sedang dibaca menyala.",
+            "Pemain kekal bersama anda di seluruh laman."
+          ]
+        },
+        {
+          "h": "Keselesaan",
+          "ul": [
+            "Halaman Al-Quran dibuka dengan warna bacaan yang tenang; cerah dan gelap juga boleh dipilih.",
+            "Tukar saiz teks, dan khat Uthmani atau ringkas.",
+            "Ketik ayat dalam mushaf untuk mendengar daripadanya atau berkongsinya sebagai gambar."
+          ]
+        }
+      ],
+      "cta": "Buka Al-Quran",
+      "keywords": [
+        "baca Al-Quran online",
+        "Mushaf Madinah",
+        "Al-Quran dan tafsir",
+        "Al-Quran tajwid berwarna"
+      ]
+    },
+    "khatma-planner": {
+      "title": "Khatam Al-Quran: pelan harian yang membahagikan mushaf mengikut hari",
+      "description": "Pilih dalam berapa hari anda mahu khatam Al-Quran; 604 halaman mushaf dibahagi sama rata dan bahagian setiap hari serta kemajuan anda dipaparkan.",
+      "lead": "Halaman khatam merancang bacaan seluruh mushaf dalam tempoh yang anda pilih, dan merekod apa yang telah anda baca.",
+      "blocks": [
+        {
+          "h": "Cara bermula",
+          "ol": [
+            "Buka «Khatam Al-Quran».",
+            "Pilih bilangan hari: 3, 7, 10, 15, 20, 30, 60 atau 90.",
+            "Halaman dibahagi sama rata dan bahagian hari ini dipaparkan.",
+            "Buka, baca, dan tanda selesai."
+          ]
+        },
+        {
+          "h": "Mengikutinya",
+          "ul": [
+            "Lihat setiap hari dan yang mana sudah selesai.",
+            "Kemajuan anda disimpan dalam peranti anda.",
+            "Sebulan (30 hari) lebih kurang 20 halaman sehari."
+          ]
+        }
+      ],
+      "cta": "Mula khatam anda",
+      "keywords": ["jadual khatam Quran", "khatam Al-Quran sebulan", "pelan bacaan Quran harian"]
+    },
+    "ayah-video-maker": {
+      "title": "Buat video dan gambar ayat bersama bacaan untuk dikongsi",
+      "description": "Buat video ayat dengan qari kegemaran anda dalam khat Mushaf Madinah, atau gambar siap bagi mana-mana ayat, dan kongsikan di mana-mana.",
+      "lead": "Kongsi mana-mana ayat sebagai gambar siap dengan satu ketikan, atau buat video bersama bacaan yang menyalakan perkataan sedang dibaca, semuanya dalam peranti anda sendiri.",
+      "blocks": [
+        {
+          "h": "Gambar dengan satu ketikan",
+          "ol": [
+            "Buka mushaf dan ketik satu ayat.",
+            "Tekan «Kongsi»: ayat dipaparkan dalam reka bentuk Kunuz Al Mihrab, di dalam mihrab yang bercahaya.",
+            "Tekan «Kongsi gambar», atau «Muat turun»."
+          ]
+        },
+        {
+          "h": "Video bersama bacaan",
+          "ol": [
+            "Buka «Pembuat video ayat», atau «Video bersama bacaan» daripada menu kongsi.",
+            "Pilih surah, ayat (hingga 20) dan qari.",
+            "Pilih menegak, segi empat sama atau melintang.",
+            "Muat turun video dan biarkan halaman terbuka sehingga selesai."
+          ],
+          "p": [
+            "Paparkan terjemahan di bawah ayat, serlahkan perkataan yang sedang dibaca, dan pilih latar serta warna teks."
+          ]
+        }
+      ],
+      "cta": "Buat video ayat",
+      "keywords": ["pembuat video Al-Quran", "gambar ayat Al-Quran", "video ayat bersama bacaan"]
+    },
+    "quran-radio": {
+      "title": "Radio Al-Quran dalam talian: bacaan tanpa henti",
+      "description": "Dengar radio Al-Quran dalam talian: pilih stesen seorang qari atau stesen campuran, dan surah dimainkan sendiri secara rawak tanpa henti.",
+      "lead": "Supaya Al-Quran terus kedengaran di rumah atau di tempat kerja tanpa perlu memilih setiap kali, radio memainkan bacaan dengan sendirinya.",
+      "blocks": [
+        {
+          "h": "Cara ia berfungsi",
+          "ul": [
+            "«Bacaan campuran»: qari dan surah berbeza, satu demi satu.",
+            "Stesen qari: surah-surah daripada seorang qari, secara rawak.",
+            "Terus dimainkan semasa anda melayari laman."
+          ]
+        }
+      ],
+      "cta": "Mainkan radio",
+      "keywords": ["radio Al-Quran online", "bacaan Quran tanpa henti", "radio bacaan Quran"]
+    },
+    "adhkar-counter": {
+      "title": "Pembilang zikir dan tasbih digital",
+      "description": "Pembilang zikir harian dengan sumber dan bilangan setiap zikir, dan tasbih digital yang menyimpan kiraan anda dalam peranti anda.",
+      "lead": "Halaman zikir mengira untuk anda, jadi anda tidak perlu mengira sendiri.",
+      "blocks": [
+        {
+          "h": "Kandungannya",
+          "ul": [
+            "Zikir harian, setiap satu dengan bilangan dan sumbernya.",
+            "Ketik untuk mengira; zikir ditanda apabila bilangannya lengkap.",
+            "Tasbih digital yang mengira untuk anda.",
+            "Kiraan setiap hari disimpan dalam peranti anda."
+          ]
+        }
+      ],
+      "cta": "Buka zikir",
+      "keywords": ["pembilang zikir", "tasbih digital", "aplikasi zikir", "zikir pagi petang"]
+    },
+    "quran-search": {
+      "title": "Cari dalam Al-Quran dengan perkataan atau frasa, dengan atau tanpa baris",
+      "description": "Cari mana-mana perkataan atau frasa dalam Al-Quran, dengan atau tanpa baris atau sebagai frasa tepat, termasuk dalam terjemahan maknanya.",
+      "lead": "Ingat perkataan sesuatu ayat tetapi tidak tahu kedudukannya? Taip dalam carian, atau bacakan di halaman hafazan.",
+      "blocks": [
+        {
+          "h": "Cara mencari",
+          "ul": [
+            "Taip dengan atau tanpa baris.",
+            "«Frasa tepat» mencari perkataan mengikut urutan.",
+            "Carian merangkumi teks Al-Quran dan terjemahan maknanya.",
+            "Cadangan dan carian terkini anda dipaparkan."
+          ]
+        },
+        {
+          "h": "Dengan suara",
+          "p": [
+            "Di halaman hafazan, «Kenal pasti ayat dengan suara»: bacakan ayat dan halaman ini menemui kedudukannya."
+          ]
+        }
+      ],
+      "cta": "Cari dalam Al-Quran",
+      "keywords": ["cari ayat Al-Quran", "carian Al-Quran", "cari ayat dengan perkataan"]
+    }
+  }
+}

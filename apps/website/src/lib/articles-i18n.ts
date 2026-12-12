@@ -5,6 +5,7 @@
  */
 import type { Locale } from "@mihrab/i18n";
 import type { ArticleText } from "./hifz-articles";
+import ms from "./articles-tr/ms.json";
 import bn from "./articles-tr/bn.json";
 import fr from "./articles-tr/fr.json";
 import id from "./articles-tr/id.json";
@@ -16,7 +17,7 @@ interface Pack {
   hifz: Record<string, ArticleText>;
   guides: Record<string, ArticleText>;
 }
-const PACKS = { id, ur, tr, fr, bn } as unknown as Partial<Record<Locale, Pack>>;
+const PACKS = { id, ur, tr, fr, bn, ms } as unknown as Partial<Record<Locale, Pack>>;
 
 /** One article in a language: its own text, else the English. */
 export function articleText(
