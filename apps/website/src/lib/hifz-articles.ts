@@ -682,6 +682,341 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
     },
   },
   {
+    slug: "daily-routine",
+    open: { tab: "learn" },
+    date: "2026-12-12",
+    ar: {
+      title: "حفظ القرآن بنفسك يوميًا: روتين بسيط من ٢٠ دقيقة",
+      description:
+        "روتين يومي لحفظ القرآن بنفسك: راجع ما استحق، واحفظ وِرد اليوم بالاستماع والتكرار، ثم سمّعه بصوتك، كل ذلك في صفحة واحدة مجانية.",
+      lead: "أكثر ما يثبّت الحفظ هو الاستمرار اليومي ولو بقليل. هذا روتين مقترح يستعمل صفحة الحفظ خطوة خطوة، ويمكنك تعديل أوقاته كما يناسبك.",
+      blocks: [
+        {
+          h: "قبل أن تبدأ (مرة واحدة)",
+          ol: [
+            "افتح «خطتي» وضع هدفًا: جزءًا أو سورة، ومقدارًا يوميًا صغيرًا تقدر عليه.",
+            "أضف التذكير اليومي إلى تقويم هاتفك في الوقت الذي يناسبك.",
+          ],
+        },
+        {
+          h: "كل يوم",
+          ol: [
+            "المراجعة أولًا (٥ دقائق): افتح «راجع» واضغط «ابدأ مراجعة اليوم».",
+            "الحفظ الجديد (١٠ دقائق): في «خطتي» اضغط «ابدأ حفظ وِرد اليوم»، واستمع وكرّر، وجرّب «الربط التراكمي».",
+            "التسميع (٥ دقائق): اضغط «سمّعه» واقرأ من حفظك بالتسميع المباشر، أو «اكشف بالضغط» إن كنت في مكان لا تستطيع فيه القراءة بصوت.",
+            "إن أخطأت في آيات، اضغط «كرّر حفظ ما أخطأت فيه» من النتيجة.",
+          ],
+        },
+        {
+          h: "مرة في الأسبوع",
+          ul: [
+            "جرّب «من موضع عشوائي» لتسمّع من أماكن مختلفة مما حفظت.",
+            "افتح «تقدّمي» وانظر أكثر الآيات والكلمات التي تخطئ فيها، واضغط «سمّع أضعف الآيات».",
+            "حل «تمارين» على الآيات المتشابهة في ما حفظته.",
+          ],
+        },
+        { p: [NOTE_AR] },
+      ],
+      cta: "ابدأ روتين اليوم",
+      keywords: [
+        "روتين حفظ القرآن",
+        "حفظ القرآن يوميا",
+        "حفظ القرآن بنفسك",
+        "كيف أحفظ القرآن",
+        "جدول يومي لحفظ القرآن",
+      ],
+    },
+    en: {
+      title: "Memorizing the Quran on your own: a simple 20-minute daily routine",
+      description:
+        "A daily routine to memorize the Quran on your own: review what is due, learn today's portion by listening and repeating, then recite it aloud.",
+      lead: "What holds memorization best is a little every day. Here is a suggested routine using the memorization page step by step; adjust the times to suit you.",
+      blocks: [
+        {
+          h: "Once, before you start",
+          ol: [
+            "Open «My plan» and set a goal: a juz or surah and a small daily amount.",
+            "Add the daily reminder to your phone's calendar.",
+          ],
+        },
+        {
+          h: "Every day",
+          ol: [
+            "Review first (5 minutes): open «Review» and press «Start today's review».",
+            "New portion (10 minutes): in «My plan» press «Start today's portion», listen and repeat, and try «linking».",
+            "Recite (5 minutes): press «Recite it» and recite from memory aloud, or use «Tap to reveal» where you cannot recite aloud.",
+            "If you missed ayahs, press «Practise the ones I missed» in the result.",
+          ],
+        },
+        {
+          h: "Once a week",
+          ul: [
+            "Try «From a random place».",
+            "Open «Progress» and press «Recite the weakest ayahs».",
+            "Do «Exercises» on similar ayahs.",
+          ],
+        },
+        { p: [NOTE_EN] },
+      ],
+      cta: "Start today's routine",
+      keywords: [
+        "Quran memorization routine",
+        "memorize Quran daily",
+        "how to memorize the Quran on your own",
+      ],
+    },
+  },
+  {
+    slug: "juz-amma-kids",
+    open: { tab: "plan" },
+    date: "2026-12-12",
+    ar: {
+      title: "تحفيظ الأطفال جزء عمّ في البيت: خطوات عملية",
+      description:
+        "حفّظ طفلك جزء عمّ في البيت: ملف خاص لكل طفل، وترتيب من آخر الجزء، ووِرد قصير، واستماع وتكرار، وأوسمة تشجّعه على المواظبة.",
+      lead: "صفحة الحفظ تصلح لتحفيظ الأطفال مع الأهل: لكل طفل ملفه وتقدّمه، والآيات القصيرة تُكرَّر بصوت القارئ، والأوسمة تفرحه بما أنجز.",
+      blocks: [
+        {
+          h: "جهّز ملف طفلك",
+          ol: [
+            "اضغط «＋ ملف لشخص آخر» واكتب اسم طفلك؛ لكل طفل تقدّمه وخطته.",
+            "في «خطتي» اختر «جزء ٣٠»، ومقدارًا صغيرًا (آيات قليلة كل يوم)، والترتيب «من آخر المقطع» كترتيب الكتّاب.",
+          ],
+        },
+        {
+          h: "وقت الحفظ",
+          ul: [
+            "اختر قارئًا يحبه طفلك، وكرّر كل آية مرات كثيرة.",
+            "اجعل وقتًا بعد كل آية ليرددها بعد الشيخ.",
+            "اعرض النص ظاهرًا أولًا، ثم «أول كلمة فقط»، ثم مخفيًا.",
+          ],
+        },
+        {
+          h: "وقت التسميع",
+          ul: [
+            "«اكشف بالضغط» ممتع للأطفال: يضغط الكلمة التي نسيها فتظهر.",
+            "أو التسميع المباشر بالصوت، فيرى الكلمات تتلوّن بالأخضر وهو يقرأ.",
+            "الأوسمة وخريطة الحفظ تشجّعه على المواظبة.",
+          ],
+        },
+        {
+          h: "نصائح للأهل",
+          ul: [
+            "مدة قصيرة كل يوم أفضل من مدة طويلة متقطعة.",
+            "الإتقان قبل الزيادة: لا تنتقل إلى جديد حتى يسمّع ما قبله.",
+            "استمع إليه بنفسك، فالأداة تقارن الكلمات ولا تحكم على التجويد.",
+          ],
+        },
+        { p: [NOTE_AR] },
+      ],
+      cta: "ضع خطة لطفلك",
+      keywords: [
+        "تحفيظ الأطفال القرآن",
+        "حفظ جزء عم للأطفال",
+        "تحفيظ القرآن في البيت",
+        "حفظ جزء عم",
+        "تحفيظ الصغار",
+      ],
+    },
+    en: {
+      title: "Teaching children Juz Amma at home: practical steps",
+      description:
+        "Help your child memorize Juz Amma at home: a profile for each child, the order from the end of the juz, a short daily portion, and badges.",
+      lead: "The memorization page works for children with their parents: each child has a profile and progress, short ayahs repeat in the reciter's voice, and badges celebrate what they achieve.",
+      blocks: [
+        {
+          h: "Set up your child's profile",
+          ol: [
+            "Press «＋ Profile for someone else» and type your child's name.",
+            "In «My plan» choose Juz 30, a small daily amount, and the order «from the end», as children traditionally learn it.",
+          ],
+        },
+        {
+          h: "Memorizing",
+          ul: [
+            "Choose a reciter your child likes and repeat each ayah many times.",
+            "Leave a pause after each ayah to repeat it.",
+            "Show the text, then the first word only, then hide it.",
+          ],
+        },
+        {
+          h: "Reciting",
+          ul: [
+            "«Tap to reveal» is fun for children: tap a forgotten word to see it.",
+            "Or live recitation aloud, with words turning green as they go.",
+            "Badges and the memorization map keep them going.",
+          ],
+        },
+        {
+          h: "For parents",
+          ul: [
+            "A short time every day beats long, irregular sessions.",
+            "Mastery before more: move on once the last portion is recited well.",
+            "Listen yourself too: the tool compares words and does not judge tajweed.",
+          ],
+        },
+        { p: [NOTE_EN] },
+      ],
+      cta: "Make a plan for your child",
+      keywords: ["teach kids Quran", "Juz Amma for kids", "Quran memorization for children"],
+    },
+  },
+  {
+    slug: "mushaf-page-a-day",
+    open: { tab: "learn" },
+    date: "2026-12-12",
+    ar: {
+      title: "حفظ صفحة من المصحف كل يوم بشكل مصحف المدينة",
+      description:
+        "احفظ القرآن صفحة صفحة كما تراها في مصحف المدينة: بخطه وسطوره، مع خطة يومية بالصفحات، وتسميع واختبار للصفحة كاملة.",
+      lead: "كثير من الحفّاظ يحفظون بالصفحة، فتبقى صورة الصفحة في الذهن ويسهل استحضار موضع الآية. صفحة الحفظ تعرض الآيات بخط مصحف المدينة وعلى سطوره وصفحاته.",
+      blocks: [
+        {
+          h: "اختر الصفحة",
+          ol: [
+            "في «احفظ» اختر «صفحة من المصحف» واكتب رقم الصفحة.",
+            "اختر «شكل النص: مصحف المدينة».",
+            "استمع وكرّر، ثم انتقل إلى «سمّع».",
+          ],
+        },
+        {
+          h: "سمّع الصفحة",
+          ul: [
+            "في التسميع المباشر وفي «اكشف بالضغط» تظهر الصفحة على سطورها كما في المصحف، مع فاصل عند انتقال الصفحة.",
+            "اخفِ أرقام الآيات إن أردت اختبارًا أصعب.",
+          ],
+        },
+        {
+          h: "خطة بالصفحات",
+          p: ["في «خطتي» اختر المقدار «بالصفحات» (صفحة أو أكثر كل يوم)، فيظهر لك وِرد اليوم صفحة كاملة."],
+        },
+        { p: [NOTE_AR] },
+      ],
+      cta: "احفظ صفحة اليوم",
+      keywords: ["حفظ صفحة من القرآن يوميا", "مصحف المدينة", "حفظ القرآن بالصفحة", "خطة حفظ صفحة يوميا"],
+    },
+    en: {
+      title: "Memorizing a mushaf page a day in the Madani Mushaf's look",
+      description:
+        "Memorize the Quran page by page as it appears in the Madani Mushaf, with a daily plan in pages and recitation of the whole page.",
+      lead: "Many memorizers learn by the page: its picture stays in mind and recalling where an ayah is becomes easier. The page shows ayahs in the Madani Mushaf's script, lines and pages.",
+      blocks: [
+        {
+          h: "Choose the page",
+          ol: [
+            "In «Memorize» choose «A mushaf page» and type its number.",
+            "Choose the text look «Madani Mushaf».",
+            "Listen and repeat, then go to «Recite».",
+          ],
+        },
+        {
+          h: "Recite the page",
+          ul: [
+            "Live recitation and «Tap to reveal» show the page on its lines, with a break where the page turns.",
+            "Hide the ayah numbers for a harder test.",
+          ],
+        },
+        {
+          h: "A plan in pages",
+          p: ["In «My plan» set the amount in pages, and each day's portion is a whole page."],
+        },
+        { p: [NOTE_EN] },
+      ],
+      cta: "Memorize today's page",
+      keywords: ["memorize a Quran page a day", "Madani Mushaf", "memorize Quran by page"],
+    },
+  },
+  {
+    slug: "ai-recitation",
+    open: { mode: "live", tab: "test" },
+    date: "2026-12-12",
+    ar: {
+      title: "تسميع القرآن بالذكاء الاصطناعي: كيف يعمل وما حدوده؟",
+      description:
+        "كيف يتعرف التسميع بالصوت على قراءتك ويقارنها بالآيات كلمة كلمة، والفرق بين المحرّك الفوري ومحرّك الذكاء الاصطناعي، وما الذي لا يستطيعه.",
+      lead: "حين تقرأ من حفظك، يحوّل الموقع صوتك إلى كلمات، ثم يقارنها بكلمات الآيات بالترتيب، فيعرف الكلمة الصحيحة والخطأ والناقصة.",
+      blocks: [
+        {
+          h: "محرّكان تختار بينهما",
+          ul: [
+            "فوري ⚡: التعرّف على الكلام في متصفحك، تظهر فيه الكلمات لحظة نطقها. وهو الاختيار الأول.",
+            "الذكاء الاصطناعي: أدق مع التلاوة والمدود، لكنه أبطأ قليلًا، ويحفظ مقطعًا من صوتك عند كل خطأ لتسمعه.",
+            "إن لم يتح متصفحك المحرّك الفوري، يُستخدم الذكاء الاصطناعي تلقائيًا.",
+          ],
+        },
+        {
+          h: "كيف تُطابَق الكلمات؟",
+          p: [
+            "تُقارن الحروف دون التشكيل، وتُعدّ الحروف المتقاربة في النطق (كالقاف والكاف، والصاد والسين، والضاد والدال) صوتًا واحدًا، حتى لا تُحسب عليك كلمة صحيحة خطأً بسبب طريقة كتابتها. ويُبحث عن موضعك في المقطع وأنت تقرأ، فتتلوّن الكلمات بالترتيب.",
+          ],
+        },
+        {
+          h: "ما الذي لا يستطيعه؟",
+          ul: [
+            "لا يحكم على أحكام التجويد: المدود والغنن ومخارج الحروف.",
+            "قد يخطئ في الأماكن الصاخبة أو مع القراءة السريعة جدًا.",
+            "قد يمرّر خطأً قريب اللفظ جدًا من الصواب.",
+          ],
+        },
+        { p: [NOTE_AR] },
+      ],
+      faq: [
+        [
+          "أيهما أختار؟",
+          "الفوري للسرعة في التسميع اليومي، والذكاء الاصطناعي حين تريد دقة أكبر أو تسجيل أخطائك بصوتك.",
+        ],
+        ["هل يعمل بلا إنترنت؟", "لا، كلا المحرّكين يحتاج اتصالًا بالإنترنت."],
+      ],
+      cta: "جرّب التسميع بالصوت",
+      keywords: [
+        "تسميع القرآن بالذكاء الاصطناعي",
+        "تصحيح التلاوة بالذكاء الاصطناعي",
+        "برنامج تسميع القرآن",
+        "التعرف على التلاوة",
+      ],
+    },
+    en: {
+      title: "Reciting the Quran with AI: how it works and its limits",
+      description:
+        "How reciting aloud recognizes what you say and compares it with the ayahs word by word, the instant and AI engines, and what it cannot do.",
+      lead: "As you recite from memory, the page turns your voice into words and compares them with the ayahs' words in order, finding each word right, wrong or skipped.",
+      blocks: [
+        {
+          h: "Two engines to choose from",
+          ul: [
+            "Instant ⚡: your browser's speech recognition; words appear as you say them. The first choice.",
+            "AI: more accurate with recitation and elongation, a little slower, and it keeps a clip of your voice at each mistake.",
+            "If your browser has no instant engine, the AI is used.",
+          ],
+        },
+        {
+          h: "How words are matched",
+          p: [
+            "Letters are compared without vowel marks, and letters that sound alike (qaf and kaf, sad and sin, dad and dal) count as one sound, so a right word is not marked wrong for how it was written. Your place in the passage is followed as you recite.",
+          ],
+        },
+        {
+          h: "What it cannot do",
+          ul: [
+            "It does not judge tajweed: elongation, nasalization, articulation.",
+            "It can slip in noisy places or with very fast recitation.",
+            "A mistake very close to the right word may pass.",
+          ],
+        },
+        { p: [NOTE_EN] },
+      ],
+      faq: [
+        [
+          "Which should I choose?",
+          "Instant for speed in daily recitation; AI for more accuracy and your voice at each mistake.",
+        ],
+        ["Does it work offline?", "No, both engines need an internet connection."],
+      ],
+      cta: "Try reciting aloud",
+      keywords: ["AI Quran recitation", "Quran recitation checker", "speech recognition Quran"],
+    },
+  },
+  {
     slug: "review-and-plan",
     open: { tab: "plan" },
     date: "2026-12-12",

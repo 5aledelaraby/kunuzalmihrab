@@ -19,7 +19,7 @@ interface SR {
   onresult:
     | ((e: {
         resultIndex: number;
-        results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }>;
+        results: ArrayLike<{ isFinal: boolean; length: number; [k: number]: { transcript: string } }>;
       }) => void)
     | null;
   onerror: ((e: { error: string }) => void) | null;
@@ -45,6 +45,8 @@ export class BrowserSession {
   running = false;
   private rec: SR | null = null;
   private done = 0;
+  /** The final text of this round of recognition (Chrome on Android repeats it in each result). */
+  private said = "";
   private started = 0;
   private spent = 0;
 
@@ -66,7 +68,8 @@ export class BrowserSession {
     rec.lang = "ar-SA";
     rec.continuous = true;
     rec.interimResults = true;
-    rec.maxAlternatives = 1;
+    // Several guesses per phrase: the one that fits the passage where the reader is wins.
+    rec.maxAlternatives = 4;
     rec.onresult = (e) => {
       if (!this.running || this.paused) return;
       const at = this.seconds;
@@ -74,11 +77,11 @@ export class BrowserSession {
       let interim: string[] = [];
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const r = e.results[i]!;
-        const ws = words(r[0].transcript);
         if (r.isFinal && i >= this.done) {
+          const ws = this.newWords(this.best(r));
           for (const w of ws) fresh.push({ w, t0: at, t1: at });
           this.done = i + 1;
-        } else if (!r.isFinal) interim = interim.concat(ws);
+        } else if (!r.isFinal) interim = interim.concat(this.newWords(r[0]?.transcript ?? "", false));
       }
       if (fresh.length) this.aligner.add(fresh);
       // Words still being spoken are shown at once, without settling anything.
@@ -105,6 +108,7 @@ export class BrowserSession {
     // Browsers end recognition after a silence; it starts again while the session runs.
     rec.onend = () => {
       this.done = 0;
+      this.said = "";
       if (this.running && !this.paused) {
         try {
           rec.start();
@@ -117,6 +121,35 @@ export class BrowserSession {
     this.started = Date.now();
     this.running = true;
     rec.start();
+  }
+
+  /** The words not heard before in this round (Chrome on Android repeats earlier text). */
+  private newWords(text: string, final = true): string[] {
+    const t = text.trim();
+    let rest = t;
+    if (this.said && t.startsWith(this.said)) rest = t.slice(this.said.length);
+    if (final) this.said = t.startsWith(this.said) ? t : `${this.said} ${t}`.trim();
+    return words(rest);
+  }
+
+  /** Of the recognizer's guesses for a phrase, the one matching most words of the passage ahead. */
+  private best(r: { length: number; [k: number]: { transcript: string } }): string {
+    const a = this.aligner;
+    const before = a.heard.slice(a.baseH).map((h) => h.w);
+    const ahead = a.words.slice(a.baseW);
+    let pick = r[0]?.transcript ?? "";
+    let top = -1;
+    for (let k = 0; k < r.length; k++) {
+      const t = r[k]?.transcript ?? "";
+      const tail = this.said && t.trim().startsWith(this.said) ? t.trim().slice(this.said.length) : t;
+      const res = align(before.concat(words(tail)), ahead, { open: true });
+      const ok = res.states.filter((x) => x === "ok").length;
+      if (ok > top) {
+        top = ok;
+        pick = t;
+      }
+    }
+    return pick;
   }
 
   pause() {

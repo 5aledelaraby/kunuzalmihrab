@@ -30,6 +30,8 @@ test("recite aloud ayah by ayah: each word marked right or missing, and a report
   await page.selectOption("[data-surah]", "112");
   await page.selectOption("[data-to]", "2");
   await page.click('[data-tab="test"]');
+  // The AI engine (the instant one needs the browser's speech service, absent here).
+  await page.locator("[data-group=engine] [data-v=ai]").dispatchEvent("click");
   // Live recitation is the default; this one goes ayah by ayah.
   await expect(page.locator("[data-group=tmode] [data-v=live]")).toHaveAttribute("aria-pressed", "true");
   await page.click("[data-group=tmode] [data-v=voice]");
@@ -65,6 +67,8 @@ test("live recitation: hidden words appear as recited, a session with its result
   await page.goto("/ar/hifz");
   await page.selectOption("[data-surah]", "112");
   await page.click('[data-tab="test"]');
+  // The AI engine (the instant one needs the browser's speech service, absent here).
+  await page.locator("[data-group=engine] [data-v=ai]").dispatchEvent("click");
   await page.click("[data-start-test]");
   await expect(page.locator("[data-live]")).toBeVisible();
   // Hidden, except the first word of each ayah.
@@ -92,6 +96,8 @@ test("live recitation marks a wrong word and keeps it in the mistakes overview",
   await page.goto("/ar/hifz");
   await page.selectOption("[data-surah]", "112");
   await page.click('[data-tab="test"]');
+  // The AI engine (the instant one needs the browser's speech service, absent here).
+  await page.locator("[data-group=engine] [data-v=ai]").dispatchEvent("click");
   await page.click("[data-group=hpat] [data-v=none]");
   await page.click("[data-start-test]");
   await expect(page.locator("[data-live-text] .is-masked")).toHaveCount(0);

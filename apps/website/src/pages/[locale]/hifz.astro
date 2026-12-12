@@ -192,8 +192,8 @@ const T = {
   lookPlain: L("نص عادي", "Plain text"),
   hideNumbers: L("أخفِ أرقام الآيات", "Hide the ayah numbers"),
   engine: L("التعرّف على الصوت", "Speech recognition"),
-  engineAi: L("ذكاء اصطناعي (أدق)", "AI (more accurate)"),
-  engineBrowser: L("المتصفح (أسرع)", "The browser (faster)"),
+  engineAi: L("ذكاء اصطناعي (أدق وأبطأ)", "AI (more accurate, slower)"),
+  engineBrowser: L("فوري ⚡", "Instant ⚡"),
   engineUnsupported: L(
     "متصفحك لا يتيح التعرّف على الصوت؛ سيُستخدم الذكاء الاصطناعي.",
     "Your browser has no speech recognition; the AI will be used.",
@@ -320,7 +320,7 @@ const testChips = [
   [T.hidePct, chips("hpct", ["10", "20", "30", "50", "70"].map((v) => [v, `${n(Number(v))}٪`]), "30"), "data-hpct-opts"],
   [T.hideStyle, chips("hstyle", [["blank", T.styleBlank], ["shadow", T.styleShadow]], "blank"), "data-hide-opts"],
   [T.tapReveals, chips("hunit", [["word", T.tapWord], ["ayah", T.tapAyah]], "word"), "data-reveal-opts"],
-  [T.engine, chips("engine", [["ai", T.engineAi], ["browser", T.engineBrowser]], "ai"), "data-live-opts"],
+  [T.engine, chips("engine", [["browser", T.engineBrowser], ["ai", T.engineAi]], "browser"), "data-live-opts"],
   [T.look, chips("look", [["mushaf", T.lookMushaf], ["plain", T.lookPlain]], "mushaf"), "data-hide-opts"],
 ] as const;
 const learnChips = [
@@ -337,8 +337,16 @@ const learnChips = [
 <Base locale={locale} title={seo.title} description={seo.description} path="/hifz" keywords={seo.keywords} jsonLd={seo.jsonLd}>
   <div class="container hifz">
     <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/hifz` }]} />
-    <h1>{T.title}</h1>
-    <p class="lead">{T.intro}</p>
+    <header class="hz-hero">
+      <p class="hz-hero-kicker">{L("كنوز المحراب · الحفظ والتسميع", "Kunuz Al Mihrab · Memorize and recite")}</p>
+      <h1>{T.title}</h1>
+      <p class="lead">{T.intro}</p>
+      <div class="hz-stats" aria-live="polite">
+        <div><strong data-stat="memorized">٠</strong><span>{L("آية محفوظة", "ayahs memorized")}</span></div>
+        <div><strong data-stat="due">٠</strong><span>{L("للمراجعة اليوم", "due today")}</span></div>
+        <div><strong data-stat="streak">٠</strong><span>{L("أيام متتالية", "day streak")}</span></div>
+      </div>
+    </header>
 
 
     <details class="card hz-guide" data-guide>
@@ -353,18 +361,12 @@ const learnChips = [
       <label class="hz-field hz-who-pick"><span>{T.student}</span><select data-student></select></label>
       <button type="button" class="btn" data-add-student>＋ {T.addStudent}</button>
     </div>
-    <div class="hz-stats" aria-live="polite">
-      <div><strong data-stat="memorized">٠</strong><span>{L("آية محفوظة", "ayahs memorized")}</span></div>
-      <div><strong data-stat="due">٠</strong><span>{L("للمراجعة اليوم", "due today")}</span></div>
-      <div><strong data-stat="streak">٠</strong><span>{L("أيام متتالية", "day streak")}</span></div>
-    </div>
-
     <div class="hz-tabs" role="tablist">
-      <button type="button" role="tab" aria-selected="true" data-tab="learn">{T.tabLearn}</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="test">{T.tabTest}</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="review">{T.tabReview} <span class="hz-badge" data-due-badge hidden></span></button>
-      <button type="button" role="tab" aria-selected="false" data-tab="progress">{T.tabProgress}</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="plan">{T.tabPlan}</button>
+      <button type="button" role="tab" aria-selected="true" data-tab="learn"><span class="hz-tab-ic" aria-hidden="true">📖</span>{T.tabLearn}</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="test"><span class="hz-tab-ic" aria-hidden="true">🎙️</span>{T.tabTest}</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="review"><span class="hz-tab-ic" aria-hidden="true">🔁</span>{T.tabReview} <span class="hz-badge" data-due-badge hidden></span></button>
+      <button type="button" role="tab" aria-selected="false" data-tab="progress"><span class="hz-tab-ic" aria-hidden="true">📈</span>{T.tabProgress}</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="plan"><span class="hz-tab-ic" aria-hidden="true">🗓️</span>{T.tabPlan}</button>
     </div>
 
     <div class="card hz-range" data-range>
@@ -1982,5 +1984,275 @@ const learnChips = [
       padding: 0.2rem 0.4rem;
       text-align: start;
     }
+  }
+  /* ———— The page's own look (2026-12): a deep-green band, mushaf paper for the text, and clear
+     colours for each word's state. Everything is scoped to .hifz, in light and dark. ———— */
+  .hifz {
+    --hz-ink: #0b3b35;
+    --hz-brand: #0d7a63;
+    --hz-brand-2: #14a07f;
+    --hz-gold: #c39a3e;
+    --hz-paper: #fbf6e9;
+    --hz-paper-edge: #e3d3a4;
+    --hz-ok: #0d8a4f;
+    --hz-ok-bg: rgb(13 138 79 / 0.1);
+    --hz-bad: #d1344f;
+    --hz-bad-bg: rgb(209 52 79 / 0.12);
+    --hz-miss: #c77700;
+    --hz-miss-bg: rgb(242 156 31 / 0.2);
+    --hz-peek: #7454d1;
+    --hz-peek-bg: rgb(116 84 209 / 0.13);
+    --hz-card-line: color-mix(in srgb, var(--hz-brand) 16%, transparent);
+  }
+  :root[data-theme="dark"] .hifz {
+    --hz-ink: #0a2724;
+    --hz-brand: #1fae8a;
+    --hz-brand-2: #3cc9a4;
+    --hz-gold: #d9b45e;
+    --hz-paper: #1b2321;
+    --hz-paper-edge: #4a4430;
+    --hz-ok: #3fd18a;
+    --hz-ok-bg: rgb(63 209 138 / 0.12);
+    --hz-bad: #ff6b81;
+    --hz-bad-bg: rgb(255 107 129 / 0.14);
+    --hz-miss: #ffb347;
+    --hz-miss-bg: rgb(255 179 71 / 0.16);
+    --hz-peek: #a58bff;
+    --hz-peek-bg: rgb(165 139 255 / 0.16);
+  }
+  .hz-hero {
+    position: relative;
+    overflow: hidden;
+    margin-block: var(--space-2) var(--space-4);
+    padding: var(--space-5, 1.5rem) var(--space-4) var(--space-4);
+    border-radius: 1.4rem;
+    color: #fff;
+    background:
+      radial-gradient(circle at 12% 18%, rgb(255 255 255 / 0.13) 0 2px, transparent 3px) 0 0 / 26px 26px,
+      radial-gradient(120% 140% at 100% 0%, var(--hz-brand-2) 0%, transparent 55%),
+      linear-gradient(135deg, var(--hz-ink), var(--hz-brand));
+    box-shadow: 0 10px 30px rgb(11 59 53 / 0.25);
+  }
+  .hz-hero::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: -3rem;
+    inset-block-start: -3rem;
+    inline-size: 11rem;
+    block-size: 11rem;
+    border: 2px solid rgb(255 255 255 / 0.18);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1.2rem rgb(255 255 255 / 0.05),
+      0 0 0 2.6rem rgb(255 255 255 / 0.04);
+    pointer-events: none;
+  }
+  .hz-hero-kicker {
+    margin: 0 0 var(--space-1);
+    color: var(--hz-gold);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .hifz .hz-hero h1 {
+    margin: 0 0 var(--space-2);
+    color: #fff;
+  }
+  .hz-hero .lead {
+    margin: 0;
+    color: rgb(255 255 255 / 0.88);
+    max-inline-size: 42rem;
+  }
+  .hifz .hz-hero .hz-stats {
+    margin-block: var(--space-4) 0;
+  }
+  .hifz .hz-hero .hz-stats > div {
+    background: rgb(255 255 255 / 0.12);
+    border: 1px solid rgb(255 255 255 / 0.18);
+    backdrop-filter: blur(4px);
+  }
+  .hifz .hz-hero .hz-stats strong {
+    color: #fff;
+  }
+  .hifz .hz-hero .hz-stats span {
+    color: rgb(255 255 255 / 0.8);
+  }
+  /* Tabs: a bar of pills with icons, kept in view while scrolling. */
+  .hifz .hz-tabs {
+    margin-block-start: var(--space-3);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-radius: 1.1rem;
+    background: color-mix(in srgb, var(--color-bg) 88%, var(--hz-brand) 12%);
+    border: 1px solid var(--hz-card-line);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.08);
+    backdrop-filter: blur(8px);
+  }
+  .hifz .hz-tabs button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0.45rem 0.2rem;
+    color: var(--color-text);
+    transition: background 0.15s, color 0.15s;
+  }
+  .hifz .hz-tabs button {
+    font-size: 0.8rem;
+  }
+  .hz-tab-ic {
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+  .hifz .hz-tabs button[aria-selected="true"] {
+    background: linear-gradient(135deg, var(--hz-brand), var(--hz-brand-2));
+    color: #fff;
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--hz-brand) 40%, transparent);
+  }
+  @media (min-width: 40rem) {
+    .hifz .hz-tabs button {
+      flex-direction: row;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+  }
+  /* Cards and controls. */
+  .hifz .card {
+    border: 1px solid var(--hz-card-line);
+    border-radius: 1.1rem;
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.04);
+  }
+  .hifz .hz-guide summary,
+  .hifz .hz-ref {
+    color: var(--hz-brand);
+  }
+  .hifz .hz-chip {
+    border-color: var(--hz-card-line);
+    transition: background 0.15s, color 0.15s;
+  }
+  .hifz .hz-chip[aria-pressed="true"] {
+    background: var(--hz-brand);
+    border-color: var(--hz-brand);
+    color: #fff;
+  }
+  .hifz .btn-primary {
+    background: linear-gradient(135deg, var(--hz-brand), var(--hz-brand-2));
+    border-color: transparent;
+    color: #fff;
+  }
+  .hifz .hz-stats strong,
+  .hifz .hz-kpis strong {
+    color: var(--hz-brand);
+  }
+  /* The text being recited: a mushaf page (cream paper in a gold frame). */
+  .hifz .hz-live-text,
+  .hifz .hz-words,
+  .hifz .hz-quiz-prompt {
+    background: var(--hz-paper);
+  }
+  .hifz .hz-live-text {
+    border: 1px solid var(--hz-paper-edge);
+    box-shadow:
+      inset 0 0 0 5px var(--hz-paper),
+      inset 0 0 0 6px var(--hz-gold),
+      0 6px 20px rgb(0 0 0 / 0.06);
+    padding: var(--space-5, 1.5rem) var(--space-4);
+  }
+  .hifz .hz-words {
+    padding: var(--space-3);
+    border-radius: 0.9rem;
+    border: 1px solid var(--hz-paper-edge);
+  }
+  .hifz .hz-quiz-prompt {
+    padding: var(--space-3);
+    border-radius: 0.9rem;
+    border: 1px solid var(--hz-paper-edge);
+  }
+  /* Each word's state while reciting. */
+  .hifz .hz-w {
+    border-radius: 0.3em;
+    transition: color 0.2s, background 0.2s;
+  }
+  .hifz .hz-w.hz-ok {
+    color: var(--hz-ok);
+  }
+  .hifz .hz-w.hz-bad {
+    color: var(--hz-bad);
+    background: var(--hz-bad-bg);
+    text-decoration: underline wavy var(--hz-bad);
+    text-underline-offset: 0.35em;
+  }
+  .hifz .hz-w.hz-miss {
+    color: var(--hz-miss);
+    background: var(--hz-miss-bg);
+    text-decoration: underline dotted var(--hz-miss);
+    text-underline-offset: 0.35em;
+  }
+  .hifz .hz-w.is-peek,
+  .hifz .hz-w.hz-ok.was-peek {
+    color: var(--hz-peek);
+    background: var(--hz-peek-bg);
+  }
+  .hifz .hz-w.is-next {
+    box-shadow:
+      inset 0 -0.18em 0 var(--hz-gold),
+      0 0 0 0.12em color-mix(in srgb, var(--hz-gold) 35%, transparent);
+    animation: hz-next 1.4s ease-in-out infinite;
+  }
+  @keyframes hz-next {
+    50% {
+      box-shadow:
+        inset 0 -0.18em 0 var(--hz-gold),
+        0 0 0 0.25em color-mix(in srgb, var(--hz-gold) 18%, transparent);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hifz .hz-w.is-next {
+      animation: none;
+    }
+  }
+  .hifz .hz-end {
+    color: var(--hz-gold);
+  }
+  /* The bar under the text: a floating dock with a round microphone. */
+  .hifz .hz-live-bar {
+    border: 1px solid var(--hz-card-line);
+    border-radius: 1.3rem;
+    background: color-mix(in srgb, var(--color-bg) 90%, transparent);
+    backdrop-filter: blur(10px);
+  }
+  .hifz .hz-mic {
+    background: linear-gradient(135deg, var(--hz-brand), var(--hz-brand-2));
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--hz-brand) 35%, transparent);
+  }
+  .hifz .hz-mic[aria-pressed="true"] {
+    background: linear-gradient(135deg, #c62845, var(--hz-bad));
+    box-shadow: 0 0 0 calc(4px + var(--lvl, 0) * 18px) color-mix(in srgb, var(--hz-bad) 22%, transparent);
+  }
+  /* The result: a big score with a coloured band. */
+  .hifz .hz-result {
+    border-block-start: 6px solid var(--hz-brand);
+    background:
+      radial-gradient(90% 60% at 50% 0%, color-mix(in srgb, var(--hz-brand) 10%, transparent), transparent 70%),
+      var(--color-bg);
+  }
+  .hifz .hz-big {
+    color: var(--hz-brand);
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+  }
+  .hifz .hz-quiz-option.is-right,
+  .hifz .hz-quiz-built.is-right {
+    background: var(--hz-ok-bg);
+    border-color: var(--hz-ok);
+  }
+  .hifz .hz-quiz-option.is-wrong,
+  .hifz .hz-quiz-built.is-wrong {
+    background: var(--hz-bad-bg);
+    border-color: var(--hz-bad);
+  }
+  .hifz .hz-map-cell {
+    background: linear-gradient(to top, color-mix(in srgb, var(--hz-brand) 60%, transparent) var(--fill, 0%), transparent var(--fill, 0%));
+  }
+  .hifz .hz-map-cell.is-full {
+    background: var(--hz-brand);
   }
 </style>

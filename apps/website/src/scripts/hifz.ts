@@ -839,7 +839,8 @@ function init(D: Data) {
   };
 
   // The reciting options chosen last time are kept on this device.
-  const OPTS_KEY = "kunuz-hifz-options";
+  // v2: the instant engine became the default (2026-12-12).
+  const OPTS_KEY = "kunuz-hifz-options-2";
   const optGroups = ["tmode", "hpat", "hpct", "hstyle", "hunit", "engine", "look"];
   const optChecks = ["hide-numbers", "strict", "hint-first"];
   try {
