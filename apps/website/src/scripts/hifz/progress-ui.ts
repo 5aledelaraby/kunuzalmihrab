@@ -7,6 +7,7 @@ import { BADGES } from "./badges";
 import { clearAll, getBlob } from "./db";
 import { byKey, dayNumber, type LogEntry, type Mistake } from "./store";
 import { arCount, button, selfRated, type Ctx } from "./ui";
+import { tx } from "./tx";
 
 export function initProgress(c: Ctx) {
   const { ar, T, P } = c;
@@ -47,7 +48,7 @@ export function initProgress(c: Ctx) {
       b.onclick = async () => {
         if (!(await c.playKeptClip(m.s!, m.c!))) {
           b.disabled = true;
-          c.say(ar ? "لم يعد هذا التسجيل محفوظًا." : "This recording is no longer kept.");
+          c.say(ar ? "لم يعد هذا التسجيل محفوظًا." : tx("This recording is no longer kept."));
         }
       };
       out.push(b);
@@ -155,7 +156,7 @@ export function initProgress(c: Ctx) {
       ? (T.noMistakes ?? "")
       : ar
         ? `في آخر ٣٠ يومًا — كلمات مختلفة: ${c.num(wrong)} · كلمات ناقصة: ${c.num(missing)} · لمحات: ${c.num(peeks)}`
-        : `Last 30 days — different words: ${wrong} · skipped words: ${missing} · peeks: ${peeks}`;
+        : tx("Last 30 days — different words: {0} · skipped words: {1} · peeks: {2}", wrong, missing, peeks);
     const ayahList = c.$("[data-weak-ayahs]");
     ayahList.replaceChildren(
       ...weakAyahs().map(({ key, n }) => {
@@ -164,8 +165,8 @@ export function initProgress(c: Ctx) {
         row.append(
           c.el("span", "", ref(key)),
           c.el("span", "hz-count-pill", `×${c.num(Math.ceil(n))}`),
-          button(ar ? "سمّعها" : "Recite", "btn hz-play-mini", () => c.startTest([key])),
-          button(ar ? "احفظها" : "Memorize", "btn hz-play-mini", () => {
+          button(ar ? "سمّعها" : tx("Recite"), "btn hz-play-mini", () => c.startTest([key])),
+          button(ar ? "احفظها" : tx("Memorize"), "btn hz-play-mini", () => {
             c.setOverride({ keys: [key], label: ref(key) });
             c.showTab("learn");
           }),
@@ -188,7 +189,8 @@ export function initProgress(c: Ctx) {
           c.el("span", "muted small", ref(x.k)),
           c.el("span", "hz-count-pill", `×${c.num(x.n)}`),
         );
-        if (x.last.h) row.append(c.el("span", "muted small", `${ar ? "قلت" : "You said"}: «${x.last.h}»`));
+        if (x.last.h)
+          row.append(c.el("span", "muted small", `${ar ? "قلت" : tx("You said")}: «${x.last.h}»`));
         row.append(...players(x.last));
         li.append(row);
         return li;
@@ -217,14 +219,14 @@ export function initProgress(c: Ctx) {
           c.el("span", "muted small", `${c.dateText(e.ts ?? e.d * 864e5, !!e.ts)} · ${c.modeName(e.m)}`),
         );
         const parts = [
-          ar ? `الصحيح ${c.num(e.right)} من ${c.num(e.total)}` : `${e.right} of ${e.total} right`,
+          ar ? `الصحيح ${c.num(e.right)} من ${c.num(e.total)}` : tx("{0} of {1} right", e.right, e.total),
         ];
         if (e.words) {
           const pct = Math.round(((e.okWords ?? 0) / e.words) * 100);
-          parts.push(ar ? `${c.num(pct)}٪ من الكلمات` : `${pct}% of words`);
+          parts.push(ar ? `${c.num(pct)}٪ من الكلمات` : tx("{0}% of words", pct));
         }
         if (e.secs) parts.push(c.clock(e.secs));
-        if (e.peeks) parts.push(ar ? `${c.num(e.peeks)} لمحة` : `${e.peeks} peeks`);
+        if (e.peeks) parts.push(ar ? `${c.num(e.peeks)} لمحة` : tx("{0} peeks", e.peeks));
         if (e.note) parts.push(e.note);
         li.append(head, c.el("span", "small", parts.join(" · ")));
         const actions = c.el("div", "hz-actions");
@@ -235,7 +237,7 @@ export function initProgress(c: Ctx) {
             if (blob) c.playBlob(blob);
             else {
               b.disabled = true;
-              c.say(ar ? "لم يعد هذا التسجيل محفوظًا." : "This recording is no longer kept.");
+              c.say(ar ? "لم يعد هذا التسجيل محفوظًا." : tx("This recording is no longer kept."));
             }
           };
           actions.append(b);
@@ -243,7 +245,9 @@ export function initProgress(c: Ctx) {
         const ms = e.id ? (P.me.mistakes ?? []).filter((m) => m.s === e.id && m.t !== "peek") : [];
         if (ms.length) {
           const det = c.el("details");
-          det.append(c.el("summary", "", ar ? `الأخطاء (${c.num(ms.length)})` : `Mistakes (${ms.length})`));
+          det.append(
+            c.el("summary", "", ar ? `الأخطاء (${c.num(ms.length)})` : tx("Mistakes ({0})", ms.length)),
+          );
           const inner = c.el("div");
           det.addEventListener("toggle", () => {
             if (inner.childElementCount) return;
@@ -257,7 +261,7 @@ export function initProgress(c: Ctx) {
                 c.el(
                   "span",
                   "muted small",
-                  `${ref(m.k)} · ${m.t === "wrong" ? (ar ? "خطأ" : "wrong") : ar ? "ناقصة" : "missing"}${m.h ? ` · «${m.h}»` : ""}`,
+                  `${ref(m.k)} · ${m.t === "wrong" ? (ar ? "خطأ" : tx("wrong")) : ar ? "ناقصة" : tx("missing")}${m.h ? ` · «${m.h}»` : ""}`,
                 ),
                 ...players(m),
               );
@@ -281,14 +285,14 @@ export function initProgress(c: Ctx) {
         const li = c.el("li", got[b.id] ? "is-earned" : "is-locked");
         li.append(
           c.el("span", "hz-b-icon", b.icon),
-          c.el("strong", "", ar ? b.ar : b.en),
+          c.el("strong", "", ar ? b.ar : tx(b.en)),
           c.el(
             "span",
             "muted small",
-            got[b.id] ? c.dateText(got[b.id]! * 864e5 + 432e5) : ar ? b.dAr : b.dEn,
+            got[b.id] ? c.dateText(got[b.id]! * 864e5 + 432e5) : ar ? b.dAr : tx(b.dEn),
           ),
         );
-        li.title = ar ? b.dAr : b.dEn;
+        li.title = ar ? b.dAr : tx(b.dEn);
         return li;
       }),
     );
@@ -323,7 +327,7 @@ export function initProgress(c: Ctx) {
       note: note || undefined,
     });
     c.$<HTMLInputElement>("[data-ext-note]").value = "";
-    c.say(ar ? "تم تسجيل التسميع." : "Recitation logged.");
+    c.say(ar ? "تم تسجيل التسميع." : tx("Recitation logged."));
     if (saved.badges.length) c.showResult({ mode: "external", items: [] }, saved);
     render();
   };
@@ -353,7 +357,7 @@ export function initProgress(c: Ctx) {
       for (const m of st.mistakes ?? []) delete m.c;
     }
     P.save();
-    c.say(ar ? "حُذفت التسجيلات المحفوظة." : "The kept recordings were deleted.");
+    c.say(ar ? "حُذفت التسجيلات المحفوظة." : tx("The kept recordings were deleted."));
     render();
   };
   const practice = () => {
@@ -386,7 +390,9 @@ export function initProgress(c: Ctx) {
       const pct = n ? k / n : 0;
       const cell = button(c.num(s), `hz-map-cell${k === n && n ? " is-full" : ""}`);
       cell.style.setProperty("--fill", `${Math.round(pct * 100)}%`);
-      cell.title = ar ? `${c.surahName(s)}: ${c.num(k)} من ${c.num(n)}` : `${c.surahName(s)}: ${k} of ${n}`;
+      cell.title = ar
+        ? `${c.surahName(s)}: ${c.num(k)} من ${c.num(n)}`
+        : tx("{0}: {1} of {2}", c.surahName(s), k, n);
       cell.setAttribute("aria-label", cell.title);
       cell.onclick = () => {
         document.querySelector<HTMLButtonElement>('[data-group="rkind"] [data-v="ayahs"]')?.click();
@@ -402,7 +408,13 @@ export function initProgress(c: Ctx) {
     const pct = all ? Math.round((total / all) * 1000) / 10 : 0;
     c.$("[data-map-summary]").textContent = ar
       ? `حفظت ${c.num(total)} آية من ${c.num(all)} (${c.num(pct)}٪) · ${c.num(whole)} سورة كاملة. اضغط سورة لتحفظها.`
-      : `${total} of ${all} ayahs memorized (${pct}%) · ${whole} whole surahs. Tap a surah to memorize it.`;
+      : tx(
+          "{0} of {1} ayahs memorized ({2}%) · {3} whole surahs. Tap a surah to memorize it.",
+          total,
+          all,
+          pct,
+          whole,
+        );
   }
 
   /** The last 18 weeks, a square a day, darker the more was recited. */
@@ -422,7 +434,7 @@ export function initProgress(c: Ctx) {
     const first = today - 17 * 7 - weekday;
     const cells: HTMLElement[] = [];
     let active = 0;
-    const fmt = new Intl.DateTimeFormat(ar ? "ar-EG" : "en", {
+    const fmt = new Intl.DateTimeFormat(ar ? "ar-EG" : tx("en"), {
       day: "numeric",
       month: "long",
       timeZone: "UTC",
@@ -438,7 +450,12 @@ export function initProgress(c: Ctx) {
       cell.title = x
         ? ar
           ? `${date}: ${arCount(x.n, c.num, ["جلسة واحدة", "جلستان", "جلسات", "جلسة"])}${x.secs ? `، ${c.num(Math.round(x.secs / 60))} د` : ""}`
-          : `${date}: ${x.n} sessions${x.secs ? `, ${Math.round(x.secs / 60)} min` : ""}`
+          : tx(
+              x.secs ? "{0}: {1} sessions, {2} min" : "{0}: {1} sessions",
+              date,
+              x.n,
+              Math.round(x.secs / 60),
+            )
         : date;
       cells.push(cell);
     }
@@ -447,7 +464,7 @@ export function initProgress(c: Ctx) {
       ? active
         ? `نشطت ${arCount(active, c.num, ["يومًا واحدًا", "يومين", "أيام", "يومًا"])} في آخر ١٨ أسبوعًا.`
         : "لا نشاط في آخر ١٨ أسبوعًا بعد."
-      : `Active on ${active} days in the last 18 weeks.`;
+      : tx("Active on {0} days in the last 18 weeks.", active);
   }
 
   function render() {

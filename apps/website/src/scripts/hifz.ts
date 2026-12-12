@@ -36,6 +36,7 @@ import {
   type SessionData,
 } from "./hifz/ui";
 import { Recorder, ReciteError, prepare, transcribe, voiceSupported } from "./hifz/voice";
+import { tx } from "./hifz/tx";
 
 type Timed = { ayah: number; start: number; end: number; words?: [number, number, number][] };
 
@@ -101,7 +102,7 @@ function init(D: Data) {
     if (n === 2) return after ? "آيتين" : "آيتان";
     return `${num(n)} ${plural.select(n) === "few" ? "آيات" : "آية"}`;
   };
-  const ayahsTxt = (n: number) => (ar ? ayahsAr(n) : `${n} ayah${n === 1 ? "" : "s"}`);
+  const ayahsTxt = (n: number) => (ar ? ayahsAr(n) : n === 1 ? tx("1 ayah") : tx("{0} ayahs", n));
   const inDays = (n: number) =>
     ar
       ? n <= 1
@@ -110,10 +111,10 @@ function init(D: Data) {
           ? "بعد يومين"
           : `بعد ${num(n)} ${plural.select(n) === "few" ? "أيام" : "يومًا"}`
       : n <= 1
-        ? "tomorrow"
-        : `in ${n} days`;
+        ? tx("tomorrow")
+        : tx("in {0} days", n);
   const secs = (s: number) =>
-    ar ? `${s.toLocaleString("ar-EG", { maximumFractionDigits: 1 })} ث` : `${s.toFixed(1)} s`;
+    ar ? `${s.toLocaleString("ar-EG", { maximumFractionDigits: 1 })} ث` : tx("{0} s", s.toFixed(1));
   const $ = <E extends Element = HTMLElement>(sel: string) => document.querySelector<E>(sel)!;
   const surahName = (s: number) => D.surahs[s - 1]?.name ?? String(s);
   const countOf = (s: number) => D.surahs[s - 1]?.count ?? 0;
@@ -153,7 +154,9 @@ function init(D: Data) {
     if (s1 === s2)
       return ar
         ? `سورة ${surahName(s1)}: ${a1 === a2 ? `الآية ${num(a1)}` : `الآيات ${num(a1)}–${num(a2)}`}`
-        : `Surah ${surahName(s1)}: ${a1 === a2 ? `ayah ${a1}` : `ayahs ${a1}–${a2}`}`;
+        : a1 === a2
+          ? tx("Surah {0}: ayah {1}", surahName(s1), a1)
+          : tx("Surah {0}: ayahs {1}–{2}", surahName(s1), a1, a2);
     return `${surahName(s1)} ${num(a1)} – ${surahName(s2)} ${num(a2)}`;
   };
 
@@ -183,13 +186,13 @@ function init(D: Data) {
   /** A date (and time) in the page's language; without a time, `ms` is a day (UTC midnight or noon). */
   const dateText = (ms: number, withTime = false) =>
     withTime
-      ? new Date(ms).toLocaleString(ar ? "ar-EG" : "en-GB", {
+      ? new Date(ms).toLocaleString(ar ? "ar-EG" : tx("en-GB"), {
           month: "short",
           day: "numeric",
           hour: "numeric",
           minute: "2-digit",
         })
-      : new Date(ms).toLocaleDateString(ar ? "ar-EG" : "en-GB", {
+      : new Date(ms).toLocaleDateString(ar ? "ar-EG" : tx("en-GB"), {
           year: "numeric",
           month: "short",
           day: "numeric",
@@ -474,17 +477,17 @@ function init(D: Data) {
       pct === 100
         ? ar
           ? "ممتاز، تلاوة صحيحة"
-          : "Excellent, all correct"
+          : tx("Excellent, all correct")
         : pct >= 85
           ? ar
             ? "جيد جدًا"
-            : "Very good"
+            : tx("Very good")
           : ar
             ? "تحتاج مراجعة"
-            : "Needs more practice";
+            : tx("Needs more practice");
     const details = [
-      bad ? (ar ? `${num(bad)} خطأ` : `${bad} wrong`) : "",
-      miss ? (ar ? `${num(miss)} ناقصة` : `${miss} missing`) : "",
+      bad ? (ar ? `${num(bad)} خطأ` : tx("{0} wrong", bad)) : "",
+      miss ? (ar ? `${num(miss)} ناقصة` : tx("{0} missing", miss)) : "",
     ].filter(Boolean);
     return `${ar ? `${num(pct)}٪` : `${pct}%`} — ${verdict}${details.length ? ` (${details.join(ar ? "، " : ", ")})` : ""}`;
   };
@@ -538,7 +541,7 @@ function init(D: Data) {
       if (s !== last) {
         const sep = document.createElement("li");
         sep.className = "hz-sep";
-        sep.textContent = ar ? `سورة ${surahName(s)}` : `Surah ${surahName(s)}`;
+        sep.textContent = ar ? `سورة ${surahName(s)}` : tx("Surah {0}", surahName(s));
         items.push(sep);
       }
       last = s;
@@ -576,7 +579,7 @@ function init(D: Data) {
       const b = button(
         ar
           ? `≈ ${arCount(sim.length, num, ["آية متشابهة", "آيتان متشابهتان", "آيات متشابهة", "آية متشابهة"])}`
-          : `≈ ${sim.length} similar`,
+          : tx("≈ {0} similar", sim.length),
         "hz-sim-btn",
       );
       b.setAttribute("aria-expanded", "false");
@@ -607,7 +610,7 @@ function init(D: Data) {
             "muted small",
             ar
               ? "الكلمات الملوّنة هي ما يختلف عن هذه الآية."
-              : "The coloured words are where it differs from this ayah.",
+              : tx("The coloured words are where it differs from this ayah."),
           ),
         );
       };
@@ -645,7 +648,7 @@ function init(D: Data) {
     const Lp = Number(chip("loops"));
     const unit = units[pos.u] ?? [0];
     const keys = unit.map((i) => learnKeys[i]!);
-    const what = keys.length > 1 ? `${label(keys)} (${ar ? "ربط" : "linked"})` : label(keys);
+    const what = keys.length > 1 ? `${label(keys)} (${ar ? "ربط" : tx("linked")})` : label(keys);
     count.textContent = ar
       ? `${what} — التكرار ${num(pos.rep)} من ${num(R)}${Lp !== 1 ? ` — الدورة ${num(pos.loop)}${Lp ? ` من ${num(Lp)}` : ""}` : ""}`
       : `${what} — repeat ${pos.rep} of ${R}${Lp !== 1 ? ` — round ${pos.loop}${Lp ? ` of ${Lp}` : ""}` : ""}`;
@@ -681,7 +684,7 @@ function init(D: Data) {
           return;
         }
         const gap = Number(chip("gap"));
-        if (gap) count.textContent = `${count.textContent} — ${ar ? "ردّد الآن" : "your turn: repeat it"}`;
+        if (gap) count.textContent = `${count.textContent} — ${ar ? "ردّد الآن" : tx("your turn: repeat it")}`;
         gapTimer = window.setTimeout(advance, gap ? (Date.now() - unitStarted) * gap : 300);
       },
       wordTick,
@@ -694,7 +697,7 @@ function init(D: Data) {
       stopLearn();
       count.textContent = ar
         ? "تعذّر تشغيل التلاوة؛ تحقّق من الاتصال أو جرّب قارئًا آخر."
-        : "Could not play the recitation; check the connection or try another reciter.";
+        : tx("Could not play the recitation; check the connection or try another reciter.");
     }
   }
   function advance() {
@@ -725,7 +728,7 @@ function init(D: Data) {
     renderStats();
     count.textContent = ar
       ? "أتممت المقطع. سمّعه الآن لتثبّته."
-      : "Passage finished. Recite it now to fix it in memory.";
+      : tx("Passage finished. Recite it now to fix it in memory.");
     $("[data-test-now]").scrollIntoView({ block: "center", behavior: "smooth" });
   }
   function stopLearn() {
@@ -952,7 +955,7 @@ function init(D: Data) {
     $("[data-test-ref]").textContent = label([key]);
     $("[data-test-count]").textContent = ar
       ? `${num(qi + 1)} من ${num(queue.length)}`
-      : `${qi + 1} of ${queue.length}`;
+      : tx("{0} of {1}", qi + 1, queue.length);
     $("[data-test-bar]").style.inlineSize = `${(qi / Math.max(1, queue.length)) * 100}%`;
     voiceBox.hidden = testMode !== "voice";
     typeBox.hidden = testMode !== "type";
@@ -996,14 +999,14 @@ function init(D: Data) {
       const info = RULES[r.rule]!;
       const li = el("li");
       const head = el("strong");
-      head.append(el("span", `hz-tj-dot tj-${r.rule}`), ar ? info.ar : info.en);
+      head.append(el("span", `hz-tj-dot tj-${r.rule}`), ar ? info.ar : tx(info.en));
       const ws = el("span", "hz-tj-words");
       for (const i of r.words) {
         const b = button(tw[i]!.text, "", () => void playWord(key, i + 1));
         b.lang = "ar";
         ws.append(b);
       }
-      li.append(head, el("span", "muted small", ar ? info.dAr : info.dEn), ws);
+      li.append(head, el("span", "muted small", ar ? info.dAr : tx(info.dEn)), ws);
       rulesBox.append(li);
     }
   }
@@ -1067,7 +1070,7 @@ function init(D: Data) {
       "تعذّر التصحيح الآن، جرّب بعد قليل أو اختر «أكشف بنفسي».",
       "Could not check it now; try again shortly or choose «I reveal it myself».",
     ];
-    vStatus.textContent = ar ? m[0] : m[1];
+    vStatus.textContent = ar ? m[0] : tx(m[1]);
   };
   mic.onclick = async () => {
     if (!current) return;
@@ -1104,7 +1107,16 @@ function init(D: Data) {
               "hz-tempo",
               ar
                 ? `مدة تلاوتك ${secs(speech)}، ومدة تلاوة الشيخ ${secs(sheikh)}.${fast ? " تلاوتك أسرع بكثير؛ تأكّد من إعطاء المدود والغنن حقّها." : ""}`
-                : `You took ${secs(speech)}; the reciter took ${secs(sheikh)}.${fast ? " You were much faster; make sure the prolongations and ghunnah get their full length." : ""}`,
+                : tx(
+                    "You took {0}; the reciter took {1}.{2}",
+                    secs(speech),
+                    secs(sheikh),
+                    fast
+                      ? tx(
+                          " You were much faster; make sure the prolongations and ghunnah get their full length.",
+                        )
+                      : "",
+                  ),
             ),
           );
         }
@@ -1193,14 +1205,14 @@ function init(D: Data) {
   );
   const modeName = (m: string) =>
     ({
-      live: ar ? "تسميع مباشر" : "live",
-      voice: ar ? "آية آية بالصوت" : "aloud, ayah by ayah",
-      type: ar ? "بالكتابة" : "by typing",
-      external: ar ? "خارج الموقع" : "elsewhere",
-      reveal: ar ? "اكشف بالضغط" : "tap to reveal",
-      quiz: ar ? "تمرين" : "exercise",
-      random: ar ? "اختبار عشوائي" : "random test",
-    })[m] ?? (ar ? "كشف ذاتي" : "self check");
+      live: ar ? "تسميع مباشر" : tx("live"),
+      voice: ar ? "آية آية بالصوت" : tx("aloud, ayah by ayah"),
+      type: ar ? "بالكتابة" : tx("by typing"),
+      external: ar ? "خارج الموقع" : tx("elsewhere"),
+      reveal: ar ? "اكشف بالضغط" : tx("tap to reveal"),
+      quiz: ar ? "تمرين" : tx("exercise"),
+      random: ar ? "اختبار عشوائي" : tx("random test"),
+    })[m] ?? (ar ? "كشف ذاتي" : tx("self check"));
   async function finishTest() {
     current = null;
     testBox.hidden = true;
@@ -1315,8 +1327,8 @@ function init(D: Data) {
 
   const problemText = (p: Problem) =>
     p.t === "peek"
-      ? `«${p.word}» ${ar ? "(لمحة)" : "(peek)"}`
-      : `«${p.word}» ${p.t === "wrong" ? (ar ? "(خطأ)" : "(wrong)") : ar ? "(ناقصة)" : "(missing)"}${p.h ? ` ← «${p.h}»` : ""}${p.fixed ? (ar ? " (صحّحتها)" : " (put right)") : ""}`;
+      ? `«${p.word}» ${ar ? "(لمحة)" : tx("(peek)")}`
+      : `«${p.word}» ${p.t === "wrong" ? (ar ? "(خطأ)" : tx("(wrong)")) : ar ? "(ناقصة)" : tx("(missing)")}${p.h ? ` ← «${p.h}»` : ""}${p.fixed ? (ar ? " (صحّحتها)" : tx(" (put right)")) : ""}`;
   /** Shows a session's result: score, new badges, and each mistake with the reader's voice and the reciter's. */
   function showResult(d: SessionData, saved: Saved | null) {
     shown = { data: d, saved };
@@ -1327,24 +1339,29 @@ function init(D: Data) {
     $("[data-result-score]").textContent = d.items.length
       ? ar
         ? `الصحيح ${num(right)} من ${num(d.items.length)}`
-        : `${right} of ${d.items.length} right`
+        : tx("{0} of {1} right", right, d.items.length)
       : "";
     const meta: string[] = [];
     if (d.words)
       meta.push(
         ar
           ? `${num(d.okWords ?? 0)} من ${num(d.words)} كلمة صحيحة (${num(Math.round(((d.okWords ?? 0) / d.words) * 100))}٪)`
-          : `${d.okWords ?? 0} of ${d.words} words right (${Math.round(((d.okWords ?? 0) / d.words) * 100)}%)`,
+          : tx(
+              "{0} of {1} words right ({2}%)",
+              d.okWords ?? 0,
+              d.words,
+              Math.round(((d.okWords ?? 0) / d.words) * 100),
+            ),
       );
-    if (d.peeks) meta.push(ar ? `${num(d.peeks)} لمحة` : `${d.peeks} peeks`);
-    if (d.secs) meta.push(`${ar ? "المدة" : "Time"} ${clock(d.secs)}`);
+    if (d.peeks) meta.push(ar ? `${num(d.peeks)} لمحة` : tx("{0} peeks", d.peeks));
+    if (d.secs) meta.push(`${ar ? "المدة" : tx("Time")} ${clock(d.secs)}`);
     $("[data-result-meta]").textContent = meta.join(" · ");
     const badgeBox = $("[data-result-badges]");
     const fresh = (saved?.badges ?? []).map((id) => BADGES.find((b) => b.id === id)).filter(Boolean);
     badgeBox.hidden = !fresh.length;
     badgeBox.replaceChildren(
       ...fresh.map((b) =>
-        el("span", "", `${b!.icon} ${ar ? "وسام جديد" : "New badge"}: ${ar ? b!.ar : b!.en}`),
+        el("span", "", `${b!.icon} ${ar ? "وسام جديد" : tx("New badge")}: ${ar ? b!.ar : b!.en}`),
       ),
     );
     $("[data-result-wrong]").replaceChildren(
@@ -1367,7 +1384,13 @@ function init(D: Data) {
               el(
                 "span",
                 "muted small",
-                x.q === 0 ? (ar ? " — نسيتها" : " — forgot it") : ar ? " — قيّمتها خطأ" : " — marked wrong",
+                x.q === 0
+                  ? ar
+                    ? " — نسيتها"
+                    : tx(" — forgot it")
+                  : ar
+                    ? " — قيّمتها خطأ"
+                    : tx(" — marked wrong"),
               ),
             );
           return li;
@@ -1386,23 +1409,23 @@ function init(D: Data) {
     const right = d.items.filter((x) => x.ok).length;
     const keys = d.items.map((x) => x.key).sort(byKey);
     const lines = [
-      ar ? "📖 تقرير تسميع — كنوز المحراب" : "📖 Recitation report — Kunuz Al Mihrab",
+      ar ? "📖 تقرير تسميع — كنوز المحراب" : tx("📖 Recitation report — Kunuz Al Mihrab"),
       ...(P.students().length > 1 ? [`${T.student}: ${P.name}`] : []),
-      `${ar ? "المقطع" : "Passage"}: ${label(keys)}`,
-      `${ar ? "الطريقة" : "How"}: ${modeName(d.mode)}`,
-      `${ar ? "النتيجة" : "Result"}: ${ar ? `الصحيح ${num(right)} من ${num(d.items.length)}` : `${right} of ${d.items.length} right`}`,
+      `${ar ? "المقطع" : tx("Passage")}: ${label(keys)}`,
+      `${ar ? "الطريقة" : tx("How")}: ${modeName(d.mode)}`,
+      `${ar ? "النتيجة" : tx("Result")}: ${ar ? `الصحيح ${num(right)} من ${num(d.items.length)}` : tx("{0} of {1} right", right, d.items.length)}`,
     ];
     if (d.words)
       lines.push(
         ar
           ? `الكلمات: ${num(d.okWords ?? 0)} من ${num(d.words)} صحيحة`
-          : `Words: ${d.okWords ?? 0} of ${d.words} right`,
+          : tx("Words: {0} of {1} right", d.okWords ?? 0, d.words),
       );
-    if (d.peeks) lines.push(ar ? `اللمحات: ${num(d.peeks)}` : `Peeks: ${d.peeks}`);
-    if (d.secs) lines.push(`${ar ? "المدة" : "Time"}: ${clock(d.secs)}`);
+    if (d.peeks) lines.push(ar ? `اللمحات: ${num(d.peeks)}` : tx("Peeks: {0}", d.peeks));
+    if (d.secs) lines.push(`${ar ? "المدة" : tx("Time")}: ${clock(d.secs)}`);
     const bad = d.items.filter((x) => !x.ok);
     if (bad.length) {
-      lines.push(ar ? "الأخطاء:" : "Mistakes:");
+      lines.push(ar ? "الأخطاء:" : tx("Mistakes:"));
       for (const x of bad) {
         const [s, a] = split(x.key);
         lines.push(
@@ -1411,7 +1434,7 @@ function init(D: Data) {
       }
     }
     lines.push(
-      `${ar ? "التاريخ" : "Date"}: ${dateText(Date.now(), true)}`,
+      `${ar ? "التاريخ" : tx("Date")}: ${dateText(Date.now(), true)}`,
       `${location.origin}/${D.locale}/hifz`,
     );
     return lines.join("\n");
@@ -1484,7 +1507,7 @@ function init(D: Data) {
       .sort(byKey);
     if (!keys.length) return;
     showTab("learn");
-    setOverride({ keys, label: `${ar ? "ما أخطأت فيه" : "Your mistakes"}: ${label(keys)}` });
+    setOverride({ keys, label: `${ar ? "ما أخطأت فيه" : tx("Your mistakes")}: ${label(keys)}` });
   };
 
   // ---------- stats ----------
@@ -1512,13 +1535,13 @@ function init(D: Data) {
         (next !== null
           ? ar
             ? ` أقرب مراجعة ${inDays(next - dayNumber())}.`
-            : ` The next review is ${inDays(next - dayNumber())}.`
+            : tx(" The next review is {0}.", inDays(next - dayNumber()))
           : "");
       ul.replaceChildren();
     } else {
       summary.textContent = ar
         ? `مستحق للمراجعة اليوم: ${ayahsAr(due.length)}.`
-        : `Due for review today: ${due.length} ayahs.`;
+        : tx("Due for review today: {0} ayahs.", due.length);
       const by = new Map<number, number[]>();
       for (const k of due) {
         const [s, a] = split(k);
@@ -1537,7 +1560,7 @@ function init(D: Data) {
             row.append(
               el("span", "", progress!.ref(key)),
               el("span", "hz-count-pill", `×${num(Math.ceil(n))}`),
-              button(ar ? "سمّعها" : "Recite", "btn hz-play-mini", () => void startTest([key])),
+              button(ar ? "سمّعها" : tx("Recite"), "btn hz-play-mini", () => void startTest([key])),
             );
             li.append(row);
             return li;
@@ -1568,9 +1591,13 @@ function init(D: Data) {
     try {
       if (!P.merge(JSON.parse(await file.text()))) throw new Error("not a backup");
       refreshAll();
-      say(ar ? "تم استرجاع التقدّم." : "Progress restored.");
+      say(ar ? "تم استرجاع التقدّم." : tx("Progress restored."));
     } catch {
-      say(ar ? "هذا الملف ليس نسخة احتياطية من كنوز المحراب." : "This file is not a Kunuz Al Mihrab backup.");
+      say(
+        ar
+          ? "هذا الملف ليس نسخة احتياطية من كنوز المحراب."
+          : tx("This file is not a Kunuz Al Mihrab backup."),
+      );
     }
   });
   const twoStep = (btn: HTMLButtonElement, normal: string, action: () => void) => {
@@ -1615,7 +1642,7 @@ function init(D: Data) {
     const name = window.prompt(T.studentName ?? "")?.trim();
     if (!name) return;
     if (!P.addStudent(name)) {
-      say(ar ? "هذا الاسم موجود بالفعل." : "That name is already there.");
+      say(ar ? "هذا الاسم موجود بالفعل." : tx("That name is already there."));
       return;
     }
     switchStudent(P.name);

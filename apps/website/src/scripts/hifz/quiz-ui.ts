@@ -6,6 +6,7 @@
 import { makeQuiz, sameOrder, type Question, type QuizKind } from "./quiz";
 import { keyIndex, similarTo } from "./similar";
 import type { Ctx, SessionItem } from "./ui";
+import { tx } from "./tx";
 
 export function initQuiz(c: Ctx) {
   const { ar, T } = c;
@@ -41,7 +42,7 @@ export function initQuiz(c: Ctx) {
   const showProgress = () => {
     progress.textContent = ar
       ? `سؤال ${c.num(Math.min(at + 1, qs.length))} من ${c.num(qs.length)} · الصحيح ${c.num(right())}`
-      : `Question ${Math.min(at + 1, qs.length)} of ${qs.length} · ${right()} right`;
+      : tx("Question {0} of {1} · {2} right", Math.min(at + 1, qs.length), qs.length, right());
   };
 
   function words(ws: string[], blank?: number) {
@@ -146,7 +147,9 @@ export function initQuiz(c: Ctx) {
     builtEl.classList.toggle("is-right", ok);
     builtEl.classList.toggle("is-wrong", !ok);
     if (!ok)
-      builtEl.append(c.el("span", "hz-quiz-correct", `${ar ? "الصحيح" : "Right"}: ${q.order!.join(" ")}`));
+      builtEl.append(
+        c.el("span", "hz-quiz-correct", `${ar ? "الصحيح" : tx("Right")}: ${q.order!.join(" ")}`),
+      );
     reveal(ok, said.join(" "));
   };
   nextBtn.onclick = () => {
@@ -165,7 +168,7 @@ export function initQuiz(c: Ctx) {
       key: r.q.key,
       ok: r.ok,
       problems: [],
-      ...(r.ok ? {} : { note: `${kindName[r.q.kind]} ${ar ? "اخترت" : "you chose"} «${r.chosen}»` }),
+      ...(r.ok ? {} : { note: `${kindName[r.q.kind]} ${ar ? "اخترت" : tx("you chose")} «${r.chosen}»` }),
     }));
     const data = { mode: "quiz", items, grade: false };
     const saved = await c.saveSession(data);
@@ -182,7 +185,7 @@ export function initQuiz(c: Ctx) {
     optionsEl.replaceChildren();
     promptEl.replaceChildren();
     builtEl.hidden = true;
-    feedback.textContent = ar ? "يجهّز التمارين…" : "Preparing the exercises…";
+    feedback.textContent = ar ? "يجهّز التمارين…" : tx("Preparing the exercises…");
     progress.textContent = "";
     c.$("[data-quiz-ref]").textContent = c.label(keys);
     box.scrollIntoView({ block: "start", behavior: "smooth" });
@@ -199,7 +202,7 @@ export function initQuiz(c: Ctx) {
     if (!qs.length) {
       feedback.textContent = ar
         ? "المقطع قصير جدًا للتمارين؛ اختر آيات أكثر."
-        : "The passage is too short for exercises; choose more ayahs.";
+        : tx("The passage is too short for exercises; choose more ayahs.");
       return;
     }
     show();

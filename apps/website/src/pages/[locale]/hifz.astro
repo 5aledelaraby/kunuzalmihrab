@@ -16,12 +16,14 @@ import { ayahs, juzIndex, surahs } from "../../lib/data";
 import { surahName } from "../../lib/names";
 import Icon from "../../components/Icon.astro";
 import { HIFZ_ARTICLES } from "../../lib/hifz-articles";
+import { HIFZ_TR } from "../../lib/hifz-tr";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
-const L = (a: string, e: string) => (ar ? a : e);
+const tr = HIFZ_TR[locale] ?? {};
+const L = (a: string, e: string) => (ar ? a : (tr[e] ?? e));
 const n = (x: number) => (ar ? x.toLocaleString("ar-EG") : String(x));
 
 const T = {
@@ -314,7 +316,7 @@ for (const a of ayahs) {
   p[2] = a.surah;
   p[3] = a.ayah;
 }
-const data = { locale, t: T, surahs: surahList, juz, pages };
+const data = { locale, t: T, surahs: surahList, juz, pages, tr };
 const chips = (group: string, items: [string, string][], on: string) => ({ group, items, on });
 const testChips = [
   [T.hideWhat, chips("hpat", [["all", T.hideAll], ["random", T.hideRandom], ["letter", T.hideLetter], ["none", T.hideNone]], "all"), "data-hide-opts"],
@@ -343,9 +345,9 @@ const learnChips = [
       <h1>{T.title}</h1>
       <p class="lead">{T.intro}</p>
       <div class="hz-stats" aria-live="polite">
-        <div><strong data-stat="memorized">٠</strong><span>{L("آية محفوظة", "ayahs memorized")}</span></div>
-        <div><strong data-stat="due">٠</strong><span>{L("للمراجعة اليوم", "due today")}</span></div>
-        <div><strong data-stat="streak">٠</strong><span>{L("أيام متتالية", "day streak")}</span></div>
+        <div><strong data-stat="memorized">{n(0)}</strong><span>{L("آية محفوظة", "ayahs memorized")}</span></div>
+        <div><strong data-stat="due">{n(0)}</strong><span>{L("للمراجعة اليوم", "due today")}</span></div>
+        <div><strong data-stat="streak">{n(0)}</strong><span>{L("أيام متتالية", "day streak")}</span></div>
       </div>
     </header>
 
@@ -487,9 +489,9 @@ const learnChips = [
         <div class="card hz-live-head">
           <p class="hz-ref" data-live-ref></p>
           <div class="hz-live-counts" aria-live="polite">
-            <span class="hz-c hz-c-ok">{T.cOk} <strong data-live-ok>٠</strong></span>
-            <span class="hz-c hz-c-bad">{T.cBad} <strong data-live-bad>٠</strong></span>
-            <span class="hz-c hz-c-peek">{T.cPeek} <strong data-live-peeks>٠</strong></span>
+            <span class="hz-c hz-c-ok">{T.cOk} <strong data-live-ok>{n(0)}</strong></span>
+            <span class="hz-c hz-c-bad">{T.cBad} <strong data-live-bad>{n(0)}</strong></span>
+            <span class="hz-c hz-c-peek">{T.cPeek} <strong data-live-peeks>{n(0)}</strong></span>
             <span class="hz-c">⏱ <strong data-live-time dir="ltr">{n(0)}:{n(0)}{n(0)}</strong></span>
           </div>
           <div class="hz-progress"><span data-live-bar></span></div>

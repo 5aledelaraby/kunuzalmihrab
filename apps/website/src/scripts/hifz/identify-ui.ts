@@ -6,6 +6,7 @@ import { toWords } from "./align";
 import { identify } from "./identify";
 import { button, quietSite, type Ctx } from "./ui";
 import { Recorder, ReciteError, prepare, transcribe, voiceSupported } from "./voice";
+import { tx } from "./tx";
 
 const MAX = 20;
 
@@ -37,7 +38,7 @@ export function initIdentify(c: Ctx) {
   async function stopAndFind() {
     reset();
     btn.disabled = true;
-    status.textContent = ar ? "جارٍ البحث عن الآية…" : "Looking for the ayah…";
+    status.textContent = ar ? "جارٍ البحث عن الآية…" : tx("Looking for the ayah…");
     try {
       const blob = await rec.stop();
       const { text } = await transcribe(await prepare(blob));
@@ -56,7 +57,9 @@ export function initIdentify(c: Ctx) {
             const head = c.el(
               "strong",
               "",
-              ar ? `سورة ${c.surahName(s)} — الآية ${c.num(a)}` : `Surah ${c.surahName(s)} — ayah ${a}`,
+              ar
+                ? `سورة ${c.surahName(s)} — الآية ${c.num(a)}`
+                : tx("Surah {0} — ayah {1}", c.surahName(s), a),
             );
             const words = await c.wordsOf(key);
             const snip = c.el(
@@ -90,14 +93,14 @@ export function initIdentify(c: Ctx) {
         code === "silent"
           ? ar
             ? "لم نسمع صوتًا واضحًا؛ اقترب من الميكروفون."
-            : "We could not hear you clearly; move closer to the microphone."
+            : tx("We could not hear you clearly; move closer to the microphone.")
           : code === "unavailable"
             ? ar
               ? "التعرّف بالصوت غير متاح الآن."
-              : "Voice identification is unavailable now."
+              : tx("Voice identification is unavailable now.")
             : ar
               ? "تعذّر البحث الآن، جرّب بعد قليل."
-              : "Could not search now; try again shortly.";
+              : tx("Could not search now; try again shortly.");
     } finally {
       btn.disabled = false;
     }
@@ -118,10 +121,10 @@ export function initIdentify(c: Ctx) {
         name === "NotAllowedError" || name === "SecurityError"
           ? ar
             ? "اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح."
-            : "Allow this site to use the microphone in your browser settings."
+            : tx("Allow this site to use the microphone in your browser settings.")
           : ar
             ? "تعذّر بدء التسجيل."
-            : "Recording could not start.";
+            : tx("Recording could not start.");
       return;
     }
     btn.setAttribute("aria-pressed", "true");

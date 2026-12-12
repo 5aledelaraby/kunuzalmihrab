@@ -11,6 +11,7 @@ import { buildPassage, hiddenClass, hideOptions } from "./passage";
 import { BrowserSession, speechSupported } from "./speech";
 import { quietSite, type Ctx, type Problem, type SessionItem } from "./ui";
 import type { ReciteError } from "./voice";
+import { tx } from "./tx";
 
 interface Word {
   /** Hidden by the chosen pattern until recited. */
@@ -92,7 +93,7 @@ export function initLive(c: Ctx) {
       "تعذّر بدء التسجيل.",
       "Recording could not start.",
     ];
-    return ar ? t[0] : t[1];
+    return ar ? t[0] : tx(t[1]);
   };
 
   /** Opens the panel on these ayahs, ready to start. */
@@ -190,7 +191,7 @@ export function initLive(c: Ctx) {
     if (stop >= 0 && session && !finishing)
       status.textContent = ar
         ? `صحّح «${words[stop]!.text}» ثم تابع.`
-        : `Put «${words[stop]!.text}» right, then go on.`;
+        : tx("Put «{0}» right, then go on.", words[stop]!.text);
     okEl.textContent = c.num(ok);
     badEl.textContent = c.num(bad);
     peekEl.textContent = c.num(peeks?.size ?? 0);
@@ -354,7 +355,7 @@ export function initLive(c: Ctx) {
     if (!items.length) {
       status.textContent = ar
         ? "لم نسمع تلاوة من هذا المقطع. اضغط «ابدأ التسميع» واقرأ بصوت واضح."
-        : "No recitation of this passage was heard. Press «Start reciting» and recite clearly.";
+        : tx("No recitation of this passage was heard. Press «Start reciting» and recite clearly.");
       paint();
       return;
     }
@@ -399,7 +400,7 @@ export function initLive(c: Ctx) {
         c.say(
           ar
             ? `سمعنا «${said}» بدل «${words[i]!.text}»`
-            : `We heard «${said}» instead of «${words[i]!.text}»`,
+            : tx("We heard «{0}» instead of «{1}»", said, words[i]!.text),
         );
     }
     void c.playWord(keys[words[i]!.a]!, words[i]!.w);

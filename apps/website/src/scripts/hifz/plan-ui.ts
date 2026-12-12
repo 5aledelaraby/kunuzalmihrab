@@ -5,6 +5,7 @@
  */
 import { dayNumber, type Goal } from "./store";
 import { button, type Ctx } from "./ui";
+import { tx } from "./tx";
 
 export function initPlan(c: Ctx, targetKeys: (target: string, order: "start" | "end") => string[]) {
   const { ar, T, P } = c;
@@ -13,8 +14,8 @@ export function initPlan(c: Ctx, targetKeys: (target: string, order: "start" | "
 
   const targetName = (t: string) =>
     t.startsWith("j")
-      ? `${ar ? "الجزء" : "Juz"} ${c.num(Number(t.slice(1)))}`
-      : `${ar ? "سورة" : "Surah"} ${c.surahName(Number(t.slice(1)))}`;
+      ? `${ar ? "الجزء" : tx("Juz")} ${c.num(Number(t.slice(1)))}`
+      : `${ar ? "سورة" : tx("Surah")} ${c.surahName(Number(t.slice(1)))}`;
 
   const amounts = (unit: string) => (unit === "page" ? ["1", "2"] : ["3", "5", "10", "15", "20"]);
   const amountText = (unit: string, x: number) =>
@@ -23,10 +24,12 @@ export function initPlan(c: Ctx, targetKeys: (target: string, order: "start" | "
         ? x === 1
           ? "صفحة واحدة"
           : "صفحتان"
-        : `${x} page${x === 1 ? "" : "s"}`
+        : x === 1
+          ? tx("1 page")
+          : tx("{0} pages", x)
       : ar
         ? c.ayahsAr(x)
-        : `${x} ayahs`;
+        : tx("{0} ayahs", x);
   const fillAmounts = (unit: string, value: number) => {
     const list = amounts(unit);
     const v = list.includes(String(value)) ? String(value) : list[unit === "page" ? 0 : 1]!;
@@ -56,7 +59,7 @@ export function initPlan(c: Ctx, targetKeys: (target: string, order: "start" | "
         if (pages.length >= g.amount) break;
       }
       const ks = pages.flatMap((pg) => c.keysOfPage(pg).filter((x) => inTarget.has(x)));
-      const head = ar ? (pages.length > 1 ? "الصفحتان" : "الصفحة") : pages.length > 1 ? "Pages" : "Page";
+      const head = ar ? (pages.length > 1 ? "الصفحتان" : "الصفحة") : tx(pages.length > 1 ? "Pages" : "Page");
       return { keys: ks, what: `${head} ${pages.map(c.num).join(ar ? " و" : " & ")} — ${c.label(ks)}` };
     }
     const [s, a] = c.split(first);
@@ -100,10 +103,10 @@ export function initPlan(c: Ctx, targetKeys: (target: string, order: "start" | "
       render();
     };
     const meta = [
-      `${amountText(g.unit, g.amount)} ${ar ? "يوميًا" : "a day"}`,
-      g.order === "end" ? (ar ? "من آخره" : "from the end") : ar ? "من أوله" : "from the start",
+      `${amountText(g.unit, g.amount)} ${ar ? "يوميًا" : tx("a day")}`,
+      g.order === "end" ? (ar ? "من آخره" : tx("from the end")) : ar ? "من أوله" : tx("from the start"),
     ];
-    if (g.until) meta.push(`${ar ? "حتى" : "by"} ${c.dateText(Date.parse(`${g.until}T12:00:00Z`))}`);
+    if (g.until) meta.push(`${ar ? "حتى" : tx("by")} ${c.dateText(Date.parse(`${g.until}T12:00:00Z`))}`);
     head.append(
       c.el("strong", "", targetName(g.target)),
       c.el("span", "muted small", meta.join(" · ")),
@@ -117,7 +120,7 @@ export function initPlan(c: Ctx, targetKeys: (target: string, order: "start" | "
     const lines: string[] = [
       ar
         ? `حفظت ${c.num(done)} من ${c.ayahsAr(keys.length, true)} (${c.num(pct)}٪).`
-        : `${done} of ${keys.length} ayahs memorized (${pct}%).`,
+        : tx("{0} of {1} ayahs memorized ({2}%).", done, keys.length, pct),
     ];
     if (left) {
       const perDay =
@@ -133,20 +136,20 @@ export function initPlan(c: Ctx, targetKeys: (target: string, order: "start" | "
         perDay <= 1
           ? ar
             ? "بهذا المقدار تتمّه اليوم."
-            : "At this pace you finish today."
+            : tx("At this pace you finish today.")
           : ar
             ? `بهذا المقدار تتمّه في نحو ${daysAr(perDay)}.`
-            : `At this pace you finish in about ${perDay} days.`,
+            : tx("At this pace you finish in about {0} days.", perDay),
       );
       if (g.until) {
         const dl = daysUntil(g.until);
-        if (dl <= 0) lines.push(ar ? "انتهى الموعد الذي حدّدته." : "The date you set has passed.");
+        if (dl <= 0) lines.push(ar ? "انتهى الموعد الذي حدّدته." : tx("The date you set has passed."));
         else {
           const need = Math.ceil(left / dl);
           lines.push(
             ar
               ? `لتتمّه في موعدك تحتاج ${c.ayahsAr(need)} يوميًا تقريبًا.`
-              : `To finish on time you need about ${need} ayahs a day.`,
+              : tx("To finish on time you need about {0} ayahs a day.", need),
           );
         }
       }
@@ -163,7 +166,7 @@ export function initPlan(c: Ctx, targetKeys: (target: string, order: "start" | "
           c.setOverride({ keys: today.keys, label: `${T.portion}: ${today.what}` });
           c.showTab("learn");
         }),
-        button(ar ? "سمّعه" : "Recite it", "btn hz-play-mini", () => c.startTest(today.keys)),
+        button(ar ? "سمّعه" : tx("Recite it"), "btn hz-play-mini", () => c.startTest(today.keys)),
       );
     }
     card.append(p);
@@ -175,7 +178,7 @@ export function initPlan(c: Ctx, targetKeys: (target: string, order: "start" | "
     const pct = Math.round((mem.length / 6236) * 100);
     c.$("[data-target-progress]").textContent = ar
       ? `${P.name}: حفظ ${c.num(mem.length)} من ٦٢٣٦ آية (${c.num(pct)}٪).`
-      : `${P.name}: ${mem.length} of 6236 ayahs memorized (${pct}%).`;
+      : tx("{0}: {1} of 6236 ayahs memorized ({2}%).", P.name, mem.length, pct);
     c.$("[data-target-bar]").style.inlineSize = `${(mem.length / 6236) * 100}%`;
     const by = new Map<number, number>();
     for (const k of mem) by.set(c.split(k)[0], (by.get(c.split(k)[0]) ?? 0) + 1);
@@ -226,7 +229,7 @@ export function initPlan(c: Ctx, targetKeys: (target: string, order: "start" | "
     P.saveGoals([...goals, g]);
     c.$<HTMLInputElement>("[data-until]").value = "";
     render();
-    c.say(ar ? "أُضيف الهدف." : "Goal added.");
+    c.say(ar ? "أُضيف الهدف." : tx("Goal added."));
   };
 
   // A daily reminder as a calendar event (works with the phone's own calendar, no account).
@@ -241,8 +244,10 @@ export function initPlan(c: Ctx, targetKeys: (target: string, order: "start" | "
     const ymd = `${start.getFullYear()}${String(start.getMonth() + 1).padStart(2, "0")}${String(start.getDate()).padStart(2, "0")}`;
     const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
     const url = `${location.origin}/${c.locale}/hifz`;
-    const title = ar ? "وِرد الحفظ — كنوز المحراب" : "Memorization — Kunuz Al Mihrab";
-    const desc = ar ? `حان وقت وِرد الحفظ والمراجعة: ${url}` : `Time for your memorization and review: ${url}`;
+    const title = ar ? "وِرد الحفظ — كنوز المحراب" : tx("Memorization — Kunuz Al Mihrab");
+    const desc = ar
+      ? `حان وقت وِرد الحفظ والمراجعة: ${url}`
+      : tx("Time for your memorization and review: {0}", url);
     const enc = new TextEncoder();
     // Lines longer than 75 bytes are folded (RFC 5545), never inside a character.
     const fold = (line: string) => {
@@ -298,9 +303,9 @@ export function initPlan(c: Ctx, targetKeys: (target: string, order: "start" | "
     const table = c.el("table");
     const head = c.el("tr");
     head.append(
-      c.el("th", "", ar ? "السورة" : "Surah"),
-      c.el("th", "", ar ? "المحفوظ" : "Memorized"),
-      c.el("th", "", ar ? "عدد الآيات" : "Ayahs"),
+      c.el("th", "", ar ? "السورة" : tx("Surah")),
+      c.el("th", "", ar ? "المحفوظ" : tx("Memorized")),
+      c.el("th", "", ar ? "عدد الآيات" : tx("Ayahs")),
     );
     table.append(head);
     for (const [s, n] of [...by].sort((x, y) => x[0] - y[0])) {
@@ -315,10 +320,10 @@ export function initPlan(c: Ctx, targetKeys: (target: string, order: "start" | "
     const log = c.el("table");
     const lh = c.el("tr");
     lh.append(
-      c.el("th", "", ar ? "التاريخ" : "Date"),
-      c.el("th", "", ar ? "المقطع" : "Passage"),
-      c.el("th", "", ar ? "النتيجة" : "Result"),
-      c.el("th", "", ar ? "الطريقة" : "How"),
+      c.el("th", "", ar ? "التاريخ" : tx("Date")),
+      c.el("th", "", ar ? "المقطع" : tx("Passage")),
+      c.el("th", "", ar ? "النتيجة" : tx("Result")),
+      c.el("th", "", ar ? "الطريقة" : tx("How")),
     );
     log.append(lh);
     for (const e of (P.me.log ?? []).slice(0, 30)) {
@@ -343,20 +348,25 @@ export function initPlan(c: Ctx, targetKeys: (target: string, order: "start" | "
       })
       .join(ar ? "، " : ", ");
     area.replaceChildren(
-      c.el("h1", "", ar ? "تقرير الحفظ — كنوز المحراب" : "Memorization report — Kunuz Al Mihrab"),
+      c.el("h1", "", ar ? "تقرير الحفظ — كنوز المحراب" : tx("Memorization report — Kunuz Al Mihrab")),
       c.el("p", "", `${T.student}: ${P.name} · ${c.dateText(Date.now())}`),
       c.el(
         "p",
         "",
         ar
           ? `المحفوظ: ${c.ayahsAr(mem.length)} من ٦٢٣٦ · للمراجعة اليوم: ${c.num(P.due().length)} · أيام متتالية: ${c.num(P.streak())}`
-          : `Memorized: ${mem.length} of 6236 ayahs · Due today: ${P.due().length} · Day streak: ${P.streak()}`,
+          : tx(
+              "Memorized: {0} of 6236 ayahs · Due today: {1} · Day streak: {2}",
+              mem.length,
+              P.due().length,
+              P.streak(),
+            ),
       ),
-      c.el("h2", "", ar ? "المحفوظ حسب السورة" : "By surah"),
+      c.el("h2", "", ar ? "المحفوظ حسب السورة" : tx("By surah")),
       table,
-      c.el("h2", "", ar ? "أكثر الآيات خطأً" : "Ayahs most often wrong"),
+      c.el("h2", "", ar ? "أكثر الآيات خطأً" : tx("Ayahs most often wrong")),
       weakList,
-      c.el("h2", "", ar ? "آخر التسميعات" : "Recent recitations"),
+      c.el("h2", "", ar ? "آخر التسميعات" : tx("Recent recitations")),
       log,
     );
     area.dir = document.documentElement.dir;

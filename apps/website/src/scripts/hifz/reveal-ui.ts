@@ -9,6 +9,7 @@
 import { hiddenWords } from "./hide";
 import { buildPassage, hiddenClass, hideOptions, type PWord } from "./passage";
 import type { Ctx, Problem, SessionItem } from "./ui";
+import { tx } from "./tx";
 
 export function initReveal(c: Ctx) {
   const { ar } = c;
@@ -34,7 +35,13 @@ export function initReveal(c: Ctx) {
     const hiddenLeft = words.filter((w) => w.hidden).length;
     counts.textContent = ar
       ? `قيّمت ${c.num(ratings.size)} من ${c.num(keys.length)} · كشفت ${c.num(peeked.size)} كلمة بالضغط · المخفي ${c.num(hiddenLeft)}`
-      : `Rated ${ratings.size} of ${keys.length} · ${peeked.size} words revealed by tapping · ${hiddenLeft} hidden`;
+      : tx(
+          "Rated {0} of {1} · {2} words revealed by tapping · {3} hidden",
+          ratings.size,
+          keys.length,
+          peeked.size,
+          hiddenLeft,
+        );
   };
 
   function setHidden(w: PWord, hidden: boolean) {
@@ -54,7 +61,7 @@ export function initReveal(c: Ctx) {
     rateBox.hidden = next < 0;
     if (next < 0) return;
     const n = c.split(keys[next]!)[1];
-    rateLabel.textContent = ar ? `كيف كان حفظك لآية ${c.num(n)}؟` : `How well did you know ayah ${n}?`;
+    rateLabel.textContent = ar ? `كيف كان حفظك لآية ${c.num(n)}؟` : tx("How well did you know ayah {0}?", n);
     rateBox
       .querySelectorAll<HTMLButtonElement>("[data-q]")
       .forEach((b) => b.setAttribute("aria-pressed", String(ratings.get(next) === Number(b.dataset.q))));
@@ -153,7 +160,7 @@ export function initReveal(c: Ctx) {
       c.say(
         ar
           ? "قيّم الآيات أولًا: اكشف الآية ثم اختر «أعد» أو «صعب» أو «جيد» أو «سهل»."
-          : "Rate the ayahs first: uncover an ayah, then choose «Again», «Hard», «Good» or «Easy».",
+          : tx("Rate the ayahs first: uncover an ayah, then choose «Again», «Hard», «Good» or «Easy»."),
       );
       showRate();
       return;

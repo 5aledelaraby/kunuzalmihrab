@@ -7,6 +7,7 @@
 import { splitFirst, type HideOptions, type HidePattern } from "./hide";
 import { endEl, mushafRows, mushafWords } from "./mushaf-layout";
 import type { Ctx } from "./ui";
+import { tx } from "./tx";
 
 /** The hiding options chosen in the test options (live recitation and «اكشف بالضغط»). */
 export function hideOptions(
@@ -75,7 +76,7 @@ export async function buildPassage(
     items.push({ words: els, end, surah: s });
   }
   const head = (s: number) =>
-    c.el("p", "hz-sep-line", ar ? `سورة ${c.surahName(s)}` : `Surah ${c.surahName(s)}`);
+    c.el("p", "hz-sep-line", ar ? `سورة ${c.surahName(s)}` : tx("Surah {0}", c.surahName(s)));
   // «All but the first letter» splits each word, which the mushaf's drawing of a word cannot: it
   // stays in plain lines, in the same Uthmani script.
   const look = c.chip("look") || "mushaf";
@@ -91,7 +92,7 @@ export async function buildPassage(
         ends[a] = e;
       }
     });
-    const sep = (p: number) => c.el("p", "hz-page-sep", ar ? `صفحة ${c.num(p)}` : `Page ${p}`);
+    const sep = (p: number) => c.el("p", "hz-page-sep", ar ? `صفحة ${c.num(p)}` : tx("Page {0}", p));
     box.replaceChildren(...mushafRows(items, layout, sep, head));
     return { words, ends, mushaf: true };
   }
