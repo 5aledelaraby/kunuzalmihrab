@@ -1,9 +1,11 @@
 name: CI
 
+# Weekly and on request only (owner's decision 2026-12-12: every push used up the Actions minutes);
+# the same checks run locally before each deploy.
 on:
-  push:
-    branches: [main]
-  pull_request:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read

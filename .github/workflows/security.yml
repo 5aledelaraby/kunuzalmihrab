@@ -1,11 +1,10 @@
 name: Security
 
+# Weekly and on request only (owner's decision 2026-12-12: every push used up the Actions minutes).
 on:
-  push:
-    branches: [main]
-  pull_request:
   schedule:
     - cron: "17 3 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
