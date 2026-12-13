@@ -5,10 +5,13 @@ import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import SurahCard from "../../../components/SurahCard.astro";
 import Base from "../../../layouts/Base.astro";
 import { surahs } from "../../../lib/data";
-import { assertLocale, localePaths } from "../../../lib/site";
+import { articleWords } from "../../../lib/articles-i18n";
+import { ARTICLE_LOCALES, assertLocale, localePaths } from "../../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
+const L = articleWords(locale);
+const hasGuides = (ARTICLE_LOCALES as readonly string[]).includes(locale);
 ---
 
 <Base locale={locale} title={t(locale, "nav.quran")} path="/quran" description={locale === "ar" ? "فهرس سور القرآن الكريم الـ١١٤ مع عدد الآيات ومكان النزول، والقراءة بالأجزاء والصفحات." : "Index of the 114 surahs of the Holy Quran with verse counts and place of revelation; read by juz or by page."}>
@@ -21,6 +24,10 @@ const locale = assertLocale(Astro.params.locale);
       <a class="btn" href={`/${locale}/quran/page/1`}>{t(locale, "quran.pages")}</a>
       <a class="btn" href={`/${locale}/quran/fahras`}>{locale === "ar" ? "فهرس السور" : "Surah index"}</a>
       <a class="btn" href={`/${locale}/quran/sajdah`}>{locale === "ar" ? "آيات السجدة" : "Sajdah ayahs"}</a>
+    </nav>
+    <nav class="related-links" aria-label={L("محتوى مرتبط", "Related Quran resources")}>
+      <a href={`/${locale}/topics`}>{locale === "ar" ? "موضوعات القرآن وآياتها" : "Quran topics and ayahs"}</a>
+      {hasGuides && <a href={`/${locale}/guides`}>{L("أدلة القراءة والحفظ", "Reading and memorization guides")}</a>}
     </nav>
     <div class="order-switch" role="group" aria-label={t(locale, "quran.orderLabel")}>
       <button type="button" class="btn" data-order-mode="mushaf" aria-pressed="true">{t(locale, "quran.orderMushaf")}</button>
@@ -110,6 +117,16 @@ const locale = assertLocale(Astro.params.locale);
     background: var(--color-primary);
     color: var(--color-on-primary);
     border-color: var(--color-primary);
+  }
+  .related-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block: 0 var(--space-4);
+  }
+  .related-links a {
+    color: var(--color-link);
+    text-underline-offset: 0.18em;
   }
   .order-switch {
     display: flex;
