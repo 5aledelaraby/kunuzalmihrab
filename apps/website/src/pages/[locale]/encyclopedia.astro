@@ -8,16 +8,45 @@ import { PUBLIC_SITE, assertLocale, fullLocalePaths, visibleSections } from "../
 export const getStaticPaths = fullLocalePaths;
 const locale = assertLocale(Astro.params.locale);
 const label = (n: TaxonomyNode) => (locale === "ar" ? n.ar : n.en);
+const pillars = visibleSections(taxonomy.pillars);
+const title = t(locale, "encyclopedia.title");
+const description = t(locale, PUBLIC_SITE ? "encyclopedia.introPublic" : "encyclopedia.intro");
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": title,
+    "description": description,
+    "inLanguage": locale,
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": pillars.length,
+      "itemListElement": pillars.map((pillar, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": label(pillar),
+        ...(pillar.href ? { "url": `/${locale}${pillar.href}` } : {}),
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": title, "item": `/${locale}/encyclopedia` },
+    ],
+  },
+];
 ---
 
-<Base locale={locale} title={t(locale, "encyclopedia.title")} path="/encyclopedia" description={t(locale, PUBLIC_SITE ? "encyclopedia.introPublic" : "encyclopedia.intro")}>
+<Base locale={locale} title={title} path="/encyclopedia" description={description} jsonLd={jsonLd}>
   <div class="container">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "encyclopedia.title"), href: `/${locale}/encyclopedia` }]} />
     <h1>{t(locale, "encyclopedia.title")}</h1>
     <p class="lead">{t(locale, PUBLIC_SITE ? "encyclopedia.introPublic" : "encyclopedia.intro")}</p>
     <div class="tree">
       {
-        visibleSections(taxonomy.pillars).map((p) => (
+        pillars.map((p) => (
           <details class="card" open={p.status !== "planned"}>
             <summary>
               <span>{label(p)}</span>
