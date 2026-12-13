@@ -11,7 +11,7 @@ import ReaderToolbar from "../../../components/ReaderToolbar.astro";
 import TajweedLegend from "../../../components/TajweedLegend.astro";
 import Base from "../../../layouts/Base.astro";
 import { ayahs, surah as surahOf } from "../../../lib/data";
-import { assertLocale, policy } from "../../../lib/site";
+import { SITE_URL, assertLocale, policy } from "../../../lib/site";
 import { TOPIC_CATEGORIES, TOPIC_CATEGORY, TOPICS, type TopicCategory } from "../../../lib/topics";
 import { MORE_TOPICS } from "../../../lib/topics-more";
 
@@ -66,9 +66,25 @@ const description = !ar
 // Related topics: the same group first (in this page's language), then the topics page.
 const shownHere = ALL.filter((x) => ar || x.kind === "list");
 const others = shownHere.filter((x) => x.slug !== tp.slug && x.cat === tp.cat).slice(0, 18);
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = policy.quranText ? [{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title, description, inLanguage: locale,
+  url: `${siteRoot}/${locale}/topics/${tp.slug}`,
+  about: { "@type": "Thing", name },
+  mainEntity: {
+    "@type": "ItemList", numberOfItems: list.length,
+    itemListElement: list.map((a, index) => ({
+      "@type": "ListItem", position: index + 1,
+      name: `${a.surah}:${a.ayah}`,
+      url: `${siteRoot}/${locale}/quran/${a.surah}/${a.ayah}`,
+    })),
+  },
+}] : [];
 ---
 
-<Base locale={locale} title={title} description={description} path={`/topics/${tp.slug}`} noindex={!policy.quranText}>
+<Base locale={locale} title={title} description={description} path={`/topics/${tp.slug}`} noindex={!policy.quranText} jsonLd={jsonLd}>
   <div class="reading">
     <Breadcrumbs
       locale={locale}
