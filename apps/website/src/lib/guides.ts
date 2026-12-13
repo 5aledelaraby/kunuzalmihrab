@@ -20,7 +20,7 @@ export const GUIDES: Guide[] = [
     open: "/quran",
     date: "2026-12-12",
     ar: {
-      title: "قراءة القرآن الكريم أونلاين بخط مصحف المدينة مع التفسير والتلاوة",
+      title: "قراءة القرآن أونلاين بمصحف المدينة والتفسير والتلاوة",
       description:
         "اقرأ القرآن بخط مصحف المدينة صفحة صفحة أو آية بآية، مع التفسير الميسّر والترجمات وألوان التجويد ومعنى كل كلمة والاستماع لكبار القرّاء.",
       lead: "قسم القرآن الكريم في كنوز المحراب مكان واحد للقراءة والاستماع والفهم: المصحف كما تراه في يدك، ومعه معاني الآيات والترجمات وتلاوة القارئ الذي تختاره.",
@@ -68,7 +68,7 @@ export const GUIDES: Guide[] = [
       ],
     },
     en: {
-      title: "Read the Quran online in the Madani Mushaf script, with tafsir and recitation",
+      title: "Read the Quran online: Madani Mushaf, tafsir and recitation",
       description:
         "Read the Quran page by page in the Madani Mushaf script or ayah by ayah, with tafsir, translations, tajweed colours, word meanings and recitation.",
       lead: "The Quran section of Kunuz Al Mihrab is one place to read, listen and understand: the mushaf as you hold it, with the meanings, translations and the recitation you choose.",
@@ -142,7 +142,7 @@ export const GUIDES: Guide[] = [
       keywords: ["ختمة القرآن", "جدول ختم القرآن", "ختم القرآن في شهر", "ورد يومي من القرآن"],
     },
     en: {
-      title: "Finish the Quran: a daily plan that splits the mushaf across the days",
+      title: "Quran khatma planner: a daily reading plan",
       description:
         "Pick how many days you want to finish the Quran in; the 604 mushaf pages are split evenly and each day's portion and your progress are shown.",
       lead: "The khatma page plans reading the whole mushaf in the time you choose, and follows what you have read.",
