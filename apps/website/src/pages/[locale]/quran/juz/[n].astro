@@ -9,7 +9,7 @@ import ReaderToolbar from "../../../../components/ReaderToolbar.astro";
 import TajweedLegend from "../../../../components/TajweedLegend.astro";
 import Base from "../../../../layouts/Base.astro";
 import { ayahs as all, juzIndex, surah as surahOf } from "../../../../lib/data";
-import { assertLocale, policy } from "../../../../lib/site";
+import { SITE_URL, assertLocale, policy } from "../../../../lib/site";
 import { surahName } from "../../../../lib/names";
 
 export function getStaticPaths() {
@@ -37,9 +37,20 @@ const description =
   locale === "ar"
     ? `اقرأ الجزء ${num(n)}${nick ? ` (${nick})` : ""} من القرآن الكريم واستمع إليه: من سورة ${startName} الآية ${num(info?.start.ayah ?? 1)} إلى سورة ${endName} الآية ${num(last?.ayah ?? 1)}، برسم المصحف مع التفسير الميسّر.`
     : `Read and listen to juz ${n}${nick ? ` (${nick})` : ""} of the Quran: from Surah ${startName}, ayah ${info?.start.ayah ?? 1} to Surah ${endName}, ayah ${last?.ayah ?? 1}, in the Mushaf script.`;
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: locale === "ar" ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+    { "@type": "ListItem", position: 2, name: t(locale, "nav.quran"), item: `${siteRoot}/${locale}/quran` },
+    { "@type": "ListItem", position: 3, name: t(locale, "quran.juzs"), item: `${siteRoot}/${locale}/quran/juz` },
+    { "@type": "ListItem", position: 4, name: title, item: `${siteRoot}/${locale}/quran/juz/${n}` },
+  ],
+}];
 ---
 
-<Base locale={locale} title={title} description={description} path={`/quran/juz/${n}`} noindex={!policy.quranText}>
+<Base locale={locale} title={title} description={description} path={`/quran/juz/${n}`} noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
   {policy.quranText && <ReaderBar locale={locale} surah={verses[0]?.surah ?? 1} page={verses[0]?.page ?? 1} juz={n} hizb={verses[0]?.hizb ?? 1} />}
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: t(locale, "quran.juzs"), href: `/${locale}/quran/juz` }, { name: title, href: `/${locale}/quran/juz/${n}` }]} />
