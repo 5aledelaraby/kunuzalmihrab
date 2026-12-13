@@ -1,0 +1,656 @@
+{
+  "ui": {
+    "Memorize the Quran": "Memorizar o Alcorão",
+    "Questions": "Perguntas frequentes",
+    "More articles": "Mais artigos",
+    "More on memorizing and reciting": "Mais sobre memorização e recitação",
+    "Kunuz Al Mihrab guides: how to use the site": "Guias do Kunuz Al Mihrab: como usar o site",
+    "Simple guides to every part of Kunuz Al Mihrab: reading the Quran, memorizing and reciting, khatma, ayah videos, radio, adhkar and search.": "Guias simples para todas as áreas do Kunuz Al Mihrab: leitura do Alcorão, memorização e recitação, khatma, vídeos de versículos, rádio, adhkar e pesquisa.",
+    "Memorizing and reciting": "Memorização e recitação",
+    "The site's sections": "Seções do site",
+    "Guides": "Guias",
+    "Kunuz Al Mihrab guides": "Guias do Kunuz Al Mihrab",
+    "More guides": "Mais guias",
+    "Kunuz Al Mihrab": "Kunuz Al Mihrab"
+  },
+  "hifz": {
+    "guide": {
+      "title": "Memorize e recite o Alcorão online gratuitamente: guia de hifz",
+      "description": "Memorize, ouça, repita e recite em voz alta; organize revisões e acompanhe seu progresso.",
+      "lead": "A área de memorização reúne ferramentas para aprender por repetição, testar a memória, revisar no momento certo e acompanhar metas e resultados.",
+      "blocks": [
+        {
+          "h": "Memorização por escuta e repetição",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Cinco maneiras de testar sua recitação",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Revisão espaçada de cada versículo",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Progresso, erros e conquistas",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Seu plano e sua meta diária",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Ferramentas adicionais",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Pratique com orientação",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        }
+      ],
+      "cta": "Começar a praticar",
+      "keywords": [
+        "memorize e recite o alcorão online gratuitamente: guia de hifz",
+        "memorize, ouça, repita e recite em voz alta; organize revisões e acompanhe seu progresso",
+        "Alcorão online",
+        "Kunuz Al Mihrab"
+      ],
+      "faq": [
+        [
+          "A página é gratuita?",
+          "Sim, os recursos descritos estão disponíveis gratuitamente e sem necessidade de conta."
+        ],
+        [
+          "Funciona no celular?",
+          "Sim, no navegador do celular e do computador. O microfone exige permissão."
+        ],
+        [
+          "A ferramenta avalia o tajwid?",
+          "Não. A comparação de voz não substitui a avaliação de um professor de tajwid."
+        ]
+      ]
+    },
+    "recite-aloud": {
+      "title": "Recite o Alcorão de memória e confira cada palavra com IA",
+      "description": "A recitação em voz alta compara suas palavras com o texto e destaca acertos, erros e omissões.",
+      "lead": "A recitação ao vivo acompanha sua leitura e mostra as palavras reconhecidas para ajudar a identificar pontos que precisam de revisão.",
+      "blocks": [
+        {
+          "h": "Como começar",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "O significado das cores",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Opções de prática",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Depois da recitação",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Pratique versículo por versículo",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Como obter melhores resultados",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Orientação",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        }
+      ],
+      "cta": "Começar a praticar",
+      "keywords": [
+        "recite o alcorão de memória e confira cada palavra com ia",
+        "a recitação em voz alta compara suas palavras com o texto e destaca acertos, erros e omissões",
+        "Alcorão online",
+        "Kunuz Al Mihrab"
+      ],
+      "faq": [
+        [
+          "A recitação por voz avalia o tajwid?",
+          "Não. Ela compara as palavras reconhecidas com o texto, mas não avalia todas as regras de tajwid."
+        ],
+        [
+          "Preciso criar uma conta?",
+          "Não. Abra a página e comece a praticar."
+        ]
+      ]
+    },
+    "hide-and-reveal": {
+      "title": "Teste seu hifz: esconda palavras e revele-as ao tocar",
+      "description": "Oculte versículos ou palavras, revele o texto e avalie sua memorização.",
+      "lead": "O modo de revelar ao tocar permite testar a memória sem microfone: tente recitar, revele o que esqueceu e avalie cada versículo.",
+      "blocks": [
+        {
+          "h": "O que pode ser ocultado",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Como revelar palavras",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Avalie cada versículo",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Prática gradual",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "A aparência do Mushaf de Medina",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Orientação",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        }
+      ],
+      "cta": "Começar a praticar",
+      "keywords": [
+        "teste seu hifz: esconda palavras e revele-as ao tocar",
+        "oculte versículos ou palavras, revele o texto e avalie sua memorização",
+        "Alcorão online",
+        "Kunuz Al Mihrab"
+      ]
+    },
+    "listen-and-repeat": {
+      "title": "Como memorizar o Alcorão ouvindo, repetindo e conectando versículos",
+      "description": "Aprenda com seu recitador favorito, repita cada versículo e una os trechos progressivamente.",
+      "lead": "A área Memorizar repete os versículos conforme suas preferências e ajuda a fixá-los antes de começar a recitar sozinho.",
+      "blocks": [
+        {
+          "h": "Etapas",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Repetição encadeada",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Texto durante a memorização",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Recursos úteis",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Orientação",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        }
+      ],
+      "cta": "Começar a praticar",
+      "keywords": [
+        "como memorizar o alcorão ouvindo, repetindo e conectando versículos",
+        "aprenda com seu recitador favorito, repita cada versículo e una os trechos progressivamente",
+        "Alcorão online",
+        "Kunuz Al Mihrab"
+      ]
+    },
+    "similar-ayahs": {
+      "title": "Versículos semelhantes: aprenda a distinguir os mutashabihat",
+      "description": "Compare versículos parecidos, veja as diferenças destacadas e pratique com exercícios.",
+      "lead": "Versículos semelhantes podem causar confusão durante a memorização. Compare os textos e pratique para reconhecer suas diferenças.",
+      "blocks": [
+        {
+          "h": "Encontrar versículos semelhantes",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Exercícios de comparação",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Após cada resposta",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Orientação",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        }
+      ],
+      "cta": "Começar a praticar",
+      "keywords": [
+        "versículos semelhantes: aprenda a distinguir os mutashabihat",
+        "compare versículos parecidos, veja as diferenças destacadas e pratique com exercícios",
+        "Alcorão online",
+        "Kunuz Al Mihrab"
+      ]
+    },
+    "daily-routine": {
+      "title": "Memorize o Alcorão por conta própria: rotina diária simples de 20 minutos",
+      "description": "Uma rotina para revisar o conteúdo, aprender novos versículos e recitar de memória todos os dias.",
+      "lead": "A constância é essencial para manter a memorização. Esta rotina sugerida combina revisão, aprendizagem e recitação.",
+      "blocks": [
+        {
+          "h": "Antes de começar",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Todos os dias",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Ajuste ao seu ritmo",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Orientação",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        }
+      ],
+      "cta": "Começar a praticar",
+      "keywords": [
+        "memorize o alcorão por conta própria: rotina diária simples de 20 minutos",
+        "uma rotina para revisar o conteúdo, aprender novos versículos e recitar de memória todos os dias",
+        "Alcorão online",
+        "Kunuz Al Mihrab"
+      ]
+    },
+    "juz-amma-kids": {
+      "title": "Memorização do Juz Amma para crianças: um plano simples",
+      "description": "Ajude as crianças a memorizar as suratas curtas com escuta, repetição, metas pequenas e revisão.",
+      "lead": "Um plano leve e constante ajuda a criança a construir confiança. Escolha pequenas porções, ouça a recitação e pratique junto.",
+      "blocks": [
+        {
+          "h": "Comece com pequenas suratas",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Ouvir e repetir",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Transforme a revisão em hábito",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Acompanhe o progresso",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Orientação",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        }
+      ],
+      "cta": "Começar a praticar",
+      "keywords": [
+        "memorização do juz amma para crianças: um plano simples",
+        "ajude as crianças a memorizar as suratas curtas com escuta, repetição, metas pequenas e revisão",
+        "Alcorão online",
+        "Kunuz Al Mihrab"
+      ]
+    },
+    "mushaf-page-a-day": {
+      "title": "Memorize uma página do Mushaf por dia",
+      "description": "Organize a memorização página por página, com repetição, recitação e revisão programada.",
+      "lead": "Uma página diária pode ser uma meta clara. Divida-a em trechos, conecte os versículos e revise o que aprendeu.",
+      "blocks": [
+        {
+          "h": "Defina a página do dia",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Divida em trechos",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Recite e revise",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Orientação",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        }
+      ],
+      "cta": "Começar a praticar",
+      "keywords": [
+        "memorize uma página do mushaf por dia",
+        "organize a memorização página por página, com repetição, recitação e revisão programada",
+        "Alcorão online",
+        "Kunuz Al Mihrab"
+      ]
+    },
+    "ai-recitation": {
+      "title": "Reconhecimento de recitação do Alcorão com IA",
+      "description": "Compare sua recitação com o texto usando reconhecimento de voz e reveja os pontos identificados.",
+      "lead": "O reconhecimento de voz ajuda a acompanhar as palavras recitadas. Use o resultado como apoio à prática, não como avaliação completa do tajwid.",
+      "blocks": [
+        {
+          "h": "Como funciona",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Escolha o reconhecimento",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Entenda os resultados",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Orientação",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        }
+      ],
+      "cta": "Começar a praticar",
+      "keywords": [
+        "reconhecimento de recitação do alcorão com ia",
+        "compare sua recitação com o texto usando reconhecimento de voz e reveja os pontos identificados",
+        "Alcorão online",
+        "Kunuz Al Mihrab"
+      ],
+      "faq": [
+        [
+          "A recitação por voz avalia o tajwid?",
+          "Não. Ela compara as palavras reconhecidas com o texto, mas não avalia todas as regras de tajwid."
+        ],
+        [
+          "Preciso criar uma conta?",
+          "Não. Abra a página e comece a praticar."
+        ]
+      ]
+    },
+    "review-and-plan": {
+      "title": "Plano de hifz e revisão do Alcorão: metas e progresso",
+      "description": "Defina uma meta de memorização, revise cada versículo no momento certo e acompanhe seus resultados.",
+      "lead": "A revisão mantém a memorização. A página organiza o que aprender e revisar diariamente e mostra os pontos que precisam de atenção.",
+      "blocks": [
+        {
+          "h": "Defina sua meta",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Revisões no momento certo",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Acompanhe seu progresso",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Para você e sua família",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        },
+        {
+          "h": "Orientação",
+          "p": [
+            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          ]
+        }
+      ],
+      "cta": "Começar a praticar",
+      "keywords": [
+        "plano de hifz e revisão do alcorão: metas e progresso",
+        "defina uma meta de memorização, revise cada versículo no momento certo e acompanhe seus resultados",
+        "Alcorão online",
+        "Kunuz Al Mihrab"
+      ]
+    }
+  },
+  "guides": {
+    "read-quran-online": {
+      "title": "Leia o Alcorão online com o Mushaf de Medina, tafsir e recitação",
+      "description": "Leia por página ou versículo com tafsir, traduções, cores de tajwid e recitação.",
+      "lead": "A seção do Alcorão reúne leitura, escuta e compreensão, com o Mushaf, significados, traduções e recitadores.",
+      "blocks": [
+        {
+          "h": "Duas formas de leitura",
+          "p": [
+            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          ]
+        },
+        {
+          "h": "Recursos em cada versículo",
+          "p": [
+            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          ]
+        },
+        {
+          "h": "Escutar a recitação",
+          "p": [
+            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          ]
+        },
+        {
+          "h": "Conforto de leitura",
+          "p": [
+            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          ]
+        }
+      ],
+      "cta": "Abrir o recurso",
+      "keywords": [
+        "leia o alcorão online com o mushaf de medina, tafsir e recitação",
+        "leia por página ou versículo com tafsir, traduções, cores de tajwid e recitação",
+        "Alcorão online",
+        "Kunuz Al Mihrab"
+      ]
+    },
+    "khatma-planner": {
+      "title": "Conclua a leitura do Alcorão com um plano diário",
+      "description": "Escolha em quantos dias deseja concluir o Alcorão e distribua as 604 páginas igualmente.",
+      "lead": "O planejador de khatma divide a leitura do Mushaf pelo período escolhido e acompanha o que você já leu.",
+      "blocks": [
+        {
+          "h": "Como começar",
+          "p": [
+            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          ]
+        },
+        {
+          "h": "Acompanhe seu progresso",
+          "p": [
+            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          ]
+        }
+      ],
+      "cta": "Abrir o recurso",
+      "keywords": [
+        "conclua a leitura do alcorão com um plano diário",
+        "escolha em quantos dias deseja concluir o alcorão e distribua as 604 páginas igualmente",
+        "Alcorão online",
+        "Kunuz Al Mihrab"
+      ]
+    },
+    "ayah-video-maker": {
+      "title": "Crie vídeos e imagens de versículos com recitação",
+      "description": "Crie vídeos com seu recitador favorito ou imagens de versículos prontas para compartilhar.",
+      "lead": "Compartilhe um versículo como imagem ou crie um vídeo com recitação e destaque da palavra pronunciada.",
+      "blocks": [
+        {
+          "h": "Imagem em um toque",
+          "p": [
+            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          ]
+        },
+        {
+          "h": "Vídeo com recitação",
+          "p": [
+            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          ]
+        }
+      ],
+      "cta": "Abrir o recurso",
+      "keywords": [
+        "crie vídeos e imagens de versículos com recitação",
+        "crie vídeos com seu recitador favorito ou imagens de versículos prontas para compartilhar",
+        "Alcorão online",
+        "Kunuz Al Mihrab"
+      ]
+    },
+    "quran-radio": {
+      "title": "Rádio do Alcorão online: recitação contínua",
+      "description": "Ouça estações de recitadores ou uma seleção variada de suratas em reprodução contínua.",
+      "lead": "A rádio mantém a recitação tocando em casa ou no trabalho, sem precisar escolher cada faixa.",
+      "blocks": [
+        {
+          "h": "Como funciona",
+          "p": [
+            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          ]
+        }
+      ],
+      "cta": "Abrir o recurso",
+      "keywords": [
+        "rádio do alcorão online: recitação contínua",
+        "ouça estações de recitadores ou uma seleção variada de suratas em reprodução contínua",
+        "Alcorão online",
+        "Kunuz Al Mihrab"
+      ]
+    },
+    "adhkar-counter": {
+      "title": "Contador de adhkar e tasbih digital",
+      "description": "Conte seus adhkar diários com referências e use um tasbih digital que salva sua contagem no dispositivo.",
+      "lead": "A página de adhkar ajuda a acompanhar as repetições e manter sua contagem organizada.",
+      "blocks": [
+        {
+          "h": "O que está incluído",
+          "p": [
+            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          ]
+        }
+      ],
+      "cta": "Abrir o recurso",
+      "keywords": [
+        "contador de adhkar e tasbih digital",
+        "conte seus adhkar diários com referências e use um tasbih digital que salva sua contagem no dispositivo",
+        "Alcorão online",
+        "Kunuz Al Mihrab"
+      ]
+    },
+    "quran-search": {
+      "title": "Pesquise palavras e frases no Alcorão, com ou sem sinais vocálicos",
+      "description": "Encontre palavras ou frases no texto do Alcorão e nas traduções dos significados.",
+      "lead": "Lembra de algumas palavras de um versículo, mas não sabe onde está? Digite-as na pesquisa ou use a identificação por voz na página de memorização.",
+      "blocks": [
+        {
+          "h": "Formas de pesquisar",
+          "p": [
+            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          ]
+        },
+        {
+          "h": "Pesquisa por voz",
+          "p": [
+            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          ]
+        }
+      ],
+      "cta": "Abrir o recurso",
+      "keywords": [
+        "pesquise palavras e frases no alcorão, com ou sem sinais vocálicos",
+        "encontre palavras ou frases no texto do alcorão e nas traduções dos significados",
+        "Alcorão online",
+        "Kunuz Al Mihrab"
+      ]
+    }
+  }
+}
