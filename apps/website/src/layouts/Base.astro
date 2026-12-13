@@ -38,7 +38,7 @@ const desc = description ?? t(locale, "brand.description");
 const canonical = localizedUrl(SITE_URL, locale, path);
 const alts = alternates(SITE_URL, localesFor(path), path, "ar");
 const messages = messagesFor(locale);
-const playerLabels = Object.fromEntries(Object.entries(messages).filter(([k]) => k.startsWith("player.") || k.startsWith("quran.surah") || ["audio.wordByWord", "nav.reciters"].includes(k)));
+const playerLabels = Object.fromEntries(Object.entries(messages).filter(([k]) => k.startsWith("player.") || k.startsWith("quran.surah") || ["audio.wordByWord", "audio.followAlong", "audio.otherRecitations"].includes(k)));
 const robots = noindex || ENVIRONMENT !== "production" ? "noindex, nofollow" : "index, follow";
 const ogImage = `${SITE_URL.replace(/\/$/, "")}/brand/og-${locale === "ar" ? "ar" : "en"}.png`;
 const pageJsonLd = webPageJsonLd({ url: canonical, name: fullTitle, description: desc, inLanguage: locale, site: `${SITE_URL.replace(/\/$/, "")}/${locale}` });

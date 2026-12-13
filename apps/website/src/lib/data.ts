@@ -5,7 +5,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { loadRecitersDataset } from "@mihrab/audio/node";
-import { ReciterSchema, type Reciter } from "@mihrab/audio/dataset";
+import type { Reciter } from "@mihrab/audio/dataset";
 import { buildDivisionIndex, verifyQuranDataset, type Ayah, type Surah } from "@mihrab/quran";
 import { loadQuranDataset } from "@mihrab/quran/node";
 
@@ -71,24 +71,7 @@ export const bismillah = ayahByKey.get("1:1")?.textUthmani ?? "";
 export const openingWords = (key: string, words = 4) =>
   (ayahByKey.get(key)?.textUthmani ?? "").trim().split(/\s+/).slice(0, words).join(" ");
 
-/**
- * Recitations the site hosts itself (data/reciters/local.json, files in public/audio/), each
- * published with the reciter's permission as recorded by the owner in data/licence-register.json.
- */
-function loadLocalReciters(): Reciter[] {
-  const file = join(DATA, "reciters", "local.json");
-  if (!existsSync(file)) return [];
-  const list = ReciterSchema.array().parse(JSON.parse(readFileSync(file, "utf8")));
-  const taken = new Set(reciterData.reciters.map((r) => r.id));
-  // 900000 and up belong to the Quran Foundation recitations (lib/qf-reciters.ts).
-  const clash = list.find(
-    (r) => taken.has(r.id) || r.id >= 900_000 || r.recitations.some((m) => m.id >= 900_000),
-  );
-  if (clash) throw new Error(`Local reciter id ${clash.id} is already used; refusing to build.`);
-  return list;
-}
-
-export const reciters: Reciter[] = [...reciterData.reciters, ...loadLocalReciters()].sort((a, b) =>
+export const reciters: Reciter[] = [...reciterData.reciters].sort((a, b) =>
   a.nameAr.localeCompare(b.nameAr, "ar"),
 );
 export const riwayat = reciterData.riwayat;

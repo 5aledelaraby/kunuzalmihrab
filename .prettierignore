@@ -7,4 +7,3 @@ pnpm-lock.yaml
 **/*.astro
 **/test-results/
 **/playwright-report/
-apps/website/public/audio/

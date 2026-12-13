@@ -14,7 +14,6 @@
 import { postDailyAyah } from "./daily-post";
 import { handleQf, handleQfAudio, isQfAudioRoute, isQfRoute, type QfEnv } from "./qf-proxy";
 import { handleAudioRoute, isAudioRoute } from "./audio-proxy";
-import { handleHostedAudio, isHostedAudio } from "./hosted-audio";
 import api, { type Env } from "./index";
 import { handleNotify } from "./notify";
 import { handleRecite, type ReciteEnv } from "./recite";
@@ -94,8 +93,6 @@ export default {
       return url.pathname.startsWith("/offline-audio/")
         ? handleQfAudio(request, env, ctx)
         : edgeCached(request, ctx, () => handleQfAudio(request, env, ctx));
-    if ((request.method === "GET" || request.method === "HEAD") && isHostedAudio(url.pathname))
-      return handleHostedAudio(request, env);
     if (request.method === "GET" && isAudioRoute(url.pathname))
       return url.pathname.startsWith("/offline-audio/")
         ? handleAudioRoute(request, env)
