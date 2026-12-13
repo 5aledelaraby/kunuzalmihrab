@@ -11,7 +11,7 @@ import AyahList from "../../components/AyahList.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { ayahs } from "../../lib/data";
-import { assertLocale, localePaths, policy } from "../../lib/site";
+import { SITE_URL, assertLocale, localePaths, policy } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -23,9 +23,34 @@ const title = ar ? "«ربّنا» في القرآن الكريم" : "“Our Lor
 const intro = ar
   ? `كل المواضع التي نادى فيها المتكلمون ربهم بقولهم «رَبَّنَا» — ${list.length.toLocaleString("ar-EG")} ${ayahWord(list.length)}، منها أدعية الأنبياء والمؤمنين، ومنها ما حكاه القرآن عن غيرهم.`
   : `Every place where people call on their Lord with “Rabbana” (our Lord) — ${list.length} ayahs: supplications of prophets and believers, and calls the Quran reports from others.`;
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = policy.quranText ? [{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description: intro,
+  inLanguage: locale,
+  url: `${siteRoot}/${locale}/duas`,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: list.length,
+    itemListElement: list.map((ayah, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: ayah.key,
+    })),
+  },
+}, {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+    { "@type": "ListItem", position: 2, name: title, item: `${siteRoot}/${locale}/duas` },
+  ],
+}] : [];
 ---
 
-<Base locale={locale} title={title} description={intro} path="/duas" noindex={!policy.quranText}>
+<Base locale={locale} title={title} description={intro} path="/duas" noindex={!policy.quranText} jsonLd={jsonLd}>
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/duas` }]} />
     <header class="surah-head">
