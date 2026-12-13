@@ -63,6 +63,11 @@ const jsonLd = [
     <h1>{a.title}</h1>
     <p class="lead">{a.lead}</p>
     <p><a class="btn btn-primary" href={open}>{a.cta}</a></p>
+    <nav class="article-related" aria-label={L("موارد قرآنية مرتبطة", "Related Quran resources")}>
+      <a href={`/${locale}/quran`}>{L("فهرس سور القرآن الكريم", "Quran surah index")}</a>
+      {(["ar", "en"] as string[]).includes(locale) && <a href={`/${locale}/topics`}>{L("موضوعات القرآن وآياتها", "Quran topics and ayahs")}</a>}
+      <a href={`/${locale}/hifz`}>{L("الحفظ والتسميع", "Memorization and recitation")}</a>
+    </nav>
     {
       a.blocks.map((b) => (
         <section>
@@ -111,6 +116,16 @@ const jsonLd = [
 </Base>
 
 <style>
+  .article-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block: var(--space-3) var(--space-5);
+  }
+  .article-related a {
+    color: var(--color-link);
+    text-underline-offset: 0.18em;
+  }
   .hz-article {
     max-inline-size: 46rem;
   }
