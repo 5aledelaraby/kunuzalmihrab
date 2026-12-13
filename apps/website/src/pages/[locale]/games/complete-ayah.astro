@@ -7,11 +7,33 @@
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Base from "../../../layouts/Base.astro";
 import { surahs } from "../../../lib/data";
-import { assertLocale, localePaths, policy } from "../../../lib/site";
+import { assertLocale, localePaths, policy, SITE_URL } from "../../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
+const site = SITE_URL.replace(/\\/$/, "");
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": T.title,
+    "description": T.intro,
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web browser",
+    "inLanguage": locale,
+    "url": `${site}/${locale}/games/complete-ayah`,
+    "isAccessibleForFree": true,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": ar ? "ألعاب قرآنية" : "Quran games", "item": `${site}/${locale}/games` },
+      { "@type": "ListItem", "position": 2, "name": T.title, "item": `${site}/${locale}/games/complete-ayah` },
+    ],
+  },
+];
 const T = ar
   ? {
       title: "أكمل الآية",
@@ -43,7 +65,7 @@ const T = ar
     };
 ---
 
-<Base locale={locale} title={T.title} description={T.intro} path="/games/complete-ayah">
+<Base locale={locale} title={T.title} description={T.intro} path="/games/complete-ayah" jsonLd={jsonLd}>
   <div class="reading game" data-game data-labels={JSON.stringify(T)} data-names={JSON.stringify(surahs.map((s) => (ar ? s.nameArabic : s.nameSimple)))}>
     <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/games/complete-ayah` }]} />
     <h1>{T.title}</h1>
