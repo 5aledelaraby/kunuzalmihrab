@@ -20,45 +20,63 @@
       "lead": "A área de memorização reúne ferramentas para aprender por repetição, testar a memória, revisar no momento certo e acompanhar metas e resultados.",
       "blocks": [
         {
-          "h": "Memorização por escuta e repetição",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "1. Memorizar: ouvir e repetir",
+          "ul": [
+            "Escolha versículos de uma surata ou uma página inteira do Mushaf e selecione um recitador.",
+            "Repita cada versículo até 20 vezes e o trecho completo quantas vezes desejar, inclusive em repetição contínua.",
+            "Use a repetição encadeada: primeiro o versículo 1, depois os versículos 1–2, em seguida 1–3, até unir todo o trecho.",
+            "Configure uma pausa após cada versículo para repetir depois do recitador; ajuste a velocidade e deixe o texto visível, com dicas ou oculto."
           ]
         },
         {
-          "h": "Cinco maneiras de testar sua recitação",
+          "h": "2. Recitar: cinco maneiras de testar sua memorização",
+          "ul": [
+            "Recitação ao vivo: recite o trecho de memória; as palavras são marcadas durante a leitura — verde para corretas, vermelho para incorretas e laranja para omitidas.",
+            "Toque para revelar: oculte todo o texto ou parte dele, toque nas palavras esquecidas e depois avalie cada versículo.",
+            "Versículo por versículo com sua voz: veja cada palavra correta ou omitida, consulte as regras de tajwid do versículo e ouça a pronúncia do recitador palavra por palavra.",
+            "Escrita: digite o versículo de memória e confira o resultado.",
+            "Exercícios: complete o versículo, escolha o próximo, encontre a palavra ausente, organize as palavras e identifique a surata; as alternativas incorretas podem vir de versículos semelhantes."
+          ],
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "A opção de começar de um ponto aleatório seleciona três versículos que você já conhece para continuar a recitação a partir deles, como em uma avaliação com um professor."
           ]
         },
         {
-          "h": "Revisão espaçada de cada versículo",
+          "h": "3. Revisar: cada versículo no momento certo",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "Cada versículo recitado recebe uma data de revisão. Quanto melhor você o memoriza, maior fica o intervalo; quando erra, ele volta para o dia seguinte. A aba Revisão reúne o que precisa ser estudado hoje e os versículos em que você tem mais dificuldade."
           ]
         },
         {
-          "h": "Progresso, erros e conquistas",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "4. Progresso: erros, sessões e conquistas",
+          "ul": [
+            "Indicadores principais: versículos memorizados, precisão, número e duração das sessões e sua melhor sequência de dias.",
+            "Mapa de memorização: cada surata é preenchida de acordo com seu domínio, além do registro dos dias ativos nas últimas 18 semanas.",
+            "Seus erros: os versículos e as palavras que você mais erra, com um trecho da sua voz em cada ocorrência.",
+            "Histórico das sessões e gravações, incluindo recitações realizadas fora do site, como em uma aula ou na mesquita.",
+            "Conquistas para incentivar sua continuidade."
           ]
         },
         {
-          "h": "Seu plano e sua meta diária",
+          "h": "5. Meu plano: uma meta e uma porção diária",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "Escolha um juz ou uma surata, defina a quantidade diária em versículos ou páginas, selecione a ordem — do início ou do final, como as crianças costumam aprender o Juz Amma — e, se desejar, estabeleça uma data de conclusão. Sua porção diária será exibida; adicione um lembrete ao calendário e imprima um relatório do progresso."
           ]
         },
         {
-          "h": "Ferramentas adicionais",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "Outros recursos",
+          "ul": [
+            "Versículos semelhantes: um botão aparece ao lado dos versículos que têm correspondentes; as diferenças entre os textos são destacadas por cores.",
+            "Identificação de versículos por voz: recite um trecho e a página procura sua localização no Alcorão.",
+            "Visualização do Mushaf de Medina: veja a escrita e a disposição original das linhas ou escolha o texto simples.",
+            "Perfis para várias pessoas no mesmo dispositivo, cada uma com seu próprio progresso.",
+            "O progresso fica salvo no dispositivo; você pode exportar um arquivo de backup para transferi-lo para outro aparelho.",
+            "Compartilhe seus resultados e suas gravações."
           ]
         },
         {
-          "h": "Pratique com orientação",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "A página de memorização é uma ferramenta de apoio à prática individual e não substitui um professor para avaliar o tajwid."
           ]
         }
       ],
@@ -71,16 +89,16 @@
       ],
       "faq": [
         [
-          "A página é gratuita?",
-          "Sim, os recursos descritos estão disponíveis gratuitamente e sem necessidade de conta."
+          "A página de memorização é gratuita?",
+          "Sim. Os recursos descritos são gratuitos e não exigem cadastro."
         ],
         [
           "Funciona no celular?",
-          "Sim, no navegador do celular e do computador. O microfone exige permissão."
+          "Sim, funciona no navegador do celular e do computador. A recitação em voz alta exige permissão para usar o microfone."
         ],
         [
           "A ferramenta avalia o tajwid?",
-          "Não. A comparação de voz não substitui a avaliação de um professor de tajwid."
+          "Não. A recitação em voz alta compara as palavras reconhecidas com os versículos, mas não avalia as regras de tajwid."
         ]
       ]
     },
@@ -91,44 +109,55 @@
       "blocks": [
         {
           "h": "Como começar",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "ol": [
+            "Abra a página de memorização e escolha uma surata e os versículos desejados, ou uma página do Mushaf.",
+            "Entre em Recitar, selecione Recitação ao vivo e toque em Começar a recitar.",
+            "Toque no microfone, conceda a permissão e recite com clareza.",
+            "Ao terminar, toque em Finalizar para consultar o resultado."
           ]
         },
         {
           "h": "O significado das cores",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "ul": [
+            "Verde: palavra recitada corretamente.",
+            "Vermelho: palavra reconhecida de forma diferente; toque nela depois para conferir o que foi ouvido.",
+            "Laranja: palavra que foi omitida.",
+            "Roxo: palavra revelada pela opção de dica porque você não conseguiu lembrá-la."
           ]
         },
         {
-          "h": "Opções de prática",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "Opções para adaptar a prática",
+          "ul": [
+            "Escolha o que ficará oculto: todas as palavras, uma porcentagem aleatória, tudo menos a primeira letra ou nada, para ler junto.",
+            "Ative a opção de parar no primeiro erro até corrigi-lo.",
+            "Use a dica para revelar a próxima palavra e a pausa sempre que precisar.",
+            "Escolha o reconhecimento de voz por IA, mais preciso, ou o reconhecimento do navegador, mais rápido.",
+            "Use a aparência do Mushaf de Medina ou texto simples; se preferir, oculte os números dos versículos."
           ]
         },
         {
           "h": "Depois da recitação",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "Você verá os versículos e as palavras corretas, cada erro acompanhado de um trecho da sua voz e da gravação da sessão inteira. Pratique novamente os versículos em que errou e compartilhe o resultado e a gravação. Seus erros ficam registrados em Progresso para ajudar a identificar as palavras mais difíceis."
           ]
         },
         {
-          "h": "Pratique versículo por versículo",
+          "h": "Prática versículo por versículo, com tajwid",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "Para estudar com mais calma, escolha Minha voz. Recite um versículo de cada vez, confira as palavras corretas e omitidas, compare sua gravação com a do recitador e abra as regras de tajwid daquele versículo. Toque em qualquer palavra para ouvi-la na voz do recitador."
           ]
         },
         {
-          "h": "Como obter melhores resultados",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "Como conseguir melhores resultados",
+          "ul": [
+            "Recite em um local silencioso e mantenha-se próximo ao microfone.",
+            "Fale com clareza; fazer pausas entre os versículos não é um problema.",
+            "Desative outros sons do dispositivo durante a prática."
           ]
         },
         {
-          "h": "Orientação",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "A ferramenta compara as palavras reconhecidas com o texto, mas não substitui um professor na avaliação do tajwid."
           ]
         }
       ],
@@ -141,12 +170,16 @@
       ],
       "faq": [
         [
-          "A recitação por voz avalia o tajwid?",
-          "Não. Ela compara as palavras reconhecidas com o texto, mas não avalia todas as regras de tajwid."
+          "A recitação em voz alta avalia o tajwid?",
+          "Não. Ela compara as palavras reconhecidas com o texto, mas não avalia prolongamentos, ghunna ou pontos de articulação."
         ],
         [
           "Preciso criar uma conta?",
           "Não. Abra a página e comece a praticar."
+        ],
+        [
+          "Funciona no iPhone e no Android?",
+          "Sim, pelo navegador, depois de conceder permissão para o microfone."
         ]
       ]
     },
@@ -156,39 +189,50 @@
       "lead": "O modo de revelar ao tocar permite testar a memória sem microfone: tente recitar, revele o que esqueceu e avalie cada versículo.",
       "blocks": [
         {
-          "h": "O que pode ser ocultado",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "O que pode ficar oculto",
+          "ul": [
+            "Todas as palavras: o teste completo de memorização.",
+            "Palavras aleatórias: oculte 10%, 20%, 30%, 50% ou 70% do texto; a seleção muda quando você toca em Ocultar novamente.",
+            "Tudo, exceto a primeira letra: uma pequena pista para ajudar a lembrar.",
+            "Nada: mantenha o texto visível para leitura e revisão."
           ]
         },
         {
-          "h": "Como revelar palavras",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "Como revelar as palavras",
+          "ul": [
+            "As palavras podem ficar em branco ou aparecer como uma sombra suave, que mostra seu formato sem revelar as letras.",
+            "Um toque revela uma palavra; dois toques rápidos revelam o versículo inteiro. Você também pode configurar um toque para revelar o versículo completo.",
+            "Toque no número do versículo para mostrar todo o seu texto.",
+            "Oculte os números dos versículos ou mantenha visível a primeira palavra de cada um."
           ]
         },
         {
           "h": "Avalie cada versículo",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "Depois de revelar um versículo, indique o quanto você conseguiu lembrá-lo. Sua avaliação determina quando ele voltará para revisão:"
+          ],
+          "ul": [
+            "Esqueci: revisar amanhã.",
+            "Difícil: revisar em um intervalo menor que o habitual.",
+            "Bom: avançar um nível no intervalo.",
+            "Fácil: avançar dois níveis no intervalo."
           ]
         },
         {
-          "h": "Prática gradual",
+          "h": "Avance gradualmente",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "Comece ocultando poucas palavras com a sombra suave. Depois aumente a quantidade de palavras ocultas até esconder o versículo inteiro. Quando estiver confiante, experimente a recitação ao vivo em voz alta."
           ]
         },
         {
-          "h": "A aparência do Mushaf de Medina",
+          "h": "Com a aparência do Mushaf de Medina",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "O trecho aparece com a escrita, as linhas e as páginas do Mushaf de Medina. Assim, você memoriza cada versículo considerando sua posição visual no Mushaf. Também é possível escolher a exibição em texto simples."
           ]
         },
         {
-          "h": "Orientação",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "A página de memorização ajuda na prática individual, mas não substitui um professor para avaliar o tajwid."
           ]
         }
       ],
@@ -207,32 +251,42 @@
       "blocks": [
         {
           "h": "Etapas",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "ol": [
+            "Escolha os versículos de uma surata ou uma página do Mushaf e selecione um recitador.",
+            "Escolha o modo de repetição: versículo por versículo ou em sequência encadeada.",
+            "Defina quantas vezes cada versículo e o trecho completo serão repetidos.",
+            "Configure uma pausa depois de cada versículo para que você possa repeti-lo; a pausa pode ter a duração do próprio versículo ou o dobro.",
+            "Toque em reproduzir e repita depois do recitador.",
+            "Quando estiver pronto, toque em Recitar este trecho agora."
           ]
         },
         {
           "h": "Repetição encadeada",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "O sistema reproduz primeiro o versículo 1, depois os versículos 1 e 2 juntos, em seguida os três primeiros e assim por diante. Dessa forma, você aprende a conectar o trecho inteiro em vez de memorizar versículos isolados."
           ]
         },
         {
-          "h": "Texto durante a memorização",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "O texto durante a memorização",
+          "ul": [
+            "Visível: leia acompanhando o recitador.",
+            "Somente a primeira palavra: use-a como pista para lembrar o restante.",
+            "Oculto: pratique confiando na memória.",
+            "Nos recitadores com marcação por palavra, a palavra pronunciada fica destacada durante a recitação."
           ]
         },
         {
-          "h": "Recursos úteis",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "Pequenas facilidades",
+          "ul": [
+            "Ajuste a velocidade para um ritmo um pouco mais lento ou mais rápido.",
+            "Toque em qualquer versículo para começar a reprodução a partir dele.",
+            "No computador, use a barra de espaço para reproduzir ou pausar e as setas para avançar ou voltar entre versículos.",
+            "A tela permanece ativa enquanto você escuta."
           ]
         },
         {
-          "h": "Orientação",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "A ferramenta apoia sua prática individual e não substitui um professor para avaliar o tajwid."
           ]
         }
       ],
@@ -251,26 +305,37 @@
       "blocks": [
         {
           "h": "Encontrar versículos semelhantes",
+          "ol": [
+            "Escolha seu trecho na área Memorizar.",
+            "Ao lado de um versículo que tenha outro semelhante, aparece o botão de versículos parecidos.",
+            "Toque no botão para ver os versículos relacionados, com as palavras diferentes destacadas por cores e um link para cada ocorrência."
+          ],
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "A semelhança é calculada a partir do próprio texto: pode incluir versículos que compartilham sequências de três palavras ou mais, ou versículos curtos quase idênticos. O recurso é um auxílio à memorização, não uma classificação acadêmica."
           ]
         },
         {
-          "h": "Exercícios de comparação",
+          "h": "Exercícios com versículos semelhantes",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "Na área Recitar, escolha Exercícios. As perguntas são relacionadas ao trecho selecionado e as alternativas incorretas podem vir de versículos parecidos, ajudando você a praticar justamente os pontos em que costuma se confundir:"
+          ],
+          "ul": [
+            "Complete o versículo.",
+            "Escolha qual versículo vem em seguida.",
+            "Encontre a palavra que está faltando.",
+            "Coloque as palavras na ordem correta.",
+            "Identifique a surata de um versículo que tem um correspondente em outro lugar."
           ]
         },
         {
-          "h": "Após cada resposta",
+          "h": "Depois de cada resposta",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "A resposta correta fica verde e o versículo completo aparece junto com sua localização. No final, você vê o resultado e os erros e pode repetir os versículos que errou. Os exercícios são apenas uma prática e não alteram as datas de revisão."
           ]
         },
         {
-          "h": "Orientação",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "A página de memorização é uma ferramenta de apoio e não substitui um professor para avaliar o tajwid."
           ]
         }
       ],
@@ -288,27 +353,32 @@
       "lead": "A constância é essencial para manter a memorização. Esta rotina sugerida combina revisão, aprendizagem e recitação.",
       "blocks": [
         {
-          "h": "Antes de começar",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "Uma vez, antes de começar",
+          "ol": [
+            "Abra Meu plano e defina uma meta: um juz ou uma surata, com uma pequena quantidade diária.",
+            "Adicione um lembrete diário ao calendário do seu telefone."
           ]
         },
         {
           "h": "Todos os dias",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "ol": [
+            "Revisão primeiro — 5 minutos: abra Revisão e toque em Começar a revisão de hoje.",
+            "Novo trecho — 10 minutos: em Meu plano, toque em Começar a porção de hoje. Ouça, repita e experimente a repetição encadeada.",
+            "Recitação — 5 minutos: toque em Recitar e leia de memória em voz alta. Se não puder falar, use Toque para revelar.",
+            "Se tiver errado algum versículo, use a opção Praticar os versículos que errei no resultado."
           ]
         },
         {
-          "h": "Ajuste ao seu ritmo",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "Uma vez por semana",
+          "ul": [
+            "Experimente começar a recitação de um ponto aleatório.",
+            "Abra Progresso e pratique os versículos em que tem mais dificuldade.",
+            "Faça exercícios com versículos semelhantes."
           ]
         },
         {
-          "h": "Orientação",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "Ajuste a duração e a quantidade ao seu ritmo. A regularidade diária é mais importante do que sessões longas e ocasionais."
           ]
         }
       ],
@@ -326,33 +396,39 @@
       "lead": "Um plano leve e constante ajuda a criança a construir confiança. Escolha pequenas porções, ouça a recitação e pratique junto.",
       "blocks": [
         {
-          "h": "Comece com pequenas suratas",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "Crie o perfil da criança",
+          "ol": [
+            "Toque em Adicionar outra pessoa e informe o nome da criança.",
+            "Em Meu plano, escolha o 30º juz, defina uma pequena porção diária e selecione a ordem do final para o início, como é tradicional no aprendizado do Juz Amma."
           ]
         },
         {
-          "h": "Ouvir e repetir",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "Memorizar",
+          "ul": [
+            "Escolha um recitador de que a criança goste e repita cada versículo várias vezes.",
+            "Deixe uma pausa depois de cada versículo para a criança repetir.",
+            "Comece com o texto visível, depois mostre apenas a primeira palavra e, por fim, oculte o texto."
           ]
         },
         {
-          "h": "Transforme a revisão em hábito",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "Recitar",
+          "ul": [
+            "O modo Toque para revelar torna a prática interativa: a criança toca na palavra esquecida para vê-la.",
+            "A recitação ao vivo também pode ser usada; as palavras reconhecidas corretamente ficam verdes durante a leitura.",
+            "As conquistas e o mapa de memorização ajudam a criança a manter a motivação."
           ]
         },
         {
-          "h": "Acompanhe o progresso",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "Orientações para os pais",
+          "ul": [
+            "Um período curto todos os dias costuma ser melhor do que sessões longas e irregulares.",
+            "Priorize o domínio do trecho antes de aumentar a quantidade.",
+            "A ferramenta compara palavras, mas não avalia o tajwid; acompanhe a criança e consulte um professor quando necessário."
           ]
         },
         {
-          "h": "Orientação",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "A ferramenta é um apoio à prática em casa e não substitui o acompanhamento de um professor de Alcorão."
           ]
         }
       ],
@@ -370,27 +446,29 @@
       "lead": "Uma página diária pode ser uma meta clara. Divida-a em trechos, conecte os versículos e revise o que aprendeu.",
       "blocks": [
         {
-          "h": "Defina a página do dia",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "Escolha a página",
+          "ol": [
+            "Na área Memorizar, selecione Uma página do Mushaf e informe o número da página.",
+            "Escolha a aparência do texto do Mushaf de Medina.",
+            "Ouça e repita os versículos e depois passe para a área Recitar."
           ]
         },
         {
-          "h": "Divida em trechos",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "Recite a página",
+          "ul": [
+            "A recitação ao vivo e o modo Toque para revelar exibem a página com suas linhas e indicam a separação entre páginas.",
+            "Oculte os números dos versículos para tornar o teste de memorização mais desafiador."
           ]
         },
         {
-          "h": "Recite e revise",
+          "h": "Um plano organizado por páginas",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "Em Meu plano, defina sua meta diária em páginas. A porção do dia será apresentada como uma página completa do Mushaf."
           ]
         },
         {
-          "h": "Orientação",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "A página de memorização é um apoio à prática individual e não substitui um professor para avaliar o tajwid."
           ]
         }
       ],
@@ -408,27 +486,30 @@
       "lead": "O reconhecimento de voz ajuda a acompanhar as palavras recitadas. Use o resultado como apoio à prática, não como avaliação completa do tajwid.",
       "blocks": [
         {
-          "h": "Como funciona",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "Dois mecanismos para escolher",
+          "ul": [
+            "Instantâneo: usa o reconhecimento de voz do navegador e mostra as palavras enquanto você recita. É a opção mais rápida.",
+            "IA: oferece reconhecimento mais preciso para a recitação e as prolongações, pode demorar um pouco mais e guarda um trecho da sua voz em cada erro.",
+            "Se o navegador não oferecer o mecanismo instantâneo, a opção de IA será utilizada."
           ]
         },
         {
-          "h": "Escolha o reconhecimento",
+          "h": "Como as palavras são comparadas",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "As palavras reconhecidas são comparadas com o texto do versículo sem considerar os sinais vocálicos. Algumas letras de som semelhante podem ser tratadas como equivalentes para evitar que diferenças de reconhecimento sejam marcadas indevidamente como erros. O sistema também acompanha sua posição no trecho durante a recitação."
           ]
         },
         {
-          "h": "Entenda os resultados",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "h": "O que a ferramenta não faz",
+          "ul": [
+            "Não avalia as regras de tajwid, como prolongamentos, ghunna ou pontos de articulação.",
+            "O reconhecimento pode falhar em ambientes ruidosos ou quando a recitação é muito rápida.",
+            "Uma palavra incorreta com som muito parecido com a correta pode não ser identificada."
           ]
         },
         {
-          "h": "Orientação",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "Use o reconhecimento como auxílio à prática. Ele não substitui um professor qualificado para avaliar o tajwid."
           ]
         }
       ],
@@ -441,12 +522,12 @@
       ],
       "faq": [
         [
-          "A recitação por voz avalia o tajwid?",
-          "Não. Ela compara as palavras reconhecidas com o texto, mas não avalia todas as regras de tajwid."
+          "Qual mecanismo devo escolher?",
+          "Use o reconhecimento instantâneo para uma resposta rápida durante a prática diária; escolha a IA quando preferir maior precisão e trechos de áudio associados aos erros."
         ],
         [
-          "Preciso criar uma conta?",
-          "Não. Abra a página e comece a praticar."
+          "Funciona sem internet?",
+          "Não. Os dois mecanismos precisam de conexão com a internet."
         ]
       ]
     },
@@ -457,32 +538,44 @@
       "blocks": [
         {
           "h": "Defina sua meta",
+          "ol": [
+            "Abra Meu plano e selecione Nova meta.",
+            "Escolha um juz ou uma surata.",
+            "Defina a quantidade diária em versículos ou páginas.",
+            "Escolha a ordem: do início ou do final, como no aprendizado do Juz Amma.",
+            "Se desejar, defina uma data de conclusão e toque em Adicionar meta."
+          ],
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "A porção de hoje aparecerá com opções para memorizar e recitar. Você também pode adicionar um lembrete diário ao calendário do telefone."
           ]
         },
         {
           "h": "Revisões no momento certo",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "Cada versículo recitado recebe uma data de revisão. À medida que você o domina, o intervalo aumenta: um dia, dois, quatro, uma semana e, gradualmente, até quatro meses. Um erro faz o versículo voltar no dia seguinte. Abra Revisão diariamente e toque em Começar a revisão de hoje."
           ]
         },
         {
           "h": "Acompanhe seu progresso",
-          "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+          "ul": [
+            "Versículos memorizados, precisão da última semana, número e duração das sessões e melhor sequência de dias.",
+            "Precisão registrada sessão após sessão.",
+            "Mapa de todas as suratas, preenchido conforme seu domínio; toque em uma surata para praticá-la.",
+            "Versículos e palavras que você mais erra, com uma opção para praticá-los novamente.",
+            "Histórico das sessões e suas gravações.",
+            "Registre recitações feitas em outros lugares, como aulas ou na mesquita.",
+            "Conquistas que reconhecem sua constância."
           ]
         },
         {
           "h": "Para você e sua família",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "Adicione um perfil para cada pessoa da família no mesmo dispositivo. Cada perfil mantém seu próprio plano e progresso. Os dados ficam salvos no dispositivo; você pode exportá-los em um arquivo para transferir e também imprimir um relatório."
           ]
         },
         {
-          "h": "Orientação",
           "p": [
-            "Use esta ferramenta para praticar passo a passo, de acordo com seu ritmo."
+            "A página de memorização apoia a prática individual, mas não substitui um professor para avaliar o tajwid."
           ]
         }
       ],
@@ -503,26 +596,34 @@
       "blocks": [
         {
           "h": "Duas formas de leitura",
-          "p": [
-            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          "ul": [
+            "Leitura no Mushaf: consulte as páginas do Mushaf de Medina, com a escrita e a disposição original das linhas.",
+            "Versículo por versículo: veja cada versículo separadamente e escolha os recursos complementares que deseja consultar."
           ]
         },
         {
-          "h": "Recursos em cada versículo",
-          "p": [
-            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          "h": "Recursos abaixo de cada versículo",
+          "ul": [
+            "Significados: consulte Al-Muyassar ou outro tafsir disponível.",
+            "Traduções: exiba até cinco traduções abaixo de cada versículo.",
+            "Palavra por palavra: veja o significado de cada palavra e toque nela para ouvi-la.",
+            "Cores de tajwid: cada regra aparece em uma cor própria, acompanhada de uma legenda."
           ]
         },
         {
-          "h": "Escutar a recitação",
-          "p": [
-            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          "h": "Ouvir a recitação",
+          "ul": [
+            "Escolha um recitador e reproduza a surata inteira ou use Ouvir a partir daqui em qualquer versículo.",
+            "O versículo que está sendo recitado fica destacado.",
+            "O reprodutor acompanha você enquanto navega pelo site."
           ]
         },
         {
-          "h": "Conforto de leitura",
-          "p": [
-            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          "h": "Conforto durante a leitura",
+          "ul": [
+            "As páginas do Alcorão usam cores suaves para leitura; você também pode escolher os modos claro e escuro.",
+            "Ajuste o tamanho do texto e escolha a escrita uthmani ou simples.",
+            "Toque em um versículo no Mushaf para começar a ouvi-lo ou compartilhá-lo como imagem."
           ]
         }
       ],
@@ -541,14 +642,19 @@
       "blocks": [
         {
           "h": "Como começar",
-          "p": [
-            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          "ol": [
+            "Abra a página Concluir a leitura do Alcorão.",
+            "Escolha a duração: 3, 7, 10, 15, 20, 30, 60 ou 90 dias.",
+            "As 604 páginas do Mushaf serão distribuídas igualmente e sua porção diária será exibida.",
+            "Abra a porção, faça a leitura e marque-a como concluída."
           ]
         },
         {
-          "h": "Acompanhe seu progresso",
-          "p": [
-            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          "h": "Acompanhe a leitura",
+          "ul": [
+            "Consulte cada dia do plano e veja quais porções já foram concluídas.",
+            "Seu progresso fica salvo no dispositivo.",
+            "Em um plano de 30 dias, a média é de aproximadamente 20 páginas por dia."
           ]
         }
       ],
@@ -566,15 +672,23 @@
       "lead": "Compartilhe um versículo como imagem ou crie um vídeo com recitação e destaque da palavra pronunciada.",
       "blocks": [
         {
-          "h": "Imagem em um toque",
-          "p": [
-            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          "h": "Crie uma imagem com um toque",
+          "ol": [
+            "Abra o Mushaf e toque no versículo desejado.",
+            "Toque em Compartilhar. O versículo será apresentado no design do Kunuz Al Mihrab, dentro de um mihrab iluminado.",
+            "Escolha Compartilhar imagem ou Baixar."
           ]
         },
         {
-          "h": "Vídeo com recitação",
+          "h": "Crie um vídeo com recitação",
+          "ol": [
+            "Abra Vídeos de versículos ou escolha Vídeo com recitação no menu de compartilhamento.",
+            "Selecione a surata, até 20 versículos e o recitador.",
+            "Escolha o formato vertical, quadrado ou horizontal.",
+            "Baixe o vídeo e mantenha a página aberta até que a criação termine."
+          ],
           "p": [
-            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+            "Você pode exibir uma tradução abaixo do versículo, destacar a palavra que está sendo recitada e escolher o fundo e a cor do texto."
           ]
         }
       ],
@@ -593,8 +707,10 @@
       "blocks": [
         {
           "h": "Como funciona",
-          "p": [
-            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          "ul": [
+            "Recitações variadas: diferentes recitadores e suratas são reproduzidos em sequência.",
+            "Estações de recitadores: ouça as suratas de um recitador escolhido, em ordem aleatória.",
+            "A reprodução continua enquanto você navega pelas outras áreas do site."
           ]
         }
       ],
@@ -613,8 +729,11 @@
       "blocks": [
         {
           "h": "O que está incluído",
-          "p": [
-            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          "ul": [
+            "Adhkar diários, cada um acompanhado de sua quantidade e referência.",
+            "Toque para contar as repetições; o item é marcado quando a quantidade definida é alcançada.",
+            "Um tasbih digital para acompanhar suas contagens.",
+            "A contagem diária fica salva no seu dispositivo."
           ]
         }
       ],
@@ -633,14 +752,17 @@
       "blocks": [
         {
           "h": "Formas de pesquisar",
-          "p": [
-            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+          "ul": [
+            "Digite palavras com ou sem sinais vocálicos.",
+            "Use a opção de frase exata para encontrar as palavras na mesma sequência.",
+            "A pesquisa abrange o texto do Alcorão e as traduções de seus significados.",
+            "Veja sugestões de pesquisa e suas buscas recentes."
           ]
         },
         {
-          "h": "Pesquisa por voz",
+          "h": "Pesquisar pela voz",
           "p": [
-            "Escolha as opções disponíveis e siga as etapas na página para usar este recurso."
+            "Na página de memorização, use Identificar versículo pela voz: recite o trecho e a página procura sua localização no Alcorão."
           ]
         }
       ],
