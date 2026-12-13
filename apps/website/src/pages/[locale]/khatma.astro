@@ -7,7 +7,7 @@ import { formatNumber } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { ayahs, surahs } from "../../lib/data";
-import { assertLocale, localePaths } from "../../lib/site";
+import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -44,9 +44,27 @@ const T = {
   local: L("يُحفظ تقدّمك على هذا الجهاز فقط.", "Your progress is kept on this device only."),
 };
 const data = { pageStart, names, locale, digits: ar ? "ar" : "en", t: T };
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: T.title,
+  description: T.intro,
+  applicationCategory: "LifestyleApplication",
+  operatingSystem: "Web browser",
+  inLanguage: locale,
+  url: `${siteRoot}/${locale}/khatma`,
+}, {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+    { "@type": "ListItem", position: 2, name: T.title, item: `${siteRoot}/${locale}/khatma` },
+  ],
+}];
 ---
 
-<Base locale={locale} title={T.title} description={T.intro} path="/khatma">
+<Base locale={locale} title={T.title} description={T.intro} path="/khatma" jsonLd={jsonLd}>
   <div class="container narrow">
     <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/khatma` }]} />
     <h1>{T.title}</h1>
