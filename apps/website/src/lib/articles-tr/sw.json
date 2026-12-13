@@ -1,0 +1,770 @@
+{
+  "ui": {
+    "Memorize the Quran": "Hifadhi Qurani kwa moyo",
+    "Questions": "Maswali yanayoulizwa mara kwa mara",
+    "More articles": "Makala zaidi",
+    "More on memorizing and reciting": "Zaidi kuhusu kuhifadhi na kusoma",
+    "Kunuz Al Mihrab guides: how to use the site": "Miongozo ya Kunuz Al Mihrab: jinsi ya kutumia tovuti",
+    "Simple guides to every part of Kunuz Al Mihrab: reading the Quran, memorizing and reciting, khatma, ayah videos, radio, adhkar and search.": "Miongozo rahisi ya kutumia kila sehemu ya Kunuz Al Mihrab: kusoma Qurani, kuhifadhi na kusoma kwa sauti, khatma, video za aya, redio, adhkari na utafutaji.",
+    "Memorizing and reciting": "Kuhifadhi na kusoma kwa sauti",
+    "The site's sections": "Sehemu za tovuti",
+    "Guides": "Miongozo",
+    "Kunuz Al Mihrab guides": "Miongozo ya Kunuz Al Mihrab",
+    "More guides": "Miongozo zaidi",
+    "Kunuz Al Mihrab": "Kunuz Al Mihrab"
+  },
+  "hifz": {
+    "guide": {
+      "title": "Jinsi ya kuhifadhi Qurani mtandaoni bila malipo: mwongozo wa hifdh",
+      "description": "Hifadhi Qurani bila malipo kwa kusikiliza na kurudia, soma kwa sauti na kagua maneno kwa AI, kisha panga marudio yako.",
+      "lead": "Sehemu ya hifdh ya Kunuz Al Mihrab ina zana za kujifunza mwenyewe: kusikiliza na kurudia, mazoezi ya kusoma, kuficha maneno, marudio kwa wakati unaofaa na kufuatilia maendeleo. Ni bure, bila akaunti, kwenye simu na kompyuta.",
+      "blocks": [
+        {
+          "h": "1. Kuhifadhi: sikiliza na urudie",
+          "ul": [
+            "Chagua aya kutoka sura au ukurasa mzima wa msahafu, kisha chagua msomaji.",
+            "Rudia kila aya hadi mara 20 na kipande kizima mara nyingi unavyotaka.",
+            "Unganisha aya hatua kwa hatua: anza na aya ya 1, kisha 1–2, halafu 1–3 hadi kipande kiwe mfululizo.",
+            "Weka nafasi baada ya kila aya ili ujirudie mwenyewe; unaweza kuonyesha maandishi, kidokezo au kuyaficha."
+          ]
+        },
+        {
+          "h": "2. Kusoma: jaribu kumbukumbu yako",
+          "ul": [
+            "Kusoma moja kwa moja: soma kipande kizima kwa moyo; maneno huonekana wakati unasoma. Sahihi huwekwa kijani, kosa jekundu na neno lililorukwa chungwa.",
+            "Gusa ili kufichua: ficha maandishi yote au sehemu yake, kisha gusa neno unalotaka kuona.",
+            "Sauti, aya kwa aya: tambua maneno sahihi au yaliyorukwa, tazama kanuni za tajwidi na usikilize matamshi ya msomaji.",
+            "Kuandika: andika aya kutoka kumbukumbu kisha ikague.",
+            "Mazoezi: kamilisha aya, chagua aya inayofuata, tafuta neno lililokosekana au panga maneno kwa mpangilio sahihi."
+          ],
+          "p": [
+            "Chaguo la “Anza sehemu ya nasibu” huchagua aya unazozijua na kukuomba uendelee kutoka hapo, kama mtihani wa mwalimu."
+          ]
+        },
+        {
+          "h": "3. Marudio: kila aya kwa wakati unaofaa",
+          "p": [
+            "Kila aya unayosoma hupewa tarehe mpya ya kurudiwa. Kadiri unavyoikumbuka vizuri, muda kati ya marudio huongezeka; ukikosea, irudie kesho. Fungua kichupo cha marudio kuona unachopaswa kufanya leo."
+          ]
+        },
+        {
+          "h": "4. Maendeleo: makosa, vipindi na mafanikio",
+          "ul": [
+            "Takwimu kuu: aya zilizohifadhiwa, usahihi, vipindi vya mazoezi, dakika na mfululizo mrefu zaidi.",
+            "Ramani ya hifdh huonyesha kiwango chako katika kila sura na siku ulizofanya mazoezi katika wiki 18 zilizopita.",
+            "Tazama makosa yanayojirudia na rekodi ya sauti ya kila kosa.",
+            "Vipindi na rekodi huhifadhiwa ili uweze kuzisikiliza tena.",
+            "Mafanikio hukutia moyo kuendelea."
+          ]
+        },
+        {
+          "h": "5. Mpango wangu: lengo na sehemu ya kila siku",
+          "p": [
+            "Chagua juzuu au sura, idadi ya aya au kurasa kwa siku, mpangilio wa kujifunza na tarehe ya kumaliza ikiwa unataka. Tazama kazi ya kila siku, ongeza ukumbusho kwenye kalenda na uchapishe ripoti ya maendeleo."
+          ]
+        },
+        {
+          "h": "Vipengele vingine",
+          "ul": [
+            "Aya zinazofanana: onyesha vifungu vinavyokaribiana na uangazie maneno yanayotofautiana.",
+            "Kutambua aya kwa sauti: soma kwa sauti na tovuti itafute mahali aya ilipo.",
+            "Mwonekano wa Msahafu wa Madina wenye hati na alama zake asilia, au maandishi ya kawaida.",
+            "Wasifu wa watu kadhaa kwenye kifaa kimoja, kila mmoja akiwa na maendeleo yake.",
+            "Maendeleo huhifadhiwa kwenye kifaa; hamisha nakala ya akiba kwenda kifaa kingine.",
+            "Shiriki matokeo na rekodi ya sauti."
+          ]
+        },
+        {
+          "p": [
+            "Ukurasa wa hifdh ni zana ya mazoezi binafsi na hauchukui nafasi ya mwalimu anayekagua tajwidi."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Je, ukurasa wa hifdh ni bure?",
+          "Ndiyo. Vipengele vyote ni bure na huhitaji akaunti."
+        ],
+        [
+          "Je, unafanya kazi kwenye simu?",
+          "Ndiyo, kwenye kivinjari cha simu na kompyuta. Ruhusu maikrofoni kwa mazoezi ya kusoma kwa sauti."
+        ],
+        [
+          "Je, hukagua tajwidi?",
+          "Hapana. Mfumo hulinganisha maneno yaliyosomwa na aya, lakini haupimi tajwidi."
+        ]
+      ],
+      "cta": "Fungua ukurasa wa hifdh",
+      "keywords": [
+        "kuhifadhi Qurani mtandaoni",
+        "programu ya hifdh",
+        "kusoma Qurani mtandaoni",
+        "kukagua hifdh ya Qurani"
+      ]
+    },
+    "recite-aloud": {
+      "title": "Soma Qurani kwa moyo na ukague kila neno kwa AI",
+      "description": "Soma Qurani kwa sauti kutoka kumbukumbu: AI huonyesha maneno sahihi, yenye makosa au yaliyorukwa na kuhifadhi sauti kwenye makosa.",
+      "lead": "Kipengele cha kusoma moja kwa moja husikiliza unaposoma kwa moyo. Maneno huonekana moja baada ya jingine na makosa hujitokeza mara moja.",
+      "blocks": [
+        {
+          "h": "Jinsi ya kuanza",
+          "ol": [
+            "Fungua ukurasa wa hifdh na uchague sura au ukurasa wa msahafu.",
+            "Fungua “Kusoma”, chagua “Kusoma moja kwa moja”, kisha gusa “Anza kusoma”.",
+            "Gusa maikrofoni, ruhusu matumizi yake na usome kwa uwazi.",
+            "Ukimaliza, gusa “Maliza” ili kuona matokeo."
+          ]
+        },
+        {
+          "h": "Maana ya rangi",
+          "ul": [
+            "Kijani: neno limesomwa kwa usahihi.",
+            "Nyekundu: neno limesomwa tofauti; liguse baada ya kipindi kuona kilichotambuliwa.",
+            "Chungwa: neno limerukwa.",
+            "Zambarau: neno lililoonyeshwa kama kidokezo."
+          ]
+        },
+        {
+          "h": "Chaguo binafsi",
+          "ul": [
+            "Chagua cha kuficha: kila neno, asilimia ya nasibu, kila kitu isipokuwa herufi ya kwanza au usifiche chochote.",
+            "Washa kusimama kwenye kosa la kwanza hadi ulirekebishe.",
+            "Tumia kidokezo kuonyesha neno linalofuata au sitisha wakati wowote.",
+            "Chagua utambuzi sahihi zaidi wa sauti kwa AI au utambuzi wa haraka wa kivinjari.",
+            "Chagua Msahafu wa Madina au maandishi ya kawaida."
+          ]
+        },
+        {
+          "h": "Baada ya kusoma",
+          "p": [
+            "Tazama aya na maneno sahihi. Kila kosa huonyesha kipande kifupi cha sauti pamoja na rekodi ya kipindi kizima. Fanya mazoezi tena ya aya zenye makosa na uangalie makosa katika ukurasa wa maendeleo."
+          ]
+        },
+        {
+          "h": "Fanya mazoezi aya kwa aya pamoja na tajwidi",
+          "p": [
+            "Chagua “Sauti yangu” ili kufanya mazoezi kwa utulivu. Soma aya moja, kagua maneno, linganisha rekodi yako na msomaji na ufungue kanuni za tajwidi. Gusa neno ili kusikiliza matamshi ya msomaji."
+          ]
+        },
+        {
+          "h": "Kwa matokeo bora",
+          "ul": [
+            "Soma mahali tulivu na karibu na maikrofoni.",
+            "Tamka kwa uwazi; kusimama kati ya aya si tatizo.",
+            "Zima sauti nyingine kwenye kifaa."
+          ]
+        },
+        {
+          "p": [
+            "Ukurasa wa hifdh ni zana ya mazoezi binafsi na hauchukui nafasi ya mwalimu anayekagua tajwidi."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Je, kusoma kwa sauti hukagua tajwidi?",
+          "Hapana. Mfumo hulinganisha maneno lakini haupimi madd, ghunnah au makhraj."
+        ],
+        [
+          "Je, ninahitaji akaunti?",
+          "Hapana. Fungua ukurasa na uanze."
+        ],
+        [
+          "Je, inafanya kazi kwenye iPhone na Android?",
+          "Ndiyo, kupitia kivinjari baada ya kuruhusu maikrofoni."
+        ]
+      ],
+      "cta": "Anza kusoma kwa sauti",
+      "keywords": [
+        "kusoma Qurani mtandaoni",
+        "kukagua usomaji wa Qurani",
+        "kusoma Qurani kwa AI"
+      ]
+    },
+    "hide-and-reveal": {
+      "title": "Jaribu hifdh yako: ficha maneno na aya kisha uzifichue kwa kugusa",
+      "description": "Ficha aya au maneno ili kujaribu kumbukumbu; yaguse ili kuonyesha maandishi na upime kila aya kupanga marudio.",
+      "lead": "Kipengele cha “Gusa ili kufichua” huficha maandishi yote au sehemu yake. Soma kwa moyo, fichua neno ulilosahau na pima jinsi unavyoikumbuka aya.",
+      "blocks": [
+        {
+          "h": "Unachoweza kuficha",
+          "ul": [
+            "Maneno yote: mtihani kamili wa kumbukumbu.",
+            "Maneno ya nasibu: asilimia 10, 20, 30, 50 au 70 ya maneno.",
+            "Kila kitu isipokuwa herufi ya kwanza: kidokezo kidogo.",
+            "Usifiche chochote: soma na urudie huku maandishi yakionekana."
+          ]
+        },
+        {
+          "h": "Jinsi ya kufichua maneno yaliyofichwa",
+          "ul": [
+            "Nafasi tupu au fremu hafifu inayoonyesha umbo la neno bila herufi.",
+            "Gusa mara moja kufichua neno moja; gusa mara mbili haraka kufichua aya nzima.",
+            "Gusa namba ya aya ili kuonyesha aya yote.",
+            "Ficha namba za aya au onyesha neno la kwanza la kila aya."
+          ]
+        },
+        {
+          "h": "Pima kila aya",
+          "p": [
+            "Baada ya kufichua, onyesha jinsi ulivyoikumbuka aya. Alama huamua wakati wa kuirudia."
+          ],
+          "ul": [
+            "Nimesahau: irudie kesho.",
+            "Ngumu: irudie mapema.",
+            "Vizuri: ongeza muda kwa kiwango kimoja.",
+            "Rahisi: ongeza muda kwa viwango viwili."
+          ]
+        },
+        {
+          "h": "Jifunze hatua kwa hatua",
+          "p": [
+            "Anza kwa kuficha baadhi ya maneno na kuacha fremu. Kisha ficha maneno mengi zaidi na hatimaye maandishi yote. Ukiwa tayari, endelea na kusoma kwa sauti moja kwa moja."
+          ]
+        },
+        {
+          "h": "Katika mwonekano wa Msahafu wa Madina",
+          "p": [
+            "Maandishi huonyeshwa kwa hati, alama na kurasa za Msahafu wa Madina. Hii hukusaidia kujifunza aya katika nafasi ileile unayoiona msahafuni. Unaweza pia kuchagua maandishi ya kawaida."
+          ]
+        },
+        {
+          "p": [
+            "Ukurasa wa hifdh ni zana ya mazoezi binafsi na hauchukui nafasi ya mwalimu anayekagua tajwidi."
+          ]
+        }
+      ],
+      "cta": "Jaribu kumbukumbu yako",
+      "keywords": [
+        "jaribio la hifdh ya Qurani",
+        "ficha aya za Qurani",
+        "maswali ya hifdh",
+        "marudio ya Qurani"
+      ]
+    },
+    "listen-and-repeat": {
+      "title": "Hifadhi Qurani kwa kusikiliza, kurudia na kuunganisha aya",
+      "description": "Jifunze Qurani kwa kumsikiliza msomaji unayempenda, kurudia kila aya na kuziunganisha hatua kwa hatua; simama ili ujirudie mwenyewe.",
+      "lead": "Kichupo cha “Hifadhi” hurudia aya kwa sauti ya msomaji unayemchagua kulingana na mipangilio yako. Ukizikariri, unaweza kuanza kujipima kwa kugusa mara moja.",
+      "blocks": [
+        {
+          "h": "Hatua",
+          "ol": [
+            "Chagua aya kutoka sura au ukurasa wa msahafu, kisha chagua msomaji.",
+            "Chagua njia ya kurudia: aya moja moja au kuziunganisha.",
+            "Weka idadi ya marudio kwa kila aya na kipande kizima.",
+            "Chagua kusimama baada ya kila aya ili ujirudie mwenyewe.",
+            "Bonyeza cheza na urudie baada ya msomaji.",
+            "Ukikariri, gusa “Soma kipande hiki sasa”."
+          ]
+        },
+        {
+          "h": "Unganisha aya hatua kwa hatua",
+          "p": [
+            "Anza na aya ya 1, kisha aya ya 1 na 2 pamoja, halafu aya tatu za kwanza na kuendelea. Hivi kipande kizima huwa kitu kimoja."
+          ]
+        },
+        {
+          "h": "Maandishi wakati wa kuhifadhi",
+          "ul": [
+            "Yote yanaonekana: soma pamoja na msomaji.",
+            "Neno la kwanza pekee: kidokezo cha kumbukumbu.",
+            "Yamefichwa: tegemea kumbukumbu yako.",
+            "Neno linalosomwa huangaziwa ikiwa muda wa sauti unapatikana."
+          ]
+        },
+        {
+          "h": "Chaguo muhimu",
+          "ul": [
+            "Kasi: punguza au ongeza kasi kidogo.",
+            "Gusa aya ili kuanza kucheza kutoka hapo.",
+            "Kwenye kompyuta, kitufe cha nafasi huchezesha au kusitisha; mishale hubadilisha aya.",
+            "Skrini hubaki imewashwa wakati unasikiliza."
+          ]
+        },
+        {
+          "p": [
+            "Ukurasa wa hifdh ni zana ya mazoezi binafsi na hauchukui nafasi ya mwalimu anayekagua tajwidi."
+          ]
+        }
+      ],
+      "cta": "Anza kuhifadhi",
+      "keywords": [
+        "jinsi ya kuhifadhi Qurani",
+        "hifadhi Qurani kwa kurudia",
+        "hifadhi Juz Amma",
+        "sikiliza na urudie Qurani"
+      ]
+    },
+    "similar-ayahs": {
+      "title": "Aya zinazofanana katika Qurani: jifunze kutofautisha mutashabihat",
+      "description": "Tazama aya zinazofanana huku maneno tofauti yakiangaziwa kwa rangi; fanya mazoezi ya kukamilisha aya, kutafuta neno na kutambua sura.",
+      "lead": "Changamoto moja ya kuhifadhi ni aya zinazofanana sana katika sehemu tofauti. Ukurasa wa hifdh huonyesha aya hizi ili kukusaidia kuzitofautisha.",
+      "blocks": [
+        {
+          "h": "Tafuta aya zinazofanana",
+          "ol": [
+            "Chagua kipande chako katika kichupo cha “Hifadhi”.",
+            "Kitufe cha “≈ Zinazofanana” huonekana karibu na aya yenye aya nyingine inayofanana.",
+            "Kiguse kuona aya zinazohusiana; maneno tofauti huangaziwa kwa rangi."
+          ],
+          "p": [
+            "Ufanano huhesabiwa kutokana na maandishi, kama aya zinazoshiriki angalau maneno matatu mfululizo au aya fupi zinazokaribiana sana. Hiki ni kifaa cha kusaidia hifdh, si uainishaji wa kitaaluma."
+          ]
+        },
+        {
+          "h": "Mazoezi ya aya zinazofanana",
+          "p": [
+            "Katika kichupo cha “Kusoma”, chagua “Mazoezi”. Majibu yasiyo sahihi hutolewa kutoka aya zinazofanana ili ufanyie mazoezi sehemu zinazoweza kukuchanganya."
+          ],
+          "ul": [
+            "Kamilisha aya.",
+            "Ni aya gani inayofuata?",
+            "Tafuta neno lililokosekana.",
+            "Panga maneno kwa mpangilio sahihi.",
+            "Aya hii imo katika sura gani?"
+          ]
+        },
+        {
+          "h": "Baada ya kila jibu",
+          "p": [
+            "Jibu sahihi huonyeshwa kwa kijani pamoja na aya nzima na mahali ilipo. Mwishoni utaona alama na unaweza kurudia aya ulizokosea. Mazoezi haya hayabadili tarehe za marudio."
+          ]
+        },
+        {
+          "p": [
+            "Ukurasa wa hifdh ni zana ya mazoezi binafsi na hauchukui nafasi ya mwalimu anayekagua tajwidi."
+          ]
+        }
+      ],
+      "cta": "Anza mazoezi",
+      "keywords": [
+        "aya zinazofanana katika Qurani",
+        "mutashabihat",
+        "mazoezi ya kuhifadhi Qurani",
+        "maswali kuhusu Qurani"
+      ]
+    },
+    "daily-routine": {
+      "title": "Jihifadhi Qurani mwenyewe: ratiba rahisi ya dakika 20 kila siku",
+      "description": "Ratiba ya kila siku ya hifdh: rudia sehemu zilizopangwa, jifunze sehemu mpya kwa kusikiliza na kurudia, kisha soma kwa sauti.",
+      "lead": "Mazoezi mafupi ya kila siku husaidia kuhifadhi. Hii ni ratiba ya mfano kwa kutumia ukurasa wa hifdh; badilisha muda kulingana na uwezo wako.",
+      "blocks": [
+        {
+          "h": "Mara moja kabla ya kuanza",
+          "ol": [
+            "Fungua “Mpango wangu” na weka lengo la juzuu au sura pamoja na sehemu ndogo ya kila siku.",
+            "Ongeza ukumbusho wa kila siku kwenye kalenda ya simu."
+          ]
+        },
+        {
+          "h": "Kila siku",
+          "ol": [
+            "Marudio (dakika 5): fungua “Marudio” na anza mazoezi ya leo.",
+            "Sehemu mpya (dakika 10): fungua sehemu ya leo, sikiliza na urudie pamoja na msomaji.",
+            "Jaribu kumbukumbu (dakika 5): ficha maandishi au soma kwa sauti, kisha kagua makosa.",
+            "Mwisho, rekodi maendeleo na panga kipindi kinachofuata."
+          ]
+        },
+        {
+          "h": "Vidokezo vya kuendelea",
+          "ul": [
+            "Chagua kiasi kidogo unachoweza kudumisha kila siku.",
+            "Rudia kabla ya kuongeza sehemu mpya.",
+            "Tumia msomaji yuleyule kusaidia kumbukumbu ya sauti."
+          ]
+        },
+        {
+          "p": [
+            "Kudumu kila siku ni muhimu zaidi kuliko kipindi kirefu kinachofanyika mara chache."
+          ]
+        }
+      ],
+      "cta": "Anza ratiba ya kila siku",
+      "keywords": [
+        "ratiba ya kila siku ya hifdh",
+        "jinsi ya kuhifadhi Qurani",
+        "mpango wa kuhifadhi wa dakika 20"
+      ]
+    },
+    "juz-amma-kids": {
+      "title": "Wafundishe watoto kuhifadhi Juz Amma: mpango rahisi wa hatua kwa hatua",
+      "description": "Wasaidie watoto kuhifadhi Juz Amma kwa sehemu fupi, kusikiliza mara kwa mara, kusoma na kutiwa moyo.",
+      "lead": "Watoto hujifunza vizuri zaidi kazi inapokuwa fupi na wazi. Tumia mpango kugawa sura katika sehemu zinazofaa na kusherehekea maendeleo.",
+      "blocks": [
+        {
+          "h": "Andaa mpango",
+          "ol": [
+            "Fungua “Mpango wangu” na uchague Juz Amma au sura unayotaka.",
+            "Weka idadi ndogo ya aya kwa siku."
+          ]
+        },
+        {
+          "h": "Jifunze kwa kusikiliza",
+          "ul": [
+            "Chagua msomaji mwenye matamshi yaliyo wazi.",
+            "Sikiliza aya moja mara kadhaa kisha isome pamoja naye.",
+            "Unganisha aya ulizohifadhi hatua kwa hatua."
+          ]
+        },
+        {
+          "h": "Jipime bila shinikizo",
+          "ul": [
+            "Ficha baadhi ya maneno na umwombe mtoto ayakumbuke.",
+            "Tumia mazoezi ya kukamilisha aya.",
+            "Sifu juhudi na sahihisha kwa utulivu."
+          ]
+        },
+        {
+          "h": "Dumisha mwendelezo",
+          "ul": [
+            "Rudia aya za zamani kila siku.",
+            "Fanya vipindi vifupi na vya kawaida.",
+            "Badilisha kiasi kulingana na umri na umakini wa mtoto."
+          ]
+        },
+        {
+          "p": [
+            "Lengo ni kujenga upendo wa Qurani na maendeleo thabiti, si kuharakisha au kuweka shinikizo."
+          ]
+        }
+      ],
+      "cta": "Anza na Juz Amma",
+      "keywords": [
+        "kufundisha watoto Juz Amma",
+        "hifdh kwa watoto",
+        "kuhifadhi sura fupi"
+      ]
+    },
+    "mushaf-page-a-day": {
+      "title": "Hifadhi ukurasa mmoja wa msahafu kila siku",
+      "description": "Njia rahisi ya kuhifadhi Qurani: chagua ukurasa mmoja, sikiliza aya, zirudie na ujaribu kumbukumbu yako.",
+      "lead": "Lengo la ukurasa mmoja kwa siku ni rahisi kupima. Tumia zana za kusikiliza, kurudia na kujipima ili kugawa ukurasa katika sehemu ndogo.",
+      "blocks": [
+        {
+          "h": "Jinsi ya kuanza",
+          "ol": [
+            "Chagua ukurasa wa msahafu unaotaka kuhifadhi.",
+            "Gawa ukurasa katika aya ndogo na uchague msomaji.",
+            "Sikiliza, rudia, kisha unganisha sehemu pamoja."
+          ]
+        },
+        {
+          "h": "Kagua maendeleo",
+          "ul": [
+            "Ficha maneno ili kujaribu kumbukumbu.",
+            "Soma kwa sauti na kagua maneno.",
+            "Rudia kurasa zilizopita kulingana na mpango."
+          ]
+        },
+        {
+          "h": "Dumisha mwendo",
+          "p": [
+            "Ikiwa ukurasa mmoja ni mgumu sana, ugawanye katika sehemu ndogo. Maendeleo thabiti yana manufaa kuliko kuharakisha."
+          ]
+        },
+        {
+          "p": [
+            "Tumia mpango wa hifdh kufuatilia kurasa ulizojifunza na marudio yako."
+          ]
+        }
+      ],
+      "cta": "Hifadhi ukurasa wa leo",
+      "keywords": [
+        "hifadhi ukurasa mmoja wa Qurani kila siku",
+        "mpango wa hifdh kwa kurasa",
+        "marudio ya kurasa za Qurani"
+      ]
+    },
+    "ai-recitation": {
+      "title": "Kagua usomaji wa Qurani kwa utambuzi wa sauti na AI",
+      "description": "Tumia utambuzi wa sauti kulinganisha usomaji wako na maandishi ya Qurani na kuona maneno yaliyokosekana au yaliyobadilika.",
+      "lead": "Zana ya kusoma kwa AI hukusaidia kufanya mazoezi kwa kulinganisha maneno unayotamka na aya uliyochagua. Matokeo ni msaada wa mazoezi, si hukumu kamili ya usomaji.",
+      "blocks": [
+        {
+          "h": "Zana hii hufanya nini",
+          "ul": [
+            "Husikiliza usomaji kupitia maikrofoni baada ya kutoa ruhusa.",
+            "Hulinganisha maneno yaliyotambuliwa na maandishi ya aya.",
+            "Huonyesha maneno sahihi, tofauti au yaliyorukwa."
+          ]
+        },
+        {
+          "h": "Jinsi ya kuitumia",
+          "p": [
+            "Chagua sura au kipande, washa maikrofoni na usome kwa uwazi. Ukimaliza, kagua maneno yaliyoangaziwa na urudie sehemu zinazohitaji kuboreshwa."
+          ]
+        },
+        {
+          "h": "Mipaka muhimu",
+          "ul": [
+            "Utambuzi wa sauti unaweza kukosea kwa sababu ya kelele, matamshi au tofauti za sauti.",
+            "Ukaguzi wa maneno si tathmini kamili ya tajwidi.",
+            "Kwa kurekebisha matamshi na tajwidi, wasiliana na mwalimu mwenye sifa."
+          ]
+        },
+        {
+          "p": [
+            "Itumie kama msaada wa ziada wa mazoezi, si mbadala wa mwalimu."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Je, AI hupima tajwidi?",
+          "Hapana. Zana hulinganisha maneno yaliyotambuliwa na maandishi, lakini haitoi tathmini kamili ya tajwidi."
+        ],
+        [
+          "Je, utambuzi wa sauti unaweza kukosea?",
+          "Ndiyo. Kelele, maikrofoni na namna ya kutamka vinaweza kuathiri matokeo."
+        ]
+      ],
+      "cta": "Jaribu kusoma kwa sauti",
+      "keywords": [
+        "kusoma Qurani kwa AI",
+        "kukagua usomaji wa Qurani",
+        "utambuzi wa sauti kwa Qurani"
+      ]
+    },
+    "review-and-plan": {
+      "title": "Mpango wa hifdh na marudio ya Qurani: malengo na maendeleo",
+      "description": "Weka lengo la kuhifadhi juzuu au sura, panga kiasi cha kila siku, rudia kila aya kwa wakati unaofaa na fuatilia makosa na maendeleo.",
+      "lead": "Hifdh hudumu kwa marudio. Ukurasa huu hukusaidia kupanga unachojifunza na kurudia kila siku na kuona sehemu unazokosea mara nyingi.",
+      "blocks": [
+        {
+          "h": "Weka lengo",
+          "ol": [
+            "Fungua “Mpango wangu” na uchague “Lengo jipya”.",
+            "Chagua juzuu au sura.",
+            "Weka kiasi cha kila siku kwa aya au kurasa.",
+            "Chagua mpangilio wa kujifunza, kuanzia mwanzo au mwisho.",
+            "Ukitaka, weka tarehe ya kumaliza kisha hifadhi lengo."
+          ],
+          "p": [
+            "Sehemu ya leo huonyesha vitufe vya kuhifadhi na kusoma. Unaweza kuongeza ukumbusho wa kila siku kwenye kalenda ya simu."
+          ]
+        },
+        {
+          "h": "Rudia kwa wakati unaofaa",
+          "p": [
+            "Kila aya unayosoma hupewa tarehe ya kurudiwa. Muda huongezeka kadiri unavyoikumbuka vizuri: siku moja, mbili, nne, wiki moja na baadaye hadi miezi kadhaa. Ukikosea, irudie kesho."
+          ]
+        },
+        {
+          "h": "Fuatilia maendeleo",
+          "ul": [
+            "Aya zilizohifadhiwa, usahihi wa kila wiki, vipindi, dakika na mfululizo mrefu zaidi.",
+            "Usahihi wa kila kipindi cha mazoezi.",
+            "Ramani ya sura kulingana na kiwango cha umahiri na siku za mazoezi.",
+            "Aya na maneno unayokosea mara nyingi, pamoja na chaguo la kufanya mazoezi tena.",
+            "Vipindi vya mazoezi na rekodi zinazohusiana.",
+            "Rekodi usomaji uliofanya darasani au msikitini.",
+            "Mafanikio yanayokutia moyo kuendelea."
+          ]
+        },
+        {
+          "h": "Kwa ajili yako na familia",
+          "p": [
+            "Ongeza wasifu wa kila mwanafamilia kwenye kifaa kimoja; kila mtu atakuwa na mpango na maendeleo yake. Hamisha nakala ya data na uchapishe ripoti."
+          ]
+        },
+        {
+          "p": [
+            "Ukurasa wa hifdh ni zana ya mazoezi binafsi na hauchukui nafasi ya mwalimu anayekagua tajwidi."
+          ]
+        }
+      ],
+      "cta": "Unda mpango wako",
+      "keywords": [
+        "mpango wa kuhifadhi Qurani",
+        "ratiba ya hifdh",
+        "marudio ya Qurani",
+        "kufuatilia maendeleo ya hifdh"
+      ]
+    }
+  },
+  "guides": {
+    "read-quran-online": {
+      "title": "Soma Qurani mtandaoni kwa Msahafu wa Madina, tafsiri na usomaji",
+      "description": "Soma Qurani kwa ukurasa au aya ukitumia Msahafu wa Madina, tafsiri, tafsiri za lugha, rangi za tajwidi na usomaji wa sauti.",
+      "lead": "Sehemu ya Qurani ya Kunuz Al Mihrab huunganisha kusoma, kusikiliza na kuelewa: msahafu unaouzoea, maana, tafsiri na sauti ya msomaji unayemchagua.",
+      "blocks": [
+        {
+          "h": "Njia mbili za kusoma",
+          "ul": [
+            "Kusoma msahafu: kurasa za Msahafu wa Madina zenye hati na alama zake asilia.",
+            "Kusoma aya moja moja: kila aya kando pamoja na vipengele vya ziada unavyochagua."
+          ]
+        },
+        {
+          "h": "Taarifa za ziada chini ya kila aya",
+          "ul": [
+            "Maana: Tafsiri ya Al-Muyassar au tafsiri nyingine zinazopatikana.",
+            "Tafsiri: hadi lugha tano kwa kila aya.",
+            "Neno kwa neno: tazama maana ya kila neno na liguse ili kulisikiliza.",
+            "Rangi za tajwidi: kila kanuni ina rangi na maelezo yake."
+          ]
+        },
+        {
+          "h": "Kusikiliza",
+          "ul": [
+            "Chagua msomaji na ucheze sura nzima au tumia “Sikiliza kuanzia hapa” kwenye aya yoyote.",
+            "Aya inayochezwa huangaziwa.",
+            "Kicheza sauti hubaki kinapatikana unapobadilisha kurasa."
+          ]
+        },
+        {
+          "h": "Urahisi wa kusoma",
+          "ul": [
+            "Kurasa za Qurani hutumia rangi tulivu; chagua mandhari nyepesi au nyeusi.",
+            "Badilisha ukubwa wa maandishi na uchague hati ya Uthmani au maandishi ya kawaida.",
+            "Gusa aya kwenye msahafu ili kuanza kusikiliza hapo au kuishiriki kama picha."
+          ]
+        }
+      ],
+      "cta": "Fungua Qurani",
+      "keywords": [
+        "soma Qurani mtandaoni",
+        "Msahafu wa Madina",
+        "Qurani yenye tafsiri",
+        "Qurani yenye tajwidi za rangi"
+      ]
+    },
+    "khatma-planner": {
+      "title": "Maliza kusoma Qurani nzima: mpango wa kila siku wa kurasa za msahafu",
+      "description": "Chagua siku unazotaka kumaliza Qurani; kurasa 604 hugawanywa sawasawa na utaona sehemu ya leo na maendeleo yako.",
+      "lead": "Mpango wa khatma hupanga usomaji wa msahafu mzima ndani ya muda unaochagua na kufuatilia sehemu ulizosoma.",
+      "blocks": [
+        {
+          "h": "Jinsi ya kuanza",
+          "ol": [
+            "Fungua “Maliza Qurani”.",
+            "Chagua siku: 3, 7, 10, 15, 20, 30, 60 au 90.",
+            "Kurasa hugawanywa sawasawa na sehemu ya leo huonyeshwa.",
+            "Fungua sehemu, isome na uweke alama kuwa imekamilika."
+          ]
+        },
+        {
+          "h": "Fuatilia maendeleo",
+          "ul": [
+            "Tazama siku na zile zilizokamilika.",
+            "Maendeleo huhifadhiwa kwenye kifaa chako.",
+            "Kumaliza ndani ya siku 30 kunahitaji takriban kurasa 20 kwa siku."
+          ]
+        }
+      ],
+      "cta": "Anza khatma",
+      "keywords": [
+        "mpango wa khatma",
+        "maliza Qurani kwa mwezi mmoja",
+        "mpango wa kusoma Qurani kila siku"
+      ]
+    },
+    "ayah-video-maker": {
+      "title": "Tengeneza na ushiriki video na picha za aya za Qurani zenye usomaji",
+      "description": "Tengeneza video za aya kwa msomaji unayempenda na hati ya Msahafu wa Madina, au picha ya aya ya kushiriki.",
+      "lead": "Shiriki aya yoyote kama picha iliyo tayari kwa kugusa mara moja, au tengeneza video yenye usomaji ambapo neno linalotamkwa huangaziwa. Uchakataji hufanyika kwenye kifaa chako.",
+      "blocks": [
+        {
+          "h": "Picha kwa kugusa mara moja",
+          "ol": [
+            "Fungua msahafu na uguse aya.",
+            "Gusa “Shiriki”: aya huonekana kwa mtindo wa Kunuz Al Mihrab ndani ya fremu ya mihrabu inayong'aa.",
+            "Gusa “Shiriki picha” au “Pakua”."
+          ]
+        },
+        {
+          "h": "Video yenye usomaji",
+          "ol": [
+            "Fungua “Video za aya” au chagua “Video yenye usomaji” kwenye menyu ya kushiriki.",
+            "Chagua sura, aya (hadi 20) na msomaji.",
+            "Chagua muundo wa wima, mraba au mlalo.",
+            "Pakua video na uache ukurasa wazi hadi mchakato ukamilike."
+          ],
+          "p": [
+            "Onyesha tafsiri chini ya aya, angazia neno linalosomwa na uchague mandhari na rangi ya maandishi."
+          ]
+        }
+      ],
+      "cta": "Tengeneza video ya aya",
+      "keywords": [
+        "tengeneza video ya Qurani",
+        "picha za aya za Qurani",
+        "video ya aya yenye usomaji"
+      ]
+    },
+    "quran-radio": {
+      "title": "Redio ya Qurani mtandaoni: sikiliza usomaji mfululizo",
+      "description": "Sikiliza redio ya Qurani mtandaoni: chagua kituo cha msomaji mmoja au kituo mchanganyiko; sura huchezwa moja baada ya nyingine kiotomatiki.",
+      "lead": "Unataka Qurani ichezwe nyumbani au kazini bila kuchagua sura kila mara? Redio hucheza usomaji kiotomatiki.",
+      "blocks": [
+        {
+          "h": "Jinsi inavyofanya kazi",
+          "ul": [
+            "“Wasomaji mchanganyiko”: wasomaji na sura tofauti hufuata moja baada ya nyingine.",
+            "Vituo vya wasomaji: sura za nasibu kutoka kwa msomaji mmoja.",
+            "Uchezaji huendelea unapovinjari kurasa nyingine za tovuti."
+          ]
+        }
+      ],
+      "cta": "Fungua redio",
+      "keywords": [
+        "redio ya Qurani mtandaoni",
+        "sikiliza Qurani mfululizo",
+        "redio ya usomaji wa Qurani"
+      ]
+    },
+    "adhkar-counter": {
+      "title": "Kaunta ya adhkari na tasbihi ya kidijitali",
+      "description": "Kaunta ya adhkari za kila siku yenye marejeo na idadi ya marudio, pamoja na tasbihi ya kidijitali inayohifadhi hesabu kwenye kifaa chako.",
+      "lead": "Ukurasa wa adhkari huhesabu marudio kwa niaba yako ili usihitaji kukumbuka umeitamka mara ngapi.",
+      "blocks": [
+        {
+          "h": "Inajumuisha nini",
+          "ul": [
+            "Adhkari za kila siku, kila moja ikiwa na idadi na rejea yake.",
+            "Gusa ili kuhesabu; kipengee huwekewa alama unapofikia lengo.",
+            "Tasbihi ya kidijitali hukuhesabia.",
+            "Hesabu ya kila siku huhifadhiwa kwenye kifaa chako."
+          ]
+        }
+      ],
+      "cta": "Fungua adhkari",
+      "keywords": [
+        "kaunta ya adhkari",
+        "tasbihi ya kidijitali",
+        "kaunta ya dhikr",
+        "adhkari za asubuhi na jioni"
+      ]
+    },
+    "quran-search": {
+      "title": "Tafuta ndani ya Qurani kwa neno au kifungu, ukiwa na alama za irabu au bila",
+      "description": "Tafuta neno au kifungu chochote ndani ya Qurani, chenye alama za irabu au bila, kama kifungu halisi, pamoja na tafsiri za maana.",
+      "lead": "Unakumbuka maneno machache ya aya lakini hukumbuki ilipo? Yaandike kwenye utafutaji au yasome kwa sauti kupitia ukurasa wa hifdh.",
+      "blocks": [
+        {
+          "h": "Njia za kutafuta",
+          "ul": [
+            "Andika ukiwa na alama za irabu au bila.",
+            "“Kifungu halisi” hutafuta maneno kwa mpangilio uleule.",
+            "Utafutaji unajumuisha maandishi ya Qurani na tafsiri za maana.",
+            "Mapendekezo na utafutaji wa hivi karibuni huonyeshwa."
+          ]
+        },
+        {
+          "h": "Tafuta kwa sauti yako",
+          "p": [
+            "Tumia kipengele cha “Tambua aya kwa sauti yako” kwenye ukurasa wa hifdh: soma aya kwa sauti na tovuti itafute mahali ilipo."
+          ]
+        }
+      ],
+      "cta": "Tafuta Qurani",
+      "keywords": [
+        "tafuta ndani ya Qurani",
+        "tafuta aya ya Qurani",
+        "tafuta neno ndani ya Qurani"
+      ]
+    }
+  }
+}
