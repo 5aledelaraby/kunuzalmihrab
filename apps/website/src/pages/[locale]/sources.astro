@@ -3,7 +3,7 @@ import { t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { manifest, recitersManifest } from "../../lib/data";
-import { PUBLIC_SITE, assertLocale, fullLocalePaths } from "../../lib/site";
+import { PUBLIC_SITE, SITE_URL, assertLocale, fullLocalePaths } from "../../lib/site";
 
 export const getStaticPaths = fullLocalePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -25,10 +25,26 @@ const datasets = [
     ],
   },
 ];
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: t(locale, "sources.title"),
+  description: t(locale, PUBLIC_SITE ? "sources.introPublic" : "sources.intro"),
+  inLanguage: locale,
+  url: `${siteRoot}/${locale}/sources`,
+}, {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: locale === "ar" ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+    { "@type": "ListItem", position: 2, name: t(locale, "sources.title"), item: `${siteRoot}/${locale}/sources` },
+  ],
+}];
 const date = (iso: string) => new Date(iso).toLocaleDateString(locale === "ar" ? "ar-EG" : "en-GB", { year: "numeric", month: "long", day: "numeric" });
 ---
 
-<Base locale={locale} title={t(locale, "sources.title")} path="/sources" description={t(locale, PUBLIC_SITE ? "sources.introPublic" : "sources.intro")}>
+<Base locale={locale} title={t(locale, "sources.title")} path="/sources" description={t(locale, PUBLIC_SITE ? "sources.introPublic" : "sources.intro")} jsonLd={jsonLd}>
   <div class="container">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "sources.title"), href: `/${locale}/sources` }]} />
     <h1>{t(locale, "sources.title")}</h1>
