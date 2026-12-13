@@ -8,7 +8,7 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Icon from "../../components/Icon.astro";
 import Base from "../../layouts/Base.astro";
 import { reciters } from "../../lib/data";
-import { assertLocale, localePaths, policy } from "../../lib/site";
+import { SITE_URL, assertLocale, localePaths, policy } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -54,9 +54,27 @@ const T = ar
       reciters: "Reciter stations",
       reciterText: (n: number) => `${num(n)} surahs in random order`,
     };
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: T.title,
+  description: T.intro,
+  applicationCategory: "MultimediaApplication",
+  operatingSystem: "Web browser",
+  inLanguage: locale,
+  url: `${siteRoot}/${locale}/radio`,
+}, {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+    { "@type": "ListItem", position: 2, name: T.title, item: `${siteRoot}/${locale}/radio` },
+  ],
+}];
 ---
 
-<Base locale={locale} title={T.title} description={T.intro} path="/radio">
+<Base locale={locale} title={T.title} description={T.intro} path="/radio" jsonLd={jsonLd}>
   <div class="container">
     <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/radio` }]} />
     <h1>{T.title}</h1>
