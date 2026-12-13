@@ -28,8 +28,10 @@ interface Props {
   noindex?: boolean;
   /** Words people search for, for this page. */
   keywords?: string[];
+  ogType?: "website" | "article";
+  articleDate?: string;
 }
-const { locale, title, description, path, jsonLd = [], noindex = false, keywords = [] } = Astro.props;
+const { locale, title, description, path, jsonLd = [], noindex = false, keywords = [], ogType = "website", articleDate } = Astro.props;
 const info = LOCALE_INFO[locale];
 const fullTitle = `${title} · ${t(locale, "brand.name")}`;
 const desc = description ?? t(locale, "brand.description");
@@ -60,7 +62,9 @@ import { sectionStyle } from "../lib/section-style";
     <link rel="canonical" href={canonical} />
     {alts.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     <meta property="og:site_name" content={t(locale, "brand.name")} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    {ogType === "article" && articleDate && <meta property="article:published_time" content={articleDate} />}
+    {ogType === "article" && articleDate && <meta property="article:modified_time" content={articleDate} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
