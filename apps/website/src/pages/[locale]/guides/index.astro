@@ -6,7 +6,7 @@ import { articleText, articleWords } from "../../../lib/articles-i18n";
 import { GUIDES } from "../../../lib/guides";
 import { HIFZ_ARTICLES } from "../../../lib/hifz-articles";
 import { sectionStyle } from "../../../lib/section-style";
-import { ARTICLE_LOCALES, assertLocale } from "../../../lib/site";
+import { ARTICLE_LOCALES, SITE_URL, assertLocale } from "../../../lib/site";
 
 export function getStaticPaths() {
   return ARTICLE_LOCALES.map((locale) => ({ params: { locale } }));
@@ -28,9 +28,24 @@ const groups = [
     items: GUIDES.map((g) => ({ href: `/${locale}/guides/${g.slug}`, t: articleText(g, "guides", locale), c: sectionStyle(g.open).c })),
   },
 ];
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const allItems = groups.flatMap((g) => g.items);
+const jsonLd = [{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title, description, inLanguage: locale,
+  url: `${siteRoot}/${locale}/guides`,
+  mainEntity: {
+    "@type": "ItemList", numberOfItems: allItems.length,
+    itemListElement: allItems.map((item, index) => ({
+      "@type": "ListItem", position: index + 1,
+      name: item.t.title, url: `${siteRoot}${item.href}`,
+    })),
+  },
+}];
 ---
 
-<Base locale={locale} title={title} description={description} path="/guides">
+<Base locale={locale} title={title} description={description} path="/guides" jsonLd={jsonLd}>
   <div class="container guides">
     <Breadcrumbs locale={locale} items={[{ name: L("الأدلة", "Guides"), href: `/${locale}/guides` }]} />
     <h1>{L("أدلة كنوز المحراب", "Kunuz Al Mihrab guides")}</h1>
