@@ -95,6 +95,7 @@ export const ARTICLE_LOCALES = [
   "en",
   "id",
   "ur",
+  "fa",
   "tr",
   "fr",
   "bn",
