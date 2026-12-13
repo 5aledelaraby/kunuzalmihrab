@@ -7,6 +7,7 @@ import Base from "../../../layouts/Base.astro";
 import { reciterById, reciters, riwayahById, surah as surahOf } from "../../../lib/data";
 import { PUBLIC_SITE, SITE_URL, assertLocale, policy } from "../../../lib/site";
 import { surahName } from "../../../lib/names";
+import { reciterProfileSeo } from "../../../lib/reciter-seo";
 
 export function getStaticPaths() {
   return FULL_LOCALES.flatMap((locale) => reciters.map((r) => ({ params: { locale, id: String(r.id) } })));
@@ -23,13 +24,10 @@ const riwayahName = (id: number) => {
   return locale === "ar" ? (w?.nameAr ?? "") : (w?.nameEn ?? w?.nameAr ?? "");
 };
 const total = r.recitations.reduce((n, m) => n + m.surahs.length, 0);
-const description =
-  locale === "ar"
-    ? `استمع إلى تلاوات القارئ ${r.nameAr}: ${r.recitations.map((m) => m.nameAr).join("، ")}.`
-    : `Listen to recitations by ${name}: ${r.recitations.map((m) => m.nameEn ?? m.nameAr).join(", ")}.`;
+const seo = reciterProfileSeo(locale, name, num(r.recitations.length), num(total));
 ---
 
-<Base locale={locale} title={name} description={description} path={path} noindex={!policy.reciters} jsonLd={[personJsonLd({ url: `${SITE_URL}/${locale}${path}`, name: r.nameAr, alternateName: r.nameEn, jobTitle: locale === "ar" ? "قارئ القرآن الكريم" : "Quran reciter" })]}>
+<Base locale={locale} title={seo.title} description={seo.description} path={path} noindex={!policy.reciters} jsonLd={[personJsonLd({ url: `${SITE_URL}/${locale}${path}`, name: r.nameAr, alternateName: r.nameEn, jobTitle: locale === "ar" ? "قارئ القرآن الكريم" : "Quran reciter" })]}>
   <div class="container">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "reciters.title"), href: `/${locale}/reciters` }, { name, href: `/${locale}${path}` }]} />
     {
