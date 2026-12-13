@@ -50,9 +50,34 @@ const adhkar = [
   },
 ];
 const phrases = ["سُبْحَانَ اللَّهِ", "الْحَمْدُ لِلَّهِ", "اللَّهُ أَكْبَرُ", "لَا إِلَهَ إِلَّا اللَّهُ", "أَسْتَغْفِرُ اللَّهَ"];
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": L.title,
+    "description": L.intro,
+    "inLanguage": locale,
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": adhkar.length,
+      "itemListElement": adhkar.map((item, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": item.text,
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": L.title, "item": `/${locale}/adhkar` },
+    ],
+  },
+];
 ---
 
-<Base locale={locale} title={L.title} path="/adhkar" description={L.intro}>
+<Base locale={locale} title={L.title} path="/adhkar" description={L.intro} jsonLd={jsonLd}>
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: L.title, href: `/${locale}/adhkar` }]} />
     <h1>{L.title}</h1>
