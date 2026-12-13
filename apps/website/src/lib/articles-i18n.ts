@@ -17,13 +17,14 @@ import fa from "./articles-tr/fa.json";
 import pt from "./articles-tr/pt.json";
 import it from "./articles-tr/it.json";
 import nl from "./articles-tr/nl.json";
+import sq from "./articles-tr/sq.json";
 
 interface Pack {
   ui: Record<string, string>;
   hifz: Record<string, ArticleText>;
   guides: Record<string, ArticleText>;
 }
-const PACKS = { id, ur, fa, pt, it, nl, tr, fr, bn, ms, es, ru } as unknown as Partial<Record<Locale, Pack>>;
+const PACKS = { id, ur, fa, pt, it, nl, sq, tr, fr, bn, ms, es, ru } as unknown as Partial<Record<Locale, Pack>>;
 
 /** One article in a language: its own text, else the English. */
 export function articleText(
