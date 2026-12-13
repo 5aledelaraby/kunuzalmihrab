@@ -58,7 +58,7 @@ const next = n < 114 ? surahOf(n + 1) : null;
   description={description}
   path={path}
   noindex={!policy.quranText}
-  jsonLd={[surahJsonLd({ url: `${SITE_URL}/${locale}${path}`, name: `سورة ${s.nameArabic}`, alternateName: `Surah ${s.nameSimple}`, position: n, inLanguage: locale, quranUrl: `${SITE_URL}/${locale}/quran` })]}
+  jsonLd={[surahJsonLd({ url: `${SITE_URL}/${locale}${path}`, name: `سورة ${s.nameArabic}`, alternateName: `Surah ${s.nameSimple}`, position: n, inLanguage: locale, quranUrl: `${SITE_URL}/${locale}/quran` }), { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: t(locale, "nav.quran"), item: `${SITE_URL}/${locale}/quran` }, { "@type": "ListItem", position: 2, name: locale === "ar" ? `سورة ${s.nameArabic}` : `${t(locale, "quran.surah")} ${name}`, item: `${SITE_URL}/${locale}${path}` }] }]}
 >
   {policy.quranText && <ReaderBar locale={locale} surah={n} page={s.pages[0]} juz={juz} hizb={firstAyah?.hizb ?? 1} />}
   <div class="reading">
