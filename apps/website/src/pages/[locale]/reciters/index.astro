@@ -4,7 +4,8 @@ import { normalizeArabic } from "@mihrab/search";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Base from "../../../layouts/Base.astro";
 import { reciters, riwayahById, riwayat } from "../../../lib/data";
-import { PUBLIC_SITE, assertLocale, localePaths, policy } from "../../../lib/site";
+import { PUBLIC_SITE, SITE_URL, assertLocale, localePaths, policy } from "../../../lib/site";
+import { reciterDirectoryDescription } from "../../../lib/reciter-seo";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -16,7 +17,28 @@ const rname = (id: number) => {
 };
 ---
 
-<Base locale={locale} title={t(locale, "reciters.title")} path="/reciters" description={locale === "ar" ? `دليل ${num(reciters.length)} قارئاً للقرآن الكريم مع رواياتهم والسور المتاحة لكل تلاوة.` : `Directory of ${reciters.length} Quran reciters with their riwayat and the surahs available in each recitation.`}>
+const title = t(locale, "reciters.title");
+const description = reciterDirectoryDescription(locale, num(reciters.length));
+const jsonLd = policy.reciters ? [{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description,
+  inLanguage: locale,
+  url: `${SITE_URL}/${locale}/reciters`,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: reciters.length,
+    itemListElement: reciters.map((r, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: locale === "ar" ? r.nameAr : (r.nameEn ?? r.nameAr),
+      url: `${SITE_URL}/${locale}/reciters/${r.id}`,
+    })),
+  },
+}] : [];
+
+<Base locale={locale} title={title} path="/reciters" description={description} jsonLd={jsonLd}>
   <div class="container">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "reciters.title"), href: `/${locale}/reciters` }]} />
     <h1>{t(locale, "reciters.title")}</h1>
