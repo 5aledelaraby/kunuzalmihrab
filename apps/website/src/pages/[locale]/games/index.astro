@@ -3,7 +3,7 @@
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Icon from "../../../components/Icon.astro";
 import Base from "../../../layouts/Base.astro";
-import { assertLocale, localePaths } from "../../../lib/site";
+import { assertLocale, localePaths, SITE_URL } from "../../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -28,9 +28,37 @@ const games = [
     text: ar ? "تُعرض آية: اختر السورة التي هي منها." : "An ayah is shown: pick the surah it is from.",
   },
 ] as const;
+const site = SITE_URL.replace(/\\/$/, "");
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": title,
+    "description": intro,
+    "inLanguage": locale,
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": games.length,
+      "itemListElement": games.map((game, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": game.name,
+        "description": game.text,
+        "url": `${site}/${locale}${game.href}`,
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": title, "item": `${site}/${locale}/games` },
+    ],
+  },
+];
 ---
 
-<Base locale={locale} title={title} description={intro} path="/games">
+<Base locale={locale} title={title} description={intro} path="/games" jsonLd={jsonLd}>
   <div class="container">
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/games` }]} />
     <h1>{title}</h1>
