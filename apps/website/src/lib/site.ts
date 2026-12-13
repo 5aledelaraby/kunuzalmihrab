@@ -98,6 +98,7 @@ export const ARTICLE_LOCALES = [
   "fa",
   "pt",
   "it",
+  "nl",
   "tr",
   "fr",
   "bn",
