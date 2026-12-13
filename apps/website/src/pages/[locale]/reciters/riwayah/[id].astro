@@ -40,7 +40,7 @@ const jsonLd = policy.reciters ? [{
 }] : [];
 ---
 
-<Base locale={locale} title={seo.title} description={seo.description} path={`/reciters/riwayah/${w.id}`} jsonLd={jsonLd}>
+<Base locale={locale} title={seo.title} description={seo.description} path={`/reciters/riwayah/${w.id}`} jsonLd={[...jsonLd, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: t(locale, "reciters.title"), item: `${SITE_URL}/${locale}/reciters` }, { "@type": "ListItem", position: 2, name: seo.title, item: `${SITE_URL}/${locale}/reciters/riwayah/${w.id}` }] }]}>
   <div class="container">
     <Breadcrumbs
       locale={locale}
