@@ -4,7 +4,8 @@ import { FULL_LOCALES, formatNumber, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
 import Base from "../../../../layouts/Base.astro";
 import { reciters, riwayat } from "../../../../lib/data";
-import { assertLocale, policy } from "../../../../lib/site";
+import { SITE_URL, assertLocale, policy } from "../../../../lib/site";
+import { riwayahSeo } from "../../../../lib/reciter-seo";
 
 export function getStaticPaths() {
   // (getStaticPaths runs on its own: it cannot use values defined below it.)
@@ -18,13 +19,28 @@ const w = used.find((x) => String(x.id) === Astro.params.id)!;
 const list = reciters.filter((r) => r.recitations.some((m) => m.riwayahId === w.id));
 const name = ar ? w.nameAr : (w.nameEn ?? w.nameAr);
 const n = (v: number) => formatNumber(locale, v);
-const title = ar ? `تلاوات القرآن الكريم برواية ${w.nameAr}` : `Quran recitations in the riwayah of ${name}`;
-const description = ar
-  ? `${n(list.length)} قارئاً يتلون القرآن الكريم برواية ${w.nameAr}، منهم ${list.slice(0, 5).map((r) => r.nameAr).join("، ")} — استمع وحمّل التلاوات.`
-  : `${list.length} reciters of the Quran in the riwayah of ${name}, including ${list.slice(0, 5).map((r) => r.nameEn ?? r.nameAr).join(", ")}.`;
+const seo = riwayahSeo(locale, name, n(list.length));
+const jsonLd = policy.reciters ? [{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: seo.title,
+  description: seo.description,
+  inLanguage: locale,
+  url: `${SITE_URL}/${locale}/reciters/riwayah/${w.id}`,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: list.length,
+    itemListElement: list.map((r, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: ar ? r.nameAr : (r.nameEn ?? r.nameAr),
+      url: `${SITE_URL}/${locale}/reciters/${r.id}`,
+    })),
+  },
+}] : [];
 ---
 
-<Base locale={locale} title={title} description={description} path={`/reciters/riwayah/${w.id}`}>
+<Base locale={locale} title={seo.title} description={seo.description} path={`/reciters/riwayah/${w.id}`} jsonLd={jsonLd}>
   <div class="container">
     <Breadcrumbs
       locale={locale}
@@ -33,8 +49,8 @@ const description = ar
         { name, href: `/${locale}/reciters/riwayah/${w.id}` },
       ]}
     />
-    <h1>{title}</h1>
-    <p class="lead">{description}</p>
+    <h1>{seo.title}</h1>
+    <p class="lead">{seo.description}</p>
     <ul class="grid plain">
       {
         list.map((r) => (
