@@ -41,7 +41,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
     open: {},
     date: "2026-12-12",
     ar: {
-      title: "حفظ القرآن وتسميعه أونلاين مجانًا: دليل كل مزايا صفحة الحفظ",
+      title: "حفظ القرآن وتسميعه أونلاين مجانًا: دليل صفحة الحفظ",
       description:
         "تحفيظ القرآن أونلاين مجانًا: احفظ بالاستماع والتكرار، وسمّع بصوتك ليكشف الذكاء الاصطناعي أخطاءك كلمة بكلمة، واختبر حفظك، وراجع في موعدك.",
       lead: "صفحة الحفظ في كنوز المحراب مكان واحد لمن يحفظ القرآن الكريم بنفسه: تحفظ بالاستماع والتكرار، ثم تسمّع حفظك بصوتك أو بإخفاء الكلمات، وتراجع ما حفظته في موعده، وتتابع خطتك وتقدّمك. كل ذلك مجانًا ومن غير تسجيل حساب، على الجوال والكمبيوتر.",
@@ -125,7 +125,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
       ],
     },
     en: {
-      title: "Memorize and recite the Quran online for free: every feature of the memorization page",
+      title: "Memorize and recite the Quran online for free",
       description:
         "Memorize the Quran online for free: listen and repeat, recite aloud while AI marks each word right or wrong, test yourself, and review on time.",
       lead: "The memorization page of Kunuz Al Mihrab is one place for anyone memorizing the Quran on their own: memorize by listening and repeating, then test yourself aloud or by hiding words, review what you know on time, and follow your plan and progress. Free, with no account, on phone and computer.",
@@ -212,7 +212,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
     open: { mode: "live", tab: "test" },
     date: "2026-12-12",
     ar: {
-      title: "تسميع القرآن بالصوت أونلاين: سمّع حفظك واعرف أخطاءك كلمة بكلمة",
+      title: "تسميع القرآن بالصوت أونلاين وتصحيح الحفظ كلمة بكلمة",
       description:
         "سمّع القرآن من حفظك بصوتك، فيكشف الذكاء الاصطناعي الكلمة الصحيحة والخطأ والناقصة وأنت تقرأ، ويحفظ صوتك عند كل خطأ لتراجعه. مجانًا.",
       lead: "التسميع المباشر يسمعك وأنت تقرأ المقطع من حفظك، فتظهر الكلمات واحدة بعد واحدة، ويتلوّن الخطأ فورًا. كأن معك من يتابعك وأنت تسمّع، في أي وقت.",
@@ -286,7 +286,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
       ],
     },
     en: {
-      title: "Recite the Quran aloud online: check your memorization word by word",
+      title: "Recite the Quran aloud online and check your memorization",
       description:
         "Recite the Quran from memory aloud and AI marks each word right, wrong or skipped as you go, keeping your voice at each mistake to review. Free.",
       lead: "Live recitation listens as you recite a passage from memory: the words appear one by one and a mistake shows at once, like having someone follow along whenever you recite.",
@@ -364,7 +364,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
     open: { mode: "reveal", tab: "test" },
     date: "2026-12-12",
     ar: {
-      title: "اختبار حفظ القرآن بإخفاء الكلمات والآيات: اكشف بالضغط وقيّم حفظك",
+      title: "اختبر حفظ القرآن بإخفاء الكلمات والآيات",
       description:
         "اختبر حفظك للقرآن بإخفاء الآيات أو كلمات عشوائية أو كل الكلمة إلا أول حرف، واكشف بالضغط، وقيّم كل آية لتُرتَّب مراجعتك.",
       lead: "«اكشف بالضغط» يخفي النص كله أو بعضه، فتقرأ من حفظك، وتضغط الكلمة التي نسيتها لتكشفها، ثم تقيّم حفظك لكل آية. لا يحتاج ميكروفونًا، فيصلح في أي مكان.",
@@ -421,7 +421,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
       ],
     },
     en: {
-      title: "Test your Quran memorization by hiding words and ayahs: tap to reveal and rate",
+      title: "Test your Quran memorization by hiding words and ayahs",
       description:
         "Test your Quran memorization by hiding ayahs, random words, or all but the first letter; tap to reveal and rate each ayah to schedule its review.",
       lead: "«Tap to reveal» hides all or some of the text: recite from memory, tap a word you forgot to reveal it, then rate how well you knew each ayah. No microphone needed, so it works anywhere.",
@@ -593,7 +593,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
     open: { mode: "quiz", tab: "test" },
     date: "2026-12-12",
     ar: {
-      title: "الآيات المتشابهة في الحفظ: اعرفها وتدرّب على التمييز بينها",
+      title: "الآيات المتشابهة: تعرّف عليها وتدرّب على تمييزها",
       description:
         "اعرف الآيات المتشابهة لفظًا مع الكلمات التي تختلف فيها ملوّنة، وتدرّب عليها بتمارين: أكمل الآية، والكلمة الناقصة، وفي أي سورة.",
       lead: "من أكثر ما يُتعب الحافظ آيات تتشابه ألفاظها في مواضع مختلفة، فينتقل من آية إلى شبيهتها دون أن يشعر. صفحة الحفظ تريك هذه الآيات وتدرّبك على التفريق بينها.",
@@ -640,7 +640,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
       ],
     },
     en: {
-      title: "Similar ayahs in memorization: find them and practise telling them apart",
+      title: "Similar Quran ayahs: learn to tell them apart",
       description:
         "See the ayahs that resemble each other with the differing words coloured, and practise them: finish the ayah, the missing word, and which surah.",
       lead: "One of the hardest things for a memorizer is ayahs with nearly the same wording in different places: you slip from one into its look-alike without noticing. The memorization page shows these ayahs and trains you to tell them apart.",
@@ -686,7 +686,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
     open: { tab: "learn" },
     date: "2026-12-12",
     ar: {
-      title: "حفظ القرآن بنفسك يوميًا: روتين بسيط من ٢٠ دقيقة",
+      title: "روتين يومي لحفظ القرآن بنفسك في ٢٠ دقيقة",
       description:
         "روتين يومي لحفظ القرآن بنفسك: راجع ما استحق، واحفظ وِرد اليوم بالاستماع والتكرار، ثم سمّعه بصوتك، كل ذلك في صفحة واحدة مجانية.",
       lead: "أكثر ما يثبّت الحفظ هو الاستمرار اليومي ولو بقليل. هذا روتين مقترح يستعمل صفحة الحفظ خطوة خطوة، ويمكنك تعديل أوقاته كما يناسبك.",
@@ -727,7 +727,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
       ],
     },
     en: {
-      title: "Memorizing the Quran on your own: a simple 20-minute daily routine",
+      title: "A simple 20-minute daily Quran memorization routine",
       description:
         "A daily routine to memorize the Quran on your own: review what is due, learn today's portion by listening and repeating, then recite it aloud.",
       lead: "What holds memorization best is a little every day. Here is a suggested routine using the memorization page step by step; adjust the times to suit you.",
@@ -1021,7 +1021,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
     open: { tab: "plan" },
     date: "2026-12-12",
     ar: {
-      title: "خطة حفظ القرآن ومراجعته: وِرد يومي ومراجعة في موعدها ومتابعة التقدّم",
+      title: "خطة حفظ القرآن ومراجعته: وِرد يومي ومتابعة التقدّم",
       description:
         "ضع هدفًا لحفظ جزء أو سورة بمقدار يومي، وراجع كل آية في موعدها بالتكرار المتباعد، وتابع أخطاءك وتقدّمك وأوسمتك.",
       lead: "الحفظ يثبت بالمراجعة. صفحة الحفظ ترتّب لك ما تحفظه كل يوم، وما تراجعه كل يوم، وتريك أين تخطئ أكثر.",
@@ -1074,7 +1074,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
       ],
     },
     en: {
-      title: "A Quran memorization and review plan: a daily portion, reviews on time, and progress",
+      title: "Quran memorization and review plan: daily goals and progress",
       description:
         "Set a goal to memorize a juz or surah with a daily amount, review each ayah on time with spaced repetition, and follow your mistakes and progress.",
       lead: "Memorization stays through review. The page sets what to memorize and what to review each day, and shows where you slip most.",
