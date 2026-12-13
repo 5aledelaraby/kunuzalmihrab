@@ -43,7 +43,7 @@ const description =
     </header>
     <ReaderToolbar locale={locale} />
     {policy.quranText && <TajweedLegend locale={locale} />}
-    {policy.quranText && <MushafPage locale={locale} pages={[n]} defaultView="mushaf" />}
+    {policy.quranText && <MushafPage locale={locale} pages={[n]} />}
     {policy.quranText ? <AyahList locale={locale} ayahs={verses} surahHeaders /> : <p class="notice">{t(locale, "quran.unavailable")}</p>}
     <nav class="pager" aria-label={t(locale, "quran.pages")}>
       {n > 1 ? <a class="btn" rel="prev" href={`/${locale}/quran/page/${n - 1}`}>{t(locale, "quran.prevPage")}</a> : <span />}
