@@ -1,0 +1,775 @@
+{
+  "ui": {
+    "Memorize the Quran": "De Koran memoriseren",
+    "Questions": "Veelgestelde vragen",
+    "More articles": "Meer artikelen",
+    "More on memorizing and reciting": "Meer over memoriseren en reciteren",
+    "Kunuz Al Mihrab guides: how to use the site": "Handleidingen voor Kunuz Al Mihrab: zo gebruik je de website",
+    "Simple guides to every part of Kunuz Al Mihrab: reading the Quran, memorizing and reciting, khatma, ayah videos, radio, adhkar and search.": "Eenvoudige handleidingen voor alle onderdelen van Kunuz Al Mihrab: de Koran lezen, memoriseren en reciteren, khatma, versvideo's, radio, adhkar en zoeken.",
+    "Memorizing and reciting": "Memoriseren en reciteren",
+    "The site's sections": "Onderdelen van de website",
+    "Guides": "Handleidingen",
+    "Kunuz Al Mihrab guides": "Handleidingen van Kunuz Al Mihrab",
+    "More guides": "Meer handleidingen",
+    "Kunuz Al Mihrab": "Kunuz Al Mihrab"
+  },
+  "hifz": {
+    "guide": {
+      "title": "De Koran online gratis memoriseren en reciteren: handleiding voor Hifz",
+      "description": "Memoriseer de Koran gratis: luister en herhaal, reciteer hardop met AI-controle per woord en plan je herhalingen.",
+      "lead": "De Hifz-pagina van Kunuz Al Mihrab brengt hulpmiddelen samen om zelfstandig te memoriseren: luisteren en herhalen, jezelf toetsen door te reciteren of woorden te verbergen, op tijd herhalen en je plan en voortgang volgen. Gratis, zonder account, op telefoon en computer.",
+      "blocks": [
+        {
+          "h": "1. Memoriseren: luister en herhaal",
+          "ul": [
+            "Kies verzen uit een soera of een volledige mushafpagina en selecteer een recitant.",
+            "Herhaal elk vers maximaal 20 keer en het hele fragment zo vaak als je wilt, zelfs eindeloos.",
+            "Aaneenschakelen: eerst vers 1, daarna 1–2, vervolgens 1–3… totdat het fragment één geheel vormt.",
+            "Stel na elk vers een pauze in om het zelf te herhalen: even lang of twee keer zo lang, met zichtbare tekst, hints of verborgen tekst."
+          ]
+        },
+        {
+          "h": "2. Reciteren: vijf manieren om jezelf te toetsen",
+          "ul": [
+            "Live recitatie: reciteer het hele fragment uit het hoofd; woorden verschijnen terwijl je verdergaat. Correct is groen, fout rood en overgeslagen oranje.",
+            "Tik om te onthullen: verberg alle of een deel van de tekst, tik op een woord om het te tonen en beoordeel daarna elk vers.",
+            "Stem, vers voor vers: elk woord wordt als correct of overgeslagen gemarkeerd; bekijk tajwidregels en luister naar de uitspraak van de recitant.",
+            "Schrijven: schrijf het vers uit je hoofd op en controleer het.",
+            "Oefeningen: maak het vers af, kies het volgende vers, vind het ontbrekende woord, zet woorden in de juiste volgorde of kies de soera. Foute antwoorden komen uit vergelijkbare verzen."
+          ],
+          "p": [
+            "‘Vanaf een willekeurige plek’ kiest drie verzen die je al kent en vraagt je vanaf daar verder te reciteren, zoals een docent dat zou doen."
+          ]
+        },
+        {
+          "h": "3. Herhalen: elk vers op het juiste moment",
+          "p": [
+            "Elk gereciteerd vers krijgt een nieuwe herhaaldatum. Hoe beter je het beheerst, hoe langer het interval wordt; een fout brengt het terug naar morgen. Op het tabblad Herhalen zie je wat je vandaag moet oefenen en welke verzen het moeilijkst zijn."
+          ]
+        },
+        {
+          "h": "4. Voortgang: fouten, sessies en badges",
+          "ul": [
+            "Belangrijkste statistieken: gememoriseerde verzen, nauwkeurigheid, sessies, minuten en je langste reeks.",
+            "De memorisatiekaart toont per soera hoe goed je die kent en welke dagen je de afgelopen 18 weken actief was.",
+            "Je meest voorkomende fouten, met voor elke fout een opname van je stem.",
+            "Sessies en opnamen, ook recitaties die je ergens anders deed, bijvoorbeeld in de les of moskee.",
+            "Badges die je aanmoedigen om door te gaan."
+          ]
+        },
+        {
+          "h": "5. Mijn plan: een doel en een dagelijkse portie",
+          "p": [
+            "Kies een juz of soera, de dagelijkse hoeveelheid in verzen of pagina's, de volgorde (vanaf het begin of het einde, zoals kinderen Juz Amma leren) en eventueel een einddatum. Je ziet de portie voor elke dag; voeg een herinnering toe aan je agenda en print een voortgangsrapport."
+          ]
+        },
+        {
+          "h": "Andere functies",
+          "ul": [
+            "Vergelijkbare verzen: een knop toont verwante passages en markeert de afwijkende woorden.",
+            "Een vers herkennen via je stem: reciteer en de pagina zoekt waar het staat.",
+            "Weergave van de Mushaf van Medina met de oorspronkelijke schrijfwijze en regels, of gewone tekst.",
+            "Profielen voor meerdere personen op hetzelfde apparaat, ieder met eigen voortgang.",
+            "Voortgang wordt op het apparaat opgeslagen; exporteer een back-upbestand om die over te zetten.",
+            "Deel je resultaat en opname."
+          ]
+        },
+        {
+          "p": [
+            "De memorisatiepagina is een hulpmiddel om zelfstandig te oefenen en vervangt geen docent die je tajwid controleert."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Is de memorisatiepagina gratis?",
+          "Ja. Alle functies zijn gratis en je hebt geen account nodig."
+        ],
+        [
+          "Werkt het op een telefoon?",
+          "Ja, in de browser op telefoon en computer. Voor hardop reciteren moet je microfoontoegang geven."
+        ],
+        [
+          "Controleert het de tajwid?",
+          "Nee. Hardop reciteren vergelijkt uitgesproken woorden met de verzen, maar beoordeelt de tajwid niet."
+        ]
+      ],
+      "cta": "Open de memorisatiepagina",
+      "keywords": [
+        "Koran online memoriseren",
+        "app om de Koran te memoriseren",
+        "hifz van de Koran",
+        "Koran online reciteren",
+        "memorisatie van de Koran controleren",
+        "Koran herhalen"
+      ]
+    },
+    "recite-aloud": {
+      "title": "Reciteer de Koran uit het hoofd en controleer elk woord met AI",
+      "description": "Reciteer de Koran hardop uit het hoofd: AI markeert elk woord als correct, fout of overgeslagen en bewaart je stem bij elke fout. Gratis.",
+      "lead": "Live recitatie luistert terwijl je uit het hoofd reciteert. Woorden verschijnen één voor één en elke fout wordt meteen zichtbaar, alsof iemand je recitatie volgt.",
+      "blocks": [
+        {
+          "h": "Zo begin je",
+          "ol": [
+            "Open de memorisatiepagina en kies een soera met verzen, of een pagina uit de mushaf.",
+            "Open ‘Reciteren’, kies ‘Live recitatie’ en daarna ‘Begin met reciteren’.",
+            "Tik op de microfoon, geef toestemming en reciteer duidelijk.",
+            "Tik na afloop op ‘Klaar’ om het resultaat te bekijken."
+          ]
+        },
+        {
+          "h": "Wat de kleuren betekenen",
+          "ul": [
+            "Groen: correct gereciteerd woord.",
+            "Rood: anders uitgesproken woord; tik er na de sessie op om te zien wat is herkend.",
+            "Oranje: overgeslagen woord.",
+            "Paars: woord dat met ‘Hint’ is getoond omdat je het vergeten was."
+          ]
+        },
+        {
+          "h": "Persoonlijke opties",
+          "ul": [
+            "Kies wat je verbergt: elk woord, een willekeurig percentage, alles behalve de eerste letter of niets.",
+            "‘Stop bij de eerste fout totdat ik die verbeter’.",
+            "‘Hint’ toont het volgende woord; met ‘Pauze’ stop je wanneer je wilt.",
+            "Kies nauwkeurigere AI-spraakherkenning of de snellere herkenning van je browser.",
+            "Kies de Mushaf van Medina of gewone tekst en verberg desgewenst de versnummers."
+          ]
+        },
+        {
+          "h": "Na het reciteren",
+          "p": [
+            "Je ziet de juiste verzen en woorden. Bij elke fout staat een fragment van je stem en de opname van de hele sessie. Oefen de foutieve verzen meteen opnieuw en deel het resultaat en de audio. Fouten worden opgeslagen bij ‘Voortgang’, zodat je ziet welke woorden lastig zijn."
+          ]
+        },
+        {
+          "h": "Vers voor vers, met tajwid",
+          "p": [
+            "Kies ‘Mijn stem’ om rustig te oefenen: reciteer één vers tegelijk, controleer juiste en overgeslagen woorden, vergelijk je opname met die van de recitant en open de tajwidregels. Tik op een woord om de uitspraak van de recitant te horen."
+          ]
+        },
+        {
+          "h": "Voor het beste resultaat",
+          "ul": [
+            "Reciteer op een rustige plek dicht bij de microfoon.",
+            "Spreek duidelijk; pauzes tussen verzen zijn geen probleem.",
+            "Zet andere geluiden op je apparaat uit."
+          ]
+        },
+        {
+          "p": [
+            "De memorisatiepagina is een hulpmiddel om zelfstandig te oefenen en vervangt geen docent die je tajwid controleert."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Controleert hardop reciteren de tajwid?",
+          "Nee. Het vergelijkt uitgesproken woorden met de verzen, maar beoordeelt geen verlengingen, ghunna of articulatiepunten."
+        ],
+        [
+          "Heb ik een account nodig?",
+          "Nee, open de pagina en begin."
+        ],
+        [
+          "Werkt het op iPhone en Android?",
+          "Ja, in de browser nadat je microfoontoegang hebt toegestaan."
+        ]
+      ],
+      "cta": "Begin met hardop reciteren",
+      "keywords": [
+        "Koran online reciteren",
+        "Koranrecitatie controleren",
+        "memorisatietest Koran",
+        "Koran reciteren met AI",
+        "recitatiecontrole"
+      ]
+    },
+    "hide-and-reveal": {
+      "title": "Test je hifz: verberg woorden en verzen en onthul ze met één tik",
+      "description": "Verberg verzen of woorden om je geheugen te testen; tik om de tekst te onthullen en beoordeel elk vers om je herhaling te plannen.",
+      "lead": "‘Tik om te onthullen’ verbergt de hele tekst of een deel ervan. Reciteer uit je hoofd, tik op een vergeten woord om het te tonen en beoordeel daarna hoe goed je elk vers kende. Je hebt geen microfoon nodig, dus je kunt dit overal gebruiken.",
+      "blocks": [
+        {
+          "h": "Wat wordt verborgen",
+          "ul": [
+            "Elk woord: een volledige geheugentest.",
+            "Willekeurige woorden: 10, 20, 30, 50 of 70 procent van de woorden; de selectie verandert telkens wanneer je opnieuw verbergt.",
+            "Alles behalve de eerste letter: een kleine aanwijzing.",
+            "Niets: lees en herhaal met de tekst zichtbaar."
+          ]
+        },
+        {
+          "h": "Hoe verborgen woorden worden weergegeven",
+          "ul": [
+            "Leeg, of met een lichte omtrek die de vorm van het woord toont zonder de letters.",
+            "Eén tik onthult een woord; twee snelle tikken onthullen het hele vers. Je kunt ook instellen dat één tik het hele vers toont.",
+            "Tik op het versnummer om het volledige vers te tonen.",
+            "Verberg de versnummers of toon het eerste woord van elk vers."
+          ]
+        },
+        {
+          "h": "Beoordeel elk vers",
+          "p": [
+            "Geef na het onthullen aan hoe goed je het vers kende. Die beoordeling bepaalt wanneer je het opnieuw moet herhalen."
+          ],
+          "ul": [
+            "Vergeten: morgen opnieuw.",
+            "Moeilijk: eerder dan normaal opnieuw.",
+            "Goed: het interval wordt één niveau langer.",
+            "Makkelijk: het interval wordt twee niveaus langer."
+          ]
+        },
+        {
+          "h": "Stap voor stap",
+          "p": [
+            "Begin met enkele verborgen woorden en een lichte omtrek. Verberg daarna meer woorden en uiteindelijk alles. Als je er klaar voor bent, ga je verder met live hardop reciteren."
+          ]
+        },
+        {
+          "h": "In de vorm van de Mushaf van Medina",
+          "p": [
+            "Het fragment wordt getoond met de schrijfwijze, regels en pagina's van de Mushaf van Medina. Zo leer je elk vers op de plek waar je het in je mushaf ziet. Je kunt ook gewone tekst kiezen."
+          ]
+        },
+        {
+          "p": [
+            "De memorisatiepagina is een hulpmiddel om zelfstandig te oefenen en vervangt geen docent die je tajwid controleert."
+          ]
+        }
+      ],
+      "cta": "Test je geheugen",
+      "keywords": [
+        "Koran memorisatietest",
+        "verzen verbergen om te memoriseren",
+        "Koran memorisatiequiz",
+        "Koran herhalen"
+      ]
+    },
+    "listen-and-repeat": {
+      "title": "De Koran memoriseren door te luisteren, te herhalen en verzen te verbinden",
+      "description": "Memoriseer de Koran door naar je favoriete recitant te luisteren, elk vers te herhalen en de verzen stap voor stap aan elkaar te koppelen, met een pauze om na te zeggen.",
+      "lead": "Het tabblad ‘Memoriseren’ herhaalt verzen met de stem van de recitant die je kiest en volgens je instellingen, totdat je ze kent. Daarna kun je met één tik gaan reciteren.",
+      "blocks": [
+        {
+          "h": "Stappen",
+          "ol": [
+            "Kies verzen uit een soera of een mushafpagina en selecteer een recitant.",
+            "Kies hoe je wilt herhalen: vers voor vers of aaneengeschakeld.",
+            "Stel in hoe vaak elk vers en het volledige fragment worden herhaald.",
+            "Kies een pauze na elk vers om het na te zeggen: even lang of twee keer zo lang.",
+            "Druk op Afspelen en herhaal na de recitant.",
+            "Als je het kent, tik je op ‘Reciteer dit fragment nu’."
+          ]
+        },
+        {
+          "h": "Stap voor stap verbinden",
+          "p": [
+            "Eerst vers 1, daarna vers 1 en 2 samen, vervolgens de eerste drie… Zo wordt het fragment één geheel in plaats van losse verzen."
+          ]
+        },
+        {
+          "h": "De tekst tijdens het memoriseren",
+          "ul": [
+            "Zichtbaar: lees mee met de recitant.",
+            "Alleen het eerste woord: een geheugensteun.",
+            "Verborgen: vertrouw op je geheugen.",
+            "Het gereciteerde woord wordt gemarkeerd bij recitanten waarvoor woordtiming beschikbaar is."
+          ]
+        },
+        {
+          "h": "Handige extra's",
+          "ul": [
+            "Snelheid: iets langzamer of sneller.",
+            "Tik op een willekeurig vers om daar te beginnen.",
+            "Op de computer: de spatiebalk start of pauzeert; de pijltjestoetsen gaan naar het vorige of volgende vers.",
+            "Het scherm blijft aan terwijl je luistert."
+          ]
+        },
+        {
+          "p": [
+            "De memorisatiepagina is een hulpmiddel om zelfstandig te oefenen en vervangt geen docent die je tajwid controleert."
+          ]
+        }
+      ],
+      "cta": "Begin met memoriseren",
+      "keywords": [
+        "hoe de Koran memoriseren",
+        "Koran memoriseren door herhaling",
+        "Juz Amma memoriseren",
+        "Koran luisteren en herhalen"
+      ]
+    },
+    "similar-ayahs": {
+      "title": "Vergelijkbare Koranverzen: leer mutashabihat onderscheiden",
+      "description": "Bekijk vergelijkbare verzen met verschillend gekleurde woorden en oefen met verzen aanvullen, ontbrekende woorden vinden en de juiste soera herkennen.",
+      "lead": "Een van de grootste uitdagingen bij het memoriseren zijn verzen die op verschillende plaatsen bijna hetzelfde zijn. Je kunt ongemerkt van het ene naar het andere vers overschakelen. De Hifz-pagina toont deze verzen en helpt je ze te onderscheiden.",
+      "blocks": [
+        {
+          "h": "Vergelijkbare verzen vinden",
+          "ol": [
+            "Kies je fragment op het tabblad ‘Memoriseren’.",
+            "Naast elk vers met een vergelijkbaar vers staat de knop ‘≈ Vergelijkbaar’.",
+            "Tik erop om verwante verzen te zien, met afwijkende woorden in kleur en een link naar elk vers."
+          ],
+          "p": [
+            "De overeenkomst wordt op basis van de tekst berekend: twee verzen die een reeks van minstens drie woorden delen, of twee korte verzen die bijna identiek zijn. Dit is een hulpmiddel bij het memoriseren, geen wetenschappelijke classificatie."
+          ]
+        },
+        {
+          "h": "Oefeningen met vergelijkbare verzen",
+          "p": [
+            "Kies bij ‘Reciteren’ de optie ‘Oefeningen’. Foute antwoorden op vragen over het fragment zijn afkomstig uit vergelijkbare verzen, zodat je juist oefent op de plekken waar je je vergist."
+          ],
+          "ul": [
+            "Maak het vers af.",
+            "Welk vers komt hierna?",
+            "Vind het ontbrekende woord.",
+            "Zet de woorden in de juiste volgorde.",
+            "In welke soera staat het: een vers met een vergelijkbaar vers elders."
+          ]
+        },
+        {
+          "h": "Na elk antwoord",
+          "p": [
+            "Het juiste antwoord wordt groen en het volledige vers met de vindplaats verschijnt. Aan het einde zie je je resultaat en fouten en kun je de foutieve verzen opnieuw oefenen. De oefeningen zijn alleen bedoeld om te oefenen en veranderen je herhaaldatums niet."
+          ]
+        },
+        {
+          "p": [
+            "De memorisatiepagina is een hulpmiddel om zelfstandig te oefenen en vervangt geen docent die je tajwid controleert."
+          ]
+        }
+      ],
+      "cta": "Begin met de oefeningen",
+      "keywords": [
+        "vergelijkbare Koranverzen",
+        "mutashabihat",
+        "Koran memorisatieoefeningen",
+        "vragen over de Koran"
+      ]
+    },
+    "daily-routine": {
+      "title": "Zelf de Koran memoriseren: een eenvoudige dagelijkse routine van 20 minuten",
+      "description": "Een dagelijkse routine om zelfstandig de Koran te memoriseren: herhaal wat gepland staat, leer de portie van vandaag door te luisteren en te herhalen en reciteer die daarna hardop.",
+      "lead": "Een beetje oefenen elke dag helpt het memoriseren het best. Dit is een voorgestelde routine met de Hifz-pagina; pas de tijden aan je eigen tempo aan.",
+      "blocks": [
+        {
+          "h": "Eenmalig, voordat je begint",
+          "ol": [
+            "Open ‘Mijn plan’ en stel een doel in: een juz of soera en een kleine dagelijkse hoeveelheid.",
+            "Voeg een dagelijkse herinnering toe aan de agenda van je telefoon."
+          ]
+        },
+        {
+          "h": "Elke dag",
+          "ol": [
+            "Eerst herhalen (5 minuten): open ‘Herhalen’ en tik op ‘Begin met de herhaling van vandaag’.",
+            "Nieuwe portie (10 minuten): tik in ‘Mijn plan’ op ‘Begin met de portie van vandaag’, luister en herhaal en probeer de aaneengeschakelde modus.",
+            "Reciteren (5 minuten): tik op ‘Reciteer’ en reciteer hardop uit je hoofd, of gebruik ‘Tik om te onthullen’ wanneer hardop reciteren niet mogelijk is.",
+            "Als je verzen fout had, tik dan in het resultaat op ‘Oefen de verzen die ik fout had’."
+          ]
+        },
+        {
+          "h": "Een keer per week",
+          "ul": [
+            "Probeer ‘Vanaf een willekeurige plek’.",
+            "Open ‘Voortgang’ en tik op ‘Reciteer de moeilijkste verzen’.",
+            "Doe oefeningen met vergelijkbare verzen."
+          ]
+        },
+        {
+          "p": [
+            "De memorisatiepagina is een hulpmiddel om zelfstandig te oefenen en vervangt geen docent die je tajwid controleert."
+          ]
+        }
+      ],
+      "cta": "Begin met de routine van vandaag",
+      "keywords": [
+        "routine om de Koran te memoriseren",
+        "elke dag de Koran memoriseren",
+        "zelf de Koran memoriseren"
+      ]
+    },
+    "juz-amma-kids": {
+      "title": "Kinderen thuis Juz Amma leren: praktische stappen",
+      "description": "Help je kind thuis Juz Amma te memoriseren: een profiel per kind, beginnen aan het einde van de juz, een korte dagelijkse portie en badges.",
+      "lead": "Kinderen kunnen de Hifz-pagina samen met hun ouders gebruiken. Elk kind heeft een eigen profiel en voortgang; korte verzen worden herhaald met de stem van een recitant en badges vieren de resultaten.",
+      "blocks": [
+        {
+          "h": "Maak het profiel van je kind",
+          "ol": [
+            "Tik op ‘＋ Nog iemand’ en voer de naam van je kind in.",
+            "Kies bij ‘Mijn plan’ juz 30, een kleine dagelijkse hoeveelheid en de volgorde ‘vanaf het einde’, zoals kinderen traditioneel leren."
+          ]
+        },
+        {
+          "h": "Memoriseren",
+          "ul": [
+            "Kies een recitant die je kind leuk vindt en herhaal elk vers vaak.",
+            "Laat na elk vers een pauze zodat je kind het kan nazeggen.",
+            "Toon de tekst, daarna alleen het eerste woord en verberg hem vervolgens."
+          ]
+        },
+        {
+          "h": "Reciteren",
+          "ul": [
+            "‘Tik om te onthullen’ is leuk voor kinderen: ze tikken op een vergeten woord om het te zien.",
+            "Of gebruik live hardop reciteren, waarbij woorden groen worden zodra ze goed zijn uitgesproken.",
+            "Badges en de memorisatiekaart moedigen kinderen aan om door te gaan."
+          ]
+        },
+        {
+          "h": "Voor ouders",
+          "ul": [
+            "Een kort moment elke dag werkt beter dan lange, onregelmatige sessies.",
+            "Beheersing gaat vóór hoeveelheid: ga verder wanneer de vorige portie goed wordt gereciteerd.",
+            "Luister zelf ook mee: het hulpmiddel vergelijkt woorden, maar beoordeelt de tajwid niet."
+          ]
+        },
+        {
+          "p": [
+            "De memorisatiepagina is een hulpmiddel om zelfstandig te oefenen en vervangt geen docent die je tajwid controleert."
+          ]
+        }
+      ],
+      "cta": "Maak een plan voor je kind",
+      "keywords": [
+        "kinderen de Koran leren",
+        "Juz Amma voor kinderen",
+        "Koran memoriseren voor kinderen",
+        "Koran thuis"
+      ]
+    },
+    "mushaf-page-a-day": {
+      "title": "Elke dag één mushafpagina memoriseren met de Mushaf van Medina",
+      "description": "Memoriseer de Koran pagina voor pagina zoals in de Mushaf van Medina, met een dagelijks paginaplan en recitatie van de volledige pagina.",
+      "lead": "Veel mensen memoriseren per pagina: het beeld van de pagina blijft in het geheugen en helpt onthouden waar een vers staat. De pagina toont verzen met de schrijfwijze, regels en paginanummers van de Mushaf van Medina.",
+      "blocks": [
+        {
+          "h": "Kies de pagina",
+          "ol": [
+            "Kies bij ‘Memoriseren’ de optie ‘Een mushafpagina’ en voer het nummer in.",
+            "Kies de tekstweergave ‘Mushaf van Medina’.",
+            "Luister en herhaal en ga daarna naar ‘Reciteren’."
+          ]
+        },
+        {
+          "h": "Reciteer de pagina",
+          "ul": [
+            "Live recitatie en ‘Tik om te onthullen’ tonen de pagina op de oorspronkelijke regels, met een scheiding waar de pagina wisselt.",
+            "Verberg de versnummers voor een moeilijkere test."
+          ]
+        },
+        {
+          "h": "Een plan in pagina's",
+          "p": [
+            "Stel bij ‘Mijn plan’ de hoeveelheid in pagina's in. De dagelijkse portie bestaat dan uit één volledige pagina."
+          ]
+        },
+        {
+          "p": [
+            "De memorisatiepagina is een hulpmiddel om zelfstandig te oefenen en vervangt geen docent die je tajwid controleert."
+          ]
+        }
+      ],
+      "cta": "Memoriseer de pagina van vandaag",
+      "keywords": [
+        "elke dag een Koranpagina memoriseren",
+        "Mushaf van Medina",
+        "Koran per pagina memoriseren"
+      ]
+    },
+    "ai-recitation": {
+      "title": "De Koran reciteren met AI: werking en beperkingen",
+      "description": "Lees hoe hardop reciteren je spraak herkent en woord voor woord vergelijkt met de verzen, welke directe en AI-motoren beschikbaar zijn en wat ze niet kunnen.",
+      "lead": "Terwijl je uit het hoofd reciteert, zet de pagina je stem om in woorden en vergelijkt die in de juiste volgorde met de woorden van de verzen. Zo wordt bepaald of elk woord correct, fout of overgeslagen is.",
+      "blocks": [
+        {
+          "h": "Twee herkenningsmotoren",
+          "ul": [
+            "Direct ⚡: de spraakherkenning van je browser; woorden verschijnen terwijl je ze uitspreekt. Dit is de standaardkeuze.",
+            "AI: nauwkeuriger bij recitatie en verlengingen, iets langzamer en bewaart bij elke fout een fragment van je stem.",
+            "Als je browser geen directe motor heeft, wordt AI gebruikt."
+          ]
+        },
+        {
+          "h": "Hoe woorden worden vergeleken",
+          "p": [
+            "Letters worden zonder klinkertekens vergeleken. Letters die vergelijkbaar klinken (qaf en kaf, sad en sin, dad en dal) tellen als dezelfde klank, zodat een correct woord niet alleen door de schrijfwijze als fout wordt gemarkeerd. Je positie in het fragment wordt tijdens het reciteren gevolgd."
+          ]
+        },
+        {
+          "h": "Wat het niet kan",
+          "ul": [
+            "Het beoordeelt geen tajwid: verlengingen, ghunna of articulatiepunten.",
+            "In een lawaaierige omgeving of bij zeer snel reciteren kan het fouten maken.",
+            "Een fout die sterk op het juiste woord lijkt, kan onopgemerkt blijven."
+          ]
+        },
+        {
+          "p": [
+            "De memorisatiepagina is een hulpmiddel om zelfstandig te oefenen en vervangt geen docent die je tajwid controleert."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Welke motor moet ik kiezen?",
+          "Direct voor snelheid bij dagelijks oefenen; AI voor meer nauwkeurigheid en om je stem bij elke fout op te slaan."
+        ],
+        [
+          "Werkt het zonder internet?",
+          "Nee, beide motoren hebben een internetverbinding nodig."
+        ]
+      ],
+      "cta": "Probeer hardop te reciteren",
+      "keywords": [
+        "Koranrecitatie met AI",
+        "Koranrecitatie controleren",
+        "spraakherkenning voor de Koran"
+      ]
+    },
+    "review-and-plan": {
+      "title": "Hifz- en herhaalplan voor de Koran: doelen en voortgang",
+      "description": "Stel een doel in om een juz of soera te memoriseren met een dagelijkse hoeveelheid, herhaal elk vers op tijd met gespreide herhaling en volg je fouten en voortgang.",
+      "lead": "Memorisatie blijft behouden door herhaling. De pagina bepaalt wat je elke dag moet memoriseren en herhalen en laat zien waar je de meeste fouten maakt.",
+      "blocks": [
+        {
+          "h": "Stel je doel in",
+          "ol": [
+            "Open ‘Mijn plan’ en kies ‘Nieuw doel’.",
+            "Kies een juz of soera.",
+            "Kies de dagelijkse hoeveelheid in verzen of pagina's.",
+            "Kies de volgorde: vanaf het begin of vanaf het einde, zoals kinderen Juz Amma leren.",
+            "Stel desgewenst een einddatum in en tik op ‘Doel toevoegen’."
+          ],
+          "p": [
+            "De portie van vandaag verschijnt met knoppen om die te memoriseren en te reciteren. Voeg een dagelijkse herinnering toe aan de agenda van je telefoon."
+          ]
+        },
+        {
+          "h": "Op tijd herhalen",
+          "p": [
+            "Elk gereciteerd vers krijgt een herhaaldatum die verder weg komt te liggen naarmate je het beter beheerst: één dag, twee, vier, een week en uiteindelijk maximaal vier maanden. Een fout brengt het terug naar morgen. Open dagelijks ‘Herhalen’ en tik op ‘Begin met de herhaling van vandaag’."
+          ]
+        },
+        {
+          "h": "Volg je voortgang",
+          "ul": [
+            "Gememoriseerde verzen, nauwkeurigheid van de afgelopen week, sessies, minuten en je langste reeks.",
+            "Je nauwkeurigheid per sessie.",
+            "Een kaart van alle soera's, gevuld naar gelang je beheersing (tik op een soera om die te memoriseren), en een vak voor elke actieve dag.",
+            "De verzen en woorden die je het vaakst fout hebt, met een knop om ze te oefenen.",
+            "Je sessies met de bijbehorende opnamen.",
+            "Registreer recitaties die je ergens anders hebt gedaan, in een les of moskee.",
+            "Badges voor je doorzettingsvermogen."
+          ]
+        },
+        {
+          "h": "Voor jou en je gezin",
+          "p": [
+            "Voeg op hetzelfde apparaat een profiel toe voor elk gezinslid, ieder met een eigen plan en lokaal opgeslagen voortgang. Exporteer een bestand om de gegevens over te zetten en print een rapport."
+          ]
+        },
+        {
+          "p": [
+            "De memorisatiepagina is een hulpmiddel om zelfstandig te oefenen en vervangt geen docent die je tajwid controleert."
+          ]
+        }
+      ],
+      "cta": "Maak je plan",
+      "keywords": [
+        "Koran memorisatieplan",
+        "schema om de Koran te memoriseren",
+        "Koran herhalen",
+        "gespreide herhaling Koran",
+        "hifz voortgang bijhouden"
+      ]
+    }
+  },
+  "guides": {
+    "read-quran-online": {
+      "title": "De Koran online lezen met de Mushaf van Medina, tafsir en recitatie",
+      "description": "Lees de Koran per pagina of vers met de Mushaf van Medina, tafsir, vertalingen, gekleurde tajwid en recitatie.",
+      "lead": "De Koransectie van Kunuz Al Mihrab brengt lezen, luisteren en begrijpen samen: de mushaf zoals je die kent, met betekenissen, vertalingen en de recitatie van jouw keuze.",
+      "blocks": [
+        {
+          "h": "Twee manieren om te lezen",
+          "ul": [
+            "Lezen (mushaf): de pagina's van de Mushaf van Medina met de oorspronkelijke schrijfwijze en regels.",
+            "Vers voor vers: elk vers afzonderlijk, met de extra functies die je kiest."
+          ]
+        },
+        {
+          "h": "Extra informatie onder elk vers",
+          "ul": [
+            "Betekenissen: Al-Muyassar of een andere beschikbare tafsir.",
+            "Vertalingen: maximaal vijf onder elk vers.",
+            "Woord voor woord: de betekenis van elk woord; tik erop om het te horen.",
+            "Tajwidkleuren: elke regel heeft een eigen kleur, met een legenda."
+          ]
+        },
+        {
+          "h": "Luisteren",
+          "ul": [
+            "Kies een recitant en speel de soera af, of gebruik ‘Luister vanaf hier’ bij een willekeurig vers.",
+            "Het vers dat wordt afgespeeld, wordt gemarkeerd.",
+            "De audiospeler blijft beschikbaar terwijl je door de website navigeert."
+          ]
+        },
+        {
+          "h": "Leescomfort",
+          "ul": [
+            "De Koranpagina's openen met rustige leeskleuren; je kunt ook een licht of donker thema kiezen.",
+            "Pas de tekstgrootte aan en kies de uthmani-schrijfwijze of gewone tekst.",
+            "Tik op een vers in de mushaf om vanaf daar te luisteren of het als afbeelding te delen."
+          ]
+        }
+      ],
+      "cta": "Open de Koran",
+      "keywords": [
+        "Koran online lezen",
+        "Mushaf van Medina",
+        "Koran met tafsir",
+        "Koran met gekleurde tajwid"
+      ]
+    },
+    "khatma-planner": {
+      "title": "De Koran uitlezen: een dagelijks plan dat de mushaf over de dagen verdeelt",
+      "description": "Kies in hoeveel dagen je de Koran wilt uitlezen. De 604 mushafpagina's worden gelijkmatig verdeeld en je ziet de portie van vandaag en je voortgang.",
+      "lead": "De Khatma-pagina plant het lezen van de volledige mushaf binnen de periode die je kiest en houdt bij wat je hebt gelezen.",
+      "blocks": [
+        {
+          "h": "Zo begin je",
+          "ol": [
+            "Open ‘De Koran uitlezen’.",
+            "Kies het aantal dagen: 3, 7, 10, 15, 20, 30, 60 of 90.",
+            "De pagina's worden gelijkmatig verdeeld en je portie voor vandaag verschijnt.",
+            "Open de portie, lees die en markeer haar als voltooid."
+          ]
+        },
+        {
+          "h": "Voortgang volgen",
+          "ul": [
+            "Bekijk elke dag en welke dagen zijn afgerond.",
+            "Je voortgang blijft op je apparaat opgeslagen.",
+            "Een maand (30 dagen) komt neer op ongeveer 20 pagina's per dag."
+          ]
+        }
+      ],
+      "cta": "Begin je khatma",
+      "keywords": [
+        "khatma-planner",
+        "Koran in één maand uitlezen",
+        "dagelijks Koranleesplan"
+      ]
+    },
+    "ayah-video-maker": {
+      "title": "Video's en afbeeldingen van Koranverzen maken en delen met recitatie",
+      "description": "Maak een video van verzen met je favoriete recitant en de schrijfwijze van de Mushaf van Medina, of maak een deelbare afbeelding van een willekeurig vers.",
+      "lead": "Deel elk vers met één tik als kant-en-klare afbeelding of maak een video met recitatie waarin het uitgesproken woord wordt gemarkeerd. Alles gebeurt op je eigen apparaat.",
+      "blocks": [
+        {
+          "h": "Een afbeelding met één tik",
+          "ol": [
+            "Open de mushaf en tik op een vers.",
+            "Tik op ‘Delen’: het vers verschijnt in de stijl van Kunuz Al Mihrab, binnen een verlichte mihrab.",
+            "Tik op ‘Afbeelding delen’ of ‘Downloaden’."
+          ]
+        },
+        {
+          "h": "Een video met recitatie",
+          "ol": [
+            "Open ‘Versvideo's’ of kies ‘Video met recitatie’ in het deelmenu.",
+            "Kies de soera, de verzen (maximaal 20) en de recitant.",
+            "Kies staand, vierkant of liggend formaat.",
+            "Download de video en laat de pagina open totdat het proces klaar is."
+          ],
+          "p": [
+            "Toon een vertaling onder het vers, markeer het uitgesproken woord en kies de achtergrond en tekstkleur."
+          ]
+        }
+      ],
+      "cta": "Maak een versvideo",
+      "keywords": [
+        "Koranvideo maken",
+        "afbeeldingen van Koranverzen",
+        "versvideo met recitatie"
+      ]
+    },
+    "quran-radio": {
+      "title": "Online Koranradio: onafgebroken recitatie",
+      "description": "Luister online naar de Koranradio: kies een zender van één recitant of een gemengde zender; soera's worden automatisch, willekeurig en onafgebroken afgespeeld.",
+      "lead": "Wil je thuis of op het werk de Koran laten afspelen zonder telkens iets te kiezen? De radio speelt recitaties automatisch af.",
+      "blocks": [
+        {
+          "h": "Hoe het werkt",
+          "ul": [
+            "‘Gemengde recitaties’: verschillende recitanten en soera's na elkaar.",
+            "Zenders van recitanten: willekeurige soera's van één recitant.",
+            "De weergave gaat door terwijl je op de website navigeert."
+          ]
+        }
+      ],
+      "cta": "Start de radio",
+      "keywords": [
+        "online Koranradio",
+        "Koran zonder onderbreking",
+        "radio met Koranrecitatie"
+      ]
+    },
+    "adhkar-counter": {
+      "title": "Adhkar-teller en digitale tasbih",
+      "description": "Een teller voor dagelijkse adhkar met bron en aantal herhalingen, plus een digitale tasbih die je telling op je apparaat bewaart.",
+      "lead": "De adhkar-pagina telt de herhalingen voor je, zodat je zelf niet hoeft bij te houden hoe vaak je iets hebt gezegd.",
+      "blocks": [
+        {
+          "h": "Wat erin zit",
+          "ul": [
+            "Dagelijkse adhkar, elk met het eigen aantal en de bron.",
+            "Tik om te tellen; een item wordt gemarkeerd zodra het doel is bereikt.",
+            "Een digitale tasbih die voor je telt.",
+            "De telling van elke dag blijft op je apparaat opgeslagen."
+          ]
+        }
+      ],
+      "cta": "Open de adhkar",
+      "keywords": [
+        "adhkar-teller",
+        "digitale tasbih",
+        "dhikr-teller",
+        "adhkar in de ochtend en avond"
+      ]
+    },
+    "quran-search": {
+      "title": "Zoeken in de Koran op woord of zin, met of zonder klinkertekens",
+      "description": "Zoek elk woord of elke zin in de Koran, met of zonder klinkertekens of als exacte woordgroep, inclusief vertalingen van de betekenissen.",
+      "lead": "Weet je nog woorden uit een vers, maar niet waar het staat? Typ ze in de zoekfunctie of reciteer ze op de memorisatiepagina.",
+      "blocks": [
+        {
+          "h": "Manieren om te zoeken",
+          "ul": [
+            "Typ met of zonder klinkertekens.",
+            "‘Exacte zin’ vindt woorden in dezelfde volgorde.",
+            "De zoekfunctie doorzoekt de Koran en vertalingen van de betekenissen.",
+            "Je ziet suggesties en recente zoekopdrachten."
+          ]
+        },
+        {
+          "h": "Zoeken met je stem",
+          "p": [
+            "Gebruik op de Hifz-pagina ‘Een vers herkennen met je stem’: reciteer het en de pagina vindt waar het staat."
+          ]
+        }
+      ],
+      "cta": "Zoek in de Koran",
+      "keywords": [
+        "zoeken in de Koran",
+        "een Koranvers vinden",
+        "woord zoeken in de Koran"
+      ]
+    }
+  }
+}
