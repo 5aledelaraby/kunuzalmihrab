@@ -1,7 +1,7 @@
 ---
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
-import { assertLocale, localePaths } from "../../lib/site";
+import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -35,9 +35,18 @@ const L = ar
       reference: "References",
       credit: "Source: Encyclopedia of Translated Prophetic Hadiths (HadeethEnc.com)",
     };
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+    { "@type": "ListItem", position: 2, name: L.title, item: `${siteRoot}/${locale}/hadith` },
+  ],
+}];
 ---
 
-<Base locale={locale} title={L.title} path="/hadith" description={L.intro}>
+<Base locale={locale} title={L.title} path="/hadith" description={L.intro} jsonLd={jsonLd}>
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: L.title, href: `/${locale}/hadith` }]} />
     <h1>{L.title}</h1>
