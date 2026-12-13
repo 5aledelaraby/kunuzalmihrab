@@ -140,6 +140,20 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
 
   const track = currentTrack(state);
   const url = currentUrl(state);
+  // Prepare the next surah shortly before the current one ends. This is a best-effort
+  // browser-cache warmup; the active audio element remains the single playback source.
+  const nextUrl = useMemo(() => {
+    if (state.position + 1 < state.order.length) {
+      const next = state.queue[state.order[state.position + 1]!];
+      return next?.urls[0] ?? null;
+    }
+    if (state.repeat === "all" && state.order.length > 0) {
+      const first = state.queue[state.order[0]!];
+      return first?.urls[0] ?? null;
+    }
+    return null;
+  }, [state.queue, state.order, state.position, state.repeat]);
+  const preloadRef = useRef<HTMLAudioElement | null>(null);
   const surahName = useCallback(
     (n: number) => {
       const s = catalogRef.current?.surahs[n - 1];
@@ -517,6 +531,19 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
       .catch((err: unknown) => console.warn("[kunuz-al-mihrab] could not restore player", err));
   }, []);
 
+  // Discard a stale preload when the active track changes or the player is closed.
+  useEffect(() => {
+    return () => {
+      const pending = preloadRef.current;
+      if (pending) {
+        pending.pause();
+        pending.removeAttribute("src");
+        pending.load();
+        preloadRef.current = null;
+      }
+    };
+  }, [url]);
+
   // Drive the <audio> element from state.
   useEffect(() => {
     const a = audioRef.current;
@@ -757,6 +784,22 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
         onTimeUpdate={(e) => {
           const at = e.currentTarget.currentTime;
           setTime(at);
+          // Warm the next track only in the final 25 seconds to avoid eager data usage.
+          if (nextUrl && nextUrl !== url && duration > 0 && duration - at <= 25 && duration - at >= 0) {
+            const pending = preloadRef.current;
+            if (!pending || pending.getAttribute("src") !== nextUrl) {
+              if (pending) {
+                pending.pause();
+                pending.removeAttribute("src");
+                pending.load();
+              }
+              const upcoming = new Audio();
+              upcoming.preload = "auto";
+              upcoming.src = nextUrl;
+              upcoming.load();
+              preloadRef.current = upcoming;
+            }
+          }
           // Lets reading pages follow along with the recitation (scripts/follow-along.ts).
           const t = currentTrack(stateRef.current);
           window.dispatchEvent(
