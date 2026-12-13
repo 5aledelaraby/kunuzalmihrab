@@ -78,7 +78,7 @@ const jsonLd = policy.quranText ? [{
     itemListElement: list.map((a, index) => ({
       "@type": "ListItem", position: index + 1,
       name: `${a.surah}:${a.ayah}`,
-      url: `${siteRoot}/${locale}/quran/${a.surah}/${a.ayah}`,
+      url: `${siteRoot}/ar/quran/${a.surah}/${a.ayah}`,
     })),
   },
 }] : [];
