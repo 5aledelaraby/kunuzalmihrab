@@ -12,6 +12,7 @@ import Base from "../../../layouts/Base.astro";
 import { ayahsOfSurah, surah as surahOf, surahs } from "../../../lib/data";
 import { SITE_URL, assertLocale, policy } from "../../../lib/site";
 import { surahName } from "../../../lib/names";
+import { localizedSurahSeo } from "../../../lib/surah-seo";
 
 export function getStaticPaths() {
   return LOCALES.flatMap((locale) => surahs.map((s) => ({ params: { locale, surah: String(s.number) } })));
@@ -24,18 +25,25 @@ const name = surahName(s, locale);
 const ayahs = ayahsOfSurah(n);
 const num = (v: number) => formatNumber(locale, v);
 const place = s.revelationPlace === "makkah" ? t(locale, "quran.makkah") : t(locale, "quran.madinah");
-// Titles follow what people search for («سورة الكهف مكتوبة», «تفسير سورة…», «… mp3»).
-const title =
-  locale === "ar"
-    ? `سورة ${s.nameArabic} مكتوبة كاملة مع التفسير والاستماع`
-    : locale === "en"
-      ? `Surah ${s.nameSimple} (${s.nameArabic}) — Read, Listen & Tafsir`
-      : `${t(locale, "quran.surah")} ${name}`;
-const description =
-  locale === "ar"
-    ? `اقرأ سورة ${s.nameArabic} مكتوبة كاملة برسم المصحف (${num(s.versesCount)} ${ayahWord(s.versesCount)}، ${place}، الصفحات ${num(s.pages[0])}–${num(s.pages[1])})، مع التفسير الميسّر وتفاسير ابن كثير والسعدي والطبري، واستمع إليها بأصوات أشهر القرّاء مع تتبّع الآيات.`
-    : `Read Surah ${s.nameSimple} (${s.nameArabic}) in full in the Mushaf script — ${place}, ${s.versesCount} verses, pages ${s.pages[0]}–${s.pages[1]} — with translation and tafsir, and listen to famous reciters with ayah-by-ayah follow-along.`;
+// Keep Arabic and English snippets as authored; give every other published locale native search copy.
 const path = `/quran/${n}`;
+const firstAyah = ayahs[0];
+const juz = firstAyah?.juz ?? 1;
+const pages = Array.from({ length: s.pages[1] - s.pages[0] + 1 }, (_, i) => s.pages[0] + i);
+const localizedSeo = localizedSurahSeo(locale, {
+  name,
+  verses: num(s.versesCount),
+  place,
+  firstPage: num(s.pages[0]),
+  lastPage: num(s.pages[1]),
+});
+const title = localizedSeo?.title ?? (locale === "ar"
+  ? `سورة ${s.nameArabic} مكتوبة كاملة مع التفسير والاستماع`
+  : `Surah ${s.nameSimple} (${s.nameArabic}) — Read, Listen & Tafsir`);
+const description = localizedSeo?.description ?? (locale === "ar"
+  ? `اقرأ سورة ${s.nameArabic} مكتوبة كاملة برسم المصحف (${num(s.versesCount)} ${ayahWord(s.versesCount)}، ${place}، الصفحات ${num(s.pages[0])}–${num(s.pages[1])})، مع التفسير الميسّر وتفاسير ابن كثير والسعدي والطبري، واستمع إليها بأصوات أشهر القرّاء مع تتبّع الآيات.`
+  : `Read Surah ${s.nameSimple} (${s.nameArabic}) in full in the Mushaf script — ${place}, ${s.versesCount} verses, pages ${s.pages[0]}–${s.pages[1]} — with translation and tafsir, and listen to famous reciters with ayah-by-ayah follow-along.`);
+
 const firstAyah = ayahs[0];
 const juz = firstAyah?.juz ?? 1;
 const pages = Array.from({ length: s.pages[1] - s.pages[0] + 1 }, (_, i) => s.pages[0] + i);
