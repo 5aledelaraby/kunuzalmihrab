@@ -5,16 +5,39 @@ import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import SurahCard from "../../../components/SurahCard.astro";
 import Base from "../../../layouts/Base.astro";
 import { surahs } from "../../../lib/data";
+import { surahName } from "../../../lib/names";
 import { articleWords } from "../../../lib/articles-i18n";
-import { ARTICLE_LOCALES, assertLocale, localePaths } from "../../../lib/site";
+import { ARTICLE_LOCALES, SITE_URL, assertLocale, localePaths } from "../../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const L = articleWords(locale);
 const hasGuides = (ARTICLE_LOCALES as readonly string[]).includes(locale);
+const description = locale === "ar"
+  ? "فهرس سور القرآن الكريم الـ١١٤ مع عدد الآيات ومكان النزول، والقراءة بالأجزاء والصفحات."
+  : "Index of the 114 surahs of the Holy Quran with verse counts and place of revelation; read by juz or by page.";
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: t(locale, "nav.quran"),
+  description,
+  inLanguage: locale,
+  url: `${siteRoot}/${locale}/quran`,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: surahs.length,
+    itemListElement: surahs.map((s, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: surahName(s, locale),
+      url: `${siteRoot}/${locale}/quran/${s.number}`,
+    })),
+  },
+}];
 ---
 
-<Base locale={locale} title={t(locale, "nav.quran")} path="/quran" description={locale === "ar" ? "فهرس سور القرآن الكريم الـ١١٤ مع عدد الآيات ومكان النزول، والقراءة بالأجزاء والصفحات." : "Index of the 114 surahs of the Holy Quran with verse counts and place of revelation; read by juz or by page."}>
+<Base locale={locale} title={t(locale, "nav.quran")} path="/quran" description={description} jsonLd={jsonLd}>
   <div class="container">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }]} />
     <h1>{t(locale, "nav.quran")}</h1>
