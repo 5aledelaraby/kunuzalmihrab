@@ -44,9 +44,6 @@ const description = localizedSeo?.description ?? (locale === "ar"
   ? `اقرأ سورة ${s.nameArabic} مكتوبة كاملة برسم المصحف (${num(s.versesCount)} ${ayahWord(s.versesCount)}، ${place}، الصفحات ${num(s.pages[0])}–${num(s.pages[1])})، مع التفسير الميسّر وتفاسير ابن كثير والسعدي والطبري، واستمع إليها بأصوات أشهر القرّاء مع تتبّع الآيات.`
   : `Read Surah ${s.nameSimple} (${s.nameArabic}) in full in the Mushaf script — ${place}, ${s.versesCount} verses, pages ${s.pages[0]}–${s.pages[1]} — with translation and tafsir, and listen to famous reciters with ayah-by-ayah follow-along.`);
 
-const firstAyah = ayahs[0];
-const juz = firstAyah?.juz ?? 1;
-const pages = Array.from({ length: s.pages[1] - s.pages[0] + 1 }, (_, i) => s.pages[0] + i);
 const intro =
   locale === "ar"
     ? `اقرأ واستمع إلى سورة ${s.nameArabic} كاملة (السورة ${num(n)})، وعدد آياتها ${num(s.versesCount)}. نزلت في ${s.revelationPlace === "makkah" ? "مكة المكرمة" : "المدينة المنورة"}، وتبدأ في الجزء ${num(juz)} (الصفحات ${num(s.pages[0])}–${num(s.pages[1])}).`
