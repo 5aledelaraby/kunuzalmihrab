@@ -46,18 +46,30 @@ describe("pages made only in Arabic and English", () => {
     expect(res.headers.get("location")).toBe("https://kunuzalmihrab.com/en/quran/page/5");
     const juz = await site.fetch(new Request("https://kunuzalmihrab.com/ur/quran/juz"), env, ctx);
     expect(juz.headers.get("location")).toBe("https://kunuzalmihrab.com/en/quran/juz");
-    // The memorization articles and guides: written in a few more languages, the rest go to English.
-    const article = await site.fetch(new Request("https://kunuzalmihrab.com/zh/hifz/guide"), env, ctx);
-    expect(article.headers.get("location")).toBe("https://kunuzalmihrab.com/en/hifz/guide");
-    const guide = await site.fetch(
-      new Request("https://kunuzalmihrab.com/pt/guides/khatma-planner"),
-      env,
-      ctx,
-    );
-    expect(guide.headers.get("location")).toBe("https://kunuzalmihrab.com/en/guides/khatma-planner");
-    for (const lang of ["fr", "id", "ur", "tr", "bn", "ms", "es", "ru"]) {
-      const own = await site.fetch(new Request(`https://kunuzalmihrab.com/${lang}/hifz/guide`), env, ctx);
-      expect(own.status).toBe(200);
+    // The memorization articles and guides exist in every language of the site.
+    for (const lang of [
+      "fr",
+      "id",
+      "ur",
+      "tr",
+      "bn",
+      "ms",
+      "es",
+      "ru",
+      "fa",
+      "pt",
+      "it",
+      "nl",
+      "sq",
+      "th",
+      "sw",
+      "vi",
+      "zh",
+    ]) {
+      for (const path of ["hifz/guide", "guides/khatma-planner"]) {
+        const own = await site.fetch(new Request(`https://kunuzalmihrab.com/${lang}/${path}`), env, ctx);
+        expect(own.status).toBe(200);
+      }
     }
     const page = await site.fetch(new Request("https://kunuzalmihrab.com/fr/hifz"), env, ctx);
     expect(page.status).toBe(200);
