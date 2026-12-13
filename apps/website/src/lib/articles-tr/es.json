@@ -15,8 +15,8 @@
   },
   "hifz": {
     "guide": {
-      "title": "Memorizar y recitar el Corán en línea gratis: todas las funciones de la página de memorización",
-      "description": "Memoriza el Corán en línea gratis: escucha y repite, recita en voz alta mientras la IA marca cada palabra como correcta o errónea, ponte a prueba y repasa a tiempo.",
+      "title": "Memorizar y recitar el Corán online gratis: guía de la página de hifz",
+      "description": "Memoriza el Corán gratis: escucha y repite, recita en voz alta con revisión palabra por palabra mediante IA y organiza tus repasos.",
       "lead": "La página de memorización de Kunuz Al Mihrab reúne en un solo lugar todo lo que necesita quien memoriza el Corán por su cuenta: memorizar escuchando y repitiendo, ponerse a prueba en voz alta u ocultando palabras, repasar lo aprendido a tiempo y seguir su plan y su progreso. Gratis, sin cuenta, en el teléfono y en el ordenador.",
       "blocks": [
         {
@@ -105,7 +105,7 @@
       ]
     },
     "recite-aloud": {
-      "title": "Recitar el Corán en voz alta en línea: comprueba tu memorización palabra por palabra",
+      "title": "Recita el Corán de memoria y revisa cada palabra con IA",
       "description": "Recita el Corán de memoria en voz alta y la IA marca cada palabra como correcta, errónea u omitida mientras avanzas, guardando tu voz en cada error. Gratis.",
       "lead": "La recitación en directo te escucha mientras recitas un pasaje de memoria: las palabras aparecen una a una y un error se ve al instante, como si alguien te siguiera cada vez que recitas.",
       "blocks": [
@@ -181,8 +181,8 @@
       ]
     },
     "hide-and-reveal": {
-      "title": "Pon a prueba tu memorización del Corán ocultando palabras y aleyas: toca para mostrar y califica",
-      "description": "Pon a prueba tu memorización del Corán ocultando aleyas, palabras al azar o todo menos la primera letra; toca para mostrar y califica cada aleya para programar su repaso.",
+      "title": "Pon a prueba tu hifz: oculta palabras y aleyas y revélalas al tocar",
+      "description": "Oculta aleyas o palabras para comprobar tu memoria; revela el texto al tocar y valora cada aleya para organizar el repaso.",
       "lead": "«Tocar para mostrar» oculta todo o parte del texto: recita de memoria, toca una palabra olvidada para mostrarla y luego califica lo bien que sabías cada aleya. No necesita micrófono, así que funciona en cualquier lugar.",
       "blocks": [
         {
@@ -296,7 +296,7 @@
       ]
     },
     "similar-ayahs": {
-      "title": "Aleyas parecidas (mutashabihat) en la memorización: encuéntralas y practica distinguirlas",
+      "title": "Aleyas parecidas: aprende a distinguir los mutashabihat",
       "description": "Mira las aleyas que se parecen entre sí con las palabras que difieren en color, y practica: completar la aleya, la palabra que falta y en qué sura está.",
       "lead": "Una de las cosas más difíciles para quien memoriza son las aleyas casi iguales en distintos lugares: pasas de una a su gemela sin darte cuenta. La página de memorización muestra estas aleyas y te entrena para distinguirlas.",
       "blocks": [
@@ -523,7 +523,7 @@
       ]
     },
     "review-and-plan": {
-      "title": "Un plan de memorización y repaso del Corán: porción diaria, repasos a tiempo y progreso",
+      "title": "Plan de hifz y repaso del Corán: metas y progreso",
       "description": "Fija la meta de memorizar un yuz o una sura con una cantidad diaria, repasa cada aleya a tiempo con repetición espaciada y sigue tus errores y tu progreso.",
       "lead": "La memorización se mantiene con el repaso. La página fija qué memorizar y qué repasar cada día, y muestra dónde fallas más.",
       "blocks": [
@@ -582,8 +582,8 @@
   },
   "guides": {
     "read-quran-online": {
-      "title": "Leer el Corán en línea con la escritura del Mushaf de Medina, con tafsir y recitación",
-      "description": "Lee el Corán página a página con la escritura del Mushaf de Medina o aleya por aleya, con tafsir, traducciones, colores del tajwid, significado de las palabras y recitación.",
+      "title": "Lee el Corán online con el Mushaf de Medina, tafsir y recitación",
+      "description": "Lee el Corán por páginas o aleyas con el Mushaf de Medina, tafsir, traducciones, tajwid por colores y recitación.",
       "lead": "La sección del Corán de Kunuz Al Mihrab reúne leer, escuchar y comprender: el mushaf tal como lo tienes en la mano, con los significados, las traducciones y la recitación que elijas.",
       "blocks": [
         {
