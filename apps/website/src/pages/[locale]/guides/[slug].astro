@@ -48,6 +48,20 @@ const jsonLd = [
       { "@type": "ListItem", position: 3, name: a.title, item: url },
     ],
   },
+  ...(a.faq?.length
+    ? [{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: a.faq.map(([question, answer]) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: answer,
+          },
+        })),
+      }]
+    : []),
 ];
 ---
 
