@@ -15,8 +15,8 @@
   },
   "hifz": {
     "guide": {
-      "title": "Mémoriser et réciter le Coran en ligne gratuitement : toutes les fonctions de la page de mémorisation",
-      "description": "Mémorisez le Coran en ligne gratuitement : écoutez et répétez, récitez à voix haute pendant que l'IA marque chaque mot juste ou faux, testez-vous et révisez à temps.",
+      "title": "Mémoriser et réciter le Coran en ligne : guide de la page hifz",
+      "description": "Mémorisez le Coran gratuitement : écoutez, répétez et récitez à voix haute avec vérification des mots par l’IA et rappels de révision.",
       "lead": "La page de mémorisation de Kunuz Al Mihrab réunit en un seul endroit tout ce qu'il faut pour mémoriser le Coran par soi-même : mémoriser en écoutant et en répétant, se tester à voix haute ou en cachant des mots, réviser ce que l'on sait au bon moment, et suivre son plan et ses progrès. Gratuit, sans compte, sur téléphone et ordinateur.",
       "blocks": [
         {
@@ -184,8 +184,8 @@
       ]
     },
     "hide-and-reveal": {
-      "title": "Testez votre mémorisation du Coran en cachant mots et versets : touchez pour dévoiler et notez",
-      "description": "Testez votre mémorisation du Coran en cachant des versets, des mots au hasard ou tout sauf la première lettre ; touchez pour dévoiler et notez chaque verset pour planifier sa révision.",
+      "title": "Testez votre hifz : masquez des mots et des versets, puis dévoilez-les",
+      "description": "Masquez des versets ou des mots pour tester votre mémoire, touchez pour les dévoiler et évaluez chaque verset afin de planifier vos révisions.",
       "lead": "« Toucher pour dévoiler » cache tout ou partie du texte : récitez de mémoire, touchez un mot oublié pour le dévoiler, puis notez votre maîtrise de chaque verset. Pas besoin de micro : cela fonctionne partout.",
       "blocks": [
         {
@@ -299,7 +299,7 @@
       ]
     },
     "similar-ayahs": {
-      "title": "Les versets semblables (mutashabihat) dans la mémorisation : les repérer et apprendre à les distinguer",
+      "title": "Versets similaires : reconnaître et distinguer les mutashabihat",
       "description": "Voyez les versets qui se ressemblent avec les mots qui diffèrent en couleur, et entraînez-vous : compléter le verset, le mot manquant, et quelle sourate.",
       "lead": "L'une des plus grandes difficultés du mémorisateur, ce sont les versets presque identiques à différents endroits : on glisse de l'un à son sosie sans s'en rendre compte. La page de mémorisation montre ces versets et vous entraîne à les distinguer.",
       "blocks": [
@@ -522,8 +522,8 @@
       ]
     },
     "review-and-plan": {
-      "title": "Un plan de mémorisation et de révision du Coran : portion quotidienne, révisions à temps et progrès",
-      "description": "Fixez-vous l'objectif de mémoriser un juz ou une sourate avec une quantité quotidienne, révisez chaque verset à temps grâce à la répétition espacée, et suivez vos erreurs et vos progrès.",
+      "title": "Plan de mémorisation et de révision du Coran : objectifs et progrès",
+      "description": "Définissez un objectif quotidien pour un juz ou une sourate, révisez chaque verset à intervalles réguliers et suivez vos erreurs et vos progrès.",
       "lead": "La mémorisation tient grâce à la révision. La page fixe ce qu'il faut mémoriser et réviser chaque jour, et montre où vous glissez le plus.",
       "blocks": [
         {
@@ -581,8 +581,8 @@
   },
   "guides": {
     "read-quran-online": {
-      "title": "Lire le Coran en ligne dans l'écriture du Mushaf de Médine, avec tafsir et récitation",
-      "description": "Lisez le Coran page par page dans l'écriture du Mushaf de Médine ou verset par verset, avec tafsir, traductions, couleurs du tajwid, sens des mots et récitation.",
+      "title": "Lire le Coran en ligne : Mushaf de Médine, tafsir et récitation",
+      "description": "Lisez le Coran par page ou par verset avec le Mushaf de Médine, le tafsir, les traductions, le tajwid en couleurs et la récitation.",
       "lead": "La section Coran de Kunuz Al Mihrab réunit la lecture, l'écoute et la compréhension : le mushaf tel que vous le tenez en main, avec les sens, les traductions et la récitation de votre choix.",
       "blocks": [
         {
