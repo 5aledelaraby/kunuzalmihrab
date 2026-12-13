@@ -1,6 +1,7 @@
 ---
 /** The ayahs of prostration (sajdah) in the Mushaf, as marked in the Quran data (ayah.sajdah). */
 import { ayahWord } from "../../../lib/count";
+import { verseAnchor } from "@mihrab/quran";
 import { formatNumber, t } from "@mihrab/i18n";
 import AyahList from "../../../components/AyahList.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
@@ -8,7 +9,7 @@ import ReaderToolbar from "../../../components/ReaderToolbar.astro";
 import Base from "../../../layouts/Base.astro";
 import { ayahs, surah as surahOf } from "../../../lib/data";
 import { surahName } from "../../../lib/names";
-import { assertLocale, localePaths, policy } from "../../../lib/site";
+import { SITE_URL, assertLocale, localePaths, policy } from "../../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -20,9 +21,35 @@ const title = ar ? `آيات السجدة في القرآن الكريم (${n(li
 const description = ar
   ? `آيات السجدة في المصحف الشريف، ${n(list.length)} ${ayahWord(list.length)} في سور ${names.join("، ")}، كما هي معلّمة في مصحف المدينة، مع التفسير الميسّر والاستماع لكل آية.`
   : `The ${list.length} ayahs of prostration marked in the Madinah Mushaf, in Surahs ${names.join(", ")}, each with its meaning and recitation.`;
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description,
+  inLanguage: locale,
+  url: `${siteRoot}/${locale}/quran/sajdah`,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: list.length,
+    itemListElement: list.map((a, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: `${surahName(surahOf(a.surah), locale)} — ${t(locale, "quran.ayah")} ${n(a.ayah)}`,
+      url: `${siteRoot}/${locale}/quran/${a.surah}#${verseAnchor(a)}`,
+    })),
+  },
+}, {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: t(locale, "nav.quran"), item: `${siteRoot}/${locale}/quran` },
+    { "@type": "ListItem", position: 2, name: ar ? "آيات السجدة" : "Ayahs of prostration", item: `${siteRoot}/${locale}/quran/sajdah` },
+  ],
+}];
 ---
 
-<Base locale={locale} title={title} description={description} path="/quran/sajdah" noindex={!policy.quranText}>
+<Base locale={locale} title={title} description={description} path="/quran/sajdah" noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
   <div class="reading">
     <Breadcrumbs
       locale={locale}
