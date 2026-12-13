@@ -1,0 +1,770 @@
+{
+  "ui": {
+    "Memorize the Quran": "Học thuộc lòng Kinh Qur'an",
+    "Questions": "Câu hỏi thường gặp",
+    "More articles": "Bài viết khác",
+    "More on memorizing and reciting": "Tìm hiểu thêm về ghi nhớ và đọc Qur'an",
+    "Kunuz Al Mihrab guides: how to use the site": "Hướng dẫn Kunuz Al Mihrab: cách sử dụng trang web",
+    "Simple guides to every part of Kunuz Al Mihrab: reading the Quran, memorizing and reciting, khatma, ayah videos, radio, adhkar and search.": "Hướng dẫn đơn giản cho mọi tính năng của Kunuz Al Mihrab: đọc Qur'an, ghi nhớ và đọc thành tiếng, hoàn tất Qur'an, video câu kinh, radio, adhkar và tìm kiếm.",
+    "Memorizing and reciting": "Ghi nhớ và đọc Qur'an",
+    "The site's sections": "Các chuyên mục của trang",
+    "Guides": "Hướng dẫn",
+    "Kunuz Al Mihrab guides": "Hướng dẫn Kunuz Al Mihrab",
+    "More guides": "Xem thêm hướng dẫn",
+    "Kunuz Al Mihrab": "Kunuz Al Mihrab"
+  },
+  "hifz": {
+    "guide": {
+      "title": "Học thuộc Qur'an trực tuyến miễn phí: hướng dẫn ghi nhớ",
+      "description": "Ghi nhớ Qur'an miễn phí bằng cách nghe và lặp lại, đọc thành tiếng, kiểm tra từ bằng AI rồi lập kế hoạch ôn tập.",
+      "lead": "Chuyên mục ghi nhớ Qur'an của Kunuz Al Mihrab tập hợp các công cụ tự học: nghe và lặp lại, luyện đọc, ẩn từ, ôn tập đúng thời điểm và theo dõi tiến độ. Miễn phí, không cần tài khoản, dùng trên điện thoại và máy tính.",
+      "blocks": [
+        {
+          "h": "1. Ghi nhớ: nghe và lặp lại",
+          "ul": [
+            "Chọn các câu kinh trong một surah hoặc cả trang mushaf, sau đó chọn người đọc.",
+            "Lặp lại mỗi câu tối đa 20 lần và lặp lại toàn bộ đoạn tùy ý.",
+            "Ghép các câu từng bước: bắt đầu với câu 1, tiếp theo là câu 1–2, rồi 1–3 cho đến khi thuộc cả đoạn.",
+            "Đặt khoảng dừng sau mỗi câu để tự đọc lại, có thể để văn bản hiện, dùng gợi ý hoặc ẩn văn bản."
+          ]
+        },
+        {
+          "h": "2. Đọc: kiểm tra trí nhớ",
+          "ul": [
+            "Đọc trực tiếp: đọc thuộc toàn bộ đoạn; từ sẽ xuất hiện trong lúc bạn đọc. Từ đúng được đánh dấu xanh, từ sai màu đỏ và từ bị bỏ qua màu cam.",
+            "Chạm để hiện: ẩn toàn bộ hoặc một phần văn bản rồi chạm vào từ muốn xem.",
+            "Giọng đọc, từng câu: đánh dấu từ đúng hoặc bị bỏ qua, xem quy tắc tajwid và nghe cách phát âm của người đọc.",
+            "Viết: viết lại câu kinh từ trí nhớ rồi kiểm tra.",
+            "Bài tập: hoàn thành câu, chọn câu tiếp theo, tìm từ còn thiếu hoặc sắp xếp từ theo đúng thứ tự."
+          ],
+          "p": [
+            "Tùy chọn “Bắt đầu từ vị trí ngẫu nhiên” chọn những câu bạn đã biết và yêu cầu bạn đọc tiếp từ đó, giống như bài kiểm tra với giáo viên."
+          ]
+        },
+        {
+          "h": "3. Ôn tập: mỗi câu vào đúng thời điểm",
+          "p": [
+            "Mỗi câu bạn đọc sẽ được gán ngày ôn tập tiếp theo. Khi ghi nhớ tốt hơn, khoảng cách giữa các lần ôn sẽ dài hơn; nếu mắc lỗi, câu đó sẽ được đưa lại vào ngày mai. Mở mục ôn tập để xem nội dung cần luyện hôm nay."
+          ]
+        },
+        {
+          "h": "4. Tiến độ: lỗi, buổi học và thành tích",
+          "ul": [
+            "Thống kê chính: số câu đã ghi nhớ, độ chính xác, số buổi, số phút và chuỗi ngày dài nhất.",
+            "Bản đồ ghi nhớ cho biết mức độ thuộc từng surah và những ngày hoạt động trong 18 tuần gần đây.",
+            "Xem các lỗi thường gặp và bản ghi giọng nói của từng lỗi.",
+            "Các buổi luyện tập và bản ghi được lưu để nghe lại.",
+            "Thành tích khuyến khích bạn tiếp tục."
+          ]
+        },
+        {
+          "h": "5. Kế hoạch của tôi: mục tiêu và phần học mỗi ngày",
+          "p": [
+            "Chọn một juz hoặc surah, số câu hoặc trang mỗi ngày, thứ tự học và ngày hoàn thành nếu muốn. Xem phần học hằng ngày, thêm lời nhắc vào lịch và in báo cáo tiến độ."
+          ]
+        },
+        {
+          "h": "Các tính năng khác",
+          "ul": [
+            "Các câu tương tự: hiển thị những đoạn gần giống và làm nổi bật các từ khác nhau.",
+            "Nhận diện câu bằng giọng nói: đọc lên để trang web tìm vị trí của câu.",
+            "Chế độ Mushaf Madinah với kiểu chữ và quy tắc nguyên bản, hoặc văn bản thông thường.",
+            "Nhiều hồ sơ trên cùng thiết bị, mỗi người có tiến độ riêng.",
+            "Tiến độ được lưu trên thiết bị; xuất bản sao lưu để chuyển sang thiết bị khác.",
+            "Chia sẻ kết quả và bản ghi âm."
+          ]
+        },
+        {
+          "p": [
+            "Trang ghi nhớ là công cụ tự luyện tập, không thay thế giáo viên kiểm tra tajwid."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Trang ghi nhớ có miễn phí không?",
+          "Có. Tất cả tính năng đều miễn phí và không cần tài khoản."
+        ],
+        [
+          "Có dùng được trên điện thoại không?",
+          "Có, trên trình duyệt điện thoại và máy tính. Bạn cần cho phép sử dụng micro để luyện đọc bằng giọng nói."
+        ],
+        [
+          "Công cụ có kiểm tra tajwid không?",
+          "Không. Công cụ so sánh từ được đọc với câu kinh nhưng không đánh giá tajwid."
+        ]
+      ],
+      "cta": "Mở trang ghi nhớ",
+      "keywords": [
+        "học thuộc Qur'an trực tuyến",
+        "ứng dụng ghi nhớ Qur'an",
+        "đọc Qur'an trực tuyến",
+        "kiểm tra ghi nhớ Qur'an"
+      ]
+    },
+    "recite-aloud": {
+      "title": "Đọc thuộc Qur'an thành tiếng và kiểm tra từng từ bằng AI",
+      "description": "Đọc Qur'an từ trí nhớ bằng giọng nói: AI đánh dấu từ đúng, sai hoặc bị bỏ qua và lưu giọng nói tại những lỗi mắc phải.",
+      "lead": "Chế độ đọc trực tiếp lắng nghe khi bạn đọc thuộc. Các từ xuất hiện lần lượt và lỗi được hiển thị ngay lập tức.",
+      "blocks": [
+        {
+          "h": "Cách bắt đầu",
+          "ol": [
+            "Mở trang ghi nhớ và chọn một surah hoặc trang mushaf.",
+            "Mở mục “Đọc”, chọn “Đọc trực tiếp”, sau đó chọn “Bắt đầu đọc”.",
+            "Chạm vào micro, cấp quyền và đọc rõ ràng.",
+            "Khi hoàn tất, chạm “Kết thúc” để xem kết quả."
+          ]
+        },
+        {
+          "h": "Ý nghĩa các màu",
+          "ul": [
+            "Xanh lá: từ được đọc chính xác.",
+            "Đỏ: từ được đọc khác với văn bản; chạm vào sau buổi luyện để xem hệ thống nhận diện được gì.",
+            "Cam: từ bị bỏ qua.",
+            "Tím: từ được hiển thị như một gợi ý."
+          ]
+        },
+        {
+          "h": "Tùy chỉnh cá nhân",
+          "ul": [
+            "Chọn nội dung cần ẩn: mọi từ, một tỷ lệ ngẫu nhiên, tất cả trừ chữ cái đầu hoặc không ẩn gì.",
+            "Bật chế độ dừng ở lỗi đầu tiên cho đến khi bạn sửa lỗi.",
+            "Dùng gợi ý để hiện từ tiếp theo hoặc tạm dừng bất cứ lúc nào.",
+            "Chọn nhận diện giọng nói bằng AI chính xác hơn hoặc nhận diện nhanh của trình duyệt.",
+            "Chọn Mushaf Madinah hoặc văn bản thông thường."
+          ]
+        },
+        {
+          "h": "Sau khi đọc",
+          "p": [
+            "Bạn sẽ thấy các câu và từ được đọc đúng. Mỗi lỗi có một đoạn âm thanh ngắn và bản ghi của toàn bộ buổi luyện. Hãy luyện lại các câu sai và xem lỗi trong mục tiến độ."
+          ]
+        },
+        {
+          "h": "Luyện từng câu cùng quy tắc tajwid",
+          "p": [
+            "Chọn “Giọng nói của tôi” để luyện chậm rãi: đọc một câu, kiểm tra từ, so sánh bản ghi với người đọc và mở quy tắc tajwid. Chạm vào một từ để nghe cách phát âm của người đọc."
+          ]
+        },
+        {
+          "h": "Để có kết quả tốt nhất",
+          "ul": [
+            "Đọc ở nơi yên tĩnh và gần micro.",
+            "Phát âm rõ; khoảng dừng giữa các câu không thành vấn đề.",
+            "Tắt các âm thanh khác trên thiết bị."
+          ]
+        },
+        {
+          "p": [
+            "Trang ghi nhớ là công cụ tự luyện tập, không thay thế giáo viên kiểm tra tajwid."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Tính năng đọc bằng giọng nói có kiểm tra tajwid không?",
+          "Không. Công cụ so sánh từ nhưng không đánh giá độ kéo dài, ghunnah hay vị trí phát âm."
+        ],
+        [
+          "Tôi có cần tài khoản không?",
+          "Không. Chỉ cần mở trang và bắt đầu."
+        ],
+        [
+          "Có hoạt động trên iPhone và Android không?",
+          "Có, trong trình duyệt sau khi bạn cho phép sử dụng micro."
+        ]
+      ],
+      "cta": "Bắt đầu đọc bằng giọng nói",
+      "keywords": [
+        "đọc Qur'an trực tuyến",
+        "kiểm tra đọc Qur'an",
+        "đọc Qur'an bằng AI"
+      ]
+    },
+    "hide-and-reveal": {
+      "title": "Kiểm tra ghi nhớ Qur'an: ẩn từ và câu rồi chạm để hiện",
+      "description": "Ẩn các câu hoặc từ để kiểm tra trí nhớ; chạm để hiện văn bản và tự đánh giá từng câu nhằm lên lịch ôn tập.",
+      "lead": "Tính năng “Chạm để hiện” ẩn toàn bộ hoặc một phần văn bản. Hãy đọc từ trí nhớ, hiện lại từ đã quên và đánh giá mức độ ghi nhớ câu kinh.",
+      "blocks": [
+        {
+          "h": "Bạn có thể ẩn những gì",
+          "ul": [
+            "Tất cả từ: bài kiểm tra trí nhớ đầy đủ.",
+            "Từ ngẫu nhiên: ẩn 10, 20, 30, 50 hoặc 70 phần trăm số từ.",
+            "Tất cả trừ chữ cái đầu: một gợi ý nhỏ.",
+            "Không ẩn gì: đọc và ôn tập với văn bản hiển thị."
+          ]
+        },
+        {
+          "h": "Cách hiện các từ đã ẩn",
+          "ul": [
+            "Để trống hoặc dùng đường viền mờ cho biết hình dạng từ mà không hiện chữ cái.",
+            "Chạm một lần để hiện một từ; chạm nhanh hai lần để hiện cả câu.",
+            "Chạm vào số câu để hiện toàn bộ câu kinh.",
+            "Ẩn số câu hoặc chỉ hiện từ đầu tiên của mỗi câu."
+          ]
+        },
+        {
+          "h": "Đánh giá từng câu",
+          "p": [
+            "Sau khi hiện văn bản, hãy cho biết bạn nhớ câu đó tốt đến mức nào. Mức đánh giá quyết định thời điểm ôn tập tiếp theo."
+          ],
+          "ul": [
+            "Đã quên: ôn lại vào ngày mai.",
+            "Khó: ôn lại sớm hơn.",
+            "Tốt: tăng khoảng cách ôn tập một mức.",
+            "Dễ: tăng khoảng cách ôn tập hai mức."
+          ]
+        },
+        {
+          "h": "Tiến bộ từng bước",
+          "p": [
+            "Bắt đầu bằng cách ẩn một vài từ và giữ lại đường viền gợi ý. Sau đó ẩn nhiều từ hơn rồi cuối cùng ẩn toàn bộ. Khi sẵn sàng, hãy chuyển sang chế độ đọc trực tiếp bằng giọng nói."
+          ]
+        },
+        {
+          "h": "Trong chế độ Mushaf Madinah",
+          "p": [
+            "Đoạn văn được hiển thị theo kiểu chữ, quy tắc và trang của Mushaf Madinah. Nhờ đó, bạn học từng câu đúng tại vị trí nhìn thấy trong mushaf. Bạn cũng có thể chọn văn bản thông thường."
+          ]
+        },
+        {
+          "p": [
+            "Trang ghi nhớ là công cụ tự luyện tập, không thay thế giáo viên kiểm tra tajwid."
+          ]
+        }
+      ],
+      "cta": "Kiểm tra trí nhớ",
+      "keywords": [
+        "bài kiểm tra ghi nhớ Qur'an",
+        "ẩn câu kinh Qur'an",
+        "câu đố ghi nhớ Qur'an",
+        "ôn tập Qur'an"
+      ]
+    },
+    "listen-and-repeat": {
+      "title": "Ghi nhớ Qur'an bằng cách nghe, lặp lại và nối các câu",
+      "description": "Học thuộc Qur'an bằng cách nghe người đọc yêu thích, lặp lại từng câu và nối các câu theo từng bước; có thể tạm dừng để tự đọc lại.",
+      "lead": "Mục “Ghi nhớ” phát lại các câu bằng giọng người đọc bạn chọn và theo cài đặt của bạn. Khi đã thuộc, bạn có thể bắt đầu tự đọc chỉ bằng một lần chạm.",
+      "blocks": [
+        {
+          "h": "Các bước thực hiện",
+          "ol": [
+            "Chọn các câu trong một surah hoặc trang mushaf rồi chọn người đọc.",
+            "Chọn cách lặp lại: từng câu hoặc nối các câu.",
+            "Đặt số lần lặp cho mỗi câu và toàn bộ đoạn.",
+            "Chọn khoảng dừng sau mỗi câu để tự đọc lại.",
+            "Nhấn Phát và đọc theo người đọc.",
+            "Khi đã thuộc, chạm “Đọc đoạn này ngay”."
+          ]
+        },
+        {
+          "h": "Nối các câu từng bước",
+          "p": [
+            "Bắt đầu với câu 1, sau đó đọc câu 1 và 2 cùng nhau, tiếp theo là ba câu đầu và cứ thế tiếp tục. Nhờ vậy toàn bộ đoạn trở thành một mạch liền."
+          ]
+        },
+        {
+          "h": "Văn bản khi ghi nhớ",
+          "ul": [
+            "Hiển thị: đọc cùng người đọc.",
+            "Chỉ hiện từ đầu tiên: một gợi ý cho trí nhớ.",
+            "Ẩn: dựa vào trí nhớ của bạn.",
+            "Từ đang được đọc sẽ được đánh dấu nếu dữ liệu căn chỉnh thời gian có sẵn."
+          ]
+        },
+        {
+          "h": "Các tùy chọn hữu ích",
+          "ul": [
+            "Tốc độ: chậm hơn hoặc nhanh hơn một chút.",
+            "Chạm vào một câu để bắt đầu phát từ câu đó.",
+            "Trên máy tính, phím cách phát hoặc dừng; phím mũi tên chuyển đến câu trước hoặc sau.",
+            "Màn hình luôn bật trong khi nghe."
+          ]
+        },
+        {
+          "p": [
+            "Trang ghi nhớ là công cụ tự luyện tập, không thay thế giáo viên kiểm tra tajwid."
+          ]
+        }
+      ],
+      "cta": "Bắt đầu ghi nhớ",
+      "keywords": [
+        "cách học thuộc Qur'an",
+        "ghi nhớ Qur'an bằng cách lặp lại",
+        "học thuộc Juz Amma",
+        "nghe và lặp lại Qur'an"
+      ]
+    },
+    "similar-ayahs": {
+      "title": "Các câu kinh tương tự trong Qur'an: học cách phân biệt mutashabihat",
+      "description": "Xem các câu tương tự với những từ khác biệt được tô màu; luyện hoàn thành câu, tìm từ còn thiếu và nhận diện surah.",
+      "lead": "Một trong những thử thách lớn khi ghi nhớ là những câu kinh rất giống nhau ở các vị trí khác nhau. Trang ghi nhớ hiển thị những câu này và giúp bạn phân biệt chúng.",
+      "blocks": [
+        {
+          "h": "Tìm các câu tương tự",
+          "ol": [
+            "Chọn đoạn cần học trong mục “Ghi nhớ”.",
+            "Nút “≈ Tương tự” xuất hiện bên cạnh câu có câu khác tương tự.",
+            "Chạm để xem các câu liên quan; những từ khác nhau được đánh dấu bằng màu."
+          ],
+          "p": [
+            "Mức độ tương tự được tính từ văn bản: các câu có ít nhất ba từ liên tiếp giống nhau hoặc các câu ngắn gần như giống hệt. Đây là công cụ hỗ trợ ghi nhớ, không phải phân loại học thuật."
+          ]
+        },
+        {
+          "h": "Bài tập với các câu tương tự",
+          "p": [
+            "Trong mục “Đọc”, chọn “Bài tập”. Các đáp án sai được lấy từ những câu tương tự để bạn luyện đúng những phần dễ nhầm lẫn."
+          ],
+          "ul": [
+            "Hoàn thành câu kinh.",
+            "Câu nào xuất hiện tiếp theo?",
+            "Tìm từ còn thiếu.",
+            "Sắp xếp các từ theo đúng thứ tự.",
+            "Câu này nằm trong surah nào?"
+          ]
+        },
+        {
+          "h": "Sau mỗi câu trả lời",
+          "p": [
+            "Đáp án đúng được đánh dấu xanh và hiển thị toàn bộ câu cùng vị trí. Cuối bài, bạn sẽ thấy kết quả và có thể luyện lại những câu trả lời sai. Bài tập không thay đổi lịch ôn tập."
+          ]
+        },
+        {
+          "p": [
+            "Trang ghi nhớ là công cụ tự luyện tập, không thay thế giáo viên kiểm tra tajwid."
+          ]
+        }
+      ],
+      "cta": "Bắt đầu bài tập",
+      "keywords": [
+        "các câu tương tự trong Qur'an",
+        "mutashabihat",
+        "bài tập ghi nhớ Qur'an",
+        "câu hỏi về Qur'an"
+      ]
+    },
+    "daily-routine": {
+      "title": "Tự học thuộc Qur'an: thói quen hằng ngày đơn giản trong 20 phút",
+      "description": "Lịch ghi nhớ hằng ngày: ôn phần đã lên kế hoạch, học phần mới bằng cách nghe và lặp lại, sau đó đọc thành tiếng.",
+      "lead": "Những buổi luyện tập ngắn mỗi ngày rất hữu ích cho việc ghi nhớ. Đây là lịch gợi ý sử dụng trang ghi nhớ; hãy điều chỉnh thời lượng theo nhịp độ của bạn.",
+      "blocks": [
+        {
+          "h": "Chuẩn bị trước khi bắt đầu",
+          "ol": [
+            "Mở “Kế hoạch của tôi” và đặt mục tiêu: một juz hoặc surah cùng một phần nhỏ mỗi ngày.",
+            "Thêm lời nhắc hằng ngày vào lịch trên điện thoại."
+          ]
+        },
+        {
+          "h": "Mỗi ngày",
+          "ol": [
+            "Ôn tập (5 phút): mở “Ôn tập” và bắt đầu các bài luyện hôm nay.",
+            "Phần mới (10 phút): mở phần học hôm nay, nghe và lặp lại cùng người đọc.",
+            "Kiểm tra trí nhớ (5 phút): ẩn văn bản hoặc đọc thành tiếng rồi kiểm tra lỗi.",
+            "Cuối buổi, ghi nhận tiến độ và lên lịch cho buổi tiếp theo."
+          ]
+        },
+        {
+          "h": "Mẹo duy trì thói quen",
+          "ul": [
+            "Chọn lượng học nhỏ mà bạn có thể duy trì mỗi ngày.",
+            "Ôn phần cũ trước khi thêm nội dung mới.",
+            "Dùng cùng một người đọc để hỗ trợ trí nhớ thính giác."
+          ]
+        },
+        {
+          "p": [
+            "Duy trì đều đặn quan trọng hơn một buổi học dài nhưng thưa thớt."
+          ]
+        }
+      ],
+      "cta": "Bắt đầu thói quen hằng ngày",
+      "keywords": [
+        "lịch ghi nhớ Qur'an hằng ngày",
+        "cách học thuộc Qur'an",
+        "kế hoạch ghi nhớ 20 phút"
+      ]
+    },
+    "juz-amma-kids": {
+      "title": "Giúp trẻ học thuộc Juz Amma: kế hoạch đơn giản từng bước",
+      "description": "Giúp trẻ ghi nhớ Juz Amma bằng những phần nhỏ, nghe lặp lại, đọc thành tiếng và luôn được khích lệ.",
+      "lead": "Trẻ học tốt hơn khi nhiệm vụ ngắn và rõ ràng. Dùng kế hoạch để chia surah thành các phần phù hợp và cùng trẻ ăn mừng tiến bộ.",
+      "blocks": [
+        {
+          "h": "Chuẩn bị kế hoạch",
+          "ol": [
+            "Mở “Kế hoạch của tôi” và chọn Juz Amma hoặc một surah cụ thể.",
+            "Đặt số câu nhỏ cho mỗi ngày."
+          ]
+        },
+        {
+          "h": "Học bằng cách nghe",
+          "ul": [
+            "Chọn người đọc có cách phát âm rõ ràng.",
+            "Nghe một câu vài lần rồi đọc theo.",
+            "Nối các câu đã học từng bước."
+          ]
+        },
+        {
+          "h": "Kiểm tra không gây áp lực",
+          "ul": [
+            "Ẩn một số từ và yêu cầu trẻ nhớ lại.",
+            "Dùng bài tập để hoàn thành câu kinh.",
+            "Khen ngợi nỗ lực và nhẹ nhàng sửa lỗi."
+          ]
+        },
+        {
+          "h": "Duy trì đều đặn",
+          "ul": [
+            "Ôn lại các câu cũ mỗi ngày.",
+            "Giữ buổi học ngắn và thường xuyên.",
+            "Điều chỉnh lượng học theo độ tuổi và khả năng tập trung của trẻ."
+          ]
+        },
+        {
+          "p": [
+            "Mục tiêu là nuôi dưỡng tình yêu Qur'an và tiến bộ bền vững, không phải vội vàng hay gây áp lực."
+          ]
+        }
+      ],
+      "cta": "Bắt đầu với Juz Amma",
+      "keywords": [
+        "dạy trẻ học Juz Amma",
+        "ghi nhớ Qur'an cho trẻ em",
+        "học thuộc các surah ngắn"
+      ]
+    },
+    "mushaf-page-a-day": {
+      "title": "Học thuộc một trang mushaf mỗi ngày",
+      "description": "Một cách đơn giản để ghi nhớ Qur'an: chọn một trang, nghe các câu, lặp lại và tự kiểm tra trí nhớ.",
+      "lead": "Một trang mỗi ngày là mục tiêu rõ ràng và dễ theo dõi. Hãy dùng công cụ nghe, lặp lại và kiểm tra để chia trang thành các phần nhỏ.",
+      "blocks": [
+        {
+          "h": "Cách bắt đầu",
+          "ol": [
+            "Chọn trang mushaf bạn muốn học thuộc.",
+            "Chia trang thành một số câu nhỏ và chọn người đọc.",
+            "Nghe, lặp lại rồi nối các phần với nhau."
+          ]
+        },
+        {
+          "h": "Kiểm tra tiến độ",
+          "ul": [
+            "Ẩn các từ để kiểm tra trí nhớ.",
+            "Đọc thành tiếng và kiểm tra từ.",
+            "Ôn lại những trang trước theo kế hoạch."
+          ]
+        },
+        {
+          "h": "Giữ nhịp học",
+          "p": [
+            "Nếu một trang quá khó, hãy chia thành những phần nhỏ hơn. Tiến bộ đều đặn hữu ích hơn việc vội vàng."
+          ]
+        },
+        {
+          "p": [
+            "Dùng kế hoạch ghi nhớ để theo dõi các trang và lịch ôn tập của bạn."
+          ]
+        }
+      ],
+      "cta": "Học trang hôm nay",
+      "keywords": [
+        "học thuộc một trang Qur'an mỗi ngày",
+        "kế hoạch ghi nhớ theo trang",
+        "ôn tập các trang Qur'an"
+      ]
+    },
+    "ai-recitation": {
+      "title": "Kiểm tra đọc Qur'an bằng nhận diện giọng nói và AI",
+      "description": "Dùng nhận diện giọng nói để so sánh phần đọc của bạn với văn bản Qur'an và xem những từ bị thiếu hoặc thay đổi.",
+      "lead": "Công cụ đọc bằng AI hỗ trợ luyện tập bằng cách so sánh từ bạn nói với câu kinh đã chọn. Kết quả chỉ là trợ giúp luyện tập, không phải đánh giá toàn diện việc đọc Qur'an.",
+      "blocks": [
+        {
+          "h": "Công cụ này làm gì",
+          "ul": [
+            "Nghe phần đọc qua micro sau khi bạn cấp quyền.",
+            "So sánh các từ được nhận diện với văn bản câu kinh.",
+            "Đánh dấu từ đúng, từ khác biệt hoặc từ bị bỏ qua."
+          ]
+        },
+        {
+          "h": "Cách sử dụng",
+          "p": [
+            "Chọn một surah hoặc đoạn kinh, bật micro và đọc rõ ràng. Khi hoàn tất, xem lại các từ được đánh dấu và luyện lại những phần cần cải thiện."
+          ]
+        },
+        {
+          "h": "Những giới hạn quan trọng",
+          "ul": [
+            "Nhận diện giọng nói có thể sai do tiếng ồn, cách phát âm hoặc đặc điểm giọng nói.",
+            "Kiểm tra từ ngữ không phải là đánh giá tajwid toàn diện.",
+            "Để sửa cách phát âm và tajwid, hãy tham khảo giáo viên có chuyên môn."
+          ]
+        },
+        {
+          "p": [
+            "Hãy dùng công cụ như trợ giúp bổ sung cho việc luyện tập, không thay thế giáo viên."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "AI có đánh giá tajwid không?",
+          "Không. Công cụ so sánh các từ được nhận diện với văn bản nhưng không đánh giá đầy đủ tajwid."
+        ],
+        [
+          "Nhận diện giọng nói có thể mắc lỗi không?",
+          "Có. Tiếng ồn, micro và cách phát âm có thể ảnh hưởng đến kết quả."
+        ]
+      ],
+      "cta": "Thử đọc bằng giọng nói",
+      "keywords": [
+        "đọc Qur'an bằng AI",
+        "kiểm tra đọc Qur'an",
+        "nhận diện giọng nói cho Qur'an"
+      ]
+    },
+    "review-and-plan": {
+      "title": "Kế hoạch ghi nhớ và ôn tập Qur'an: mục tiêu và tiến độ",
+      "description": "Đặt mục tiêu học thuộc một juz hoặc surah, chọn lượng học mỗi ngày, ôn từng câu đúng thời điểm và theo dõi lỗi cùng tiến độ.",
+      "lead": "Việc ghi nhớ được duy trì nhờ ôn tập. Trang này giúp bạn lên kế hoạch học và ôn mỗi ngày, đồng thời nhận biết những phần thường mắc lỗi.",
+      "blocks": [
+        {
+          "h": "Đặt mục tiêu",
+          "ol": [
+            "Mở “Kế hoạch của tôi” và chọn “Mục tiêu mới”.",
+            "Chọn một juz hoặc surah.",
+            "Đặt lượng học mỗi ngày theo số câu hoặc trang.",
+            "Chọn thứ tự: bắt đầu từ đầu hoặc từ cuối, như cách trẻ học Juz Amma.",
+            "Nếu muốn, đặt ngày hoàn thành rồi lưu mục tiêu."
+          ],
+          "p": [
+            "Phần học hôm nay sẽ hiển thị các nút ghi nhớ và đọc. Bạn có thể thêm lời nhắc hằng ngày vào lịch điện thoại."
+          ]
+        },
+        {
+          "h": "Ôn tập đúng thời điểm",
+          "p": [
+            "Mỗi câu được đọc sẽ nhận một ngày ôn tập mới; khoảng cách tăng lên khi bạn ghi nhớ tốt hơn: một ngày, hai ngày, bốn ngày, một tuần rồi đến vài tháng. Nếu mắc lỗi, câu đó sẽ được đưa lại vào ngày mai."
+          ]
+        },
+        {
+          "h": "Theo dõi tiến độ",
+          "ul": [
+            "Số câu đã ghi nhớ, độ chính xác hằng tuần, số buổi, số phút và chuỗi dài nhất.",
+            "Độ chính xác của từng buổi luyện tập.",
+            "Bản đồ surah theo mức độ thành thạo và các ngày hoạt động.",
+            "Những câu và từ thường mắc lỗi, kèm tùy chọn luyện lại.",
+            "Các buổi luyện tập và bản ghi liên quan.",
+            "Ghi lại những lần đọc trong lớp học hoặc tại nhà thờ Hồi giáo.",
+            "Các thành tích khuyến khích bạn tiếp tục."
+          ]
+        },
+        {
+          "h": "Dành cho bạn và gia đình",
+          "p": [
+            "Thêm hồ sơ cho từng thành viên gia đình trên cùng thiết bị; mỗi người có kế hoạch và tiến độ riêng. Xuất dữ liệu để chuyển thiết bị và in báo cáo."
+          ]
+        },
+        {
+          "p": [
+            "Trang ghi nhớ là công cụ tự luyện tập, không thay thế giáo viên kiểm tra tajwid."
+          ]
+        }
+      ],
+      "cta": "Tạo kế hoạch của bạn",
+      "keywords": [
+        "kế hoạch ghi nhớ Qur'an",
+        "lịch học thuộc Qur'an",
+        "ôn tập Qur'an",
+        "theo dõi tiến độ ghi nhớ"
+      ]
+    }
+  },
+  "guides": {
+    "read-quran-online": {
+      "title": "Đọc Qur'an trực tuyến với Mushaf Madinah, tafsir và phần đọc",
+      "description": "Đọc Qur'an theo trang hoặc câu với Mushaf Madinah, tafsir, bản dịch, màu tajwid và phần đọc do bạn chọn.",
+      "lead": "Chuyên mục Qur'an của Kunuz Al Mihrab kết hợp đọc, nghe và tìm hiểu: mushaf quen thuộc, phần giải nghĩa, bản dịch và giọng đọc bạn chọn.",
+      "blocks": [
+        {
+          "h": "Hai cách đọc",
+          "ul": [
+            "Đọc theo mushaf: các trang Mushaf Madinah với kiểu chữ và quy tắc nguyên bản.",
+            "Đọc từng câu: mỗi câu riêng biệt cùng những tính năng bổ sung bạn chọn."
+          ]
+        },
+        {
+          "h": "Thông tin bổ sung dưới mỗi câu",
+          "ul": [
+            "Giải nghĩa: Tafsir Al-Muyassar hoặc các bộ tafsir khác hiện có.",
+            "Bản dịch: tối đa năm ngôn ngữ cho mỗi câu.",
+            "Từng từ: xem nghĩa của từng từ và chạm để nghe phát âm.",
+            "Màu tajwid: mỗi quy tắc có màu riêng và phần giải thích."
+          ]
+        },
+        {
+          "h": "Nghe đọc",
+          "ul": [
+            "Chọn người đọc và phát toàn bộ surah, hoặc dùng “Nghe từ đây” tại một câu bất kỳ.",
+            "Câu đang phát được làm nổi bật.",
+            "Trình phát âm thanh vẫn khả dụng khi bạn chuyển trang."
+          ]
+        },
+        {
+          "h": "Thoải mái khi đọc",
+          "ul": [
+            "Các trang Qur'an dùng màu sắc dịu mắt; bạn có thể chọn giao diện sáng hoặc tối.",
+            "Điều chỉnh cỡ chữ và chọn kiểu chữ Uthmani hoặc văn bản thông thường.",
+            "Chạm vào một câu trong mushaf để nghe từ vị trí đó hoặc chia sẻ dưới dạng hình ảnh."
+          ]
+        }
+      ],
+      "cta": "Mở Qur'an",
+      "keywords": [
+        "đọc Qur'an trực tuyến",
+        "Mushaf Madinah",
+        "Qur'an có tafsir",
+        "Qur'an với tajwid màu"
+      ]
+    },
+    "khatma-planner": {
+      "title": "Hoàn thành Qur'an: kế hoạch đọc các trang mushaf mỗi ngày",
+      "description": "Chọn số ngày bạn muốn hoàn thành Qur'an. 604 trang mushaf được chia đều và bạn có thể xem phần cần đọc hôm nay cùng tiến độ.",
+      "lead": "Trang lập kế hoạch khatma chia lịch đọc toàn bộ mushaf theo khoảng thời gian bạn chọn và theo dõi những phần đã đọc.",
+      "blocks": [
+        {
+          "h": "Cách bắt đầu",
+          "ol": [
+            "Mở “Hoàn thành Qur'an”.",
+            "Chọn số ngày: 3, 7, 10, 15, 20, 30, 60 hoặc 90.",
+            "Các trang được chia đều và phần đọc hôm nay sẽ xuất hiện.",
+            "Mở phần đó, đọc rồi đánh dấu đã hoàn thành."
+          ]
+        },
+        {
+          "h": "Theo dõi tiến độ",
+          "ul": [
+            "Xem các ngày và ngày nào đã hoàn tất.",
+            "Tiến độ được lưu trên thiết bị của bạn.",
+            "Kế hoạch 30 ngày cần đọc khoảng 20 trang mỗi ngày."
+          ]
+        }
+      ],
+      "cta": "Bắt đầu khatma",
+      "keywords": [
+        "kế hoạch khatma",
+        "hoàn thành Qur'an trong một tháng",
+        "kế hoạch đọc Qur'an hằng ngày"
+      ]
+    },
+    "ayah-video-maker": {
+      "title": "Tạo và chia sẻ video, hình ảnh câu kinh Qur'an kèm phần đọc",
+      "description": "Tạo video câu kinh với người đọc yêu thích và kiểu chữ Mushaf Madinah, hoặc tạo hình ảnh câu kinh để chia sẻ.",
+      "lead": "Chia sẻ bất kỳ câu kinh nào dưới dạng hình ảnh chỉ với một lần chạm, hoặc tạo video có phần đọc và làm nổi bật từ đang được phát âm. Quá trình xử lý diễn ra trên thiết bị của bạn.",
+      "blocks": [
+        {
+          "h": "Tạo hình ảnh chỉ với một lần chạm",
+          "ol": [
+            "Mở mushaf và chạm vào một câu kinh.",
+            "Chạm “Chia sẻ”: câu kinh xuất hiện theo phong cách Kunuz Al Mihrab trong khung mihrab phát sáng.",
+            "Chọn “Chia sẻ hình ảnh” hoặc “Tải xuống”."
+          ]
+        },
+        {
+          "h": "Video có phần đọc",
+          "ol": [
+            "Mở “Video câu kinh” hoặc chọn “Video có phần đọc” từ menu chia sẻ.",
+            "Chọn surah, các câu (tối đa 20) và người đọc.",
+            "Chọn định dạng dọc, vuông hoặc ngang.",
+            "Tải video xuống và giữ trang mở cho đến khi quá trình hoàn tất."
+          ],
+          "p": [
+            "Hiển thị bản dịch bên dưới câu kinh, làm nổi bật từ đang được đọc và chọn hình nền cùng màu chữ."
+          ]
+        }
+      ],
+      "cta": "Tạo video câu kinh",
+      "keywords": [
+        "tạo video Qur'an",
+        "hình ảnh câu kinh Qur'an",
+        "video câu kinh có phần đọc"
+      ]
+    },
+    "quran-radio": {
+      "title": "Đài phát thanh Qur'an trực tuyến: nghe đọc liên tục",
+      "description": "Nghe radio Qur'an trực tuyến: chọn kênh một người đọc hoặc kênh tổng hợp; các surah tự động phát ngẫu nhiên và liên tục.",
+      "lead": "Bạn muốn Qur'an phát ở nhà hoặc nơi làm việc mà không phải liên tục chọn bài? Radio sẽ tự động phát các phần đọc.",
+      "blocks": [
+        {
+          "h": "Cách hoạt động",
+          "ul": [
+            "“Các phần đọc tổng hợp”: nhiều người đọc và surah khác nhau lần lượt phát.",
+            "Kênh theo người đọc: các surah ngẫu nhiên từ một người đọc duy nhất.",
+            "Âm thanh tiếp tục phát khi bạn chuyển sang các trang khác."
+          ]
+        }
+      ],
+      "cta": "Mở radio",
+      "keywords": [
+        "radio Qur'an trực tuyến",
+        "nghe Qur'an liên tục",
+        "đài phát thanh đọc Qur'an"
+      ]
+    },
+    "adhkar-counter": {
+      "title": "Bộ đếm adhkar và tràng hạt kỹ thuật số",
+      "description": "Bộ đếm adhkar hằng ngày có nguồn tham khảo và số lần lặp, cùng tràng hạt kỹ thuật số lưu số đếm trên thiết bị của bạn.",
+      "lead": "Trang adhkar đếm số lần đọc giúp bạn, để không cần tự ghi nhớ mình đã đọc bao nhiêu lần.",
+      "blocks": [
+        {
+          "h": "Các tính năng bao gồm",
+          "ul": [
+            "Adhkar hằng ngày, mỗi mục có số lần đọc và nguồn tham khảo riêng.",
+            "Chạm để đếm; mục sẽ được đánh dấu khi đạt mục tiêu.",
+            "Tràng hạt kỹ thuật số tự động đếm cho bạn.",
+            "Số đếm mỗi ngày được lưu trên thiết bị."
+          ]
+        }
+      ],
+      "cta": "Mở adhkar",
+      "keywords": [
+        "bộ đếm adhkar",
+        "tràng hạt kỹ thuật số",
+        "bộ đếm dhikr",
+        "adhkar sáng và tối"
+      ]
+    },
+    "quran-search": {
+      "title": "Tìm kiếm trong Qur'an theo từ hoặc cụm từ, có hoặc không có dấu",
+      "description": "Tìm bất kỳ từ hoặc cụm từ nào trong Qur'an, có hoặc không có dấu nguyên âm, tìm cụm chính xác và cả bản dịch ý nghĩa.",
+      "lead": "Bạn nhớ vài từ trong một câu kinh nhưng không nhớ vị trí? Hãy nhập chúng vào công cụ tìm kiếm hoặc đọc bằng giọng nói trong trang ghi nhớ.",
+      "blocks": [
+        {
+          "h": "Các cách tìm kiếm",
+          "ul": [
+            "Nhập từ có hoặc không có dấu nguyên âm.",
+            "“Cụm từ chính xác” tìm các từ theo đúng thứ tự.",
+            "Tìm kiếm bao gồm văn bản Qur'an và bản dịch ý nghĩa.",
+            "Hiển thị gợi ý và các tìm kiếm gần đây."
+          ]
+        },
+        {
+          "h": "Tìm kiếm bằng giọng nói",
+          "p": [
+            "Dùng tính năng “Nhận diện câu bằng giọng nói” trong trang ghi nhớ: đọc câu kinh và trang web sẽ tìm vị trí xuất hiện."
+          ]
+        }
+      ],
+      "cta": "Tìm trong Qur'an",
+      "keywords": [
+        "tìm kiếm trong Qur'an",
+        "tìm một câu kinh Qur'an",
+        "tìm từ trong Qur'an"
+      ]
+    }
+  }
+}
