@@ -39,6 +39,7 @@ const names = surahs.map((s) => surahName(s, locale));
 <Base
   locale={locale}
   title={t(locale, "brand.tagline")}
+  description={t(locale, "brand.descriptor")}
   path=""
   jsonLd={[
     websiteJsonLd({ url: `${SITE_URL}/${locale}`, name: t(locale, "brand.name"), alternateName: t(locale === "ar" ? "en" : "ar", "brand.name"), inLanguage: locale, ...(policy.search ? { searchUrlTemplate: `${SITE_URL}/${locale}/search?q={q}` } : {}) }),
