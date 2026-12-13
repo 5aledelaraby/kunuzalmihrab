@@ -1,0 +1,662 @@
+{
+  "ui": {
+    "Memorize the Quran": "Memorizza il Corano",
+    "Questions": "Domande frequenti",
+    "More articles": "Altri articoli",
+    "More on memorizing and reciting": "Altre informazioni su memorizzazione e recitazione",
+    "Kunuz Al Mihrab guides: how to use the site": "Guide di Kunuz Al Mihrab: come usare il sito",
+    "Simple guides to every part of Kunuz Al Mihrab: reading the Quran, memorizing and reciting, khatma, ayah videos, radio, adhkar and search.": "Guide pratiche a tutte le sezioni di Kunuz Al Mihrab: lettura del Corano, memorizzazione e recitazione, khatma, video dei versetti, radio, adhkar e ricerca.",
+    "Memorizing and reciting": "Memorizzazione e recitazione",
+    "The site's sections": "Le sezioni del sito",
+    "Guides": "Guide",
+    "Kunuz Al Mihrab guides": "Guide di Kunuz Al Mihrab",
+    "More guides": "Altre guide",
+    "Kunuz Al Mihrab": "Kunuz Al Mihrab"
+  },
+  "hifz": {
+    "guide": {
+      "title": "Memorizzare e recitare il Corano online gratis: guida alla sezione hifz",
+      "description": "Memorizza il Corano gratuitamente: ascolta, ripeti, recita ad alta voce e organizza il ripasso con strumenti di esercizio.",
+      "lead": "La sezione hifz di Kunuz Al Mihrab riunisce strumenti per imparare il Corano autonomamente: ascolto e ripetizione, verifica della memoria, ripasso programmato e monitoraggio dei progressi.",
+      "blocks": [
+        {
+          "h": "Memorizzare: ascolta e ripeti",
+          "ul": [
+            "Memorizzare: ascolta e ripeti"
+          ]
+        },
+        {
+          "h": "Scegli una sura o una pagina del mushaf e seleziona un recitatore; ripeti ogni versetto più volte e collega progressivamente i versetti.",
+          "ul": [
+            "Scegli una sura o una pagina del mushaf e seleziona un recitatore; ripeti ogni versetto più volte e collega progressivamente i versetti."
+          ],
+          "p": [
+            "Scegli una sura o una pagina del mushaf e seleziona un recitatore; ripeti ogni versetto più volte e collega progressivamente i versetti."
+          ]
+        },
+        {
+          "h": "Recitare: verifica la memoria",
+          "p": [
+            "Recitare: verifica la memoria"
+          ]
+        },
+        {
+          "h": "Recita a memoria e confronta le parole pronunciate con il testo. Puoi nascondere le parole, rivelarle con un tocco, scrivere i versetti o svolgere esercizi.",
+          "ul": [
+            "Recita a memoria e confronta le parole pronunciate con il testo. Puoi nascondere le parole, rivelarle con un tocco, scrivere i versetti o svolgere esercizi."
+          ]
+        },
+        {
+          "h": "Ripassare al momento giusto",
+          "p": [
+            "Ripassare al momento giusto"
+          ]
+        },
+        {
+          "h": "Ogni versetto riceve una data di ripasso. Se lo ricordi bene, l'intervallo aumenta; se commetti un errore, torna tra le attività da ripassare presto.",
+          "ul": [
+            "Ogni versetto riceve una data di ripasso. Se lo ricordi bene, l'intervallo aumenta; se commetti un errore, torna tra le attività da ripassare presto."
+          ]
+        },
+        {
+          "p": [
+            "Seguire i progressi"
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "La sezione è gratuita?",
+          "Sì, gli strumenti sono gratuiti e non è necessario creare un account."
+        ],
+        [
+          "Funziona su telefono e computer?",
+          "Sì, puoi usarla nel browser; per la recitazione dal vivo devi autorizzare il microfono."
+        ],
+        [
+          "Verifica il tajwid?",
+          "No. Il confronto automatico riguarda le parole e non sostituisce un insegnante qualificato."
+        ]
+      ],
+      "cta": "Apri la sezione hifz",
+      "keywords": [
+        "memorizzare e recitare il corano online gratis",
+        "memorizzazione del Corano",
+        "hifz del Corano",
+        "recitazione del Corano"
+      ]
+    },
+    "recite-aloud": {
+      "title": "Recita il Corano a memoria e verifica le parole con il riconoscimento vocale",
+      "description": "Recita ad alta voce: il sistema segnala parole corrette, diverse o omesse e ti aiuta a individuare i punti da ripassare.",
+      "lead": "La recitazione dal vivo confronta ciò che pronunci con il testo del Corano e mostra il risultato mentre procedi.",
+      "blocks": [
+        {
+          "h": "Come iniziare",
+          "ol": [
+            "Come iniziare"
+          ]
+        },
+        {
+          "h": "Scegli una sura e i versetti, apri la modalità di recitazione dal vivo, autorizza il microfono e recita chiaramente.",
+          "ul": [
+            "Scegli una sura e i versetti, apri la modalità di recitazione dal vivo, autorizza il microfono e recita chiaramente."
+          ]
+        },
+        {
+          "h": "I colori del risultato",
+          "ul": [
+            "I colori del risultato"
+          ]
+        },
+        {
+          "h": "Verde indica una parola riconosciuta correttamente; rosso una parola diversa; arancione una parola omessa; viola una parola mostrata come suggerimento.",
+          "p": [
+            "Verde indica una parola riconosciuta correttamente; rosso una parola diversa; arancione una parola omessa; viola una parola mostrata come suggerimento."
+          ]
+        },
+        {
+          "h": "Opzioni disponibili",
+          "p": [
+            "Opzioni disponibili"
+          ]
+        },
+        {
+          "h": "Puoi nascondere il testo, fermarti al primo errore, chiedere un suggerimento, scegliere il riconoscimento IA o quello del browser e usare la grafia del Mushaf di Medina.",
+          "ul": [
+            "Puoi nascondere il testo, fermarti al primo errore, chiedere un suggerimento, scegliere il riconoscimento IA o quello del browser e usare la grafia del Mushaf di Medina."
+          ]
+        },
+        {
+          "p": [
+            "Dopo la recitazione"
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "La sezione è gratuita?",
+          "Sì, gli strumenti sono gratuiti e non è necessario creare un account."
+        ],
+        [
+          "Funziona su telefono e computer?",
+          "Sì, puoi usarla nel browser; per la recitazione dal vivo devi autorizzare il microfono."
+        ],
+        [
+          "Verifica il tajwid?",
+          "No. Il confronto automatico riguarda le parole e non sostituisce un insegnante qualificato."
+        ]
+      ],
+      "cta": "Inizia a recitare",
+      "keywords": [
+        "recita il corano a memoria e verifica le parole con il riconoscimento vocale",
+        "memorizzazione del Corano",
+        "hifz del Corano",
+        "recitazione del Corano"
+      ]
+    },
+    "hide-and-reveal": {
+      "title": "Metti alla prova il tuo hifz: nascondi e rivela parole e versetti",
+      "description": "Nascondi parti del testo per verificare la memoria, tocca per rivelare le parole e valuta quanto ricordi ogni versetto.",
+      "lead": "La funzione Tocca per mostrare nasconde il testo e ti permette di verificare la memoria senza usare il microfono.",
+      "blocks": [
+        {
+          "h": "Scegli cosa nascondere",
+          "ul": [
+            "Scegli cosa nascondere"
+          ]
+        },
+        {
+          "h": "Nascondi tutte le parole, una percentuale casuale, tutto tranne la prima lettera oppure lascia il testo visibile.",
+          "ul": [
+            "Nascondi tutte le parole, una percentuale casuale, tutto tranne la prima lettera oppure lascia il testo visibile."
+          ]
+        },
+        {
+          "h": "Rivela il testo con un tocco",
+          "p": [
+            "Rivela il testo con un tocco"
+          ],
+          "ul": [
+            "Rivela il testo con un tocco"
+          ]
+        },
+        {
+          "h": "Tocca una parola per mostrarla; puoi rivelare anche l'intero versetto o usare il numero del versetto.",
+          "p": [
+            "Tocca una parola per mostrarla; puoi rivelare anche l'intero versetto o usare il numero del versetto."
+          ]
+        },
+        {
+          "h": "Valuta la memoria",
+          "p": [
+            "Valuta la memoria"
+          ]
+        },
+        {
+          "p": [
+            "Dopo aver rivelato il testo, indica se lo hai dimenticato, ricordato con difficoltà, bene o facilmente. La valutazione aiuta a programmare il ripasso."
+          ]
+        }
+      ],
+      "cta": "Mettiti alla prova",
+      "keywords": [
+        "metti alla prova il tuo hifz",
+        "memorizzazione del Corano",
+        "hifz del Corano",
+        "recitazione del Corano"
+      ]
+    },
+    "listen-and-repeat": {
+      "title": "Memorizza il Corano ascoltando, ripetendo e collegando i versetti",
+      "description": "Ascolta il recitatore, ripeti ogni versetto e collega gradualmente il brano per consolidare la memorizzazione.",
+      "lead": "La scheda Memorizza riproduce i versetti secondo le tue impostazioni, così puoi ascoltare e ripetere fino a impararli.",
+      "blocks": [
+        {
+          "h": "Procedura",
+          "ol": [
+            "Procedura"
+          ]
+        },
+        {
+          "h": "Scegli una sura o una pagina, seleziona il recitatore, imposta il numero di ripetizioni e avvia l'ascolto. Ripeti dopo ogni versetto.",
+          "p": [
+            "Scegli una sura o una pagina, seleziona il recitatore, imposta il numero di ripetizioni e avvia l'ascolto. Ripeti dopo ogni versetto."
+          ]
+        },
+        {
+          "h": "Ripetizione collegata",
+          "ul": [
+            "Ripetizione collegata"
+          ]
+        },
+        {
+          "h": "Ascolta il primo versetto, poi il primo e il secondo insieme, quindi aggiungi progressivamente gli altri versetti.",
+          "ul": [
+            "Ascolta il primo versetto, poi il primo e il secondo insieme, quindi aggiungi progressivamente gli altri versetti."
+          ]
+        },
+        {
+          "p": [
+            "Mostra o nascondi il testo"
+          ]
+        }
+      ],
+      "cta": "Inizia a memorizzare",
+      "keywords": [
+        "memorizza il corano ascoltando, ripetendo e collegando i versetti",
+        "memorizzazione del Corano",
+        "hifz del Corano",
+        "recitazione del Corano"
+      ]
+    },
+    "similar-ayahs": {
+      "title": "Versetti simili: distingui i mutashabihat del Corano",
+      "description": "Confronta i versetti simili, osserva le parole differenti evidenziate e allenati con esercizi di memorizzazione.",
+      "lead": "I versetti che si assomigliano possono creare confusione durante l'hifz. Gli strumenti di confronto aiutano a riconoscere le differenze.",
+      "blocks": [
+        {
+          "h": "Trova i versetti simili",
+          "ol": [
+            "Trova i versetti simili"
+          ],
+          "p": [
+            "Trova i versetti simili"
+          ]
+        },
+        {
+          "h": "Apri un brano nella sezione Memorizza e usa il comando Simili quando è disponibile.",
+          "p": [
+            "Apri un brano nella sezione Memorizza e usa il comando Simili quando è disponibile."
+          ],
+          "ul": [
+            "Apri un brano nella sezione Memorizza e usa il comando Simili quando è disponibile."
+          ]
+        },
+        {
+          "h": "Confronta le differenze",
+          "p": [
+            "Confronta le differenze"
+          ]
+        },
+        {
+          "p": [
+            "I versetti corrispondenti vengono mostrati insieme e le parole differenti sono evidenziate per facilitare il confronto."
+          ]
+        }
+      ],
+      "cta": "Prova gli esercizi",
+      "keywords": [
+        "versetti simili",
+        "memorizzazione del Corano",
+        "hifz del Corano",
+        "recitazione del Corano"
+      ]
+    },
+    "daily-routine": {
+      "title": "Memorizzare il Corano: una semplice routine quotidiana di 20 minuti",
+      "description": "Organizza una pratica quotidiana con ripasso, nuova memorizzazione e recitazione a memoria.",
+      "lead": "La costanza è fondamentale per conservare ciò che hai imparato. Una breve routine quotidiana può aiutarti a procedere con equilibrio.",
+      "blocks": [
+        {
+          "h": "Prepara il tuo obiettivo",
+          "ol": [
+            "Prepara il tuo obiettivo"
+          ]
+        },
+        {
+          "h": "Scegli una sura o un juz e stabilisci una quantità quotidiana realistica. Aggiungi un promemoria se ti è utile.",
+          "ol": [
+            "Scegli una sura o un juz e stabilisci una quantità quotidiana realistica. Aggiungi un promemoria se ti è utile."
+          ]
+        },
+        {
+          "h": "La pratica quotidiana",
+          "ul": [
+            "La pratica quotidiana"
+          ]
+        },
+        {
+          "p": [
+            "Dedica alcuni minuti al ripasso programmato, poi ascolta e ripeti la nuova porzione e infine recitala a memoria."
+          ]
+        }
+      ],
+      "cta": "Imposta la routine",
+      "keywords": [
+        "memorizzare il corano",
+        "memorizzazione del Corano",
+        "hifz del Corano",
+        "recitazione del Corano"
+      ]
+    },
+    "juz-amma-kids": {
+      "title": "Insegnare Juz Amma ai bambini: un piano semplice e graduale",
+      "description": "Aiuta i bambini a memorizzare Juz Amma con ascolto, ripetizione, piccoli obiettivi e ripasso regolare.",
+      "lead": "I bambini imparano meglio con sessioni brevi, incoraggiamento e obiettivi adatti alla loro età. La sezione hifz offre strumenti per accompagnarli.",
+      "blocks": [
+        {
+          "h": "Prepara un obiettivo",
+          "ol": [
+            "Prepara un obiettivo"
+          ]
+        },
+        {
+          "h": "Scegli Juz Amma o una sura breve e imposta una piccola porzione quotidiana.",
+          "ul": [
+            "Scegli Juz Amma o una sura breve e imposta una piccola porzione quotidiana."
+          ]
+        },
+        {
+          "h": "Ascoltate e ripetete",
+          "ul": [
+            "Ascoltate e ripetete"
+          ]
+        },
+        {
+          "h": "Scegli una voce chiara, ascolta un versetto e ripetilo insieme al bambino più volte.",
+          "ul": [
+            "Scegli una voce chiara, ascolta un versetto e ripetilo insieme al bambino più volte."
+          ]
+        },
+        {
+          "p": [
+            "Rendi il ripasso coinvolgente"
+          ]
+        }
+      ],
+      "cta": "Crea un piano per Juz Amma",
+      "keywords": [
+        "insegnare juz amma ai bambini",
+        "memorizzazione del Corano",
+        "hifz del Corano",
+        "recitazione del Corano"
+      ]
+    },
+    "mushaf-page-a-day": {
+      "title": "Memorizza una pagina del mushaf al giorno: metodo e piano",
+      "description": "Dividi la pagina in parti, ascolta e ripeti i versetti, collegali e segui un programma di ripasso.",
+      "lead": "Una pagina al giorno può essere un obiettivo impegnativo. Suddividila in porzioni più piccole e verifica ciò che hai imparato prima di proseguire.",
+      "blocks": [
+        {
+          "h": "Dividi la pagina",
+          "ol": [
+            "Dividi la pagina"
+          ]
+        },
+        {
+          "h": "Scegli una pagina del Mushaf di Medina e suddividila in gruppi di versetti. Impara ogni gruppo prima di passare al successivo.",
+          "ul": [
+            "Scegli una pagina del Mushaf di Medina e suddividila in gruppi di versetti. Impara ogni gruppo prima di passare al successivo."
+          ]
+        },
+        {
+          "h": "Usa gli strumenti hifz",
+          "p": [
+            "Usa gli strumenti hifz"
+          ]
+        },
+        {
+          "p": [
+            "Scegli un recitatore, imposta le ripetizioni e usa il testo visibile, i suggerimenti o la modalità nascosta."
+          ]
+        }
+      ],
+      "cta": "Inizia con una pagina",
+      "keywords": [
+        "memorizza una pagina del mushaf al giorno",
+        "memorizzazione del Corano",
+        "hifz del Corano",
+        "recitazione del Corano"
+      ]
+    },
+    "ai-recitation": {
+      "title": "Verifica la recitazione del Corano con il riconoscimento vocale IA",
+      "description": "Scopri come il riconoscimento vocale confronta la recitazione con il testo e quali sono i suoi limiti.",
+      "lead": "La verifica vocale segnala parole riconosciute, sostituite o omesse. È uno strumento di esercizio, non una certificazione della recitazione.",
+      "blocks": [
+        {
+          "h": "Due modalità di riconoscimento",
+          "ul": [
+            "Due modalità di riconoscimento"
+          ]
+        },
+        {
+          "h": "Puoi scegliere il riconoscimento con IA per un confronto più accurato oppure quello del browser per una risposta potenzialmente più rapida.",
+          "p": [
+            "Puoi scegliere il riconoscimento con IA per un confronto più accurato oppure quello del browser per una risposta potenzialmente più rapida."
+          ]
+        },
+        {
+          "h": "Che cosa viene confrontato",
+          "ul": [
+            "Che cosa viene confrontato"
+          ]
+        },
+        {
+          "p": [
+            "Il sistema confronta le parole riconosciute con il testo del versetto. La precisione può variare in base a pronuncia, rumore e microfono."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "La sezione è gratuita?",
+          "Sì, gli strumenti sono gratuiti e non è necessario creare un account."
+        ],
+        [
+          "Funziona su telefono e computer?",
+          "Sì, puoi usarla nel browser; per la recitazione dal vivo devi autorizzare il microfono."
+        ]
+      ],
+      "cta": "Prova la recitazione",
+      "keywords": [
+        "verifica la recitazione del corano con il riconoscimento vocale ia",
+        "memorizzazione del Corano",
+        "hifz del Corano",
+        "recitazione del Corano"
+      ]
+    },
+    "review-and-plan": {
+      "title": "Piano hifz e ripasso del Corano: obiettivi e progressi",
+      "description": "Imposta un obiettivo di memorizzazione, distribuisci la porzione quotidiana e ripassa ogni versetto al momento giusto.",
+      "lead": "La memorizzazione si consolida con il ripasso. Organizza le attività quotidiane e osserva i progressi per capire dove concentrarti.",
+      "blocks": [
+        {
+          "h": "Imposta un obiettivo",
+          "ol": [
+            "Imposta un obiettivo"
+          ],
+          "p": [
+            "Imposta un obiettivo"
+          ]
+        },
+        {
+          "h": "Scegli un juz o una sura, definisci la quantità quotidiana in versetti o pagine e, se vuoi, stabilisci una scadenza.",
+          "p": [
+            "Scegli un juz o una sura, definisci la quantità quotidiana in versetti o pagine e, se vuoi, stabilisci una scadenza."
+          ]
+        },
+        {
+          "h": "Segui la porzione del giorno",
+          "ul": [
+            "Segui la porzione del giorno"
+          ]
+        },
+        {
+          "h": "Il piano mostra cosa memorizzare oggi e offre collegamenti diretti agli strumenti di ascolto e recitazione.",
+          "p": [
+            "Il piano mostra cosa memorizzare oggi e offre collegamenti diretti agli strumenti di ascolto e recitazione."
+          ]
+        },
+        {
+          "p": [
+            "Ripassa con regolarità"
+          ]
+        }
+      ],
+      "cta": "Crea il tuo piano",
+      "keywords": [
+        "piano hifz e ripasso del corano",
+        "memorizzazione del Corano",
+        "hifz del Corano",
+        "recitazione del Corano"
+      ]
+    }
+  },
+  "guides": {
+    "read-quran-online": {
+      "title": "Leggere il Corano online con Mushaf di Medina, tafsir e recitazione",
+      "description": "Leggi il Corano per pagina o versetto con tafsir, traduzioni, colori del tajwid e recitazione.",
+      "lead": "La sezione Corano riunisce lettura, ascolto e comprensione con la grafia del mushaf, le traduzioni e gli strumenti di consultazione.",
+      "blocks": [
+        {
+          "h": "Due modalità di lettura",
+          "ul": [
+            "Due modalità di lettura"
+          ]
+        },
+        {
+          "h": "Scegli le pagine del Mushaf di Medina oppure la visualizzazione versetto per versetto.",
+          "ul": [
+            "Scegli le pagine del Mushaf di Medina oppure la visualizzazione versetto per versetto."
+          ]
+        },
+        {
+          "h": "Strumenti di comprensione",
+          "ul": [
+            "Strumenti di comprensione"
+          ]
+        },
+        {
+          "h": "Consulta il tafsir disponibile, le traduzioni, il significato parola per parola e i colori delle regole di tajwid.",
+          "ul": [
+            "Consulta il tafsir disponibile, le traduzioni, il significato parola per parola e i colori delle regole di tajwid."
+          ]
+        }
+      ],
+      "cta": "Apri il Corano",
+      "keywords": [
+        "leggere il corano online con mushaf di medina, tafsir e recitazione",
+        "Corano online",
+        "guida Corano"
+      ]
+    },
+    "khatma-planner": {
+      "title": "Piano khatma: completa il Corano con una porzione quotidiana",
+      "description": "Scegli in quanti giorni completare il Corano e distribuisci le pagine del mushaf in un programma giornaliero.",
+      "lead": "Il pianificatore khatma suddivide la lettura dell'intero mushaf nel periodo che scegli e ti aiuta a seguire le pagine completate.",
+      "blocks": [
+        {
+          "h": "Crea il tuo piano",
+          "ol": [
+            "Crea il tuo piano"
+          ]
+        },
+        {
+          "h": "Scegli la durata della khatma. Il pianificatore distribuisce le pagine e mostra la porzione prevista per oggi.",
+          "ul": [
+            "Scegli la durata della khatma. Il pianificatore distribuisce le pagine e mostra la porzione prevista per oggi."
+          ]
+        }
+      ],
+      "cta": "Inizia la tua khatma",
+      "keywords": [
+        "piano khatma",
+        "Corano online",
+        "guida Corano"
+      ]
+    },
+    "ayah-video-maker": {
+      "title": "Crea video e immagini dei versetti coranici da condividere",
+      "description": "Crea immagini o video dei versetti con recitazione, grafia del mushaf e opzioni di visualizzazione.",
+      "lead": "Puoi condividere un versetto come immagine oppure creare un video con recitazione e testo direttamente dal sito.",
+      "blocks": [
+        {
+          "h": "Condividi un'immagine",
+          "ol": [
+            "Condividi un'immagine"
+          ]
+        },
+        {
+          "h": "Apri il mushaf, seleziona un versetto e usa il comando Condividi per creare o scaricare un'immagine.",
+          "ol": [
+            "Apri il mushaf, seleziona un versetto e usa il comando Condividi per creare o scaricare un'immagine."
+          ],
+          "p": [
+            "Apri il mushaf, seleziona un versetto e usa il comando Condividi per creare o scaricare un'immagine."
+          ]
+        }
+      ],
+      "cta": "Crea un video di versetti",
+      "keywords": [
+        "crea video e immagini dei versetti coranici da condividere",
+        "Corano online",
+        "guida Corano"
+      ]
+    },
+    "quran-radio": {
+      "title": "Radio del Corano online: ascolta recitazioni continue",
+      "description": "Ascolta recitazioni coraniche in streaming scegliendo una stazione dedicata a un recitatore o una selezione varia.",
+      "lead": "La radio permette di ascoltare il Corano in successione senza dover selezionare manualmente ogni nuova recitazione.",
+      "blocks": [
+        {
+          "h": "Come funziona",
+          "ul": [
+            "Come funziona"
+          ]
+        }
+      ],
+      "cta": "Ascolta la radio",
+      "keywords": [
+        "radio del corano online",
+        "Corano online",
+        "guida Corano"
+      ]
+    },
+    "adhkar-counter": {
+      "title": "Contatore digitale di adhkar e tasbih",
+      "description": "Conta gli adhkar quotidiani con un contatore semplice e consulta il numero e la fonte di ogni invocazione.",
+      "lead": "La pagina degli adhkar tiene il conto delle ripetizioni, così puoi concentrarti sulla recitazione.",
+      "blocks": [
+        {
+          "h": "Funzioni disponibili",
+          "ul": [
+            "Funzioni disponibili"
+          ]
+        }
+      ],
+      "cta": "Apri gli adhkar",
+      "keywords": [
+        "contatore digitale di adhkar e tasbih",
+        "Corano online",
+        "guida Corano"
+      ]
+    },
+    "quran-search": {
+      "title": "Cerca parole e frasi nel Corano, con o senza vocali",
+      "description": "Trova parole e frasi nel testo coranico e nelle traduzioni, anche senza segni vocalici.",
+      "lead": "Se ricordi una parte di un versetto ma non sai dove si trova, usa la ricerca per parola o frase.",
+      "blocks": [
+        {
+          "h": "Opzioni di ricerca",
+          "ul": [
+            "Opzioni di ricerca"
+          ]
+        },
+        {
+          "h": "Cerca con o senza segni vocalici, usa la frase esatta e consulta i risultati nel testo coranico e nelle traduzioni.",
+          "p": [
+            "Cerca con o senza segni vocalici, usa la frase esatta e consulta i risultati nel testo coranico e nelle traduzioni."
+          ]
+        }
+      ],
+      "cta": "Cerca nel Corano",
+      "keywords": [
+        "cerca parole e frasi nel corano, con o senza vocali",
+        "Corano online",
+        "guida Corano"
+      ]
+    }
+  }
+}
