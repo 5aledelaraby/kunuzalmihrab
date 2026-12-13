@@ -13,13 +13,14 @@ import fr from "./articles-tr/fr.json";
 import id from "./articles-tr/id.json";
 import tr from "./articles-tr/tr.json";
 import ur from "./articles-tr/ur.json";
+import fa from "./articles-tr/fa.json";
 
 interface Pack {
   ui: Record<string, string>;
   hifz: Record<string, ArticleText>;
   guides: Record<string, ArticleText>;
 }
-const PACKS = { id, ur, tr, fr, bn, ms, es, ru } as unknown as Partial<Record<Locale, Pack>>;
+const PACKS = { id, ur, fa, tr, fr, bn, ms, es, ru } as unknown as Partial<Record<Locale, Pack>>;
 
 /** One article in a language: its own text, else the English. */
 export function articleText(
