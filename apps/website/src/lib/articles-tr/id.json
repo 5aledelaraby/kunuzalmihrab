@@ -15,8 +15,8 @@
   },
   "hifz": {
     "guide": {
-      "title": "Hafalan dan setoran Al-Qur'an online gratis: semua fitur halaman hafalan",
-      "description": "Hafalan Al-Qur'an online gratis: dengarkan dan ulangi, setorkan dengan suara sementara AI menandai setiap kata benar atau salah, uji dirimu, dan murajaah tepat waktu.",
+      "title": "Panduan hafalan dan setoran Al-Qur'an online gratis",
+      "description": "Hafalkan Al-Qur'an gratis: dengarkan, ulangi, setorkan dengan pemeriksaan kata oleh AI, dan jadwalkan murajaah.",
       "lead": "Halaman hafalan Kunuz Al Mihrab adalah satu tempat bagi siapa saja yang menghafal Al-Qur'an secara mandiri: hafalkan dengan mendengar dan mengulang, lalu uji dirimu dengan suara atau dengan menyembunyikan kata, murajaah yang sudah hafal tepat waktu, dan pantau rencana serta kemajuanmu. Gratis, tanpa akun, di ponsel maupun komputer.",
       "blocks": [
         {
@@ -102,7 +102,7 @@
       ]
     },
     "recite-aloud": {
-      "title": "Setoran hafalan Al-Qur'an dengan suara secara online: periksa hafalanmu kata demi kata",
+      "title": "Setorkan hafalan Al-Qur'an online dan periksa tiap kata",
       "description": "Setorkan hafalan Al-Qur'an dengan suara dan AI menandai setiap kata benar, salah, atau terlewat saat kamu membaca, sambil menyimpan suaramu di setiap kesalahan. Gratis.",
       "lead": "Setoran langsung mendengarkan saat kamu membaca satu bagian dari hafalan: kata-kata muncul satu per satu dan kesalahan langsung terlihat, seperti ada yang menyimak setiap kali kamu menyetor.",
       "blocks": [
@@ -178,7 +178,7 @@
       ]
     },
     "hide-and-reveal": {
-      "title": "Uji hafalan Al-Qur'an dengan menyembunyikan kata dan ayat: ketuk untuk membuka dan beri nilai",
+      "title": "Uji hafalan Al-Qur'an dengan menyembunyikan kata dan ayat",
       "description": "Uji hafalan Al-Qur'an dengan menyembunyikan ayat, kata acak, atau semua kecuali huruf pertama; ketuk untuk membuka dan nilai tiap ayat untuk menjadwalkan murajaahnya.",
       "lead": "«Ketuk untuk membuka» menyembunyikan seluruh atau sebagian teks: bacalah dari hafalan, ketuk kata yang kamu lupa untuk membukanya, lalu nilai seberapa hafal kamu tiap ayat. Tidak perlu mikrofon, jadi bisa dipakai di mana saja.",
       "blocks": [
@@ -518,7 +518,7 @@
       "keywords": ["setoran Quran dengan AI", "cek bacaan Al-Quran", "pengenalan suara Al-Quran"]
     },
     "review-and-plan": {
-      "title": "Rencana hafalan dan murajaah Al-Qur'an: bagian harian, murajaah tepat waktu, dan kemajuan",
+      "title": "Rencana hafalan dan murajaah Al-Qur'an: target dan kemajuan",
       "description": "Buat target menghafal satu juz atau surah dengan jumlah harian, murajaah setiap ayat tepat waktu dengan pengulangan berjarak, dan pantau kesalahan serta kemajuanmu.",
       "lead": "Hafalan terjaga dengan murajaah. Halaman ini menentukan apa yang dihafal dan apa yang dimurajaah setiap hari, dan menunjukkan di mana kamu paling sering keliru.",
       "blocks": [
@@ -577,7 +577,7 @@
   },
   "guides": {
     "read-quran-online": {
-      "title": "Baca Al-Qur'an online dengan khat Mushaf Madinah, beserta tafsir dan murattal",
+      "title": "Baca Al-Qur'an online: Mushaf Madinah, tafsir, dan murattal",
       "description": "Baca Al-Qur'an halaman demi halaman dengan khat Mushaf Madinah atau ayat per ayat, dengan tafsir, terjemahan, warna tajwid, arti per kata, dan murattal.",
       "lead": "Bagian Al-Qur'an di Kunuz Al Mihrab adalah satu tempat untuk membaca, mendengar, dan memahami: mushaf seperti yang kamu pegang, dengan makna, terjemahan, dan bacaan qari pilihanmu.",
       "blocks": [
