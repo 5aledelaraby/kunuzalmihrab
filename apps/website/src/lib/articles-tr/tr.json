@@ -15,8 +15,8 @@
   },
   "hifz": {
     "guide": {
-      "title": "İnternetten ücretsiz Kur'an ezberleme ve dinletme: ezber sayfasının tüm özellikleri",
-      "description": "Kur'an'ı internetten ücretsiz ezberle: dinle ve tekrar et, sesli oku; yapay zekâ her kelimeyi doğru ya da yanlış işaretlesin, kendini sına ve zamanında tekrar et.",
+      "title": "Ücretsiz Kur'an ezberi ve dinletme: ezber sayfası rehberi",
+      "description": "Kur'an'ı ücretsiz ezberle: dinle, tekrar et, yapay zekâyla kelime kelime kontrol et ve tekrarlarını planla.",
       "lead": "Kunuz Al Mihrab'ın ezber sayfası, Kur'an'ı kendi başına ezberleyen herkes için tek bir yer: dinleyip tekrar ederek ezberle, sonra sesli okuyarak ya da kelimeleri gizleyerek kendini sına, bildiklerini zamanında tekrar et, planını ve ilerlemeni takip et. Ücretsiz, hesap gerektirmez, telefonda ve bilgisayarda çalışır.",
       "blocks": [
         {
@@ -102,7 +102,7 @@
       ]
     },
     "recite-aloud": {
-      "title": "Kur'an'ı internetten sesli dinlet: ezberini kelime kelime kontrol et",
+      "title": "Kur'an ezberini sesli oku ve kelime kelime kontrol et",
       "description": "Kur'an'ı ezberden sesli oku; yapay zekâ okudukça her kelimeyi doğru, yanlış ya da atlanmış olarak işaretlesin ve her hatada sesini saklasın. Ücretsiz.",
       "lead": "Canlı dinletme, bir bölümü ezberden okurken seni dinler: kelimeler tek tek görünür ve hata anında belli olur; her okuyuşunda seni takip eden biri varmış gibi.",
       "blocks": [
@@ -178,7 +178,7 @@
       ]
     },
     "hide-and-reveal": {
-      "title": "Kelimeleri ve ayetleri gizleyerek Kur'an ezberini sına: dokunarak aç ve değerlendir",
+      "title": "Kelimeleri ve ayetleri gizleyerek Kur'an ezberini sına",
       "description": "Kur'an ezberini ayetleri, rastgele kelimeleri ya da ilk harf hariç hepsini gizleyerek sına; dokunarak aç ve tekrarını planlamak için her ayeti değerlendir.",
       "lead": "«Dokunarak aç» metnin tamamını ya da bir kısmını gizler: ezberden oku, unuttuğun kelimeye dokunup aç, sonra her ayeti ne kadar bildiğini değerlendir. Mikrofon gerekmez, her yerde çalışır.",
       "blocks": [
@@ -501,7 +501,7 @@
       "keywords": ["yapay zekâ ile Kur'an", "Kur'an okuma kontrolü", "Kur'an ses tanıma"]
     },
     "review-and-plan": {
-      "title": "Kur'an ezber ve tekrar planı: günlük bölüm, zamanında tekrar ve ilerleme",
+      "title": "Kur'an ezber ve tekrar planı: günlük hedefler ve ilerleme",
       "description": "Günlük miktarla bir cüz ya da sure ezberleme hedefi koy, aralıklı tekrarla her ayeti zamanında tekrar et, hatalarını ve ilerlemeni takip et.",
       "lead": "Ezber tekrarla kalıcı olur. Sayfa her gün neyin ezberleneceğini ve neyin tekrar edileceğini belirler, en çok nerede yanıldığını gösterir.",
       "blocks": [
@@ -560,7 +560,7 @@
   },
   "guides": {
     "read-quran-online": {
-      "title": "Kur'an'ı Medine Mushafı hattıyla internetten oku, tefsir ve tilavetle",
+      "title": "Kur'an'ı online oku: Medine Mushafı, tefsir ve tilavet",
       "description": "Kur'an'ı Medine Mushafı hattıyla sayfa sayfa ya da ayet ayet oku; tefsir, mealler, tecvit renkleri, kelime anlamları ve tilavetle.",
       "lead": "Kunuz Al Mihrab'ın Kur'an bölümü okumak, dinlemek ve anlamak için tek bir yer: elinde tuttuğun gibi mushaf; anlamları, mealleri ve seçtiğin kârinin tilavetiyle.",
       "blocks": [
