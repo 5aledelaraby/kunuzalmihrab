@@ -10,7 +10,7 @@ import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
 import ReaderToolbar from "../../../../components/ReaderToolbar.astro";
 import Base from "../../../../layouts/Base.astro";
 import { ayahs, muyassar, surah as surahOf } from "../../../../lib/data";
-import { assertLocale, policy } from "../../../../lib/site";
+import { SITE_URL, assertLocale, policy } from "../../../../lib/site";
 import { stripTashkeel } from "../../../../lib/text";
 import { TOPICS } from "../../../../lib/topics";
 import { MORE_TOPICS } from "../../../../lib/topics-more";
@@ -45,9 +45,20 @@ const description =
     ? `﴿${a.textUthmani}﴾${tafsir ? ` — التفسير الميسر: ${cut(tafsir, 300 - a.textUthmani.length)}` : ""}`
     : `تفسير الآية ${num(a.ayah)} من سورة ${s.nameArabic}${tafsir ? `: ${cut(tafsir, 260)}` : ""}`;
 const label = (x: (typeof ayahs)[number]) => `${surahOf(x.surah).nameArabic} ${num(x.ayah)}`;
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${siteRoot}/ar` },
+    { "@type": "ListItem", position: 2, name: "القرآن الكريم", item: `${siteRoot}/ar/quran` },
+    { "@type": "ListItem", position: 3, name: `سورة ${s.nameArabic}`, item: `${siteRoot}/ar/quran/${a.surah}` },
+    { "@type": "ListItem", position: 4, name: `الآية ${num(a.ayah)}`, item: `${siteRoot}${path}` },
+  ],
+}];
 ---
 
-<Base locale={locale} title={title} description={description} path={path}>
+<Base locale={locale} title={title} description={description} path={path} jsonLd={jsonLd}>
   <div class="reading">
     <Breadcrumbs
       locale={locale}
