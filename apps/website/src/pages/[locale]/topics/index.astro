@@ -9,10 +9,14 @@ import Base from "../../../layouts/Base.astro";
 import { SITE_URL, assertLocale, localePaths } from "../../../lib/site";
 import { TOPIC_CATEGORIES, TOPIC_CATEGORY, TOPICS } from "../../../lib/topics";
 import { MORE_TOPICS } from "../../../lib/topics-more";
+import { articleWords } from "../../../lib/articles-i18n";
+import { ARTICLE_LOCALES } from "../../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
+const L = articleWords(locale);
+const hasGuides = (ARTICLE_LOCALES as readonly string[]).includes(locale);
 const all = [
   ...TOPICS.map((x) => ({ slug: x.slug, name: ar ? x.ar : x.en, cat: TOPIC_CATEGORY[x.slug] ?? "aqidah", count: x.keys.length })),
   ...(ar ? MORE_TOPICS.map((x) => ({ slug: x.slug, name: x.ar, cat: x.cat, count: x.keys.length })) : []),
@@ -52,6 +56,10 @@ const COLORS: Record<string, string> = {
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/topics` }]} />
     <h1>{title}</h1>
     <p class="lead">{intro}</p>
+    <nav class="related-links" aria-label={ar ? "موارد قرآنية مرتبطة" : "Related Quran resources"}>
+      <a href={`/${locale}/quran`}>{ar ? "فهرس القرآن الكريم" : "Quran surah index"}</a>
+      {hasGuides && <a href={`/${locale}/guides`}>{L("أدلة القراءة والحفظ", "Reading and memorization guides")}</a>}
+    </nav>
     {
       groups.length > 1 && (
         <nav class="t-jump" aria-label={ar ? "أقسام المواضيع" : "Topic groups"}>
@@ -86,6 +94,16 @@ const COLORS: Record<string, string> = {
 </Base>
 
 <style>
+  .related-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block: var(--space-3) var(--space-4);
+  }
+  .related-links a {
+    color: var(--color-link);
+    text-underline-offset: 0.18em;
+  }
   .t-jump {
     display: flex;
     flex-wrap: wrap;
