@@ -2,7 +2,7 @@
 import { t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
-import { assertLocale, localePaths } from "../../lib/site";
+import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -11,9 +11,27 @@ const ar = locale === "ar";
 const points = ar
   ? ["لا يحتاج الموقع إلى حساب، ولا توجد فيه إعلانات."]
   : ["The site needs no account and has no advertising."];
+const privacyTitle = t(locale, "nav.privacy");
+const privacyDescription = locale === "ar" ? `سياسة الخصوصية في كنوز المحراب: ${points[0]}` : `Privacy at Kunuz Al Mihrab: ${points[0]}`;
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: privacyTitle,
+  description: privacyDescription,
+  inLanguage: locale,
+  url: `${siteRoot}/${locale}/privacy`,
+}, {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+    { "@type": "ListItem", position: 2, name: privacyTitle, item: `${siteRoot}/${locale}/privacy` },
+  ],
+}];
 ---
 
-<Base locale={locale} title={t(locale, "nav.privacy")} path="/privacy" description={locale === "ar" ? `سياسة الخصوصية في كنوز المحراب: ${points[0]}` : `Privacy at Kunuz Al Mihrab: ${points[0]}`}>
+<Base locale={locale} title={privacyTitle} path="/privacy" description={privacyDescription} jsonLd={jsonLd}>
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.privacy"), href: `/${locale}/privacy` }]} />
     <h1>{t(locale, "nav.privacy")}</h1>
