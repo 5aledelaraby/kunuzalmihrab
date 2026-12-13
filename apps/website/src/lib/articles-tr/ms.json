@@ -15,8 +15,8 @@
   },
   "hifz": {
     "guide": {
-      "title": "Hafazan dan tasmik Al-Quran dalam talian percuma: semua ciri halaman hafazan",
-      "description": "Hafaz Al-Quran dalam talian secara percuma: dengar dan ulang, tasmik dengan suara sementara AI menanda setiap perkataan betul atau salah, uji diri dan ulang kaji tepat pada masanya.",
+      "title": "Panduan hafazan dan tasmik Al-Quran dalam talian",
+      "description": "Hafaz Al-Quran secara percuma: dengar, ulang dan tasmik dengan semakan perkataan oleh AI serta ulang kaji terancang.",
       "lead": "Halaman hafazan Kunuz Al Mihrab ialah satu tempat bagi sesiapa yang menghafaz Al-Quran secara kendiri: hafaz dengan mendengar dan mengulang, kemudian uji diri dengan suara atau dengan menyembunyikan perkataan, ulang kaji yang telah dihafaz tepat pada masanya, dan ikuti pelan serta kemajuan anda. Percuma, tanpa akaun, di telefon dan komputer.",
       "blocks": [
         {
@@ -102,7 +102,7 @@
       ]
     },
     "recite-aloud": {
-      "title": "Tasmik Al-Quran dengan suara dalam talian: semak hafazan anda perkataan demi perkataan",
+      "title": "Tasmik Al-Quran dalam talian dan semak setiap perkataan",
       "description": "Tasmik Al-Quran daripada hafazan dengan suara dan AI menanda setiap perkataan betul, salah atau tertinggal semasa anda membaca, serta menyimpan suara anda pada setiap kesilapan. Percuma.",
       "lead": "Tasmik langsung mendengar semasa anda membaca satu bahagian daripada hafazan: perkataan muncul satu demi satu dan kesilapan kelihatan serta-merta, seolah-olah ada yang menyemak setiap kali anda bertasmik.",
       "blocks": [
@@ -178,7 +178,7 @@
       ]
     },
     "hide-and-reveal": {
-      "title": "Uji hafazan Al-Quran dengan menyembunyikan perkataan dan ayat: ketik untuk buka dan nilai",
+      "title": "Uji hafazan Al-Quran dengan menyembunyikan perkataan dan ayat",
       "description": "Uji hafazan Al-Quran dengan menyembunyikan ayat, perkataan rawak, atau semua kecuali huruf pertama; ketik untuk buka dan nilai setiap ayat untuk menjadualkan ulang kajinya.",
       "lead": "«Ketik untuk buka» menyembunyikan seluruh atau sebahagian teks: baca daripada hafazan, ketik perkataan yang anda lupa untuk membukanya, kemudian nilai sejauh mana anda ingat setiap ayat. Tidak perlu mikrofon, jadi boleh digunakan di mana-mana.",
       "blocks": [
@@ -513,7 +513,7 @@
       "keywords": ["tasmik Quran dengan AI", "semak bacaan Al-Quran", "pengecaman suara Al-Quran"]
     },
     "review-and-plan": {
-      "title": "Pelan hafazan dan ulang kaji Al-Quran: bahagian harian, ulang kaji tepat pada masanya, dan kemajuan",
+      "title": "Pelan hafazan dan ulang kaji Al-Quran: sasaran dan kemajuan",
       "description": "Tetapkan sasaran menghafaz satu juzuk atau surah dengan jumlah harian, ulang kaji setiap ayat tepat pada masanya dengan ulangan berjarak, dan ikuti kesilapan serta kemajuan anda.",
       "lead": "Hafazan kekal dengan ulang kaji. Halaman ini menentukan apa yang perlu dihafaz dan diulang kaji setiap hari, dan menunjukkan di mana anda paling kerap tersilap.",
       "blocks": [
@@ -572,7 +572,7 @@
   },
   "guides": {
     "read-quran-online": {
-      "title": "Baca Al-Quran dalam talian dengan khat Mushaf Madinah, bersama tafsir dan bacaan",
+      "title": "Baca Al-Quran dalam talian: Mushaf Madinah, tafsir dan bacaan",
       "description": "Baca Al-Quran halaman demi halaman dengan khat Mushaf Madinah atau ayat demi ayat, bersama tafsir, terjemahan, warna tajwid, makna perkataan dan bacaan qari.",
       "lead": "Bahagian Al-Quran di Kunuz Al Mihrab ialah satu tempat untuk membaca, mendengar dan memahami: mushaf seperti yang anda pegang, bersama makna, terjemahan dan bacaan qari pilihan anda.",
       "blocks": [
