@@ -7,9 +7,10 @@ import { TOPICS } from "./topics";
 import { MORE_TOPICS } from "./topics-more";
 
 /** Every locale variant of a path, each listing all alternates (hreflang in sitemaps). */
-const variants = (path: string): SitemapUrl[] =>
+const variants = (path: string, lastmod?: string): SitemapUrl[] =>
   localesFor(path).map((l) => ({
     loc: localizedUrl(SITE_URL, l, path),
+    ...(lastmod ? { lastmod } : {}),
     alternates: alternates(SITE_URL, localesFor(path), path, "ar"),
   }));
 
@@ -37,9 +38,9 @@ export const SITEMAPS = {
       "/games/which-surah",
       "/quran/fahras",
       "/quran/sajdah",
-      ...HIFZ_ARTICLES.map((a) => `/hifz/${a.slug}`),
+      ...HIFZ_ARTICLES.flatMap((a) => variants(`/hifz/${a.slug}`, a.date)),
       "/guides",
-      ...GUIDES.map((g) => `/guides/${g.slug}`),
+      ...GUIDES.flatMap((g) => variants(`/guides/${g.slug}`, g.date)),
     ].flatMap(variants),
   // Text pages are listed only when their text may be shown (no thin, empty pages in sitemaps).
   quran: () =>
