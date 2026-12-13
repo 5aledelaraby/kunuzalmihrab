@@ -1,0 +1,770 @@
+{
+  "ui": {
+    "Memorize the Quran": "Mëso përmendësh Kuranin",
+    "Questions": "Pyetje të shpeshta",
+    "More articles": "Më shumë artikuj",
+    "More on memorizing and reciting": "Më shumë rreth mësimit përmendësh dhe recitimit",
+    "Kunuz Al Mihrab guides: how to use the site": "Udhëzuesit e Kunuz Al Mihrab: si të përdorni faqen",
+    "Simple guides to every part of Kunuz Al Mihrab: reading the Quran, memorizing and reciting, khatma, ayah videos, radio, adhkar and search.": "Udhëzues të thjeshtë për çdo pjesë të Kunuz Al Mihrab: leximin e Kuranit, mësimin përmendësh dhe recitimin, hatmen, videot e ajeteve, radion, dhikrin dhe kërkimin.",
+    "Memorizing and reciting": "Mësimi përmendësh dhe recitimi",
+    "The site's sections": "Seksionet e faqes",
+    "Guides": "Udhëzues",
+    "Kunuz Al Mihrab guides": "Udhëzuesit e Kunuz Al Mihrab",
+    "More guides": "Më shumë udhëzues",
+    "Kunuz Al Mihrab": "Kunuz Al Mihrab"
+  },
+  "hifz": {
+    "guide": {
+      "title": "Mëso përmendësh Kuranin online falas: udhëzues për hifzin",
+      "description": "Mëso Kuranin përmendësh falas: dëgjo dhe përsërit, recito me zë dhe kontrollo fjalët me AI, pastaj planifiko përsëritjet.",
+      "lead": "Faqja e hifzit në Kunuz Al Mihrab bashkon mjete për të mësuar vetë: dëgjim dhe përsëritje, ushtrime recitimi, fshehje fjalësh, përsëritje në kohën e duhur dhe ndjekje të përparimit. Falas, pa llogari, në telefon dhe kompjuter.",
+      "blocks": [
+        {
+          "h": "1. Mësimi përmendësh: dëgjo dhe përsërit",
+          "ul": [
+            "Zgjidh ajete nga një sure ose një faqe të plotë të mus'hafit dhe përzgjidh recituesin.",
+            "Përsërit çdo ajet deri në 20 herë dhe të gjithë fragmentin sa herë të dëshirosh.",
+            "Lidhi ajetet gradualisht: fillimisht ajeti 1, pastaj 1–2, më pas 1–3, derisa fragmenti të bëhet një tërësi.",
+            "Vendos një pauzë pas çdo ajeti për ta përsëritur vetë, me tekst të dukshëm, ndihmë ose tekst të fshehur."
+          ]
+        },
+        {
+          "h": "2. Recitimi: mënyra për të testuar veten",
+          "ul": [
+            "Recitim i drejtpërdrejtë: recito të gjithë fragmentin përmendësh; fjalët shfaqen gjatë recitimit. E sakta shënohet me të gjelbër, gabimi me të kuqe dhe fjala e kapërcyer me portokalli.",
+            "Prek për të zbuluar: fshih tekstin tërësisht ose pjesërisht dhe prek fjalën që dëshiron të shfaqësh.",
+            "Zëri, ajet pas ajeti: shëno fjalët e sakta ose të kapërcyera, shiko rregullat e texhvidit dhe dëgjo shqiptimin e recituesit.",
+            "Shkrimi: shkruaje ajetin nga kujtesa dhe pastaj kontrolloje.",
+            "Ushtrime: plotëso ajetin, zgjidh ajetin vijues, gjej fjalën që mungon ose vendos fjalët në rendin e duhur."
+          ],
+          "p": [
+            "Opsioni “Nga një vend i rastësishëm” zgjedh ajete që i njeh dhe të kërkon të vazhdosh prej aty, si në një mësim me mësuesin."
+          ]
+        },
+        {
+          "h": "3. Përsëritja: çdo ajet në kohën e duhur",
+          "p": [
+            "Çdo ajet i recituar merr një datë të re përsëritjeje. Sa më mirë ta zotërosh, aq më i gjatë bëhet intervali; një gabim e rikthen për nesër. Te skeda e përsëritjes sheh çfarë duhet të ushtrosh sot."
+          ]
+        },
+        {
+          "h": "4. Përparimi: gabime, seanca dhe arritje",
+          "ul": [
+            "Statistikat kryesore: ajetet e mësuara, saktësia, seancat, minutat dhe seria më e gjatë.",
+            "Harta e memorizimit tregon njohuritë për çdo sure dhe ditët aktive gjatë 18 javëve të fundit.",
+            "Shiko gabimet më të shpeshta dhe regjistrimin e zërit për secilin gabim.",
+            "Seancat dhe regjistrimet ruhen për t'i dëgjuar përsëri.",
+            "Arritjet të motivojnë të vazhdosh."
+          ]
+        },
+        {
+          "h": "5. Plani im: një synim dhe një pjesë ditore",
+          "p": [
+            "Zgjidh një xhuz ose sure, sasinë ditore në ajete ose faqe, rendin e mësimit dhe, nëse dëshiron, një datë përfundimi. Shiko pjesën e çdo dite, shto kujtesë në kalendar dhe printo raportin e përparimit."
+          ]
+        },
+        {
+          "h": "Funksione të tjera",
+          "ul": [
+            "Ajete të ngjashme: shfaq pasazhe të afërta dhe dallon fjalët që ndryshojnë.",
+            "Njohja e ajetit me zë: recito dhe faqja kërkon vendin ku gjendet.",
+            "Pamja e Mus'hafit të Medinës me shkrimin dhe rregullat origjinale, ose tekst i zakonshëm.",
+            "Profile për disa persona në të njëjtën pajisje, secili me përparimin e vet.",
+            "Përparimi ruhet në pajisje; eksporto një kopje rezervë për ta transferuar.",
+            "Ndaj rezultatin dhe regjistrimin."
+          ]
+        },
+        {
+          "p": [
+            "Faqja e memorizimit është mjet për ushtrim individual dhe nuk zëvendëson mësuesin që kontrollon texhvidin."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "A është falas faqja e memorizimit?",
+          "Po. Të gjitha funksionet janë falas dhe nuk nevojitet llogari."
+        ],
+        [
+          "A funksionon në telefon?",
+          "Po, në shfletuesin e telefonit dhe kompjuterit. Për recitim me zë duhet të lejosh mikrofonin."
+        ],
+        [
+          "A kontrollon texhvidin?",
+          "Jo. Krahasohen fjalët e shqiptuara me ajetet, por texhvidi nuk vlerësohet."
+        ]
+      ],
+      "cta": "Hap faqen e memorizimit",
+      "keywords": [
+        "mësimi përmendësh i Kuranit online",
+        "aplikacion për hifzin",
+        "recitimi i Kuranit online",
+        "kontrolli i memorizimit të Kuranit"
+      ]
+    },
+    "recite-aloud": {
+      "title": "Recito Kuranin përmendësh dhe kontrollo çdo fjalë me AI",
+      "description": "Recito Kuranin me zë nga kujtesa: AI shënon fjalët e sakta, të gabuara ose të kapërcyera dhe ruan zërin tënd te gabimet.",
+      "lead": "Recitimi i drejtpërdrejtë dëgjon ndërsa reciton përmendësh. Fjalët shfaqen një nga një dhe gabimet bëhen të dukshme menjëherë.",
+      "blocks": [
+        {
+          "h": "Si të fillosh",
+          "ol": [
+            "Hap faqen e memorizimit dhe zgjidh një sure ose faqe të mus'hafit.",
+            "Hap “Recitimi”, zgjidh “Recitim i drejtpërdrejtë” dhe pastaj “Fillo recitimin”.",
+            "Prek mikrofonin, jep lejen dhe recito qartë.",
+            "Në fund prek “Përfundo” për të parë rezultatin."
+          ]
+        },
+        {
+          "h": "Çfarë nënkuptojnë ngjyrat",
+          "ul": [
+            "E gjelbër: fjalë e recituar saktë.",
+            "E kuqe: fjalë e shqiptuar ndryshe; preke pas seancës për të parë çfarë u njoh.",
+            "Portokalli: fjalë e kapërcyer.",
+            "Vjollcë: fjalë e shfaqur si ndihmë."
+          ]
+        },
+        {
+          "h": "Mundësi personale",
+          "ul": [
+            "Zgjidh çfarë të fshehësh: çdo fjalë, një përqindje rastësore, gjithçka përveç shkronjës së parë ose asgjë.",
+            "Aktivizo ndalimin te gabimi i parë derisa ta korrigjosh.",
+            "Përdor ndihmën për të shfaqur fjalën tjetër ose pauzo kur të duash.",
+            "Zgjidh njohjen më të saktë të të folurit me AI ose njohjen më të shpejtë të shfletuesit.",
+            "Zgjidh Mus'hafin e Medinës ose tekstin e zakonshëm."
+          ]
+        },
+        {
+          "h": "Pas recitimit",
+          "p": [
+            "Shikon ajetet dhe fjalët e sakta. Për çdo gabim shfaqet një fragment i zërit dhe regjistrimi i gjithë seancës. Ushtroji përsëri ajetet e gabuara dhe shiko gabimet te përparimi."
+          ]
+        },
+        {
+          "h": "Ajet pas ajeti, me texhvid",
+          "p": [
+            "Zgjidh “Zëri im” për të ushtruar me qetësi: recito një ajet, kontrollo fjalët, krahaso regjistrimin me recituesin dhe hap rregullat e texhvidit. Prek një fjalë për të dëgjuar shqiptimin e recituesit."
+          ]
+        },
+        {
+          "h": "Për rezultatin më të mirë",
+          "ul": [
+            "Recito në një vend të qetë, pranë mikrofonit.",
+            "Shqipto qartë; pauzat mes ajeteve nuk janë problem.",
+            "Fik tingujt e tjerë në pajisje."
+          ]
+        },
+        {
+          "p": [
+            "Faqja e memorizimit është mjet për ushtrim individual dhe nuk zëvendëson mësuesin që kontrollon texhvidin."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "A kontrollon texhvidin recitimi me zë?",
+          "Jo. Krahasohen fjalët, por nuk vlerësohen zgjatjet, gunna ose pikat e artikulimit."
+        ],
+        [
+          "A më duhet llogari?",
+          "Jo, hap faqen dhe fillo."
+        ],
+        [
+          "A funksionon në iPhone dhe Android?",
+          "Po, në shfletues pasi të lejosh mikrofonin."
+        ]
+      ],
+      "cta": "Fillo recitimin me zë",
+      "keywords": [
+        "recitimi i Kuranit online",
+        "kontrolli i recitimit të Kuranit",
+        "recitim i Kuranit me AI"
+      ]
+    },
+    "hide-and-reveal": {
+      "title": "Testo hifzin: fshih fjalët dhe ajetet dhe zbuloji me një prekje",
+      "description": "Fshih ajete ose fjalë për të testuar kujtesën; preki për të shfaqur tekstin dhe vlerëso çdo ajet për të planifikuar përsëritjen.",
+      "lead": "Funksioni “Prek për të zbuluar” fsheh të gjithë tekstin ose një pjesë të tij. Recito nga kujtesa, zbulo fjalën që ke harruar dhe vlerëso sa mirë e dije ajetin.",
+      "blocks": [
+        {
+          "h": "Çfarë mund të fshihet",
+          "ul": [
+            "Çdo fjalë: test i plotë i kujtesës.",
+            "Fjalë të rastësishme: 10, 20, 30, 50 ose 70 për qind e fjalëve.",
+            "Gjithçka përveç shkronjës së parë: një ndihmë e vogël.",
+            "Asgjë: lexo dhe përsërit me tekstin të dukshëm."
+          ]
+        },
+        {
+          "h": "Si shfaqen fjalët e fshehura",
+          "ul": [
+            "Bosh, ose me një kontur të lehtë që tregon formën e fjalës pa shkronjat.",
+            "Një prekje zbulon një fjalë; dy prekje të shpejta zbulojnë të gjithë ajetin.",
+            "Prek numrin e ajetit për të shfaqur ajetin e plotë.",
+            "Fshih numrat e ajeteve ose shfaq fjalën e parë të çdo ajeti."
+          ]
+        },
+        {
+          "h": "Vlerëso çdo ajet",
+          "p": [
+            "Pas zbulimit, trego sa mirë e dije ajetin. Vlerësimi përcakton kur duhet ta përsërisësh."
+          ],
+          "ul": [
+            "E harrova: përsërite nesër.",
+            "I vështirë: përsërite më herët.",
+            "Mirë: zgjate intervalin me një nivel.",
+            "Lehtë: zgjate intervalin me dy nivele."
+          ]
+        },
+        {
+          "h": "Hap pas hapi",
+          "p": [
+            "Fillo duke fshehur disa fjalë dhe duke lënë një kontur të lehtë. Pastaj fshih më shumë fjalë dhe në fund gjithçka. Kur të jesh gati, vazhdo me recitimin e drejtpërdrejtë me zë."
+          ]
+        },
+        {
+          "h": "Në pamjen e Mus'hafit të Medinës",
+          "p": [
+            "Fragmenti shfaqet me shkrimin, rregullat dhe faqet e Mus'hafit të Medinës. Kështu mëson çdo ajet në vendin ku e sheh në mus'haf. Mund të zgjedhësh edhe tekstin e zakonshëm."
+          ]
+        },
+        {
+          "p": [
+            "Faqja e memorizimit është mjet për ushtrim individual dhe nuk zëvendëson mësuesin që kontrollon texhvidin."
+          ]
+        }
+      ],
+      "cta": "Testo kujtesën",
+      "keywords": [
+        "test për memorizimin e Kuranit",
+        "fsheh ajete për memorizim",
+        "kuiz për hifzin",
+        "përsëritja e Kuranit"
+      ]
+    },
+    "listen-and-repeat": {
+      "title": "Mëso Kuranin përmendësh duke dëgjuar, përsëritur dhe lidhur ajetet",
+      "description": "Mëso Kuranin duke dëgjuar recituesin tënd të preferuar, përsëritur çdo ajet dhe lidhur ajetet gradualisht, me pauzë për ta përsëritur vetë.",
+      "lead": "Skeda “Memorizo” përsërit ajetet me zërin e recituesit që zgjedh dhe sipas cilësimeve të tua. Kur t'i mësosh, mund të fillosh recitimin me një prekje.",
+      "blocks": [
+        {
+          "h": "Hapat",
+          "ol": [
+            "Zgjidh ajete nga një sure ose faqe të mus'hafit dhe përzgjidh recituesin.",
+            "Zgjidh mënyrën e përsëritjes: ajet pas ajeti ose të lidhura.",
+            "Vendos sa herë do të përsëritet çdo ajet dhe i gjithë fragmenti.",
+            "Zgjidh pauzën pas çdo ajeti për ta përsëritur vetë.",
+            "Shtyp Luaj dhe përsërit pas recituesit.",
+            "Kur ta mësosh, prek “Recitoje këtë fragment tani”."
+          ]
+        },
+        {
+          "h": "Lidhja graduale e ajeteve",
+          "p": [
+            "Fillimisht ajeti 1, pastaj ajetet 1 dhe 2 së bashku, më pas tre të parat e kështu me radhë. Kështu fragmenti bëhet një tërësi."
+          ]
+        },
+        {
+          "h": "Teksti gjatë memorizimit",
+          "ul": [
+            "I dukshëm: lexo bashkë me recituesin.",
+            "Vetëm fjala e parë: një ndihmë për kujtesën.",
+            "I fshehur: mbështetu te kujtesa.",
+            "Fjala që recitohet shënohet kur të dhënat e kohëzimit janë të disponueshme."
+          ]
+        },
+        {
+          "h": "Mundësi të dobishme",
+          "ul": [
+            "Shpejtësia: pak më ngadalë ose më shpejt.",
+            "Prek një ajet për të filluar prej tij.",
+            "Në kompjuter, shiriti i hapësirës nis ose ndalon; shigjetat kalojnë te ajeti paraardhës ose vijues.",
+            "Ekrani qëndron ndezur ndërsa dëgjon."
+          ]
+        },
+        {
+          "p": [
+            "Faqja e memorizimit është mjet për ushtrim individual dhe nuk zëvendëson mësuesin që kontrollon texhvidin."
+          ]
+        }
+      ],
+      "cta": "Fillo memorizimin",
+      "keywords": [
+        "si të mësosh Kuranin përmendësh",
+        "memorizimi i Kuranit me përsëritje",
+        "memorizimi i Xhuz Amma",
+        "dëgjo dhe përsërit Kuranin"
+      ]
+    },
+    "similar-ayahs": {
+      "title": "Ajete të ngjashme në Kuran: mëso të dallosh mutashabihat",
+      "description": "Shiko ajetet e ngjashme me fjalë të dalluara me ngjyra dhe ushtro plotësimin e ajeteve, gjetjen e fjalëve që mungojnë dhe njohjen e sures.",
+      "lead": "Një nga sfidat më të mëdha të memorizimit janë ajetet që ngjajnë shumë me njëri-tjetrin në vende të ndryshme. Faqja e hifzit i paraqet këto ajete dhe të ndihmon t'i dallosh.",
+      "blocks": [
+        {
+          "h": "Gjej ajetet e ngjashme",
+          "ol": [
+            "Zgjidh fragmentin tënd në skedën “Memorizo”.",
+            "Pranë çdo ajeti që ka një ajet të ngjashëm shfaqet butoni “≈ Të ngjashme”.",
+            "Preke për të parë ajetet përkatëse, me fjalët e ndryshme të shënuara me ngjyra."
+          ],
+          "p": [
+            "Ngjashmëria llogaritet nga teksti: ajetet që ndajnë të paktën tri fjalë radhazi ose ajete të shkurtra pothuajse identike. Ky është mjet ndihmës për memorizim, jo klasifikim shkencor."
+          ]
+        },
+        {
+          "h": "Ushtrime me ajete të ngjashme",
+          "p": [
+            "Te “Recitimi”, zgjidh “Ushtrime”. Përgjigjet e gabuara vijnë nga ajete të ngjashme, që të ushtrosh pikërisht pjesët ku mund të ngatërrohesh."
+          ],
+          "ul": [
+            "Plotëso ajetin.",
+            "Cili ajet vjen më pas?",
+            "Gjej fjalën që mungon.",
+            "Vendosi fjalët në rendin e duhur.",
+            "Në cilën sure gjendet ajeti?"
+          ]
+        },
+        {
+          "h": "Pas çdo përgjigjeje",
+          "p": [
+            "Përgjigjja e saktë shënohet me të gjelbër dhe shfaqet ajeti i plotë me vendndodhjen e tij. Në fund sheh rezultatin dhe mund të ushtrosh përsëri ajetet e gabuara. Ushtrimet nuk ndryshojnë datat e përsëritjes."
+          ]
+        },
+        {
+          "p": [
+            "Faqja e memorizimit është mjet për ushtrim individual dhe nuk zëvendëson mësuesin që kontrollon texhvidin."
+          ]
+        }
+      ],
+      "cta": "Fillo ushtrimet",
+      "keywords": [
+        "ajete të ngjashme në Kuran",
+        "mutashabihat",
+        "ushtrime për memorizimin e Kuranit",
+        "pyetje rreth Kuranit"
+      ]
+    },
+    "daily-routine": {
+      "title": "Mëso Kuranin përmendësh vetë: rutinë e thjeshtë ditore prej 20 minutash",
+      "description": "Një rutinë ditore për hifz: përsërit atë që është planifikuar, mëso pjesën e sotme duke dëgjuar dhe përsëritur, pastaj recitoje me zë.",
+      "lead": "Ushtrimet e shkurtra çdo ditë ndihmojnë shumë në memorizim. Kjo është një rutinë e propozuar duke përdorur faqen e hifzit; përshtati kohët sipas ritmit tënd.",
+      "blocks": [
+        {
+          "h": "Një herë, para se të fillosh",
+          "ol": [
+            "Hap “Plani im” dhe cakto një synim: një xhuz ose sure dhe një pjesë të vogël ditore.",
+            "Shto një kujtesë të përditshme në kalendarin e telefonit."
+          ]
+        },
+        {
+          "h": "Çdo ditë",
+          "ol": [
+            "Përsëritje (5 minuta): hap “Përsëritja” dhe nis ushtrimet e sotme.",
+            "Pjesa e re (10 minuta): hap pjesën e sotme, dëgjo dhe përsërit me recituesin.",
+            "Testo kujtesën (5 minuta): fshih tekstin ose recito me zë dhe kontrollo gabimet.",
+            "Në fund shëno përparimin dhe planifiko seancën e ardhshme."
+          ]
+        },
+        {
+          "h": "Këshilla për vazhdimësi",
+          "ul": [
+            "Zgjidh një sasi të vogël që mund ta ruash çdo ditë.",
+            "Përsërit para se të shtosh material të ri.",
+            "Përdor të njëjtin recitues për të ndihmuar kujtesën dëgjimore."
+          ]
+        },
+        {
+          "p": [
+            "Vazhdueshmëria është më e rëndësishme se një seancë e gjatë dhe e rrallë."
+          ]
+        }
+      ],
+      "cta": "Nis rutinën ditore",
+      "keywords": [
+        "rutinë ditore për hifz",
+        "si të mësohet Kurani përmendësh",
+        "plan memorizimi 20 minuta"
+      ]
+    },
+    "juz-amma-kids": {
+      "title": "Mëso Xhuz Amman për fëmijë: plan i lehtë dhe gradual",
+      "description": "Ndihmoji fëmijët të mësojnë Xhuz Amman me pjesë të vogla, dëgjim të përsëritur, recitim dhe inkurajim të vazhdueshëm.",
+      "lead": "Fëmijët mësojnë më mirë kur detyra është e shkurtër dhe e qartë. Përdor planin për të ndarë suret në pjesë të përshtatshme dhe për të festuar përparimin.",
+      "blocks": [
+        {
+          "h": "Përgatit planin",
+          "ol": [
+            "Hap “Plani im” dhe zgjidh Xhuz Amman ose një sure të caktuar.",
+            "Vendos një numër të vogël ajetesh për ditë."
+          ]
+        },
+        {
+          "h": "Mëso me dëgjim",
+          "ul": [
+            "Zgjidh një recitues me shqiptim të qartë.",
+            "Dëgjo një ajet disa herë dhe përsërite bashkë me të.",
+            "Lidhi ajetet e mësuara gradualisht."
+          ]
+        },
+        {
+          "h": "Testo pa presion",
+          "ul": [
+            "Fshih disa fjalë dhe kërkoji fëmijës t'i kujtojë.",
+            "Përdor ushtrimet për të plotësuar ajetin.",
+            "Lavdëro përpjekjen dhe korrigjo me qetësi."
+          ]
+        },
+        {
+          "h": "Ruaj vazhdimësinë",
+          "ul": [
+            "Përsërit ajetet e vjetra çdo ditë.",
+            "Mbaji seancat të shkurtra dhe të rregullta.",
+            "Përshtat sasinë me moshën dhe përqendrimin e fëmijës."
+          ]
+        },
+        {
+          "p": [
+            "Qëllimi është dashuria për Kuranin dhe përparimi i qëndrueshëm, jo nxitimi ose presioni."
+          ]
+        }
+      ],
+      "cta": "Fillo me Xhuz Amman",
+      "keywords": [
+        "mësimi i Xhuz Ammas për fëmijë",
+        "hifz për fëmijë",
+        "memorizimi i sureve të shkurtra"
+      ]
+    },
+    "mushaf-page-a-day": {
+      "title": "Mëso një faqe të mus'hafit çdo ditë",
+      "description": "Një mënyrë e thjeshtë për të mësuar Kuranin: zgjidh një faqe, dëgjo ajetet, përsëriti dhe kontrollo memorizimin tënd.",
+      "lead": "Një faqe në ditë mund të jetë synim i qartë dhe i matshëm. Përdor mjetet e dëgjimit, përsëritjes dhe testimit për ta ndarë faqen në pjesë.",
+      "blocks": [
+        {
+          "h": "Si të fillosh",
+          "ol": [
+            "Zgjidh faqen e mus'hafit që dëshiron të mësosh.",
+            "Ndaje faqen në disa ajete të vogla dhe zgjidh recituesin.",
+            "Dëgjo, përsërit dhe pastaj lidh pjesët së bashku."
+          ]
+        },
+        {
+          "h": "Kontrollo përparimin",
+          "ul": [
+            "Fshih fjalët për të testuar kujtesën.",
+            "Recito me zë dhe kontrollo fjalët.",
+            "Përsërit faqet e mëparshme sipas planit."
+          ]
+        },
+        {
+          "h": "Mbaje ritmin",
+          "p": [
+            "Nëse një faqe është shumë e vështirë, ndaje në pjesë më të vogla. Përparimi i qëndrueshëm është më i dobishëm se nxitimi."
+          ]
+        },
+        {
+          "p": [
+            "Përdor planin e memorizimit për të ndjekur faqet dhe përsëritjet e tua."
+          ]
+        }
+      ],
+      "cta": "Mëso faqen e sotme",
+      "keywords": [
+        "memorizo një faqe Kuran çdo ditë",
+        "plan hifzi sipas faqeve",
+        "përsëritja e faqeve të Kuranit"
+      ]
+    },
+    "ai-recitation": {
+      "title": "Kontrollo recitimin e Kuranit me njohjen e të folurit dhe AI",
+      "description": "Përdor njohjen e zërit për të krahasuar recitimin tënd me tekstin e Kuranit dhe për të parë fjalët që mungojnë ose ndryshojnë.",
+      "lead": "Mjeti i recitimit me AI të ndihmon të ushtrosh duke krahasuar fjalët që thua me ajetin e zgjedhur. Rezultati është ndihmë për praktikë, jo gjykim i plotë i recitimit.",
+      "blocks": [
+        {
+          "h": "Çfarë bën mjeti",
+          "ul": [
+            "Dëgjon recitimin përmes mikrofonit pasi të japësh lejen.",
+            "Krahason fjalët e njohura me tekstin e ajetit.",
+            "Shënon fjalët e sakta, të ndryshme ose të kapërcyera."
+          ]
+        },
+        {
+          "h": "Si ta përdorësh",
+          "p": [
+            "Zgjidh një sure ose fragment, aktivizo mikrofonin dhe recito qartë. Pas përfundimit shqyrto fjalët e shënuara dhe përsërit pjesët që kërkojnë punë."
+          ]
+        },
+        {
+          "h": "Kufizimet e rëndësishme",
+          "ul": [
+            "Njohja e të folurit mund të gabojë për shkak të zhurmës, shqiptimit ose dallimeve të zërit.",
+            "Kontrolli i fjalëve nuk është vlerësim i plotë i texhvidit.",
+            "Për korrigjimin e shqiptimit dhe texhvidit këshillohu me një mësues të kualifikuar."
+          ]
+        },
+        {
+          "p": [
+            "Përdore si ndihmë shtesë për ushtrim dhe jo si zëvendësim të mësuesit."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "A e vlerëson AI texhvidin?",
+          "Jo. Mjeti krahason fjalët e njohura me tekstin, por nuk jep vlerësim të plotë të texhvidit."
+        ],
+        [
+          "A mund të ketë gabime njohja e zërit?",
+          "Po. Zhurma, mikrofoni dhe mënyra e shqiptimit mund të ndikojnë në rezultat."
+        ]
+      ],
+      "cta": "Provo recitimin me zë",
+      "keywords": [
+        "recitim Kurani me AI",
+        "kontroll i recitimit të Kuranit",
+        "njohja e të folurit për Kuranin"
+      ]
+    },
+    "review-and-plan": {
+      "title": "Plan për hifz dhe përsëritje të Kuranit: synime dhe përparim",
+      "description": "Vendos një synim për të mësuar një xhuz ose sure me sasi ditore, përsërit çdo ajet në kohën e duhur dhe ndiq gabimet e përparimin.",
+      "lead": "Memorizimi ruhet përmes përsëritjes. Faqja të ndihmon të planifikosh çfarë të mësosh dhe të përsërisësh çdo ditë dhe të shohësh ku gabon më shpesh.",
+      "blocks": [
+        {
+          "h": "Vendos synimin",
+          "ol": [
+            "Hap “Plani im” dhe zgjidh “Synim i ri”.",
+            "Zgjidh një xhuz ose sure.",
+            "Vendos sasinë ditore në ajete ose faqe.",
+            "Zgjidh rendin: nga fillimi ose nga fundi, siç mësojnë fëmijët Xhuz Amman.",
+            "Nëse dëshiron, vendos datën e përfundimit dhe ruaj synimin."
+          ],
+          "p": [
+            "Pjesa e sotme shfaqet me butona për memorizim dhe recitim. Mund të shtosh një kujtesë ditore në kalendarin e telefonit."
+          ]
+        },
+        {
+          "h": "Përsërit në kohën e duhur",
+          "p": [
+            "Çdo ajet i recituar merr një datë përsëritjeje që zgjatet kur e zotëron më mirë: një ditë, dy, katër, një javë dhe më pas deri në disa muaj. Një gabim e rikthen për nesër."
+          ]
+        },
+        {
+          "h": "Ndiq përparimin",
+          "ul": [
+            "Ajetet e mësuara, saktësia javore, seancat, minutat dhe seria më e gjatë.",
+            "Saktësia për çdo seancë.",
+            "Harta e sureve sipas nivelit të zotërimit dhe ditët aktive.",
+            "Ajetet dhe fjalët ku gabon më shpesh, me mundësi për t'i ushtruar.",
+            "Seancat dhe regjistrimet përkatëse.",
+            "Regjistro recitimet që ke bërë në mësim ose në xhami.",
+            "Arritje që të motivojnë të vazhdosh."
+          ]
+        },
+        {
+          "h": "Për ty dhe familjen",
+          "p": [
+            "Shto një profil për çdo pjesëtar të familjes në të njëjtën pajisje, secili me planin dhe përparimin e vet. Eksporto të dhënat për t'i transferuar dhe printo një raport."
+          ]
+        },
+        {
+          "p": [
+            "Faqja e memorizimit është mjet për ushtrim individual dhe nuk zëvendëson mësuesin që kontrollon texhvidin."
+          ]
+        }
+      ],
+      "cta": "Krijo planin tënd",
+      "keywords": [
+        "plan për memorizimin e Kuranit",
+        "orar për hifz",
+        "përsëritja e Kuranit",
+        "ndjekja e përparimit në hifz"
+      ]
+    }
+  },
+  "guides": {
+    "read-quran-online": {
+      "title": "Lexo Kuranin online me Mus'hafin e Medinës, tefsir dhe recitim",
+      "description": "Lexo Kuranin sipas faqes ose ajetit me Mus'hafin e Medinës, tefsir, përkthime, ngjyra të texhvidit dhe recitim.",
+      "lead": "Seksioni i Kuranit në Kunuz Al Mihrab bashkon leximin, dëgjimin dhe kuptimin: mus'hafi i njohur, me kuptime, përkthime dhe recitimin që zgjedh.",
+      "blocks": [
+        {
+          "h": "Dy mënyra leximi",
+          "ul": [
+            "Leximi në mus'haf: faqet e Mus'hafit të Medinës me shkrimin dhe rregullat origjinale.",
+            "Ajet pas ajeti: çdo ajet veçmas, me funksionet shtesë që zgjedh."
+          ]
+        },
+        {
+          "h": "Informacion shtesë nën çdo ajet",
+          "ul": [
+            "Kuptimet: tefsiri Al-Muyassar ose tefsire të tjera të disponueshme.",
+            "Përkthime: deri në pesë për çdo ajet.",
+            "Fjalë për fjalë: kuptimi i çdo fjale; preke për ta dëgjuar.",
+            "Ngjyrat e texhvidit: çdo rregull ka ngjyrën e vet dhe një shpjegim."
+          ]
+        },
+        {
+          "h": "Dëgjimi",
+          "ul": [
+            "Zgjidh një recitues dhe luaj suren, ose përdor “Dëgjo nga këtu” te një ajet.",
+            "Ajeti që po luhet theksohet.",
+            "Luajtësi i audios mbetet i disponueshëm gjatë navigimit në faqe."
+          ]
+        },
+        {
+          "h": "Komoditeti i leximit",
+          "ul": [
+            "Faqet e Kuranit hapen me ngjyra të qeta leximi; mund të zgjedhësh temë të çelët ose të errët.",
+            "Përshtat madhësinë e tekstit dhe zgjidh shkrimin uthmani ose tekstin e zakonshëm.",
+            "Prek një ajet në mus'haf për të dëgjuar prej aty ose për ta ndarë si imazh."
+          ]
+        }
+      ],
+      "cta": "Hap Kuranin",
+      "keywords": [
+        "lexo Kuranin online",
+        "Mus'hafi i Medinës",
+        "Kuran me tefsir",
+        "Kuran me texhvid me ngjyra"
+      ]
+    },
+    "khatma-planner": {
+      "title": "Përfundo leximin e Kuranit: plan ditor për ndarjen e mus'hafit",
+      "description": "Zgjidh për sa ditë dëshiron të përfundosh Kuranin. 604 faqet e mus'hafit ndahen në mënyrë të barabartë dhe sheh pjesën e sotme dhe përparimin.",
+      "lead": "Faqja e hatmes planifikon leximin e të gjithë mus'hafit brenda periudhës që zgjedh dhe ndjek atë që ke lexuar.",
+      "blocks": [
+        {
+          "h": "Si të fillosh",
+          "ol": [
+            "Hap “Përfundo Kuranin”.",
+            "Zgjidh numrin e ditëve: 3, 7, 10, 15, 20, 30, 60 ose 90.",
+            "Faqet ndahen në mënyrë të barabartë dhe shfaqet pjesa e sotme.",
+            "Hap pjesën, lexoje dhe shënoje si të përfunduar."
+          ]
+        },
+        {
+          "h": "Ndiq përparimin",
+          "ul": [
+            "Shiko ditët dhe cilat prej tyre janë përfunduar.",
+            "Përparimi ruhet në pajisjen tënde.",
+            "Një muaj prej 30 ditësh kërkon rreth 20 faqe në ditë."
+          ]
+        }
+      ],
+      "cta": "Fillo hatmen",
+      "keywords": [
+        "planifikues i hatmes",
+        "përfundo Kuranin për një muaj",
+        "plan ditor i leximit të Kuranit"
+      ]
+    },
+    "ayah-video-maker": {
+      "title": "Krijo dhe ndaj video dhe imazhe të ajeteve të Kuranit me recitim",
+      "description": "Krijo video të ajeteve me recituesin tënd të preferuar dhe shkrimin e Mus'hafit të Medinës, ose imazh të ndashëm të një ajeti.",
+      "lead": "Ndaj çdo ajet me një prekje si imazh të gatshëm ose krijo video me recitim ku theksohet fjala që shqiptohet. Përpunimi bëhet në pajisjen tënde.",
+      "blocks": [
+        {
+          "h": "Imazh me një prekje",
+          "ol": [
+            "Hap mus'hafin dhe prek një ajet.",
+            "Prek “Ndaj”: ajeti shfaqet në stilin e Kunuz Al Mihrab, brenda një mihrabi të ndriçuar.",
+            "Prek “Ndaj imazhin” ose “Shkarko”."
+          ]
+        },
+        {
+          "h": "Video me recitim",
+          "ol": [
+            "Hap “Video të ajeteve” ose zgjidh “Video me recitim” nga menyja e ndarjes.",
+            "Zgjidh suren, ajetet (deri në 20) dhe recituesin.",
+            "Zgjidh formatin vertikal, katror ose horizontal.",
+            "Shkarko videon dhe mbaje faqen hapur derisa procesi të përfundojë."
+          ],
+          "p": [
+            "Shfaq një përkthim poshtë ajetit, thekso fjalën e recituar dhe zgjidh sfondin dhe ngjyrën e tekstit."
+          ]
+        }
+      ],
+      "cta": "Krijo video ajeti",
+      "keywords": [
+        "krijo video të Kuranit",
+        "imazhe të ajeteve të Kuranit",
+        "video ajeti me recitim"
+      ]
+    },
+    "quran-radio": {
+      "title": "Radio Kurani online: recitim pa ndërprerje",
+      "description": "Dëgjo radion e Kuranit online: zgjidh një kanal me një recitues ose kanal të përzier; suret luhen automatikisht, në mënyrë rastësore dhe pa ndërprerje.",
+      "lead": "Dëshiron që Kurani të luhet në shtëpi ose në punë pa zgjedhur vazhdimisht? Radioja luan recitimet automatikisht.",
+      "blocks": [
+        {
+          "h": "Si funksionon",
+          "ul": [
+            "“Recitime të përziera”: recitues dhe sure të ndryshme njëra pas tjetrës.",
+            "Kanalet e recituesve: sure të rastësishme nga një recitues i vetëm.",
+            "Luajtja vazhdon ndërsa navigon në faqe."
+          ]
+        }
+      ],
+      "cta": "Nis radion",
+      "keywords": [
+        "radio Kurani online",
+        "Kuran pa ndërprerje",
+        "radio me recitim Kurani"
+      ]
+    },
+    "adhkar-counter": {
+      "title": "Numërues dhikri dhe tesbih dixhital",
+      "description": "Numërues për dhikrin e përditshëm me burimin dhe numrin e përsëritjeve, si dhe tesbih dixhital që ruan numërimin në pajisjen tënde.",
+      "lead": "Faqja e dhikrit numëron përsëritjet për ty, që të mos kesh nevojë të mbash mend sa herë e ke thënë.",
+      "blocks": [
+        {
+          "h": "Çfarë përfshin",
+          "ul": [
+            "Dhikre ditore, secili me numrin dhe burimin e vet.",
+            "Prek për të numëruar; elementi shënohet kur arrihet synimi.",
+            "Tesbih dixhital që numëron për ty.",
+            "Numërimi i çdo dite ruhet në pajisjen tënde."
+          ]
+        }
+      ],
+      "cta": "Hap dhikrin",
+      "keywords": [
+        "numërues dhikri",
+        "tesbih dixhital",
+        "numërues dhikri",
+        "dhikri i mëngjesit dhe mbrëmjes"
+      ]
+    },
+    "quran-search": {
+      "title": "Kërko në Kuran sipas fjalës ose frazës, me ose pa shenja zanore",
+      "description": "Kërko çdo fjalë ose frazë në Kuran, me ose pa shenja zanore ose si frazë të saktë, përfshirë përkthimet e kuptimeve.",
+      "lead": "Të kujtohen disa fjalë të një ajeti, por jo vendi ku gjendet? Shkruaji në kërkim ose recitoji në faqen e memorizimit.",
+      "blocks": [
+        {
+          "h": "Mënyrat e kërkimit",
+          "ul": [
+            "Shkruaj me ose pa shenja zanore.",
+            "“Fraza e saktë” gjen fjalët në të njëjtin rend.",
+            "Kërkimi përfshin Kuranin dhe përkthimet e kuptimeve.",
+            "Shfaqen sugjerime dhe kërkimet e fundit."
+          ]
+        },
+        {
+          "h": "Kërko me zërin tënd",
+          "p": [
+            "Përdor në faqen e hifzit funksionin “Njih një ajet me zërin tënd”: recitoje dhe faqja gjen vendin ku shfaqet."
+          ]
+        }
+      ],
+      "cta": "Kërko në Kuran",
+      "keywords": [
+        "kërko në Kuran",
+        "gjej një ajet kuranor",
+        "kërko fjalë në Kuran"
+      ]
+    }
+  }
+}
