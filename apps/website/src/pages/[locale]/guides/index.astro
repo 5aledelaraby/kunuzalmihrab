@@ -50,6 +50,10 @@ const jsonLd = [{
     <Breadcrumbs locale={locale} items={[{ name: L("الأدلة", "Guides"), href: `/${locale}/guides` }]} />
     <h1>{L("أدلة كنوز المحراب", "Kunuz Al Mihrab guides")}</h1>
     <p class="lead">{description}</p>
+    <nav class="related-links" aria-label={L("موارد مرتبطة", "Related resources")}>
+      <a href={`/${locale}/quran`}>{L("فهرس القرآن الكريم", "Quran surah index")}</a>
+      <a href={`/${locale}/topics`}>{L("موضوعات القرآن", "Quran topics")}</a>
+    </nav>
     {
       groups.map((g) => (
         <section>
@@ -71,6 +75,16 @@ const jsonLd = [{
 </Base>
 
 <style>
+  .related-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block: var(--space-3) var(--space-4);
+  }
+  .related-links a {
+    color: var(--color-link);
+    text-underline-offset: 0.18em;
+  }
   .guide-list {
     display: grid;
     gap: var(--space-3);
