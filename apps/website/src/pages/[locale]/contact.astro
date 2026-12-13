@@ -3,13 +3,41 @@ import { t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { OWNER } from "../../lib/owner";
-import { assertLocale, localePaths } from "../../lib/site";
+import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
+const contactTitle = t(locale, "nav.contact");
+const contactDescription = t(locale, "contact.intro");
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: contactTitle,
+  description: contactDescription,
+  inLanguage: locale,
+  url: `${siteRoot}/${locale}/contact`,
+  mainEntity: {
+    "@type": "Organization",
+    name: "كنوز المحراب",
+    url: siteRoot,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      url: OWNER.whatsappLink,
+    },
+  },
+}, {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: locale === "ar" ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+    { "@type": "ListItem", position: 2, name: contactTitle, item: `${siteRoot}/${locale}/contact` },
+  ],
+}];
 ---
 
-<Base locale={locale} title={t(locale, "nav.contact")} path="/contact" description={t(locale, "contact.intro")}>
+<Base locale={locale} title={contactTitle} path="/contact" description={contactDescription} jsonLd={jsonLd}>
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.contact"), href: `/${locale}/contact` }]} />
     <h1>{t(locale, "nav.contact")}</h1>
