@@ -27,7 +27,7 @@ const total = r.recitations.reduce((n, m) => n + m.surahs.length, 0);
 const seo = reciterProfileSeo(locale, name, num(r.recitations.length), num(total));
 ---
 
-<Base locale={locale} title={seo.title} description={seo.description} path={path} noindex={!policy.reciters} jsonLd={[personJsonLd({ url: `${SITE_URL}/${locale}${path}`, name: r.nameAr, alternateName: r.nameEn, jobTitle: locale === "ar" ? "قارئ القرآن الكريم" : "Quran reciter" })]}>
+<Base locale={locale} title={seo.title} description={seo.description} path={path} noindex={!policy.reciters} jsonLd={[personJsonLd({ url: `${SITE_URL}/${locale}${path}`, name: r.nameAr, alternateName: r.nameEn, jobTitle: locale === "ar" ? "قارئ القرآن الكريم" : "Quran reciter" }), { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: t(locale, "reciters.title"), item: `${SITE_URL}/${locale}/reciters` }, { "@type": "ListItem", position: 2, name, item: `${SITE_URL}/${locale}${path}` }] }]}>
   <div class="container">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "reciters.title"), href: `/${locale}/reciters` }, { name, href: `/${locale}${path}` }]} />
     {
