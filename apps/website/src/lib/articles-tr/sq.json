@@ -166,21 +166,11 @@
           "A kontrollon texhvidin recitimi me zë?",
           "Jo. Krahasohen fjalët, por nuk vlerësohen zgjatjet, gunna ose pikat e artikulimit."
         ],
-        [
-          "A më duhet llogari?",
-          "Jo, hap faqen dhe fillo."
-        ],
-        [
-          "A funksionon në iPhone dhe Android?",
-          "Po, në shfletues pasi të lejosh mikrofonin."
-        ]
+        ["A më duhet llogari?", "Jo, hap faqen dhe fillo."],
+        ["A funksionon në iPhone dhe Android?", "Po, në shfletues pasi të lejosh mikrofonin."]
       ],
       "cta": "Fillo recitimin me zë",
-      "keywords": [
-        "recitimi i Kuranit online",
-        "kontrolli i recitimit të Kuranit",
-        "recitim i Kuranit me AI"
-      ]
+      "keywords": ["recitimi i Kuranit online", "kontrolli i recitimit të Kuranit", "recitim i Kuranit me AI"]
     },
     "hide-and-reveal": {
       "title": "Testo hifzin: fshih fjalët dhe ajetet dhe zbuloji me një prekje",
@@ -207,9 +197,7 @@
         },
         {
           "h": "Vlerëso çdo ajet",
-          "p": [
-            "Pas zbulimit, trego sa mirë e dije ajetin. Vlerësimi përcakton kur duhet ta përsërisësh."
-          ],
+          "p": ["Pas zbulimit, trego sa mirë e dije ajetin. Vlerësimi përcakton kur duhet ta përsërisësh."],
           "ul": [
             "E harrova: përsërite nesër.",
             "I vështirë: përsërite më herët.",
@@ -376,17 +364,11 @@
           ]
         },
         {
-          "p": [
-            "Vazhdueshmëria është më e rëndësishme se një seancë e gjatë dhe e rrallë."
-          ]
+          "p": ["Vazhdueshmëria është më e rëndësishme se një seancë e gjatë dhe e rrallë."]
         }
       ],
       "cta": "Nis rutinën ditore",
-      "keywords": [
-        "rutinë ditore për hifz",
-        "si të mësohet Kurani përmendësh",
-        "plan memorizimi 20 minuta"
-      ]
+      "keywords": ["rutinë ditore për hifz", "si të mësohet Kurani përmendësh", "plan memorizimi 20 minuta"]
     },
     "juz-amma-kids": {
       "title": "Mëso Xhuz Amman për fëmijë: plan i lehtë dhe gradual",
@@ -425,17 +407,11 @@
           ]
         },
         {
-          "p": [
-            "Qëllimi është dashuria për Kuranin dhe përparimi i qëndrueshëm, jo nxitimi ose presioni."
-          ]
+          "p": ["Qëllimi është dashuria për Kuranin dhe përparimi i qëndrueshëm, jo nxitimi ose presioni."]
         }
       ],
       "cta": "Fillo me Xhuz Amman",
-      "keywords": [
-        "mësimi i Xhuz Ammas për fëmijë",
-        "hifz për fëmijë",
-        "memorizimi i sureve të shkurtra"
-      ]
+      "keywords": ["mësimi i Xhuz Ammas për fëmijë", "hifz për fëmijë", "memorizimi i sureve të shkurtra"]
     },
     "mushaf-page-a-day": {
       "title": "Mëso një faqe të mus'hafit çdo ditë",
@@ -465,9 +441,7 @@
           ]
         },
         {
-          "p": [
-            "Përdor planin e memorizimit për të ndjekur faqet dhe përsëritjet e tua."
-          ]
+          "p": ["Përdor planin e memorizimit për të ndjekur faqet dhe përsëritjet e tua."]
         }
       ],
       "cta": "Mëso faqen e sotme",
@@ -505,9 +479,7 @@
           ]
         },
         {
-          "p": [
-            "Përdore si ndihmë shtesë për ushtrim dhe jo si zëvendësim të mësuesit."
-          ]
+          "p": ["Përdore si ndihmë shtesë për ushtrim dhe jo si zëvendësim të mësuesit."]
         }
       ],
       "faq": [
@@ -655,11 +627,7 @@
         }
       ],
       "cta": "Fillo hatmen",
-      "keywords": [
-        "planifikues i hatmes",
-        "përfundo Kuranin për një muaj",
-        "plan ditor i leximit të Kuranit"
-      ]
+      "keywords": ["planifikues i hatmes", "përfundo Kuranin për një muaj", "plan ditor i leximit të Kuranit"]
     },
     "ayah-video-maker": {
       "title": "Krijo dhe ndaj video dhe imazhe të ajeteve të Kuranit me recitim",
@@ -688,11 +656,7 @@
         }
       ],
       "cta": "Krijo video ajeti",
-      "keywords": [
-        "krijo video të Kuranit",
-        "imazhe të ajeteve të Kuranit",
-        "video ajeti me recitim"
-      ]
+      "keywords": ["krijo video të Kuranit", "imazhe të ajeteve të Kuranit", "video ajeti me recitim"]
     },
     "quran-radio": {
       "title": "Radio Kurani online: recitim pa ndërprerje",
@@ -709,11 +673,7 @@
         }
       ],
       "cta": "Nis radion",
-      "keywords": [
-        "radio Kurani online",
-        "Kuran pa ndërprerje",
-        "radio me recitim Kurani"
-      ]
+      "keywords": ["radio Kurani online", "Kuran pa ndërprerje", "radio me recitim Kurani"]
     },
     "adhkar-counter": {
       "title": "Numërues dhikri dhe tesbih dixhital",
@@ -731,12 +691,7 @@
         }
       ],
       "cta": "Hap dhikrin",
-      "keywords": [
-        "numërues dhikri",
-        "tesbih dixhital",
-        "numërues dhikri",
-        "dhikri i mëngjesit dhe mbrëmjes"
-      ]
+      "keywords": ["numërues dhikri", "tesbih dixhital", "numërues dhikri", "dhikri i mëngjesit dhe mbrëmjes"]
     },
     "quran-search": {
       "title": "Kërko në Kuran sipas fjalës ose frazës, me ose pa shenja zanore",
@@ -760,11 +715,7 @@
         }
       ],
       "cta": "Kërko në Kuran",
-      "keywords": [
-        "kërko në Kuran",
-        "gjej një ajet kuranor",
-        "kërko fjalë në Kuran"
-      ]
+      "keywords": ["kërko në Kuran", "gjej një ajet kuranor", "kërko fjalë në Kuran"]
     }
   }
 }

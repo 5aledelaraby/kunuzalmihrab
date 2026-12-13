@@ -173,10 +173,7 @@
           "A recitação em voz alta avalia o tajwid?",
           "Não. Ela compara as palavras reconhecidas com o texto, mas não avalia prolongamentos, ghunna ou pontos de articulação."
         ],
-        [
-          "Preciso criar uma conta?",
-          "Não. Abra a página e comece a praticar."
-        ],
+        ["Preciso criar uma conta?", "Não. Abra a página e comece a praticar."],
         [
           "Funciona no iPhone e no Android?",
           "Sim, pelo navegador, depois de conceder permissão para o microfone."
@@ -525,10 +522,7 @@
           "Qual mecanismo devo escolher?",
           "Use o reconhecimento instantâneo para uma resposta rápida durante a prática diária; escolha a IA quando preferir maior precisão e trechos de áudio associados aos erros."
         ],
-        [
-          "Funciona sem internet?",
-          "Não. Os dois mecanismos precisam de conexão com a internet."
-        ]
+        ["Funciona sem internet?", "Não. Os dois mecanismos precisam de conexão com a internet."]
       ]
     },
     "review-and-plan": {

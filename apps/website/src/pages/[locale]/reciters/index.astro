@@ -15,7 +15,6 @@ const rname = (id: number) => {
   const w = riwayahById.get(id);
   return locale === "ar" ? (w?.nameAr ?? "") : (w?.nameEn ?? w?.nameAr ?? "");
 };
----
 
 const title = t(locale, "reciters.title");
 const description = reciterDirectoryDescription(locale, num(reciters.length));
@@ -37,6 +36,7 @@ const jsonLd = policy.reciters ? [{
     })),
   },
 }] : [];
+---
 
 <Base locale={locale} title={title} path="/reciters" description={description} jsonLd={[...jsonLd, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: title, item: `${SITE_URL}/${locale}/reciters` }] }]}>
   <div class="container">

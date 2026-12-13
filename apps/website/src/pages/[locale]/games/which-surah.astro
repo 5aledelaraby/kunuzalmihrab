@@ -13,28 +13,6 @@ import { assertLocale, localePaths, policy, SITE_URL } from "../../../lib/site";
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
-const site = SITE_URL.replace(/\\/$/, "");
-const jsonLd = [
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": T.title,
-    "description": T.intro,
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "Web browser",
-    "inLanguage": locale,
-    "url": `${site}/${locale}/games/which-surah`,
-    "isAccessibleForFree": true,
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": ar ? "ألعاب قرآنية" : "Quran games", "item": `${site}/${locale}/games` },
-      { "@type": "ListItem", "position": 2, "name": T.title, "item": `${site}/${locale}/games/which-surah` },
-    ],
-  },
-];
 const T = ar
   ? {
       title: "من أي سورة؟",
@@ -67,6 +45,28 @@ const T = ar
       answer: "Answer: ",
     };
 const names = surahs.map((s) => surahName(s, locale));
+const site = SITE_URL.replace(/\/$/, "");
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": T.title,
+    "description": T.intro,
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web browser",
+    "inLanguage": locale,
+    "url": `${site}/${locale}/games/which-surah`,
+    "isAccessibleForFree": true,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": ar ? "ألعاب قرآنية" : "Quran games", "item": `${site}/${locale}/games` },
+      { "@type": "ListItem", "position": 2, "name": T.title, "item": `${site}/${locale}/games/which-surah` },
+    ],
+  },
+];
 ---
 
 <Base locale={locale} title={T.title} description={T.intro} path="/games/which-surah" jsonLd={jsonLd}>

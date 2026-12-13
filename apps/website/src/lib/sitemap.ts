@@ -41,7 +41,7 @@ export const SITEMAPS = {
       ...HIFZ_ARTICLES.flatMap((a) => variants(`/hifz/${a.slug}`, a.date)),
       "/guides",
       ...GUIDES.flatMap((g) => variants(`/guides/${g.slug}`, g.date)),
-    ].flatMap(variants),
+    ].flatMap((entry) => (typeof entry === "string" ? variants(entry) : [entry])),
   // Text pages are listed only when their text may be shown (no thin, empty pages in sitemaps).
   quran: () =>
     policy.quranText

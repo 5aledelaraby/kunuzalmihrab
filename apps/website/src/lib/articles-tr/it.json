@@ -168,14 +168,8 @@
           "La recitazione ad alta voce controlla il tajwid?",
           "No. Confronta le parole pronunciate con quelle dei versetti, ma non valuta allungamenti, ghunna o punti di articolazione."
         ],
-        [
-          "Serve un account?",
-          "No, apri la pagina e inizia."
-        ],
-        [
-          "Funziona su iPhone e Android?",
-          "Sì, nel browser, dopo aver autorizzato il microfono."
-        ]
+        ["Serve un account?", "No, apri la pagina e inizia."],
+        ["Funziona su iPhone e Android?", "Sì, nel browser, dopo aver autorizzato il microfono."]
       ],
       "cta": "Inizia a recitare ad alta voce",
       "keywords": [
@@ -519,10 +513,7 @@
           "Quale motore dovrei scegliere?",
           "Quello istantaneo per la rapidità nella pratica quotidiana; l'IA per una maggiore precisione e per salvare la tua voce a ogni errore."
         ],
-        [
-          "Funziona senza connessione?",
-          "No, entrambi i motori richiedono una connessione Internet."
-        ]
+        ["Funziona senza connessione?", "No, entrambi i motori richiedono una connessione Internet."]
       ],
       "cta": "Prova a recitare ad alta voce",
       "keywords": [
@@ -714,11 +705,7 @@
         }
       ],
       "cta": "Avvia la radio",
-      "keywords": [
-        "radio del Corano online",
-        "Corano senza interruzioni",
-        "radio di recitazione del Corano"
-      ]
+      "keywords": ["radio del Corano online", "Corano senza interruzioni", "radio di recitazione del Corano"]
     },
     "adhkar-counter": {
       "title": "Contatore di adhkar e tasbih digitale",
@@ -765,11 +752,7 @@
         }
       ],
       "cta": "Cerca nel Corano",
-      "keywords": [
-        "cercare nel Corano",
-        "trovare un versetto",
-        "cercare una parola nel Corano"
-      ]
+      "keywords": ["cercare nel Corano", "trovare un versetto", "cercare una parola nel Corano"]
     }
   }
 }

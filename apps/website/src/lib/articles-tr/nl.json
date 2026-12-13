@@ -81,10 +81,7 @@
         }
       ],
       "faq": [
-        [
-          "Is de memorisatiepagina gratis?",
-          "Ja. Alle functies zijn gratis en je hebt geen account nodig."
-        ],
+        ["Is de memorisatiepagina gratis?", "Ja. Alle functies zijn gratis en je hebt geen account nodig."],
         [
           "Werkt het op een telefoon?",
           "Ja, in de browser op telefoon en computer. Voor hardop reciteren moet je microfoontoegang geven."
@@ -168,14 +165,8 @@
           "Controleert hardop reciteren de tajwid?",
           "Nee. Het vergelijkt uitgesproken woorden met de verzen, maar beoordeelt geen verlengingen, ghunna of articulatiepunten."
         ],
-        [
-          "Heb ik een account nodig?",
-          "Nee, open de pagina en begin."
-        ],
-        [
-          "Werkt het op iPhone en Android?",
-          "Ja, in de browser nadat je microfoontoegang hebt toegestaan."
-        ]
+        ["Heb ik een account nodig?", "Nee, open de pagina en begin."],
+        ["Werkt het op iPhone en Android?", "Ja, in de browser nadat je microfoontoegang hebt toegestaan."]
       ],
       "cta": "Begin met hardop reciteren",
       "keywords": [
@@ -519,17 +510,10 @@
           "Welke motor moet ik kiezen?",
           "Direct voor snelheid bij dagelijks oefenen; AI voor meer nauwkeurigheid en om je stem bij elke fout op te slaan."
         ],
-        [
-          "Werkt het zonder internet?",
-          "Nee, beide motoren hebben een internetverbinding nodig."
-        ]
+        ["Werkt het zonder internet?", "Nee, beide motoren hebben een internetverbinding nodig."]
       ],
       "cta": "Probeer hardop te reciteren",
-      "keywords": [
-        "Koranrecitatie met AI",
-        "Koranrecitatie controleren",
-        "spraakherkenning voor de Koran"
-      ]
+      "keywords": ["Koranrecitatie met AI", "Koranrecitatie controleren", "spraakherkenning voor de Koran"]
     },
     "review-and-plan": {
       "title": "Hifz- en herhaalplan voor de Koran: doelen en voortgang",
@@ -660,11 +644,7 @@
         }
       ],
       "cta": "Begin je khatma",
-      "keywords": [
-        "khatma-planner",
-        "Koran in één maand uitlezen",
-        "dagelijks Koranleesplan"
-      ]
+      "keywords": ["khatma-planner", "Koran in één maand uitlezen", "dagelijks Koranleesplan"]
     },
     "ayah-video-maker": {
       "title": "Video's en afbeeldingen van Koranverzen maken en delen met recitatie",
@@ -693,11 +673,7 @@
         }
       ],
       "cta": "Maak een versvideo",
-      "keywords": [
-        "Koranvideo maken",
-        "afbeeldingen van Koranverzen",
-        "versvideo met recitatie"
-      ]
+      "keywords": ["Koranvideo maken", "afbeeldingen van Koranverzen", "versvideo met recitatie"]
     },
     "quran-radio": {
       "title": "Online Koranradio: onafgebroken recitatie",
@@ -714,11 +690,7 @@
         }
       ],
       "cta": "Start de radio",
-      "keywords": [
-        "online Koranradio",
-        "Koran zonder onderbreking",
-        "radio met Koranrecitatie"
-      ]
+      "keywords": ["online Koranradio", "Koran zonder onderbreking", "radio met Koranrecitatie"]
     },
     "adhkar-counter": {
       "title": "Adhkar-teller en digitale tasbih",
@@ -736,12 +708,7 @@
         }
       ],
       "cta": "Open de adhkar",
-      "keywords": [
-        "adhkar-teller",
-        "digitale tasbih",
-        "dhikr-teller",
-        "adhkar in de ochtend en avond"
-      ]
+      "keywords": ["adhkar-teller", "digitale tasbih", "dhikr-teller", "adhkar in de ochtend en avond"]
     },
     "quran-search": {
       "title": "Zoeken in de Koran op woord of zin, met of zonder klinkertekens",
@@ -765,11 +732,7 @@
         }
       ],
       "cta": "Zoek in de Koran",
-      "keywords": [
-        "zoeken in de Koran",
-        "een Koranvers vinden",
-        "woord zoeken in de Koran"
-      ]
+      "keywords": ["zoeken in de Koran", "een Koranvers vinden", "woord zoeken in de Koran"]
     }
   }
 }

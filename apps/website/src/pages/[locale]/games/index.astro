@@ -28,7 +28,7 @@ const games = [
     text: ar ? "تُعرض آية: اختر السورة التي هي منها." : "An ayah is shown: pick the surah it is from.",
   },
 ] as const;
-const site = SITE_URL.replace(/\\/$/, "");
+const site = SITE_URL.replace(/\/$/, "");
 const jsonLd = [
   {
     "@context": "https://schema.org",

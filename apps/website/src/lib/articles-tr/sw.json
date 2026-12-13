@@ -81,10 +81,7 @@
         }
       ],
       "faq": [
-        [
-          "Je, ukurasa wa hifdh ni bure?",
-          "Ndiyo. Vipengele vyote ni bure na huhitaji akaunti."
-        ],
+        ["Je, ukurasa wa hifdh ni bure?", "Ndiyo. Vipengele vyote ni bure na huhitaji akaunti."],
         [
           "Je, unafanya kazi kwenye simu?",
           "Ndiyo, kwenye kivinjari cha simu na kompyuta. Ruhusu maikrofoni kwa mazoezi ya kusoma kwa sauti."
@@ -166,21 +163,14 @@
           "Je, kusoma kwa sauti hukagua tajwidi?",
           "Hapana. Mfumo hulinganisha maneno lakini haupimi madd, ghunnah au makhraj."
         ],
-        [
-          "Je, ninahitaji akaunti?",
-          "Hapana. Fungua ukurasa na uanze."
-        ],
+        ["Je, ninahitaji akaunti?", "Hapana. Fungua ukurasa na uanze."],
         [
           "Je, inafanya kazi kwenye iPhone na Android?",
           "Ndiyo, kupitia kivinjari baada ya kuruhusu maikrofoni."
         ]
       ],
       "cta": "Anza kusoma kwa sauti",
-      "keywords": [
-        "kusoma Qurani mtandaoni",
-        "kukagua usomaji wa Qurani",
-        "kusoma Qurani kwa AI"
-      ]
+      "keywords": ["kusoma Qurani mtandaoni", "kukagua usomaji wa Qurani", "kusoma Qurani kwa AI"]
     },
     "hide-and-reveal": {
       "title": "Jaribu hifdh yako: ficha maneno na aya kisha uzifichue kwa kugusa",
@@ -207,9 +197,7 @@
         },
         {
           "h": "Pima kila aya",
-          "p": [
-            "Baada ya kufichua, onyesha jinsi ulivyoikumbuka aya. Alama huamua wakati wa kuirudia."
-          ],
+          "p": ["Baada ya kufichua, onyesha jinsi ulivyoikumbuka aya. Alama huamua wakati wa kuirudia."],
           "ul": [
             "Nimesahau: irudie kesho.",
             "Ngumu: irudie mapema.",
@@ -376,9 +364,7 @@
           ]
         },
         {
-          "p": [
-            "Kudumu kila siku ni muhimu zaidi kuliko kipindi kirefu kinachofanyika mara chache."
-          ]
+          "p": ["Kudumu kila siku ni muhimu zaidi kuliko kipindi kirefu kinachofanyika mara chache."]
         }
       ],
       "cta": "Anza ratiba ya kila siku",
@@ -425,17 +411,11 @@
           ]
         },
         {
-          "p": [
-            "Lengo ni kujenga upendo wa Qurani na maendeleo thabiti, si kuharakisha au kuweka shinikizo."
-          ]
+          "p": ["Lengo ni kujenga upendo wa Qurani na maendeleo thabiti, si kuharakisha au kuweka shinikizo."]
         }
       ],
       "cta": "Anza na Juz Amma",
-      "keywords": [
-        "kufundisha watoto Juz Amma",
-        "hifdh kwa watoto",
-        "kuhifadhi sura fupi"
-      ]
+      "keywords": ["kufundisha watoto Juz Amma", "hifdh kwa watoto", "kuhifadhi sura fupi"]
     },
     "mushaf-page-a-day": {
       "title": "Hifadhi ukurasa mmoja wa msahafu kila siku",
@@ -465,9 +445,7 @@
           ]
         },
         {
-          "p": [
-            "Tumia mpango wa hifdh kufuatilia kurasa ulizojifunza na marudio yako."
-          ]
+          "p": ["Tumia mpango wa hifdh kufuatilia kurasa ulizojifunza na marudio yako."]
         }
       ],
       "cta": "Hifadhi ukurasa wa leo",
@@ -505,9 +483,7 @@
           ]
         },
         {
-          "p": [
-            "Itumie kama msaada wa ziada wa mazoezi, si mbadala wa mwalimu."
-          ]
+          "p": ["Itumie kama msaada wa ziada wa mazoezi, si mbadala wa mwalimu."]
         }
       ],
       "faq": [
@@ -521,11 +497,7 @@
         ]
       ],
       "cta": "Jaribu kusoma kwa sauti",
-      "keywords": [
-        "kusoma Qurani kwa AI",
-        "kukagua usomaji wa Qurani",
-        "utambuzi wa sauti kwa Qurani"
-      ]
+      "keywords": ["kusoma Qurani kwa AI", "kukagua usomaji wa Qurani", "utambuzi wa sauti kwa Qurani"]
     },
     "review-and-plan": {
       "title": "Mpango wa hifdh na marudio ya Qurani: malengo na maendeleo",
@@ -655,11 +627,7 @@
         }
       ],
       "cta": "Anza khatma",
-      "keywords": [
-        "mpango wa khatma",
-        "maliza Qurani kwa mwezi mmoja",
-        "mpango wa kusoma Qurani kila siku"
-      ]
+      "keywords": ["mpango wa khatma", "maliza Qurani kwa mwezi mmoja", "mpango wa kusoma Qurani kila siku"]
     },
     "ayah-video-maker": {
       "title": "Tengeneza na ushiriki video na picha za aya za Qurani zenye usomaji",
@@ -688,11 +656,7 @@
         }
       ],
       "cta": "Tengeneza video ya aya",
-      "keywords": [
-        "tengeneza video ya Qurani",
-        "picha za aya za Qurani",
-        "video ya aya yenye usomaji"
-      ]
+      "keywords": ["tengeneza video ya Qurani", "picha za aya za Qurani", "video ya aya yenye usomaji"]
     },
     "quran-radio": {
       "title": "Redio ya Qurani mtandaoni: sikiliza usomaji mfululizo",
@@ -709,11 +673,7 @@
         }
       ],
       "cta": "Fungua redio",
-      "keywords": [
-        "redio ya Qurani mtandaoni",
-        "sikiliza Qurani mfululizo",
-        "redio ya usomaji wa Qurani"
-      ]
+      "keywords": ["redio ya Qurani mtandaoni", "sikiliza Qurani mfululizo", "redio ya usomaji wa Qurani"]
     },
     "adhkar-counter": {
       "title": "Kaunta ya adhkari na tasbihi ya kidijitali",
@@ -760,11 +720,7 @@
         }
       ],
       "cta": "Tafuta Qurani",
-      "keywords": [
-        "tafuta ndani ya Qurani",
-        "tafuta aya ya Qurani",
-        "tafuta neno ndani ya Qurani"
-      ]
+      "keywords": ["tafuta ndani ya Qurani", "tafuta aya ya Qurani", "tafuta neno ndani ya Qurani"]
     }
   }
 }

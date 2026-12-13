@@ -28,7 +28,9 @@ interface Pack {
   hifz: Record<string, ArticleText>;
   guides: Record<string, ArticleText>;
 }
-const PACKS = { id, ur, fa, pt, it, nl, sq, th, sw, vi, zh, tr, fr, bn, ms, es, ru } as unknown as Partial<Record<Locale, Pack>>;
+const PACKS = { id, ur, fa, pt, it, nl, sq, th, sw, vi, zh, tr, fr, bn, ms, es, ru } as unknown as Partial<
+  Record<Locale, Pack>
+>;
 
 /** One article in a language: its own text, else the English. */
 export function articleText(
