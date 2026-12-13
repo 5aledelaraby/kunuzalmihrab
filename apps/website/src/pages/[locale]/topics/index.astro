@@ -6,7 +6,7 @@
 import { formatNumber } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Base from "../../../layouts/Base.astro";
-import { assertLocale, localePaths } from "../../../lib/site";
+import { SITE_URL, assertLocale, localePaths } from "../../../lib/site";
 import { TOPIC_CATEGORIES, TOPIC_CATEGORY, TOPICS } from "../../../lib/topics";
 import { MORE_TOPICS } from "../../../lib/topics-more";
 
@@ -22,6 +22,20 @@ const title = ar ? "مواضيع القرآن الكريم" : "Topics in the Qur
 const intro = ar
   ? `مواضيع القرآن الكريم في الإيمان، والعبادات، والأخلاق، والأسرة، وقصص الأنبياء، والكون — لكل موضوع آياته مع التفسير الميسّر والاستماع (عدد المواضيع: ${formatNumber("ar", all.length)}).`
   : "Ayahs of the Quran gathered by topic — patience, repentance, mercy, prayer, supplication and more — each with its meaning.";
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title, description: intro, inLanguage: locale,
+  url: `${siteRoot}/${locale}/topics`,
+  mainEntity: {
+    "@type": "ItemList", numberOfItems: all.length,
+    itemListElement: all.map((tp, index) => ({
+      "@type": "ListItem", position: index + 1, name: tp.name,
+      url: `${siteRoot}/${locale}/topics/${tp.slug}`,
+    })),
+  },
+}];
 const COLORS: Record<string, string> = {
   aqidah: "#1f7a5a",
   ibadat: "#2f6aa8",
@@ -33,7 +47,7 @@ const COLORS: Record<string, string> = {
 };
 ---
 
-<Base locale={locale} title={title} description={intro} path="/topics">
+<Base locale={locale} title={title} description={intro} path="/topics" jsonLd={jsonLd}>
   <div class="container">
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/topics` }]} />
     <h1>{title}</h1>
