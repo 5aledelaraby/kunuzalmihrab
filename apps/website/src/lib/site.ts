@@ -101,6 +101,7 @@ export const ARTICLE_LOCALES = [
   "nl",
   "sq",
   "th",
+  "sw",
   "tr",
   "fr",
   "bn",
