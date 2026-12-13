@@ -7,7 +7,7 @@
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Icon from "../../components/Icon.astro";
 import Base from "../../layouts/Base.astro";
-import { assertLocale, localePaths } from "../../lib/site";
+import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 import { TOPICS } from "../../lib/topics";
 
 export const getStaticPaths = localePaths;
@@ -68,9 +68,35 @@ const sections: { href: string; icon: Parameters<typeof Icon>[0]["name"]; ar: st
 ];
 const title = L("استكشف", "Explore");
 const intro = L("سور وآيات يكثر الناس قراءتها، ومواضيع تبحث عنها في القرآن، وكل أقسام الموقع في مكان واحد.", "Surahs and passages people read often, topics to look up in the Quran, and every section of the site in one place.");
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description: intro,
+  inLanguage: locale,
+  url: `${siteRoot}/${locale}/explore`,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: sections.length,
+    itemListElement: sections.map((section, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: ar ? section.ar : section.en,
+      url: `${siteRoot}/${locale}${section.href}`,
+    })),
+  },
+}, {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+    { "@type": "ListItem", position: 2, name: title, item: `${siteRoot}/${locale}/explore` },
+  ],
+}];
 ---
 
-<Base locale={locale} title={title} description={intro} path="/explore">
+<Base locale={locale} title={title} description={intro} path="/explore" jsonLd={jsonLd}>
   <div class="container">
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/explore` }]} />
     <h1>{title}</h1>
