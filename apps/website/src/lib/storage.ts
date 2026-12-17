@@ -23,6 +23,9 @@ export const KEYS = {
   // v2 (2026-12-12): «auto» became the default (light site, reading mode on Quran pages).
   theme: "theme2",
   searches: "searches",
+  // Sign-in with Quran ID: who is signed in here, and the state of the sync with Quran.com.
+  qid: "qid",
+  qidSync: "qid-sync",
 } as const;
 type Key = (typeof KEYS)[keyof typeof KEYS];
 

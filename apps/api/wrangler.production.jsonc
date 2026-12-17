@@ -35,6 +35,9 @@
       "/offline-audio/*",
       "/t",
       "/recite",
+      // Sign-in with Quran ID and the signed-in user's sync (src/quran-id.ts).
+      "/auth/quran/*",
+      "/qf-user/*",
       // Pages made only in Arabic and English: other languages are sent to the English page.
       "/*/quran/page/*",
       "/*/quran/juz",
@@ -61,6 +64,8 @@
     "APP_VERSION": "0.1.0",
     // The daily ayah is posted here (the channel's @name) once the bot is an admin of it; empty = off.
     "TELEGRAM_CHANNEL": "",
+    // Sign-in with Quran ID: "on" once Quran Foundation has approved the User API scopes.
+    "QURAN_ID": "",
   },
   "d1_databases": [
     {

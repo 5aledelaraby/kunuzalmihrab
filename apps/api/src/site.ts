@@ -8,6 +8,7 @@
  *   /qf/…                    → Quran Foundation Content API with our credentials (src/qf-proxy.ts)
  *   POST /t               → visit notifications to the owner's Telegram (src/notify.ts)
  *   POST /recite          → speech to text for reciting from memory (src/recite.ts)
+ *   /auth/quran/…, /qf-user/… → sign-in with Quran ID and the signed-in user's sync (src/quran-id.ts)
  * In production only these addresses reach this code (run_worker_first in wrangler.production.jsonc);
  * everything else is served as static files by Cloudflare directly.
  */
@@ -17,11 +18,12 @@ import { handleAudioRoute, isAudioRoute } from "./audio-proxy";
 import api, { type Env } from "./index";
 import { handleNotify } from "./notify";
 import { handleRecite, type ReciteEnv } from "./recite";
+import { cleanQuranIdSessions, handleQuranId, isQidRoute, type QidEnv } from "./quran-id";
 import { runWatch } from "./watch";
 
 export { NotifyHub } from "./notify-hub-do";
 
-interface SiteEnv extends Env, QfEnv, ReciteEnv {
+interface SiteEnv extends Env, QfEnv, ReciteEnv, QidEnv {
   ASSETS: Fetcher;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
@@ -120,6 +122,7 @@ export default {
     if (url.pathname === "/t") return handleNotify(request, env, ctx);
     if (url.pathname === "/recite") return handleRecite(request, env);
     if (isQfRoute(url.pathname)) return handleQf(request, env, ctx);
+    if (isQidRoute(url.pathname)) return handleQuranId(request, env);
     const res = await env.ASSETS.fetch(request);
     if (res.status !== 404) return res;
     // A missing page must not be cached (a cached 404 can outlive the fix on phones).
@@ -132,6 +135,11 @@ export default {
     ctx.waitUntil(
       runWatch(env, new Date()).catch((err: unknown) =>
         console.error(JSON.stringify({ level: "error", route: "watch", error: String(err) })),
+      ),
+    );
+    ctx.waitUntil(
+      cleanQuranIdSessions(env, new Date()).catch((err: unknown) =>
+        console.error(JSON.stringify({ level: "error", route: "quran-id-clean", error: String(err) })),
       ),
     );
     ctx.waitUntil(

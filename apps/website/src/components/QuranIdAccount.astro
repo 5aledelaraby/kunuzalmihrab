@@ -1,0 +1,164 @@
+---
+/**
+ * The Quran.com account row in the settings sheets: sign in with Quran ID, or who is signed in,
+ * the streak on Quran.com and sign out. Hidden until the server says sign-in is on
+ * (apps/api/src/quran-id.ts); the server is asked only when a settings sheet opens, or on pages
+ * of a device that has signed in.
+ */
+import { t, type Locale } from "@mihrab/i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<div
+  class="set-row qid-row"
+  data-qid
+  hidden
+  data-hello={t(locale, "account.hello")}
+  data-signed={t(locale, "account.signedIn")}
+  data-streak={t(locale, "account.streak")}
+  data-failed={t(locale, "account.failed")}
+  data-welcome={t(locale, "account.welcome")}
+>
+  <span class="set-label">{t(locale, "account.title")}</span>
+  <div class="qid-box">
+    <div data-qid-out>
+      <p class="qid-note">{t(locale, "account.note")}</p>
+      <button type="button" class="btn btn-primary qid-btn" data-qid-in>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+          ><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5z"></path></svg
+        >
+        {t(locale, "account.signIn")}
+      </button>
+    </div>
+    <div data-qid-on hidden>
+      <p class="qid-name"><strong data-qid-name></strong> <span class="qid-streak" data-qid-streak></span></p>
+      <p class="qid-note">{t(locale, "account.note")}</p>
+      <button type="button" class="btn qid-btn" data-qid-out-btn>{t(locale, "account.signOut")}</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { api, hint, me, signIn, signOut } from "../lib/qid";
+
+  let streakAsked = false;
+  async function show(fresh = false) {
+    const rows = [...document.querySelectorAll<HTMLElement>("[data-qid]")];
+    if (!rows.length) return;
+    const m = await me(fresh);
+    for (const row of rows) {
+      row.hidden = !m.enabled;
+      row.querySelector<HTMLElement>("[data-qid-out]")!.hidden = m.signedIn;
+      row.querySelector<HTMLElement>("[data-qid-on]")!.hidden = !m.signedIn;
+      row.querySelector<HTMLElement>("[data-qid-name]")!.textContent = m.name
+        ? (row.dataset.hello ?? "").replace("{name}", m.name)
+        : (row.dataset.signed ?? "");
+    }
+    if (m.signedIn && !streakAsked) {
+      streakAsked = true;
+      try {
+        const r = await api<{ data?: { days?: number } }>("GET", "/v1/streaks/current-streak-days?type=QURAN");
+        const days = r.data.data?.days;
+        if (typeof days === "number" && days > 0) {
+          const lang = document.documentElement.lang;
+          for (const row of rows)
+            row.querySelector<HTMLElement>("[data-qid-streak]")!.textContent = `· ${(row.dataset.streak ?? "").replace(
+              "{n}",
+              days.toLocaleString(lang === "ar" ? "ar-EG" : lang),
+            )}`;
+        }
+      } catch {
+        streakAsked = false;
+      }
+    }
+  }
+
+  function toast(text: string) {
+    const el = document.createElement("div");
+    el.className = "qid-toast";
+    el.setAttribute("role", "status");
+    el.textContent = text;
+    document.body.append(el);
+    window.setTimeout(() => el.remove(), 5000);
+  }
+
+  document.addEventListener("click", (e) => {
+    const el = e.target as Element | null;
+    if (el?.closest("[data-qid-in]")) signIn();
+    else if (el?.closest("[data-qid-out-btn]")) void signOut().then(() => show());
+  });
+  // Opening a settings sheet: ask the server whether sign-in is on.
+  document.addEventListener(
+    "toggle",
+    (e) => {
+      const d = e.target as HTMLDetailsElement;
+      if (d.open && d.querySelector("[data-qid]")) void show();
+    },
+    true,
+  );
+  function flagged() {
+    let flag: string | null = null;
+    try {
+      flag = sessionStorage.getItem("kunuz:qid-flag");
+      sessionStorage.removeItem("kunuz:qid-flag");
+    } catch {
+      return;
+    }
+    const row = document.querySelector<HTMLElement>("[data-qid]");
+    if (row && flag === "in") toast(row.dataset.welcome ?? "");
+    if (row && flag === "failed") toast(row.dataset.failed ?? "");
+  }
+  addEventListener("kunuz:qid-flag", flagged);
+  addEventListener("kunuz:qid", () => void show());
+  const init = () => {
+    flagged();
+    if (hint()) void show();
+  };
+  init();
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .qid-box {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .qid-note {
+    margin: 0 0 var(--space-2);
+    color: var(--color-text-muted, var(--color-text));
+    font-size: var(--text-sm);
+  }
+  .qid-name {
+    margin: 0;
+  }
+  .qid-streak {
+    font-size: var(--text-sm);
+  }
+  .qid-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .qid-btn svg {
+    inline-size: 1.1em;
+    block-size: 1.1em;
+  }
+  :global(.qid-toast) {
+    position: fixed;
+    inset-inline: var(--space-4);
+    inset-block-start: calc(var(--space-4) + env(safe-area-inset-top, 0px));
+    z-index: 1000;
+    margin-inline: auto;
+    max-inline-size: 28rem;
+    padding: var(--space-3) var(--space-4);
+    border-radius: 12px;
+    background: var(--color-text);
+    color: var(--color-bg);
+    text-align: center;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+  }
+</style>

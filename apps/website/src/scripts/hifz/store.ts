@@ -208,6 +208,12 @@ export class Progress {
         s.mistakes = [...mistakes.map((m) => ({ ...m, d })), ...(s.mistakes ?? [])].slice(0, MISTAKES_MAX);
       this.markDay(s);
     });
+    // Recitation time counts as a day with the Quran on Quran.com (scripts/qid-sync.ts), for the
+    // device's own profile only: a child's practice is not added to a parent's account.
+    if (entry.secs && entry.keys && this.root.current === Object.keys(this.root.students)[0])
+      window.dispatchEvent(
+        new CustomEvent("kunuz:quran-activity", { detail: { seconds: entry.secs, keys: entry.keys } }),
+      );
   }
   /** The student's goals (the first version's single plan becomes the first goal). */
   goals(): Goal[] {

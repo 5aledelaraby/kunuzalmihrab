@@ -5,6 +5,7 @@
  */
 import { LOCALE_INFO, LOCALES, t, type Locale } from "@mihrab/i18n";
 import { localesFor } from "../lib/site";
+import QuranIdAccount from "./QuranIdAccount.astro";
 import ThemePicker from "./ThemePicker.astro";
 
 interface Props {
@@ -64,6 +65,7 @@ const sizes = [
         }
       </ul>
     </div>
+    <QuranIdAccount locale={locale} />
   </div>
 </details>
 
@@ -140,16 +142,16 @@ const sizes = [
   }
 </style>
 <style>
-  .site-settings .set-row {
+  .site-settings :global(.set-row) {
     display: grid;
     gap: var(--space-2);
     padding-block: var(--space-3);
     border-block-end: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
   }
-  .site-settings .set-row:last-child {
+  .site-settings :global(.set-row:last-child) {
     border-block-end: 0;
   }
-  .site-settings .set-label {
+  .site-settings :global(.set-label) {
     font-weight: 600;
     font-size: var(--text-sm);
     color: var(--color-text-muted);
