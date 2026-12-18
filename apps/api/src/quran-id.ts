@@ -69,6 +69,16 @@ const ALLOWED: [string, RegExp][] = [
   ["PATCH", /^\/v1\/notes\/[A-Za-z0-9_-]{1,64}$/],
   ["DELETE", /^\/v1\/notes\/[A-Za-z0-9_-]{1,64}$/],
   ["POST", /^\/v1\/notes\/[A-Za-z0-9_-]{1,64}\/publish$/],
+  // Collections: the visitor's named groups of bookmarks on Quran.com.
+  ["GET", /^\/v1\/collections$/],
+  ["POST", /^\/v1\/collections$/],
+  ["GET", /^\/v1\/collections\/[A-Za-z0-9_-]{1,64}$/],
+  ["POST", /^\/v1\/collections\/[A-Za-z0-9_-]{1,64}\/bookmarks$/],
+  ["DELETE", /^\/v1\/collections\/[A-Za-z0-9_-]{1,64}\/bookmarks$/],
+  ["GET", /^\/v1\/bookmarks\/collections$/],
+  // Preferences shared with Quran.com's apps (the site syncs the colour theme).
+  ["GET", /^\/v1\/preferences$/],
+  ["POST", /^\/v1\/preferences$/],
   // QuranReflect, under /qf-user/qr/…: likes, comments and following authors.
   ["GET", /^\/qr\/v1\/posts\/\d{1,20}\/comments$/],
   ["POST", /^\/qr\/v1\/comments$/],
@@ -483,9 +493,10 @@ async function userApi(request: Request, env: QidEnv): Promise<Response> {
   if (!s) return json({ signedIn: false }, 401);
 
   let body: string | undefined;
-  if (request.method !== "GET" && request.method !== "DELETE") {
-    body = await request.text();
-    if (body.length > MAX_BODY) return json({ error: "too large" }, 413);
+  if (request.method !== "GET") {
+    // DELETE may carry a body too (removing a bookmark from a collection by its ayah).
+    body = (await request.text()) || undefined;
+    if (body && body.length > MAX_BODY) return json({ error: "too large" }, 413);
   }
   const call = async (force: boolean): Promise<Response | null> => {
     const access = await accessToken(env, s, force);

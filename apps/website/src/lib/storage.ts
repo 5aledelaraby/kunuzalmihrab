@@ -26,6 +26,7 @@ export const KEYS = {
   // Sign-in with Quran ID: who is signed in here, and the state of the sync with Quran.com.
   qid: "qid",
   qidSync: "qid-sync",
+  qidPrefs: "qid-prefs",
 } as const;
 type Key = (typeof KEYS)[keyof typeof KEYS];
 
