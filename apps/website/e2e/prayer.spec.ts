@@ -28,4 +28,18 @@ test.describe("prayer times", () => {
     await page.reload();
     await expect(page.locator("[data-method]")).toHaveValue("MuslimWorldLeague");
   });
+  test("a precise place saved with an unknown method still shows the times", async ({ page }) => {
+    await page.route("**/geo", (r) =>
+      r.fulfill({ json: { lat: null, lon: null, city: null, country: "VN" } }),
+    );
+    await page.addInitScript(() =>
+      localStorage.setItem(
+        "kunuz:v1:prayer",
+        JSON.stringify({ lat: "21.03", lon: 105.85, label: "here", precise: true, method: "Unknown" }),
+      ),
+    );
+    await page.goto("/ar/prayer");
+    await expect(page.locator('[data-time="fajr"]')).toHaveText(/[٠-٩]/);
+    await expect(page.locator("[data-method]")).toHaveValue("MuslimWorldLeague");
+  });
 });

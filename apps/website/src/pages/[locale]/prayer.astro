@@ -222,20 +222,40 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       $("[data-date]").textContent = h ? `${g} · ${h}` : g;
     }
 
-    function render() {
+    function draw() {
       if (!saved) {
         $("[data-place]").textContent = T.noPlace;
         return;
       }
-      const s = saved;
+      // A saved choice from an older visit may be missing or unknown: fall back to the defaults
+      // instead of leaving the times empty.
+      const lat = Number(saved.lat);
+      const lon = Number(saved.lon);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+        saved = null;
+        $("[data-place]").textContent = T.noPlace;
+        return;
+      }
+      const method: MethodName =
+        saved.method && typeof CalculationMethod[saved.method] === "function" ? saved.method : "MuslimWorldLeague";
+      const s: Saved = { ...saved, lat, lon, method, madhab: saved.madhab === "hanafi" ? "hanafi" : "shafi" };
+      saved = s;
       $("[data-place]").textContent = `${s.label}${s.precise ? "" : ` (${T.approx})`}`;
-      $<HTMLSelectElement>("[data-method]").value = s.method ?? "MuslimWorldLeague";
+      $<HTMLSelectElement>("[data-method]").value = method;
       $<HTMLSelectElement>("[data-madhab]").value = s.madhab ?? "shafi";
-      const coords = new Coordinates(s.lat, s.lon);
-      const params = CalculationMethod[s.method ?? "MuslimWorldLeague"]();
+      const coords = new Coordinates(lat, lon);
+      const params = CalculationMethod[method]();
       params.madhab = s.madhab === "hanafi" ? Madhab.Hanafi : Madhab.Shafi;
       const today = new PrayerTimes(coords, new Date(), params);
-      for (const k of ORDER) $(`[data-time="${k}"]`).textContent = fmt.format(today[k]);
+      const show = (d: Date) => {
+        if (!(d instanceof Date) || Number.isNaN(d.getTime())) return "—";
+        try {
+          return fmt.format(d);
+        } catch {
+          return d.toLocaleTimeString(lang, { hour: "numeric", minute: "2-digit" });
+        }
+      };
+      for (const k of ORDER) $(`[data-time="${k}"]`).textContent = show(today[k]);
       // Qibla
       const deg = Qibla(coords);
       root.dataset.qibla = String(deg);
@@ -263,13 +283,25 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
         });
         const left = Math.max(0, Math.round((next.at.getTime() - now.getTime()) / 1000));
         $("[data-next-card]").hidden = false;
-        $("[data-next-name]").textContent = `${T.prayers[next.k]} · ${fmt.format(next.at)}`;
+        $("[data-next-name]").textContent = `${T.prayers[next.k]} · ${show(next.at)}`;
         $("[data-next-in]").textContent = `${num(Math.floor(left / 3600))}:${num(Math.floor((left % 3600) / 60))}:${num(left % 60)}`;
         if (left === 0) window.setTimeout(render, 1500);
       };
       tick();
       window.clearInterval(timer);
       timer = window.setInterval(tick, 1000);
+    }
+
+    function render() {
+      try {
+        draw();
+      } catch (e) {
+        // Never leave the times empty because of a stored choice this page cannot read.
+        console.warn("[kunuz-al-mihrab] prayer times", e);
+        saved = null;
+        write(KEYS.prayer, null);
+        $("[data-place]").textContent = T.noPlace;
+      }
     }
 
     const save = (patch: Partial<Saved>) => {
