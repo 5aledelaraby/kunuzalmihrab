@@ -33,6 +33,7 @@ export const fa: Record<MessageKey, string> = {
   "nav.quranShort": "قرآن",
   "nav.listen": "بشنوید",
   "nav.hifzShort": "حفظ",
+  "nav.prayer": "اوقات نماز",
   "nav.reciters": "قاریان",
   "nav.search": "جستجو",
   "nav.hadith": "حدیث",

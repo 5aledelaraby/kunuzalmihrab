@@ -32,6 +32,7 @@ export const SECTION_STYLE: Record<string, { icon: SectionIcon; c: string }> = {
   "/reciters": { icon: "mic", c: "#2f6aa8" },
   "/radio": { icon: "radio", c: "#b07a1f" },
   "/khatma": { icon: "listView", c: "#45559e" },
+  "/prayer": { icon: "clock", c: "#2f6aa8" },
   "/media": { icon: "share", c: "#9a3f6d" },
   "/topics": { icon: "grid", c: "#2b7d6e" },
   "/duas": { icon: "heart", c: "#b0476b" },

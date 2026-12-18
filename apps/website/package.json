@@ -24,6 +24,7 @@
     "@mihrab/quran": "workspace:*",
     "@mihrab/search": "workspace:*",
     "@mihrab/seo": "workspace:*",
+    "adhan": "4.4.6",
     "astro": "latest",
     "react": "latest",
     "react-dom": "latest"

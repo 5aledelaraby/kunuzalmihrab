@@ -119,6 +119,7 @@ export default {
       return url.pathname.startsWith("/offline-audio/")
         ? handleAudioRoute(request, env)
         : edgeCached(request, ctx, () => handleAudioRoute(request, env));
+    if (url.pathname === "/geo") return geo(request);
     if (url.pathname === "/t") return handleNotify(request, env, ctx);
     if (url.pathname === "/recite") return handleRecite(request, env);
     if (isQfRoute(url.pathname)) return handleQf(request, env, ctx);
@@ -149,3 +150,22 @@ export default {
     );
   },
 } satisfies ExportedHandler<SiteEnv>;
+
+/**
+ * GET /geo: the visitor's approximate place from Cloudflare's network data (city level), for the
+ * prayer-times page's first view before the visitor shares a precise location. Nothing is kept.
+ */
+function geo(request: Request): Response {
+  const cf = (request as unknown as { cf?: Record<string, unknown> }).cf ?? {};
+  const num = (v: unknown) => (typeof v === "string" || typeof v === "number" ? Number(v) : NaN);
+  const lat = num(cf.latitude);
+  const lon = num(cf.longitude);
+  const str = (v: unknown) => (typeof v === "string" ? v.slice(0, 80) : null);
+  const body =
+    Number.isFinite(lat) && Number.isFinite(lon)
+      ? { lat, lon, city: str(cf.city), country: str(cf.country), timezone: str(cf.timezone) }
+      : { lat: null, lon: null, city: null, country: str(cf.country), timezone: str(cf.timezone) };
+  return new Response(JSON.stringify(body), {
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, no-store" },
+  });
+}

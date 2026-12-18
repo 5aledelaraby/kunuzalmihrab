@@ -33,6 +33,7 @@ export const tr: Record<MessageKey, string> = {
   "nav.quranShort": "Kur'an",
   "nav.listen": "Dinle",
   "nav.hifzShort": "Ezber",
+  "nav.prayer": "Namaz vakitleri",
   "nav.reciters": "Kâriler",
   "nav.search": "Ara",
   "nav.hadith": "Hadis",

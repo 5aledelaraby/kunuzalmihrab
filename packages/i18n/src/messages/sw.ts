@@ -33,6 +33,7 @@ export const sw: Record<MessageKey, string> = {
   "nav.quranShort": "Qur'ani",
   "nav.listen": "Sikiliza",
   "nav.hifzShort": "Hifdhi",
+  "nav.prayer": "Nyakati za swala",
   "nav.reciters": "Wasomaji",
   "nav.search": "Tafuta",
   "nav.hadith": "Hadithi",

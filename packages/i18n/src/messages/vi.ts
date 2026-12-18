@@ -33,6 +33,7 @@ export const vi: Record<MessageKey, string> = {
   "nav.quranShort": "Qur'an",
   "nav.listen": "Nghe",
   "nav.hifzShort": "Học thuộc",
+  "nav.prayer": "Giờ cầu nguyện",
   "nav.reciters": "Người đọc",
   "nav.search": "Tìm kiếm",
   "nav.hadith": "Hadith",

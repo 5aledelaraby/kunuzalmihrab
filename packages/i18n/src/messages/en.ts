@@ -35,6 +35,7 @@ export const en: Record<MessageKey, string> = {
   "nav.quranShort": "Quran",
   "nav.listen": "Listen",
   "nav.hifzShort": "Memorize",
+  "nav.prayer": "Prayer times",
   "nav.menu": "Menu",
   "nav.breadcrumbs": "Breadcrumbs",
   "lang.switch": "العربية",

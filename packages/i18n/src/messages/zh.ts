@@ -33,6 +33,7 @@ export const zh: Record<MessageKey, string> = {
   "nav.quranShort": "古兰经",
   "nav.listen": "收听",
   "nav.hifzShort": "背诵",
+  "nav.prayer": "礼拜时间",
   "nav.reciters": "诵读者",
   "nav.search": "搜索",
   "nav.hadith": "圣训",
