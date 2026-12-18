@@ -46,6 +46,7 @@ export const sw: Record<MessageKey, string> = {
   "nav.radio": "Redio ya Qur'ani",
   "nav.bookmarks": "Aya zilizohifadhiwa",
   "nav.game": "Pima hifadhi yako",
+  "nav.tajweed": "Jifunze tajwidi",
   "nav.hifz": "Kuhifadhi",
   "nav.explore": "Gundua",
   "nav.topics": "Mada za Qur'ani",

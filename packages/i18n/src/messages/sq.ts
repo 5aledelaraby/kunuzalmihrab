@@ -46,6 +46,7 @@ export const sq: Record<MessageKey, string> = {
   "nav.radio": "Radio e Kuranit",
   "nav.bookmarks": "Ajete të ruajtura",
   "nav.game": "Provo memorizimin",
+  "nav.tajweed": "Mëso texhvidin",
   "nav.hifz": "Mësimi përmendsh",
   "nav.explore": "Eksploro",
   "nav.topics": "Temat e Kuranit",

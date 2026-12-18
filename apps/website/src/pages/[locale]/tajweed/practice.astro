@@ -1,0 +1,71 @@
+---
+/**
+ * «Name the rule»: a word from the Quran in its tajweed colours, with the coloured part to name
+ * (scripts/tajweed-learn.ts). By lesson or all lessons; the score stays on the device.
+ */
+import { type Locale } from "@mihrab/i18n";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Base from "../../../layouts/Base.astro";
+import { surahs } from "../../../lib/data";
+import { EXAMPLES, LESSONS, PRACTICE_RULES, RULE_INFO } from "../../../lib/tajweed-lessons";
+
+export function getStaticPaths() {
+  return (["ar", "en"] as const).map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+const ar = locale === "ar";
+const L = (a: string, e: string) => (ar ? a : e);
+const section = L("تعليم القرآن بالتجويد", "Learn the Quran with tajweed");
+const title = L("اعرف الحكم", "Name the rule");
+const description = L(
+  "تمرين على أحكام التجويد: كلمة من المصحف بألوان التجويد، اختر حكم الجزء الملوّن منها، واسمع نطقها بصوت القارئ.",
+  "Tajweed practice: a word from the Quran in its tajweed colours. Pick the rule of its coloured part and hear it recited.",
+);
+const pool = Object.fromEntries(PRACTICE_RULES.map((r) => [r, EXAMPLES[r]!]));
+const groups = Object.fromEntries(
+  LESSONS.filter((l) => l.rules.some((r) => PRACTICE_RULES.includes(r))).map((l) => [l.slug, l.rules.filter((r) => PRACTICE_RULES.includes(r))]),
+);
+const names = Object.fromEntries(PRACTICE_RULES.map((r) => [r, RULE_INFO[r]]));
+const surahNames = Object.fromEntries(surahs.map((s) => [s.number, s.nameArabic]));
+---
+
+<Base locale={locale} title={`${title} — ${section}`} description={description} path="/tajweed/practice">
+  <div class="reading tl">
+    <Breadcrumbs locale={locale} items={[{ name: section, href: `/${locale}/tajweed` }, { name: title, href: `/${locale}/tajweed/practice` }]} />
+    <h1>{title}</h1>
+    <p class="lead">{description}</p>
+    <div
+      class="card tl-practice"
+      data-tl-practice
+      data-pool={JSON.stringify(pool)}
+      data-groups={JSON.stringify(groups)}
+      data-names={JSON.stringify(names)}
+      data-surah-names={JSON.stringify(surahNames)}
+    >
+      <div class="tl-bar">
+        <label>
+          <span class="muted small">{L("الأحكام", "Rules")}</span>
+          <select class="input" data-pick>
+            <option value="all">{L("كل الدروس", "All lessons")}</option>
+            {
+              LESSONS.filter((l) => groups[l.slug]).map((l) => (
+                <option value={l.slug}>{ar ? l.ar : l.en}</option>
+              ))
+            }
+          </select>
+        </label>
+        <span class="muted small" data-score aria-live="polite"></span>
+        <button type="button" class="btn btn-ghost tl-reset" data-reset>{L("ابدأ من جديد", "Reset score")}</button>
+      </div>
+      <div data-q>
+        <noscript>{L("هذا التمرين يحتاج تشغيل JavaScript.", "This exercise needs JavaScript.")}</noscript>
+      </div>
+    </div>
+    <p><a href={`/${locale}/tajweed`}>{L("كل دروس التجويد", "All tajweed lessons")}</a></p>
+    <p class="muted small">{L("نص الآيات وألوان التجويد وأصوات الكلمات من Quran Foundation.", "Ayah text, tajweed colours and word audio: Quran Foundation.")}</p>
+  </div>
+</Base>
+
+<script>
+  import "../../../scripts/tajweed-learn";
+</script>

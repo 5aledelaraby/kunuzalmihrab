@@ -595,6 +595,95 @@
       },
       "status": "compliant",
       "action": "Keep the text as received; credit the hadith-api project on the collection pages."
+    },
+    {
+      "path": "data/tajweed/matn.json",
+      "sha256": "6bf3ac0c204ea36e1cc8bcb3a207cbca187e01004799183cec25f324d5aea271",
+      "hashed": true,
+      "records": 170,
+      "contains": [
+        "Tuhfat al-Atfal and al-Muqaddimah al-Jazariyyah: the poems' lines, by chapter"
+      ],
+      "sourceIds": [
+        "ar-wikisource",
+        "shamela-openiti"
+      ],
+      "provider": "Tuhfat al-Atfal: Arabic Wikisource (تحفة الأطفال, wikitext); al-Jazariyyah: al-Maktaba al-Shamela book 12093 via OpenITI OpenArabic_mARkdownRAW; built by tools/tajweed/build_tajweed.py (tatweel removed, four typing slips fixed, listed there)",
+      "providerVersion": "retrieved 2026-12-18",
+      "retrievedAt": "2026-12-18T10:00:00Z",
+      "licence": {
+        "document": "Public domain (works of authors who died centuries ago); Wikisource text pages CC BY-SA 4.0 where any copyright subsists",
+        "documentDate": null,
+        "readOn": "2026-12-18"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "Public domain (classical poems: al-Jamzuri d. after 1198 AH, Ibn al-Jazari d. 833 AH)."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "Public domain (classical poems: al-Jamzuri d. after 1198 AH, Ibn al-Jazari d. 833 AH)."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Public domain (classical poems: al-Jamzuri d. after 1198 AH, Ibn al-Jazari d. 833 AH)."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Only tatweel and four typing slips changed."
+        },
+        "aiUse": {
+          "value": "allowed",
+          "note": "Public domain (classical poems: al-Jamzuri d. after 1198 AH, Ibn al-Jazari d. 833 AH)."
+        }
+      },
+      "status": "compliant",
+      "action": "Credit Wikisource and al-Maktaba al-Shamela on the poem pages."
+    },
+    {
+      "path": "data/tajweed/examples.json",
+      "sha256": "e95e58ccf364be62deba4a5d4a76619a74e90a691f4bf5d8fd9ce01a1f598b6b",
+      "hashed": true,
+      "records": 733,
+      "contains": [
+        "for each tajweed rule: up to 40 places where it occurs (ayah key and word index only; no Quran text, no colours)"
+      ],
+      "sourceIds": [
+        "quran-com-api-v4"
+      ],
+      "provider": "Computed once by tools/tajweed/build_tajweed.py from Quran Foundation's uthmani_tajweed and uthmani verse text (the text itself is not kept)",
+      "providerVersion": "API v4, 2026-12-18",
+      "retrievedAt": "2026-12-18T10:00:00Z",
+      "licence": {
+        "document": "https://api-docs.quran.foundation/legal/developer-terms/",
+        "documentDate": "2026-11-19",
+        "readOn": "2026-12-18"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "Positions only; the ayahs are shown live from Quran Foundation."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "Holds no Quran Foundation content, only ayah keys and word numbers."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Facts (where a rule occurs), no content."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Not content."
+        },
+        "aiUse": {
+          "value": "allowed",
+          "note": "Not content."
+        }
+      },
+      "status": "compliant",
+      "action": "Show the example ayahs from Quran Foundation at view time, with credit."
     }
   ]
 }

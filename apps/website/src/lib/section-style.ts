@@ -37,7 +37,8 @@ export type SectionIcon =
   | "scrollText"
   | "bookshelf"
   | "libraryBooks"
-  | "message";
+  | "message"
+  | "school";
 
 export const SECTION_STYLE: Record<string, { icon: SectionIcon; c: string }> = {
   "": { icon: "homeV", c: "#1f7a5a" },
@@ -51,6 +52,7 @@ export const SECTION_STYLE: Record<string, { icon: SectionIcon; c: string }> = {
   "/media": { icon: "film", c: "#9a3f6d" },
   "/topics": { icon: "tags", c: "#2b7d6e" },
   "/duas": { icon: "handHeart", c: "#b0476b" },
+  "/tajweed": { icon: "school", c: "#b0476b" },
   "/games": { icon: "quiz", c: "#c07a1a" },
   "/bookmarks": { icon: "bookmark", c: "#8a6a3a" },
   "/adhkar": { icon: "beads", c: "#7a4fb0" },

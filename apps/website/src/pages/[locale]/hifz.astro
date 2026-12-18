@@ -350,6 +350,11 @@ const learnChips = [
         <div><strong data-stat="due">{n(0)}</strong><span>{L("للمراجعة اليوم", "due today")}</span></div>
         <div><strong data-stat="streak">{n(0)}</strong><span>{L("أيام متتالية", "day streak")}</span></div>
       </div>
+      <nav class="hz-learn" aria-label={L("تعلّم وتدرّب", "Learn and practise")}>
+        <a class="chip" href={`/${locale}/tajweed`}><Icon name="school" />{L("تعلّم أحكام التجويد", "Learn the tajweed rules")}</a>
+        <a class="chip" href={`/${locale}/tajweed/practice`}><Icon name="quiz" />{L("اعرف الحكم", "Name the rule")}</a>
+        <a class="chip" href={`/${locale}/games`}><Icon name="quiz" />{L("اختبر حفظك", "Test your memorization")}</a>
+      </nav>
     </header>
 
 

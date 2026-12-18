@@ -46,6 +46,7 @@ export const it: Record<MessageKey, string> = {
   "nav.radio": "Radio del Corano",
   "nav.bookmarks": "Versetti salvati",
   "nav.game": "Metti alla prova la memorizzazione",
+  "nav.tajweed": "Impara il tajwid",
   "nav.hifz": "Memorizzare",
   "nav.explore": "Esplora",
   "nav.topics": "Temi del Corano",

@@ -1,0 +1,52 @@
+---
+/**
+ * A classic tajweed poem in full (public domain): Tuhfat al-Atfal (Arabic Wikisource) or
+ * al-Muqaddimah al-Jazariyyah (al-Maktaba al-Shamela), chapter by chapter, each line numbered.
+ */
+import { type Locale } from "@mihrab/i18n";
+import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import Base from "../../../../layouts/Base.astro";
+import { MATN, MATN_INFO, type MatnBook } from "../../../../lib/tajweed-lessons";
+
+export function getStaticPaths() {
+  return (["ar", "en"] as const).flatMap((locale) => (["tuhfa", "jazariyya"] as const).map((book) => ({ params: { locale, book }, props: { locale, book } })));
+}
+const { locale, book } = Astro.props as { locale: Locale; book: MatnBook };
+const ar = locale === "ar";
+const L = (a: string, e: string) => (ar ? a : e);
+const info = MATN_INFO[book];
+const section = L("تعليم القرآن بالتجويد", "Learn the Quran with tajweed");
+const title = ar ? `متن ${info.ar}` : info.en;
+const total = MATN[book].sections.reduce((s, x) => s + x.v.length, 0);
+const n = (v: number) => (ar ? v.toLocaleString("ar-EG") : String(v));
+const description = ar
+  ? `متن ${info.ar} في التجويد كاملًا (${n(total)} بيتًا)، لـ${info.author}، مقسّمًا على أبوابه.`
+  : `${info.en}, the classic tajweed poem by ${info.authorEn}, in full (${total} lines), chapter by chapter, in Arabic.`;
+let k = 0;
+const sections = MATN[book].sections.map((s) => ({ ...s, start: (k += s.v.length) - s.v.length }));
+---
+
+<Base locale={locale} title={`${title} — ${section}`} description={description} path={`/tajweed/matn/${book}`}>
+  <article class="reading tl">
+    <Breadcrumbs locale={locale} items={[{ name: section, href: `/${locale}/tajweed` }, { name: title, href: `/${locale}/tajweed/matn/${book}` }]} />
+    <h1>{title}</h1>
+    <p class="lead">{description}</p>
+    {
+      sections.map((s) => (
+        <section class="card tl-matn">
+          <h2 class="tl-h3" lang="ar" dir="rtl">{s.t}</h2>
+          <div class="tl-verses" lang="ar" dir="rtl">
+            {s.v.map(([a, b], j) => (
+              <p class="tl-verse" id={`b${s.start + j + 1}`}>
+                <span>{a}</span>
+                <span>{b}</span>
+                <a class="tl-vn" href={`#b${s.start + j + 1}`}>{n(s.start + j + 1)}</a>
+              </p>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+    <p class="muted small">{L(`النص من ${info.source}، وهو من الملك العام.`, `Text from ${book === "tuhfa" ? "Arabic Wikisource" : "al-Maktaba al-Shamela"}; public domain.`)}</p>
+  </article>
+</Base>

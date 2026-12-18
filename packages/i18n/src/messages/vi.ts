@@ -46,6 +46,7 @@ export const vi: Record<MessageKey, string> = {
   "nav.radio": "Đài Qur'an",
   "nav.bookmarks": "Câu đã lưu",
   "nav.game": "Kiểm tra học thuộc",
+  "nav.tajweed": "Học tajweed",
   "nav.hifz": "Học thuộc",
   "nav.explore": "Khám phá",
   "nav.topics": "Chủ đề trong Qur'an",

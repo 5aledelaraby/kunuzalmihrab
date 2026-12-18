@@ -1,0 +1,180 @@
+---
+/**
+ * One tajweed lesson: the explanation (passages from the Arabic Wikipedia, CC BY-SA 4.0), a table
+ * of letters, each rule with live examples from the Quran (scripts/tajweed-learn.ts), and the lines
+ * of the classic poems on the subject. Arabic and English pages (FULL_ONLY); the text is Arabic.
+ */
+import { type Locale } from "@mihrab/i18n";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Base from "../../../layouts/Base.astro";
+import { surahs } from "../../../lib/data";
+import { SITE_URL } from "../../../lib/site";
+import {
+  EXAMPLES,
+  LESSONS,
+  MATN_INFO,
+  RULE_INFO,
+  matnSection,
+  surahsIn,
+  wikiUrl,
+  type Lesson,
+} from "../../../lib/tajweed-lessons";
+
+export function getStaticPaths() {
+  return (["ar", "en"] as const).flatMap((locale) => LESSONS.map((lesson) => ({ params: { locale, lesson: lesson.slug }, props: { locale, lesson } })));
+}
+const { locale, lesson } = Astro.props as { locale: Locale; lesson: Lesson };
+const ar = locale === "ar";
+const L = (a: string, e: string) => (ar ? a : e);
+const i = LESSONS.indexOf(lesson);
+const prev = LESSONS[i - 1];
+const next = LESSONS[i + 1];
+const section = L("تعليم القرآن بالتجويد", "Learn the Quran with tajweed");
+const title = ar ? lesson.ar : lesson.en;
+const description = ar ? `${lesson.ar}: ${lesson.sumAr} بأمثلة من المصحف ومن متن التحفة والجزرية.` : `${lesson.en}: ${lesson.sumEn} With examples from the Quran and lines from the classic poems.`;
+const items = Object.fromEntries(lesson.rules.map((r) => [r, (EXAMPLES[r] ?? []).slice(0, 12)]));
+const used = new Set(Object.values(items).flatMap((x) => surahsIn(x)));
+const surahNames = Object.fromEntries(surahs.filter((s) => used.has(s.number)).map((s) => [s.number, s.nameArabic]));
+const sources = [...new Set(lesson.wiki.map((w) => w.src))];
+const site = SITE_URL.replace(/\/$/, "");
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name: title,
+    description,
+    inLanguage: "ar",
+    url: `${site}/${locale}/tajweed/${lesson.slug}`,
+    isPartOf: { "@type": "Course", name: section, url: `${site}/${locale}/tajweed` },
+    learningResourceType: "lesson",
+    isAccessibleForFree: true,
+  },
+];
+---
+
+<Base locale={locale} title={`${title} — ${section}`} description={description} path={`/tajweed/${lesson.slug}`} jsonLd={jsonLd}>
+  <article class="reading tl" data-surah-names={JSON.stringify(surahNames)}>
+    <Breadcrumbs locale={locale} items={[{ name: section, href: `/${locale}/tajweed` }, { name: title, href: `/${locale}/tajweed/${lesson.slug}` }]} />
+    <p class="tl-kicker">{L(`الدرس ${(i + 1).toLocaleString("ar-EG")} من ${LESSONS.length.toLocaleString("ar-EG")}`, `Lesson ${i + 1} of ${LESSONS.length}`)}</p>
+    <h1>{title}</h1>
+    <p class="lead">{ar ? lesson.sumAr : lesson.sumEn}</p>
+
+    {
+      lesson.wiki.length > 0 && (
+        <section class="tl-sec" lang="ar" dir="rtl">
+          <h2 class="tl-h">{L("الشرح", "Explanation (Arabic)")}</h2>
+          {lesson.wiki.map((w) => (
+            <p class="tl-p">{w.t}</p>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      lesson.table && (
+        <div class="tl-table-wrap">
+          <table class="tl-table" lang="ar" dir="rtl">
+            <thead>
+              <tr>
+                <th>{ar ? lesson.table.head[0] : lesson.table.headEn[0]}</th>
+                <th>{ar ? lesson.table.head[1] : lesson.table.headEn[1]}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {lesson.table.rows.map(([a, b]) => (
+                <tr>
+                  <td>{a}</td>
+                  <td class="tl-letters">{b}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )
+    }
+
+    {
+      lesson.rules.length > 0 && (
+        <section class="tl-sec">
+          <h2 class="tl-h">{L("الأحكام بأمثلة من المصحف", "The rules, with examples from the Quran")}</h2>
+          <p class="muted small">{L("الكلمة المحددة فيها الحكم: اضغطها لتسمعها بصوت القارئ، أو ▶ لتسمع الآية.", "The marked word carries the rule: tap it to hear it recited, or ▶ to hear the ayah.")}</p>
+          {lesson.rules.map((r) => (
+            <div class="card tl-rule">
+              <h3>
+                <i class={`tl-dot tj-${r}`} aria-hidden="true" />
+                {ar ? RULE_INFO[r]?.ar : RULE_INFO[r]?.en}
+              </h3>
+              <p>{ar ? RULE_INFO[r]?.dAr : RULE_INFO[r]?.dEn}</p>
+              <div data-tl-examples data-rule={r} data-items={JSON.stringify(items[r])}>
+                <p class="muted small" data-wait>…</p>
+                <ul class="tl-exs plain" data-list />
+                <button type="button" class="btn tl-more" data-more hidden>
+                  {L("أمثلة أخرى", "More examples")}
+                </button>
+              </div>
+            </div>
+          ))}
+          <a class="btn btn-primary" href={`/${locale}/tajweed/practice?lesson=${lesson.slug}`}>
+            {L("تدرّب على أحكام هذا الدرس", "Practise this lesson's rules")}
+          </a>
+        </section>
+      )
+    }
+
+    <section class="tl-sec">
+      <h2 class="tl-h">{L("من المتن", "From the classic poems")}</h2>
+      {
+        lesson.matn.map((m) => {
+          const s = matnSection(m.book, m.section);
+          return (
+            s && (
+              <div class="card tl-matn">
+                <h3>
+                  <a href={`/${locale}/tajweed/matn/${m.book}`}>{ar ? MATN_INFO[m.book].ar : MATN_INFO[m.book].en}</a>
+                  <span class="muted"> · {s.t}</span>
+                </h3>
+                <div class="tl-verses" lang="ar" dir="rtl">
+                  {s.v.map(([a, b]) => (
+                    <p class="tl-verse">
+                      <span>{a}</span>
+                      <span>{b}</span>
+                    </p>
+                  ))}
+                </div>
+              </div>
+            )
+          );
+        })
+      }
+    </section>
+
+    <nav class="tl-nav" aria-label={L("الدروس", "Lessons")}>
+      {prev ? <a class="btn" rel="prev" href={`/${locale}/tajweed/${prev.slug}`}>{L("السابق: ", "Previous: ")}{ar ? prev.ar : prev.en}</a> : <span />}
+      {next ? <a class="btn btn-primary" rel="next" href={`/${locale}/tajweed/${next.slug}`}>{L("التالي: ", "Next: ")}{ar ? next.ar : next.en}</a> : <a class="btn btn-primary" href={`/${locale}/tajweed/practice`}>{L("اعرف الحكم", "Name the rule")}</a>}
+    </nav>
+
+    <p class="muted small tl-credit">
+      {L("المتن: ", "Poems: ")}
+      {MATN_INFO.tuhfa.ar} ({MATN_INFO.tuhfa.source})، {MATN_INFO.jazariyya.ar} ({MATN_INFO.jazariyya.source}).
+      {
+        sources.length > 0 && (
+          <>
+            {L(" الشرح من ويكيبيديا: ", " Explanation from Wikipedia: ")}
+            {sources.map((src, k) => (
+              <>
+                {k > 0 && "، "}
+                <a href={wikiUrl(src)} rel="noopener" target="_blank">{src}</a>
+              </>
+            ))}
+            {" "}(<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" rel="noopener license" target="_blank">CC BY-SA 4.0</a>).
+          </>
+        )
+      }
+      {lesson.rules.length > 0 && L(" نص الآيات وألوانها وأصوات الكلمات من Quran Foundation.", " Ayah text, colours and word audio: Quran Foundation.")}
+    </p>
+  </article>
+</Base>
+
+<script>
+  import "../../../scripts/tajweed-learn";
+</script>

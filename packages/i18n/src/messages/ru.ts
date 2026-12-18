@@ -46,6 +46,7 @@ export const ru: Record<MessageKey, string> = {
   "nav.radio": "Радио Корана",
   "nav.bookmarks": "Сохранённые аяты",
   "nav.game": "Проверьте заучивание",
+  "nav.tajweed": "Изучение таджвида",
   "nav.hifz": "Заучивание",
   "nav.explore": "Обзор",
   "nav.topics": "Темы Корана",

@@ -195,6 +195,7 @@ export const ar = {
   "nav.bookmarks": "الآيات المحفوظة",
   "nav.duas": "«ربّنا» في القرآن",
   "nav.game": "اختبر حفظك",
+  "nav.tajweed": "تعليم التجويد",
   "nav.hifz": "الحفظ والتسميع",
   "nav.explore": "استكشف",
   "nav.topics": "مواضيع القرآن",

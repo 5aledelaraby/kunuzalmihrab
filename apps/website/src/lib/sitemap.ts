@@ -1,4 +1,5 @@
 import { COLLECTIONS } from "./hadith-books";
+import { LESSONS } from "./tajweed-lessons";
 import { alternates, localizedUrl, type SitemapUrl } from "@mihrab/seo";
 import { ayahs, pageIndex, reciters, riwayat, surahs } from "./data";
 import { GUIDES } from "./guides";
@@ -37,6 +38,11 @@ export const SITEMAPS = {
       "/explore",
       "/duas",
       "/games",
+      "/tajweed",
+      "/tajweed/practice",
+      "/tajweed/matn/tuhfa",
+      "/tajweed/matn/jazariyya",
+      ...LESSONS.map((l) => `/tajweed/${l.slug}`),
       "/games/complete-ayah",
       "/games/which-surah",
       "/quran/fahras",

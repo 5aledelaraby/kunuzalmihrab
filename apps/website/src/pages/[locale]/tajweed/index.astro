@@ -1,0 +1,107 @@
+---
+/**
+ * «Learn the Quran with tajweed» (owner request 2026-12-18): the lessons, the exercise, the two
+ * classic poems, and the way on to memorizing and reciting. Arabic and English pages (FULL_ONLY).
+ */
+import { type Locale } from "@mihrab/i18n";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Icon from "../../../components/Icon.astro";
+import Base from "../../../layouts/Base.astro";
+import { SITE_URL } from "../../../lib/site";
+import { LESSONS, MATN, MATN_INFO, type MatnBook } from "../../../lib/tajweed-lessons";
+
+export function getStaticPaths() {
+  return (["ar", "en"] as const).map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+const ar = locale === "ar";
+const L = (a: string, e: string) => (ar ? a : e);
+const n = (v: number) => (ar ? v.toLocaleString("ar-EG") : String(v));
+const title = L("تعليم القرآن بالتجويد", "Learn the Quran with tajweed");
+const description = L(
+  "دروس التجويد خطوة بخطوة: مخارج الحروف وصفاتها، وأحكام النون والميم، والمدود، والقلقلة، والتفخيم والترقيق، بأمثلة ملوّنة من المصحف تسمعها بصوت القارئ، مع متن تحفة الأطفال والجزرية، وتمارين «اعرف الحكم».",
+  "Tajweed step by step: the points of articulation and characteristics of the letters, the rules of nun and mim, madd, qalqalah, heavy and light letters, with coloured examples from the Quran you can hear, the classic poems Tuhfat al-Atfal and al-Jazariyyah, and «name the rule» practice.",
+);
+const books = Object.keys(MATN) as MatnBook[];
+const verses = (b: MatnBook) => MATN[b].sections.reduce((s, x) => s + x.v.length, 0);
+const site = SITE_URL.replace(/\/$/, "");
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: title,
+    description,
+    inLanguage: "ar",
+    url: `${site}/${locale}/tajweed`,
+    provider: { "@type": "Organization", name: L("كنوز المحراب", "Kunuz Al Mihrab"), url: site },
+    isAccessibleForFree: true,
+    hasPart: LESSONS.map((l) => ({ "@type": "LearningResource", name: ar ? l.ar : l.en, url: `${site}/${locale}/tajweed/${l.slug}` })),
+  },
+];
+---
+
+<Base locale={locale} title={title} description={description} path="/tajweed" jsonLd={jsonLd}>
+  <div class="reading tl">
+    <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/tajweed` }]} />
+    <h1>{title}</h1>
+    <p class="lead">{description}</p>
+
+    <h2 class="tl-h">{L("الدروس", "Lessons")}</h2>
+    <ol class="tl-lessons plain">
+      {
+        LESSONS.map((l, i) => (
+          <li>
+            <a class="card tl-lesson" href={`/${locale}/tajweed/${l.slug}`}>
+              <span class="tl-n">{n(i + 1)}</span>
+              <span>
+                <strong>{ar ? l.ar : l.en}</strong>
+                <span class="muted small">{ar ? l.sumAr : l.sumEn}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h2 class="tl-h">{L("تدرّب وطبّق", "Practise and apply")}</h2>
+    <div class="tl-cards">
+      <a class="card tl-card" href={`/${locale}/tajweed/practice`} style="--c:#c07a1a">
+        <span class="tl-ic"><Icon name="quiz" /></span>
+        <strong>{L("اعرف الحكم", "Name the rule")}</strong>
+        <span class="muted small">{L("كلمة ملوّنة من المصحف: اختر حكمها، ونتيجتك تُحفظ على جهازك.", "A coloured word from the Quran: pick its rule. Your score stays on your device.")}</span>
+      </a>
+      <a class="card tl-card" href={`/${locale}/hifz`} style="--c:#14808a">
+        <span class="tl-ic"><Icon name="brain" /></span>
+        <strong>{L("الحفظ والتسميع", "Memorize and recite")}</strong>
+        <span class="muted small">{L("كرّر الآيات واحفظها، وسمّع بصوتك، وترى أحكام التجويد في كل آية.", "Repeat and memorize, recite aloud, and see the tajweed rules in each ayah.")}</span>
+      </a>
+      <a class="card tl-card" href={`/${locale}/games`} style="--c:#9a3f6d">
+        <span class="tl-ic"><Icon name="quiz" /></span>
+        <strong>{L("اختبر حفظك", "Test your memorization")}</strong>
+        <span class="muted small">{L("أكمل الآية، ومن أي سورة؟", "Complete the ayah, and which surah?")}</span>
+      </a>
+      <a class="card tl-card" href={`/${locale}/quran/1`} style="--c:#1f7a5a">
+        <span class="tl-ic"><Icon name="quran" /></span>
+        <strong>{L("اقرأ بألوان التجويد", "Read in tajweed colours")}</strong>
+        <span class="muted small">{L("فعّل ألوان التجويد من إعدادات القراءة، واستمع للآية وأنت تتابع.", "Turn on tajweed colours in the reading settings and listen as you follow.")}</span>
+      </a>
+    </div>
+
+    <h2 class="tl-h">{L("المتون", "The classic poems")}</h2>
+    <div class="tl-cards">
+      {
+        books.map((b) => (
+          <a class="card tl-card" href={`/${locale}/tajweed/matn/${b}`} style="--c:#7b5a2e">
+            <span class="tl-ic">
+              <Icon name="scrollText" />
+            </span>
+            <strong>{ar ? MATN_INFO[b].ar : MATN_INFO[b].en}</strong>
+            <span class="muted small">
+              {ar ? `${MATN_INFO[b].author} · ${n(verses(b))} بيتًا` : `${MATN_INFO[b].authorEn} · ${verses(b)} lines`}
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</Base>

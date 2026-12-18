@@ -10,6 +10,7 @@ export const KEYS = {
   bookmarks: "bookmarks",
   gameComplete: "game-complete",
   gameSurah: "game-surah",
+  tajweedQuiz: "tajweed-quiz",
   hifz: "hifz",
   history: "history",
   khatma: "khatma",

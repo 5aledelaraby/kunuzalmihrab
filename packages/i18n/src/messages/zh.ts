@@ -46,6 +46,7 @@ export const zh: Record<MessageKey, string> = {
   "nav.radio": "古兰经电台",
   "nav.bookmarks": "已保存的经文",
   "nav.game": "背诵测验",
+  "nav.tajweed": "学习泰吉威德",
   "nav.hifz": "背诵古兰经",
   "nav.explore": "探索",
   "nav.topics": "古兰经主题",

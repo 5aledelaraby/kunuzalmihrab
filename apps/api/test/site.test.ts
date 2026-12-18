@@ -46,6 +46,11 @@ describe("pages made only in Arabic and English", () => {
     expect(res.headers.get("location")).toBe("https://kunuzalmihrab.com/en/quran/page/5");
     const juz = await site.fetch(new Request("https://kunuzalmihrab.com/ur/quran/juz"), env, ctx);
     expect(juz.headers.get("location")).toBe("https://kunuzalmihrab.com/en/quran/juz");
+    // Tajweed lessons and hadith books.
+    for (const path of ["tajweed", "tajweed/madd", "tajweed/matn/tuhfa", "hadith/bukhari/2"]) {
+      const r = await site.fetch(new Request(`https://kunuzalmihrab.com/tr/${path}`), env, ctx);
+      expect(r.headers.get("location")).toBe(`https://kunuzalmihrab.com/en/${path}`);
+    }
     // The memorization articles and guides exist in every language of the site.
     for (const lang of [
       "fr",

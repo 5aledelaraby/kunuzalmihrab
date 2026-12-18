@@ -2600,3 +2600,280 @@ main h1.page-title::after {
 .surah-intro .tb-meanings select {
   field-sizing: content;
 }
+
+/* Learn the Quran with tajweed (pages/[locale]/tajweed). */
+.tl-h {
+  margin-block: var(--space-5) var(--space-3);
+}
+.tl-kicker {
+  margin: 0;
+  color: var(--color-link);
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+.tl-lessons {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.tl-lesson {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: inherit;
+  text-decoration: none;
+}
+.tl-lesson > span:last-child {
+  display: grid;
+  gap: 0.15rem;
+}
+.tl-n {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.4rem;
+  block-size: 2.4rem;
+  border-radius: 0.8rem;
+  color: #fff;
+  font-weight: 800;
+  background: linear-gradient(135deg, #2bb38a, #14808a);
+  box-shadow: 0 4px 10px color-mix(in srgb, #14808a 30%, transparent);
+}
+.tl-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--space-3);
+}
+.tl-card {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  color: inherit;
+  text-decoration: none;
+}
+.tl-ic {
+  display: grid;
+  place-items: center;
+  inline-size: 2.6rem;
+  block-size: 2.6rem;
+  border-radius: 0.85rem;
+  color: #fff;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c, #1f7a5a) 70%, #fff), var(--c, #1f7a5a));
+  margin-block-end: var(--space-1);
+}
+.tl-ic svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  fill: currentColor;
+}
+.tl-p {
+  line-height: 2;
+  font-size: 1.05rem;
+}
+.tl-table-wrap {
+  overflow-x: auto;
+  margin-block: var(--space-4);
+}
+.tl-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.tl-table th,
+.tl-table td {
+  padding: var(--space-2) var(--space-3);
+  border-block-end: 1px solid var(--color-border);
+  text-align: start;
+  vertical-align: top;
+}
+.tl-table th {
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+.tl-letters {
+  font-weight: 700;
+  color: var(--color-link);
+}
+.tl-rule {
+  margin-block: var(--space-3);
+}
+.tl-rule h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-1);
+}
+.tl-dot {
+  inline-size: 0.8rem;
+  block-size: 0.8rem;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.tl-exs {
+  display: grid;
+  gap: var(--space-2);
+  margin-block: var(--space-2);
+}
+.tl-ex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  border: 1px solid var(--color-border);
+}
+.tl-ayah {
+  flex: 1 1 100%;
+  margin: 0;
+  font-family: var(--font-quran);
+  font-size: calc(1.55rem * var(--quran-scale, 1));
+  line-height: 2.2;
+  color: var(--color-quran-text, var(--color-text));
+}
+.tl-word {
+  font: inherit;
+  color: inherit;
+  padding: 0 0.15em;
+  border: 0;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  background: color-mix(in srgb, #e3a82b 28%, transparent);
+  box-shadow: inset 0 -2px 0 #d39a22;
+}
+.tl-word .tl-part {
+  text-decoration: underline 2px;
+  text-underline-offset: 0.35em;
+}
+.tl-ref {
+  font-size: var(--text-sm);
+}
+.tl-play {
+  margin-inline-start: auto;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  border: 0;
+  color: #fff;
+  background: linear-gradient(135deg, #2bb38a, #1f7a5a);
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.tl-matn {
+  margin-block: var(--space-3);
+}
+.tl-matn h3,
+.tl-h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+}
+.tl-verses {
+  display: grid;
+  gap: var(--space-2);
+  font-family: var(--font-quran);
+}
+.tl-verse {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin: 0;
+  padding-block: var(--space-1);
+  font-size: 1.15rem;
+  line-height: 2;
+  border-block-end: 1px dashed color-mix(in srgb, var(--color-text) 12%, transparent);
+}
+.tl-verse > span:nth-child(2) {
+  text-align: end;
+}
+.tl-vn {
+  position: absolute;
+  inset-inline-end: -1.9rem;
+  inset-block-start: 0.5rem;
+  font-family: var(--font-sans, inherit);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+@media (max-width: 40rem) {
+  .tl-verse {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .tl-verse > span:nth-child(2) {
+    padding-inline-start: 2rem;
+  }
+  .tl-vn {
+    position: static;
+  }
+}
+.tl-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-block: var(--space-5) var(--space-3);
+}
+.tl-practice {
+  display: grid;
+  gap: var(--space-3);
+}
+.tl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+}
+.tl-bar label {
+  display: grid;
+  gap: 0.2rem;
+}
+.tl-reset {
+  margin-inline-start: auto;
+}
+.tl-q {
+  margin: 0;
+  font-weight: 700;
+}
+.tl-opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--space-2);
+  margin-block: var(--space-3);
+}
+.tl-opt.is-right {
+  background: color-mix(in srgb, #1f9a5a 22%, transparent);
+  border-color: #1f9a5a;
+}
+.tl-opt.is-wrong {
+  background: color-mix(in srgb, #c0392b 18%, transparent);
+  border-color: #c0392b;
+}
+.tl-out {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+.tl-out p {
+  margin: 0;
+}
+.hz-learn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+.hz-learn .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+}
+.hz-learn svg {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  fill: currentColor;
+}
