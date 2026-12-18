@@ -17,23 +17,23 @@ const locale = assertLocale(Astro.params.locale);
 type Key = Parameters<typeof t>[1];
 // Each section has its own soft colour (owner request 2026-12-11: a little colour on the homepage).
 const tiles: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key; c: string }[] = [
-  { href: "/quran", icon: "book", label: "nav.quran", c: "#1f7a5a" },
-  { href: "/quran/page/1", icon: "pageView", label: "mushaf.mushaf", c: "#9a6b1f" },
-  { href: "/hifz", icon: "headphones", label: "nav.hifz", c: "#14808a" },
-  { href: "/reciters", icon: "mic", label: "nav.reciters", c: "#2f6aa8" },
-  { href: "/prayer", icon: "clock", label: "nav.prayer", c: "#3a7bbf" },
+  { href: "/quran", icon: "quran", label: "nav.quran", c: "#1f7a5a" },
+  { href: "/quran/page/1", icon: "mushaf", label: "mushaf.mushaf", c: "#9a6b1f" },
+  { href: "/hifz", icon: "brain", label: "nav.hifz", c: "#14808a" },
+  { href: "/reciters", icon: "micVintage", label: "nav.reciters", c: "#2f6aa8" },
+  { href: "/prayer", icon: "mosque", label: "nav.prayer", c: "#3a7bbf" },
   { href: "/radio", icon: "radio", label: "nav.radio", c: "#8a6a1f" },
-  { href: "/khatma", icon: "listView", label: "nav.khatma", c: "#45559e" },
-  { href: "/media", icon: "share", label: "nav.media", c: "#9a3f6d" },
-  { href: "/topics", icon: "grid", label: "nav.topics", c: "#2b7d6e" },
-  { href: "/duas", icon: "heart", label: "nav.duas", c: "#b0476b" },
-  { href: "/games", icon: "sparkle", label: "nav.game", c: "#c07a1a" },
+  { href: "/khatma", icon: "khatma", label: "nav.khatma", c: "#45559e" },
+  { href: "/media", icon: "film", label: "nav.media", c: "#9a3f6d" },
+  { href: "/topics", icon: "tags", label: "nav.topics", c: "#2b7d6e" },
+  { href: "/duas", icon: "handHeart", label: "nav.duas", c: "#b0476b" },
+  { href: "/games", icon: "quiz", label: "nav.game", c: "#c07a1a" },
   { href: "/bookmarks", icon: "bookmark", label: "nav.bookmarks", c: "#6b5730" },
   { href: "/adhkar", icon: "beads", label: "nav.adhkar", c: "#7a4fb0" },
-  { href: "/hadith", icon: "scroll", label: "nav.hadith", c: "#a8473f" },
+  { href: "/hadith", icon: "scrollText", label: "nav.hadith", c: "#a8473f" },
   { href: "/explore", icon: "globe", label: "nav.explore", c: "#3d6b9e" },
   { href: "/search", icon: "search", label: "nav.search", c: "#55606e" },
-  { href: "/encyclopedia", icon: "library", label: "nav.encyclopedia", c: "#7b5a2e" },
+  { href: "/encyclopedia", icon: "bookshelf", label: "nav.encyclopedia", c: "#7b5a2e" },
 ];
 const names = surahs.map((s) => surahName(s, locale));
 ---

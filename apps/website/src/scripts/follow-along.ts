@@ -94,15 +94,27 @@ function words(el: HTMLElement): HTMLElement[] {
   return [...t.querySelectorAll<HTMLElement>(".w")];
 }
 
+/**
+ * Lights the ayah's words on the mushaf page (scripts/mushaf.ts draws pages as they come near the
+ * screen, so this runs on every tick). The first and last lit word of each line get rounded ends.
+ */
+function markMushaf(key: string) {
+  const fresh = document.querySelectorAll<HTMLElement>(`.mw[data-key="${key}"]:not(.is-reciting)`);
+  if (!fresh.length) return;
+  fresh.forEach((w) => w.classList.add("is-reciting"));
+  document.querySelectorAll<HTMLElement>(`.mw[data-key="${key}"]`).forEach((w) => {
+    const lit = (x: Element | null) => !!x?.classList.contains("is-reciting");
+    w.classList.toggle("rs", !lit(w.previousElementSibling));
+    w.classList.toggle("re", !lit(w.nextElementSibling));
+  });
+}
+
 let mushafWord: Element | null = null;
 function showWord(surah: number, timed: TimedAyah, ms: number) {
   const seg = timed.words?.find((w) => w[1] <= ms && ms < w[2]);
   // Mushaf page view (scripts/mushaf.ts) draws its words after loading, and its words carry
   // Quran Foundation's own positions, so it is checked on every tick.
   const key = `${surah}:${timed.ayah}`;
-  document
-    .querySelectorAll<HTMLElement>(`.mw[data-key="${key}"]:not(.is-reciting)`)
-    .forEach((w) => w.classList.add("is-reciting"));
   const mw = seg ? document.querySelector(`.mw[data-key="${key}"][data-w="${seg[0]}"]`) : null;
   if (mw !== mushafWord) {
     mushafWord?.classList.remove("is-word");
@@ -168,7 +180,7 @@ function clear() {
   currentId = null;
   document
     .querySelectorAll(".mw.is-reciting, .mw.is-word")
-    .forEach((w) => w.classList.remove("is-reciting", "is-word"));
+    .forEach((w) => w.classList.remove("is-reciting", "is-word", "rs", "re"));
   mushafWord = null;
   lastShown = null;
   hidePill();
@@ -189,8 +201,8 @@ function show(surah: number, ayah: number) {
   currentId = id;
   lastShown = { surah, ayah };
   el.classList.add("is-reciting");
+  markMushaf(`${surah}:${ayah}`);
   const mw = [...document.querySelectorAll<HTMLElement>(`.mw[data-key="${surah}:${ayah}"]`)];
-  mw.forEach((w) => w.classList.add("is-reciting"));
   const target = el.offsetParent ? el : (mw[0] ?? el);
   if (following && target.offsetParent) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -218,6 +230,7 @@ window.addEventListener("kunuz:audio-time", (e) => {
     if (ayah === null) clear();
     else {
       show(d.surah, ayah);
+      markMushaf(`${d.surah}:${ayah}`);
       const timed = ayahs?.find((x) => x.ayah === ayah);
       if (timed?.words?.length) showWord(d.surah, timed, d.ms);
     }
@@ -256,9 +269,10 @@ document.addEventListener("astro:after-swap", () => {
   following = true;
   hidePill();
 });
-window.addEventListener("kunuz:follow-now", () => {
+window.addEventListener("kunuz:follow-now", (e) => {
   following = true;
   hidePill();
-  const el = currentId ? document.getElementById(currentId) : null;
+  if ((e as CustomEvent<{ scroll?: boolean } | null>).detail?.scroll === false) return;
+  const el = lastShown ? targetOf(lastShown.surah, lastShown.ayah) : null;
   el?.scrollIntoView({ block: "center", behavior: "smooth" });
 });

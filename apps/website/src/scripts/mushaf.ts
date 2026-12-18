@@ -6,6 +6,7 @@
  * Tapping a word selects its ayah (listen from there, open its tafsir).
  */
 import { pageFont, pageVerses, type QVerse, type QWord } from "../lib/qcf";
+import { mushafBoxOf, OPEN_MUSHAF } from "../lib/mushaf-at";
 import { openShare, refOf } from "./share-card";
 
 const VIEW_KEY = "kunuz:v1:page-view";
@@ -209,8 +210,53 @@ document.addEventListener("click", (e) => {
   }
 });
 
+/**
+ * Shows the mushaf view (for this visit; the chosen view stays as it is) at the page of an ayah,
+ * with the ayah in the middle of the screen. Used by the player: tapping the ayah being recited.
+ */
+async function openAt(surah: number, ayah: number): Promise<boolean> {
+  const box = mushafBoxOf(surah, ayah);
+  if (!box) return false;
+  show("mushaf");
+  void render(box);
+  const sel = `.mw[data-key="${surah}:${ayah}"]`;
+  for (let i = 0; i < 50 && !box.querySelector(sel); i++) await new Promise((r) => setTimeout(r, 100));
+  const target = box.querySelector<HTMLElement>(sel) ?? box;
+  target.scrollIntoView({ block: "center" });
+  // Pages above it are drawn as they come near the screen and change height: keep the ayah in
+  // place for a moment, unless the reader scrolls.
+  let touched = false;
+  const stop = () => (touched = true);
+  addEventListener("wheel", stop, { once: true, passive: true });
+  addEventListener("touchstart", stop, { once: true, passive: true });
+  for (let i = 0; i < 12 && !touched; i++) {
+    await new Promise((r) => setTimeout(r, 250));
+    const r = target.getBoundingClientRect();
+    if (!touched && (r.top < innerHeight * 0.2 || r.bottom > innerHeight * 0.75))
+      target.scrollIntoView({ block: "center" });
+  }
+  removeEventListener("wheel", stop);
+  removeEventListener("touchstart", stop);
+  // The ayah being recited lights up and the page keeps following it.
+  window.dispatchEvent(new CustomEvent("kunuz:follow-now", { detail: { scroll: false } }));
+  return true;
+}
+
+window.addEventListener(OPEN_MUSHAF, (e) => {
+  const d = (e as CustomEvent<{ surah: number; ayah: number }>).detail;
+  void openAt(d.surah, d.ayah);
+});
+
 document.addEventListener("astro:page-load", () => {
-  if (document.querySelector("[data-mushaf-wrap]")) show(view());
+  if (!document.querySelector("[data-mushaf-wrap]")) return;
+  // ?at=surah:ayah (from the player) opens the mushaf at that ayah.
+  const at = /^(\d{1,3}):(\d{1,3})$/.exec(new URLSearchParams(location.search).get("at") ?? "");
+  if (at) {
+    const url = new URL(location.href);
+    url.searchParams.delete("at");
+    history.replaceState(history.state, "", url);
+    void openAt(Number(at[1]), Number(at[2])).then((ok) => ok || show(view()));
+  } else show(view());
 });
 
 /** The ayah in the page's own glyphs (or its text while the page font loads), to share. */

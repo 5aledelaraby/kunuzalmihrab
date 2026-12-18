@@ -1,5 +1,5 @@
 ---
-/** Quran games: review and learning games built only from the Quran text. */
+/** Test your memorization: short review exercises built only from the Quran text. */
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Icon from "../../../components/Icon.astro";
 import Base from "../../../layouts/Base.astro";
@@ -8,10 +8,10 @@ import { assertLocale, localePaths, SITE_URL } from "../../../lib/site";
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
-const title = ar ? "ألعاب قرآنية" : "Quran games";
+const title = ar ? "اختبر حفظك" : "Test your memorization";
 const intro = ar
-  ? "ألعاب خفيفة لمراجعة الحفظ ومعرفة سور القرآن الكريم، مبنية من نص المصحف فقط. نتيجتك تُحفظ على جهازك."
-  : "Light games to review what you memorized and get to know the surahs, built only from the Quran text. Your score stays on your device.";
+  ? "تدريبات قصيرة لمراجعة الحفظ ومعرفة سور القرآن الكريم، مبنية من نص المصحف فقط. نتيجتك تُحفظ على جهازك."
+  : "Short exercises to review what you memorized and get to know the surahs, built only from the Quran text. Your score stays on your device.";
 const games = [
   {
     href: "/games/complete-ayah",

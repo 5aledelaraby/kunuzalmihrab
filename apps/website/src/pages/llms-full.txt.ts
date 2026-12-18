@@ -73,7 +73,7 @@ export const GET: APIRoute = () => {
     `- [القرّاء — Reciters](${site}/ar/reciters) · [إذاعة القرآن — Quran radio](${site}/ar/radio) · [ختمة — Khatma planner](${site}/ar/khatma)`,
     `- [فهرس السور — Surah index](${site}/ar/quran/fahras) · [آيات السجدة — Sajdah ayahs](${site}/ar/quran/sajdah)`,
     `- [الأحاديث — Hadith](${site}/ar/hadith) · [الأذكار — Adhkar](${site}/ar/adhkar) · [الأدعية — Duas](${site}/ar/duas) · [الموسوعة — Encyclopedia](${site}/ar/encyclopedia)`,
-    `- [صانع فيديو الآيات — Ayah video maker](${site}/ar/media) · [ألعاب قرآنية — Quran games](${site}/ar/games)`,
+    `- [صانع فيديو الآيات — Ayah video maker](${site}/ar/media) · [اختبر حفظك — Test your memorization](${site}/ar/games)`,
     "",
     "## Sources",
     "",

@@ -14,6 +14,7 @@ import {
 import { formatDuration } from "@mihrab/i18n";
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties } from "react";
 import { loadCatalog, type Catalog, type CatalogRecitation } from "../../lib/catalog";
+import { mushafBoxOf, OPEN_MUSHAF } from "../../lib/mushaf-at";
 import { notify } from "../../lib/notify";
 import { isDownloaded, offlineAudioUrl } from "../../lib/offline-audio";
 import { KEYS, pushCapped, read, write, type RecentAudio } from "../../lib/storage";
@@ -42,6 +43,7 @@ interface SavedPlayer {
 }
 
 const ICON = {
+  pageView: "M6 2h9l5 5v15H6zm8 1.5V8h4.5zM8 11h10v1.6H8zm0 3.2h10v1.6H8zm0 3.2h7v1.6H8z",
   play: "M8 5v14l11-7z",
   pause: "M6 5h4v14H6zM14 5h4v14h-4z",
   prev: "M6 6h2v12H6zM9.5 12l8.5 6V6z",
@@ -947,7 +949,21 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
             </p>
             <div className="np-ayah" aria-live="polite">
               {curAyah !== null ? (
-                <>
+                // Owner request 2026-12-18: tapping the ayah opens its mushaf page, where it is lit.
+                <a
+                  className="np-ayah-link"
+                  href={`/${locale}/quran/${track.surah}?at=${track.surah}:${curAyah}`}
+                  title={L("player.openMushafAt")}
+                  onClick={(e) => {
+                    setFull(false);
+                    if (mushafBoxOf(track.surah, curAyah)) {
+                      e.preventDefault();
+                      window.dispatchEvent(
+                        new CustomEvent(OPEN_MUSHAF, { detail: { surah: track.surah, ayah: curAyah } }),
+                      );
+                    }
+                  }}
+                >
                   <span className="np-ayah-no">
                     {ayahCount
                       ? L("player.ayahOf").replace("{n}", fmtNum(curAyah)).replace("{m}", fmtNum(ayahCount))
@@ -958,7 +974,11 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
                       {texts.list.get(curAyah)}
                     </p>
                   )}
-                </>
+                  <span className="np-ayah-go">
+                    <Svg d={ICON.pageView} />
+                    {L("player.openMushafAt")}
+                  </span>
+                </a>
               ) : (
                 <span className="np-ayah-no">{timed === null ? L("player.noTiming") : ""}</span>
               )}

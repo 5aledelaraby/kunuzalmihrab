@@ -62,7 +62,7 @@ const jsonLd = [
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": ar ? "ألعاب قرآنية" : "Quran games", "item": `${site}/${locale}/games` },
+      { "@type": "ListItem", "position": 1, "name": ar ? "اختبر حفظك" : "Test your memorization", "item": `${site}/${locale}/games` },
       { "@type": "ListItem", "position": 2, "name": T.title, "item": `${site}/${locale}/games/which-surah` },
     ],
   },
@@ -74,7 +74,7 @@ const jsonLd = [
     <Breadcrumbs
       locale={locale}
       items={[
-        { name: ar ? "ألعاب قرآنية" : "Quran games", href: `/${locale}/games` },
+        { name: ar ? "اختبر حفظك" : "Test your memorization", href: `/${locale}/games` },
         { name: T.title, href: `/${locale}/games/which-surah` },
       ]}
     />

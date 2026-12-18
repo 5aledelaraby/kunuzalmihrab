@@ -1,0 +1,78 @@
+---
+/** One book of Sahih al-Bukhari or Sahih Muslim: all its hadith, with the previous and next books. */
+import { formatNumber, type Locale } from "@mihrab/i18n";
+import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import HadithList from "../../../../components/HadithList.astro";
+import Base from "../../../../layouts/Base.astro";
+import { COLLECTIONS, bookTitle, hadithCountAr, type HadithBook, type HadithCollection } from "../../../../lib/hadith-books";
+import { SITE_URL } from "../../../../lib/site";
+
+export function getStaticPaths() {
+  return (["ar", "en"] as const).flatMap((locale) =>
+    COLLECTIONS.filter((c) => c.books.length > 1).flatMap((c) =>
+      c.books.map((b, i) => ({
+        params: { locale, collection: c.id, book: String(b.n) },
+        props: { locale, c, b, prev: c.books[i - 1], next: c.books[i + 1] },
+      })),
+    ),
+  );
+}
+const { locale, c, b, prev, next } = Astro.props as {
+  locale: Locale;
+  c: HadithCollection;
+  b: HadithBook;
+  prev?: HadithBook;
+  next?: HadithBook;
+};
+const ar = locale === "ar";
+const num = (v: number) => formatNumber(locale, v);
+const cname = ar ? c.ar : c.en;
+const title = bookTitle(b, ar);
+const first = Number(b.h[0]![0]);
+const last = Number(b.h[b.h.length - 1]![0]);
+const description = ar
+  ? `${title} من ${cname}: ${hadithCountAr(b.h.length, num)} (${num(first)}–${num(last)}) بنصّها العربي المشكول.`
+  : `${title} from ${cname}: ${b.h.length} hadith (${first}–${last}) in their fully vocalized Arabic text.`;
+const path = `/hadith/${c.id}/${b.n}`;
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const hadithTitle = ar ? "الحديث الشريف" : "Hadith";
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Chapter",
+    name: `${title} — ${cname}`,
+    inLanguage: "ar",
+    isPartOf: { "@type": "Book", name: cname, url: `${siteRoot}/${locale}/hadith/${c.id}` },
+    url: `${siteRoot}/${locale}${path}`,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: hadithTitle, item: `${siteRoot}/${locale}/hadith` },
+      { "@type": "ListItem", position: 2, name: cname, item: `${siteRoot}/${locale}/hadith/${c.id}` },
+      { "@type": "ListItem", position: 3, name: title, item: `${siteRoot}/${locale}${path}` },
+    ],
+  },
+];
+---
+
+<Base locale={locale} title={`${title} — ${cname}`} description={description} path={path} jsonLd={jsonLd}>
+  <div class="reading">
+    <Breadcrumbs
+      locale={locale}
+      items={[
+        { name: hadithTitle, href: `/${locale}/hadith` },
+        { name: cname, href: `/${locale}/hadith/${c.id}` },
+        { name: title, href: `/${locale}${path}` },
+      ]}
+    />
+    <h1>{title}</h1>
+    <p class="lead">{description}</p>
+    <HadithList locale={locale} hadith={b.h} source={`${cname} — ${title}`} />
+    <nav class="pager" aria-label={cname}>
+      {prev ? <a class="btn" rel="prev" href={`/${locale}/hadith/${c.id}/${prev.n}`}>{bookTitle(prev, ar)}</a> : <span />}
+      {next ? <a class="btn" rel="next" href={`/${locale}/hadith/${c.id}/${next.n}`}>{bookTitle(next, ar)}</a> : <span />}
+    </nav>
+  </div>
+</Base>

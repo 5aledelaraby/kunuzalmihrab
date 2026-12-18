@@ -1,0 +1,165 @@
+---
+/**
+ * A hadith collection: its books (Bukhari, Muslim), or its hadith directly (an-Nawawi's Forty),
+ * with «go to hadith number». Arabic and English pages (FULL_ONLY); the text is Arabic.
+ */
+import { formatNumber, type Locale } from "@mihrab/i18n";
+import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import HadithList from "../../../../components/HadithList.astro";
+import Base from "../../../../layouts/Base.astro";
+import { COLLECTIONS, bookTitle, hadithCount, hadithCountAr, type HadithCollection } from "../../../../lib/hadith-books";
+import { SITE_URL } from "../../../../lib/site";
+
+export function getStaticPaths() {
+  return (["ar", "en"] as const).flatMap((locale) =>
+    COLLECTIONS.map((c) => ({ params: { locale, collection: c.id }, props: { locale, c } })),
+  );
+}
+const { locale, c } = Astro.props as { locale: Locale; c: HadithCollection };
+const ar = locale === "ar";
+const num = (v: number) => formatNumber(locale, v);
+const name = ar ? c.ar : c.en;
+const total = hadithCount(c);
+const single = c.books.length === 1;
+const hadithTitle = ar ? "الحديث الشريف" : "Hadith";
+const description = ar
+  ? `${name}: ${hadithCountAr(total, num)}${single ? "" : ` في ${num(c.books.length)} كتابًا`}، بنصّها العربي المشكول، ولكل حديث رقمه ورابطه.`
+  : `${name}: ${total} hadith${single ? "" : ` in ${c.books.length} books`}, in their fully vocalized Arabic text, each with its number and link.`;
+const ranges = c.books.map((b) => [b.n, Number(b.h[0]![0]), Number(b.h[b.h.length - 1]![0])]);
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const path = `/hadith/${c.id}`;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    name,
+    inLanguage: "ar",
+    url: `${siteRoot}/${locale}${path}`,
+    description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: hadithTitle, item: `${siteRoot}/${locale}/hadith` },
+      { "@type": "ListItem", position: 2, name, item: `${siteRoot}/${locale}${path}` },
+    ],
+  },
+];
+---
+
+<Base locale={locale} title={name} description={description} path={path} jsonLd={jsonLd}>
+  <div class="reading">
+    <Breadcrumbs locale={locale} items={[{ name: hadithTitle, href: `/${locale}/hadith` }, { name, href: `/${locale}${path}` }]} />
+    <h1>{name}</h1>
+    <p class="lead">{description}</p>
+    {
+      single ? (
+        <HadithList locale={locale} hadith={c.books[0]!.h} source={name} />
+      ) : (
+        <>
+          <form class="hc-go" data-hc-go data-ranges={JSON.stringify(ranges)} data-base={`/${locale}${path}`}>
+            <label>
+              <span>{ar ? "اذهب إلى حديث رقم" : "Go to hadith number"}</span>
+              <input class="input" type="number" inputmode="numeric" min="1" name="n" required />
+            </label>
+            <button class="btn btn-primary" type="submit">{ar ? "اذهب" : "Go"}</button>
+            <p class="muted small" data-hc-msg role="status"></p>
+          </form>
+          <ol class="hc-books plain">
+            {c.books.map((b) => (
+              <li>
+                <a class="card hc-book" href={`/${locale}${path}/${b.n}`}>
+                  <span class="hc-n">{num(b.n)}</span>
+                  <span class="hc-t">
+                    <strong>{bookTitle(b, ar)}</strong>
+                    <span class="muted small">
+                      {ar
+                        ? `${hadithCountAr(b.h.length, num)} · ${formatNumber("ar", Number(b.h[0]![0]))}–${formatNumber("ar", Number(b.h[b.h.length - 1]![0]))}`
+                        : `${b.h.length} hadith · ${b.h[0]![0]}–${b.h[b.h.length - 1]![0]}`}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </>
+      )
+    }
+    <p class="muted small hc-credit">
+      {ar ? "النص العربي من مشروع hadith-api مفتوح المصدر." : "Arabic text from the open-source hadith-api project."}
+    </p>
+  </div>
+</Base>
+
+<script>
+  function init() {
+    const f = document.querySelector<HTMLFormElement>("[data-hc-go]");
+    if (!f) return;
+    const ranges = JSON.parse(f.dataset.ranges ?? "[]") as [number, number, number][];
+    f.onsubmit = (e) => {
+      e.preventDefault();
+      const n = Number(new FormData(f).get("n"));
+      const hit = ranges.find(([, a, b]) => n >= a && n <= b);
+      const msg = f.querySelector<HTMLElement>("[data-hc-msg]")!;
+      if (!hit) {
+        msg.textContent = document.documentElement.lang === "ar" ? "لا يوجد حديث بهذا الرقم." : "No hadith with this number.";
+        return;
+      }
+      location.href = `${f.dataset.base}/${hit[0]}#h${n}`;
+    };
+  }
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .hc-go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-2);
+    margin-block: var(--space-3);
+  }
+  .hc-go label {
+    display: grid;
+    gap: var(--space-1);
+    flex: 1 1 12rem;
+    font-weight: 600;
+  }
+  .hc-go p {
+    flex-basis: 100%;
+    margin: 0;
+  }
+  .hc-books {
+    list-style: none;
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  }
+  .hc-book {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    block-size: 100%;
+  }
+  .hc-n {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: 30%;
+    background: linear-gradient(150deg, color-mix(in srgb, #a8473f 62%, #fff), #a8473f 55%, color-mix(in srgb, #a8473f 78%, #000));
+    color: #fff;
+    font-weight: 700;
+  }
+  .hc-t {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .hc-credit {
+    margin-block-start: var(--space-5);
+  }
+</style>

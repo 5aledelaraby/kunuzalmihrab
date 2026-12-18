@@ -33,7 +33,7 @@ export const GET: APIRoute = () => {
     `- [حفظ القرآن وتسميعه — Memorize the Quran](${site}/ar/hifz): listen and repeat, recite to test yourself, spaced review, daily plan`,
     `- [ختمة القرآن — Khatma planner](${site}/ar/khatma)`,
     `- [صانع فيديو الآيات — Ayah video and image maker](${site}/ar/media)`,
-    `- [ألعاب قرآنية — Quran games](${site}/ar/games)`,
+    `- [اختبر حفظك — Test your memorization](${site}/ar/games)`,
     `- [الأحاديث — Hadith](${site}/ar/hadith) and [الأذكار — Adhkar](${site}/ar/adhkar)`,
     `- [الموسوعة — Encyclopedia](${site}/ar/encyclopedia)`,
     `- [English home](${site}/en)`,

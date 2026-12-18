@@ -20,6 +20,14 @@ interface Props {
 const { locale, pages, onlySurah, defaultView = "ayahs" } = Astro.props;
 const first = new Map<number, (typeof ayahs)[number]>();
 for (const a of ayahs) if (pages.includes(a.page) && !first.has(a.page)) first.set(a.page, a);
+// Each page's ayah range (surah × 1000 + ayah), so the player can open the page of the ayah it recites.
+const range = new Map<number, [number, number]>();
+for (const a of ayahs) {
+  if (!pages.includes(a.page) || (onlySurah !== undefined && a.surah !== onlySurah)) continue;
+  const k = a.surah * 1000 + a.ayah;
+  const r = range.get(a.page);
+  range.set(a.page, r ? [Math.min(r[0], k), Math.max(r[1], k)] : [k, k]);
+}
 const nums = new Set<number>();
 for (const a of ayahs) if (pages.includes(a.page)) nums.add(a.surah);
 for (const n of [...nums]) if (n < 114) nums.add(n + 1);
@@ -32,7 +40,7 @@ const names = Object.fromEntries([...nums].map((s) => [s, surahs.find((x) => x.n
       const a = first.get(p);
       const surah = onlySurah !== undefined ? onlySurah : (a?.surah ?? 1);
       return (
-        <section class="mushaf" data-mushaf={p} data-only={onlySurah} data-surah={surah} data-juz={a?.juz} data-hizb={a?.hizb} aria-label={`${t(locale, "rb.page")} ${formatNumber(locale, p)}`}>
+        <section class="mushaf" data-mushaf={p} data-only={onlySurah} data-surah={surah} data-juz={a?.juz} data-hizb={a?.hizb} data-from={range.get(p)?.[0]} data-to={range.get(p)?.[1]} aria-label={`${t(locale, "rb.page")} ${formatNumber(locale, p)}`}>
           <div class="mushaf-lines" data-lines lang="ar" dir="rtl" />
           <p class="mushaf-pno">{formatNumber(locale, p)}</p>
         </section>

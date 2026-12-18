@@ -16,28 +16,28 @@ const current = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
 // Owner request 2026-12-18: one «استمع» tab for the Quran and its reciters (visitors mostly come
 // to listen), and memorization in the bar instead of under «المزيد».
 const tabs: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key; exact?: boolean; also?: string[] }[] = [
-  { href: `/${locale}`, icon: "home", label: "nav.home", exact: true },
+  { href: `/${locale}`, icon: "homeV", label: "nav.home", exact: true },
   { href: `/${locale}/quran`, icon: "headphones", label: "nav.listen", also: [`/${locale}/reciters`] },
-  { href: `/${locale}/hifz`, icon: "mic", label: "nav.hifzShort" },
+  { href: `/${locale}/hifz`, icon: "brain", label: "nav.hifzShort" },
 ];
 const more: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key }[] = [
-  { href: `/${locale}/reciters`, icon: "mic", label: "nav.reciters" },
-  { href: `/${locale}/quran/page/1`, icon: "pageView", label: "mushaf.mushaf" },
-  { href: `/${locale}/prayer`, icon: "clock", label: "nav.prayer" },
-  { href: `/${locale}/explore`, icon: "sparkle", label: "nav.explore" },
-  { href: `/${locale}/topics`, icon: "library", label: "nav.topics" },
-  { href: `/${locale}/khatma`, icon: "book", label: "nav.khatma" },
-  { href: `/${locale}/media`, icon: "share", label: "nav.media" },
+  { href: `/${locale}/reciters`, icon: "micVintage", label: "nav.reciters" },
+  { href: `/${locale}/quran/page/1`, icon: "mushaf", label: "mushaf.mushaf" },
+  { href: `/${locale}/prayer`, icon: "mosque", label: "nav.prayer" },
+  { href: `/${locale}/explore`, icon: "globe", label: "nav.explore" },
+  { href: `/${locale}/topics`, icon: "tags", label: "nav.topics" },
+  { href: `/${locale}/khatma`, icon: "khatma", label: "nav.khatma" },
+  { href: `/${locale}/media`, icon: "film", label: "nav.media" },
   { href: `/${locale}/radio`, icon: "radio", label: "nav.radio" },
   { href: `/${locale}/bookmarks`, icon: "bookmark", label: "nav.bookmarks" },
-  { href: `/${locale}/duas`, icon: "sparkle", label: "nav.duas" },
-  { href: `/${locale}/games`, icon: "grid", label: "nav.game" },
+  { href: `/${locale}/duas`, icon: "handHeart", label: "nav.duas" },
+  { href: `/${locale}/games`, icon: "quiz", label: "nav.game" },
   { href: `/${locale}/adhkar`, icon: "beads", label: "nav.adhkar" },
-  { href: `/${locale}/hadith`, icon: "scroll", label: "nav.hadith" },
+  { href: `/${locale}/hadith`, icon: "scrollText", label: "nav.hadith" },
   { href: `/${locale}/search`, icon: "search", label: "nav.search" },
-  { href: `/${locale}/library`, icon: "library", label: "nav.library" },
-  { href: `/${locale}/encyclopedia`, icon: "sparkle", label: "nav.encyclopedia" },
-  { href: `/${locale}/contact`, icon: "heart", label: "nav.contact" },
+  { href: `/${locale}/library`, icon: "libraryBooks", label: "nav.library" },
+  { href: `/${locale}/encyclopedia`, icon: "bookshelf", label: "nav.encyclopedia" },
+  { href: `/${locale}/contact`, icon: "message", label: "nav.contact" },
 ];
 const active = (href: string, exact?: boolean) => (exact ? current === href : current === href || current.startsWith(`${href}/`));
 const tabActive = (tab: (typeof tabs)[number]) => active(tab.href, tab.exact) || (tab.also ?? []).some((h) => active(h));

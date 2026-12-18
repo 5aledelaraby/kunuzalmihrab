@@ -22,29 +22,44 @@ export type SectionIcon =
   | "home"
   | "pageView"
   | "compass"
-  | "clock";
+  | "clock"
+  | "homeV"
+  | "quran"
+  | "mushaf"
+  | "brain"
+  | "micVintage"
+  | "mosque"
+  | "khatma"
+  | "film"
+  | "tags"
+  | "handHeart"
+  | "quiz"
+  | "scrollText"
+  | "bookshelf"
+  | "libraryBooks"
+  | "message";
 
 export const SECTION_STYLE: Record<string, { icon: SectionIcon; c: string }> = {
-  "": { icon: "home", c: "#1f7a5a" },
-  "/quran": { icon: "book", c: "#1f7a5a" },
-  "/quran/page": { icon: "pageView", c: "#2b7d6e" },
-  "/hifz": { icon: "headphones", c: "#14808a" },
-  "/reciters": { icon: "mic", c: "#2f6aa8" },
+  "": { icon: "homeV", c: "#1f7a5a" },
+  "/quran": { icon: "quran", c: "#1f7a5a" },
+  "/quran/page": { icon: "mushaf", c: "#2b7d6e" },
+  "/hifz": { icon: "brain", c: "#14808a" },
+  "/reciters": { icon: "micVintage", c: "#2f6aa8" },
   "/radio": { icon: "radio", c: "#b07a1f" },
-  "/khatma": { icon: "listView", c: "#45559e" },
-  "/prayer": { icon: "clock", c: "#2f6aa8" },
-  "/media": { icon: "share", c: "#9a3f6d" },
-  "/topics": { icon: "grid", c: "#2b7d6e" },
-  "/duas": { icon: "heart", c: "#b0476b" },
-  "/games": { icon: "sparkle", c: "#c07a1a" },
+  "/khatma": { icon: "khatma", c: "#45559e" },
+  "/prayer": { icon: "mosque", c: "#2f6aa8" },
+  "/media": { icon: "film", c: "#9a3f6d" },
+  "/topics": { icon: "tags", c: "#2b7d6e" },
+  "/duas": { icon: "handHeart", c: "#b0476b" },
+  "/games": { icon: "quiz", c: "#c07a1a" },
   "/bookmarks": { icon: "bookmark", c: "#8a6a3a" },
   "/adhkar": { icon: "beads", c: "#7a4fb0" },
-  "/hadith": { icon: "scroll", c: "#a8473f" },
+  "/hadith": { icon: "scrollText", c: "#a8473f" },
   "/explore": { icon: "globe", c: "#3d6b9e" },
   "/search": { icon: "search", c: "#55606e" },
-  "/encyclopedia": { icon: "library", c: "#7b5a2e" },
-  "/library": { icon: "library", c: "#5b6abf" },
-  "/contact": { icon: "heart", c: "#c2557a" },
+  "/encyclopedia": { icon: "bookshelf", c: "#7b5a2e" },
+  "/library": { icon: "libraryBooks", c: "#5b6abf" },
+  "/contact": { icon: "message", c: "#c2557a" },
 };
 
 /** Colours for lists without their own section (taken in turn). */
