@@ -12,7 +12,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "zod": "latest",
+    "zod": "^4.6.7",
     "@mihrab/knowledge-core": "workspace:*"
   }
 }

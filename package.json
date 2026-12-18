@@ -31,7 +31,7 @@
     "seo:indexnow": "tsx scripts/indexnow.ts"
   },
   "devDependencies": {
-    "@eslint/js": "latest",
+    "@eslint/js": "^10.0.1",
     "@mihrab/audio": "workspace:*",
     "@mihrab/content": "workspace:*",
     "@mihrab/database": "workspace:*",
@@ -42,14 +42,19 @@
     "@mihrab/quran": "workspace:*",
     "@mihrab/search": "workspace:*",
     "@mihrab/sources": "workspace:*",
-    "@types/node": "^22",
-    "eslint": "latest",
-    "prettier": "latest",
-    "tsx": "latest",
-    "turbo": "latest",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "turbo": "^2.11.17",
     "typescript": "^5.9",
-    "typescript-eslint": "latest",
-    "vitest": "latest",
-    "zod": "latest"
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  },
+  "pnpm": {
+    "overrides": {
+      "css-what": "^8.1.0"
+    }
   }
 }

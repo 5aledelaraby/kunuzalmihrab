@@ -65,7 +65,8 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename
     for (const e of reg.files) {
       const p = join(ROOT, e.path);
       if (e.hashed) e.sha256 = sha(p);
-      const d = e.path.endsWith(".jsonl") ? null : (JSON.parse(readFileSync(p, "utf8")) as unknown);
+      // Only .json files have a record count to read; others (text, .jsonl) keep theirs or are counted by line.
+      const d = e.path.endsWith(".json") ? (JSON.parse(readFileSync(p, "utf8")) as unknown) : null;
       e.records = Array.isArray(d)
         ? d.length
         : d && typeof d === "object" && "verses" in d

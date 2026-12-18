@@ -1,7 +1,7 @@
 ---
 import { t } from "@mihrab/i18n";
 import { taxonomy } from "@mihrab/content/taxonomy";
-import { organizationJsonLd, websiteJsonLd } from "@mihrab/seo";
+import { jsonLdScript, organizationJsonLd, websiteJsonLd } from "@mihrab/seo";
 import ColorIcon from "../../components/ColorIcon.astro";
 import Icon from "../../components/Icon.astro";
 import { PALETTE, sectionStyle } from "../../lib/section-style";
@@ -224,7 +224,7 @@ const names = surahs.map((s) => surahName(s, locale));
       }
     </ul>
   </div>
-  <script is:inline type="application/json" id="home-data" set:html={JSON.stringify({ names, rec: defaultRecitation.id, surah: t(locale, "quran.surah"), ayah: t(locale, "quran.ayah") })} />
+  <script is:inline type="application/json" id="home-data" set:html={jsonLdScript({ names, rec: defaultRecitation.id, surah: t(locale, "quran.surah"), ayah: t(locale, "quran.ayah") })} />
 </Base>
 
 <script>

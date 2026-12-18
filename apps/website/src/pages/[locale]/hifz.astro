@@ -10,6 +10,7 @@
  *  خطتي  a daily portion (ayahs or pages) from a juz or surah, progress, a printable report, backup.
  * Progress stays on the device (scripts/hifz.ts); recordings are sent only to be turned into text.
  */
+import { jsonLdScript } from "@mihrab/seo";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { ayahs, juzIndex, surahs } from "../../lib/data";
@@ -760,7 +761,7 @@ const learnChips = [
   </div>
 </Base>
 
-<script is:inline type="application/json" id="hifz-data" set:html={JSON.stringify(data)} />
+<script is:inline type="application/json" id="hifz-data" set:html={jsonLdScript(data)} />
 
 <script>
   import "../../scripts/hifz";

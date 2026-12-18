@@ -79,7 +79,8 @@ test("live recitation: hidden words appear as recited, a session with its result
   await page.waitForTimeout(1500);
   await page.click("[data-live-peek]");
   await expect(page.locator("[data-live-peeks]")).toHaveText("١");
-  await page.click("[data-live-finish]");
+  // The bar moves while recognized words appear (not «stable» for a pointer click): press it directly.
+  await page.locator("[data-live-finish]").dispatchEvent("click");
   await expect(page.locator("[data-result]")).toBeVisible({ timeout: 20_000 });
   await expect(page.locator("[data-live-text] .hz-ok")).toHaveCount(15);
   // The peeked ayah counts as not yet secure.
@@ -103,7 +104,8 @@ test("live recitation marks a wrong word and keeps it in the mistakes overview",
   await expect(page.locator("[data-live-text] .is-masked")).toHaveCount(0);
   await page.click("[data-live-mic]");
   await page.waitForTimeout(1500);
-  await page.click("[data-live-finish]");
+  // The bar moves while recognized words appear (not «stable» for a pointer click): press it directly.
+  await page.locator("[data-live-finish]").dispatchEvent("click");
   await expect(page.locator("[data-result]")).toBeVisible({ timeout: 20_000 });
   await expect(page.locator("[data-live-text] .hz-bad")).toHaveCount(1);
   // Ayahs 1 and 2 were recited; the rest was not reached and is not counted.

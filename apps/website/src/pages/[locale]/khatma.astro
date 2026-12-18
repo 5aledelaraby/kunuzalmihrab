@@ -3,6 +3,7 @@
  * Khatma planner (like quran.com's reading goals): pick how many days to finish the Quran in, and
  * the 604 mushaf pages are split evenly into a daily portion. Progress stays on this device.
  */
+import { jsonLdScript } from "@mihrab/seo";
 import { formatNumber } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
@@ -117,7 +118,7 @@ const jsonLd = [{
   </div>
 </Base>
 
-<script is:inline type="application/json" id="kh-data" set:html={JSON.stringify(data)} />
+<script is:inline type="application/json" id="kh-data" set:html={jsonLdScript(data)} />
 
 <script>
   import { KEYS, read, write } from "../../lib/storage";
