@@ -22,9 +22,17 @@ document.addEventListener(
       __JUZ__: art.dataset.juz ?? "",
       __PAGEN__: n(art.dataset.page),
       __JUZN__: n(art.dataset.juz),
+      __REF__: (art.dataset.ref ?? "").replace(/[<>"&]/g, ""),
     };
     // The template is the site's own markup; the values are numbers from the page.
     menu.innerHTML = tpl.innerHTML.replace(/__[A-Z]+__/g, (m) => values[m] ?? m);
   },
   true,
 );
+
+/** A choice in the menu closes it (after its own action has run). */
+document.addEventListener("click", (e) => {
+  const item = (e.target as Element | null)?.closest<HTMLElement>("details.ab-more [role='menuitem']");
+  const d = item?.closest<HTMLDetailsElement>("details.ab-more");
+  if (d) window.setTimeout(() => d.removeAttribute("open"));
+});

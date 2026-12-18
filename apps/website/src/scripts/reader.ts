@@ -81,7 +81,10 @@ async function copyVerse(btn: HTMLButtonElement) {
 }
 
 /** A short "done" mark on an icon button (copied, link copied). */
-function done(btn: HTMLElement) {
+function done(from: HTMLElement) {
+  // From the «⋯» menu (which closes), the mark is shown on the «⋯» button instead.
+  const btn = from.closest(".ab-more")?.querySelector<HTMLElement>("summary") ?? from;
+  if (btn !== from) btn.dataset.done = from.dataset.done ?? "✓";
   btn.classList.add("is-done");
   const title = btn.title;
   btn.title = btn.dataset.done ?? "✓";

@@ -43,14 +43,14 @@ import QuranIdAccount from "./QuranIdAccount.astro";
     /* Listening first (owner request 2026-12-18): play, and the reciter, one tap away. */
     playSurah !== undefined && policy.reciters && (
       <div class="tb-listen">
-        <button type="button" class="btn tb-play" data-play-surah={playSurah} title={t(locale, "quran.listen")}>
+        <button type="button" class="btn tb-play" data-play-surah={playSurah} title={t(locale, "quran.listen")} aria-label={t(locale, "quran.listen")}>
           <Icon name="play" />
-          <span>{t(locale, "quran.listen")}</span>
+          <span class="visually-hidden">{t(locale, "quran.listen")}</span>
         </button>
         <label class="picker" hidden data-recitation-picker data-surah={playSurah} data-default-recitation={defaultRecitation.id}>
           <span class="picker-label">
             <Icon name="mic" />
-            {t(locale, "audio.reciter")}
+            <span class="visually-hidden">{t(locale, "audio.reciter")}</span>
           </span>
           <select class="input" data-label-words={t(locale, "audio.wordByWord")} data-label-follow={t(locale, "audio.followAlong")} data-label-other={t(locale, "audio.otherRecitations")} data-locale={locale}></select>
         </label>
