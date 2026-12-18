@@ -2,6 +2,7 @@
  * Reading-page behaviour (progressive enhancement; the text is fully readable without it):
  * font size, reading mode, script, bookmarks, copy, reading history and last position.
  */
+import { audioPlaying, whenAudioIdle } from "../lib/audio-busy";
 import { KEYS, pushCapped, read, write, type Bookmark, type HistoryEntry } from "../lib/storage";
 
 interface ReaderPrefs {
@@ -145,22 +146,46 @@ function trackReading() {
   const verses = [...document.querySelectorAll<HTMLElement>("[data-verse]")];
   if (verses.length === 0) return;
   let lastSaved = "";
+  let savedAt = 0;
+  let pending = "";
+  let waiting = false;
+  const save = (key: string) => {
+    const el = document.querySelector<HTMLElement>(`[data-verse="${key}"]`);
+    if (!el || key === lastSaved) return;
+    savedAt = Date.now();
+    lastSaved = key;
+    const surah = Number(key.split(":")[0]);
+    const url = `${location.pathname}#${el.id}`;
+    write(KEYS.lastRead, { key, url, at: Date.now() });
+    pushCapped<HistoryEntry>(
+      KEYS.history,
+      { surah, key, url, at: Date.now() },
+      (a, b) => a.surah === b.surah,
+      50,
+    );
+  };
   observer = new IntersectionObserver(
     (entries) => {
       const visible = entries.filter((e) => e.isIntersecting).map((e) => e.target as HTMLElement);
       const top = visible.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
       const key = top?.dataset.verse;
       if (!top || !key || key === lastSaved) return;
-      lastSaved = key;
-      const surah = Number(key.split(":")[0]);
-      const url = `${location.pathname}#${top.id}`;
-      write(KEYS.lastRead, { key, url, at: Date.now() });
-      pushCapped<HistoryEntry>(
-        KEYS.history,
-        { surah, key, url, at: Date.now() },
-        (a, b) => a.surah === b.surah,
-        50,
-      );
+      // While the recitation plays, the page scrolls with it: keep the place every 15 seconds at
+      // most instead of at every ayah, and the last place once the recitation stops.
+      if (audioPlaying() && Date.now() - savedAt < 15_000) {
+        pending = key;
+        if (!waiting) {
+          waiting = true;
+          whenAudioIdle(() => {
+            waiting = false;
+            if (pending) save(pending);
+            pending = "";
+          });
+        }
+        return;
+      }
+      pending = "";
+      save(key);
     },
     { rootMargin: "-20% 0px -60% 0px" },
   );

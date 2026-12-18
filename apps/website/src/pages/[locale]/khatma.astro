@@ -41,7 +41,10 @@ const T = {
   day: L("اليوم", "Day"),
   pages: L("الصفحات", "Pages"),
   perDay: L("صفحة في اليوم تقريبًا", "pages a day, about"),
-  local: L("يُحفظ تقدّمك على هذا الجهاز فقط.", "Your progress is kept on this device only."),
+  local: L(
+    "يُحفظ تقدّمك على هذا الجهاز، وتُضاف ختمتك إلى حسابك على Quran.com إذا سجّلت الدخول.",
+    "Your progress is kept on this device, and your khatma is added to your Quran.com account when you sign in.",
+  ),
 };
 const data = { pageStart, names, locale, digits: ar ? "ar" : "en", t: T };
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;

@@ -88,7 +88,7 @@ test.describe("Quran ID collections and theme", () => {
 
   test("the theme chosen on Quran.com is applied, and a change here is saved there", async ({ page }) => {
     const sent = await signedIn(page, { theme: { type: "dark" } });
-    await page.goto("/ar/");
+    await page.goto("/ar/quran");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.evaluate(() => {
       document.querySelector<HTMLButtonElement>('[data-set-theme="light"]')?.click();

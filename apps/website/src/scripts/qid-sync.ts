@@ -10,6 +10,7 @@
  * - Reading on Quran pages and reciting on the memorization page (own profile only): active days,
  *   which keep the streak on Quran.com.
  */
+import { whenAudioIdle } from "../lib/audio-busy";
 import { api, hint, me, SignedOut, today } from "../lib/qid";
 import { KEYS, read, write, type Bookmark } from "../lib/storage";
 
@@ -203,9 +204,18 @@ function activity(seconds: number, rangeList: string[]) {
 // ---------- sending ----------
 
 let timer = 0;
+let waiting = false;
+/** Sends the queued changes after `ms`; while the recitation plays, only once it stops. */
 function schedule(ms: number) {
   window.clearTimeout(timer);
-  timer = window.setTimeout(() => void flush(), ms);
+  timer = window.setTimeout(() => {
+    if (waiting) return;
+    waiting = true;
+    whenAudioIdle(() => {
+      waiting = false;
+      void flush();
+    });
+  }, ms);
 }
 
 /** Server changes since the cursor, applied here. */

@@ -19,7 +19,7 @@ const names = surahs.map((s) => (ar ? s.nameArabic : s.nameSimple));
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/bookmarks` }]} />
     <h1>{title}</h1>
-    <p class="muted">{ar ? "الآيات التي حفظتها بزر الحفظ بجانب كل آية. تُحفظ على هذا الجهاز فقط." : "Ayahs you saved with the bookmark button. Kept on this device only."}</p>
+    <p class="muted">{ar ? "الآيات التي حفظتها بزر الحفظ بجانب كل آية. تُحفظ على هذا الجهاز، وتتزامن مع حسابك على Quran.com إذا سجّلت الدخول." : "Ayahs you saved with the bookmark button. Kept on this device, and synced with your Quran.com account when you sign in."}</p>
     <ol class="bm-list" data-bookmarks data-locale={locale} data-names={JSON.stringify(names)}></ol>
     <p class="notice" data-bm-empty hidden>
       {ar ? "لم تحفظ أي آية بعد. اضغط زر الحفظ بجانب أي آية لتظهر هنا." : "No saved ayahs yet. Tap the bookmark button next to any ayah."}

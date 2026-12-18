@@ -132,7 +132,7 @@ export const ar = {
   "account.signOut": "تسجيل الخروج",
   "account.hello": "أهلًا {name}",
   "account.signedIn": "تم تسجيل الدخول",
-  "account.note": "علاماتك ومكان قراءتك وختمتك وأيامك المتتالية تتزامن مع Quran.com.",
+  "account.note": "علاماتك ومجموعاتك وملاحظاتك ومكان قراءتك وختمتك تتزامن مع Quran.com.",
   "account.streak": "الأيام المتتالية: {n}",
   "account.failed": "لم يكتمل تسجيل الدخول. حاول مرة أخرى.",
   "account.welcome": "تم تسجيل الدخول، وجارٍ المزامنة مع Quran.com.",

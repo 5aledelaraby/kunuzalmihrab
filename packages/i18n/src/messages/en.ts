@@ -131,7 +131,7 @@ export const en: Record<MessageKey, string> = {
   "account.signOut": "Sign out",
   "account.hello": "Hello, {name}",
   "account.signedIn": "Signed in",
-  "account.note": "Your bookmarks, reading place, khatma and streak sync with Quran.com.",
+  "account.note": "Your bookmarks, collections, notes, reading place and khatma sync with Quran.com.",
   "account.streak": "Days in a row: {n}",
   "account.failed": "Sign-in didn't finish. Please try again.",
   "account.welcome": "Signed in. Syncing with Quran.com.",

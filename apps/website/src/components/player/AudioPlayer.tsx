@@ -537,6 +537,9 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
       return;
     }
     if (state.status === "loading") {
+      // Once the listener presses play, let the browser buffer ahead freely (the page starts with
+      // "metadata" so a restored, paused player downloads nothing).
+      a.preload = "auto";
       // Same file, already loaded and healthy (play after pause): continue from where it stopped.
       // Reload only for a new file or after an error / retry.
       if (a.src !== url) a.src = url;

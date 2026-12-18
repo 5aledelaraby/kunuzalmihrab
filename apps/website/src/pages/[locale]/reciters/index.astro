@@ -62,10 +62,13 @@ const jsonLd = policy.reciters ? [{
             {reciters.map((r) => (
               <li data-search={normalizeArabic(`${r.nameAr} ${r.nameEn ?? ""}`)} data-riwayat={`,${[...new Set(r.recitations.map((m) => m.riwayahId))].join(",")},`}>
                 <a class="card reciter" href={`/${locale}/reciters/${r.id}`}>
-                  <strong lang="ar">{locale === "ar" ? r.nameAr : (r.nameEn ?? r.nameAr)}</strong>
-                  {locale === "en" && <span class="muted" lang="ar">{r.nameAr}</span>}
-                  <span class="riw">
-                    {[...new Set(r.recitations.map((m) => m.riwayahId))].map((id) => <span class="badge">{rname(id)}</span>)}
+                  <span class="rc-avatar" aria-hidden="true" lang="ar">{[...r.nameAr.trim()][0]}</span>
+                  <span class="rc-text">
+                    <strong lang="ar">{locale === "ar" ? r.nameAr : (r.nameEn ?? r.nameAr)}</strong>
+                    {locale === "en" && <span class="muted" lang="ar">{r.nameAr}</span>}
+                    <span class="riw">
+                      {[...new Set(r.recitations.map((m) => m.riwayahId))].map((id) => <span class="badge">{rname(id)}</span>)}
+                    </span>
                   </span>
                 </a>
               </li>
@@ -151,9 +154,28 @@ const jsonLd = policy.reciters ? [{
   }
   .reciter {
     display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    block-size: 100%;
+    padding: var(--space-3) var(--space-4);
+  }
+  .rc-avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color-link) 12%, var(--color-surface));
+    color: var(--color-link);
+    font-weight: 700;
+    font-size: var(--text-lg);
+  }
+  .rc-text {
+    display: flex;
     flex-direction: column;
     gap: var(--space-1);
-    block-size: 100%;
+    min-inline-size: 0;
   }
   .riw {
     display: flex;
