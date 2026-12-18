@@ -69,13 +69,22 @@ const reflectQuery = (surah: number | string, from: number | string, to: number 
   `/quran-reflect/v1/posts/feed?tab=popular&languages=${reflectLang()}&limit=${limit}&filter[verifiedOnly]=true` +
   `&filter[references][0][chapterId]=${surah}&filter[references][0][from]=${from}&filter[references][0][to]=${to}`;
 
-/** The ayahs of a range that have at least one reflection (one request for the whole range). */
+/** Only reflections by verified QuranReflect authors are shown (the service's own verified filter
+ * does not narrow the feed, so it is checked here too). */
+const trusted = (p: Post) => p.verified === true || p.author?.verified === true;
+
+/**
+ * The ayahs of a range that may have reflections, from one request for the whole range. The
+ * service returns at most 10 posts a request: when the range has more than that, every ayah of the
+ * range gets the button (opening it says so if an ayah has none).
+ */
 async function reflectedAyahs(surah: number, ayahs: number[]): Promise<Set<number>> {
-  const r = await qget<{ data?: Post[] }>(reflectQuery(surah, ayahs[0]!, ayahs[ayahs.length - 1]!, 50)).catch(
-    () => ({ data: [] as Post[] }),
-  );
+  const r = await qget<{ data?: Post[]; pages?: number }>(
+    reflectQuery(surah, ayahs[0]!, ayahs[ayahs.length - 1]!, 10),
+  ).catch(() => ({ data: [] as Post[], pages: 0 }));
+  if ((r.pages ?? 0) > 1) return new Set(ayahs);
   const found = new Set<number>();
-  for (const p of r.data ?? [])
+  for (const p of (r.data ?? []).filter(trusted))
     for (const ref of p.references ?? [])
       if (ref.chapterId === surah)
         for (const a of ayahs) if (a >= ref.from && a <= (ref.to ?? ref.from)) found.add(a);
@@ -152,7 +161,8 @@ interface HadithItem {
 }
 interface Post {
   body: string;
-  author?: { firstName?: string; lastName?: string; username?: string };
+  verified?: boolean;
+  author?: { firstName?: string; lastName?: string; username?: string; verified?: boolean };
   references?: { chapterId: number; from: number; to?: number }[];
 }
 
@@ -370,8 +380,8 @@ async function fill(kind: Kind, key: string, box: HTMLElement): Promise<void> {
     }
     return;
   }
-  const r = await qget<{ data: Post[] }>(reflectQuery(surah!, ayah!, ayah!, 5));
-  const posts = r.data ?? [];
+  const r = await qget<{ data: Post[] }>(reflectQuery(surah!, ayah!, ayah!, 10));
+  const posts = (r.data ?? []).filter(trusted).slice(0, 5);
   if (!posts.length)
     return void note(box, "لا توجد تدبّرات منشورة لهذه الآية بعد.", "No reflections on this ayah yet.");
   box.replaceChildren();
