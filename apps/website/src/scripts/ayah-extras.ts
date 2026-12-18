@@ -70,8 +70,10 @@ const reflectQuery = (surah: number | string, from: number | string, to: number 
   `&filter[references][0][chapterId]=${surah}&filter[references][0][from]=${from}&filter[references][0][to]=${to}`;
 
 /** Only reflections by verified QuranReflect authors are shown (the service's own verified filter
- * does not narrow the feed, so it is checked here too). */
-const trusted = (p: Post) => p.verified === true || p.author?.verified === true;
+ * does not narrow the feed, so it is checked here too), in the page's language. */
+const trusted = (p: Post) =>
+  (p.verified === true || p.author?.verified === true) &&
+  (p.languageId === undefined || p.languageId === reflectLang());
 
 /**
  * The ayahs of a range that may have reflections, from one request for the whole range. The
@@ -162,6 +164,7 @@ interface HadithItem {
 interface Post {
   body: string;
   verified?: boolean;
+  languageId?: number;
   author?: { firstName?: string; lastName?: string; username?: string; verified?: boolean };
   references?: { chapterId: number; from: number; to?: number }[];
 }
@@ -390,6 +393,7 @@ async function fill(kind: Kind, key: string, box: HTMLElement): Promise<void> {
     item.className = "qa";
     const body = document.createElement("div");
     body.className = "qa-answer";
+    body.dir = "auto";
     paragraphs(body, p.body);
     const who = [p.author?.firstName, p.author?.lastName].filter(Boolean).join(" ");
     if (who) {
