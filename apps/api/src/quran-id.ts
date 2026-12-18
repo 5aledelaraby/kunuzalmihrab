@@ -32,7 +32,11 @@ const REVOKE = "https://oauth2.quran.foundation/oauth2/revoke";
 const JWKS = "https://oauth2.quran.foundation/.well-known/jwks.json";
 const ISSUERS = new Set(["https://oauth2.quran.foundation", "https://oauth2.quran.foundation/"]);
 const USER_API = "https://apis.quran.foundation/auth";
-const SCOPES = "openid offline_access profile bookmark reading_session goal streak activity_day sync";
+/** QuranReflect (posts, comments, users, rooms) is served by its own gateway path. */
+const QR_API = "https://apis.quran.foundation/quran-reflect";
+const SCOPES =
+  "openid offline_access profile bookmark reading_session goal streak activity_day sync" +
+  " note collection preference app_state post comment room tag user";
 
 const SESSION_COOKIE = "qid";
 const LOGIN_COOKIE = "qid_login";
@@ -58,6 +62,18 @@ const ALLOWED: [string, RegExp][] = [
   ["POST", /^\/v1\/goals$/],
   ["PUT", /^\/v1\/goals\/[A-Za-z0-9_-]{1,64}$/],
   ["DELETE", /^\/v1\/goals\/[A-Za-z0-9_-]{1,64}$/],
+  // Private notes on ayahs (and publishing one as a QuranReflect reflection).
+  ["GET", /^\/v1\/notes\/by-verse\/\d{1,3}:\d{1,3}$/],
+  ["GET", /^\/v1\/notes\/count-within-range$/],
+  ["POST", /^\/v1\/notes$/],
+  ["PATCH", /^\/v1\/notes\/[A-Za-z0-9_-]{1,64}$/],
+  ["DELETE", /^\/v1\/notes\/[A-Za-z0-9_-]{1,64}$/],
+  ["POST", /^\/v1\/notes\/[A-Za-z0-9_-]{1,64}\/publish$/],
+  // QuranReflect, under /qf-user/qr/…: likes, comments and following authors.
+  ["GET", /^\/qr\/v1\/posts\/\d{1,20}\/comments$/],
+  ["POST", /^\/qr\/v1\/comments$/],
+  ["POST", /^\/qr\/v1\/posts\/\d{1,20}\/toggle-like$/],
+  ["POST", /^\/qr\/v1\/users\/[0-9a-fA-F-]{36}\/toggle-follow$/],
 ];
 
 export const isQidRoute = (path: string): boolean =>
@@ -217,6 +233,8 @@ async function verifyIdToken(env: QidEnv, token: string, nonce: string): Promise
 interface Tokens {
   access: string;
   refresh: string | null;
+  /** The scopes Quran Foundation granted (missing for sessions made before 2026-12-18). */
+  scope?: string;
 }
 interface Session {
   id: string;
@@ -268,6 +286,7 @@ interface TokenAnswer {
   access_token?: string;
   refresh_token?: string;
   expires_in?: number;
+  scope?: string;
   id_token?: string;
   error?: string;
 }
@@ -305,7 +324,11 @@ async function accessToken(env: QidEnv, s: Session, force = false): Promise<stri
     }
     return null;
   }
-  s.tokens = { access: data.access_token, refresh: data.refresh_token ?? s.tokens.refresh };
+  s.tokens = {
+    access: data.access_token,
+    refresh: data.refresh_token ?? s.tokens.refresh,
+    scope: data.scope ?? s.tokens.scope,
+  };
   s.accessExpires = Date.now() + (data.expires_in ?? 3600) * 1000;
   await saveTokens(env, s);
   return s.tokens.access;
@@ -402,7 +425,11 @@ async function callback(request: Request, env: QidEnv): Promise<Response> {
       hex(await sha256(token)),
       claims.sub,
       name,
-      await seal(env, "tokens", { access: data.access_token, refresh: data.refresh_token ?? null }),
+      await seal(env, "tokens", {
+        access: data.access_token,
+        refresh: data.refresh_token ?? null,
+        scope: data.scope || env.QURAN_ID_SCOPES || SCOPES,
+      }),
       now + (data.expires_in ?? 3600) * 1000,
       now,
       now,
@@ -431,7 +458,18 @@ async function me(request: Request, env: QidEnv): Promise<Response> {
   if (!enabled(env)) return json({ enabled: false, signedIn: false });
   const s = await loadSession(env, request);
   if (!s) return json({ enabled: true, signedIn: false });
-  return json({ enabled: true, signedIn: true, name: s.name, user: hex(await sha256(s.sub)).slice(0, 16) });
+  // The granted scopes tell the page which features this sign-in allows (older sign-ins lack the
+  // ones added later and are asked to sign in again for them).
+  const scopes = (s.tokens.scope ?? "openid bookmark reading_session goal streak activity_day sync")
+    .split(/\s+/)
+    .filter((x) => /^[a-z_.]{1,40}$/.test(x));
+  return json({
+    enabled: true,
+    signedIn: true,
+    name: s.name,
+    user: hex(await sha256(s.sub)).slice(0, 16),
+    scopes,
+  });
 }
 
 async function userApi(request: Request, env: QidEnv): Promise<Response> {
@@ -456,7 +494,8 @@ async function userApi(request: Request, env: QidEnv): Promise<Response> {
     if (body !== undefined) headers["content-type"] = "application/json";
     const tz = request.headers.get("x-timezone");
     if (tz && /^[A-Za-z_]+(\/[A-Za-z0-9_+-]+){0,2}$/.test(tz)) headers["x-timezone"] = tz;
-    return fetch(`${USER_API}${path}${url.search}`, {
+    const target = path.startsWith("/qr/") ? `${QR_API}${path.slice(3)}` : `${USER_API}${path}`;
+    return fetch(`${target}${url.search}`, {
       method: request.method,
       headers,
       ...(body ? { body } : {}),

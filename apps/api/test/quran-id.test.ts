@@ -94,7 +94,10 @@ function fakeQf(
     }
     if (url.endsWith("/oauth2/revoke")) return new Response(null, { status: 200 });
     if (url.endsWith("/v1/users/profile")) return Response.json({ firstName: "Khaled", email: "x@y.z" });
-    if (url.startsWith("https://apis.quran.foundation/auth/")) {
+    if (
+      url.startsWith("https://apis.quran.foundation/auth/") ||
+      url.startsWith("https://apis.quran.foundation/quran-reflect/")
+    ) {
       const r = new Request(url, init);
       return opts.userApi ? opts.userApi(r) : Response.json({ success: true, data: [] });
     }
@@ -163,8 +166,13 @@ describe("Quran ID sign-in", () => {
     expect(row.tokens).not.toContain("access-"); // encrypted
     expect(JSON.stringify(row)).not.toContain("x@y.z"); // no email kept
     expect(auth.searchParams.get("client_id")).toBe("kunuz");
-    const me = await (await call(e, "/auth/quran/me", { headers: { cookie: `qid=${qid}` } })).json();
+    const me = (await (await call(e, "/auth/quran/me", { headers: { cookie: `qid=${qid}` } })).json()) as {
+      scopes: string[];
+    };
     expect(me).toMatchObject({ enabled: true, signedIn: true, name: "Khaled" });
+    expect(me.scopes).toEqual(expect.arrayContaining(["note", "post", "comment", "user"]));
+    const asked = (auth.searchParams.get("scope") ?? "").split(" ");
+    expect(asked).toEqual(expect.arrayContaining(["note", "collection", "preference", "app_state", "room"]));
   });
 
   it("rejects a callback whose state does not match", async () => {
@@ -251,6 +259,27 @@ describe("the signed-in user's API", () => {
     expect(h["x-auth-token"]).toBe("access-1");
     expect(h["x-client-id"]).toBe("kunuz");
     expect(h["x-timezone"]).toBe("Asia/Ho_Chi_Minh");
+  });
+
+  it("sends QuranReflect calls to the QuranReflect gateway, and only the allowed ones", async () => {
+    const e = env();
+    const { qid } = await signIn(e);
+    const calls = fakeQf();
+    const h = { cookie: `qid=${qid}`, "x-kunuz-qid": "1", "content-type": "application/json", origin: SITE };
+    const res = await call(e, "/qf-user/qr/v1/posts/39247/toggle-like", {
+      method: "POST",
+      headers: h,
+      body: "{}",
+    });
+    expect(res.status).toBe(200);
+    expect(calls.at(-1)!.url).toBe("https://apis.quran.foundation/quran-reflect/v1/posts/39247/toggle-like");
+    const note = await call(e, "/qf-user/v1/notes/by-verse/2:255", { headers: h });
+    expect(note.status).toBe(200);
+    expect(calls.at(-1)!.url).toBe("https://apis.quran.foundation/auth/v1/notes/by-verse/2:255");
+    expect((await call(e, "/qf-user/qr/v1/posts/1", { method: "DELETE", headers: h })).status).toBe(404);
+    expect((await call(e, "/qf-user/qr/v1/rooms/1/members/x", { method: "DELETE", headers: h })).status).toBe(
+      404,
+    );
   });
 
   it("refreshes an expired access token", async () => {

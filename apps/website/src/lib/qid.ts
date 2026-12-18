@@ -14,6 +14,8 @@ export interface Me {
   name?: string | null;
   /** A short, anonymous id of the account (to tell accounts apart on one device). */
   user?: string;
+  /** The Quran Foundation scopes this sign-in was granted. */
+  scopes?: string[];
 }
 export interface Hint {
   user: string;
@@ -55,7 +57,7 @@ export class SignedOut extends Error {}
 
 /** A call to the signed-in user's Quran Foundation data (path under /v1/…). */
 export async function api<T>(
-  method: "GET" | "POST" | "PUT" | "DELETE",
+  method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE",
   path: string,
   body?: unknown,
   opts: { keepalive?: boolean } = {},
@@ -82,6 +84,16 @@ export async function api<T>(
   const data = (await r.json().catch(() => ({}))) as T;
   const at = Number(r.headers.get("x-mutation-at"));
   return { status: r.status, data, mutationAt: Number.isFinite(at) && at > 0 ? at : null };
+}
+
+/** Whether this sign-in allows a scope (sign-ins made before a scope was added lack it). */
+export const can = (m: Me, scope: string): boolean => !!m.scopes?.includes(scope);
+
+/** Quran Foundation returns user text HTML-entity-encoded: decode it once, for textContent. */
+export function decodeEntities(s: string): string {
+  const t = document.createElement("textarea");
+  t.innerHTML = s;
+  return t.value;
 }
 
 /** Today in the visitor's own calendar, as Quran Foundation wants it (YYYY-MM-DD). */

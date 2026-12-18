@@ -9,6 +9,7 @@
  * plain text.
  */
 import { htmlToBlocks, qget, renderBlocks } from "../lib/qcom";
+import { hint } from "../lib/qid";
 
 type Kind = "qa" | "hadith" | "reflect" | "qiraat";
 const ar = () => document.documentElement.lang === "ar";
@@ -162,6 +163,10 @@ interface HadithItem {
   hadith: { lang: string; body: string; grades?: { graded_by?: string; grade?: string }[] }[];
 }
 interface Post {
+  id?: number;
+  authorId?: string;
+  likesCount?: number;
+  commentsCount?: number;
   body: string;
   verified?: boolean;
   languageId?: number;
@@ -404,6 +409,8 @@ async function fill(kind: Kind, key: string, box: HTMLElement): Promise<void> {
     }
     item.append(body);
     box.append(item);
+    // Signed-in visitors can like, comment and follow (scripts/qr-actions.ts).
+    if (hint()) void import("./qr-actions").then((m) => m.attach(item, p));
   }
 }
 
