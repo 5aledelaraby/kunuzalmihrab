@@ -41,26 +41,28 @@ export type SectionIcon =
   | "school";
 
 /**
- * img: the section's coloured picture in public/icons/c (Microsoft Fluent Emoji, 3D style, MIT
- * licence), used where sections are listed as tiles; the line icon stays for small places.
+ * img: the section's coloured picture, used where sections are listed as tiles; the line icon stays
+ * for small places. "k/…" = the site's own 3D pictures in public/icons/k (made for the site with
+ * Canva's image generator, owned by the site); other names = public/icons/c (Microsoft Fluent
+ * Emoji 3D, MIT licence).
  */
 export const SECTION_STYLE: Record<string, { icon: SectionIcon; c: string; img: string }> = {
-  "": { icon: "homeV", c: "#1f7a5a", img: "house" },
-  "/quran": { icon: "quran", c: "#1f7a5a", img: "open_book" },
-  "/quran/page": { icon: "mushaf", c: "#2b7d6e", img: "green_book" },
+  "": { icon: "homeV", c: "#1f7a5a", img: "k/home" },
+  "/quran": { icon: "quran", c: "#1f7a5a", img: "k/quran" },
+  "/quran/page": { icon: "mushaf", c: "#2b7d6e", img: "k/mushaf" },
   "/hifz": { icon: "brain", c: "#14808a", img: "brain" },
   "/reciters": { icon: "micVintage", c: "#2f6aa8", img: "studio_microphone" },
   "/radio": { icon: "radio", c: "#b07a1f", img: "radio" },
   "/khatma": { icon: "khatma", c: "#45559e", img: "spiral_calendar" },
-  "/prayer": { icon: "mosque", c: "#2f6aa8", img: "mosque" },
+  "/prayer": { icon: "mosque", c: "#2f6aa8", img: "k/prayer" },
   "/media": { icon: "film", c: "#9a3f6d", img: "clapper_board" },
   "/topics": { icon: "tags", c: "#2b7d6e", img: "label" },
   "/duas": { icon: "handHeart", c: "#b0476b", img: "palms_up_together" },
   "/tajweed": { icon: "school", c: "#b0476b", img: "graduation_cap" },
   "/games": { icon: "quiz", c: "#c07a1a", img: "bullseye" },
   "/bookmarks": { icon: "bookmark", c: "#8a6a3a", img: "bookmark" },
-  "/adhkar": { icon: "beads", c: "#7a4fb0", img: "prayer_beads" },
-  "/hadith": { icon: "scrollText", c: "#a8473f", img: "scroll" },
+  "/adhkar": { icon: "beads", c: "#7a4fb0", img: "k/adhkar" },
+  "/hadith": { icon: "scrollText", c: "#a8473f", img: "k/hadith" },
   "/explore": { icon: "globe", c: "#3d6b9e", img: "compass" },
   "/search": { icon: "search", c: "#55606e", img: "magnifier" },
   "/encyclopedia": { icon: "bookshelf", c: "#7b5a2e", img: "books" },
