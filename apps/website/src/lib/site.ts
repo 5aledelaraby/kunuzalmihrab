@@ -12,6 +12,12 @@ export const ENVIRONMENT = (process.env.MIHRAB_ENV ?? "development") as
 export const PUBLISH_PENDING = ENVIRONMENT === "production" && process.env.MIHRAB_PUBLISH_PENDING === "true";
 export const ALLOW_UNVERIFIED =
   (ENVIRONMENT !== "production" || PUBLISH_PENDING) && process.env.MIHRAB_ALLOW_UNVERIFIED !== "false";
+/**
+ * Cloudflare Web Analytics site token (public by design: it is written into every page).
+ * Owner approved 2026-12-19: page-speed measurement with no cookies; empty = off.
+ */
+export const WEB_ANALYTICS_TOKEN: string =
+  ENVIRONMENT === "production" ? (process.env.MIHRAB_WEB_ANALYTICS_TOKEN ?? "") : "";
 export const SITE_URL: string = import.meta.env.SITE ?? "http://localhost:4321";
 export const API_URL: string =
   process.env.PUBLIC_API_URL ?? import.meta.env.PUBLIC_API_URL ?? "http://localhost:8787";

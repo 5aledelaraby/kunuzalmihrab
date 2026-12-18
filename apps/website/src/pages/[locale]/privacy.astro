@@ -2,13 +2,17 @@
 import { t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
-import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
+import { SITE_URL, WEB_ANALYTICS_TOKEN, assertLocale, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
-// Owner decisions: 2026-12-10 (first line), 2026-12-18 (sign-in line, worded to cover every synced feature).
-const points = ar
+// Owner decisions: 2026-12-10 (first line), 2026-12-18 (sign-in line, worded to cover every synced feature),
+// 2026-12-19 (analytics line, shown only while Cloudflare Web Analytics is on).
+const analytics = ar
+  ? "نستخدم Cloudflare Web Analytics لقياس سرعة الصفحات، دون ملفات تعريف الارتباط (الكوكيز) ودون تتبّع شخصي."
+  : "We use Cloudflare Web Analytics to measure how fast pages load, without cookies and without personal tracking.";
+const basePoints = ar
   ? [
       "لا يحتاج الموقع إلى حساب، ولا توجد فيه إعلانات.",
       "تسجيل الدخول بحساب Quran ID اختياري: نحفظ اسمك الأول وبيانات الدخول فقط لمزامنة بياناتك مع حسابك على Quran.com، ويمكنك الخروج في أي وقت.",
@@ -17,6 +21,7 @@ const points = ar
       "The site needs no account and has no advertising.",
       "Signing in with Quran ID is optional: we keep only your first name and sign-in data to sync your data with your Quran.com account, and you can sign out at any time.",
     ];
+const points = WEB_ANALYTICS_TOKEN ? [...basePoints, analytics] : basePoints;
 const privacyTitle = t(locale, "nav.privacy");
 const privacyDescription = locale === "ar" ? `سياسة الخصوصية في كنوز المحراب: ${points[0]}` : `Privacy at Kunuz Al Mihrab: ${points[0]}`;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
