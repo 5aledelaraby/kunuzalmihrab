@@ -4,6 +4,26 @@
   Apache License 2.0, https://github.com/Templarian/MaterialDesign/blob/master/LICENSE
 - **Fluent Emoji** (Microsoft), 3D section pictures in `apps/website/public/icons/c` (resized to WebP): MIT
   License, https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE
+
+  > MIT License
+  >
+  > Copyright (c) Microsoft Corporation.
+  >
+  > Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+  > associated documentation files (the "Software"), to deal in the Software without restriction,
+  > including without limitation the rights to use, copy, modify, merge, publish, distribute,
+  > sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+  > furnished to do so, subject to the following conditions:
+  >
+  > The above copyright notice and this permission notice shall be included in all copies or
+  > substantial portions of the Software.
+  >
+  > THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+  > NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  > NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES
+  > OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+  > CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
 - **adhan** (prayer times, qibla), npm package: MIT License.
 - **Tajweed explanations** in `apps/website/src/lib/tajweed-lessons.ts`: passages from the Arabic
   Wikipedia articles named there, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/);
