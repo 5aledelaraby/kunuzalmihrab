@@ -15,7 +15,7 @@ import BottomNav from "../components/BottomNav.astro";
 import AudioPlayer from "../components/player/AudioPlayer";
 import SiteSettings from "../components/SiteSettings.astro";
 import { defaultRecitation } from "../lib/data";
-import { ENVIRONMENT, SITE_URL, WEB_ANALYTICS_TOKEN, localesFor, policy } from "../lib/site";
+import { ENVIRONMENT, SITE_URL, localesFor, policy } from "../lib/site";
 
 interface Props {
   locale: Locale;
@@ -115,16 +115,6 @@ import { sectionStyle } from "../lib/section-style";
       })();
     </script>
     <ClientRouter />
-    {
-      WEB_ANALYTICS_TOKEN && (
-        <script
-          is:inline
-          defer
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon={JSON.stringify({ token: WEB_ANALYTICS_TOKEN })}
-        />
-      )
-    }
     {
       ENVIRONMENT === "production" && (
         <script is:inline>

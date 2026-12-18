@@ -13,11 +13,10 @@ export const PUBLISH_PENDING = ENVIRONMENT === "production" && process.env.MIHRA
 export const ALLOW_UNVERIFIED =
   (ENVIRONMENT !== "production" || PUBLISH_PENDING) && process.env.MIHRAB_ALLOW_UNVERIFIED !== "false";
 /**
- * Cloudflare Web Analytics site token (public by design: it is written into every page).
- * Owner approved 2026-12-19: page-speed measurement with no cookies; empty = off.
+ * Cloudflare Web Analytics is on for this domain with automatic installation: Cloudflare adds its
+ * beacon to every page itself (no cookies). Owner approved 2026-12-19; the privacy page says so.
  */
-export const WEB_ANALYTICS_TOKEN: string =
-  ENVIRONMENT === "production" ? (process.env.MIHRAB_WEB_ANALYTICS_TOKEN ?? "") : "";
+export const WEB_ANALYTICS_ON: boolean = ENVIRONMENT === "production";
 export const SITE_URL: string = import.meta.env.SITE ?? "http://localhost:4321";
 export const API_URL: string =
   process.env.PUBLIC_API_URL ?? import.meta.env.PUBLIC_API_URL ?? "http://localhost:8787";

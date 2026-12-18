@@ -2,7 +2,7 @@
 import { t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
-import { SITE_URL, WEB_ANALYTICS_TOKEN, assertLocale, localePaths } from "../../lib/site";
+import { SITE_URL, WEB_ANALYTICS_ON, assertLocale, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -21,7 +21,7 @@ const basePoints = ar
       "The site needs no account and has no advertising.",
       "Signing in with Quran ID is optional: we keep only your first name and sign-in data to sync your data with your Quran.com account, and you can sign out at any time.",
     ];
-const points = WEB_ANALYTICS_TOKEN ? [...basePoints, analytics] : basePoints;
+const points = WEB_ANALYTICS_ON ? [...basePoints, analytics] : basePoints;
 const privacyTitle = t(locale, "nav.privacy");
 const privacyDescription = locale === "ar" ? `سياسة الخصوصية في كنوز المحراب: ${points[0]}` : `Privacy at Kunuz Al Mihrab: ${points[0]}`;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
