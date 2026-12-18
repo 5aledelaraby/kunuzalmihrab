@@ -11,7 +11,6 @@ import { distance, opcodes } from "./levenshtein";
 
 export const LONG = new Set(["ا", "ۥ", "ۦ"]);
 const HARAKAT = new Set(["َ", "ُ", "ِ"]);
-const NASAL = new Set(["ن", "م"]);
 const ONSET = 3;
 const TIME_SIX = 8.3;
 const TIME_FIVE = 7.0;
@@ -338,7 +337,8 @@ export function listen(
     const he = b[u.e]!;
     span = [hs, he];
     if (u.kind === "madd") {
-      let [n, rs, re] = run(heard, Math.max(0, hs - 1), Math.min(heard.length, he + 1), u.char);
+      const [counted, rs, re] = run(heard, Math.max(0, hs - 1), Math.min(heard.length, he + 1), u.char);
+      let n = counted;
       if (u.rule.startsWith("Leen") && n > 0) n += 1;
       const sym = n;
       let shown = n ? (n <= 3 ? 2 : n <= 5 ? 4 : 6) : 0;

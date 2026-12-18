@@ -32,6 +32,9 @@ function securityHeaders() {
         ].join("; ");
         // Only production may be indexed; every other build also says so in a header.
         const robots = process.env.MIHRAB_ENV === "production" ? "" : "\n  X-Robots-Tag: noindex, nofollow";
+        // Only the recitation checker runs WebAssembly (the on-device model); 'wasm-unsafe-eval' allows
+        // compiling WebAssembly there, not JavaScript eval, and no other page gets it.
+        const cspWasm = csp.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'");
         const headers = `/*
   Content-Security-Policy: ${csp}${robots}
   X-Content-Type-Options: nosniff
@@ -39,6 +42,10 @@ function securityHeaders() {
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(self), geolocation=(self), accelerometer=(self), gyroscope=(self), magnetometer=(self), payment=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/:locale/tajweed/check
+  ! Content-Security-Policy
+  Content-Security-Policy: ${cspWasm}
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

@@ -5,6 +5,7 @@
  * like the model's training clips, its log-mel goes in, and the CTC best path comes out: the Quran
  * phonetic script with a probability and a time per symbol.
  */
+import type * as OrtModule from "onnxruntime-web";
 import { logMel } from "./mel";
 
 const RATE = 16000;
@@ -66,8 +67,8 @@ function cutPoint(audio: Float32Array, from: number): number {
   return best;
 }
 
-type Ort = typeof import("onnxruntime-web");
-let session: Promise<{ ort: Ort; s: import("onnxruntime-web").InferenceSession }> | null = null;
+type Ort = typeof OrtModule;
+let session: Promise<{ ort: Ort; s: OrtModule.InferenceSession }> | null = null;
 
 /** Loads onnxruntime-web and the model (once). onProgress: share of the model downloaded, 0–1. */
 export function load(onProgress?: (p: number) => void) {
