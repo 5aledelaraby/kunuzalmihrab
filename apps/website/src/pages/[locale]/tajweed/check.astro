@@ -1,0 +1,98 @@
+---
+/**
+ * «Correct your recitation» (owner request 2026-12-18): recite an ayah and get per-word tajweed
+ * remarks, worked out in the browser (scripts/tajweed-check.ts: HisnLabs Tajweed v2 model and its
+ * rule engine, Apache-2.0). The owner approved the line saying the remarks are automatic and can
+ * be wrong.
+ */
+import { type Locale } from "@mihrab/i18n";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Base from "../../../layouts/Base.astro";
+import { surahs } from "../../../lib/data";
+
+export function getStaticPaths() {
+  return (["ar", "en"] as const).map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props as { locale: Locale };
+const ar = locale === "ar";
+const L = (a: string, e: string) => (ar ? a : e);
+const section = L("تعليم القرآن بالتجويد", "Learn the Quran with tajweed");
+const title = L("صحّح تلاوتك", "Correct your recitation");
+const description = L(
+  "اقرأ آية بصوتك، ويظهر لك على كل كلمة ما يحتاج تصحيحًا في التجويد: المدود والغنة والإخفاء والإقلاب والإدغام والقلقلة والأخطاء الجلية.",
+  "Recite an ayah aloud and see, word by word, what needs correcting in your tajweed: madd, ghunnah, ikhfa, iqlab, idgham, qalqalah and clear mistakes.",
+);
+const T = {
+  surah: L("السورة", "Surah"),
+  ayah: L("الآية", "Ayah"),
+  listen: L("استمع للآية", "Listen to the ayah"),
+  record: L("ابدأ التلاوة", "Start reciting"),
+  stop: L("انتهيت", "Done"),
+  recording: L("جارٍ الاستماع… اقرأ الآية ثم اضغط «انتهيت»", "Listening… recite the ayah, then tap «Done»"),
+  loading: L("جارٍ تجهيز المصحّح (مرة واحدة، نحو ٢٣ ميجابايت)…", "Getting the checker ready (once, about 23 MB)…"),
+  analysing: L("جارٍ تحليل التلاوة…", "Listening to your recitation…"),
+  noMic: L("لم نتمكن من فتح الميكروفون. اسمح للموقع باستخدامه ثم حاول مرة أخرى.", "The microphone could not be opened. Allow it for this site and try again."),
+  failed: L("تعذّر التحليل الآن. حاول مرة أخرى.", "The recitation could not be checked now. Please try again."),
+  short: L("التسجيل قصير جدًا. اقرأ الآية كاملة ثم اضغط «انتهيت».", "The recording is too short. Recite the whole ayah, then tap «Done»."),
+  allGood: L("ما شاء الله! لم تظهر ملاحظات على تلاوتك لهذه الآية.", "Well done! No remarks on your recitation of this ayah."),
+  score: L("كلمات بلا ملاحظات: {ok} من {all}", "Words without remarks: {ok} of {all}"),
+  again: L("أعد المحاولة", "Try again"),
+  next: L("الآية التالية", "Next ayah"),
+  stopHere: L("وقفت هنا", "You stopped here"),
+  khafi: L("لحن خفي", "fine point"),
+  jali: L("لحن جلي", "clear mistake"),
+  lang: locale,
+};
+const surahList = surahs.map((s) => ({ n: s.number, name: ar ? s.nameArabic : s.nameSimple, ayahs: s.versesCount }));
+---
+
+<Base locale={locale} title={`${title} — ${section}`} description={description} path="/tajweed/check">
+  <div class="reading tl tc" data-tc data-t={JSON.stringify(T)} data-surahs={JSON.stringify(surahList)}>
+    <Breadcrumbs locale={locale} items={[{ name: section, href: `/${locale}/tajweed` }, { name: title, href: `/${locale}/tajweed/check` }]} />
+    <h1>{title}</h1>
+    <p class="lead">{description}</p>
+
+    <div class="card tc-pick">
+      <label>
+        <span class="muted small">{T.surah}</span>
+        <select class="input" data-surah>
+          {surahList.map((s) => <option value={s.n}>{`${s.n}. ${s.name}`}</option>)}
+        </select>
+      </label>
+      <label>
+        <span class="muted small">{T.ayah}</span>
+        <input class="input" type="number" min="1" value="1" inputmode="numeric" data-ayah />
+      </label>
+      <button type="button" class="btn" data-listen>▶ {T.listen}</button>
+    </div>
+
+    <p class="tc-text" lang="ar" dir="rtl" data-text>…</p>
+
+    <div class="tc-actions">
+      <button type="button" class="tc-mic" data-record aria-live="polite">
+        <span class="tc-mic-dot" aria-hidden="true"></span>
+        <span data-record-label>{T.record}</span>
+      </button>
+    </div>
+    <p class="muted tc-status" data-status role="status" aria-live="polite"></p>
+
+    <section class="card tc-result" data-result hidden>
+      <p class="tc-score" data-score></p>
+      <ol class="tc-words plain" lang="ar" dir="rtl" data-words></ol>
+      <div class="tc-after">
+        <button type="button" class="btn" data-again>{T.again}</button>
+        <button type="button" class="btn btn-primary" data-next>{T.next}</button>
+      </div>
+    </section>
+
+    <p class="muted small tc-note">{L("ملاحظات آلية للمساعدة على المراجعة، وقد تخطئ، ولا تغني عن الشيخ المتقن.", "Automatic remarks to help you review: they can be wrong, and they do not replace a qualified teacher.")}</p>
+    <p class="muted small">
+      {L("نموذج الاستماع ومحرّك الأحكام: ", "Listening model and rule engine: ")}<a href="https://huggingface.co/HisnLabs/tajweed-v2" rel="noopener" target="_blank">HisnLabs Tajweed v2</a> (Apache-2.0)،
+      {L(" والرسم الصوتي: ", " phonetic script: ")}<a href="https://github.com/obadx/quran-transcript" rel="noopener" target="_blank">quran-transcript</a> (MIT).
+    </p>
+  </div>
+</Base>
+
+<script>
+  import "../../../scripts/tajweed-check";
+</script>

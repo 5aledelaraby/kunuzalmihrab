@@ -26,6 +26,7 @@
     "@mihrab/seo": "workspace:*",
     "adhan": "4.4.6",
     "astro": "latest",
+    "onnxruntime-web": "^1.31.1",
     "react": "latest",
     "react-dom": "latest"
   },
