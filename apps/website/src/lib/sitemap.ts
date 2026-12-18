@@ -24,6 +24,7 @@ export const SITEMAPS = {
       "/encyclopedia",
       "/sources",
       "/privacy",
+      "/terms",
       "/contact",
       "/hadith",
       "/adhkar",
