@@ -9,8 +9,14 @@ const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
 // Owner decision 2026-12-10: only this line on the privacy page.
 const points = ar
-  ? ["لا يحتاج الموقع إلى حساب، ولا توجد فيه إعلانات."]
-  : ["The site needs no account and has no advertising."];
+  ? [
+      "لا يحتاج الموقع إلى حساب، ولا توجد فيه إعلانات.",
+      "تسجيل الدخول بحساب Quran ID اختياري: نحفظ اسمك الأول وبيانات الدخول فقط لمزامنة علاماتك وقراءتك وختمتك مع Quran.com، ويمكنك الخروج في أي وقت.",
+    ]
+  : [
+      "The site needs no account and has no advertising.",
+      "Signing in with Quran ID is optional: we keep only your first name and sign-in data to sync your bookmarks, reading and khatma with Quran.com, and you can sign out at any time.",
+    ];
 const privacyTitle = t(locale, "nav.privacy");
 const privacyDescription = locale === "ar" ? `سياسة الخصوصية في كنوز المحراب: ${points[0]}` : `Privacy at Kunuz Al Mihrab: ${points[0]}`;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;

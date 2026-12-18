@@ -65,7 +65,7 @@
     // The daily ayah is posted here (the channel's @name) once the bot is an admin of it; empty = off.
     "TELEGRAM_CHANNEL": "",
     // Sign-in with Quran ID: "on" once Quran Foundation has approved the User API scopes.
-    "QURAN_ID": "",
+    "QURAN_ID": "on",
   },
   "d1_databases": [
     {
