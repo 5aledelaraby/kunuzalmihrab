@@ -40,28 +40,32 @@ export type SectionIcon =
   | "message"
   | "school";
 
-export const SECTION_STYLE: Record<string, { icon: SectionIcon; c: string }> = {
-  "": { icon: "homeV", c: "#1f7a5a" },
-  "/quran": { icon: "quran", c: "#1f7a5a" },
-  "/quran/page": { icon: "mushaf", c: "#2b7d6e" },
-  "/hifz": { icon: "brain", c: "#14808a" },
-  "/reciters": { icon: "micVintage", c: "#2f6aa8" },
-  "/radio": { icon: "radio", c: "#b07a1f" },
-  "/khatma": { icon: "khatma", c: "#45559e" },
-  "/prayer": { icon: "mosque", c: "#2f6aa8" },
-  "/media": { icon: "film", c: "#9a3f6d" },
-  "/topics": { icon: "tags", c: "#2b7d6e" },
-  "/duas": { icon: "handHeart", c: "#b0476b" },
-  "/tajweed": { icon: "school", c: "#b0476b" },
-  "/games": { icon: "quiz", c: "#c07a1a" },
-  "/bookmarks": { icon: "bookmark", c: "#8a6a3a" },
-  "/adhkar": { icon: "beads", c: "#7a4fb0" },
-  "/hadith": { icon: "scrollText", c: "#a8473f" },
-  "/explore": { icon: "globe", c: "#3d6b9e" },
-  "/search": { icon: "search", c: "#55606e" },
-  "/encyclopedia": { icon: "bookshelf", c: "#7b5a2e" },
-  "/library": { icon: "libraryBooks", c: "#5b6abf" },
-  "/contact": { icon: "message", c: "#c2557a" },
+/**
+ * img: the section's coloured picture in public/icons/c (Microsoft Fluent Emoji, flat style, MIT
+ * licence), used where sections are listed as tiles; the line icon stays for small places.
+ */
+export const SECTION_STYLE: Record<string, { icon: SectionIcon; c: string; img: string }> = {
+  "": { icon: "homeV", c: "#1f7a5a", img: "house" },
+  "/quran": { icon: "quran", c: "#1f7a5a", img: "open_book" },
+  "/quran/page": { icon: "mushaf", c: "#2b7d6e", img: "green_book" },
+  "/hifz": { icon: "brain", c: "#14808a", img: "brain" },
+  "/reciters": { icon: "micVintage", c: "#2f6aa8", img: "studio_microphone" },
+  "/radio": { icon: "radio", c: "#b07a1f", img: "radio" },
+  "/khatma": { icon: "khatma", c: "#45559e", img: "spiral_calendar" },
+  "/prayer": { icon: "mosque", c: "#2f6aa8", img: "mosque" },
+  "/media": { icon: "film", c: "#9a3f6d", img: "clapper_board" },
+  "/topics": { icon: "tags", c: "#2b7d6e", img: "label" },
+  "/duas": { icon: "handHeart", c: "#b0476b", img: "palms_up_together" },
+  "/tajweed": { icon: "school", c: "#b0476b", img: "graduation_cap" },
+  "/games": { icon: "quiz", c: "#c07a1a", img: "bullseye" },
+  "/bookmarks": { icon: "bookmark", c: "#8a6a3a", img: "bookmark" },
+  "/adhkar": { icon: "beads", c: "#7a4fb0", img: "prayer_beads" },
+  "/hadith": { icon: "scrollText", c: "#a8473f", img: "scroll" },
+  "/explore": { icon: "globe", c: "#3d6b9e", img: "compass" },
+  "/search": { icon: "search", c: "#55606e", img: "magnifier" },
+  "/encyclopedia": { icon: "bookshelf", c: "#7b5a2e", img: "books" },
+  "/library": { icon: "libraryBooks", c: "#5b6abf", img: "card_index_dividers" },
+  "/contact": { icon: "message", c: "#c2557a", img: "envelope" },
 };
 
 /** Colours for lists without their own section (taken in turn). */

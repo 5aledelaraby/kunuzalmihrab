@@ -3,6 +3,7 @@ import { t, type Locale } from "@mihrab/i18n";
 import { OWNER } from "../lib/owner";
 import { articleWords } from "../lib/articles-i18n";
 import { ARTICLE_LOCALES, PUBLIC_SITE } from "../lib/site";
+import { SITE_GROUPS } from "../lib/site-groups";
 
 interface Props {
   locale: Locale;
@@ -14,6 +15,22 @@ const guidesWord = articleWords(guidesLocale);
 
 <footer class="site-footer">
   <div class="container">
+    <nav class="foot-groups" aria-label={t(locale, "nav.menu")}>
+      {
+        SITE_GROUPS.map((g) => (
+          <div>
+            <p class="foot-title">{t(locale, g.title)}</p>
+            <ul>
+              {g.items.map((i) => (
+                <li>
+                  <a href={`/${locale}${i.href}`}>{t(locale, i.label)}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
     <p class="owner">{t(locale, "footer.owner")}</p>
     <p class="rights">{t(locale, "footer.rights")}</p>
     <p class="contact-line">
@@ -52,6 +69,32 @@ const guidesWord = articleWords(guidesLocale);
     padding-block: var(--space-6);
     text-align: center;
     font-size: var(--text-sm);
+  }
+  .foot-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: var(--space-4);
+    margin-block-end: var(--space-5);
+    text-align: start;
+  }
+  .foot-title {
+    margin: 0 0 var(--space-2);
+    font-weight: 700;
+  }
+  .foot-groups ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-1);
+  }
+  .foot-groups a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+  .foot-groups a:hover {
+    color: var(--color-link);
+    text-decoration: underline;
   }
   .owner {
     margin-block: var(--space-2) 0;

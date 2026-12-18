@@ -52,7 +52,14 @@ const jsonLd = [
 ];
 ---
 
-<Base locale={locale} title={`${title} — ${section}`} description={description} path={`/tajweed/${lesson.slug}`} jsonLd={jsonLd}>
+<Base
+  locale={locale}
+  title={`${title} — ${section}`}
+  description={description}
+  path={`/tajweed/${lesson.slug}`}
+  jsonLd={jsonLd}
+  keywords={ar ? [lesson.ar, `شرح ${lesson.ar}`, `${lesson.ar} بالأمثلة`, "أحكام التجويد", "تعليم التجويد"] : [lesson.en, "tajweed rules", "learn tajweed"]}
+>
   <article class="reading tl" data-surah-names={JSON.stringify(surahNames)}>
     <Breadcrumbs locale={locale} items={[{ name: section, href: `/${locale}/tajweed` }, { name: title, href: `/${locale}/tajweed/${lesson.slug}` }]} />
     <p class="tl-kicker">{L(`الدرس ${(i + 1).toLocaleString("ar-EG")} من ${LESSONS.length.toLocaleString("ar-EG")}`, `Lesson ${i + 1} of ${LESSONS.length}`)}</p>

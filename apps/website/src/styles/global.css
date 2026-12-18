@@ -2655,17 +2655,16 @@ main h1.page-title::after {
 .tl-ic {
   display: grid;
   place-items: center;
-  inline-size: 2.6rem;
-  block-size: 2.6rem;
-  border-radius: 0.85rem;
-  color: #fff;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--c, #1f7a5a) 70%, #fff), var(--c, #1f7a5a));
+  inline-size: 2.8rem;
+  block-size: 2.8rem;
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, var(--c, #1f7a5a) 13%, var(--color-bg));
+  border: 1px solid color-mix(in srgb, var(--c, #1f7a5a) 22%, transparent);
   margin-block-end: var(--space-1);
 }
-.tl-ic svg {
-  inline-size: 1.5rem;
-  block-size: 1.5rem;
-  fill: currentColor;
+.tl-ic .cicon {
+  inline-size: 1.8rem;
+  block-size: 1.8rem;
 }
 .tl-p {
   line-height: 2;
@@ -2872,8 +2871,7 @@ main h1.page-title::after {
   gap: 0.35rem;
   text-decoration: none;
 }
-.hz-learn svg {
-  inline-size: 1.1rem;
-  block-size: 1.1rem;
-  fill: currentColor;
+.hz-learn .cicon {
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
 }

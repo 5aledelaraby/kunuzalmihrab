@@ -74,6 +74,7 @@ export const GET: APIRoute = () => {
     `- [فهرس السور — Surah index](${site}/ar/quran/fahras) · [آيات السجدة — Sajdah ayahs](${site}/ar/quran/sajdah)`,
     `- [الأحاديث — Hadith](${site}/ar/hadith) · [الأذكار — Adhkar](${site}/ar/adhkar) · [الأدعية — Duas](${site}/ar/duas) · [الموسوعة — Encyclopedia](${site}/ar/encyclopedia)`,
     `- [صانع فيديو الآيات — Ayah video maker](${site}/ar/media) · [اختبر حفظك — Test your memorization](${site}/ar/games)`,
+    `- [تعليم القرآن بالتجويد — Learn tajweed](${site}/ar/tajweed) · [صحيح البخاري](${site}/ar/hadith/bukhari) · [صحيح مسلم](${site}/ar/hadith/muslim) · [الأربعون النووية](${site}/ar/hadith/nawawi) · [مواقيت الصلاة — Prayer times](${site}/ar/prayer)`,
     "",
     "## Sources",
     "",

@@ -1,7 +1,9 @@
 ---
 import { LOCALES, LOCALE_INFO, t, type Locale } from "@mihrab/i18n";
 import { localesFor } from "../lib/site";
+import ColorIcon from "./ColorIcon.astro";
 import Icon from "./Icon.astro";
+import { SITE_GROUPS } from "../lib/site-groups";
 import { sectionStyle } from "../lib/section-style";
 import Wordmark from "./Wordmark.astro";
 
@@ -24,18 +26,15 @@ const links = [
   { href: `/${locale}/media`, label: t(locale, "nav.media") },
   { href: `/${locale}/search`, label: t(locale, "nav.search") },
 ];
-const moreLinks = [
-  { href: `/${locale}/tajweed`, label: t(locale, "nav.tajweed") },
-  { href: `/${locale}/games`, label: t(locale, "nav.game") },
-  { href: `/${locale}/explore`, label: t(locale, "nav.explore") },
-  { href: `/${locale}/prayer`, label: t(locale, "nav.prayer") },
-  { href: `/${locale}/hadith`, label: t(locale, "nav.hadith") },
-  { href: `/${locale}/adhkar`, label: t(locale, "nav.adhkar") },
-  { href: `/${locale}/duas`, label: t(locale, "nav.duas") },
-  { href: `/${locale}/bookmarks`, label: t(locale, "nav.bookmarks") },
-  { href: `/${locale}/library`, label: t(locale, "nav.library") },
-  { href: `/${locale}/encyclopedia`, label: t(locale, "nav.encyclopedia") },
-];
+// The rest of the site in the home page's four groups (lib/site-groups.ts), without the main links.
+const mainHrefs = new Set(links.map((l) => l.href));
+const moreGroups = SITE_GROUPS.map((g) => ({
+  title: t(locale, g.title),
+  items: g.items
+    .map((i) => ({ href: `/${locale}${i.href}`, label: t(locale, i.label) }))
+    .filter((i) => !mainHrefs.has(i.href)),
+})).filter((g) => g.items.length);
+const moreLinks = moreGroups.flatMap((g) => g.items);
 const isHere = (href: string) => current === href || current.startsWith(`${href}/`);
 ---
 
@@ -100,12 +99,18 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
       </summary>
       <ul class="qc-pop nav-more-list">
         {
-          moreLinks.map((l) => (
-            <li>
-              <a href={l.href} aria-current={isHere(l.href) ? "page" : undefined} style={`--c:${sectionStyle(l.href).c}`}>
-                {l.label}
-              </a>
-            </li>
+          moreGroups.map((g) => (
+            <>
+              <li class="nav-more-head" aria-hidden="true">{g.title}</li>
+              {g.items.map((l) => (
+                <li>
+                  <a href={l.href} aria-current={isHere(l.href) ? "page" : undefined} style={`--c:${sectionStyle(l.href).c}`}>
+                    <ColorIcon href={l.href.replace(/^\/[a-z]{2}/, "")} size={20} />
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </>
           ))
         }
       </ul>
@@ -275,6 +280,22 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
     border-radius: var(--radius-lg);
     background: var(--color-bg);
     box-shadow: 0 16px 40px rgb(30 20 10 / 0.15);
+  }
+  .main-nav .nav-more-list {
+    max-block-size: calc(100dvh - 9rem);
+    overflow-y: auto;
+  }
+  .nav-more-head {
+    padding: var(--space-2) var(--space-2) 0;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-text-muted);
+  }
+  .nav-more-list :global(.cicon) {
+    margin-inline-end: 0.45rem;
+    inline-size: 1.2rem;
+    block-size: 1.2rem;
+    flex: none;
   }
   .main-nav .nav-more-list a {
     display: flex;

@@ -2,6 +2,7 @@
 import { t } from "@mihrab/i18n";
 import { taxonomy } from "@mihrab/content/taxonomy";
 import { organizationJsonLd, websiteJsonLd } from "@mihrab/seo";
+import ColorIcon from "../../components/ColorIcon.astro";
 import Icon from "../../components/Icon.astro";
 import { PALETTE, sectionStyle } from "../../lib/section-style";
 import SurahCard from "../../components/SurahCard.astro";
@@ -11,31 +12,12 @@ import Base from "../../layouts/Base.astro";
 import { defaultRecitation, surahs } from "../../lib/data";
 import { PUBLIC_SITE, SITE_URL, assertLocale, localePaths, policy, visibleSections } from "../../lib/site";
 import { surahName } from "../../lib/names";
+import { SITE_GROUPS } from "../../lib/site-groups";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
-type Key = Parameters<typeof t>[1];
-// Each section has its own soft colour (owner request 2026-12-11: a little colour on the homepage).
-const tiles: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key; c: string }[] = [
-  { href: "/quran", icon: "quran", label: "nav.quran", c: "#1f7a5a" },
-  { href: "/quran/page/1", icon: "mushaf", label: "mushaf.mushaf", c: "#9a6b1f" },
-  { href: "/hifz", icon: "brain", label: "nav.hifz", c: "#14808a" },
-  { href: "/tajweed", icon: "school", label: "nav.tajweed", c: "#b0476b" },
-  { href: "/reciters", icon: "micVintage", label: "nav.reciters", c: "#2f6aa8" },
-  { href: "/prayer", icon: "mosque", label: "nav.prayer", c: "#3a7bbf" },
-  { href: "/radio", icon: "radio", label: "nav.radio", c: "#8a6a1f" },
-  { href: "/khatma", icon: "khatma", label: "nav.khatma", c: "#45559e" },
-  { href: "/media", icon: "film", label: "nav.media", c: "#9a3f6d" },
-  { href: "/topics", icon: "tags", label: "nav.topics", c: "#2b7d6e" },
-  { href: "/duas", icon: "handHeart", label: "nav.duas", c: "#b0476b" },
-  { href: "/games", icon: "quiz", label: "nav.game", c: "#c07a1a" },
-  { href: "/bookmarks", icon: "bookmark", label: "nav.bookmarks", c: "#6b5730" },
-  { href: "/adhkar", icon: "beads", label: "nav.adhkar", c: "#7a4fb0" },
-  { href: "/hadith", icon: "scrollText", label: "nav.hadith", c: "#a8473f" },
-  { href: "/explore", icon: "globe", label: "nav.explore", c: "#3d6b9e" },
-  { href: "/search", icon: "search", label: "nav.search", c: "#55606e" },
-  { href: "/encyclopedia", icon: "bookshelf", label: "nav.encyclopedia", c: "#7b5a2e" },
-];
+// Sections in four groups, each with its own colour and coloured picture (owner requests
+// 2026-12-11 and 2026-12-18).
 const names = surahs.map((s) => surahName(s, locale));
 ---
 
@@ -97,20 +79,25 @@ const names = surahs.map((s) => surahName(s, locale));
   <div class="container">
     <nav aria-label={locale === "ar" ? "أقسام الموقع" : "Sections"}>
     <h2 class="section-title sections-title">{locale === "ar" ? "أقسام الموقع" : "Sections"}</h2>
-    <ul class="tiles plain">
-      {
-        tiles.map((tile) => (
-          <li>
-            <a class="tile" href={`/${locale}${tile.href}`} style={`--c:${tile.c}`}>
-              <span class="tile-icon">
-                <Icon name={tile.icon} />
-              </span>
-              <span>{t(locale, tile.label)}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      SITE_GROUPS.map((g) => (
+        <section class="tile-group" aria-label={t(locale, g.title)}>
+          <h3 class="tile-group-title">{t(locale, g.title)}</h3>
+          <ul class="tiles plain">
+            {g.items.map((it) => (
+              <li>
+                <a class="tile" href={`/${locale}${it.href}`} style={`--c:${sectionStyle(it.href).c}`}>
+                  <span class="tile-icon cl">
+                    <ColorIcon href={it.href} size={34} />
+                  </span>
+                  <span>{t(locale, it.label)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
     </nav>
     {
       policy.quranText && (
@@ -217,7 +204,7 @@ const names = surahs.map((s) => surahName(s, locale));
             {p.href ? (
               <a class="card pillar" href={`/${locale}${p.href}`}>
                 <span class="pillar-name">
-                  <span class="pillar-ic"><Icon name={sectionStyle(p.href).icon} /></span>
+                  <span class="pillar-ic cl"><ColorIcon href={p.href} size={22} /></span>
                   {locale === "ar" ? p.ar : p.en}
                 </span>
                 {!PUBLIC_SITE && <span class="badge" data-status={p.status}>{t(locale, `status.${p.status}`)}</span>}
@@ -795,5 +782,37 @@ const names = surahs.map((s) => surahName(s, locale));
   }
   div.pillar {
     color: var(--color-text-muted);
+  }
+  /* Coloured pictures (2026-12-18): on a soft tint of the section's colour. */
+  .tile .tile-icon.cl,
+  .pillar-ic.cl {
+    background: color-mix(in srgb, var(--c, var(--color-primary)) 13%, var(--color-bg));
+    border: 1px solid color-mix(in srgb, var(--c, var(--color-primary)) 22%, transparent);
+    box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--c, var(--color-primary)) 55%, transparent);
+  }
+  .tile-icon.cl :global(.cicon) {
+    inline-size: 2.15rem;
+    block-size: 2.15rem;
+  }
+  .pillar-ic.cl :global(.cicon) {
+    inline-size: 1.3rem;
+    block-size: 1.3rem;
+  }
+  .tile-group + .tile-group {
+    margin-block-start: var(--space-3);
+  }
+  .tile-group-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 var(--space-2);
+    font-size: var(--text-md);
+    color: var(--color-text-muted);
+  }
+  .tile-group-title::after {
+    content: "";
+    flex: 1;
+    block-size: 1px;
+    background: color-mix(in srgb, var(--color-text) 10%, transparent);
   }
 </style>

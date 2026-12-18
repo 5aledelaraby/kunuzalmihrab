@@ -4,7 +4,9 @@
  * main sections and a "More" sheet for the rest. Hidden on wider screens, where the header menu shows.
  */
 import { t, type Locale } from "@mihrab/i18n";
+import ColorIcon from "./ColorIcon.astro";
 import Icon from "./Icon.astro";
+import { SITE_GROUPS } from "../lib/site-groups";
 import { sectionStyle } from "../lib/section-style";
 
 interface Props {
@@ -20,26 +22,14 @@ const tabs: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key
   { href: `/${locale}/quran`, icon: "headphones", label: "nav.listen", also: [`/${locale}/reciters`] },
   { href: `/${locale}/hifz`, icon: "brain", label: "nav.hifzShort" },
 ];
-const more: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key }[] = [
-  { href: `/${locale}/reciters`, icon: "micVintage", label: "nav.reciters" },
-  { href: `/${locale}/quran/page/1`, icon: "mushaf", label: "mushaf.mushaf" },
-  { href: `/${locale}/prayer`, icon: "mosque", label: "nav.prayer" },
-  { href: `/${locale}/explore`, icon: "globe", label: "nav.explore" },
-  { href: `/${locale}/topics`, icon: "tags", label: "nav.topics" },
-  { href: `/${locale}/khatma`, icon: "khatma", label: "nav.khatma" },
-  { href: `/${locale}/media`, icon: "film", label: "nav.media" },
-  { href: `/${locale}/radio`, icon: "radio", label: "nav.radio" },
-  { href: `/${locale}/bookmarks`, icon: "bookmark", label: "nav.bookmarks" },
-  { href: `/${locale}/duas`, icon: "handHeart", label: "nav.duas" },
-  { href: `/${locale}/tajweed`, icon: "school", label: "nav.tajweed" },
-  { href: `/${locale}/games`, icon: "quiz", label: "nav.game" },
-  { href: `/${locale}/adhkar`, icon: "beads", label: "nav.adhkar" },
-  { href: `/${locale}/hadith`, icon: "scrollText", label: "nav.hadith" },
-  { href: `/${locale}/search`, icon: "search", label: "nav.search" },
-  { href: `/${locale}/library`, icon: "libraryBooks", label: "nav.library" },
-  { href: `/${locale}/encyclopedia`, icon: "bookshelf", label: "nav.encyclopedia" },
-  { href: `/${locale}/contact`, icon: "message", label: "nav.contact" },
-];
+// The rest of the site in the same four groups as the home page (lib/site-groups.ts), without the
+// sections already in the bar, and «contact us» last.
+const inBar = new Set(["/quran", "/hifz"]);
+const groups = SITE_GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => !inBar.has(i.href)) }));
+const more = [...groups.flatMap((g) => g.items), { href: "/contact", label: "nav.contact" as Key }].map((m) => ({
+  ...m,
+  href: `/${locale}${m.href}`,
+}));
 const active = (href: string, exact?: boolean) => (exact ? current === href : current === href || current.startsWith(`${href}/`));
 const tabActive = (tab: (typeof tabs)[number]) => active(tab.href, tab.exact) || (tab.also ?? []).some((h) => active(h));
 const moreActive = !tabs.some(tabActive) && more.some((m) => active(m.href));
@@ -60,19 +50,34 @@ const moreActive = !tabs.some(tabActive) && more.some((m) => active(m.href));
       <span>{t(locale, "nav.more")}</span>
     </summary>
     <div class="qc-pop card more-sheet">
-      <ul>
-        {
-          more.map((m) => (
-            <li>
-              <a href={m.href} aria-current={active(m.href) ? "page" : undefined} style={`--c:${sectionStyle(m.href).c}`}>
-                <span class="more-ic">
-                  <Icon name={sectionStyle(m.href).icon} />
-                </span>
-                {t(locale, m.label)}
-              </a>
-            </li>
-          ))
-        }
+      {
+        groups.map((g) => (
+          <>
+            <p class="more-group">{t(locale, g.title)}</p>
+            <ul>
+              {g.items.map((m) => (
+                <li>
+                  <a href={`/${locale}${m.href}`} aria-current={active(`/${locale}${m.href}`) ? "page" : undefined} style={`--c:${sectionStyle(m.href).c}`}>
+                    <span class="more-ic">
+                      <ColorIcon href={m.href} size={24} />
+                    </span>
+                    {t(locale, m.label)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        ))
+      }
+      <ul class="more-last">
+        <li>
+          <a href={`/${locale}/contact`} aria-current={active(`/${locale}/contact`) ? "page" : undefined} style={`--c:${sectionStyle("/contact").c}`}>
+            <span class="more-ic">
+              <ColorIcon href="/contact" size={24} />
+            </span>
+            {t(locale, "nav.contact")}
+          </a>
+        </li>
       </ul>
     </div>
   </details>
@@ -147,6 +152,11 @@ const moreActive = !tabs.some(tabActive) && more.some((m) => active(m.href));
   .tab-more {
     display: contents;
   }
+  .more-sheet {
+    max-block-size: min(78dvh, 44rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
   .more-sheet ul {
     list-style: none;
     margin: 0;
@@ -171,27 +181,28 @@ const moreActive = !tabs.some(tabActive) && more.some((m) => active(m.href));
   .more-sheet a[aria-current="page"] {
     background: color-mix(in srgb, var(--color-primary) 16%, transparent);
   }
-  /* A small tile in the section's own colour. */
+  /* The section's coloured picture on a soft tint of its colour (2026-12-18). */
   .more-ic {
     display: grid;
     place-items: center;
     flex: none;
-    inline-size: 2.1rem;
-    block-size: 2.1rem;
+    inline-size: 2.2rem;
+    block-size: 2.2rem;
     border-radius: 30%;
-    background: linear-gradient(
-      150deg,
-      color-mix(in srgb, var(--c, var(--color-primary)) 62%, #fff) 0%,
-      var(--c, var(--color-primary)) 55%,
-      color-mix(in srgb, var(--c, var(--color-primary)) 78%, #000) 100%
-    );
-    color: #fff;
-    box-shadow:
-      0 6px 14px -6px color-mix(in srgb, var(--c, var(--color-primary)) 70%, transparent),
-      inset 0 1px 0 rgb(255 255 255 / 0.35);
+    background: color-mix(in srgb, var(--c, var(--color-primary)) 14%, var(--color-bg));
+    border: 1px solid color-mix(in srgb, var(--c, var(--color-primary)) 22%, transparent);
   }
-  .more-ic :global(svg) {
-    inline-size: 1.15rem;
-    block-size: 1.15rem;
+  .more-ic :global(.cicon) {
+    inline-size: 1.45rem;
+    block-size: 1.45rem;
+  }
+  .more-group {
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-text-muted);
+  }
+  .more-group:first-child {
+    margin-block-start: 0;
   }
 </style>

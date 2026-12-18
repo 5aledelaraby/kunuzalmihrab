@@ -14,6 +14,7 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { ayahs, juzIndex, surahs } from "../../lib/data";
 import { surahName } from "../../lib/names";
+import ColorIcon from "../../components/ColorIcon.astro";
 import Icon from "../../components/Icon.astro";
 import { articleText } from "../../lib/articles-i18n";
 import { HIFZ_ARTICLES } from "../../lib/hifz-articles";
@@ -351,9 +352,9 @@ const learnChips = [
         <div><strong data-stat="streak">{n(0)}</strong><span>{L("أيام متتالية", "day streak")}</span></div>
       </div>
       <nav class="hz-learn" aria-label={L("تعلّم وتدرّب", "Learn and practise")}>
-        <a class="chip" href={`/${locale}/tajweed`}><Icon name="school" />{L("تعلّم أحكام التجويد", "Learn the tajweed rules")}</a>
-        <a class="chip" href={`/${locale}/tajweed/practice`}><Icon name="quiz" />{L("اعرف الحكم", "Name the rule")}</a>
-        <a class="chip" href={`/${locale}/games`}><Icon name="quiz" />{L("اختبر حفظك", "Test your memorization")}</a>
+        <a class="chip" href={`/${locale}/tajweed`}><ColorIcon name="graduation_cap" size={20} />{L("تعلّم أحكام التجويد", "Learn the tajweed rules")}</a>
+        <a class="chip" href={`/${locale}/tajweed/practice`}><ColorIcon name="light_bulb" size={20} />{L("اعرف الحكم", "Name the rule")}</a>
+        <a class="chip" href={`/${locale}/games`}><ColorIcon name="bullseye" size={20} />{L("اختبر حفظك", "Test your memorization")}</a>
       </nav>
     </header>
 

@@ -5,6 +5,7 @@
  * section of the site in one place.
  */
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import ColorIcon from "../../components/ColorIcon.astro";
 import Icon from "../../components/Icon.astro";
 import Base from "../../layouts/Base.astro";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
@@ -48,6 +49,12 @@ const topics = [
   ["الذكر", "Remembrance", "#45559e", "الذكر"],
   ["العدل", "Justice", "#8a6a1f", "عدل"],
 ];
+// Pages inside the Quran section with a picture of their own.
+const OWN_IMG: Record<string, string> = {
+  "/quran/juz": "bookmark_tabs",
+  "/quran/fahras": "page_facing_up",
+  "/quran/sajdah": "star_and_crescent",
+};
 const sections: { href: string; icon: Parameters<typeof Icon>[0]["name"]; ar: string; en: string; c: string }[] = [
   { href: "/hifz", icon: "brain", ar: "حفظ القرآن وتسميعه", en: "Memorize the Quran", c: "#14808a" },
   { href: "/topics", icon: "tags", ar: "مواضيع القرآن", en: "Quran topics", c: "#1f7a5a" },
@@ -155,7 +162,7 @@ const jsonLd = [{
           <li>
             <a class="card ex-sec" href={`/${locale}${s.href}`} style={`--c:${s.c}`}>
               <span class="ex-icon" aria-hidden="true">
-                <Icon name={s.icon} />
+                <ColorIcon href={s.href} name={OWN_IMG[s.href]} size={28} />
               </span>
               <strong>{ar ? s.ar : s.en}</strong>
             </a>
@@ -211,9 +218,9 @@ const jsonLd = [{
     background: color-mix(in srgb, var(--c) 13%, var(--color-bg));
     color: var(--c);
   }
-  .ex-icon :global(svg) {
-    inline-size: 1.3rem;
-    block-size: 1.3rem;
+  .ex-icon :global(.cicon) {
+    inline-size: 1.65rem;
+    block-size: 1.65rem;
   }
   .ex-topics {
     display: flex;

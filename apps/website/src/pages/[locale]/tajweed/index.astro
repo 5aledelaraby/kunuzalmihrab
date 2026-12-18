@@ -5,7 +5,7 @@
  */
 import { type Locale } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
-import Icon from "../../../components/Icon.astro";
+import ColorIcon from "../../../components/ColorIcon.astro";
 import Base from "../../../layouts/Base.astro";
 import { SITE_URL } from "../../../lib/site";
 import { LESSONS, MATN, MATN_INFO, type MatnBook } from "../../../lib/tajweed-lessons";
@@ -40,7 +40,16 @@ const jsonLd = [
 ];
 ---
 
-<Base locale={locale} title={title} description={description} path="/tajweed" jsonLd={jsonLd}>
+<Base
+  locale={locale}
+  title={title}
+  description={description}
+  path="/tajweed"
+  jsonLd={jsonLd}
+  keywords={ar
+    ? ["تعليم التجويد", "أحكام التجويد", "تعلم التجويد أونلاين", "مخارج الحروف", "صفات الحروف", "أحكام النون الساكنة والتنوين", "أحكام المد", "تحفة الأطفال", "المقدمة الجزرية", "تجويد القرآن للمبتدئين"]
+    : ["learn tajweed", "tajweed rules", "tajweed online", "makharij", "noon sakinah rules", "madd rules", "Tuhfat al-Atfal", "Jazariyyah"]}
+>
   <div class="reading tl">
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/tajweed` }]} />
     <h1>{title}</h1>
@@ -66,22 +75,22 @@ const jsonLd = [
     <h2 class="tl-h">{L("تدرّب وطبّق", "Practise and apply")}</h2>
     <div class="tl-cards">
       <a class="card tl-card" href={`/${locale}/tajweed/practice`} style="--c:#c07a1a">
-        <span class="tl-ic"><Icon name="quiz" /></span>
+        <span class="tl-ic"><ColorIcon name="light_bulb" size={30} /></span>
         <strong>{L("اعرف الحكم", "Name the rule")}</strong>
         <span class="muted small">{L("كلمة ملوّنة من المصحف: اختر حكمها، ونتيجتك تُحفظ على جهازك.", "A coloured word from the Quran: pick its rule. Your score stays on your device.")}</span>
       </a>
       <a class="card tl-card" href={`/${locale}/hifz`} style="--c:#14808a">
-        <span class="tl-ic"><Icon name="brain" /></span>
+        <span class="tl-ic"><ColorIcon name="brain" size={30} /></span>
         <strong>{L("الحفظ والتسميع", "Memorize and recite")}</strong>
         <span class="muted small">{L("كرّر الآيات واحفظها، وسمّع بصوتك، وترى أحكام التجويد في كل آية.", "Repeat and memorize, recite aloud, and see the tajweed rules in each ayah.")}</span>
       </a>
       <a class="card tl-card" href={`/${locale}/games`} style="--c:#9a3f6d">
-        <span class="tl-ic"><Icon name="quiz" /></span>
+        <span class="tl-ic"><ColorIcon name="bullseye" size={30} /></span>
         <strong>{L("اختبر حفظك", "Test your memorization")}</strong>
         <span class="muted small">{L("أكمل الآية، ومن أي سورة؟", "Complete the ayah, and which surah?")}</span>
       </a>
       <a class="card tl-card" href={`/${locale}/quran/1`} style="--c:#1f7a5a">
-        <span class="tl-ic"><Icon name="quran" /></span>
+        <span class="tl-ic"><ColorIcon name="open_book" size={30} /></span>
         <strong>{L("اقرأ بألوان التجويد", "Read in tajweed colours")}</strong>
         <span class="muted small">{L("فعّل ألوان التجويد من إعدادات القراءة، واستمع للآية وأنت تتابع.", "Turn on tajweed colours in the reading settings and listen as you follow.")}</span>
       </a>
@@ -93,7 +102,7 @@ const jsonLd = [
         books.map((b) => (
           <a class="card tl-card" href={`/${locale}/tajweed/matn/${b}`} style="--c:#7b5a2e">
             <span class="tl-ic">
-              <Icon name="scrollText" />
+              <ColorIcon name="scroll" size={30} />
             </span>
             <strong>{ar ? MATN_INFO[b].ar : MATN_INFO[b].en}</strong>
             <span class="muted small">
