@@ -1,5 +1,8 @@
 // @ts-check
-import { writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import react from "@astrojs/react";
 import { defineConfig } from "astro/config";
 
@@ -16,9 +19,33 @@ function securityHeaders() {
       /** @param {{ dir: URL }} options */
       "astro:build:done": ({ dir }) => {
         const api = new URL(API_URL).origin;
+        // Every inline script the build wrote (theme, redirects, island loader…), by its SHA-256:
+        // with hashes listed, current browsers run only these inline scripts and ignore
+        // 'unsafe-inline', which stays for very old browsers that do not know hashes.
+        const hashes = new Set();
+        const scan = (/** @type {string} */ d) => {
+          for (const e of readdirSync(d, { withFileTypes: true })) {
+            const p = join(d, e.name);
+            if (e.isDirectory()) scan(p);
+            else if (e.name.endsWith(".html")) {
+              const html = readFileSync(p, "utf8");
+              for (const m of html.matchAll(/<script(?![^>]*\ssrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
+                const type = /\stype="([^"]+)"/.exec(m[1] ?? "")?.[1];
+                if (type && type !== "module" && type !== "text/javascript") continue;
+                hashes.add(
+                  `'sha256-${createHash("sha256")
+                    .update(m[2] ?? "")
+                    .digest("base64")}'`,
+                );
+              }
+            }
+          }
+        };
+        scan(fileURLToPath(dir));
+        if (hashes.size > 40) throw new Error(`too many distinct inline scripts for the CSP: ${hashes.size}`);
         const csp = [
           "default-src 'self'",
-          "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+          `script-src 'self' 'unsafe-inline' ${[...hashes].sort().join(" ")} https://static.cloudflareinsights.com`,
           "style-src 'self' 'unsafe-inline'",
           "font-src 'self' https://verses.quran.foundation",
           "img-src 'self' data: blob:",
