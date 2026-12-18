@@ -63,42 +63,28 @@ function addButton(key: string, kind: Kind, total?: number) {
   tools.append(b);
 }
 
-/**
- * Reflections (QuranReflect) need a permission on the Quran Foundation account that is not granted
- * yet, so they stay off (asking would only fail). To turn them on once it is granted, set
- * REFLECT_ENABLED to true; the service is then asked once a day per browser.
- */
-const REFLECT_ENABLED = false;
-let reflectOk: Promise<boolean> | null = null;
-const reflectAvailable = () =>
-  (reflectOk ??= (() => {
-    if (!REFLECT_ENABLED) return Promise.resolve(false);
-    try {
-      const saved = JSON.parse(localStorage.getItem("kunuz:v1:reflect") ?? "null") as {
-        ok: boolean;
-        at: number;
-      } | null;
-      if (saved && Date.now() - saved.at < 86_400_000) return Promise.resolve(saved.ok);
-    } catch {
-      // ask the service
-    }
-    return fetch("/qf/quran-reflect/v1/posts/feed?tab=popular&limit=1")
-      .then((r) => r.ok)
-      .catch(() => false)
-      .then((ok) => {
-        try {
-          localStorage.setItem("kunuz:v1:reflect", JSON.stringify({ ok, at: Date.now() }));
-        } catch {
-          // fine
-        }
-        return ok;
-      });
-  })());
+/** QuranReflect language ids (not the Content API's): Arabic 1, English 2. */
+const reflectLang = () => (ar() ? 1 : 2);
+const reflectQuery = (surah: number | string, from: number | string, to: number | string, limit: number) =>
+  `/quran-reflect/v1/posts/feed?tab=popular&languages=${reflectLang()}&limit=${limit}&filter[verifiedOnly]=true` +
+  `&filter[references][0][chapterId]=${surah}&filter[references][0][from]=${from}&filter[references][0][to]=${to}`;
+
+/** The ayahs of a range that have at least one reflection (one request for the whole range). */
+async function reflectedAyahs(surah: number, ayahs: number[]): Promise<Set<number>> {
+  const r = await qget<{ data?: Post[] }>(reflectQuery(surah, ayahs[0]!, ayahs[ayahs.length - 1]!, 50)).catch(
+    () => ({ data: [] as Post[] }),
+  );
+  const found = new Set<number>();
+  for (const p of r.data ?? [])
+    for (const ref of p.references ?? [])
+      if (ref.chapterId === surah)
+        for (const a of ayahs) if (a >= ref.from && a <= (ref.to ?? ref.from)) found.add(a);
+  return found;
+}
 
 async function loadChunk(surah: number, ayahs: number[]) {
-  const reflect = await reflectAvailable();
   const range = `from=${surah}:${ayahs[0]}&to=${surah}:${ayahs[ayahs.length - 1]}`;
-  const [qa, hadith, qiraat] = await Promise.all([
+  const [qa, hadith, qiraat, reflect] = await Promise.all([
     qget<Record<string, { total: number }>>(`/answers/count_within_range?${range}&language=${lang()}`).catch(
       () => ({}) as Record<string, { total: number }>,
     ),
@@ -108,13 +94,14 @@ async function loadChunk(surah: number, ayahs: number[]) {
     qget<Record<string, number>>(`/qiraat/matrix/count_within_range?${range}`).catch(
       () => ({}) as Record<string, number>,
     ),
+    reflectedAyahs(surah, ayahs),
   ]);
   for (const a of ayahs) {
     const key = `${surah}:${a}`;
     if ((qa[key]?.total ?? 0) > 0) addButton(key, "qa", qa[key]!.total);
     if ((hadith[key] ?? 0) > 0) addButton(key, "hadith", hadith[key]);
     if ((qiraat[key] ?? 0) > 0) addButton(key, "qiraat", qiraat[key]);
-    if (reflect) addButton(key, "reflect");
+    if (reflect.has(a)) addButton(key, "reflect");
   }
 }
 
@@ -166,6 +153,7 @@ interface HadithItem {
 interface Post {
   body: string;
   author?: { firstName?: string; lastName?: string; username?: string };
+  references?: { chapterId: number; from: number; to?: number }[];
 }
 
 const note = (box: HTMLElement, ar_: string, en: string): void => {
@@ -382,10 +370,7 @@ async function fill(kind: Kind, key: string, box: HTMLElement): Promise<void> {
     }
     return;
   }
-  const r = await qget<{ data: Post[] }>(
-    `/quran-reflect/v1/posts/feed?tab=popular&languages=${ar() ? 1 : 2}&limit=5&filter[verifiedOnly]=true` +
-      `&filter[references][0][chapterId]=${surah}&filter[references][0][from]=${ayah}&filter[references][0][to]=${ayah}`,
-  );
+  const r = await qget<{ data: Post[] }>(reflectQuery(surah!, ayah!, ayah!, 5));
   const posts = r.data ?? [];
   if (!posts.length)
     return void note(box, "لا توجد تدبّرات منشورة لهذه الآية بعد.", "No reflections on this ayah yet.");

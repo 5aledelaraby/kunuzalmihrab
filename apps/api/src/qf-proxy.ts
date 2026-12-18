@@ -8,7 +8,9 @@
  * Only read endpoints the site uses are allowed (see ALLOWED). Two more services, granted to the
  * site's account on 2026-12-11, use their own tokens so that a problem with one never affects
  * the others: Search (GET /qf/search?query=…, scope "search") and Qira'at (GET /qf/qiraat/…, scope
- * "qiraat.read"); these have no public fallback.
+ * "qiraat.read"); these have no public fallback. QuranReflect reflections (GET /qf/quran-reflect/v1/posts/feed)
+ * are served by the gateway's /quran-reflect/ path, not the Content API, with the "post.read" scope
+ * (granted 2026-12-18); they have no public fallback either.
  */
 export interface QfEnv {
   QF_CLIENT_ID?: string;
@@ -19,6 +21,7 @@ const AUTH = "https://oauth2.quran.foundation/oauth2/token";
 const API = "https://apis.quran.foundation/content/api/v4";
 const PUBLIC_API = "https://api.quran.com/api/v4";
 const SEARCH_API = "https://apis.quran.foundation/search";
+const REFLECT_API = "https://apis.quran.foundation/quran-reflect";
 /** The read scopes a new server app holds by default (Quran Foundation docs, Dec 2026). */
 const SCOPES = [
   "content.quran.read",
@@ -46,15 +49,22 @@ const ALLOWED = [
   /^search$/,
 ];
 
-type Service = "content" | "search" | "qiraat";
+type Service = "content" | "search" | "qiraat" | "reflect";
 /** The scopes asked for each service, in order (the first one the account accepts is kept). */
 const SERVICE_SCOPES: Record<Service, string[]> = {
   content: [SCOPES],
   search: ["search"],
   qiraat: ["qiraat.read", "qiraat"],
+  reflect: ["post.read", "content.reflections.read"],
 };
 const serviceOf = (path: string): Service =>
-  path === "search" ? "search" : path.startsWith("qiraat/") ? "qiraat" : "content";
+  path === "search"
+    ? "search"
+    : path.startsWith("qiraat/")
+      ? "qiraat"
+      : path.startsWith("quran-reflect/")
+        ? "reflect"
+        : "content";
 
 export const isQfRoute = (path: string) => path.startsWith("/qf/");
 
@@ -145,7 +155,11 @@ export async function handleQf(request: Request, env: QfEnv, ctx: ExecutionConte
   const access = await token(env, service);
   if (access) {
     const target =
-      service === "search" ? `${SEARCH_API}/api/v1/search?${qs}` : `${API}/${path}${qs ? `?${qs}` : ""}`;
+      service === "search"
+        ? `${SEARCH_API}/api/v1/search?${qs}`
+        : service === "reflect"
+          ? `${REFLECT_API}/${path.slice("quran-reflect/".length)}${qs ? `?${qs}` : ""}`
+          : `${API}/${path}${qs ? `?${qs}` : ""}`;
     const headers = { "x-auth-token": access, "x-client-id": env.QF_CLIENT_ID!, accept: "application/json" };
     upstream = await fetch(target, { headers }).catch(() => null);
     // The search service is also served under /search/v1 (the path the official SDK uses).
@@ -154,7 +168,7 @@ export async function handleQf(request: Request, env: QfEnv, ctx: ExecutionConte
     if (upstream?.status === 401) tokens.delete(service); // the next request asks for a new token
     qfStatus = upstream?.status ?? 0;
   }
-  // Search and Qira'at have no public copy: answer with what Quran Foundation said.
+  // Search, Qira'at and reflections have no public copy: answer with what Quran Foundation said.
   if (service !== "content" && (!upstream || !upstream.ok))
     return json(
       { error: qfStatus === 404 ? "not found" : "unavailable", qf: qfStatus },
