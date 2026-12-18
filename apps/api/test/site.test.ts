@@ -31,6 +31,15 @@ describe("site worker", () => {
     expect(res.headers.get("cache-control")).toBe("no-store");
   });
 
+  it("serves the Android app's asset links", async () => {
+    const res = await get("https://kunuzalmihrab.com/.well-known/assetlinks.json");
+    const body = (await res.json()) as {
+      target: { package_name: string; sha256_cert_fingerprints: string[] };
+    }[];
+    expect(body[0]!.target.package_name).toBe("com.kunuzalmihrab.app");
+    expect(body[0]!.target.sha256_cert_fingerprints[0]).toMatch(/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/);
+  });
+
   it("serves pages from the static build", async () => {
     expect(await (await get("https://kunuzalmihrab.com/ar/quran/1")).text()).toBe("asset /ar/quran/1");
     expect(await (await get("https://kunuzalmihrab.com/v1x")).text()).toBe("asset /v1x");

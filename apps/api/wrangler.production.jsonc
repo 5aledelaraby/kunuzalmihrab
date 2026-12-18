@@ -35,6 +35,7 @@
       "/offline-audio/*",
       "/t",
       "/geo",
+      "/.well-known/assetlinks.json",
       "/recite",
       // Sign-in with Quran ID and the signed-in user's sync (src/quran-id.ts).
       "/auth/quran/*",

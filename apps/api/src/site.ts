@@ -120,6 +120,7 @@ export default {
         ? handleAudioRoute(request, env)
         : edgeCached(request, ctx, () => handleAudioRoute(request, env));
     if (url.pathname === "/geo") return geo(request);
+    if (url.pathname === "/.well-known/assetlinks.json") return assetLinks();
     if (url.pathname === "/t") return handleNotify(request, env, ctx);
     if (url.pathname === "/recite") return handleRecite(request, env);
     if (isQfRoute(url.pathname)) return handleQf(request, env, ctx);
@@ -155,6 +156,32 @@ export default {
  * GET /geo: the visitor's approximate place from Cloudflare's network data (city level), for the
  * prayer-times page's first view before the visitor shares a precise location. Nothing is kept.
  */
+/**
+ * Digital Asset Links: lets the Android app (com.kunuzalmihrab.app, a Trusted Web Activity) open
+ * the site full screen, without an address bar. One fingerprint per key that signs the app: the
+ * owner's upload key, and Google Play's app signing key once the app is on Play.
+ */
+const ANDROID_APP = "com.kunuzalmihrab.app";
+const ANDROID_FINGERPRINTS = [
+  // Upload key (created 2026-12-18, kept by the owner).
+  "C9:28:8E:04:20:71:18:0C:44:E0:F8:A1:96:C4:1C:24:CE:FA:35:04:DC:1C:67:F7:6E:B1:D6:47:FB:0F:4C:E3",
+];
+function assetLinks(): Response {
+  return new Response(
+    JSON.stringify([
+      {
+        relation: ["delegate_permission/common.handle_all_urls"],
+        target: {
+          namespace: "android_app",
+          package_name: ANDROID_APP,
+          sha256_cert_fingerprints: ANDROID_FINGERPRINTS,
+        },
+      },
+    ]),
+    { headers: { "content-type": "application/json", "cache-control": "public, max-age=3600" } },
+  );
+}
+
 function geo(request: Request): Response {
   const cf = (request as unknown as { cf?: Record<string, unknown> }).cf ?? {};
   const num = (v: unknown) => (typeof v === "string" || typeof v === "number" ? Number(v) : NaN);

@@ -1,0 +1,72 @@
+{
+  "packageId": "com.kunuzalmihrab.app",
+  "host": "kunuzalmihrab.com",
+  "name": "كنوز المحراب",
+  "launcherName": "كنوز المحراب",
+  "display": "standalone",
+  "themeColor": "#F3EBDD",
+  "themeColorDark": "#000000",
+  "navigationColor": "#000000",
+  "navigationColorDark": "#000000",
+  "navigationDividerColor": "#000000",
+  "navigationDividerColorDark": "#000000",
+  "backgroundColor": "#FAF5EC",
+  "enableNotifications": false,
+  "startUrl": "/ar",
+  "iconUrl": "https://kunuzalmihrab.com/icon-512.png",
+  "maskableIconUrl": "https://kunuzalmihrab.com/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "<the owner's upload.jks — never in the repository>",
+    "alias": "upload"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "استمع",
+      "shortName": "استمع",
+      "url": "https://kunuzalmihrab.com/ar/quran",
+      "chosenIconUrl": "https://kunuzalmihrab.com/icon-192.png"
+    },
+    {
+      "name": "الحفظ والتسميع",
+      "shortName": "الحفظ",
+      "url": "https://kunuzalmihrab.com/ar/hifz",
+      "chosenIconUrl": "https://kunuzalmihrab.com/icon-192.png"
+    },
+    {
+      "name": "تعليم التجويد",
+      "shortName": "التجويد",
+      "url": "https://kunuzalmihrab.com/ar/tajweed",
+      "chosenIconUrl": "https://kunuzalmihrab.com/icon-192.png"
+    },
+    {
+      "name": "مواقيت الصلاة",
+      "shortName": "الصلاة",
+      "url": "https://kunuzalmihrab.com/ar/prayer",
+      "chosenIconUrl": "https://kunuzalmihrab.com/icon-192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-core",
+  "webManifestUrl": "https://kunuzalmihrab.com/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://kunuzalmihrab.com/",
+  "minSdkVersion": 24,
+  "orientation": "any",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "",
+  "displayOverride": [],
+  "appVersion": "1.0.0"
+}
