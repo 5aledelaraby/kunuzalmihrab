@@ -103,4 +103,19 @@ describe("recite (speech to text)", () => {
         .status;
     expect(last).toBe(429);
   });
+  it("obeys the shared rate-limiting binding when there is one", async () => {
+    const keys: string[] = [];
+    const env = {
+      AI: { run: async () => ({ text: "x" }) },
+      RECITE_LIMITER: {
+        limit: async ({ key }: { key: string }) => {
+          keys.push(key);
+          return { success: false };
+        },
+      },
+    };
+    const res = await handleRecite(post(wav(20_000), { "cf-connecting-ip": "7.7.7.7" }), env);
+    expect(res.status).toBe(429);
+    expect(keys).toEqual(["7.7.7.7"]);
+  });
 });

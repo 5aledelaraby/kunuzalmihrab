@@ -12,6 +12,8 @@
  */
 export interface ReciteEnv {
   AI?: { run(model: string, input: Record<string, unknown>): Promise<unknown> };
+  /** Workers rate-limiting binding (production): the same ceiling across all Worker instances. */
+  RECITE_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> };
 }
 
 export const RECITE_MODEL = "@cf/openai/whisper-large-v3-turbo";
@@ -74,6 +76,8 @@ export async function handleRecite(request: Request, env: ReciteEnv, now = Date.
   if (!env.AI) return json({ error: "unavailable" }, 503);
   const ip = request.headers.get("cf-connecting-ip") ?? "local";
   if (limited(ip, now)) return json({ error: "slow down" }, 429);
+  if (env.RECITE_LIMITER && !(await env.RECITE_LIMITER.limit({ key: ip })).success)
+    return json({ error: "slow down" }, 429);
   const audio = await request.arrayBuffer();
   if (audio.byteLength > MAX_BYTES) return json({ error: "too long" }, 413);
   if (audio.byteLength < 8_000) return json({ error: "too short" }, 400);

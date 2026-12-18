@@ -61,6 +61,12 @@
   },
   // Speech to text for «سمّع بصوتك» (src/recite.ts), within Workers AI's free daily allowance.
   "ai": { "binding": "AI" },
+  // Rate limits per visitor address (Workers rate limiting, per Cloudflare location), owner approved
+  // 2026-12-18: the API (/v1, after the edge cache) and speech to text (/recite, Workers AI).
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 600, "period": 60 } },
+    { "name": "RECITE_LIMITER", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } },
+  ],
   "vars": {
     "ENVIRONMENT": "production",
     "ALLOW_UNVERIFIED_LICENSES": "true",
