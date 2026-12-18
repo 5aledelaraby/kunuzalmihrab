@@ -10,7 +10,8 @@ const files = (dir) => (existsSync(join(dist, dir)) ? readdirSync(join(dist, dir
 
 const assets = [
   ...files("_astro")
-    .filter((f) => !f.endsWith(".map"))
+    // The tajweed checker's runtime (onnxruntime, ~15 MB) loads only when someone uses it.
+    .filter((f) => !f.endsWith(".map") && !f.endsWith(".wasm"))
     .map((f) => `/_astro/${f}`),
   ...files("brand").map((f) => `/brand/${f}`),
   // plain.json only serves «identify an ayah by voice», which needs the internet anyway.

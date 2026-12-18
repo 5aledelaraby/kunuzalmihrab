@@ -40,6 +40,7 @@ export const SITEMAPS = {
       "/games",
       "/tajweed",
       "/tajweed/practice",
+      "/tajweed/check",
       "/tajweed/matn/tuhfa",
       "/tajweed/matn/jazariyya",
       ...LESSONS.map((l) => `/tajweed/${l.slug}`),

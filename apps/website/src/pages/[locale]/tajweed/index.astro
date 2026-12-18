@@ -74,6 +74,11 @@ const jsonLd = [
 
     <h2 class="tl-h">{L("تدرّب وطبّق", "Practise and apply")}</h2>
     <div class="tl-cards">
+      <a class="card tl-card" href={`/${locale}/tajweed/check`} style="--c:#2f6aa8">
+        <span class="tl-ic"><ColorIcon name="studio_microphone" size={30} /></span>
+        <strong>{L("صحّح تلاوتك", "Correct your recitation")}</strong>
+        <span class="muted small">{L("اقرأ آية بصوتك، ويظهر لك على كل كلمة ما يحتاج تصحيحًا في التجويد.", "Recite an ayah aloud and see, word by word, what to correct in your tajweed.")}</span>
+      </a>
       <a class="card tl-card" href={`/${locale}/tajweed/practice`} style="--c:#c07a1a">
         <span class="tl-ic"><ColorIcon name="light_bulb" size={30} /></span>
         <strong>{L("اعرف الحكم", "Name the rule")}</strong>
