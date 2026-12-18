@@ -24,6 +24,20 @@ const datasets = [
       },
     ],
   },
+  {
+    name: locale === "ar" ? "صور الأقسام" : "Section pictures",
+    sources: [
+      {
+        id: "fluent-emoji-3d",
+        title: "Fluent Emoji 3D — Copyright (c) Microsoft Corporation, MIT License",
+        titleAr: "Fluent Emoji ثلاثية الأبعاد — Copyright (c) Microsoft Corporation، رخصة MIT",
+        url: "https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE",
+        retrievedAt: "2026-12-18T00:00:00Z",
+        licenseStatus: "verified" as const,
+        licenseNote: "MIT; the copyright line and the full licence text are in THIRD_PARTY_NOTICES.md; the pictures are resized to WebP.",
+      },
+    ],
+  },
 ];
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
