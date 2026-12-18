@@ -39,14 +39,25 @@ import QuranIdAccount from "./QuranIdAccount.astro";
 ---
 
 <div class="toolbar" role="toolbar" aria-label={t(locale, "reader.settings")}>
-  <div class="tb-main">
   {
+    /* Listening first (owner request 2026-12-18): play, and the reciter, one tap away. */
     playSurah !== undefined && policy.reciters && (
-      <button type="button" class="btn tb-play" data-play-surah={playSurah} title={t(locale, "quran.listen")} aria-label={t(locale, "quran.listen")}>
-        <Icon name="play" />
-      </button>
+      <div class="tb-listen">
+        <button type="button" class="btn tb-play" data-play-surah={playSurah} title={t(locale, "quran.listen")}>
+          <Icon name="play" />
+          <span>{t(locale, "quran.listen")}</span>
+        </button>
+        <label class="picker" hidden data-recitation-picker data-surah={playSurah} data-default-recitation={defaultRecitation.id}>
+          <span class="picker-label">
+            <Icon name="mic" />
+            {t(locale, "audio.reciter")}
+          </span>
+          <select class="input" data-label-words={t(locale, "audio.wordByWord")} data-label-follow={t(locale, "audio.followAlong")} data-label-other={t(locale, "audio.otherRecitations")} data-locale={locale}></select>
+        </label>
+      </div>
     )
   }
+  <div class="tb-main">
   {
     playSurah !== undefined && policy.quranText && (
       <button type="button" class="btn" data-qc-info={playSurah} aria-expanded="false">
@@ -74,14 +85,6 @@ import QuranIdAccount from "./QuranIdAccount.astro";
   }
   </div>
   <div class="tb-second">
-  {
-    playSurah !== undefined && policy.reciters && (
-      <label class="picker" hidden data-recitation-picker data-surah={playSurah} data-default-recitation={defaultRecitation.id}>
-        <span class="visually-hidden">{t(locale, "audio.reciter")}</span>
-        <select class="input" data-label-words={t(locale, "audio.wordByWord")} data-label-follow={t(locale, "audio.followAlong")} data-label-other={t(locale, "audio.otherRecitations")} data-locale={locale}></select>
-      </label>
-    )
-  }
   {
     playSurah !== undefined && ayahCount !== undefined && policy.reciters && (
       <details class="qc-panel memo-panel" data-memo data-surah={playSurah} data-count={ayahCount}>

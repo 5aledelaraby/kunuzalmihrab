@@ -7,15 +7,15 @@ import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
-// Owner decision 2026-12-10: only this line on the privacy page.
+// Owner decisions: 2026-12-10 (first line), 2026-12-18 (sign-in line, worded to cover every synced feature).
 const points = ar
   ? [
       "لا يحتاج الموقع إلى حساب، ولا توجد فيه إعلانات.",
-      "تسجيل الدخول بحساب Quran ID اختياري: نحفظ اسمك الأول وبيانات الدخول فقط لمزامنة علاماتك وقراءتك وختمتك مع Quran.com، ويمكنك الخروج في أي وقت.",
+      "تسجيل الدخول بحساب Quran ID اختياري: نحفظ اسمك الأول وبيانات الدخول فقط لمزامنة بياناتك مع حسابك على Quran.com، ويمكنك الخروج في أي وقت.",
     ]
   : [
       "The site needs no account and has no advertising.",
-      "Signing in with Quran ID is optional: we keep only your first name and sign-in data to sync your bookmarks, reading and khatma with Quran.com, and you can sign out at any time.",
+      "Signing in with Quran ID is optional: we keep only your first name and sign-in data to sync your data with your Quran.com account, and you can sign out at any time.",
     ];
 const privacyTitle = t(locale, "nav.privacy");
 const privacyDescription = locale === "ar" ? `سياسة الخصوصية في كنوز المحراب: ${points[0]}` : `Privacy at Kunuz Al Mihrab: ${points[0]}`;

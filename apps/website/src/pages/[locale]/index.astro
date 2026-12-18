@@ -18,6 +18,7 @@ type Key = Parameters<typeof t>[1];
 // Each section has its own soft colour (owner request 2026-12-11: a little colour on the homepage).
 const tiles: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key; c: string }[] = [
   { href: "/quran", icon: "book", label: "nav.quran", c: "#1f7a5a" },
+  { href: "/quran/page/1", icon: "pageView", label: "mushaf.mushaf", c: "#9a6b1f" },
   { href: "/hifz", icon: "headphones", label: "nav.hifz", c: "#14808a" },
   { href: "/reciters", icon: "mic", label: "nav.reciters", c: "#2f6aa8" },
   { href: "/radio", icon: "radio", label: "nav.radio", c: "#8a6a1f" },
@@ -514,23 +515,31 @@ const names = surahs.map((s) => surahName(s, locale));
     border-color: color-mix(in srgb, #c9a24f 45%, var(--color-border));
     color: var(--color-text);
   }
+  /* App-style icons: a rounded square in the section's colour, with a soft gradient (2026-12-18). */
   .now-card .now-icon,
-  .tile .tile-icon {
-    background: color-mix(in srgb, var(--c, var(--color-primary)) 13%, var(--color-bg));
-    border-color: color-mix(in srgb, var(--c, var(--color-primary)) 28%, transparent);
-    color: var(--c, var(--color-link));
-  }
-  :global(:root[data-theme="dark"]) .now-card .now-icon,
-  :global(:root[data-theme="dark"]) .tile .tile-icon {
-    background: color-mix(in srgb, var(--c) 22%, var(--color-bg));
-    color: color-mix(in srgb, var(--c) 55%, white);
+  .tile .tile-icon,
+  .pillar-ic {
+    background: linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--c, var(--color-primary)) 62%, #fff) 0%,
+      var(--c, var(--color-primary)) 55%,
+      color-mix(in srgb, var(--c, var(--color-primary)) 78%, #000) 100%
+    );
+    border: 0;
+    color: #fff;
+    box-shadow:
+      0 6px 14px -6px color-mix(in srgb, var(--c, var(--color-primary)) 70%, transparent),
+      inset 0 1px 0 rgb(255 255 255 / 0.35);
   }
   .now-card {
     border-inline-start: 3px solid var(--c, var(--color-border));
   }
   .tile:hover .tile-icon {
-    background: var(--c);
-    color: #fff;
+    transform: translateY(-2px) scale(1.04);
+  }
+  .tile .tile-icon {
+    border-radius: 30%;
+    transition: transform var(--motion-normal, 0.2s) var(--easing, ease);
   }
   .daily {
     background:
@@ -771,12 +780,9 @@ const names = surahs.map((s) => surahName(s, locale));
     inline-size: 2rem;
     block-size: 2rem;
     border-radius: 0.65rem;
-    background: linear-gradient(145deg, color-mix(in srgb, var(--c) 22%, var(--color-bg)), color-mix(in srgb, var(--c) 9%, var(--color-bg)));
-    border: 1px solid color-mix(in srgb, var(--c) 25%, transparent);
-    color: var(--c);
   }
   :global(:root[data-theme="dark"]) .pillar-ic {
-    color: color-mix(in srgb, var(--c) 55%, #fff);
+    color: #fff;
   }
   .pillar-name :global(svg) {
     inline-size: 1.05rem;

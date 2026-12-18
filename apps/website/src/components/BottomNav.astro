@@ -172,13 +172,17 @@ const moreActive = more.some((m) => active(m.href));
     flex: none;
     inline-size: 2.1rem;
     block-size: 2.1rem;
-    border-radius: 0.7rem;
-    background: linear-gradient(145deg, color-mix(in srgb, var(--c) 22%, var(--color-bg)), color-mix(in srgb, var(--c) 10%, var(--color-bg)));
-    border: 1px solid color-mix(in srgb, var(--c) 25%, transparent);
-    color: var(--c);
-  }
-  :global(:root[data-theme="dark"]) .more-ic {
-    color: color-mix(in srgb, var(--c) 55%, #fff);
+    border-radius: 30%;
+    background: linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--c, var(--color-primary)) 62%, #fff) 0%,
+      var(--c, var(--color-primary)) 55%,
+      color-mix(in srgb, var(--c, var(--color-primary)) 78%, #000) 100%
+    );
+    color: #fff;
+    box-shadow:
+      0 6px 14px -6px color-mix(in srgb, var(--c, var(--color-primary)) 70%, transparent),
+      inset 0 1px 0 rgb(255 255 255 / 0.35);
   }
   .more-ic :global(svg) {
     inline-size: 1.15rem;
