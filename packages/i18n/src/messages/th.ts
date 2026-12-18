@@ -31,6 +31,8 @@ export const th: Record<MessageKey, string> = {
   "nav.home": "หน้าแรก",
   "nav.quran": "อัลกุรอานอันทรงเกียรติ",
   "nav.quranShort": "อัลกุรอาน",
+  "nav.listen": "ฟัง",
+  "nav.hifzShort": "ท่องจำ",
   "nav.reciters": "ผู้อ่าน",
   "nav.search": "ค้นหา",
   "nav.hadith": "หะดีษ",

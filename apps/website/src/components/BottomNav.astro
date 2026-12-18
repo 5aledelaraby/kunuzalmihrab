@@ -13,13 +13,16 @@ interface Props {
 const { locale } = Astro.props;
 type Key = Parameters<typeof t>[1];
 const current = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
-const tabs: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key; exact?: boolean }[] = [
+// Owner request 2026-12-18: one «استمع» tab for the Quran and its reciters (visitors mostly come
+// to listen), and memorization in the bar instead of under «المزيد».
+const tabs: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key; exact?: boolean; also?: string[] }[] = [
   { href: `/${locale}`, icon: "home", label: "nav.home", exact: true },
-  { href: `/${locale}/quran`, icon: "book", label: "nav.quranShort" },
-  { href: `/${locale}/reciters`, icon: "mic", label: "nav.reciters" },
+  { href: `/${locale}/quran`, icon: "headphones", label: "nav.listen", also: [`/${locale}/reciters`] },
+  { href: `/${locale}/hifz`, icon: "mic", label: "nav.hifzShort" },
 ];
 const more: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key }[] = [
-  { href: `/${locale}/hifz`, icon: "mic", label: "nav.hifz" },
+  { href: `/${locale}/reciters`, icon: "mic", label: "nav.reciters" },
+  { href: `/${locale}/quran/page/1`, icon: "pageView", label: "mushaf.mushaf" },
   { href: `/${locale}/explore`, icon: "sparkle", label: "nav.explore" },
   { href: `/${locale}/topics`, icon: "library", label: "nav.topics" },
   { href: `/${locale}/khatma`, icon: "book", label: "nav.khatma" },
@@ -36,13 +39,14 @@ const more: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key
   { href: `/${locale}/contact`, icon: "heart", label: "nav.contact" },
 ];
 const active = (href: string, exact?: boolean) => (exact ? current === href : current === href || current.startsWith(`${href}/`));
-const moreActive = more.some((m) => active(m.href));
+const tabActive = (tab: (typeof tabs)[number]) => active(tab.href, tab.exact) || (tab.also ?? []).some((h) => active(h));
+const moreActive = !tabs.some(tabActive) && more.some((m) => active(m.href));
 ---
 
 <nav class="tabbar" aria-label={t(locale, "nav.menu")}>
   {
     tabs.map((tab) => (
-      <a href={tab.href} class="tab" aria-current={active(tab.href, tab.exact) ? "page" : undefined} style={`--c:${sectionStyle(tab.href).c}`}>
+      <a href={tab.href} class="tab" aria-current={tabActive(tab) ? "page" : undefined} style={`--c:${sectionStyle(tab.href).c}`}>
         <Icon name={tab.icon} />
         <span>{t(locale, tab.label)}</span>
       </a>

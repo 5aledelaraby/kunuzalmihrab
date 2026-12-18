@@ -31,6 +31,8 @@ export const id: Record<MessageKey, string> = {
   "nav.home": "Beranda",
   "nav.quran": "Al-Qur'an",
   "nav.quranShort": "Al-Qur'an",
+  "nav.listen": "Dengarkan",
+  "nav.hifzShort": "Hafalan",
   "nav.reciters": "Qari",
   "nav.search": "Cari",
   "nav.hadith": "Hadis",

@@ -2510,3 +2510,58 @@ main h1.page-title::after {
 .mushaf-bar .btn-share {
   font-weight: 700;
 }
+
+/* Under the listening bar: the other surah actions as one row of small chips (2026-12-18). */
+.surah-intro .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.surah-intro .toolbar > .tb-listen {
+  flex: 1 1 100%;
+  margin-block-end: var(--space-1);
+}
+.surah-intro .tb-main,
+.surah-intro .tb-second {
+  display: contents;
+}
+.surah-intro .tb-main > .btn,
+.surah-intro .tb-second > details > summary.btn,
+.surah-intro .tb-meanings {
+  flex: 0 1 auto;
+  min-block-size: 2.4rem;
+  padding-inline: 0.9rem;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+.surah-intro .tb-main > .btn svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.surah-intro .tb-meanings {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.surah-intro .tb-meanings select {
+  flex: 0 1 auto;
+  font-size: var(--text-sm);
+}
+.surah-intro .tb-main > .tb-share {
+  display: grid;
+  place-items: center;
+  inline-size: 2.4rem;
+  padding: 0;
+  border-radius: 50%;
+}
+.surah-intro .tb-meanings-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.surah-intro .tb-meanings select {
+  field-sizing: content;
+}

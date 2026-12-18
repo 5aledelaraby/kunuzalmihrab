@@ -34,6 +34,8 @@ export const ar = {
   "nav.back": "رجوع",
   "nav.more": "المزيد",
   "nav.quranShort": "القرآن",
+  "nav.listen": "استمع",
+  "nav.hifzShort": "الحفظ",
   "nav.menu": "القائمة",
   "nav.breadcrumbs": "مسار التنقل",
   "lang.switch": "English",

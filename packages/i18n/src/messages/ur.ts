@@ -31,6 +31,8 @@ export const ur: Record<MessageKey, string> = {
   "nav.home": "ہوم",
   "nav.quran": "قرآن کریم",
   "nav.quranShort": "قرآن",
+  "nav.listen": "سنیں",
+  "nav.hifzShort": "حفظ",
   "nav.reciters": "قراء",
   "nav.search": "تلاش",
   "nav.hadith": "حدیث",

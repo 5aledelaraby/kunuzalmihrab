@@ -37,8 +37,8 @@ test.describe("audio player", () => {
     await expect(page.locator(".player")).toHaveAttribute("data-status", "playing");
     await page.evaluate(() => ((window as unknown as { __marker: boolean }).__marker = true));
     // Header menu on wide screens, bottom tab bar on phones.
-    await page.locator('a[href="/ar/reciters"]:visible').first().click();
-    await expect(page).toHaveURL(/\/ar\/reciters$/);
+    await page.locator('a[href="/ar/quran"]:visible').first().click();
+    await expect(page).toHaveURL(/\/ar\/quran$/);
     expect(await page.evaluate(() => (window as unknown as { __marker?: boolean }).__marker)).toBe(true);
     await expect(page.locator(".player")).toBeVisible();
     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
