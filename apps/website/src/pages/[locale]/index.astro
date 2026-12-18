@@ -783,20 +783,45 @@ const names = surahs.map((s) => surahName(s, locale));
   div.pillar {
     color: var(--color-text-muted);
   }
-  /* Coloured pictures (2026-12-18): on a soft tint of the section's colour. */
-  .tile .tile-icon.cl,
-  .pillar-ic.cl {
-    background: color-mix(in srgb, var(--c, var(--color-primary)) 13%, var(--color-bg));
-    border: 1px solid color-mix(in srgb, var(--c, var(--color-primary)) 22%, transparent);
-    box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--c, var(--color-primary)) 55%, transparent);
+  /* 3D pictures on white cards (owner request 2026-12-18: realistic, like app icons). */
+  .tile:has(.tile-icon.cl) {
+    background: var(--color-bg);
+    border: 1px solid color-mix(in srgb, var(--color-text) 7%, transparent);
+    box-shadow: 0 8px 22px -14px rgb(60 40 20 / 0.35);
+    padding: var(--space-3) var(--space-1) var(--space-2);
+  }
+  :global(:root[data-theme="dark"]) .tile:has(.tile-icon.cl) {
+    background: var(--color-surface);
+  }
+  .tile .tile-icon.cl {
+    inline-size: auto;
+    block-size: auto;
+    background: none;
+    border: 0;
+    box-shadow: none;
   }
   .tile-icon.cl :global(.cicon) {
-    inline-size: 2.15rem;
-    block-size: 2.15rem;
+    inline-size: 3.3rem;
+    block-size: 3.3rem;
+    filter: drop-shadow(0 6px 8px rgb(60 40 20 / 0.18));
+  }
+  .tile:hover .tile-icon.cl {
+    transform: translateY(-3px) scale(1.06);
+  }
+  .pillar-ic.cl {
+    background: none;
+    border: 0;
+    box-shadow: none;
   }
   .pillar-ic.cl :global(.cicon) {
-    inline-size: 1.3rem;
-    block-size: 1.3rem;
+    inline-size: 1.8rem;
+    block-size: 1.8rem;
+  }
+  @media (max-width: 40rem) {
+    .tile-group .tiles {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-2);
+    }
   }
   .tile-group + .tile-group {
     margin-block-start: var(--space-3);

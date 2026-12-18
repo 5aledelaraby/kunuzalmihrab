@@ -41,7 +41,7 @@ export type SectionIcon =
   | "school";
 
 /**
- * img: the section's coloured picture in public/icons/c (Microsoft Fluent Emoji, flat style, MIT
+ * img: the section's coloured picture in public/icons/c (Microsoft Fluent Emoji, 3D style, MIT
  * licence), used where sections are listed as tiles; the line icon stays for small places.
  */
 export const SECTION_STYLE: Record<string, { icon: SectionIcon; c: string; img: string }> = {

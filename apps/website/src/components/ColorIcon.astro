@@ -1,6 +1,6 @@
 ---
 /**
- * A section's coloured picture (public/icons/c, Microsoft Fluent Emoji, flat style, MIT licence).
+ * A section's coloured picture (public/icons/c, Microsoft Fluent Emoji, 3D style, MIT licence).
  * Decorative: the link's text names the section.
  */
 import { sectionStyle } from "../lib/section-style";
@@ -15,4 +15,4 @@ const { href, name, size = 32 } = Astro.props;
 const img = name ?? sectionStyle(href ?? "").img;
 ---
 
-<img class="cicon" src={`/icons/c/${img}.svg`} alt="" width={size} height={size} loading="lazy" decoding="async" />
+<img class="cicon" src={`/icons/c/${img}.webp`} alt="" width={size} height={size} loading="lazy" decoding="async" />

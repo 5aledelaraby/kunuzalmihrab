@@ -189,12 +189,12 @@ const moreActive = !tabs.some(tabActive) && more.some((m) => active(m.href));
     inline-size: 2.2rem;
     block-size: 2.2rem;
     border-radius: 30%;
-    background: color-mix(in srgb, var(--c, var(--color-primary)) 14%, var(--color-bg));
-    border: 1px solid color-mix(in srgb, var(--c, var(--color-primary)) 22%, transparent);
+    background: none;
   }
   .more-ic :global(.cicon) {
-    inline-size: 1.45rem;
-    block-size: 1.45rem;
+    inline-size: 2rem;
+    block-size: 2rem;
+    filter: drop-shadow(0 3px 4px rgb(60 40 20 / 0.18));
   }
   .more-group {
     margin: var(--space-3) 0 0;

@@ -2658,13 +2658,12 @@ main h1.page-title::after {
   inline-size: 2.8rem;
   block-size: 2.8rem;
   border-radius: 0.9rem;
-  background: color-mix(in srgb, var(--c, #1f7a5a) 13%, var(--color-bg));
-  border: 1px solid color-mix(in srgb, var(--c, #1f7a5a) 22%, transparent);
   margin-block-end: var(--space-1);
 }
 .tl-ic .cicon {
-  inline-size: 1.8rem;
-  block-size: 1.8rem;
+  inline-size: 2.6rem;
+  block-size: 2.6rem;
+  filter: drop-shadow(0 4px 6px rgb(60 40 20 / 0.18));
 }
 .tl-p {
   line-height: 2;
