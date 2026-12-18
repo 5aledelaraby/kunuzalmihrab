@@ -1,4 +1,6 @@
 ---
+import { formatNumber } from "@mihrab/i18n";
+import { COLLECTIONS, hadithCount, hadithCountAr } from "../../lib/hadith-books";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
@@ -51,6 +53,16 @@ const jsonLd = [{
     <Breadcrumbs locale={locale} items={[{ name: L.title, href: `/${locale}/hadith` }]} />
     <h1>{L.title}</h1>
     <p class="lead">{L.intro}</p>
+    <nav class="hb-cols" aria-label={locale === "ar" ? "كتب الحديث" : "Hadith collections"}>
+      {COLLECTIONS.map((c) => (
+        <a class="card hb-col" href={`/${locale === "ar" ? "ar" : "en"}/hadith/${c.id}`}>
+          <strong>{locale === "ar" ? c.ar : c.en}</strong>
+          <span class="muted small">
+            {locale === "ar" ? hadithCountAr(hadithCount(c), (v) => formatNumber("ar", v)) : `${hadithCount(c)} hadith`}
+          </span>
+        </a>
+      ))}
+    </nav>
     <div class="hadith" data-hadith data-lang={locale} data-l={JSON.stringify(L)}>
       <p class="muted" data-status role="status" aria-live="polite">{L.loading}</p>
       <div data-view></div>
@@ -64,6 +76,18 @@ const jsonLd = [{
 </script>
 
 <style>
+  .hb-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+    gap: var(--space-2);
+    margin-block: var(--space-3) var(--space-5);
+  }
+  .hb-col {
+    display: grid;
+    gap: 0.2rem;
+    padding: var(--space-3) var(--space-4);
+    border-inline-start: 4px solid #a8473f;
+  }
   .hadith :global(.cats) {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));

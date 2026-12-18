@@ -551,6 +551,50 @@
       },
       "status": "compliant",
       "action": "Keep the file verbatim; name and link the Quranic Arabic Corpus wherever roots are shown."
+    },
+    {
+      "path": "data/hadith/collections.json",
+      "sha256": "a515708ddb4166d9b7fa9e910295eeb001b537c526d3267ab5bd7e3ee2d7ee20",
+      "hashed": true,
+      "records": 10578,
+      "contains": [
+        "Sahih al-Bukhari, Sahih Muslim and an-Nawawi's Forty: fully vocalized Arabic text, numbers, books; Arabic book titles added by MIHRAB (owner review)"
+      ],
+      "sourceIds": [
+        "hadith-api"
+      ],
+      "provider": "fawazahmed0/hadith-api (editions ara-bukhari, ara-muslim, ara-nawawi), built by tools/hadith/build_hadith.py (white space and direction marks cleaned; Muslim grouped by Abd al-Baqi number)",
+      "providerVersion": "GitHub main, 2026-12-18",
+      "retrievedAt": "2026-12-18T08:05:00Z",
+      "licence": {
+        "document": "The Unlicense (public domain dedication), LICENSE in https://github.com/fawazahmed0/hadith-api",
+        "documentDate": null,
+        "readOn": "2026-12-18"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "Public domain dedication."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "Public domain dedication."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Public domain dedication."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Only white space and direction marks were changed; the hadith text is as received."
+        },
+        "aiUse": {
+          "value": "allowed",
+          "note": "Public domain dedication."
+        }
+      },
+      "status": "compliant",
+      "action": "Keep the text as received; credit the hadith-api project on the collection pages."
     }
   ]
 }

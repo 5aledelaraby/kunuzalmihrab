@@ -1,0 +1,155 @@
+---
+/**
+ * The hadith of one book (or of an-Nawawi's Forty), each with its number, its own link (#h123)
+ * and a copy-link button; a box filters them by words (Arabic letters compared without marks).
+ */
+import { formatNumber, type Locale } from "@mihrab/i18n";
+
+interface Props {
+  locale: Locale;
+  hadith: [string, string][];
+  /** For copied links and the shared text: «صحيح البخاري — كتاب الإيمان». */
+  source: string;
+}
+const { locale, hadith, source } = Astro.props;
+const ar = locale === "ar";
+const num = (s: string) => (ar ? s.split(".").map((p) => formatNumber("ar", Number(p))).join("/") : s.replace(".", "/"));
+---
+
+<div class="hl" data-hadith-list data-source={source} data-done={ar ? "نُسخ الرابط" : "Link copied"}>
+  <label class="hl-filter">
+    <span class="visually-hidden">{ar ? "ابحث في هذه الأحاديث" : "Search these hadith"}</span>
+    <input class="input" type="search" data-hl-filter placeholder={ar ? "ابحث بكلمة في أحاديث هذه الصفحة…" : "Search by a word on this page…"} />
+  </label>
+  <p class="muted small" data-hl-count aria-live="polite"></p>
+  <ol class="hl-list plain">
+    {
+      hadith.map(([n, text]) => (
+        <li id={`h${n.replace(".", "-")}`} class="card hl-item" data-n={n}>
+          <div class="hl-head">
+            <a class="hl-num" href={`#h${n.replace(".", "-")}`}>
+              {num(n)}
+            </a>
+            <button type="button" class="hl-copy" data-hl-copy aria-label={ar ? "نسخ رابط الحديث" : "Copy the hadith link"}>
+              {ar ? "نسخ الرابط" : "Copy link"}
+            </button>
+          </div>
+          <div class="hl-text" lang="ar" dir="rtl">
+            {text.split("\n").map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<script>
+  /** Letters only: marks, tatweel and alef/yaa forms set aside, so a plain search finds a vocalized text. */
+  const plain = (s: string) =>
+    s
+      .normalize("NFD")
+      .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")
+      .replace(/[إأآٱ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .toLowerCase();
+
+  function init() {
+    const root = document.querySelector<HTMLElement>("[data-hadith-list]");
+    if (!root) return;
+    const items = [...root.querySelectorAll<HTMLElement>(".hl-item")];
+    const count = root.querySelector<HTMLElement>("[data-hl-count]")!;
+    const ar = document.documentElement.lang === "ar";
+    let index: string[] | null = null;
+    const input = root.querySelector<HTMLInputElement>("[data-hl-filter]")!;
+    let t = 0;
+    input.oninput = () => {
+      window.clearTimeout(t);
+      t = window.setTimeout(() => {
+        const q = plain(input.value.trim());
+        index ??= items.map((li) => plain(li.textContent ?? ""));
+        let shown = 0;
+        items.forEach((li, i) => {
+          const ok = !q || index![i]!.includes(q);
+          li.hidden = !ok;
+          if (ok) shown++;
+        });
+        count.textContent = q ? (ar ? `النتائج: ${shown.toLocaleString("ar-EG")}` : `${shown} hadith`) : "";
+      }, 200);
+    };
+    root.onclick = async (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>("[data-hl-copy]");
+      if (!b) return;
+      const li = b.closest<HTMLElement>(".hl-item")!;
+      const url = `${location.origin}${location.pathname}#${li.id}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        const was = b.textContent;
+        b.textContent = root.dataset.done ?? "✓";
+        window.setTimeout(() => (b.textContent = was), 1600);
+      } catch {
+        // the number link still works
+      }
+    };
+  }
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .hl-filter {
+    display: block;
+    margin-block: var(--space-3) var(--space-1);
+  }
+  .hl-list {
+    list-style: none;
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+  }
+  .hl-item[hidden] {
+    display: none;
+  }
+  .hl-item {
+    scroll-margin-block-start: 5rem;
+  }
+  .hl-item:target {
+    border-color: var(--color-link);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-link) 25%, transparent);
+  }
+  .hl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block-end: var(--space-2);
+  }
+  .hl-num {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 2.6rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, #a8473f 12%, var(--color-surface));
+    color: #a8473f;
+    font-weight: 700;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .hl-copy {
+    border: 0;
+    background: none;
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    cursor: pointer;
+  }
+  .hl-text p {
+    margin: 0 0 var(--space-2);
+    font-size: 1.15rem;
+    line-height: 2.1;
+  }
+  .hl-text p:last-child {
+    margin-block-end: 0;
+  }
+</style>

@@ -1,3 +1,4 @@
+import { COLLECTIONS } from "./hadith-books";
 import { alternates, localizedUrl, type SitemapUrl } from "@mihrab/seo";
 import { ayahs, pageIndex, reciters, riwayat, surahs } from "./data";
 import { GUIDES } from "./guides";
@@ -40,6 +41,10 @@ export const SITEMAPS = {
       "/games/which-surah",
       "/quran/fahras",
       "/quran/sajdah",
+      ...COLLECTIONS.flatMap((c) => [
+        `/hadith/${c.id}`,
+        ...(c.books.length > 1 ? c.books.map((b) => `/hadith/${c.id}/${b.n}`) : []),
+      ]),
       ...HIFZ_ARTICLES.flatMap((a) => variants(`/hifz/${a.slug}`, a.date)),
       "/guides",
       ...GUIDES.flatMap((g) => variants(`/guides/${g.slug}`, g.date)),

@@ -88,7 +88,8 @@ export const localePaths = () => LOCALES.map((locale) => ({ params: { locale } }
 /** Pages made only in the full languages (Arabic, English): see FULL_LOCALES. */
 export const fullLocalePaths = () => FULL_LOCALES.map((locale) => ({ params: { locale } }));
 /** Paths that exist only in the full languages (other languages are redirected by the site worker). */
-export const FULL_ONLY = /^\/(quran\/(page|juz|hizb)(\/|$)|reciters\/|library$|encyclopedia$|sources$)/;
+export const FULL_ONLY =
+  /^\/(quran\/(page|juz|hizb)(\/|$)|reciters\/|hadith\/|library$|encyclopedia$|sources$)/;
 /** The languages the memorization articles and the guides are written in (lib/articles-i18n.ts). */
 export const ARTICLE_LOCALES = [
   "ar",
