@@ -1,3 +1,4 @@
+/* global window, document, console */
 // Reels Studio, Phase B: three visual directions rendered from one template.
 // Internal review only. Nothing is published. Audio is fetched for the test and deleted afterwards.
 // usage: node tools/reels-studio/phase-b.mjs <outDir> [world ...]
