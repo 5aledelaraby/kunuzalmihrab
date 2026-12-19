@@ -10,7 +10,7 @@ Principle: nothing is used unless it has a record. Procedural and original asset
 4. **Licensed stock** (photo or video): only with a licence that allows commercial social-media use and no model/property issues; licence receipt stored.
 5. **Fonts**: Amiri Quran, IBM Plex Sans Arabic, Inter (self-hosted from npm, open licences already recorded in `THIRD_PARTY_NOTICES.md`).
 
-Never: an image found on the web without a licence, screenshots of other apps or videos, brand logos, anything with people or animals unless the owner changes the visual policy.
+Never: an image found on the web without a licence, screenshots of other apps or videos, brand logos, real identifiable people without a release.
 
 ## 2. Record schema (`data/reels/assets.json`, to be added in Phase D)
 
@@ -29,8 +29,7 @@ Never: an image found on the web without a licence, screenshots of other apps or
     "attribution": null
   },
   "content_review": {
-    "no_people": true,
-    "no_animals": true,
+    "people_or_animals": "none | generated | licensed (record the release)",
     "no_text": true,
     "reviewed_by": "owner",
     "date": "2026-12-20"

@@ -5,7 +5,7 @@ How it works: Claude writes a precise request; the owner gives it to ChatGPT; th
 ## 1. Rules for every asset
 
 - Original work or properly licensed; the owner confirms the licence/terms of the tool that made it. Provenance is recorded in `docs/reels-studio/assets/PROVENANCE.md` (tool, date, prompt, licence, author).
-- No people, no faces, no animals, no text inside images, no logos or marks of others, no calligraphy of Quranic text (the studio draws all text itself).
+- People, animals, birds and trees are allowed (owner decision, 2026-12-19). No text inside images, no logos or marks of others, no calligraphy of Quranic text (the studio draws all text itself).
 - No resemblance to a known artwork, building photo, or brand design.
 - Delivered as lossless files (PNG for stills, MP4 H.264 for loops) in the exact sizes below.
 
@@ -31,7 +31,7 @@ How it works: Claude writes a precise request; the owner gives it to ChatGPT; th
 
 - **Why:** Light and nature worlds.
 - **Deliver:** 6 seamless loops, 1080x1920, 24 fps, 12 s, MP4 H.264, no audio: dawn sky, drifting mist, rain on glass (blurred), dust in a light beam, night sky with slow clouds, lattice light patterns.
-- **Spec:** low detail in the centre third; dark enough that ivory text reaches 7:1 contrast; no people or animals; no text; no watermark.
+- **Spec:** low detail in the centre third; dark enough that ivory text reaches 7:1 contrast; no text; no watermark.
 - **Integrate:** `apps/reels/assets/worlds/<name>.mp4` plus an entry in `PROVENANCE.md`.
 - **Validate:** Claude runs the contrast check on 20 sampled frames, checks loop seams, file size under 8 MB each, and records the licence terms of the generator used.
 
@@ -56,11 +56,11 @@ For each received asset the owner sends: the file, the tool and date, and the li
 
 ## 5. Second batch of requests (for the template library)
 
-Common rules apply (section 1). Ask ChatGPT for **originals only**: no people, no animals, no text, no logos, no resemblance to known artworks or famous buildings. The owner confirms the tool's terms for commercial use and sends them with the file.
+Common rules apply (section 1). Ask ChatGPT for **originals only**: no text, no logos, no resemblance to known artworks or famous buildings. The owner confirms the tool's terms for commercial use and sends them with the file.
 
 ### R5. Layered illustrated landscape set (template F, parallax)
 
-- **Why:** an illustrated storytelling world with real depth, using no living beings.
+- **Why:** an illustrated storytelling world with real depth, using hills, trees and, if wanted, animals.
 - **Deliver:** 3 scenes, each as 5 separate transparent PNG layers (sky, far hills, mid hills, near hills or dunes, foreground silhouettes), all 2400 x 4000 px, same framing so the layers stack exactly. Scenes: dawn desert, calm night valley with moon, soft rain over hills.
 - **Style:** flat paper-cut look, limited palette (deep blue, emerald, warm gold, ivory), soft gradients, no outlines, no text.
 - **Animation:** sky drifts 4 px/s, each nearer layer moves faster; slow 3% camera push.
@@ -71,7 +71,7 @@ Common rules apply (section 1). Ask ChatGPT for **originals only**: no people, n
 
 - **Why:** a richer alternative to the procedural dunes.
 - **Deliver:** 6 vertical looping clips, 1080 x 1920, 24 fps, 12 s, H.264 MP4, no audio: mountain mist at dawn, ocean horizon at dusk, rain on leaves, clouds crossing a blue sky, sunlight through a forest canopy (no animals), starry desert sky time-lapse.
-- **Rules:** slow camera, low detail in the middle third, dark enough for ivory text at 7:1 contrast, no watermark, no birds or people.
+- **Rules:** slow camera, low detail in the middle third, dark enough for ivory text at 7:1 contrast, no watermark.
 - **Integrate:** `apps/reels/assets/plates/` (video plates live in object storage; the repository keeps records and checksums).
 - **Validate:** contrast on 20 sampled frames, seamless loop, licence terms stored.
 

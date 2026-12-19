@@ -15,7 +15,7 @@ One Quranic identity, many creative worlds. Every template shares the same **fra
 | Timing         | Word highlight or reveal only from verified word segments; if the segments do not match the words 1:1 the job stops                                                                    |
 | Time           | A single clock `setTime(t)`; no wall-clock, no randomness except seeded                                                                                                                |
 | Motion limits  | no luminance change above 20% within 250 ms; no strobing; slow camera drift only                                                                                                       |
-| No             | music, sound effects, people, animals, text inside background images                                                                                                                   |
+| No             | music, sound effects, text inside background images, depictions of unseen religious matters                                                                                            |
 
 ## 2. Implemented (demo status)
 
