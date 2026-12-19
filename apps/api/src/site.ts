@@ -20,7 +20,7 @@ import { handleNotify } from "./notify";
 import { handleRecite, type ReciteEnv } from "./recite";
 import { cleanQuranIdSessions, handleQuranId, isQidRoute, type QidEnv } from "./quran-id";
 import { runWatch } from "./watch";
-import { postToFacebook } from "./facebook-post";
+import { postIntro, postToFacebook } from "./facebook-post";
 
 export { NotifyHub } from "./notify-hub-do";
 
@@ -123,6 +123,7 @@ export default {
         ? handleAudioRoute(request, env)
         : edgeCached(request, ctx, () => handleAudioRoute(request, env));
     if (url.pathname === "/geo") return geo(request);
+    if (url.pathname === "/fb/intro" && request.method === "POST") return postIntro(env);
     if (url.pathname === "/.well-known/assetlinks.json") return assetLinks();
     if (url.pathname === "/t") return handleNotify(request, env, ctx);
     if (url.pathname === "/recite") return handleRecite(request, env);

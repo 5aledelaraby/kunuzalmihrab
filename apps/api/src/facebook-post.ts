@@ -75,3 +75,37 @@ export async function postToFacebook(
   }
   return "posted";
 }
+
+/** The page's first post (owner request 2026-12-19), with the site's share picture. */
+export const INTRO = [
+  "كنوز المحراب: موقع إسلامي مجاني بالعربية والإنجليزية.",
+  "",
+  "فيه المصحف كاملًا للقراءة والاستماع بأصوات كبار القرّاء، والتفسير الميسّر، ومواقيت الصلاة، والأذكار، وأحاديث صحيح البخاري وصحيح مسلم والأربعين النووية، ودروس التجويد مع فاحص للتلاوة، وبرنامج للحفظ والتسميع.",
+  "",
+  "وهنا على الصفحة: كل يوم آية، وحديث أو ذكر، ودعاء من القرآن.",
+  "",
+  `${SITE}`,
+].join("\n");
+
+/**
+ * POST /fb/intro: posts INTRO once ever (a KV mark); later calls do nothing, so the address
+ * needs no secret.
+ */
+export async function postIntro(env: FacebookEnv, upstream: Fetcher = fetch): Promise<Response> {
+  const token = env.FB_PAGE_TOKEN?.trim();
+  if (!token || !env.WATCH) return Response.json({ ok: false, error: "not_configured" }, { status: 503 });
+  if (await env.WATCH.get("fb_intro"))
+    return Response.json({ ok: false, error: "already_posted" }, { status: 409 });
+  await env.WATCH.put("fb_intro", new Date().toISOString());
+  const sent = await upstream(`${GRAPH}/me/photos`, {
+    method: "POST",
+    body: new URLSearchParams({ url: `${SITE}/brand/og-ar.png`, message: INTRO, access_token: token }),
+  });
+  const body = (await sent.json().catch(() => null)) as { id?: string; error?: { message?: string } } | null;
+  if (!sent.ok)
+    return Response.json(
+      { ok: false, error: body?.error?.message?.slice(0, 300) ?? sent.status },
+      { status: 502 },
+    );
+  return Response.json({ ok: true, id: body?.id ?? null });
+}

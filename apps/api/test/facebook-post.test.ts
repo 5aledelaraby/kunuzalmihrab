@@ -66,3 +66,19 @@ describe("Facebook page posts", () => {
     expect(await postToFacebook({ WATCH: s, FB_PAGE_TOKEN: "x" }, now, up)).toBe("skipped");
   });
 });
+
+describe("Facebook intro post", () => {
+  it("posts once ever, then refuses", async () => {
+    const { postIntro } = await import("../src/facebook-post");
+    const s = store();
+    let calls = 0;
+    const up = async () => {
+      calls++;
+      return new Response('{"id":"9"}');
+    };
+    expect((await postIntro({ WATCH: s }, up)).status).toBe(503);
+    expect((await postIntro({ WATCH: s, FB_PAGE_TOKEN: "t" }, up)).status).toBe(200);
+    expect((await postIntro({ WATCH: s, FB_PAGE_TOKEN: "t" }, up)).status).toBe(409);
+    expect(calls).toBe(1);
+  });
+});
