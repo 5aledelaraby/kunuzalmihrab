@@ -62,3 +62,15 @@ Cloudflare Workers Paid USD 5/month if Containers are used (usage included cover
 ## Correction 2026-12-19: no draft mode is documented
 
 Meta's Reels publishing guide (read 2026-12-19) lists only `video_state=PUBLISHED`, says publishing to a Page is public, and does not describe a draft or test mode. So the first upload to the live Page is a real public Reel. The Page token needs `pages_show_list`, `pages_read_engagement` and `pages_manage_posts`, which is what the current Cloudflare secret already has. Status fields match the guide: `video_status`, `uploading_phase`, `processing_phase`, `publishing_phase`, each with `status`; errors under `error.message`.
+
+## Running it (decided 2026-12-19): GitHub Actions
+
+Workflow `.github/workflows/reels.yml` runs `tools/reels-studio/publish-reel.mjs` on a GitHub runner (render, measure, quality gate, caption, publish, log). Nothing is hosted: the finished video goes from the runner straight to Meta, and Quran Foundation audio is downloaded during the run and deleted by it.
+
+- **Secret:** repository secret `FB_PAGE_TOKEN` (the Page access token). Never in chat, never in the repo.
+- **First run:** Actions > Reels > Run workflow, mode `dry` (renders and checks, keeps the video one day as an artifact), then mode `publish` for the first public Reel.
+- **Schedule:** runs only when the repository variable `REELS_MODE` is exactly `publish`. Six cron times a day; each day one morning and one evening time is chosen, rotating, so posting times change daily. Two Reels a day.
+- **Pause:** set `REELS_MODE` to anything else (for example `paused`). Or delete the secret.
+- **Duplicates:** the log of posted Reels lives on branch `reels-state` (`reels-log.json`); a slot already published that day is skipped.
+- **Failures:** a failed run fails the workflow and GitHub emails the owner. A passage that fails timing or the quality gate is replaced by the next passage in the rotation (up to 6 tries).
+- **Cost:** free GitHub-hosted runner minutes; a run takes roughly 5 to 8 minutes.
