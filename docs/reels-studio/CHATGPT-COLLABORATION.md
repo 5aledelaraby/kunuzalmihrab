@@ -70,7 +70,7 @@ Common rules apply (section 1). Ask ChatGPT for **originals only**: no text, no 
 ### R6. Cinematic nature plates (template A, photographic look)
 
 - **Why:** a richer alternative to the procedural dunes.
-- **Deliver:** 6 vertical looping clips, 1080 x 1920, 24 fps, 12 s, H.264 MP4, no audio: mountain mist at dawn, ocean horizon at dusk, rain on leaves, clouds crossing a blue sky, sunlight through a forest canopy (no animals), starry desert sky time-lapse.
+- **Deliver:** 6 vertical looping clips, 1080 x 1920, 24 fps, 12 s, H.264 MP4, no audio: mountain mist at dawn, ocean horizon at dusk, rain on leaves, clouds crossing a blue sky, sunlight through a forest canopy, starry desert sky time-lapse.
 - **Rules:** slow camera, low detail in the middle third, dark enough for ivory text at 7:1 contrast, no watermark.
 - **Integrate:** `apps/reels/assets/plates/` (video plates live in object storage; the repository keeps records and checksums).
 - **Validate:** contrast on 20 sampled frames, seamless loop, licence terms stored.
