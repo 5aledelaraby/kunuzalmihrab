@@ -53,3 +53,46 @@ For each received asset the owner sends: the file, the tool and date, and the li
 | R2      |          |           |            |
 | R3      |          |           |            |
 | R4      |          |           |            |
+
+## 5. Second batch of requests (for the template library)
+
+Common rules apply (section 1). Ask ChatGPT for **originals only**: no people, no animals, no text, no logos, no resemblance to known artworks or famous buildings. The owner confirms the tool's terms for commercial use and sends them with the file.
+
+### R5. Layered illustrated landscape set (template F, parallax)
+
+- **Why:** an illustrated storytelling world with real depth, using no living beings.
+- **Deliver:** 3 scenes, each as 5 separate transparent PNG layers (sky, far hills, mid hills, near hills or dunes, foreground silhouettes), all 2400 x 4000 px, same framing so the layers stack exactly. Scenes: dawn desert, calm night valley with moon, soft rain over hills.
+- **Style:** flat paper-cut look, limited palette (deep blue, emerald, warm gold, ivory), soft gradients, no outlines, no text.
+- **Animation:** sky drifts 4 px/s, each nearer layer moves faster; slow 3% camera push.
+- **Integrate:** `apps/reels/assets/illustrated/<scene>/<layer>.png`; recorded in `data/reels/assets.json`.
+- **Validate:** layers align, edges clean (no halos), safe area behind the verse stays quiet, file size under 4 MB per layer.
+
+### R6. Cinematic nature plates (template A, photographic look)
+
+- **Why:** a richer alternative to the procedural dunes.
+- **Deliver:** 6 vertical looping clips, 1080 x 1920, 24 fps, 12 s, H.264 MP4, no audio: mountain mist at dawn, ocean horizon at dusk, rain on leaves, clouds crossing a blue sky, sunlight through a forest canopy (no animals), starry desert sky time-lapse.
+- **Rules:** slow camera, low detail in the middle third, dark enough for ivory text at 7:1 contrast, no watermark, no birds or people.
+- **Integrate:** `apps/reels/assets/plates/` (video plates live in object storage; the repository keeps records and checksums).
+- **Validate:** contrast on 20 sampled frames, seamless loop, licence terms stored.
+
+### R7. Ornament pack (vector)
+
+- **Why:** frames, dividers and corner pieces for the typography and manuscript templates.
+- **Deliver:** SVG: 4 border frames in a 1080 x 1350 area (leave the middle empty), 6 dividers (about 600 px wide), 4 corner ornaments, one rosette, all single-colour paths (fill `currentColor`) so we can recolour them.
+- **Rules:** geometric or floral Islamic ornament only; no calligraphy of Quranic text; clean paths, no embedded raster.
+- **Validate:** opens as a single `<svg>` without external references, recolours correctly, strokes scale.
+
+### R8. Colour and mood review
+
+- **Why:** an outside eye on the 8 template demos before more are built.
+- **Task:** look at the contact sheet and videos the owner brings, rank the templates, flag legibility or taste problems, suggest 3 additional creative worlds that fit the identity.
+- **Deliver:** a short list the owner pastes back.
+
+### Acceptance log (continued)
+
+| Request | Received | Validated | Integrated |
+| ------- | -------- | --------- | ---------- |
+| R5      |          |           |            |
+| R6      |          |           |            |
+| R7      |          |           |            |
+| R8      |          |           |            |
