@@ -50,7 +50,7 @@ export const SECTION_STYLE: Record<string, { icon: SectionIcon; c: string; img: 
   "": { icon: "homeV", c: "#1f7a5a", img: "k/home" },
   "/quran": { icon: "quran", c: "#1f7a5a", img: "k/quran" },
   "/quran/page": { icon: "mushaf", c: "#2b7d6e", img: "k/mushaf" },
-  "/hifz": { icon: "brain", c: "#14808a", img: "brain" },
+  "/hifz": { icon: "brain", c: "#14808a", img: "k/hifz" },
   "/reciters": { icon: "micVintage", c: "#2f6aa8", img: "studio_microphone" },
   "/radio": { icon: "radio", c: "#b07a1f", img: "radio" },
   "/khatma": { icon: "khatma", c: "#45559e", img: "spiral_calendar" },
