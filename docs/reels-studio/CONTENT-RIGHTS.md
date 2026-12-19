@@ -61,10 +61,10 @@ Recommendation: option 1 for everything published on social media. Verification 
 
 ## 5. Open actions
 
-| Action                                                        | Owner               | Status  |
-| ------------------------------------------------------------- | ------------------- | ------- |
-| Quran Foundation: which reciters are cleared for social video | owner (letter sent) | waiting |
-| MP3Quran: written permission                                  | owner (letter sent) | waiting |
-| King Fahd Complex: confirm video use                          | owner (letter sent) | waiting |
-| Choose the Quran text source (section 4)                      | owner               | open    |
-| Store replies and record them in the licence register         | Claude on request   | open    |
+| Action                                                        | Owner               | Status                                                                                                                                                                                                                                    |
+| ------------------------------------------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Quran Foundation: which reciters are cleared for social video | owner               | owner reports approval (2026-12-19, said in chat). The written reply is not attached yet, so the recordings stay `pending`. Needed to switch them to `publishable`: the reply text or email id, and which reciters and platforms it names |
+| MP3Quran: written permission                                  | owner (letter sent) | waiting                                                                                                                                                                                                                                   |
+| King Fahd Complex: confirm video use                          | owner (letter sent) | waiting                                                                                                                                                                                                                                   |
+| Choose the Quran text source (section 4)                      | owner               | open                                                                                                                                                                                                                                      |
+| Store replies and record them in the licence register         | Claude on request   | open                                                                                                                                                                                                                                      |
