@@ -63,6 +63,7 @@ const date = (iso: string) => new Date(iso).toLocaleDateString(locale === "ar" ?
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "sources.title"), href: `/${locale}/sources` }]} />
     <h1>{t(locale, "sources.title")}</h1>
     <p class="lead">{t(locale, PUBLIC_SITE ? "sources.introPublic" : "sources.intro")}</p>
+    <p>{locale === "ar" ? "بيانات القرآن مقدّمة من Quran Foundation." : "Quran data provided by Quran Foundation."}</p>
     {
       datasets.map((d) => (
         <section>
