@@ -118,3 +118,7 @@ Quality gates for every code change are the repository's existing ones (format, 
 | open       | Remotion benchmark not started: its licence terms for our case are not read yet (the licence page lists sub-pages only)                                                                    | Read Remotion "License & Pricing" before any benchmark                                                |
 
 Nothing is wired into the worker, deployed or public. Publishing stays off until the owner authorises it.
+
+## Owner decision 2026-12-19: rotation pool
+
+The pool is **all templates** in the library and **all chapter reciters** the Quran Foundation catalogue offers with word timing (Afasy, Sudais, Shuraym, Rifai, Shatri, Husary, Minshawi, Abdul Basit, Dussary, Tunaiji). The planner rotates through all of them without repeating the last template, palette or reciter. A reciter is only scheduled for publishing once it has a `publishable` rights record; until then it is planning and preview only. The quality gate enforces this.

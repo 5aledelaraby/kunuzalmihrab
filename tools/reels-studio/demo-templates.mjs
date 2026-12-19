@@ -45,6 +45,9 @@ const RECITERS_AR = {
   4: "الشيخ أبو بكر الشاطري",
   6: "الشيخ محمود خليل الحصري",
   9: "الشيخ محمد صديق المنشاوي",
+  2: "الشيخ عبد الباسط عبد الصمد",
+  97: "الشيخ ياسر الدوسري",
+  161: "الشيخ خليفة الطنيجي",
 };
 if (!RECITERS_AR[RECITER]) throw new Error("unknown reciter " + RECITER);
 const AD = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
