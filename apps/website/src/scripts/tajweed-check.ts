@@ -5,7 +5,7 @@
  * (lib/tajweed-check/imam.ts) against the ayah's reference script (public/data/tajweed-ref).
  * The recording is not sent anywhere and is not kept.
  */
-import { captureWorklet, micContext, openMic, releaseMic } from "../lib/mic-audio";
+import { captureWorklet, micContext, openMic, releaseMic, running } from "../lib/mic-audio";
 import { hear, load } from "../lib/tajweed-check/hear";
 import {
   listen,
@@ -89,6 +89,7 @@ class Recorder {
     const sink = ctx.createMediaStreamDestination();
     node.connect(sink);
     this.nodes = [source, node, sink];
+    await running(ctx);
   }
 
   async stop(): Promise<Float32Array> {
@@ -237,6 +238,11 @@ function init() {
     } catch (e) {
       console.warn("[kunuz-al-mihrab] tajweed check", e);
       status.textContent = T.failed!;
+      // ?debug=1 in the address: the technical reason under the message (to report a problem).
+      if (new URLSearchParams(location.search).has("debug")) {
+        const why = e instanceof Error ? `${e.name}: ${e.message}` : String(e);
+        status.textContent += ` [${why.slice(0, 200)} · ${(audio.length / RATE).toFixed(1)}s]`;
+      }
     } finally {
       recBtn.disabled = false;
     }

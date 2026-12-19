@@ -6,7 +6,7 @@
  * keeping the reader's place (align.ts, open end). The session is also recorded, compressed, to
  * listen to later, and the moments of the mistakes are kept as short clips (WAV).
  */
-import { captureWorklet, micContext, openMic, releaseMic } from "../../lib/mic-audio";
+import { captureWorklet, micContext, openMic, releaseMic, running } from "../../lib/mic-audio";
 import { align, type WordState } from "./align";
 import { ReciteError, encodeWav, recognize, recordingType } from "./voice";
 
@@ -292,6 +292,7 @@ export class LiveSession {
     source.connect(node);
     node.connect(sink);
     this.nodes = [source, node, sink];
+    await running(ctx);
     // The compressed recording, to listen to later and to send to a teacher.
     try {
       const type = recordingType();
