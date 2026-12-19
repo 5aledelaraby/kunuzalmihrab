@@ -96,3 +96,10 @@ Common rules apply (section 1). Ask ChatGPT for **originals only**: no people, n
 | R6      |          |           |            |
 | R7      |          |           |            |
 | R8      |          |           |            |
+
+## 6. Adjustments after checking what ChatGPT can deliver (2026-12-19)
+
+- **R6 is requested as still images, not video.** Image generation gives stills; Claude animates them in code (slow push, parallax from the layers, light and dust). Portrait size 1024 x 1536; the important content stays inside the central 56% of the width because the video crop is 9:16 (864 x 1536 area, scaled up).
+- **R5 is generated one layer at a time**, with the same size and the same horizon positions stated in each prompt. Alignment between separately generated layers is not guaranteed; Claude checks it and rejects what does not stack.
+- **R7 is requested as SVG source code**, which ChatGPT can write directly. Claude validates and cleans it.
+- **R8** needs the contact sheet and videos attached by the owner.
