@@ -37,6 +37,8 @@
       "/geo",
       "/.well-known/assetlinks.json",
       "/recite",
+      // The Facebook page's one-time introduction post (src/facebook-post.ts).
+      "/fb/intro",
       // Sign-in with Quran ID and the signed-in user's sync (src/quran-id.ts).
       "/auth/quran/*",
       "/qf-user/*",
