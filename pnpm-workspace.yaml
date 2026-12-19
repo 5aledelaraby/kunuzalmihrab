@@ -2,7 +2,11 @@ packages:
   - apps/*
   - packages/*
 
-onlyBuiltDependencies:
-  - esbuild
-  - workerd
-  - sharp
+allowBuilds:
+  esbuild: true
+  workerd: true
+  sharp: true
+  protobufjs: false
+
+overrides:
+  css-what: ^8.1.0

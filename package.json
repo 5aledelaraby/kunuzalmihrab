@@ -3,7 +3,7 @@
   "private": true,
   "description": "MIHRAB — مِحراب: Quran, recitation, radio, knowledge and reflection platform",
   "type": "module",
-  "packageManager": "pnpm@10.28.0",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=22.13"
   },
@@ -51,10 +51,5 @@
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2",
     "zod": "^4.6.7"
-  },
-  "pnpm": {
-    "overrides": {
-      "css-what": "^8.1.0"
-    }
   }
 }
