@@ -6,3 +6,4 @@ export * from "./gate";
 export * from "./caption";
 export * from "./jobs";
 export * from "./facebook-reels";
+export * from "./tanzil";

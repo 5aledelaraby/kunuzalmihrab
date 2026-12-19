@@ -684,6 +684,50 @@
       },
       "status": "compliant",
       "action": "Show the example ayahs from Quran Foundation at view time, with credit."
+    },
+    {
+      "path": "data/sources/tanzil-quran-uthmani-marks-1.1.txt",
+      "sha256": "54ea3b2f689f39dec2808361fec957f62a965ae029dcde7f9f21d65a844448e5",
+      "hashed": true,
+      "records": 6236,
+      "contains": [
+        "Uthmani verse text with pause marks, one line per ayah (surah|ayah|text), kept exactly as downloaded with Tanzil's header"
+      ],
+      "sourceIds": [
+        "tanzil-quran-text"
+      ],
+      "provider": "Tanzil Project (tanzil.net) — Quran text, Uthmani, version 1.1, pause marks included",
+      "providerVersion": "1.1 (header says 2007-2026)",
+      "retrievedAt": "2026-12-19T09:00:00Z",
+      "licence": {
+        "document": "header of the file itself (Creative Commons Attribution 3.0; verbatim copies only; source named and link to tanzil.net; header kept in copies)",
+        "documentDate": "2026",
+        "readOn": "2026-12-19"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "Any website or application if Tanzil Project is named and tanzil.net is linked."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "Verbatim copies may be kept and distributed; the file keeps its header."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Verbatim only, with the header; changing the text is not allowed."
+        },
+        "modify": {
+          "value": "not_allowed",
+          "note": "Changing the text is not allowed. The reader only leaves out the basmala that the file puts in front of ayah 1 of most surahs."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "The header says nothing about AI use; none planned."
+        }
+      },
+      "status": "unknown",
+      "action": "Terms are in the file header (read by Claude 2026-12-19). Owner decided to use Tanzil for social video; once the owner has confirmed the terms, move to compliant. Name Tanzil and link tanzil.net in each caption."
     }
   ]
 }

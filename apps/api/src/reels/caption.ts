@@ -10,6 +10,8 @@ export function buildCaption(input: {
   surahNameAr: string;
   rights: RightsRecord;
   link: string;
+  /** Source line for the Quran text (Tanzil asks for its name and a link). */
+  textSource?: string;
 }): string {
   const verses = input.ayat.map((a) => canonicalText(a.text)).join(" ");
   const first = input.ayat[0]?.key ?? "";
@@ -20,6 +22,7 @@ export function buildCaption(input: {
     `${input.surahNameAr} (${range})`,
     `القارئ: ${input.rights.reciterNameAr}`,
     input.rights.attribution.ar,
+    ...(input.textSource ? [input.textSource] : []),
     input.link,
     "كنوز المحراب · kunuzalmihrab.com",
   ].join("\n\n");
