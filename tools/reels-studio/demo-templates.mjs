@@ -33,7 +33,24 @@ const fail = (msg) => {
 
 // 1. canonical text: the verbatim Tanzil file (same reading rule as apps/api/src/reels/tanzil.ts:
 //    only the basmala that Tanzil puts in front of ayah 1 of most surahs is left out)
-const surah = 112;
+const surah = Number(process.env.SURAH ?? 112);
+const FROM = Number(process.env.FROM ?? 1);
+const TO = Number(process.env.TO ?? 999);
+const RECITER = Number(process.env.RECITER ?? 7);
+const RECITERS_AR = {
+  7: "الشيخ مشاري راشد العفاسي",
+  3: "الشيخ عبد الرحمن السديس",
+  10: "الشيخ سعود الشريم",
+  5: "الشيخ هاني الرفاعي",
+  4: "الشيخ أبو بكر الشاطري",
+  6: "الشيخ محمود خليل الحصري",
+  9: "الشيخ محمد صديق المنشاوي",
+};
+if (!RECITERS_AR[RECITER]) throw new Error("unknown reciter " + RECITER);
+const AD = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+const surahAr = JSON.parse(readFileSync(path.join(repo, "data/quran/surahs.json"), "utf8")).find(
+  (x) => x.number === surah,
+).nameArabic;
 const bare = (t) => t.replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g, "");
 const verses = readFileSync(path.join(repo, "data/sources/tanzil-quran-uthmani-marks-1.1.txt"), "utf8")
   .split("\n")
@@ -47,18 +64,26 @@ const verses = readFileSync(path.join(repo, "data/sources/tanzil-quran-uthmani-m
     }
     return { key: `${s}:${a}`, surah: Number(s), ayah: Number(a), textUthmani: text };
   })
-  .filter((a) => a.surah === surah);
+  .filter((a) => a.surah === surah && a.ayah >= FROM && a.ayah <= TO);
+if (!verses.length) throw new Error("no ayat in range");
+const rangeLabel =
+  verses.length === 1
+    ? `الآية ${AD(verses[0].ayah)}`
+    : `الآيات ${AD(verses[0].ayah)}–${AD(verses[verses.length - 1].ayah)}`;
 
 // 2. word timing + chapter audio from Quran Foundation (reciter 7, al-Afasy murattal)
 const meta = JSON.parse(
   execFileSync("curl", [
     "-sf",
-    `https://api.quran.com/api/v4/chapter_recitations/7/${surah}?segments=true`,
+    `https://api.quran.com/api/v4/chapter_recitations/${RECITER}/${surah}?segments=true`,
   ]).toString(),
 );
 const stamps = meta.audio_file.timestamps;
-const audioFile = path.join(work, `${surah}.mp3`);
+const audioFile = path.join(work, `${RECITER}-${surah}.mp3`);
 if (!existsSync(audioFile)) execFileSync("curl", ["-sf", "-o", audioFile, meta.audio_file.audio_url]);
+const firstStamp = stamps.find((x) => x.verse_key === verses[0].key);
+if (!firstStamp || !firstStamp.segments.length) fail("no word timing for the first ayah");
+const T0 = firstStamp.segments[0][1] - 50; // ms: start 50 ms before the first word
 const timeline = verses.map((v) => {
   const words = v.textUthmani.split(/\s+/).filter(Boolean); // stray spaces in the dataset are ignored; letters and marks are never touched
   const st = stamps.find((s) => s.verse_key === v.key);
@@ -66,11 +91,12 @@ const timeline = verses.map((v) => {
     fail(`${v.key}: ${words.length} words in the text but ${st ? st.segments.length : 0} timing segments`);
   const ws = st.segments.map(([i, from, to], k) => {
     if (i !== k + 1 || to <= from) fail(`${v.key}: bad segment ${JSON.stringify([i, from, to])}`);
-    return { text: words[k], from: PRE + from / 1000, to: PRE + to / 1000 };
+    return { text: words[k], from: PRE + (from - T0) / 1000, to: PRE + (to - T0) / 1000 };
   });
   return { key: v.key, text: words.join(" "), start: ws[0].from, end: ws[ws.length - 1].to, words: ws };
 });
-const lastEnd = PRE + stamps[stamps.length - 1].timestamp_to / 1000;
+const lastWordEnd = timeline[timeline.length - 1].words.at(-1).to;
+const lastEnd = lastWordEnd + 0.3;
 timeline[timeline.length - 1].end = Math.max(timeline[timeline.length - 1].end, lastEnd);
 const total = Math.ceil((lastEnd + 1.4) * FPS) / FPS;
 const nF = Math.ceil(total * FPS);
@@ -84,7 +110,7 @@ execFileSync("ffmpeg", [
   "-i",
   audioFile,
   "-filter_complex",
-  `[0:a]atrim=0:${(lastEnd - PRE + 0.05).toFixed(3)},adelay=${PRE * 1000}|${PRE * 1000},apad=whole_dur=${total},atrim=0:${total},afade=t=in:st=${PRE - 0.05}:d=0.08,afade=t=out:st=${(lastEnd + 0.1).toFixed(2)}:d=0.5,aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11`,
+  `[0:a]atrim=start=${(T0 / 1000).toFixed(3)}:end=${(T0 / 1000 + (lastEnd - PRE) + 0.05).toFixed(3)},asetpts=PTS-STARTPTS,adelay=${PRE * 1000}|${PRE * 1000},apad=whole_dur=${total},atrim=0:${total},afade=t=in:st=${PRE - 0.05}:d=0.08,afade=t=out:st=${(lastEnd + 0.1).toFixed(2)}:d=0.5,aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11`,
   "-c:a",
   "aac",
   "-b:a",
@@ -185,8 +211,8 @@ canvas{position:absolute;left:0;top:0}
 <canvas id="c" width="${W}" height="${H}"></canvas>
 <div class="ref" id="ref"></div>
 <div id="vs"></div>
-<div class="cred" id="reciter" style="top:1400px;font-weight:700;font-size:54px">الشيخ مشاري راشد العفاسي</div>
-<div class="cred" id="surahline" style="top:1480px;font-weight:400;font-size:42px">سورة الإخلاص · الآيات ١–٤</div>
+<div class="cred" id="reciter" style="top:1400px;font-weight:700;font-size:54px">${RECITERS_AR[RECITER]}</div>
+<div class="cred" id="surahline" style="top:1480px;font-weight:400;font-size:42px">سورة ${surahAr} · ${rangeLabel}</div>
 <div class="band"><div class="n">كنوز المحراب</div><div class="u">kunuzalmihrab.com</div></div>
 <script>
 const P=${JSON.stringify({ timeline, env, bands, total, FPS })};
