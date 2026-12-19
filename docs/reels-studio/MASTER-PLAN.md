@@ -109,3 +109,12 @@ Quality gates for every code change are the repository's existing ones (format, 
 4. **`read_insights` permission** on the Meta token (owner regenerates the token; same steps as before) when analytics is built.
 5. **Visual policy:** people, animals, birds, trees and nature are allowed in backgrounds. **Decided by the owner, 2026-12-19.** Still open: whether specific sacred sites may appear as scenery (not used until decided).
 6. Confirm the two-a-day start and the daily slots. Proposed: 05:00 UTC (07:00 Cairo, 08:00 Riyadh) and 17:00 UTC (19:00 Cairo, 20:00 Riyadh). To be revisited with measured data (the audience's countries are not known yet).
+
+## Progress log
+
+| Date       | Done                                                                                                                                                                                       | Next                                                                                                  |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| 2026-12-19 | Phase A docs; 8 template demos with real word timing; core modules (rights, text and timing, planner, gate, caption, jobs, Facebook publisher); Tanzil text source; D1 draft; measure tool | Scene 01 first run (owner, Colab); rights evidence from Quran Foundation; owner confirms Tanzil terms |
+| open       | Remotion benchmark not started: its licence terms for our case are not read yet (the licence page lists sub-pages only)                                                                    | Read Remotion "License & Pricing" before any benchmark                                                |
+
+Nothing is wired into the worker, deployed or public. Publishing stays off until the owner authorises it.
