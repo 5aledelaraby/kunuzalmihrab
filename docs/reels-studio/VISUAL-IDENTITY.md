@@ -29,7 +29,7 @@ Implemented as procedural templates on 2026-12-19: niche, geometry, light, dunes
 | **Nature atmosphere**      | Dawn sky, desert dunes, rain, mist                                                                                                    | Same as above                                                  | No people, no animals                                                                            |
 | **Occasion**               | Ramadan, Friday al-Kahf, Dhul-Hijjah, Ashura, Laylat al-Qadr treatments                                                               | Original                                                       | Palette and ornament shift only; identity unchanged                                              |
 
-Rule (proposed, owner not yet decided): backgrounds do not show people or animals, and do not depict unseen matters (paradise, hell, angels, prophets) or sacred buildings as scenery and never compete with the text. Dark overlay and blur are tuned so the verse passes contrast checks on every frame.
+Rules: backgrounds never show people or animals (**owner decision, 2026-12-19**), and they do not pretend to depict unseen religious matters (from the owner's brief). Whether specific sacred sites may appear as scenery is not decided; until the owner decides, they are not used and never compete with the text. Dark overlay and blur are tuned so the verse passes contrast checks on every frame.
 
 ## 3. Colour
 

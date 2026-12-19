@@ -107,5 +107,5 @@ Quality gates for every code change are the repository's existing ones (format, 
 2. **Permissions in flight:** replies from MP3Quran, Quran Foundation and the King Fahd Complex (letters drafted and sent). Until then only recitations that the Quran Foundation terms cover are candidates, and only after Quran Foundation confirms the reciters.
 3. **Render host:** Cloudflare Containers (needs Workers Paid, USD 5/month) vs a small VPS vs owner's computer. Recommendation in ARCHITECTURE.
 4. **`read_insights` permission** on the Meta token (owner regenerates the token; same steps as before) when analytics is built.
-5. **Visual policy:** no depiction of people or animals in backgrounds (recommended; owner to confirm).
+5. **Visual policy:** no people or animals in backgrounds. **Decided by the owner, 2026-12-19.** Still open: whether specific sacred sites may appear as scenery (not used until decided).
 6. Confirm the two-a-day start and the daily slots. Proposed: 05:00 UTC (07:00 Cairo, 08:00 Riyadh) and 17:00 UTC (19:00 Cairo, 20:00 Riyadh). To be revisited with measured data (the audience's countries are not known yet).
