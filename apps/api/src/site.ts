@@ -20,6 +20,7 @@ import { handleNotify } from "./notify";
 import { handleRecite, type ReciteEnv } from "./recite";
 import { cleanQuranIdSessions, handleQuranId, isQidRoute, type QidEnv } from "./quran-id";
 import { runWatch } from "./watch";
+import { postToFacebook } from "./facebook-post";
 
 export { NotifyHub } from "./notify-hub-do";
 
@@ -29,6 +30,8 @@ interface SiteEnv extends Env, QfEnv, ReciteEnv, QidEnv {
   TELEGRAM_CHAT_ID?: string;
   /** The channel for the daily ayah (@name; empty = off). */
   TELEGRAM_CHANNEL?: string;
+  /** The Facebook page's access token (secret; empty = no posts). */
+  FB_PAGE_TOKEN?: string;
   /** Site watch state (production only). */
   WATCH?: KVNamespace;
   /** Notification hub (production only, src/notify-hub.ts). */
@@ -142,6 +145,11 @@ export default {
     ctx.waitUntil(
       cleanQuranIdSessions(env, new Date()).catch((err: unknown) =>
         console.error(JSON.stringify({ level: "error", route: "quran-id-clean", error: String(err) })),
+      ),
+    );
+    ctx.waitUntil(
+      postToFacebook(env, new Date()).catch((err: unknown) =>
+        console.error(JSON.stringify({ level: "error", route: "facebook-post", error: String(err) })),
       ),
     );
     ctx.waitUntil(

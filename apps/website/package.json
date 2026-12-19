@@ -9,7 +9,8 @@
     "build": "astro build && node scripts/offline-manifest.mjs",
     "preview": "wrangler dev --port 4321",
     "typecheck": "astro check",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "social:build": "tsx scripts/social-posts.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

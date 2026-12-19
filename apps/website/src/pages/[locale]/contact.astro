@@ -21,6 +21,7 @@ const jsonLd = [{
     "@type": "Organization",
     name: "كنوز المحراب",
     url: siteRoot,
+    sameAs: [OWNER.facebook],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
@@ -46,6 +47,7 @@ const jsonLd = [{
       <a class="btn btn-primary" href={OWNER.whatsappLink} rel="noopener" target="_blank">
         {t(locale, "footer.whatsapp")}: <span dir="ltr">{OWNER.whatsappDisplay}</span>
       </a>
+      <a class="btn" href={OWNER.facebook} rel="noopener" target="_blank">Facebook</a>
     </p>
     <form class="contact card" data-contact data-sent={t(locale, "contact.sent")} data-failed={t(locale, "contact.failed")}>
       <label>

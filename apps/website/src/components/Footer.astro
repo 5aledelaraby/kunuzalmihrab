@@ -35,6 +35,8 @@ const guidesWord = articleWords(guidesLocale);
     <p class="rights">{t(locale, "footer.rights")}</p>
     <p class="contact-line">
       {t(locale, "footer.whatsapp")}: <a href={OWNER.whatsappLink} rel="noopener" target="_blank" dir="ltr">{OWNER.whatsappDisplay}</a>
+      <span aria-hidden="true">·</span>
+      <a href={OWNER.facebook} rel="noopener" target="_blank">Facebook</a>
     </p>
     {
       // Owner decision 2026-12-10: no sources link, privacy link or data credits on the public
