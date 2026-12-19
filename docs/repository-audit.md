@@ -12,7 +12,7 @@ Nothing in either prototype was modified or deleted.
 
 ## Environment
 
-- Node 22.23, pnpm 10.28, Turborepo 2, TypeScript 5.9 (strict), Vitest 5, Playwright 1.63 (Chromium), Astro 7.4, Hono, Wrangler 4 (local Workers runtime + local D1).
+- Node 22.23, pnpm 12.30, Turborepo 2, TypeScript 5.9 (strict), Vitest 5, Playwright 1.63 (Chromium), Astro 7.4, Hono, Wrangler 4 (local Workers runtime + local D1).
 - Network: package registries and the three data providers (Quran.com, AlQuran.cloud, MP3Quran) reachable for imports.
 - No Cloudflare account, domain, or CI runner connected in this environment.
 
