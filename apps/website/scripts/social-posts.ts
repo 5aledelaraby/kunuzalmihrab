@@ -235,6 +235,15 @@ body{width:1080px;height:1350px;background:radial-gradient(circle at 50% 35%,#ff
 <div class="site"><div class="n">كنوز المحراب</div><div class="u">kunuzalmihrab.com</div></div>
 </div></body></html>`;
 
+// Used by social-videos.ts: hand over each card's finished page and stop, so the video frame is the same design.
+if (process.env.CARDS_JSON) {
+  writeFileSync(
+    process.env.CARDS_JSON,
+    JSON.stringify(cards.map((c) => ({ id: c.id, kind: c.kind, quran: c.quran, html: page(c) }))),
+  );
+  process.exit(0);
+}
+
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();

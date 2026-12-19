@@ -10,7 +10,8 @@
     "preview": "wrangler dev --port 4321",
     "typecheck": "astro check",
     "test:e2e": "playwright test",
-    "social:build": "tsx scripts/social-posts.ts"
+    "social:build": "tsx scripts/social-posts.ts",
+    "social:videos": "tsx scripts/social-videos.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
