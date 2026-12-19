@@ -1,0 +1,56 @@
+-- DRAFT ONLY. Not in packages/database/migrations, so it is never applied by a deploy.
+-- Moving it there (and running it on production) needs the owner's explicit approval.
+-- Additive only: four new tables, no change to existing data.
+
+CREATE TABLE IF NOT EXISTS reel_recordings (
+  id TEXT PRIMARY KEY,                 -- e.g. qf:7:112
+  provider TEXT NOT NULL,              -- quran-foundation | mp3quran | kfqpc | own
+  reciter_id TEXT NOT NULL,
+  reciter_name_ar TEXT NOT NULL,
+  reciter_name_en TEXT NOT NULL,
+  riwayah TEXT NOT NULL,
+  surah INTEGER NOT NULL,
+  rights_json TEXT NOT NULL,           -- the RightsRecord, verbatim
+  rights_status TEXT NOT NULL CHECK (rights_status IN ('pending','publishable','forbidden')),
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS reel_jobs (
+  key TEXT PRIMARY KEY,                -- platform:slotDate:slot  (unique: prevents duplicate posts)
+  platform TEXT NOT NULL,
+  slot_date TEXT NOT NULL,
+  slot INTEGER NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('planned','rights_ok','rendered','gated','held','publishing','published','failed','skipped')),
+  step TEXT NOT NULL DEFAULT 'none' CHECK (step IN ('none','started','uploaded','finished')),
+  recording_id TEXT NOT NULL REFERENCES reel_recordings(id),
+  template TEXT NOT NULL,
+  palette TEXT NOT NULL,
+  asset TEXT,
+  seed TEXT NOT NULL,
+  video_ref TEXT NOT NULL,             -- temporary storage key, purged within 7 days
+  caption TEXT NOT NULL,
+  gate_passed INTEGER NOT NULL DEFAULT 0,
+  video_id TEXT,
+  upload_url TEXT,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  error_code TEXT,
+  error_message TEXT,
+  updated_at TEXT NOT NULL,
+  published_at TEXT
+);
+CREATE INDEX IF NOT EXISTS reel_jobs_status ON reel_jobs(status, slot_date);
+
+CREATE TABLE IF NOT EXISTS reel_quality (
+  job_key TEXT NOT NULL REFERENCES reel_jobs(key),
+  check_name TEXT NOT NULL,
+  ok INTEGER NOT NULL,
+  detail TEXT NOT NULL,
+  PRIMARY KEY (job_key, check_name)
+);
+
+CREATE TABLE IF NOT EXISTS reel_insights (
+  job_key TEXT NOT NULL REFERENCES reel_jobs(key),
+  fetched_at TEXT NOT NULL,
+  raw_json TEXT NOT NULL,              -- Meta's answer, unmodified; no derived or invented metrics
+  PRIMARY KEY (job_key, fetched_at)
+);

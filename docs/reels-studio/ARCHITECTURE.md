@@ -94,3 +94,7 @@ Any failure stops the job and writes the reason; nothing falls back to a differe
 - Benchmark: Remotion vs custom (render seconds per output second, peak memory, Arabic glyph fidelity, determinism across two runs).
 - Whether Quran Foundation permits caching surah files for the 1-week window on the render host in addition to the worker's 7-day edge cache.
 - Whether `scheduled_publish_time` works on `video_reels`; if yes, the worker could schedule a day ahead instead of publishing at the slot.
+
+## Status of the core modules (2026-12-19)
+
+`apps/api/src/reels/` holds pure, tested modules (rights gate, text and timing, planner, quality gate, caption, job state machine, Facebook Reels publisher). They are not imported by the worker: no route, cron or binding uses them. The D1 schema is a draft at `docs/reels-studio/drafts/0010_reels.sql.draft` and is deliberately outside `packages/database/migrations`.
