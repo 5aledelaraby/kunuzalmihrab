@@ -71,13 +71,20 @@ export function createFacebookReelsPublisher(o: FacebookReelsOptions): ReelPubli
       if (!res.ok) fail(`status of ${videoId}`, res.status, body);
       const s = (body?.status ?? {}) as {
         video_status?: string;
-        processing_phase?: { status?: string; errors?: { message?: string }[] };
-        publishing_phase?: { status?: string; publish_status?: string; errors?: { message?: string }[] };
+        processing_phase?: { status?: string; error?: { message?: string }; errors?: { message?: string }[] };
+        publishing_phase?: {
+          status?: string;
+          publish_status?: string;
+          error?: { message?: string };
+          errors?: { message?: string }[];
+        };
         uploading_phase?: { status?: string };
       };
       const phases = [s.uploading_phase, s.processing_phase, s.publishing_phase];
       if (s.video_status === "error" || phases.some((p) => p?.status === "error")) {
         const msg =
+          s.processing_phase?.error?.message ??
+          s.publishing_phase?.error?.message ??
           s.processing_phase?.errors?.[0]?.message ??
           s.publishing_phase?.errors?.[0]?.message ??
           "the platform reported an error";

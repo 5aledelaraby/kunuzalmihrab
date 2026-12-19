@@ -202,6 +202,22 @@ describe("Facebook Reels publisher", () => {
     expect((e as Error).message).toBe("start failed (HTTP 400, code 1363128): Invalid duration");
     expect((e as Error).message).not.toContain("SECRET");
   });
+  it("reads the documented error shape (processing_phase.error.message)", async () => {
+    const p = createFacebookReelsPublisher({
+      ...o,
+      fetchFn: (async () =>
+        new Response(
+          JSON.stringify({
+            status: {
+              video_status: "error",
+              processing_phase: { status: "error", error: { message: "Bad aspect ratio" } },
+            },
+          }),
+          { status: 200 },
+        )) as unknown as typeof fetch,
+    });
+    expect(await p.status("V9")).toEqual({ phase: "error", detail: "Bad aspect ratio" });
+  });
   it("reads insights without changing them", async () => {
     const r = (await fetchReelInsights(o, "V9")) as { data: { name: string }[] };
     expect(r.data[0]?.name).toBe("fb_reels_total_plays");

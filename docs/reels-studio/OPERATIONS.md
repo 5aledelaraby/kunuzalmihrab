@@ -58,3 +58,7 @@ Never paste tokens in chat or commit them.
 ## 8. Costs (estimates to be confirmed in Phase C)
 
 Cloudflare Workers Paid USD 5/month if Containers are used (usage included covers roughly 190 renders a month at 2 vCPU-minutes each); R2 temporary storage is negligible; everything else uses existing free tiers. Remotion, if adopted, is free for the owner's current situation (an individual or a team of up to three).
+
+## Correction 2026-12-19: no draft mode is documented
+
+Meta's Reels publishing guide (read 2026-12-19) lists only `video_state=PUBLISHED`, says publishing to a Page is public, and does not describe a draft or test mode. So the first upload to the live Page is a real public Reel. The Page token needs `pages_show_list`, `pages_read_engagement` and `pages_manage_posts`, which is what the current Cloudflare secret already has. Status fields match the guide: `video_status`, `uploading_phase`, `processing_phase`, `publishing_phase`, each with `status`; errors under `error.message`.
