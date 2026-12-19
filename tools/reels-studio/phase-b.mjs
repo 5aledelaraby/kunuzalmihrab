@@ -123,7 +123,6 @@ canvas{position:absolute;left:0;top:0}
 <div id="vs"></div>
 <div class="cred" style="top:1380px;font-weight:700;font-size:54px;color:#D3B77A">الشيخ مشاري راشد العفاسي</div>
 <div class="cred" style="top:1458px;font-weight:400;font-size:42px;color:#F6F2E9">سورة الإخلاص · الآيات ١–٤</div>
-<div class="cred lat" style="top:1520px;font-weight:400;font-size:25px;color:#F6F2E9;opacity:.62;direction:ltr">Audio: Quran Foundation (Quran.com) · Reciter: Mishari Rashid al-Afasy</div>
 <div class="band"><div class="n">كنوز المحراب</div><div class="u">kunuzalmihrab.com</div></div>
 <script>
 const P=${JSON.stringify({ timeline, env, total, FPS })};

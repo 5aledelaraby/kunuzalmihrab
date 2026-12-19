@@ -12,7 +12,7 @@ Signature elements (constant in every video):
 2. **Light that follows the recitation**: a soft gold light that rises with phrases and settles at pauses, driven by the real audio envelope and the verified ayah/word timing. No bouncing waveforms, no strobe.
 3. **Quran typography**: Amiri Quran for the verse, large, generous line spacing, never squeezed; current word gets a gentle gold lift where word timing is verified, otherwise the current ayah is lit.
 4. **The lower band** with «كنوز المحراب» and the domain, same band as the picture posts (colour changes with the series).
-5. **End card (1.5 s)**: reciter, surah and ayah range, source credit, domain.
+5. **End card (1.5 s)**: reciter, surah and ayah range, domain. The source credit lives in the caption, not in the picture.
 6. **No music, no sound effects.** Audio is the recitation only.
 
 ## 2. Worlds (variable backgrounds)

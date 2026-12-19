@@ -56,7 +56,7 @@ Recommendation: build and review in sessions now; production on **Cloudflare Con
 - Retries: exponential backoff, at most 3 per step; after that the job is `failed`, alerts, and the slot is **skipped, not substituted**.
 - Pause: KV flag `reels_paused` (checked before every publish) and, as the instant kill switch, deleting the `FB_PAGE_TOKEN` secret. Documented in OPERATIONS.
 - Platform-independent: a `Publisher` interface (`prepare`, `publish`, `status`, `insights`) with `FacebookReels` first; Instagram Reels and YouTube Shorts later implement the same interface and declare their own limits (they do not share identical features).
-- Captions: Arabic text of the ayah (verbatim from the canonical source), `[Surah: ayah]`, reciter name, source credit line (for Quran Foundation: credit to Quran Foundation and the reciter, in the caption and on the end card), link to the ayah page on the site.
+- Captions: Arabic text of the ayah (verbatim from the canonical source), `[Surah: ayah]`, reciter name, source credit line in the caption (for Quran Foundation: "Audio: Quran Foundation", plus the reciter), link to the ayah page on the site.
 
 ## 5. Data model (D1 migration to be drafted in Phase C)
 
@@ -73,7 +73,7 @@ Recommendation: build and review in sessions now; production on **Cloudflare Con
 4. Spec: width, height, fps, duration 3 to 90 s, codecs, audio 48 kHz stereo (`ffprobe`).
 5. Loudness and clipping: -16 LUFS ±1.5, true peak under -1.0 dBTP.
 6. Visual: no black frames, text inside safe areas (checked on the bounding boxes the template reports), minimum contrast.
-7. Rights: the recording's rights record is publishable and the attribution string is present in the caption and end card.
+7. Rights: the recording's rights record is publishable, the reciter is shown in the video, and the attribution string is present in the caption.
 
 Any failure stops the job and writes the reason; nothing falls back to a different recording silently.
 
