@@ -15,6 +15,7 @@ const repo = path.resolve(here, "../..");
 const require = createRequire(path.join(repo, "apps/website/package.json"));
 const { chromium } = require("playwright");
 
+const PLATE = process.env.PLATE; // optional background video for the `plate` template
 const ALL = ["niche", "geometry", "light", "dunes", "night", "wave", "minimal", "typo"];
 const out = path.resolve(process.argv[2] ?? "/tmp/templates");
 const templates = process.argv.slice(3).length ? process.argv.slice(3) : ALL;
@@ -291,6 +292,8 @@ const worlds={
   ctx.lineWidth=3;ctx.strokeStyle='rgba(142,104,36,.8)';archPath(ctx,0);ctx.stroke();ctx.lineWidth=1.4;ctx.strokeStyle='rgba(142,104,36,.4)';archPath(ctx,22);ctx.stroke();
   ctx.fillStyle='rgba(142,104,36,.85)';ctx.save();ctx.translate(540,300);ctx.rotate(Math.PI/4);ctx.fillRect(-9,-9,18,18);ctx.restore();
   let v=ctx.createRadialGradient(540,H/2,600,540,H/2,1300);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(60,40,10,.12)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);}},
+ plate:{cfg:{mode:'highlight',base:[250,244,232],accent:[255,222,150],dim:.64,fs:1,box:{left:130,width:820,top:560,height:480},refTop:470,accentCss:'#FFDE96',reciterCss:'#F3D9A4',surahCss:'#F6F2E9'},
+ draw(t,e){ctx.clearRect(0,0,W,H);let sc=ctx.createRadialGradient(540,800,80,540,800,620);sc.addColorStop(0,'rgba(4,14,12,'+(.50)+')');sc.addColorStop(1,'rgba(4,14,12,0)');ctx.fillStyle=sc;ctx.fillRect(0,0,W,H);let bt=ctx.createLinearGradient(0,1250,0,1590);bt.addColorStop(0,'rgba(4,14,12,0)');bt.addColorStop(1,'rgba(4,14,12,.72)');ctx.fillStyle=bt;ctx.fillRect(0,1250,W,340);let l=ctx.createRadialGradient(540,800,0,540,800,520);l.addColorStop(0,gold(.03+.10*e));l.addColorStop(1,gold(0));ctx.fillStyle=l;ctx.fillRect(0,0,W,H);let v=ctx.createRadialGradient(540,H/2,560,540,H/2,1300);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.35)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);}},
  typo:{cfg:{mode:'reveal',base:[246,242,233],accent:[232,200,130],dim:1,fs:1.18,box:{left:70,width:940,top:500,height:640},refTop:410,accentCss:'#D3B77A',reciterCss:'#D3B77A',surahCss:'#F6F2E9'},
  draw(t,e){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#08110f');g.addColorStop(1,'#10241f');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   ctx.lineWidth=1;for(let i=0;i<14;i++){const x=i*84+(t*3)%84;ctx.strokeStyle=gold(.035);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
@@ -299,11 +302,11 @@ const worlds={
   let v=ctx.createRadialGradient(540,H/2,520,540,H/2,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.45)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);}}
 };
 let WORLD='geometry';
-window.setWorld=w=>{WORLD=w;layout(worlds[w].cfg)};
+window.setWorld=w=>{WORLD=w;layout(worlds[w].cfg);document.body.style.background=w==='plate'?'transparent':'#0a2a24';document.documentElement.style.background=document.body.style.background};
 window.setTime=t=>{
  worlds[WORLD].draw(t,eAt(t));
  drawText(t);
- document.body.style.opacity=ease(clamp(t/0.5))*(1-ease(clamp((t-(P.total-0.5))/0.5)));
+ if(WORLD!=='plate')document.body.style.opacity=ease(clamp(t/0.5))*(1-ease(clamp((t-(P.total-0.5))/0.5)));
 };
 window.drawnText=()=>P.timeline.map((s,i)=>Array.from(document.getElementById('v'+i).children).map(c=>c.textContent).join(' '));
 </script></body></html>`;
@@ -332,55 +335,80 @@ console.log(
 );
 
 for (const id of templates) {
+  const isPlate = id === "plate";
+  if (isPlate && !PLATE) fail("the plate template needs PLATE=<background video>");
   await page.evaluate((w) => window.setWorld(w), id);
   await page.evaluate((x) => window.setTime(x), PRE + 10.4);
-  await page.screenshot({ path: path.join(out, `${id}.png`) });
+  if (!isPlate) await page.screenshot({ path: path.join(out, `${id}.png`) });
   const mp4 = path.join(out, `${id}.mp4`);
-  const ff = spawn(
-    "ffmpeg",
-    [
-      "-y",
-      "-v",
-      "error",
-      "-f",
-      "image2pipe",
-      "-framerate",
-      String(FPS),
-      "-i",
-      "-",
-      "-i",
-      mix,
-      "-map",
-      "0:v",
-      "-map",
-      "1:a",
-      "-c:v",
-      "libx264",
-      "-preset",
-      "veryfast",
-      "-crf",
-      "18",
-      "-pix_fmt",
-      "yuv420p",
-      "-profile:v",
-      "high",
-      "-x264-params",
-      `keyint=${FPS * 2}:min-keyint=${FPS * 2}:scenecut=0`,
-      "-r",
-      String(FPS),
-      "-c:a",
-      "copy",
-      "-t",
-      String(total),
-      "-movflags",
-      "+faststart",
-      mp4,
-    ],
-    { stdio: ["pipe", "inherit", "inherit"] },
-  );
+  const common = ["-r", String(FPS), "-c:a", "copy", "-t", String(total), "-movflags", "+faststart", mp4];
+  const enc = [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-crf",
+    "18",
+    "-pix_fmt",
+    "yuv420p",
+    "-profile:v",
+    "high",
+    "-x264-params",
+    `keyint=${FPS * 2}:min-keyint=${FPS * 2}:scenecut=0`,
+  ];
+  const args = isPlate
+    ? [
+        "-y",
+        "-v",
+        "error",
+        "-stream_loop",
+        "-1",
+        "-i",
+        PLATE,
+        "-f",
+        "image2pipe",
+        "-framerate",
+        String(FPS),
+        "-vcodec",
+        "png",
+        "-i",
+        "-",
+        "-i",
+        mix,
+        "-filter_complex",
+        `[0:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=${FPS},eq=saturation=0.92:brightness=-0.05[bg];[bg][1:v]overlay=format=auto,fade=t=in:st=0:d=0.5,fade=t=out:st=${(total - 0.5).toFixed(2)}:d=0.5,format=yuv420p[v]`,
+        "-map",
+        "[v]",
+        "-map",
+        "2:a",
+        ...enc,
+        ...common,
+      ]
+    : [
+        "-y",
+        "-v",
+        "error",
+        "-f",
+        "image2pipe",
+        "-framerate",
+        String(FPS),
+        "-i",
+        "-",
+        "-i",
+        mix,
+        "-map",
+        "0:v",
+        "-map",
+        "1:a",
+        ...enc,
+        ...common,
+      ];
+  const ff = spawn("ffmpeg", args, { stdio: ["pipe", "inherit", "inherit"] });
   for (let i = 0; i < nF; i++) {
     await page.evaluate((x) => window.setTime(x), i / FPS);
-    const buf = await page.screenshot({ type: "jpeg", quality: 93 });
+    const buf = isPlate
+      ? await page.screenshot({ type: "png", omitBackground: true })
+      : await page.screenshot({ type: "jpeg", quality: 93 });
     if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
   }
   ff.stdin.end();

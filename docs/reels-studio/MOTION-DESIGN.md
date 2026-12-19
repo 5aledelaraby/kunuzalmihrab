@@ -50,3 +50,7 @@ Rules: slow and calm (nothing faster than 0.6 s for a visible change except the 
 - Benchmark Remotion against this approach on the same template.
 - Evaluate a WebGL light-shaft layer on software GL for time cost.
 - Decide the grain/LUT grade (FFmpeg) that gives a filmic look without hurting legibility.
+
+## 6. Real footage (`plate` template)
+
+The headless Chromium used for rendering cannot be relied on to decode H.264, so background video is not played inside the page. The page renders the text, scrims and brand band on a transparent layer (PNG frames), and FFmpeg composites that layer over the background clip (scaled to cover 1080 x 1920, loop if shorter, mild grade, 0.5 s fades). Rendering with PNG frames is slower than the painted worlds; expect roughly 2 to 3 minutes per 15 s video on 2 CPU cores. The same compositing path will serve illustrated parallax layers.

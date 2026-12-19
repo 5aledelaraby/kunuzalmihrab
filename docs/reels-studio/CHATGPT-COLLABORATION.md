@@ -103,3 +103,30 @@ Common rules apply (section 1). Ask ChatGPT for **originals only**: no text, no 
 - **R5 is generated one layer at a time**, with the same size and the same horizon positions stated in each prompt. Alignment between separately generated layers is not guaranteed; Claude checks it and rejects what does not stack.
 - **R7 is requested as SVG source code**, which ChatGPT can write directly. Claude validates and cleans it.
 - **R8** needs the contact sheet and videos attached by the owner.
+
+## 7. Owner decision: real-looking video, not stills (2026-12-19)
+
+The owner wants **moving, realistic footage** as backgrounds. This replaces the still-image version of R6 (stills remain acceptable only for the layered parallax scenes of R5).
+
+- **Engine support (done):** the `plate` template composites any 9:16 background video under the verse, word highlight, reference, reciter line and brand band (FFmpeg overlay; darkening scrims keep the text legible). Tested with a stand-in clip; not yet with real footage.
+- **ChatGPT produces images, not video.** Realistic video needs a video generator (for example Sora, Veo, Runway, Kling or Luma, depending on the owner's access and plan) or licensed stock footage. The owner checks the tool's commercial-use terms and sends them with each clip.
+- **Stock footage:** Pexels licence (read 2026-12-19): free for commercial use, no attribution required, modification allowed; identifiable people must not be shown in a bad light or implied to endorse; unaltered copies may not be sold. Each clip gets a record with the page URL, download date and the licence text version. Other stock sites need the same check.
+- **Clip spec:** vertical 1080 x 1920 or larger, 24 to 30 fps, 12 to 20 s, MP4 H.264, no audio needed, slow camera, calm, a quiet and darker middle third, no text, no watermark, no logos, nothing that pretends to show unseen religious matters. If it is seamless-looping, even better; the engine can also crossfade the loop.
+- **Delivery:** the owner sends the files (or links the owner has already downloaded) in the chat; Claude records them in `data/reels/assets.json`, checks contrast on sampled frames and the loop, and generates a test video.
+
+### R6-video prompt (for any video generator)
+
+Used with the owner's chosen tool: a realistic, cinematic, slow vertical clip, 9:16, 12 to 20 seconds, no text, no logos, no watermark, calm light, quiet darker middle of the frame. Scene list (generate separately):
+
+1. mist moving through mountain ridges at dawn
+2. calm ocean horizon at dusk, gentle waves
+3. rain falling on green leaves, close and soft
+4. clouds moving across a deep blue sky with sun rays
+5. sunlight and mist through a forest, slow camera
+6. desert dunes at golden hour with wind moving the sand
+7. a calm lake at sunrise, mist rising
+8. a flock of birds crossing a soft dawn sky
+9. a lone tree on a hill at sunset, grass moving in the wind
+10. a deer standing in a misty meadow, far away
+11. a night sky with stars slowly turning above dunes
+12. sunlight moving across a stone courtyard with arches, no people
