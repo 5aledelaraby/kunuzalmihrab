@@ -41,6 +41,19 @@ const cleared = (): RightsRecord => ({
 });
 
 describe("rights gate", () => {
+  it("an owner-asserted record passes, says what it is, and still stops for another platform", () => {
+    const r = ownerAssertedQuranFoundationRecord({
+      reciterId: "3",
+      reciterNameAr: "ا",
+      reciterNameEn: "A",
+      riwayah: "Hafs",
+      surah: 55,
+    });
+    expect(checkRights(r, "facebook-reels", now)).toEqual({ ok: true });
+    expect(r.permission.basis).toBe("owner-asserted");
+    expect(r.permission.evidence).toMatch(/no written reply on file/);
+    expect(checkRights(r, "youtube-shorts", now).ok).toBe(false);
+  });
   it("a new Quran Foundation recording is pending and cannot be published", () => {
     const r = pendingQuranFoundationRecord({
       reciterId: "7",

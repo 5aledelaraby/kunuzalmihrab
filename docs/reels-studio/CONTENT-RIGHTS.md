@@ -72,3 +72,7 @@ Recommendation: option 1 for everything published on social media. Verification 
 ## 6. Quran text for social video: Tanzil (2026-12-19)
 
 The verbatim Tanzil file (Uthmani, with pause marks) is at `data/sources/tanzil-quran-uthmani-marks-1.1.txt` and is registered in `data/licence-register.json` (status `unknown` until the owner confirms the terms in its header). Compared with the text already on the site (`data/quran/ayahs.json`), all 6236 ayat have the same letters and vowel marks. Differences, all outside the words: the site text has tatweel in some words and the hizb sign and sajdah sign inside some ayat; Tanzil does not. Tanzil puts the basmala in front of ayah 1 of 112 surahs; the reader (`apps/api/src/reels/tanzil.ts`) leaves exactly that out. Every caption names Tanzil and links tanzil.net.
+
+## 7. Owner decision 2026-12-19: recordings treated as cleared
+
+The owner asked for Quran Foundation recordings to be used as if permission is in hand. Records for the catalogue reciters are created with basis `owner-asserted` (code: `ownerAssertedQuranFoundationRecord`): scope Facebook Reels only, verified by the owner, evidence text says no written reply is on file. This is the owner's responsibility. Still enforced in code: caption credit, reciter shown in the video, files and videos served from our storage kept at most one week, no audio in the public repository, no rehosting of audio URLs. MP3Quran and King Fahd Complex audio stays blocked: no permission has been reported for them.

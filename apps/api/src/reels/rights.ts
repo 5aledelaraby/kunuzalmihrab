@@ -15,8 +15,8 @@ export interface RightsRecord {
   reciterNameEn: string;
   riwayah: string;
   permission: {
-    /** terms = published terms allow it; written = a letter/email from the rights holder; none = nothing yet */
-    basis: "terms" | "written" | "none";
+    /** terms = published terms allow it; written = a letter/email from the rights holder; owner-asserted = the owner states permission exists and takes responsibility; no document on file; none = nothing yet */
+    basis: "terms" | "written" | "owner-asserted" | "none";
     /** URL of the terms (with the date read) or the id of the stored letter. Required for publishable. */
     evidence: string | null;
     /** platforms this permission covers, for example ["facebook-reels"] */
@@ -93,5 +93,29 @@ export function pendingQuranFoundationRecord(input: {
       en: `Audio: Quran Foundation (Quran.com) · Reciter: ${input.reciterNameEn}`,
     },
     status: "pending",
+  };
+}
+
+/**
+ * Owner decision 2026-12-19: Quran Foundation recordings are treated as cleared for Facebook Reels.
+ * The owner reports Quran Foundation's approval; the written reply is not on file and the published terms leave
+ * each recording's rights holder to the developer. The record says exactly that, so nothing pretends to be a letter.
+ */
+export function ownerAssertedQuranFoundationRecord(
+  input: Parameters<typeof pendingQuranFoundationRecord>[0],
+  platform = "facebook-reels",
+): RightsRecord {
+  const r = pendingQuranFoundationRecord(input);
+  return {
+    ...r,
+    permission: {
+      basis: "owner-asserted",
+      evidence:
+        "Owner decision 2026-12-19: Quran Foundation approval reported by the owner; no written reply on file. Published terms: api-docs.quran.foundation/legal/developer-terms (updated 2026-11-20).",
+      scope: [platform],
+      verifiedOn: "2026-12-19",
+      verifiedBy: "owner",
+    },
+    status: "publishable",
   };
 }
