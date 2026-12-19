@@ -213,7 +213,7 @@ const page = (c: Card) => `<!doctype html><html lang="ar" dir="rtl"><head><meta 
 @font-face{font-family:P;font-weight:700;src:url(${font("ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2")})}
 *{margin:0;box-sizing:border-box}
 body{width:1080px;height:1350px;background:radial-gradient(circle at 50% 35%,#fffdf6,#f3ead6);font-family:P;color:#2a2418;display:flex}
-.frame{margin:44px;flex:1;border:3px solid #c9a75a;border-radius:36px;position:relative;display:flex;flex-direction:column;align-items:center;padding:70px 80px 60px;
+.frame{margin:44px;flex:1;border:3px solid #c9a75a;border-radius:36px;position:relative;display:flex;flex-direction:column;align-items:center;padding:70px 80px 0;overflow:hidden;
  box-shadow:inset 0 0 0 12px #fffaf0,inset 0 0 0 14px ${COLORS[c.kind]}33}
 .top{display:flex;flex-direction:column;align-items:center;gap:18px}
 .top svg{width:110px;height:110px}
@@ -224,12 +224,15 @@ body{width:1080px;height:1350px;background:radial-gradient(circle at 50% 35%,#ff
 .num{color:#b08a3a;font-size:.8em}
 .times{display:block;font-size:.6em;color:${COLORS[c.kind]};margin-top:12px}
 .ref{font-weight:700;font-size:34px;color:${COLORS[c.kind]};text-align:center}
-.site{margin-top:26px;font-size:30px;color:#8c7a55;direction:ltr}
+.ref{margin-bottom:38px}
+.site{width:calc(100% + 160px);margin:0 -80px;background:${COLORS[c.kind]};color:#fff;text-align:center;padding:22px 0 30px}
+.site .n{font-weight:700;font-size:78px;line-height:1.3}
+.site .u{font-size:38px;letter-spacing:1px;direction:ltr;opacity:.92}
 </style></head><body><div class="frame">
 <div class="top">${mark}<div class="label">${c.label}</div></div>
 <div class="main"><div class="text ${c.quran ? "q" : ""}" id="t">${c.body}</div></div>
 <div class="ref">${esc(c.ref)}</div>
-<div class="site">kunuzalmihrab.com · كنوز المحراب</div>
+<div class="site"><div class="n">كنوز المحراب</div><div class="u">kunuzalmihrab.com</div></div>
 </div></body></html>`;
 
 rmSync(OUT, { recursive: true, force: true });
