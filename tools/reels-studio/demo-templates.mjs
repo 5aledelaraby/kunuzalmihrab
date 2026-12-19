@@ -31,10 +31,23 @@ const fail = (msg) => {
   process.exit(2);
 };
 
-// 1. canonical text, verbatim from the repository dataset
+// 1. canonical text: the verbatim Tanzil file (same reading rule as apps/api/src/reels/tanzil.ts:
+//    only the basmala that Tanzil puts in front of ayah 1 of most surahs is left out)
 const surah = 112;
-const all = JSON.parse(readFileSync(path.join(repo, "data/quran/ayahs.json"), "utf8"));
-const verses = all.filter((a) => a.surah === surah);
+const bare = (t) => t.replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g, "");
+const verses = readFileSync(path.join(repo, "data/sources/tanzil-quran-uthmani-marks-1.1.txt"), "utf8")
+  .split("\n")
+  .filter((l) => l && !l.startsWith("#"))
+  .map((l) => {
+    const [s, a, ...r] = l.split("|");
+    let text = r.join("|");
+    if (a === "1" && s !== "1" && s !== "9") {
+      const w = text.split(" ");
+      if (bare(w[0]) === "بسم" && w.length > 4) text = w.slice(4).join(" ");
+    }
+    return { key: `${s}:${a}`, surah: Number(s), ayah: Number(a), textUthmani: text };
+  })
+  .filter((a) => a.surah === surah);
 
 // 2. word timing + chapter audio from Quran Foundation (reciter 7, al-Afasy murattal)
 const meta = JSON.parse(
