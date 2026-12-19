@@ -41,4 +41,11 @@ test("record an ayah: the model loads and the words are listed", async ({ page }
   await expect(page.locator("[data-result]")).toBeVisible({ timeout: 150_000 });
   await expect(page.locator("[data-words] > li").first()).toBeVisible();
   expect(blocked).toEqual([]);
+  // A second recording on the same page works too (the audio context is kept, not remade).
+  await page.click("[data-again]");
+  await page.click("[data-record]");
+  await expect(page.locator("[data-record]")).toHaveClass(/is-on/);
+  await page.waitForTimeout(2500);
+  await page.click("[data-record]");
+  await expect(page.locator("[data-result]")).toBeVisible({ timeout: 60_000 });
 });

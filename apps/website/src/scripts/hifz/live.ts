@@ -6,6 +6,7 @@
  * keeping the reader's place (align.ts, open end). The session is also recorded, compressed, to
  * listen to later, and the moments of the mistakes are kept as short clips (WAV).
  */
+import { captureWorklet, micContext, openMic, releaseMic } from "../../lib/mic-audio";
 import { align, type WordState } from "./align";
 import { ReciteError, encodeWav, recognize, recordingType } from "./voice";
 
@@ -227,26 +228,16 @@ export class LiveSession {
 
   /** Starts listening. Call it from the tap that starts the session (iPhone needs that). */
   async start() {
-    const Ctx = audioContextClass();
-    if (!Ctx) throw new ReciteError("unavailable");
-    // Made before anything is awaited, while the tap still counts.
-    const ctx = new Ctx();
+    // Made (or woken) before anything is awaited, while the tap still counts.
+    const ctx = micContext();
+    if (!ctx) throw new ReciteError("unavailable");
     this.ctx = ctx;
-    void ctx.resume().catch(() => undefined);
-    // Loaded while the microphone opens, so listening starts at once.
-    const module = ctx.audioWorklet
-      ? ctx.audioWorklet.addModule("/hifz-capture.js").then(
-          () => true,
-          () => false,
-        )
-      : Promise.resolve(false);
+    // Loaded while the microphone opens, so listening starts at once (once per page).
+    const module = captureWorklet(ctx);
     try {
-      this.stream = await navigator.mediaDevices.getUserMedia({
-        // Recitation is melodic: noise suppression and echo cancellation (made for calls) can blur it.
-        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true, channelCount: 1 },
-      });
+      this.stream = await openMic();
     } catch (e) {
-      void ctx.close().catch(() => undefined);
+      releaseMic(null, []);
       this.ctx = null;
       throw e;
     }
@@ -570,17 +561,10 @@ export class LiveSession {
   }
 
   private release() {
-    for (const n of this.nodes) {
-      try {
-        n.disconnect();
-      } catch {
-        // already disconnected
-      }
-    }
+    // The microphone is released; the page's audio context only sleeps (kept for the next time).
+    releaseMic(this.stream, this.nodes);
     this.nodes = [];
-    this.stream?.getTracks().forEach((t) => t.stop());
     this.stream = null;
-    void this.ctx?.close().catch(() => undefined);
     this.ctx = null;
   }
 }

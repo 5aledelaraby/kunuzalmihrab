@@ -5,6 +5,7 @@
  * (lib/tajweed-check/imam.ts) against the ayah's reference script (public/data/tajweed-ref).
  * The recording is not sent anywhere and is not kept.
  */
+import { captureWorklet, micContext, openMic, releaseMic } from "../lib/mic-audio";
 import { hear, load } from "../lib/tajweed-check/hear";
 import {
   listen,
@@ -36,28 +37,18 @@ const meta = () => (metaP ??= fetch("/data/tajweed-ref/meta.json").then((r) => r
 
 /** Microphone → 16 kHz mono samples, through the memorization page's AudioWorklet (or a fallback). */
 class Recorder {
-  private ctx: AudioContext | null = null;
   private stream: MediaStream | null = null;
   private parts: Float32Array[] = [];
   private length = 0;
   onLevel?: (seconds: number) => void;
 
+  private nodes: AudioNode[] = [];
+
   async start() {
-    const Ctx =
-      window.AudioContext ??
-      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    const ctx = new Ctx();
-    this.ctx = ctx;
-    void ctx.resume().catch(() => undefined);
-    const module = ctx.audioWorklet
-      ? ctx.audioWorklet.addModule("/hifz-capture.js").then(
-          () => true,
-          () => false,
-        )
-      : Promise.resolve(false);
-    this.stream = await navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true, channelCount: 1 },
-    });
+    const ctx = micContext();
+    if (!ctx) throw new Error("no audio");
+    const module = captureWorklet(ctx);
+    this.stream = await openMic();
     const source = ctx.createMediaStreamSource(this.stream);
     const take = (b: Float32Array) => {
       this.parts.push(b);
@@ -95,12 +86,15 @@ class Recorder {
     }
     source.connect(node);
     // Into a stream that goes nowhere: never to the speakers.
-    node.connect(ctx.createMediaStreamDestination());
+    const sink = ctx.createMediaStreamDestination();
+    node.connect(sink);
+    this.nodes = [source, node, sink];
   }
 
   async stop(): Promise<Float32Array> {
-    this.stream?.getTracks().forEach((t) => t.stop());
-    await this.ctx?.close().catch(() => undefined);
+    releaseMic(this.stream, this.nodes);
+    this.nodes = [];
+    this.stream = null;
     const out = new Float32Array(this.length);
     let o = 0;
     for (const p of this.parts) {
@@ -248,6 +242,7 @@ function init() {
     }
   }
 
+  let starting = false;
   recBtn.addEventListener("click", async () => {
     if (rec) {
       const r = rec;
@@ -257,15 +252,19 @@ function init() {
       void check(await r.stop());
       return;
     }
+    if (starting) return;
     result.hidden = true;
     // Start loading the model while the reader recites.
     void load().catch(() => undefined);
     const r = new Recorder();
+    starting = true;
     try {
       await r.start();
     } catch {
       status.textContent = T.noMic!;
       return;
+    } finally {
+      starting = false;
     }
     rec = r;
     recBtn.classList.add("is-on");
