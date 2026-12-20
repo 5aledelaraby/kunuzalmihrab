@@ -9,14 +9,9 @@ name: Reels
 # GitHub emails the owner when a run fails. Quran Foundation files are downloaded during the run and deleted by it;
 # no audio is stored in the repository.
 
+# SWITCHED OFF (2026-12-20): the Reels now run from the public repository 5aledelaraby/Kunuz-almihrab-reels (free GitHub Actions),
+# so this copy no longer runs on a schedule. Two schedules posting to the same Page would double-post. It can still be started by hand.
 on:
-  schedule:
-    - cron: "30 3 * * *"
-    - cron: "30 5 * * *"
-    - cron: "30 7 * * *"
-    - cron: "30 15 * * *"
-    - cron: "30 17 * * *"
-    - cron: "30 19 * * *"
   workflow_dispatch:
     inputs:
       slot:
