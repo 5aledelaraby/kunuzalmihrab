@@ -324,13 +324,18 @@ test("ayah video maker opens with its canvas and controls", async ({ page }) => 
   await expect(page.locator('[data-group="bg"] [data-v]')).toHaveCount(9);
 });
 
-test("games hub lists both games and which-surah asks a question", async ({ page }) => {
+test("games hub lists the games, which-surah and ayah-count ask a question", async ({ page }) => {
   await page.goto("/ar/games");
-  await expect(page.locator(".game-card")).toHaveCount(2);
+  await expect(page.locator(".game-card")).toHaveCount(3);
   await page.goto("/ar/games/which-surah");
   await expect(page.locator("[data-options] .opt")).toHaveCount(4);
   await page.locator("[data-options] .opt").first().click();
   await expect(page.locator("[data-next]")).toBeVisible();
+  await page.goto("/ar/games/ayah-count");
+  await expect(page.locator("[data-options] .opt")).toHaveCount(4);
+  await page.locator("[data-options] .opt").first().click();
+  await expect(page.locator("[data-next]")).toBeVisible();
+  await expect(page.locator("[data-result]")).toContainText("آي");
 });
 
 test("topics page groups topics and a surah index sorts by ayah count", async ({ page }) => {

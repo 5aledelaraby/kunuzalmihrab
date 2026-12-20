@@ -46,6 +46,7 @@ export const SITEMAPS = {
       ...LESSONS.map((l) => `/tajweed/${l.slug}`),
       "/games/complete-ayah",
       "/games/which-surah",
+      "/games/ayah-count",
       "/quran/fahras",
       "/quran/sajdah",
       ...COLLECTIONS.flatMap((c) => [
