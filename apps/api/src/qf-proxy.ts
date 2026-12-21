@@ -12,30 +12,14 @@
  * are served by the gateway's /quran-reflect/ path, not the Content API, with the "post.read" scope
  * (granted 2026-12-18); they have no public fallback either.
  */
-export interface QfEnv {
-  QF_CLIENT_ID?: string;
-  QF_CLIENT_SECRET?: string;
-  /** Shared by every copy of the Worker (the site watch's KV namespace, keys "qf-token:…"). */
-  WATCH?: KVNamespace;
-}
+import { appToken, refuseToken, type Service, type TokenEnv } from "./qf-tokens";
 
-const AUTH = "https://oauth2.quran.foundation/oauth2/token";
+export type QfEnv = TokenEnv;
+
 const API = "https://apis.quran.foundation/content/api/v4";
 const PUBLIC_API = "https://api.quran.com/api/v4";
 const SEARCH_API = "https://apis.quran.foundation/search";
 const REFLECT_API = "https://apis.quran.foundation/quran-reflect";
-/** The read scopes a new server app holds by default (Quran Foundation docs, Dec 2026). */
-const SCOPES = [
-  "content.quran.read",
-  "content.translations.read",
-  "content.tafsirs.read",
-  "content.audio.read",
-  "content.metadata.read",
-  "content.hadith.read",
-  "content.answers.read",
-  "content.reflections.read",
-].join(" ");
-
 const ALLOWED = [
   /^chapters(\/\d{1,3}(\/info)?)?$/,
   /^verses\/(by_chapter\/\d{1,3}|by_key\/\d{1,3}:\d{1,3}|by_page\/\d{1,3}|by_juz\/\d{1,2}|random)$/,
@@ -51,14 +35,6 @@ const ALLOWED = [
   /^search$/,
 ];
 
-type Service = "content" | "search" | "qiraat" | "reflect";
-/** The scopes asked for each service, in order (the first one the account accepts is kept). */
-const SERVICE_SCOPES: Record<Service, string[]> = {
-  content: [SCOPES],
-  search: ["search"],
-  qiraat: ["qiraat.read", "qiraat"],
-  reflect: ["post.read", "content.reflections.read"],
-};
 const serviceOf = (path: string): Service =>
   path === "search"
     ? "search"
@@ -69,100 +45,6 @@ const serviceOf = (path: string): Service =>
         : "content";
 
 export const isQfRoute = (path: string) => path.startsWith("/qf/");
-
-/** A token, or (token null) a failed request that must not be repeated before `until`. */
-interface Entry {
-  token: string | null;
-  until: number;
-}
-
-/** A network error, 429 or 5xx: try again soon. A refusal (bad scope or credentials): wait longer. */
-const RETRY_SOON_MS = 60_000;
-const RETRY_REFUSED_MS = 15 * 60_000;
-
-const tokens = new Map<Service, Entry>();
-/** One token request at a time for each service. */
-const pending = new Map<Service, Promise<Entry>>();
-const kvKey = (service: Service) => `qf-token:${service}`;
-
-/** For tests. */
-export function resetQfTokens(): void {
-  tokens.clear();
-  pending.clear();
-}
-
-async function requestToken(env: QfEnv, service: Service): Promise<Entry> {
-  let refused = true;
-  let retryAfter = 0;
-  for (const scope of SERVICE_SCOPES[service]) {
-    const res = await fetch(AUTH, {
-      method: "POST",
-      headers: {
-        authorization: `Basic ${btoa(`${env.QF_CLIENT_ID}:${env.QF_CLIENT_SECRET}`)}`,
-        "content-type": "application/x-www-form-urlencoded",
-      },
-      body: new URLSearchParams({ grant_type: "client_credentials", scope }),
-    }).catch(() => null);
-    const body = res?.ok
-      ? ((await res.json().catch(() => null)) as { access_token?: string; expires_in?: number } | null)
-      : null;
-    if (body?.access_token)
-      return {
-        token: body.access_token,
-        until: Date.now() + Math.max(60, (body.expires_in ?? 3600) - 120) * 1000,
-      };
-    console.error(
-      JSON.stringify({ level: "error", route: "qf", service, error: `token HTTP ${res?.status ?? 0}` }),
-    );
-    // Only a refused scope is worth trying the next one; an outage or a limit is not.
-    if (!res || res.ok || res.status === 429 || res.status >= 500) {
-      refused = false;
-      retryAfter = (Number(res?.headers.get("retry-after")) || 0) * 1000;
-      break;
-    }
-  }
-  return {
-    token: null,
-    until: Date.now() + (refused ? RETRY_REFUSED_MS : Math.max(RETRY_SOON_MS, retryAfter)),
-  };
-}
-
-/** The token another copy of the Worker saved, or a new one (saved for the others). */
-async function loadToken(env: QfEnv, service: Service): Promise<Entry> {
-  const shared = await env.WATCH?.get<Entry>(kvKey(service), "json").catch(() => null);
-  if (shared && shared.until > Date.now()) {
-    tokens.set(service, shared);
-    return shared;
-  }
-  const entry = await requestToken(env, service);
-  tokens.set(service, entry);
-  const ttl = Math.max(60, Math.ceil((entry.until - Date.now()) / 1000));
-  await env.WATCH?.put(kvKey(service), JSON.stringify(entry), { expirationTtl: ttl }).catch(() => undefined);
-  return entry;
-}
-
-async function token(env: QfEnv, ctx: ExecutionContext, service: Service): Promise<string | null> {
-  if (!env.QF_CLIENT_ID || !env.QF_CLIENT_SECRET) return null;
-  const saved = tokens.get(service);
-  if (saved && saved.until > Date.now()) return saved.token;
-  let job = pending.get(service);
-  if (!job) {
-    job = loadToken(env, service).finally(() => pending.delete(service));
-    pending.set(service, job);
-    // Finishes even when the visitor who started it leaves, so it is never cancelled half way.
-    ctx.waitUntil(job);
-  }
-  return (await job).token;
-}
-
-/** The API refused the token: drop it, unless a newer one has already replaced it. */
-async function forgetToken(env: QfEnv, service: Service, used: string): Promise<void> {
-  if (tokens.get(service)?.token !== used) return;
-  // Wait a little before asking again, so refused calls cannot turn into a stream of token requests.
-  const entry = { token: null, until: Date.now() + RETRY_SOON_MS };
-  tokens.set(service, entry);
-  await env.WATCH?.put(kvKey(service), JSON.stringify(entry), { expirationTtl: 60 }).catch(() => undefined);
-}
 
 /** Search words: letters (any script), marks, digits and spaces, up to 100 characters. */
 const SEARCH_WORDS = /^[\p{L}\p{M}\p{N}\s'’-]{1,100}$/u;
@@ -216,7 +98,7 @@ export async function handleQf(request: Request, env: QfEnv, ctx: ExecutionConte
   let upstream: Response | null = null;
   let source = "qf";
   let qfStatus = 0;
-  const access = await token(env, ctx, service);
+  const access = await appToken(env, ctx, service);
   if (access) {
     const target =
       service === "search"
@@ -229,7 +111,7 @@ export async function handleQf(request: Request, env: QfEnv, ctx: ExecutionConte
     // The search service is also served under /search/v1 (the path the official SDK uses).
     if (service === "search" && upstream?.status === 404)
       upstream = await fetch(`${SEARCH_API}/v1/search?${qs}`, { headers }).catch(() => null);
-    if (upstream?.status === 401) ctx.waitUntil(forgetToken(env, service, access));
+    if (upstream?.status === 401) refuseToken(env, ctx, service, access);
     qfStatus = upstream?.status ?? 0;
   }
   // Search, Qira'at and reflections have no public copy: answer with what Quran Foundation said.

@@ -62,7 +62,12 @@ function env(on = true): QidEnv & { DB: ReturnType<typeof d1> } {
 
 /** Fakes the token, JWKS, profile and user API; records the calls. */
 function fakeQf(
-  opts: { nonce?: () => string; userApi?: (r: Request) => Response; refreshOk?: boolean } = {},
+  opts: {
+    nonce?: () => string;
+    userApi?: (r: Request) => Response;
+    refreshOk?: boolean;
+    refreshDown?: boolean;
+  } = {},
 ) {
   const calls: { url: string; init?: RequestInit }[] = [];
   let tokenNo = 0;
@@ -74,6 +79,8 @@ function fakeQf(
       const form = new URLSearchParams(String(init?.body));
       if (form.get("grant_type") === "refresh_token" && opts.refreshOk === false)
         return Response.json({ error: "invalid_grant" }, { status: 400 });
+      if (form.get("grant_type") === "refresh_token" && opts.refreshDown)
+        return new Response("down", { status: 503 });
       tokenNo += 1;
       return Response.json({
         access_token: `access-${tokenNo}`,
@@ -304,6 +311,31 @@ describe("the signed-in user's API", () => {
     });
     expect(res.status).toBe(401);
     expect(e.DB.raw.prepare("SELECT count(*) n FROM qid_sessions").get()).toEqual({ n: 0 });
+  });
+
+  it("keeps the visitor signed in while Quran Foundation is down, without retrying at once", async () => {
+    const e = env();
+    const { qid } = await signIn(e);
+    e.DB.raw.prepare("UPDATE qid_sessions SET access_expires = 0").run();
+    const calls = fakeQf({ refreshDown: true });
+    const headers = { cookie: `qid=${qid}`, "x-kunuz-qid": "1" };
+    expect((await call(e, "/qf-user/v1/bookmarks?mushafId=1", { headers })).status).toBe(503);
+    expect((await call(e, "/qf-user/v1/bookmarks?mushafId=1", { headers })).status).toBe(503);
+    expect(calls.filter((c) => c.url.endsWith("/oauth2/token"))).toHaveLength(1);
+    expect(e.DB.raw.prepare("SELECT count(*) n FROM qid_sessions").get()).toEqual({ n: 1 });
+  });
+
+  it("refreshes once for requests made at the same moment", async () => {
+    const e = env();
+    const { qid } = await signIn(e);
+    e.DB.raw.prepare("UPDATE qid_sessions SET access_expires = 0").run();
+    const calls = fakeQf();
+    const headers = { cookie: `qid=${qid}`, "x-kunuz-qid": "1" };
+    const all = await Promise.all(
+      Array.from({ length: 5 }, () => call(e, "/qf-user/v1/bookmarks?mushafId=1", { headers })),
+    );
+    expect(all.map((r) => r.status)).toEqual([200, 200, 200, 200, 200]);
+    expect(calls.filter((c) => c.url.endsWith("/oauth2/token"))).toHaveLength(1);
   });
 
   it("signs out a deleted Quran ID account", async () => {

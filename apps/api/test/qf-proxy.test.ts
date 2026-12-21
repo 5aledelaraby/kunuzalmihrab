@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { handleQf, isQfRoute, resetQfTokens } from "../src/qf-proxy";
+import { handleQf, isQfRoute } from "../src/qf-proxy";
+import { handOut, resetQfTokens, TokenCache, type Entry, type TokenAsk } from "../src/qf-tokens";
 
 const ctx = { waitUntil() {}, passThroughOnException() {} } as unknown as ExecutionContext;
 const call = (path: string, method = "GET") =>
@@ -106,6 +107,67 @@ describe("Quran Foundation tokens", () => {
     const env = { ...creds, WATCH: kv() };
     await get(env);
     await get(env);
+    resetQfTokens();
+    await get(env);
+    expect(asked).toHaveLength(1);
+  });
+
+  /** The Durable Object, as src/notify-hub-do.ts runs it. */
+  const holder = (env: object) => {
+    const cache = new TokenCache();
+    const saved = new Map<string, Entry>();
+    const store = {
+      get: async (service: string) => saved.get(service),
+      put: async (service: string, e: Entry) => void saved.set(service, e),
+    };
+    return {
+      idFromName: (name: string) => name,
+      get: () => ({
+        fetch: async (_url: string, init: RequestInit) =>
+          Response.json(
+            await handOut(env, cache, store, JSON.parse(String(init.body)) as TokenAsk, () => {}),
+          ),
+      }),
+    } as unknown as DurableObjectNamespace;
+  };
+
+  it("asks once for the whole site through the holder", async () => {
+    const asked = stub();
+    const env = { ...creds, NOTIFY_HUB: holder(creds) };
+    for (let copy = 0; copy < 5; copy++) {
+      resetQfTokens();
+      await Promise.all([get(env), get(env)]);
+    }
+    expect(asked).toHaveLength(1);
+  });
+  it("still works when the holder cannot be reached", async () => {
+    const asked = stub();
+    const broken = {
+      idFromName: () => "x",
+      get: () => ({
+        fetch: async () => {
+          throw new Error("down");
+        },
+      }),
+    } as unknown as DurableObjectNamespace;
+    const res = await get({ ...creds, NOTIFY_HUB: broken, WATCH: kv() });
+    expect(res.headers.get("x-content-source")).toBe("qf");
+    expect(asked).toHaveLength(1);
+  });
+  it("does not turn refused calls into a stream of token requests", async () => {
+    const asked: string[] = [];
+    vi.stubGlobal("caches", { default: { match: async () => undefined, put: async () => {} } });
+    vi.stubGlobal("fetch", async (input: RequestInfo | URL) => {
+      if (String(input).includes("/oauth2/token")) {
+        asked.push(String(input));
+        return Response.json({ access_token: "t", expires_in: 3600 });
+      }
+      return String(input).includes("apis.quran.foundation")
+        ? new Response("no", { status: 401 })
+        : Response.json({ data: [] });
+    });
+    const env = { ...creds, NOTIFY_HUB: holder(creds) };
+    for (let i = 0; i < 10; i++) await get(env);
     resetQfTokens();
     await get(env);
     expect(asked).toHaveLength(1);

@@ -308,42 +308,60 @@ async function tokenCall(
     method: "POST",
     headers: { authorization: basic(env), "content-type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams(body),
-  });
-  const data = (await r.json().catch(() => ({}))) as TokenAnswer;
-  return { status: r.status, data };
+    signal: AbortSignal.timeout(TOKEN_TIMEOUT_MS),
+  }).catch(() => null);
+  const data = ((await r?.json().catch(() => ({}))) ?? {}) as TokenAnswer;
+  return { status: r?.status ?? 0, data };
 }
 
+/** Quran Foundation could not answer: the visitor stays signed in and tries later. */
+const LATER = Symbol("later");
+type Access = string | null | typeof LATER;
+type Keep = (job: Promise<unknown>) => void;
+const TOKEN_TIMEOUT_MS = 15_000;
+const REFRESH_RETRY_MS = 30_000;
+
 /** One refresh at a time for each session: the refresh token changes every time it is used. */
-const refreshing = new Map<string, Promise<string | null>>();
+const refreshing = new Map<string, Promise<Access>>();
+const retryAfter = new Map<string, number>();
 
 /** A fresh access token, refreshed when it ends within a minute; null = signed out. */
-async function accessToken(env: QidEnv, s: Session, force = false): Promise<string | null> {
+async function accessToken(env: QidEnv, s: Session, keep: Keep, force = false): Promise<Access> {
   if (!force && s.accessExpires > Date.now() + 60_000) return s.tokens.access;
+  if ((retryAfter.get(s.id) ?? 0) > Date.now()) return LATER;
+  retryAfter.delete(s.id);
   let job = refreshing.get(s.id);
   if (!job) {
     job = refresh(env, s).finally(() => refreshing.delete(s.id));
     refreshing.set(s.id, job);
+    // Finishes even when the visitor leaves, so the new refresh token is always saved.
+    keep(job);
   }
   return job;
 }
 
-async function refresh(env: QidEnv, s: Session): Promise<string | null> {
+async function refresh(env: QidEnv, s: Session): Promise<Access> {
   if (!s.tokens.refresh) return null;
   const { status, data } = await tokenCall(env, {
     grant_type: "refresh_token",
     refresh_token: s.tokens.refresh,
   });
   if (!data.access_token) {
-    // invalid_grant: the refresh token was revoked or expired. Another request may have just
-    // rotated it, so look once more before giving up.
-    if (status === 400 || status === 401) {
+    if (status !== 400 && status !== 401) {
+      retryAfter.set(s.id, Date.now() + REFRESH_RETRY_MS);
+      return LATER;
+    }
+    // invalid_grant: the refresh token was revoked or expired. Another copy of the site may have
+    // just rotated it, so look again (and once more a moment later) before giving up.
+    for (const wait of [0, 1000]) {
+      if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
       const again = await env.DB.prepare("SELECT tokens, access_expires FROM qid_sessions WHERE id = ?")
         .bind(s.id)
         .first<{ tokens: string; access_expires: number }>();
       const t = again ? await open<Tokens>(env, "tokens", again.tokens) : null;
       if (t && t.refresh !== s.tokens.refresh && again!.access_expires > Date.now() + 60_000) return t.access;
-      await dropSession(env, s.id);
     }
+    await dropSession(env, s.id);
     return null;
   }
   s.tokens = {
@@ -494,7 +512,7 @@ async function me(request: Request, env: QidEnv): Promise<Response> {
   });
 }
 
-async function userApi(request: Request, env: QidEnv): Promise<Response> {
+async function userApi(request: Request, env: QidEnv, keep: Keep): Promise<Response> {
   const url = new URL(request.url);
   const path = url.pathname.slice("/qf-user".length);
   if (!ALLOWED.some(([m, re]) => m === request.method && re.test(path)))
@@ -510,8 +528,9 @@ async function userApi(request: Request, env: QidEnv): Promise<Response> {
     body = (await request.text()) || undefined;
     if (body && body.length > MAX_BODY) return json({ error: "too large" }, 413);
   }
-  const call = async (force: boolean): Promise<Response | null> => {
-    const access = await accessToken(env, s, force);
+  const call = async (force: boolean): Promise<Response | null | typeof LATER> => {
+    const access = await accessToken(env, s, keep, force);
+    if (access === LATER) return LATER;
     if (!access) return null;
     const headers: Record<string, string> = { "x-auth-token": access, "x-client-id": env.QF_CLIENT_ID! };
     if (body !== undefined) headers["content-type"] = "application/json";
@@ -525,7 +544,9 @@ async function userApi(request: Request, env: QidEnv): Promise<Response> {
     });
   };
   let res = await call(false);
-  if (res?.status === 401 && res.headers.get("x-qf-error-code") !== "user_deleted") res = await call(true);
+  if (res !== LATER && res?.status === 401 && res.headers.get("x-qf-error-code") !== "user_deleted")
+    res = await call(true);
+  if (res === LATER) return json({ error: "unavailable" }, 503);
   if (!res || (res.status === 401 && res.headers.get("x-qf-error-code") === "user_deleted")) {
     await dropSession(env, s.id);
     return json({ signedIn: false }, 401, { "set-cookie": cookie(SESSION_COOKIE, "", 0) });
@@ -541,7 +562,11 @@ async function userApi(request: Request, env: QidEnv): Promise<Response> {
   return new Response(res.body, { status: res.status, headers });
 }
 
-export async function handleQuranId(request: Request, env: QidEnv): Promise<Response> {
+export async function handleQuranId(
+  request: Request,
+  env: QidEnv,
+  ctx?: ExecutionContext,
+): Promise<Response> {
   const path = new URL(request.url).pathname;
   try {
     if (path === "/auth/quran/me" && request.method === "GET") return await me(request, env);
@@ -549,7 +574,7 @@ export async function handleQuranId(request: Request, env: QidEnv): Promise<Resp
     if (path === "/auth/quran/login" && request.method === "GET") return await login(request, env);
     if (path === "/auth/quran/callback" && request.method === "GET") return await callback(request, env);
     if (path === "/auth/quran/logout" && request.method === "POST") return await logout(request, env);
-    if (path.startsWith("/qf-user/")) return await userApi(request, env);
+    if (path.startsWith("/qf-user/")) return await userApi(request, env, (job) => ctx?.waitUntil(job));
     return json({ error: "not found" }, 404);
   } catch (err) {
     console.error(JSON.stringify({ level: "error", route: "quran-id", error: String(err) }));

@@ -128,7 +128,7 @@ export default {
     if (url.pathname === "/t") return handleNotify(request, env, ctx);
     if (url.pathname === "/recite") return handleRecite(request, env);
     if (isQfRoute(url.pathname)) return handleQf(request, env, ctx);
-    if (isQidRoute(url.pathname)) return handleQuranId(request, env);
+    if (isQidRoute(url.pathname)) return handleQuranId(request, env, ctx);
     const res = await env.ASSETS.fetch(request);
     if (res.status !== 404) return res;
     // A missing page must not be cached (a cached 404 can outlive the fix on phones).
