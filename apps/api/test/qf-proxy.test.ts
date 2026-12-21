@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { handleQf, isQfRoute } from "../src/qf-proxy";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { handleQf, isQfRoute, resetQfTokens } from "../src/qf-proxy";
 
 const ctx = { waitUntil() {}, passThroughOnException() {} } as unknown as ExecutionContext;
 const call = (path: string, method = "GET") =>
@@ -57,5 +57,57 @@ describe("Quran Foundation route", () => {
       vi.stubGlobal("caches", { default: { match: async () => undefined, put: async () => {} } });
       expect((await call("/qf/quran-reflect/v1/posts/feed?tab=popular")).status).toBe(502);
     });
+  });
+});
+
+describe("Quran Foundation tokens", () => {
+  beforeEach(() => resetQfTokens());
+  afterEach(() => vi.unstubAllGlobals());
+
+  const kv = () => {
+    const store = new Map<string, string>();
+    return {
+      get: async (k: string) => (store.has(k) ? JSON.parse(store.get(k)!) : null),
+      put: async (k: string, v: string) => void store.set(k, v),
+    } as unknown as KVNamespace;
+  };
+  const stub = (tokenStatus = 200) => {
+    const asked: string[] = [];
+    vi.stubGlobal("caches", { default: { match: async () => undefined, put: async () => {} } });
+    vi.stubGlobal("fetch", async (input: RequestInfo | URL) => {
+      if (String(input).includes("/oauth2/token")) {
+        asked.push(String(input));
+        return tokenStatus === 200
+          ? Response.json({ access_token: "t", expires_in: 3600 })
+          : new Response("no", { status: tokenStatus });
+      }
+      return Response.json({ data: [] });
+    });
+    return asked;
+  };
+  const get = (env: object) => handleQf(new Request("https://kunuzalmihrab.com/qf/chapters"), env, ctx);
+  const creds = { QF_CLIENT_ID: "id", QF_CLIENT_SECRET: "secret" };
+
+  it("asks once for many requests at the same moment", async () => {
+    const asked = stub();
+    await Promise.all(Array.from({ length: 20 }, () => get(creds)));
+    expect(asked).toHaveLength(1);
+  });
+  it("shares the token with a new copy of the Worker through KV", async () => {
+    const asked = stub();
+    const env = { ...creds, WATCH: kv() };
+    await get(env);
+    resetQfTokens();
+    await get(env);
+    expect(asked).toHaveLength(1);
+  });
+  it("does not repeat a failed request straight away, in any copy", async () => {
+    const asked = stub(503);
+    const env = { ...creds, WATCH: kv() };
+    await get(env);
+    await get(env);
+    resetQfTokens();
+    await get(env);
+    expect(asked).toHaveLength(1);
   });
 });

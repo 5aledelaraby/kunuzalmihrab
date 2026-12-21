@@ -313,9 +313,21 @@ async function tokenCall(
   return { status: r.status, data };
 }
 
+/** One refresh at a time for each session: the refresh token changes every time it is used. */
+const refreshing = new Map<string, Promise<string | null>>();
+
 /** A fresh access token, refreshed when it ends within a minute; null = signed out. */
 async function accessToken(env: QidEnv, s: Session, force = false): Promise<string | null> {
   if (!force && s.accessExpires > Date.now() + 60_000) return s.tokens.access;
+  let job = refreshing.get(s.id);
+  if (!job) {
+    job = refresh(env, s).finally(() => refreshing.delete(s.id));
+    refreshing.set(s.id, job);
+  }
+  return job;
+}
+
+async function refresh(env: QidEnv, s: Session): Promise<string | null> {
   if (!s.tokens.refresh) return null;
   const { status, data } = await tokenCall(env, {
     grant_type: "refresh_token",
