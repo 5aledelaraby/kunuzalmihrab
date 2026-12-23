@@ -30,14 +30,34 @@ const intro = ar
   : "Like any app: an icon on your screen that opens straight on the Quran.";
 const lineTitle = ar ? "ثبّت كنوز المحراب" : "Put Kunuz Al Mihrab on your screen";
 const lineAsk = ar ? "إزاي؟" : "How?";
-// Inside the installed app there is nothing to install, but an empty space reads as if something
-// broke: one quiet line says the app is already there, with no steps and no button (2026-12-23).
-const done = ar ? "كنوز المحراب متثبت على جهازك ✓" : "Kunuz Al Mihrab is installed on your device ✓";
+// Inside the installed app nothing about installing may appear at all (owner's voice note,
+// 2026-12-23). In its place: a quiet line asking the visitor to pass the site on, with a share
+// button that falls back to copying the link, closable for a week.
+const shareAsk = ar ? "عجبك كنوز المحراب؟ ابعته لحد تحبه" : "Enjoying Kunuz Al Mihrab? Send it to someone you love";
+const shareBtn = ar ? "مشاركة" : "Share";
+const copyBtn = ar ? "انسخ الرابط" : "Copy link";
+const copiedNote = ar ? "اتنسخ" : "Copied";
+const closeLabel = ar ? "إغلاق" : "Close";
+const shareTitle = ar ? "كنوز المحراب" : "Kunuz Al Mihrab";
+const shareText = ar
+  ? "جرّب كنوز المحراب — قرآن وسماع وحفظ. تقدر تثبته على شاشتك من المتصفح."
+  : "Try Kunuz Al Mihrab - Quran, listening and memorisation. You can install it on your screen from the browser.";
 ---
 
 <section class={variant === "line" ? "ig ig--line" : "ig"} data-install-guide hidden>
   <div class="container ig-inner">
-    <p class="ig-done" data-ig-done hidden>{done}</p>
+    <div class="ig-share" data-ig-share hidden>
+      <p class="ig-share-ask">{shareAsk}</p>
+      <button type="button" class="ig-share-btn" data-ig-share-btn>{shareBtn}</button>
+      <button type="button" class="ig-share-btn" data-ig-copy hidden>{copyBtn}</button>
+      <span class="ig-share-note" data-ig-copied hidden>{copiedNote}</span>
+      <button type="button" class="ig-share-close" data-ig-share-close aria-label={closeLabel}>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+      <script type="application/json" data-ig-share-payload set:html={JSON.stringify({ title: shareTitle, text: shareText })} />
+    </div>
     {
       variant === "line" ? (
         <details class="ig-fold">
@@ -97,13 +117,14 @@ const done = ar ? "كنوز المحراب متثبت على جهازك ✓" : "
           : desktop
             ? "desktop"
             : "";
-    // Already open as the installed app: no steps and no button, just one quiet line so the space
-    // does not read as broken. The install strip stays hidden on its own side.
+    // Already open as the installed app: nothing about installing. In its place a share line, which
+    // the visitor can close for a week like the strip.
     if (standalone) {
       const inner = bar.querySelector<HTMLElement>(".ig-inner");
-      const doneLine = bar.querySelector<HTMLElement>("[data-ig-done]");
-      if (doneLine) doneLine.hidden = false;
-      if (inner) inner.classList.add("ig-inner--done");
+      const share = bar.querySelector<HTMLElement>("[data-ig-share]");
+      if (!share || shareClosed()) return;
+      if (inner) inner.classList.add("ig-inner--share");
+      share.hidden = false;
       bar.hidden = false;
       return;
     }
@@ -113,8 +134,72 @@ const done = ar ? "كنوز المحراب متثبت على جهازك ✓" : "
     else if (fallback) fallback.hidden = false;
     bar.hidden = false;
   }
+  /** The share line stays away for a week after the visitor closes it (same rule as the strip). */
+  const SHARE_KEY = "kunuz:v1:share";
+  const WEEK = 7 * 86_400_000;
+  function shareClosed(): boolean {
+    try {
+      const raw = JSON.parse(localStorage.getItem(SHARE_KEY) ?? "{}") as { closed?: number };
+      return Boolean(raw.closed && Date.now() - raw.closed < WEEK);
+    } catch {
+      return false;
+    }
+  }
+  function closeShare() {
+    try {
+      localStorage.setItem(SHARE_KEY, JSON.stringify({ closed: Date.now() }));
+    } catch {
+      // private mode: the line simply shows again next time
+    }
+  }
+
+  function wireShare() {
+    const box = document.querySelector<HTMLElement>("[data-ig-share]");
+    if (!box || box.dataset.bound === "1") return;
+    box.dataset.bound = "1";
+    const payload = JSON.parse(
+      box.querySelector<HTMLElement>("[data-ig-share-payload]")?.textContent ?? "{}",
+    ) as { title?: string; text?: string };
+    const shareBtn = box.querySelector<HTMLButtonElement>("[data-ig-share-btn]");
+    const copyBtn = box.querySelector<HTMLButtonElement>("[data-ig-copy]");
+    const copied = box.querySelector<HTMLElement>("[data-ig-copied]");
+    const url = location.origin + location.pathname.replace(/\/(ar|en)\/(quran|reciters|topics|hadith).*$/, "/$1");
+    const data = { title: payload.title ?? document.title, text: payload.text ?? "", url };
+    if (!navigator.share && copyBtn && shareBtn) {
+      shareBtn.hidden = true;
+      copyBtn.hidden = false;
+    }
+    shareBtn?.addEventListener("click", async () => {
+      try {
+        await navigator.share(data);
+      } catch {
+        // the visitor dismissed the share sheet: nothing to do
+      }
+    });
+    copyBtn?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(`${data.text}\n${data.url}`);
+        if (copied) {
+          copied.hidden = false;
+          setTimeout(() => (copied.hidden = true), 2500);
+        }
+      } catch {
+        // clipboard blocked: the link is in the address bar
+      }
+    });
+    box.querySelector<HTMLElement>("[data-ig-share-close]")?.addEventListener("click", () => {
+      closeShare();
+      const bar = document.querySelector<HTMLElement>("[data-install-guide]");
+      if (bar) bar.hidden = true;
+    });
+  }
+
   showGuide();
-  document.addEventListener("astro:page-load", showGuide);
+  wireShare();
+  document.addEventListener("astro:page-load", () => {
+    showGuide();
+    wireShare();
+  });
 </script>
 
 <style>
@@ -122,21 +207,53 @@ const done = ar ? "كنوز المحراب متثبت على جهازك ✓" : "
   .ig--line {
     padding-block: var(--space-1);
   }
-  /* Installed app: one quiet line, no card, no steps, no button. */
-  .ig-inner--done {
+  /* Installed app: one quiet share line, no card, no steps, no install button. */
+  .ig-inner--share {
     display: block;
     padding: var(--space-2) var(--space-3);
     border-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
   }
-  .ig-inner--done > :not(.ig-done) {
+  .ig-inner--share > :not(.ig-share) {
     display: none;
   }
-  .ig-done {
+  .ig-share {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+  .ig-share-ask {
     margin: 0;
+    flex: 1 1 10rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text);
+  }
+  .ig-share-btn {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-pill);
+    background: var(--color-primary);
+    color: var(--color-on-primary, #fff);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ig-share-note {
     font-size: var(--text-sm);
     font-weight: 600;
     color: var(--color-primary);
-    text-align: center;
+  }
+  .ig-share-close {
+    display: grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border: 0;
+    background: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
   }
   .ig--line .ig-inner {
     display: block;
