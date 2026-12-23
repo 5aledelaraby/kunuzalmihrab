@@ -183,7 +183,7 @@ jobs:
         # so one failed crawl is retried after a pause.
         # Right after a deploy the edge can still hand out a page from the previous version for a
         # moment; on failure wait a minute and check everything again before failing.
-        run: python3 tools/verify/crawl.py "$SITE" || { sleep 60; python3 tools/verify/crawl.py "$SITE"; } || { sleep 90; python3 tools/verify/crawl.py "$SITE"; }
+        run: python3 tools/verify/crawl.py "$SITE" || { sleep 60; python3 tools/verify/crawl.py "$SITE"; }
 
       - name: Tell search engines about the update (IndexNow)
         run: node apps/website/scripts/indexnow.mjs || echo "::warning::IndexNow did not accept the update; it will be retried on the next deploy"
