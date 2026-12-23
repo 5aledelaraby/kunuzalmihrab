@@ -11,8 +11,13 @@ interface Props {
   ayahs: Ayah[];
   /** Show a surah heading wherever a new surah starts (page and juz views). */
   surahHeaders?: boolean;
+  /**
+   * Fold the tafsir under each ayah instead of showing it open (story pages, 2026-12-23): the Quran
+   * text itself is the page, and the explanation is what the visitor opens.
+   */
+  tafsirCollapsed?: boolean;
 }
-const { locale, ayahs, surahHeaders = false } = Astro.props;
+const { locale, ayahs, surahHeaders = false, tafsirCollapsed = false } = Astro.props;
 const first = ayahs[0];
 const previous = first ? allAyahs[allAyahs.findIndex((a) => a.key === first.key) - 1] : undefined;
 const markers = divisionMarkers(ayahs, previous);
@@ -107,7 +112,15 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
                       {tr}
                     </p>
                   )}
-                  {tf && (
+                  {tf && tafsirCollapsed && (
+                    <details class="ayah-tafsir-fold">
+                      <summary>{t(locale, "quran.muyassar")}</summary>
+                      <p class="ayah-translation ayah-tafsir" lang="ar" dir="rtl">
+                        <span class="tx">{tf}</span>
+                      </p>
+                    </details>
+                  )}
+                  {tf && !tafsirCollapsed && (
                     <p class="ayah-translation ayah-tafsir" lang="ar" dir="rtl">
                       <span class="by">{t(locale, "quran.muyassar")}</span>
                       <span class="tx">{tf}</span>

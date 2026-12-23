@@ -101,6 +101,14 @@ function securityHeaders() {
           "",
           ...LOCALES.flatMap((locale) => legacy.map((old) => `/${locale}/${old} /${locale}/prayer 301`)),
           ...LOCALES.map((locale) => `/${locale}/reciters/700001 /${locale}/reciters 301`),
+          // The Moses-and-al-Khidr topic is a story page now (owner decision, 2026-12-23): the old
+          // topic URL keeps its ranking and lands on the story in Arabic and English, and on the
+          // topics index elsewhere.
+          ...LOCALES.map((locale) =>
+            ["ar", "en"].includes(locale)
+              ? `/${locale}/topics/musa-alkhidr /${locale}/stories/musa-khidr 301`
+              : `/${locale}/topics/musa-alkhidr /${locale}/topics 301`,
+          ),
           "",
         ].join("\n");
         writeFileSync(new URL("_redirects", dir), redirects);
