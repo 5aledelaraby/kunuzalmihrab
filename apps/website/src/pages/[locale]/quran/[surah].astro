@@ -42,7 +42,7 @@ const title = localizedSeo?.title ?? (locale === "ar"
   : `Surah ${s.nameSimple} (${s.nameArabic}) — Read, Listen & Tafsir`);
 const description = localizedSeo?.description ?? (locale === "ar"
   ? `اقرأ سورة ${s.nameArabic} مكتوبة كاملة برسم المصحف (${num(s.versesCount)} ${ayahWord(s.versesCount)}، ${place}، الصفحات ${num(s.pages[0])}–${num(s.pages[1])})، مع التفسير الميسّر وتفاسير ابن كثير والسعدي والطبري، واستمع إليها بأصوات أشهر القرّاء مع تتبّع الآيات.`
-  : `Read Surah ${s.nameSimple} (${s.nameArabic}) in full in the Mushaf script — ${place}, ${s.versesCount} verses, pages ${s.pages[0]}–${s.pages[1]} — with translation and tafsir, and listen to famous reciters with ayah-by-ayah follow-along.`);
+  : `Read Surah ${s.nameSimple} (${s.nameArabic}) in full in the Mushaf script — ${place}, ${s.versesCount} verses, pages ${s.pages[0]}–${s.pages[1]} — ${policy.translation ? "with translation and tafsir" : "with tafsir"}, and listen to famous reciters with ayah-by-ayah follow-along.`);
 
 const intro =
   locale === "ar"
