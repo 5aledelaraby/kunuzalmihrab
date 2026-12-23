@@ -7,7 +7,6 @@
 import { formatNumber } from "@mihrab/i18n";
 import AyahList from "../../../components/AyahList.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
-import ReaderToolbar from "../../../components/ReaderToolbar.astro";
 import TajweedLegend from "../../../components/TajweedLegend.astro";
 import Base from "../../../layouts/Base.astro";
 import { ayahs, surah as surahOf } from "../../../lib/data";
@@ -26,6 +25,24 @@ const ar = locale === "ar";
 const story = STORIES.find((s) => s.id === Astro.params.slug && s.published)!;
 const byKey = new Map(ayahs.map((a) => [a.key, a]));
 const list = story.keys.flatMap((k) => (byKey.get(k) ? [byKey.get(k)!] : []));
+// Long stories get small headings, taken from the story's own data (see lib/stories.ts); a story
+// without sections renders as one block.
+const segments: { title: string | null; ayahs: typeof list }[] = [];
+if (story.sections?.length) {
+  const starts = new Map(story.sections.map((sec) => [sec.at, ar ? sec.ar : sec.en]));
+  let cur: { title: string | null; ayahs: typeof list } = { title: null, ayahs: [] };
+  for (const a of list) {
+    const t = starts.get(a.key);
+    if (t) {
+      if (cur.ayahs.length) segments.push(cur);
+      cur = { title: t, ayahs: [] };
+    }
+    cur.ayahs.push(a);
+  }
+  if (cur.ayahs.length) segments.push(cur);
+} else {
+  segments.push({ title: null, ayahs: list });
+}
 const surahNumbers = [...new Set(list.map((a) => a.surah))];
 const surahs = surahNumbers.map((n) => (ar ? surahOf(n).nameArabic : surahOf(n).nameSimple));
 const name = ar ? story.ar : story.en;
@@ -34,7 +51,7 @@ const cat = STORY_CATEGORIES.find((c) => c.id === story.cat);
 // "The story of The people of the elephant" reads wrong; a lower-case first letter after "of" is
 // the English rule here.
 const enName = story.en.startsWith("The ") ? `the ${story.en.slice(4)}` : story.en;
-const title = ar ? `قصة ${story.ar}` : `The story of ${enName}`;
+const title = ar ? (story.titleAr ?? `قصة ${story.ar}`) : (story.titleEn ?? `The story of ${enName}`);
 const where = surahs.join(ar ? "، " : ", ");
 const description = ar
   ? `${name} كما وردت في القرآن الكريم: ${n(list.length)} آية من سورة ${where}، مع التفسير الميسّر لكل آية والاستماع إليها.`
@@ -79,17 +96,67 @@ const jsonLd = policy.quranText
       <h1>{title}</h1>
       <p class="muted">{description}</p>
     </header>
-    {story.intro && <p class="lead story-intro">{ar ? story.intro.ar : story.intro.en}</p>}
+    {
+      story.intro && (
+        <aside class="story-note" aria-labelledby="story-note-title">
+          <h2 id="story-note-title" class="story-note-title">
+            {ar ? "نبذة عن القصة" : "About this story"}
+          </h2>
+          <p>{ar ? story.intro.ar : story.intro.en}</p>
+        </aside>
+      )
+    }
     <p class="muted small">
       {ar ? "الآيات من القرآن الكريم، والتفسير: التفسير الميسّر" : "Verses from the Quran; tafsir: Al-Muyassar"}
       {" — "}
       <a href={`/${locale}/sources`}>{ar ? "صفحة المصادر" : "Sources"}</a>
     </p>
-    <ReaderToolbar locale={locale} />
     {policy.quranText && <TajweedLegend locale={locale} />}
-    {policy.quranText && <AyahList locale={locale} ayahs={list} surahHeaders />}
+    {
+      policy.quranText &&
+        segments.map((seg) => (
+          <>
+            {seg.title && <h2 class="story-part">{seg.title}</h2>}
+            <AyahList locale={locale} ayahs={seg.ayahs} surahHeaders tafsirCollapsed />
+          </>
+        ))
+    }
     <p class="muted small">
       <a href={`/${locale}/stories`}>{ar ? "كل قصص القرآن" : "All Quran stories"}</a>
     </p>
   </div>
 </Base>
+
+<style>
+  /* Our own summary must never look like the Quran: the UI font, smaller, on its own tinted panel,
+     under a heading that says what it is. The verses below keep the Quran font. */
+  .story-note {
+    margin: 0 0 var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-inline-start: 3px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--color-primary) 6%, var(--color-surface));
+    font-family: var(--font-arabic);
+  }
+  .story-part {
+    margin: var(--space-5) 0 var(--space-2);
+    padding-block-end: var(--space-1);
+    border-block-end: 1px solid var(--color-border);
+    font-family: var(--font-arabic);
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+  .story-note-title {
+    margin: 0 0 var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+  .story-note p {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.9;
+    color: var(--color-text);
+  }
+</style>

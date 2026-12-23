@@ -31,6 +31,11 @@ export interface Story {
   published: boolean;
   /** Two sentences, every clause taken from the tafsir or the verse text. */
   intro?: { ar: string; en: string };
+  /** Optional small headings for long stories; `at` is the first ayah key of each part. */
+  sections?: { ar: string; en: string; at: string }[];
+  /** A full page title, when "قصة {ar}" would read wrong (e.g. a name in the genitive). */
+  titleAr?: string;
+  titleEn?: string;
 }
 
 export const STORIES: Story[] = [
@@ -78,7 +83,16 @@ export const STORIES: Story[] = [
       "20:123",
     ],
     synonyms: ["أبو البشر"],
-    published: false,
+    sections: [
+      { ar: "خلق آدم وتعليمه الأسماء", en: "Creating Adam and teaching him the names", at: "2:30" },
+      { ar: "سجود الملائكة وإبليس", en: "The angels bow and Iblis refuses", at: "7:11" },
+      { ar: "الوصية والمخالفة", en: "The command and the slip", at: "20:115" },
+    ],
+    published: true,
+    intro: {
+      ar: "أخبر الله الملائكة أنه جاعل في الأرض قومًا يخلف بعضهم بعضًا، فسألوه عن الحكمة في خلقهم، فعلّم آدم أسماء الأشياء كلها ثم عرضها عليهم. وبعد المخالفة أُهبط آدم وحواء إلى الأرض، ومن اتبع هدى الله كان على الرشد ولم يشقَ.",
+      en: "God told the angels He was placing on earth a people to succeed one another, and when they asked about the wisdom of it He taught Adam the names of all things and showed them to them. After the slip, Adam and his wife were sent down to earth, and whoever follows God's guidance is rightly guided and does not come to grief.",
+    },
   },
   {
     id: "nuh",
@@ -148,7 +162,16 @@ export const STORIES: Story[] = [
       "71:28",
     ],
     synonyms: ["سفينة نوح", "الطوفان"],
-    published: false,
+    sections: [
+      { ar: "دعوة نوح قومه", en: "Noah calls his people", at: "11:25" },
+      { ar: "الدعوة والتكذيب", en: "The call and the denial", at: "23:23" },
+      { ar: "دعاء نوح على قومه", en: "Noah's prayer against his people", at: "71:1" },
+    ],
+    published: true,
+    intro: {
+      ar: "أرسل الله نوحًا إلى قومه ينذرهم ويدعوهم ألا يعبدوا إلا الله وحده، وحذّرهم عذاب يوم موجع. فلما يئس منهم دعا ربه ألا يترك على الأرض من الكافرين أحدًا، فقُضي أمر الله بهلاكهم ورست السفينة على الجوديّ.",
+      en: "God sent Noah to his people to warn them and call them to worship God alone, and he warned them of a painful day. When he despaired of them he asked his Lord to leave no disbeliever alive on earth, so God's command of their destruction was carried out and the ark came to rest on al-Judi.",
+    },
   },
   {
     id: "hud-ad",
@@ -197,8 +220,8 @@ export const STORIES: Story[] = [
     synonyms: ["عاد", "إرم"],
     published: true,
     intro: {
-      ar: "قصة عاد وهود كما وردت في القرآن: أرسل الله إلى قبيلة عاد أخاهم هودًا حين عبدوا الأوثان، فقال لهم: اعبدوا الله وحده، ليس لكم من إله يستحق العبادة غيره. فكذّبته عاد واستمرّت على تكذيبه، فأهلكهم الله بريح باردة شديدة، ونجّى هودًا والذين آمنوا معه برحمة منه.",
-      en: "The story of Ad and Hud as it comes in the Quran: God sent to the tribe of Ad their brother Hud when they worshipped idols, and he said to them: worship God alone, you have no god worthy of worship but Him. Ad called him a liar and kept on denying him, so God destroyed them with a bitter, violent wind, and saved Hud and those who believed with him by His mercy.",
+      ar: "أرسل الله إلى قبيلة عاد أخاهم هودًا حين عبدوا الأوثان، فقال لهم: اعبدوا الله وحده، ليس لكم من إله يستحق العبادة غيره. فكذّبته عاد واستمرّت على تكذيبه، فأهلكهم الله بريح باردة شديدة، ونجّى هودًا والذين آمنوا معه برحمة منه.",
+      en: "God sent to the tribe of Ad their brother Hud when they worshipped idols, and he said to them: worship God alone, you have no god worthy of worship but Him. Ad called him a liar and kept on denying him, so God destroyed them with a bitter, violent wind, and saved Hud and those who believed with him by His mercy.",
     },
   },
   {
@@ -252,7 +275,17 @@ export const STORIES: Story[] = [
       "54:31",
     ],
     synonyms: ["ثمود", "الناقة"],
-    published: false,
+    sections: [
+      { ar: "الناقة", en: "The she-camel", at: "7:73" },
+      { ar: "دعوة صالح قومه", en: "Salih calls his people", at: "11:61" },
+      { ar: "تكذيب ثمود", en: "Thamud denies him", at: "26:141" },
+      { ar: "الصيحة", en: "The cry", at: "54:23" },
+    ],
+    published: true,
+    intro: {
+      ar: "أرسل الله إلى ثمود أخاهم صالحًا حين عبدوا الأوثان، فدعاهم إلى عبادة الله وحده، وأخرج لهم من الصخرة ناقة عظيمة برهانًا على صدق ما دعاهم إليه. فكذّبوه، فأرسل الله عليهم صيحة واحدة فبادوا عن آخرهم.",
+      en: "God sent to Thamud their brother Salih when they worshipped idols, and he called them to worship God alone and brought out for them a great she-camel from the rock as proof of what he called them to. They called him a liar, so God sent one cry upon them and they perished to the last one.",
+    },
   },
   {
     id: "ibrahim-fire",
@@ -308,7 +341,16 @@ export const STORIES: Story[] = [
       "37:98",
     ],
     synonyms: ["إبراهيم", "النمرود"],
-    published: false,
+    sections: [
+      { ar: "محاجّة قومه في الأصنام", en: "Arguing with his people about the idols", at: "21:51" },
+      { ar: "محاجّة أبيه", en: "Arguing with his father", at: "6:74" },
+      { ar: "النار والنجاة", en: "The fire and the escape", at: "37:83" },
+    ],
+    published: true,
+    intro: {
+      ar: "سأل إبراهيم أباه وقومه عن هذه الأصنام التي صنعوها ثم أقاموا على عبادتها ملازمين لها، فبيّن لهم بطلانها. فأرادوا به كيدًا لإهلاكه، فردّ الله كيدهم في نحورهم وجعل النار عليه بردًا وسلامًا.",
+      en: "Abraham asked his father and his people about the idols they had made and then stayed devoted to, and he showed them how false they were. They plotted to destroy him, so God turned their plot back on them and made the fire cool and safe for him.",
+    },
   },
   {
     id: "ibrahim-kaba",
@@ -331,7 +373,11 @@ export const STORIES: Story[] = [
       "14:41",
     ],
     synonyms: ["الكعبة", "البيت الحرام"],
-    published: false,
+    published: true,
+    intro: {
+      ar: "اختبر الله إبراهيم بتكاليف أدّاها وقام بها، فجعله قدوة للناس، وجعل الكعبة مرجعًا للناس وأمنًا لهم، وأوحى إليه وإلى إسماعيل أن يطهّرا البيت للمتعبدين فيه. ورفعا أسس الكعبة وهما يدعوان الله أن يتقبّل منهما.",
+      en: "God tested Abraham with duties he carried out fully, made him a model for people, made the Kaaba a place people return to and a sanctuary for them, and revealed to him and to Ishmael to purify the House for those who worship in it. The two raised the foundations of the Kaaba while asking God to accept it from them.",
+    },
   },
   {
     id: "yusuf",
@@ -439,7 +485,17 @@ export const STORIES: Story[] = [
       "12:101",
     ],
     synonyms: ["يوسف", "رؤيا"],
-    published: false,
+    sections: [
+      { ar: "الرؤيا", en: "The dream", at: "12:4" },
+      { ar: "في مصر", en: "In Egypt", at: "12:21" },
+      { ar: "رؤيا الملك", en: "The king's dream", at: "12:43" },
+      { ar: "لقاء الإخوة", en: "Meeting his brothers", at: "12:58" },
+    ],
+    published: true,
+    intro: {
+      ar: "رأى يوسف في المنام أحد عشر كوكبًا والشمس والقمر ساجدين له، فحذّره أبوه أن يقصّها على إخوته فيحسدوه ويعادوه. ثم مكّن الله له وأعطاه الملك وعلّمه تفسير الرؤى، حتى سجد له أبواه وإخوته وتحققت رؤياه.",
+      en: "Joseph saw in a dream eleven stars, the sun and the moon bowing to him, and his father warned him not to tell his brothers lest they envy him and turn against him. God then established him, gave him kingship and taught him the interpretation of dreams, until his parents and brothers bowed to him and his dream came true.",
+    },
   },
   {
     id: "musa-firaun",
@@ -632,7 +688,19 @@ export const STORIES: Story[] = [
       "7:136",
     ],
     synonyms: ["فرعون", "موسى"],
-    published: false,
+    sections: [
+      { ar: "مولد موسى وتربيته", en: "Moses' birth and upbringing", at: "20:9" },
+      { ar: "إرساله إلى فرعون", en: "Sent to Pharaoh", at: "20:24" },
+      { ar: "السحرة والإيمان", en: "The sorcerers and belief", at: "20:57" },
+      { ar: "الخروج والبحر والعجل", en: "The exodus, the sea and the calf", at: "20:77" },
+      { ar: "القصة في سورة الشعراء", en: "The story in Surat al-Shuara", at: "26:10" },
+      { ar: "القصة في سورة الأعراف", en: "The story in Surat al-Araf", at: "7:103" },
+    ],
+    published: true,
+    intro: {
+      ar: "رأى موسى في الليل نارًا فقال لأهله: انتظروا، لعلي آتي منها بشعلة تستدفئون بها أو أجد عندها هاديًا يدلنا على الطريق، فناداه ربه عندها وأرسله إلى فرعون. فلما كذّب فرعون وقومه بآيات الله أغرقتهم نقمته في البحر.",
+      en: "Moses saw a fire at night and told his family to wait while he brought back a flame to warm them or found someone there to guide them to the road, and there his Lord called him and sent him to Pharaoh. When Pharaoh and his people denied God's signs, His punishment drowned them in the sea.",
+    },
   },
   {
     id: "musa-khidr",
@@ -665,7 +733,11 @@ export const STORIES: Story[] = [
       "18:82",
     ],
     synonyms: ["الخضر"],
-    published: false,
+    published: true,
+    intro: {
+      ar: "قال موسى لخادمه: لا أزال أسير حتى أصل إلى ملتقى البحرين أو أسير زمنًا طويلًا حتى أبلغ العبد الصالح لأتعلم منه ما ليس عندي من العلم. فلما وجده سأله أن يعلّمه مما عُلِّم رشدًا، فسار معه، ثم بيّن له العبد الصالح أسباب ما فعله وعاقبته.",
+      en: "Moses told his servant he would keep walking until he reached the meeting of the two seas, or walk a long time until he reached the righteous servant to learn from him what he did not know. When he found him he asked to be taught some of the guidance he had been given, travelled with him, and the servant then explained the reasons and outcome of what he had done.",
+    },
   },
   {
     id: "dawud-jalut",
@@ -674,7 +746,11 @@ export const STORIES: Story[] = [
     cat: "anbiya",
     keys: ["2:246", "2:247", "2:248", "2:249", "2:250", "2:251"],
     synonyms: ["طالوت", "جالوت"],
-    published: false,
+    published: true,
+    intro: {
+      ar: "طلب أشراف بني إسرائيل من نبيهم أن يولي عليهم ملكًا يجتمعون تحت قيادته ويقاتلون أعداءهم، فجبُنوا عن القتال حين فُرض عليهم إلا قليلًا منهم. وقال لهم نبيهم إن الله اختار لهم طالوت ملكًا، فخرجوا معه، فقتل داود جالوت وأعطاه الله الملك والنبوة.",
+      en: "The leaders of the Children of Israel asked their prophet to appoint a king over them so they could gather under him and fight their enemies, but when fighting was made due on them they held back, all but a few. Their prophet told them God had chosen Talut as king over them, so they went out with him, David killed Jalut, and God gave David the kingship and prophethood.",
+    },
   },
   {
     id: "sulayman",
@@ -714,7 +790,16 @@ export const STORIES: Story[] = [
       "27:44",
     ],
     synonyms: ["الهدهد", "سبأ"],
-    published: false,
+    sections: [
+      { ar: "علمه وملكه", en: "His knowledge and kingship", at: "27:15" },
+      { ar: "الهدهد وملكة سبأ", en: "The hoopoe and the queen of Sheba", at: "27:20" },
+      { ar: "إحضار العرش", en: "Bringing the throne", at: "27:38" },
+    ],
+    published: true,
+    intro: {
+      ar: "آتى الله داود وسليمان علمًا فعملا به، وورث سليمان أباه في النبوة والعلم والملك، وعلّمه كلام الطير وأُعطي من كل شيء. وبلغ خبره ملكة سبأ فجاءته، فلما رأت ملكه أدركت عظمته وأعلنت إسلامها مع سليمان لله رب العالمين.",
+      en: "God gave David and Solomon knowledge and they acted on it; Solomon inherited his father in prophethood, knowledge and kingship, was taught the speech of birds and was given of everything. Word of him reached the queen of Sheba and she came to him, and when she saw his kingdom she recognised its greatness and declared her submission with Solomon to God, Lord of the worlds.",
+    },
   },
   {
     id: "yunus",
@@ -739,7 +824,11 @@ export const STORIES: Story[] = [
       "68:50",
     ],
     synonyms: ["الحوت", "ذو النون"],
-    published: false,
+    published: true,
+    intro: {
+      ar: "خرج يونس من بلده غاضبًا على قومه، وركب سفينة مملوءة ركابًا وأمتعة، فأُلقي في البحر فابتلعه الحوت. فنادى ربه في الظلمات تائبًا معترفًا: لا إله إلا أنت سبحانك إني كنت من الظالمين، فنجّاه الله وطرحه في أرض خالية ثم اصطفاه لرسالته.",
+      en: "Jonah left his town angry with his people and boarded a ship full of passengers and goods, was thrown into the sea and swallowed by the fish. In the darkness he called on his Lord in repentance, confessing: there is no god but You, glory be to You, I was among the wrongdoers, so God saved him, cast him onto empty ground and then chose him for His message.",
+    },
   },
   {
     id: "ayyub",
@@ -748,7 +837,11 @@ export const STORIES: Story[] = [
     cat: "anbiya",
     keys: ["38:41", "38:42", "38:43", "38:44", "21:83", "21:84"],
     synonyms: ["الصبر", "المرض"],
-    published: false,
+    published: true,
+    intro: {
+      ar: "دعا أيوب ربه أن الشيطان أصابه بتعب ومشقة وألم في جسده وماله وأهله، فقيل له: اضرب برجلك الأرض ينبع لك منها ماء بارد، فاشرب منه واغتسل. فاستجاب الله دعاءه ورفع عنه البلاء وردّ عليه أهله وماله مضاعفًا رحمة منه.",
+      en: "Job called on his Lord that Satan had brought him weariness, hardship and pain in his body, his wealth and his family, and he was told: strike the ground with your foot and cold water will spring up, so drink and wash. God answered his call, lifted the affliction, and gave him back his family and wealth doubled, out of mercy from Him.",
+    },
   },
   {
     id: "isa",
@@ -795,7 +888,16 @@ export const STORIES: Story[] = [
       "5:110",
     ],
     synonyms: ["المسيح", "مريم"],
-    published: false,
+    sections: [
+      { ar: "البشارة بمولده", en: "News of his birth", at: "3:45" },
+      { ar: "مريم ومولده", en: "Mary and his birth", at: "19:16" },
+      { ar: "نعم الله عليه", en: "God's favours on him", at: "5:110" },
+    ],
+    published: true,
+    intro: {
+      ar: "بشّرت الملائكة مريم بولد اسمه المسيح عيسى ابن مريم، يكون وجوده بكلمة من الله، ويكلم الناس في المهد. وأرسله الله رسولًا إلى بني إسرائيل بعلامات: يخلق من الطين مثل شكل الطير فيكون طيرًا بإذن الله، ويشفي الأعمى والأبرص ويحيي الموتى بإذن الله.",
+      en: "The angels gave Mary news of a son named the Messiah, Jesus son of Mary, brought into being by a word from God, who would speak to people in the cradle. God sent him as a messenger to the Children of Israel with signs: he shapes clay like a bird and it becomes a bird by God's leave, and he heals the blind and the leper and revives the dead by God's leave.",
+    },
   },
   {
     id: "zakariya",
@@ -824,7 +926,11 @@ export const STORIES: Story[] = [
       "3:41",
     ],
     synonyms: ["يحيى"],
-    published: false,
+    published: true,
+    intro: {
+      ar: "دعا زكريا ربه سرًا أن يهبه ذرية، فبشّره الله بإجابة دعائه ووهبه غلامًا اسمه يحيى لم يسمَّ أحد قبله بهذا الاسم. وسأل ربه علامة على ذلك، فكانت علامته ألا يستطيع التحدث إلى الناس ثلاثة أيام إلا إشارة، وأُمر أن يكثر من ذكر ربه.",
+      en: "Zechariah called on his Lord in secret for offspring, and God told him his prayer was answered and gave him a son named John, no one having been given that name before him. He asked his Lord for a sign, and the sign was that he could not speak to people for three days except by gesture, and he was told to remember his Lord often.",
+    },
   },
   {
     id: "maryam",
@@ -866,7 +972,15 @@ export const STORIES: Story[] = [
       "3:47",
     ],
     synonyms: ["مريم", "عيسى"],
-    published: false,
+    sections: [
+      { ar: "اعتزال مريم والبشارة", en: "Mary withdraws and is given the news", at: "19:16" },
+      { ar: "مريم وابنها في آل عمران", en: "Mary and her son in Al Imran", at: "3:35" },
+    ],
+    published: true,
+    intro: {
+      ar: "تباعدت مريم عن أهلها واتخذت من دونهم سترًا، فأرسل الله إليها جبريل فتمثّل لها في صورة إنسان تام الخلق، فبشّرها بغلام زكي. فقالت: أنى يكون لي ولد ولم يمسسني بشر؟ فقيل لها: كذلك الله يخلق ما يشاء، إذا قضى أمرًا فإنما يقول له كن فيكون.",
+      en: "Mary withdrew from her family and took a screen away from them, and God sent Gabriel to her, appearing as a fully formed man, giving her news of a pure son. She asked how she could have a son when no man had touched her, and was told: that is how God creates what He wills; when He decrees a thing He only says to it 'be', and it is.",
+    },
   },
   {
     id: "qabil-habil",
@@ -877,8 +991,8 @@ export const STORIES: Story[] = [
     synonyms: ["ابنا آدم", "القربان"],
     published: true,
     intro: {
-      ar: "قصة ابني آدم قابيل وهابيل كما وردت في سورة المائدة: قدّم كل واحد منهما قربانًا، فتقبّل الله قربان هابيل لأنه كان تقيًّا، ولم يتقبّل قربان قابيل لأنه لم يكن تقيًّا، فحسده قابيل وقال: لأقتلنّك. فزيّنت لقابيل نفسه أن يقتل أخاه، فقتله، فأصبح من الخاسرين.",
-      en: "The story of Adam's two sons, Cain and Abel, as it comes in Surah Al-Ma'idah: each brought an offering, and God accepted Abel's because he was God-fearing and did not accept Cain's because he was not, so Cain envied him and said he would kill him. Cain's own self made the killing of his brother seem fine to him, so he killed him and became one of the losers.",
+      ar: "قدّم كل واحد من ابني آدم قربانًا، فتقبّل الله قربان هابيل لأنه كان تقيًّا، ولم يتقبّل قربان قابيل لأنه لم يكن تقيًّا، فحسده قابيل وقال: لأقتلنّك. فزيّنت لقابيل نفسه أن يقتل أخاه، فقتله، فأصبح من الخاسرين.",
+      en: "Each of Adam's two sons brought an offering, and God accepted Abel's because he was God-fearing and did not accept Cain's because he was not, so Cain envied him and said he would kill him. Cain's own self made the killing of his brother seem fine to him, so he killed him and became one of the losers.",
     },
   },
   {
@@ -907,7 +1021,15 @@ export const STORIES: Story[] = [
       "18:26",
     ],
     synonyms: ["أهل الكهف", "الرقيم"],
-    published: false,
+    sections: [
+      { ar: "الفتية والكهف", en: "The young men and the cave", at: "18:9" },
+      { ar: "نومهم في الكهف", en: "Their sleep in the cave", at: "18:18" },
+    ],
+    published: true,
+    intro: {
+      ar: "لجأ شبّان مؤمنون إلى الكهف خشية فتنة قومهم لهم وإرغامهم على عبادة الأصنام، فقالوا: ربنا آتنا من عندك رحمة تثبتنا بها ويسّر لنا من أمرنا رشدًا. ولبثوا في الكهف مدة، والله أعلم بمدة لبثهم، وهم شبّان صدّقوا ربهم وزادهم هدى.",
+      en: "Young believers took refuge in the cave for fear their people would force them into idol worship, saying: our Lord, give us mercy from Yourself to steady us and make our affair rightly guided. They stayed in the cave a span whose length God alone knows, and they were young men who believed in their Lord and were given more guidance.",
+    },
   },
   {
     id: "jannatan",
@@ -930,7 +1052,11 @@ export const STORIES: Story[] = [
       "18:44",
     ],
     synonyms: ["الجنتان", "صاحب الجنة"],
-    published: false,
+    published: true,
+    intro: {
+      ar: "ضرب الله مثلًا لرجلين: أحدهما كافر جعل الله له حديقتين من أعناب أحاطهما بنخل وأنبت بينهما زروعًا، فأثمرتا ولم تنقصا شيئًا، وشقّ بينهما نهرًا. وفي مثل هذه الشدائد تكون الولاية والنصرة لله الحق وحده، هو خير جزاءً وخير عاقبة.",
+      en: "God set a parable of two men: to one of them, a disbeliever, He gave two vineyards of grapes ringed with palms with crops between them, both yielding without shortfall, and He ran a river between them. In hardships like these, authority and victory belong to God alone, the true One, best in reward and best in outcome.",
+    },
   },
   {
     id: "sabt",
@@ -939,7 +1065,11 @@ export const STORIES: Story[] = [
     cat: "aqwam",
     keys: ["2:65", "2:66", "7:163", "7:164", "7:165", "7:166"],
     synonyms: ["السبت", "الحيتان"],
-    published: false,
+    published: true,
+    intro: {
+      ar: "احتال أهل القرية على صيد السمك في يوم السبت الذي أُخذ عليهم فيه تعظيمُه، فوضعوا الشباك وحفروا البرك ثم أخذوا ما وقع فيها يوم الأحد. فمسخهم الله قردة منبوذين، وجعل قريتهم عبرة لمن حولها ولمن يعمل بعدها مثل تلك الذنوب.",
+      en: "The people of the town schemed to catch fish on the Sabbath, whose honour had been made binding on them, setting nets and digging pools and then taking what fell into them on Sunday. So God turned them into despised apes, and made their town a lesson for the towns around it and for whoever does the like afterwards.",
+    },
   },
   {
     id: "qarun",
@@ -948,7 +1078,11 @@ export const STORIES: Story[] = [
     cat: "aqwam",
     keys: ["28:76", "28:77", "28:78", "28:79", "28:80", "28:81", "28:82"],
     synonyms: ["الكنوز"],
-    published: false,
+    published: true,
+    intro: {
+      ar: "كان قارون من قوم موسى فتجاوز حدّه في الكِبْر والتجبر عليهم، وآتاه الله من كنوز الأموال ما يثقل حمل مفاتحه على جماعة من الأقوياء. فوعظه قومه ألا يبطر، وأُمِر أن يطلب ثواب الآخرة فيما أُوتي ولا يبغِ، فعصى، فخسف الله به وبداره.",
+      en: "Qarun was one of Moses' people but overstepped in pride and tyranny over them, and God gave him treasures whose keys were a burden for a company of strong men. His people warned him not to gloat and he was told to seek the reward of the Hereafter in what he had been given and not to oppress, but he disobeyed, and God sank him and his house.",
+    },
   },
   {
     id: "shuayb",
@@ -995,7 +1129,16 @@ export const STORIES: Story[] = [
       "7:93",
     ],
     synonyms: ["المكيال", "الأيكة"],
-    published: false,
+    sections: [
+      { ar: "دعوة أهل مدين", en: "Calling the people of Madyan", at: "11:84" },
+      { ar: "أصحاب الأيكة", en: "The people of the thicket", at: "26:176" },
+      { ar: "الميزان والعذاب", en: "The scales and the punishment", at: "7:85" },
+    ],
+    published: true,
+    intro: {
+      ar: "أرسل الله إلى مدين أخاهم شعيبًا، فدعاهم إلى عبادة الله وحده، وأمرهم ألا ينقصوا الناس حقوقهم في مكاييلهم وموازينهم، وحذّرهم عذاب يوم يحيط بهم. فأعرضوا وكذّبوه، فأخذتهم الصيحة من السماء فأصبحوا في ديارهم باركين على رُكبهم ميتين.",
+      en: "God sent to Madyan their brother Shuayb, who called them to worship God alone, told them not to withhold people's rights in their measures and scales, and warned them of a day that would surround them. They turned away and called him a liar, so the cry from the sky seized them and they lay dead on their knees in their homes.",
+    },
   },
   {
     id: "lut",
@@ -1033,7 +1176,16 @@ export const STORIES: Story[] = [
       "7:84",
     ],
     synonyms: ["سدوم"],
-    published: false,
+    sections: [
+      { ar: "مجيء الملائكة", en: "The coming of the angels", at: "11:77" },
+      { ar: "تكذيب قوم لوط", en: "His people's denial", at: "26:160" },
+      { ar: "الفاحشة والعذاب", en: "The indecency and the punishment", at: "7:80" },
+    ],
+    published: true,
+    intro: {
+      ar: "جاءت ملائكة الله لوطًا فساءه مجيئهم واغتمّ، لأنه لم يكن يعلم أنهم رسل الله، وخاف عليهم من قومه وقال: هذا يوم شديد. فجاء قومه يسرعون إليه لطلب الفاحشة، فعاتبهم لوط ودعاهم إلى ما هو أطهر، فأصرّوا، فأنزل الله عليهم مطرًا من الحجارة وقلب بلادهم فجعل عاليها سافلها.",
+      en: "God's angels came to Lot and their coming grieved him, for he did not know they were messengers and feared his people for them, saying: this is a harsh day. His people hurried to him for indecency, and he reproached them and called them to what is purer, but they insisted, so God sent down a rain of stones on them and overturned their land, turning its top to its bottom.",
+    },
   },
   {
     id: "fil",
@@ -1044,8 +1196,8 @@ export const STORIES: Story[] = [
     synonyms: ["أبرهة", "الفيل"],
     published: true,
     intro: {
-      ar: "قصة أصحاب الفيل كما وردت في سورة الفيل: أبرهة الحبشي وجيشه أرادوا تدمير الكعبة المباركة، فجعل الله ما دبّروه من شر في إبطال وتضييع، وبعث عليهم طيرًا في جماعات متتابعة تقذفهم بحجارة من طين متحجّر، فجعلهم محطّمين كأوراق الزرع اليابسة التي أكلتها البهائم.",
-      en: "The story of the people of the elephant as it comes in Surah Al-Fil: Abrahah the Abyssinian and his army wanted to destroy the blessed Kaaba, so God turned what they plotted to nothing, sent against them birds in successive flocks throwing stones of baked clay, and left them crushed like dry crop leaves the animals had eaten.",
+      ar: "أبرهة الحبشي وجيشه أرادوا تدمير الكعبة المباركة، فجعل الله ما دبّروه من شر في إبطال وتضييع، وبعث عليهم طيرًا في جماعات متتابعة تقذفهم بحجارة من طين متحجّر، فجعلهم محطّمين كأوراق الزرع اليابسة التي أكلتها البهائم.",
+      en: "Abrahah the Abyssinian and his army wanted to destroy the blessed Kaaba, so God turned what they plotted to nothing, sent against them birds in successive flocks throwing stones of baked clay, and left them crushed like dry crop leaves the animals had eaten.",
     },
   },
   {
@@ -1055,7 +1207,11 @@ export const STORIES: Story[] = [
     cat: "aqwam",
     keys: ["34:15", "34:16", "34:17", "34:18", "34:19"],
     synonyms: ["سيل العرم", "مأرب"],
-    published: false,
+    published: true,
+    intro: {
+      ar: "كان لسبأ في مسكنهم بستانان عن يمين وشمال، فقيل لهم: كلوا من رزق ربكم واشكروا له نعمه. فأعرضوا عن أمر الله وكذّبوا الرسل، فأرسل الله عليهم السيل الجارف فخرّب السد وأغرق البساتين، وبدّل جنّتيهم بجنتين ذواتي أكل خمط وأثل وقليل من شجر النبق.",
+      en: "Sheba had in their dwelling two gardens, right and left, and were told to eat of their Lord's provision and give thanks for His favour. They turned away from God's command and denied the messengers, so God sent the sweeping flood that broke the dam and drowned the gardens, and replaced their two gardens with two bearing bitter fruit, tamarisk and a little sidr.",
+    },
   },
   {
     id: "baqara",
@@ -1064,7 +1220,11 @@ export const STORIES: Story[] = [
     cat: "aqwam",
     keys: ["2:67", "2:68", "2:69", "2:70", "2:71", "2:72", "2:73", "2:74"],
     synonyms: ["البقرة", "بني إسرائيل"],
-    published: false,
+    published: true,
+    intro: {
+      ar: "أمر الله بني إسرائيل على لسان موسى أن يذبحوا بقرة، فاستكبروا وسألوا موسى عن صفتها جدالًا وتعنتًا. فبيّن الله صفتها: لا مسنّة هرمة ولا صغيرة فتية بل متوسطة بينهما، فلما ذبحوها لم تلن قلوبهم بل اشتدت وغلظت حتى صارت كالحجارة أو أشد.",
+      en: "God ordered the Children of Israel through Moses to slaughter a cow, and they were haughty and questioned Moses about its description in argument and obstinacy. God set out its description: neither an aged cow nor a young one but middle between them, and when they slaughtered it their hearts did not soften but grew hard, like stones or harder.",
+    },
   },
   {
     id: "ukhdud",
@@ -1073,7 +1233,11 @@ export const STORIES: Story[] = [
     cat: "aqwam",
     keys: ["85:4", "85:5", "85:6", "85:7", "85:8"],
     synonyms: ["الأخدود"],
-    published: false,
+    published: true,
+    intro: {
+      ar: "لُعن الذين شقّوا في الأرض شقًا عظيمًا وأوقدوا نارًا شديدة لتعذيب المؤمنين، وهم قعود على الأخدود حضورٌ لما يفعلون بالمؤمنين. وما أخذوهم بذلك العذاب إلا أن كانوا يؤمنون بالله العزيز الحميد الذي له ملك السماوات والأرض وهو على كل شيء شهيد.",
+      en: "Cursed are those who dug a great trench in the earth and lit a fierce fire to torture the believers, sitting over the trench and present at what they did to them. They punished them for no reason but that they believed in God, the Almighty, the Praiseworthy, to whom belongs the kingdom of the heavens and the earth, and who witnesses all things.",
+    },
   },
   {
     id: "dhulqarnayn",
@@ -1100,7 +1264,17 @@ export const STORIES: Story[] = [
       "18:99",
     ],
     synonyms: ["يأجوج", "مأجوج", "السد"],
-    published: false,
+    sections: [
+      { ar: "خبر ذي القرنين", en: "The account of Dhul-Qarnayn", at: "18:83" },
+      { ar: "بين السدين", en: "Between the two barriers", at: "18:92" },
+    ],
+    titleAr: "قصة ذي القرنين ويأجوج ومأجوج",
+    titleEn: "The story of Dhul-Qarnayn, Gog and Magog",
+    published: true,
+    intro: {
+      ar: "سأل المشركون النبي عن خبر ذي القرنين الملك الصالح، وقد مكّن الله له في الأرض وآتاه من كل شيء سببًا يتوصل به إلى ما يريد. ثم بلغ بين السدين فبنى بين الناس وبين يأجوج ومأجوج سدًا من الحديد أفرغ عليه نحاسًا، وقال: هذا رحمة من ربي، فإذا جاء وعد ربي جعله دكاء.",
+      en: "The idolaters asked the Prophet about Dhul-Qarnayn, a righteous king whom God had established in the land and given a way to everything he sought. He reached the place between the two barriers and built a wall of iron over which he poured copper, saying: this is a mercy from my Lord, and when my Lord's promise comes He will level it.",
+    },
   },
   {
     id: "qarya",
@@ -1109,7 +1283,11 @@ export const STORIES: Story[] = [
     cat: "amthal",
     keys: ["2:259"],
     synonyms: ["القرية الخاوية"],
-    published: false,
+    published: true,
+    intro: {
+      ar: "مرّ رجل على قرية قد تهدّمت دورها وخوت على عروشها، فقال: كيف يحيي الله هذه القرية بعد موتها؟ فأماته الله مائة عام ثم ردّ إليه روحه، وأمره أن ينظر إلى طعامه وشرابه وحماره كيف أحياه الله بعد أن كان عظامًا، فصار آية للناس على قدرة الله على البعث.",
+      en: "A man passed a town whose houses had collapsed and whose roofs were empty and asked how God could bring it to life after its death. God caused him to die a hundred years and then returned his soul to him, and told him to look at his food, his drink and his donkey, how God revived it after it had been bones, and he became a sign to people of God's power to raise the dead.",
+    },
   },
   {
     id: "badr",
@@ -1139,7 +1317,15 @@ export const STORIES: Story[] = [
       "8:19",
     ],
     synonyms: ["بدر الكبرى", "يوم الفرقان"],
-    published: false,
+    sections: [
+      { ar: "نصر الله في بدر", en: "God's victory at Badr", at: "3:123" },
+      { ar: "الخروج إلى بدر", en: "Going out to Badr", at: "8:5" },
+    ],
+    published: true,
+    intro: {
+      ar: "نصر الله المؤمنين ببدر على أعدائهم المشركين مع قلة عددهم وعددهم، ومدّهم بثلاثة آلاف من الملائكة منزلين من السماء يثبتونهم ويقاتلون معهم. فأوقع الله بالمشركين عقابه نكالًا وعبرة، وقال لهم: إن تنتهوا عن الكفر فهو خير لكم، وإن تعودوا نعد بهزيمتكم كما هُزمتم ببدر.",
+      en: "God gave the believers victory over their idolatrous enemies at Badr despite their small number and scant gear, and reinforced them with three thousand angels sent down from heaven to steady them and fight with them. God struck the idolaters with a punishment that served as a deterrent and a lesson, and told them: if you desist from disbelief it is better for you, and if you return We will return your defeat as at Badr.",
+    },
   },
   {
     id: "uhud",
@@ -1183,7 +1369,17 @@ export const STORIES: Story[] = [
       "3:172",
     ],
     synonyms: ["أحد"],
-    published: false,
+    sections: [
+      { ar: "ما أصاب المؤمنين", en: "What befell the believers", at: "3:139" },
+      { ar: "الذين فرّوا يوم التقى الجمعان", en: "Those who fled when the two armies met", at: "3:155" },
+      { ar: "الشهداء أحياء", en: "The martyrs are alive", at: "3:169" },
+      { ar: "الخروج إلى حمراء الأسد", en: "Going out to Hamra al-Asad", at: "3:172" },
+    ],
+    published: true,
+    intro: {
+      ar: "أصابت المؤمنين في أُحد جراح وقتل، فقيل لهم: لا تضعفوا ولا تحزنوا وأنتم الغالبون إن كنتم مؤمنين، فقد أصاب المشركين مثل ذلك في بدر، وتلك الأيام يصرفها الله بين الناس. ثم لبّوا نداء الله ورسوله وخرجوا في أعقاب المشركين إلى حمراء الأسد مع ما بهم من آلام وجراح.",
+      en: "The believers took wounds and losses at Uhud, and were told not to weaken or grieve, for they would prevail if they believed, since the idolaters had suffered the like at Badr, and God turns such days among people. They then answered the call of God and His Messenger and went out after the idolaters to Hamra al-Asad despite their pain and wounds.",
+    },
   },
   {
     id: "khandaq",
@@ -1212,7 +1408,17 @@ export const STORIES: Story[] = [
       "33:27",
     ],
     synonyms: ["الأحزاب", "الخندق"],
-    published: false,
+    sections: [
+      { ar: "حصار الأحزاب", en: "The siege of the confederates", at: "33:9" },
+      { ar: "موقف المنافقين", en: "The hypocrites' stance", at: "33:12" },
+      { ar: "أسوة بالرسول", en: "Following the Messenger's example", at: "33:21" },
+      { ar: "ردّ الأحزاب", en: "The confederates turned back", at: "33:25" },
+    ],
+    published: true,
+    intro: {
+      ar: "اجتمع على المؤمنين في المدينة أيام غزوة الأحزاب المشركون من خارجها واليهود والمنافقون من داخلها وما حولها فأحاطوا بهم، فأرسل الله عليهم ريحًا شديدة وملائكة لم يروها فوقع الرعب في قلوبهم. ثم ملّك الله المؤمنين أرضهم ومساكنهم وأموالهم وأورثهم أرضًا لم يطئوها من قبل.",
+      en: "In the days of the confederates the idolaters gathered against the believers from outside Madinah while the Jews and hypocrites of the town and around it joined them, and they closed in on them, so God sent a fierce wind and angels they could not see and terror fell into their hearts. God then gave the believers their land, homes and wealth, and made them heirs of land they had never trodden.",
+    },
   },
   {
     id: "hunayn",
@@ -1221,7 +1427,11 @@ export const STORIES: Story[] = [
     cat: "ghazawat",
     keys: ["9:25", "9:26", "9:27"],
     synonyms: ["حنين"],
-    published: false,
+    published: true,
+    intro: {
+      ar: "قال المؤمنون يوم حنين: لن نُغلب اليوم من قلة، فغرّتهم الكثرة ولم تنفعهم، فظهر عليهم العدو وفرّوا منهزمين ولم يجدوا ملجأً في الأرض الواسعة. ثم أنزل الله الطمأنينة على رسوله وعلى المؤمنين فثبتوا، وأمدّهم بجنود من الملائكة لم يروها فنصرهم على عدوهم.",
+      en: "On the day of Hunayn the believers said they would not be beaten that day for their numbers, but their numbers deceived them and availed them nothing, the enemy got the upper hand and they fled with no refuge in the wide earth. Then God sent tranquillity down on His Messenger and the believers and they stood firm, and He reinforced them with unseen hosts of angels and gave them victory over their enemy.",
+    },
   },
   {
     id: "fath-makkah",
@@ -1230,6 +1440,14 @@ export const STORIES: Story[] = [
     cat: "ghazawat",
     keys: ["48:18", "48:19", "48:20", "48:21", "48:22", "48:23", "48:24", "48:25", "48:26", "48:27"],
     synonyms: ["الفتح", "صلح الحديبية"],
-    published: false,
+    sections: [
+      { ar: "بيعة الرضوان", en: "The pledge of Ridwan", at: "48:18" },
+      { ar: "الرؤيا والفتح", en: "The vision and the victory", at: "48:27" },
+    ],
+    published: true,
+    intro: {
+      ar: "رضي الله عن المؤمنين حين بايعوا النبي تحت الشجرة، فعلم ما في قلوبهم من الإيمان والصدق والوفاء، فأنزل الطمأنينة عليهم وثبّت قلوبهم. وصدق الله رسوله رؤياه بالحق أن يدخل هو وأصحابه البيت الحرام آمنين، فجعل من دون ذلك فتحًا قريبًا.",
+      en: "God was pleased with the believers when they pledged allegiance to the Prophet under the tree, knowing the faith, truthfulness and loyalty in their hearts, and He sent tranquillity down on them and steadied their hearts. God made His Messenger's vision true, that he and his companions would enter the Sacred House in safety, and before that He brought about a near victory.",
+    },
   },
 ];

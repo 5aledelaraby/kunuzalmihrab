@@ -15,6 +15,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { surahName } from "../../../lib/names";
 import { localizedSurahSeo } from "../../../lib/surah-seo";
+import { STORIES } from "../../../lib/stories";
 
 export function getStaticPaths() {
   return LOCALES.flatMap((locale) => surahs.map((s) => ({ params: { locale, surah: String(s.number) } })));
@@ -55,6 +56,11 @@ const intro =
   locale === "ar"
     ? `اقرأ واستمع إلى سورة ${s.nameArabic} كاملة (السورة ${num(n)})، وعدد آياتها ${num(s.versesCount)}. نزلت في ${s.revelationPlace === "makkah" ? "مكة المكرمة" : "المدينة المنورة"}، وتبدأ في الجزء ${num(juz)} (الصفحات ${num(s.pages[0])}–${num(s.pages[1])}).`
     : `Read and listen to Surah ${s.nameSimple} in full (surah ${n}): ${s.versesCount} verses, revealed in ${s.revelationPlace === "makkah" ? "Makkah" : "Madinah"}, starting in juz ${juz} (pages ${s.pages[0]}–${s.pages[1]}).`;
+// Stories are published in Arabic and English only; each one links from every surah it draws on.
+const surahStories =
+  locale === "ar" || locale === "en"
+    ? STORIES.filter((st) => st.published && st.keys.some((k) => k.startsWith(`${n}:`)))
+    : [];
 const prev = n > 1 ? surahOf(n - 1) : null;
 const next = n < 114 ? surahOf(n + 1) : null;
 ---
@@ -83,6 +89,25 @@ const next = n < 114 ? surahOf(n + 1) : null;
       <p class="intro-desc">{intro}</p>
       <ReaderToolbar locale={locale} playSurah={n} ayahCount={s.versesCount} />
     </section>
+    {
+      surahStories.length > 0 && (
+        <nav class="surah-stories" aria-label={locale === "ar" ? "قصص في هذه السورة" : "Stories in this surah"}>
+          <h2>{locale === "ar" ? "قصص في هذه السورة" : "Stories in this surah"}</h2>
+          <ul>
+            {surahStories.map((st) => (
+              <li>
+                <a href={`/${locale}/stories/${st.id}`}>
+                  {locale === "ar"
+                    ? (st.titleAr ?? `قصة ${st.ar}`)
+                    : (st.titleEn ??
+                      `The story of ${st.en.startsWith("The ") ? `the ${st.en.slice(4)}` : st.en}`)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
     {policy.quranText && <TajweedLegend locale={locale} />}
     {policy.quranText && <MushafPage locale={locale} pages={pages} onlySurah={n} />}
     {policy.quranText ? <AyahList locale={locale} ayahs={ayahs} /> : <p class="notice">{t(locale, "quran.unavailable")}</p>}
@@ -92,3 +117,28 @@ const next = n < 114 ? surahOf(n + 1) : null;
     </nav>
   </div>
 </Base>
+
+<style>
+  .surah-stories {
+    margin: var(--space-4) 0;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+  .surah-stories h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+  .surah-stories ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+  }
+</style>

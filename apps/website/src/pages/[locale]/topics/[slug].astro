@@ -17,8 +17,14 @@ import { MORE_TOPICS } from "../../../lib/topics-more";
 
 export function getStaticPaths() {
   return [
-    ...LOCALES.flatMap((locale) => TOPICS.map((tp) => ({ params: { locale, slug: tp.slug } }))),
-    ...MORE_TOPICS.map((tp) => ({ params: { locale: "ar", slug: tp.slug } })),
+    // The Moses-and-al-Khidr topic is now a story page in Arabic and English; those two URLs get a
+    // permanent redirect instead of a second page carrying the same verses.
+    ...LOCALES.flatMap((locale) =>
+      TOPICS.filter((tp) => !(tp.slug === "musa-alkhidr" && (locale === "ar" || locale === "en"))).map(
+        (tp) => ({ params: { locale, slug: tp.slug } }),
+      ),
+    ),
+    ...MORE_TOPICS.filter((tp) => tp.slug !== "musa-alkhidr").map((tp) => ({ params: { locale: "ar", slug: tp.slug } })),
   ];
 }
 interface Shown {
