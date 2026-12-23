@@ -4,6 +4,8 @@
  * explanation from al-Muyassar (other tafsirs can be picked), listening, and the ayahs around it.
  * Other languages reach the ayah inside its surah page (pages/404.astro sends them there).
  */
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { formatNumber, t } from "@mihrab/i18n";
 import AyahList from "../../../../components/AyahList.astro";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
@@ -53,6 +55,12 @@ const description =
     ? `﴿${a.textUthmani}﴾${tafsir ? ` — التفسير الميسر: ${cut(tafsir, 250 - a.textUthmani.length)}` : ""}`
     : `﴿${cut(a.textUthmani, 155)}﴾`;
 const label = (x: (typeof ayahs)[number]) => `${surahOf(x.surah).nameArabic} ${num(x.ayah)}`;
+// An ayah page is the most shared kind of page, so it carries the surah's own card rather than the
+// brand one (owner request, 2026-12-23). The image is generated before the build; if it is missing
+// the page falls back to the brand card instead of pointing at a 404.
+const ogImagePath = existsSync(join(process.cwd(), "public", "og", `surah-${a.surah}.png`))
+  ? `/og/surah-${a.surah}.png`
+  : undefined;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
   "@context": "https://schema.org",
@@ -66,7 +74,7 @@ const jsonLd = [{
 }];
 ---
 
-<Base locale={locale} title={title} description={description} path={path} jsonLd={jsonLd}>
+<Base locale={locale} title={title} description={description} path={path} ogImage={ogImagePath} jsonLd={jsonLd}>
   <div class="reading">
     <Breadcrumbs
       locale={locale}
