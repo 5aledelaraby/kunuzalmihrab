@@ -1,7 +1,8 @@
 {
   "dataset": "reciters",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T05:45:45.664Z",
+  "generatedAt": "2026-12-23T10:24:21.929Z",
+  "approvedBy": "Khaled Elaraby (kunuzalmihrab.com)",
   "sources": [
     {
       "id": "mp3quran-api-v3",
@@ -10,26 +11,27 @@
       "titleAr": "واجهة MP3Quran البرمجية — القرّاء والمصاحف والروايات",
       "url": "https://www.mp3quran.net/api/v3",
       "docsUrl": "https://mp3quran.net/api",
-      "retrievedAt": "2026-12-09T05:45:45.664Z",
+      "retrievedAt": "2026-12-23T10:24:21.929Z",
       "licenseStatus": "pending",
-      "licenseNote": "Audio is streamed from MP3Quran's own servers (linked, not copied or rebroadcast). Confirm permission and attribution terms for linking and for showing the directory."
+      "licenseNote": "Audio is streamed from MP3Quran's own servers (linked, not copied or rebroadcast). Confirm permission and attribution terms for linking and for showing the directory.",
+      "authority": "unassessed"
     }
   ],
   "warnings": [],
   "files": [
     {
       "path": "reciters.json",
-      "sha256": "510e3425de703242b9eb4ab47e1344fa519c63884765855a14e08113d4abb2c4",
-      "records": 244
+      "sha256": "73ca526bce36e78eb87f8ca264b394c6d0327153b80355607adf42ea3eb94b9b",
+      "records": 246
     },
     {
       "path": "riwayat.json",
-      "sha256": "c4ab30cbac2963bff9760633ccd59ce5820346e26162be03f7ec2485752dc50f",
+      "sha256": "3f2ab4bf8fa586e00f2951c17414027f6510e1e6c5a25ec4b5b8c04674a5c0d3",
       "records": 20
     },
     {
       "path": "moshaf-types.json",
-      "sha256": "7d8fdb97e5d6c457b46c34cf37f0859cb48faf59fb8f185b77151e9408836b48",
+      "sha256": "352a275c5cb15b5dabba302c7579081acb767e126a51b545d4d5bbbfa9184858",
       "records": 25
     }
   ]
