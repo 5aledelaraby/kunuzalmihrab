@@ -90,11 +90,7 @@ export async function api<T>(
 export const can = (m: Me, scope: string): boolean => !!m.scopes?.includes(scope);
 
 /** Quran Foundation returns user text HTML-entity-encoded: decode it once, for textContent. */
-export function decodeEntities(s: string): string {
-  // Parsing as a document decodes the entities without ever turning the input into markup.
-  const doc = new DOMParser().parseFromString(s, "text/html");
-  return doc.body.textContent ?? "";
-}
+export { decodeEntities } from "./entities";
 
 /** Today in the visitor's own calendar, as Quran Foundation wants it (YYYY-MM-DD). */
 export function today(d = new Date()): string {

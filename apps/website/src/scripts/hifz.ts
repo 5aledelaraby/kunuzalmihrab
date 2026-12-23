@@ -608,7 +608,8 @@ function init(D: Data) {
             ayahNo >= 1 &&
             ayahNo <= 286
           ) {
-            (link as HTMLAnchorElement).href = `/${D.locale}/quran/${surahNo}/${ayahNo}`;
+            const locale = /^[a-z]{2}(-[A-Za-z]+)?$/.test(D.locale) ? D.locale : "ar";
+            (link as HTMLAnchorElement).href = `/${encodeURIComponent(locale)}/quran/${surahNo}/${ayahNo}`;
           }
           const text = el("p", "hz-sim-text");
           text.lang = "ar";
