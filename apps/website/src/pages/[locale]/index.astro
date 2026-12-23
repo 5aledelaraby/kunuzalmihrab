@@ -3,6 +3,7 @@ import { t } from "@mihrab/i18n";
 import { taxonomy } from "@mihrab/content/taxonomy";
 import { jsonLdScript, organizationJsonLd, websiteJsonLd } from "@mihrab/seo";
 import ColorIcon from "../../components/ColorIcon.astro";
+import InstallGuide from "../../components/InstallGuide.astro";
 import Icon from "../../components/Icon.astro";
 import { PALETTE, sectionStyle } from "../../lib/section-style";
 import SurahCard from "../../components/SurahCard.astro";
@@ -31,6 +32,7 @@ const names = surahs.map((s) => surahName(s, locale));
     organizationJsonLd({ url: SITE_URL, name: t(locale, "brand.name"), alternateName: t(locale === "ar" ? "en" : "ar", "brand.name"), logo: `${SITE_URL.replace(/\/$/, "")}/icon-512.png` }),
   ]}
 >
+  <InstallGuide locale={locale} />
   <section class="hero">
     <div class="container hero-card">
       <div class="hero-inner">
