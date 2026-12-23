@@ -19,3 +19,6 @@ data/*.backup
 
 __pycache__/
 *.pyc
+
+# Per-surah Open Graph images are generated at build time (scripts/og-surahs.ts)
+apps/website/public/og

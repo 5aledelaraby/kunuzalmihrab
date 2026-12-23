@@ -6,12 +6,13 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --port 4321",
-    "build": "astro build && node scripts/offline-manifest.mjs",
+    "build": "tsx scripts/og-surahs.ts && astro build && node scripts/offline-manifest.mjs",
     "preview": "wrangler dev --port 4321",
     "typecheck": "astro check",
     "test:e2e": "playwright test",
     "social:build": "tsx scripts/social-posts.ts",
-    "social:videos": "tsx scripts/social-videos.ts"
+    "social:videos": "tsx scripts/social-videos.ts",
+    "og:surahs": "tsx scripts/og-surahs.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
@@ -36,6 +37,7 @@
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "1.63.0",
+    "@resvg/resvg-js": "^2.6.2",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "wrangler": "^4.176.0"
