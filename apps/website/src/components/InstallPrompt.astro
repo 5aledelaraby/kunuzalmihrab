@@ -63,10 +63,15 @@ const T = {
 
 <script>
   /** Local state for this strip only: { shown, closed, installed } as timestamps / flags. */
-  const KEY = "kunuz:v1:install";
+  // v2 (2026-12-23): the close window changed from 60 days to 7, so the old state is left behind
+  // once — otherwise a close recorded under the old rule would keep the strip away for two months.
+  const KEY = "kunuz:v2:install";
   const DAY = 86_400_000;
   const SHOW_EVERY = 14 * DAY;
-  const STAY_AWAY = 60 * DAY;
+  // A close keeps the strip away for a week, not forever: the owner closed it once on his phone and
+  // then had no way back to it in that browser (2026-12-23). State is per browser anyway, so opening
+  // the site in another browser or from another app starts clean.
+  const STAY_AWAY = 7 * DAY;
 
   type State = { shown?: number; closed?: number; installed?: boolean };
   const state = (): State => {
