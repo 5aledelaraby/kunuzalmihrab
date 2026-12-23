@@ -82,6 +82,15 @@ jobs:
           done
           grep -q "ٱلْحَمْدُ" ar/quran/1.html || fail "Quran text missing from the surah pages"
           grep -q "connect-src 'self' https://kunuzalmihrab.com" _headers || fail "CSP does not allow the production API"
+          # The owner asked that nothing on the public site scare a visitor: the development
+          # licence banner must never reach production. The gate in src/lib/site.ts is structural
+          # (build environment, not a switch); this proves it on the real build before it ships.
+          # HTML only: the banner is server-rendered, so if it ever appears it is in a page. The
+          # translation strings also live in a client JS dictionary that ships either way, and a
+          # string in a dictionary is not a banner on the page.
+          if grep -rl --include='*.html' -e 'class="dev-banner"' -e 'بيئة تطوير' -e 'Development build: some texts' . ; then
+            fail "the development licence banner is in the production build"
+          fi
           echo "build checks passed"
 
       - name: Database (create once, migrate, seed only when empty)

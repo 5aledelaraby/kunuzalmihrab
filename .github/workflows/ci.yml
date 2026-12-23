@@ -44,6 +44,39 @@ jobs:
       - name: Unit, integration and API contract tests
         run: pnpm test
 
+  public-build:
+    # The public site must never show the development licence banner (owner's request: nothing on
+    # the site may scare a visitor). The gate is structural - the banner is tied to the build
+    # environment, not to a switch - and this job proves it on a build made the way production is.
+    runs-on: ubuntu-latest
+    needs: check
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:seed:generate
+      - name: Build the website the way production does
+        run: pnpm --filter @mihrab/website build
+        env:
+          MIHRAB_ENV: production
+          MIHRAB_PUBLISH_PENDING: "true"
+      - name: The development banner must not reach the public build
+        working-directory: apps/website/dist
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          # HTML only: the banner is server-rendered, so if it ever appears it is in a page. The
+          # translation strings also live in a client JS dictionary that ships either way, and a
+          # string in a dictionary is not a banner on the page.
+          if grep -rl --include='*.html' -e 'class="dev-banner"' -e 'بيئة تطوير' -e 'Development build: some texts' . ; then
+            fail "the development licence banner is in the public build"
+          fi
+          echo "✓ no development banner in the public build"
+
   e2e:
     runs-on: ubuntu-latest
     needs: check
