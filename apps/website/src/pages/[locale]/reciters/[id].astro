@@ -16,7 +16,7 @@ export function getStaticPaths() {
 const locale = assertLocale(Astro.params.locale);
 const r = reciterById.get(Number(Astro.params.id));
 if (!r) throw new Error(`unknown reciter ${Astro.params.id}`);
-const name = locale === "ar" ? r.nameAr : (r.nameEn ?? r.nameAr);
+const name = (locale === "ar" ? r.nameAr : (r.nameEn ?? r.nameAr)) ?? "";
 const num = (v: number) => formatNumber(locale, v);
 const path = `/reciters/${r.id}`;
 const riwayahName = (id: number) => {
@@ -24,7 +24,21 @@ const riwayahName = (id: number) => {
   return locale === "ar" ? (w?.nameAr ?? "") : (w?.nameEn ?? w?.nameAr ?? "");
 };
 const total = r.recitations.reduce((n, m) => n + m.surahs.length, 0);
-const seo = reciterProfileSeo(locale, name, num(r.recitations.length), num(total));
+/**
+ * The surahs this reciter actually has, named. A profile that says "٢٢٨ تلاوة" alone tells a
+ * visitor nothing about whether the surah they want is here; naming three real ones (well-known
+ * first, otherwise whatever he has) does. Nothing is invented: every name comes from the dataset.
+ */
+const WELL_KNOWN = [36, 18, 55, 67, 1, 2, 112, 113, 114];
+const available = [...new Set(r.recitations.flatMap((m) => m.surahs))];
+const highlights = [...WELL_KNOWN.filter((n) => available.includes(n)), ...available]
+  .slice(0, 3)
+  .map((n) => surahName(surahOf(n), locale))
+  .join(locale === "ar" ? "، " : ", ");
+// The dataset carries a double space in some English names ("Mahmoud Ali  Albanna"); the display
+// name is normalised here rather than editing a locked dataset.
+const displayName = name.replace(/\s+/g, " ").trim();
+const seo = reciterProfileSeo(locale, displayName, num(r.recitations.length), num(total), highlights);
 ---
 
 <Base locale={locale} title={seo.title} description={seo.description} path={path} noindex={!policy.reciters} jsonLd={[personJsonLd({ url: `${SITE_URL}/${locale}${path}`, name: r.nameAr, alternateName: r.nameEn, jobTitle: locale === "ar" ? "قارئ القرآن الكريم" : "Quran reciter" }), { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: t(locale, "reciters.title"), item: `${SITE_URL}/${locale}/reciters` }, { "@type": "ListItem", position: 2, name, item: `${SITE_URL}/${locale}${path}` }] }]}>
