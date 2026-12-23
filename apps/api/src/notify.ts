@@ -106,13 +106,23 @@ export function deviceOf(ua: string, model?: string, platformVersion?: string): 
           ? "متصفح فيسبوك"
           : /Instagram/.test(ua)
             ? "متصفح إنستجرام"
-            : /CriOS|Chrome\//.test(ua)
-              ? `Chrome ${ver(ua.match(/(?:CriOS|Chrome)\/(\d+)/))}`
-              : /FxiOS|Firefox\//.test(ua)
-                ? `Firefox ${ver(ua.match(/(?:FxiOS|Firefox)\/(\d+)/))}`
-                : /Safari\//.test(ua)
-                  ? `Safari ${ver(ua.match(/Version\/(\d+)/))}`
-                  : "";
+            : /GSA\//.test(ua)
+              ? "تطبيق جوجل"
+              : /TikTok|musical_ly/.test(ua)
+                ? "تيك توك"
+                : /\bLine\//.test(ua)
+                  ? "لاين"
+                  : /Snapchat/.test(ua)
+                    ? "سناب شات"
+                    : /Twitter/.test(ua)
+                      ? "إكس"
+                      : /CriOS|Chrome\//.test(ua)
+                        ? `Chrome ${ver(ua.match(/(?:CriOS|Chrome)\/(\d+)/))}`
+                        : /FxiOS|Firefox\//.test(ua)
+                          ? `Firefox ${ver(ua.match(/(?:FxiOS|Firefox)\/(\d+)/))}`
+                          : /Safari\//.test(ua)
+                            ? `Safari ${ver(ua.match(/Version\/(\d+)/))}`
+                            : "";
   const kind =
     /iPad|Tablet/.test(ua) || (/Android/.test(ua) && !/Mobile/.test(ua))
       ? "📲 تابلت"
@@ -229,6 +239,22 @@ function clean(v: unknown, max: number): string {
   );
 }
 
+/** Where the visit came from, named: Google, a social app, another site (its domain), or direct. */
+function referrerKind(host: string | null): string {
+  if (!host) return "دخول مباشر";
+  const h = host.toLowerCase();
+  if (/^(www\.)?google\./.test(h) || /(^|\.)google\.[a-z.]+$/.test(h)) return "جوجل";
+  if (/bing\.|duckduckgo\.|yandex\.|yahoo\.|ecosia\.|brave\./.test(h)) return "محرك بحث آخر";
+  if (/facebook\.|fb\.me|m\.facebook/.test(h)) return "فيسبوك";
+  if (/instagram\./.test(h)) return "إنستجرام";
+  if (/tiktok\./.test(h)) return "تيك توك";
+  if (/twitter\.|t\.co|x\.com/.test(h)) return "إكس";
+  if (/whatsapp\.|wa\.me/.test(h)) return "واتساب";
+  if (/telegram\.|t\.me/.test(h)) return "تيليجرام";
+  if (/youtube\.|youtu\.be/.test(h)) return "يوتيوب";
+  return `موقع آخر (${host})`;
+}
+
 function referrerHost(r: unknown, selfHost: string): string | null {
   if (typeof r !== "string" || !r) return null;
   try {
@@ -288,7 +314,13 @@ export async function eventFor(
         ? body.sc.replace("x", "×")
         : "";
     const lg = clean(body.lg, 20);
-    const extra = [sc ? `شاشة ${sc}` : "", lg ? `اللغة ${lg}` : "", body.app === 1 ? "من التطبيق المثبّت" : ""]
+    const tz = typeof body.tz === "string" && /^[A-Za-z+\-/:0-9]{2,20}$/.test(body.tz) ? body.tz : "";
+    const extra = [
+      sc ? `شاشة ${sc}` : "",
+      lg ? `اللغة ${lg}` : "",
+      tz ? `توقيت ${tz}` : "",
+      body.app === 1 ? "من التطبيق المثبّت" : "",
+    ]
       .filter(Boolean)
       .join(" · ");
     const c = await catalog(env, request);
@@ -298,8 +330,9 @@ export async function eventFor(
       ...placeDetails(geo),
       deviceOf(ua, model, pv),
       extra ? `🖥️ ${extra}` : null,
-      `🔗 ${from ? `جاء من: ${from}` : "دخول مباشر"}`,
+      `🔗 ${from ? `جاء من: ${referrerKind(from)} — ${from}` : referrerKind(null)}`,
       `📄 فتح: ${pageName(path, c)}`,
+      `🧭 المسار: ${path}`,
     ]
       .filter((x): x is string => Boolean(x))
       .join("\n");

@@ -15,6 +15,7 @@ type Event =
       lg: string;
       m?: string;
       pv?: string;
+      tz?: string;
       app?: 1;
     }
   | { e: "play" | "download"; s: number; rid: number }
@@ -103,7 +104,9 @@ export function notifyVisit(): void {
     writeJson(localStorage, VISITOR, v);
     session = { start: now, pages: [], count: 0, sentAt: 0, sentCount: 0 };
     writeJson(sessionStorage, SESSION, session);
-    const standalone = matchMedia("(display-mode: standalone)").matches;
+    const standalone =
+      matchMedia("(display-mode: standalone)").matches ||
+      (navigator as Navigator & { standalone?: boolean }).standalone === true;
     void hints().then((h) =>
       notify({
         e: "visit",
@@ -113,6 +116,7 @@ export function notifyVisit(): void {
         f: Math.floor((now - v.first) / 86_400_000),
         sc: `${screen.width}x${screen.height}@${Math.round(devicePixelRatio * 10) / 10}`,
         lg: navigator.language.slice(0, 20),
+        tz: new Date().toLocaleTimeString("en", { timeZoneName: "short" }).split(" ").pop(),
         ...h,
         ...(standalone ? { app: 1 as const } : {}),
       }),
