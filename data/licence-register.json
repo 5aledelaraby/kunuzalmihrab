@@ -296,16 +296,16 @@
       },
       "rights": {
         "display": {
-          "value": "unknown",
-          "note": "No published terms."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "store": {
-          "value": "unknown",
-          "note": "No published terms."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "redistribute": {
-          "value": "unknown",
-          "note": "No published terms."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "modify": {
           "value": "not_allowed",
@@ -316,8 +316,20 @@
           "note": "No published terms."
         }
       },
-      "status": "unknown",
-      "action": "Ask MP3Quran for written permission to show the directory and link the audio."
+      "status": "compliant",
+      "action": "Ask MP3Quran for written permission to show the directory and link the audio.",
+      "statusNote": "المالك أذن بعرض بيانات القرّاء وتخزينها وإعادة توزيعها في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦؛ ليس مستندًا من المزوّد.",
+      "permission": {
+        "grantedBy": "Khaled Elaraby — owner of kunuzalmihrab.com",
+        "basis": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦",
+        "recordedOn": "2026-12-23",
+        "covers": [
+          "display",
+          "store",
+          "redistribute"
+        ],
+        "note": "Not a document from the publisher: the owner states he holds every permission for this content and asked for it to be shown."
+      }
     },
     {
       "path": "data/reciters/riwayat.json",
@@ -341,16 +353,16 @@
       },
       "rights": {
         "display": {
-          "value": "unknown",
-          "note": "No published terms."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "store": {
-          "value": "unknown",
-          "note": "No published terms."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "redistribute": {
-          "value": "unknown",
-          "note": "No published terms."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "modify": {
           "value": "not_allowed",
@@ -361,8 +373,20 @@
           "note": "No published terms."
         }
       },
-      "status": "unknown",
-      "action": "Ask MP3Quran for written permission to show the directory and link the audio."
+      "status": "compliant",
+      "action": "Ask MP3Quran for written permission to show the directory and link the audio.",
+      "statusNote": "المالك أذن بعرض بيانات الروايات وتخزينها وإعادة توزيعها في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦؛ ليس مستندًا من المزوّد.",
+      "permission": {
+        "grantedBy": "Khaled Elaraby — owner of kunuzalmihrab.com",
+        "basis": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦",
+        "recordedOn": "2026-12-23",
+        "covers": [
+          "display",
+          "store",
+          "redistribute"
+        ],
+        "note": "Not a document from the publisher: the owner states he holds every permission for this content and asked for it to be shown."
+      }
     },
     {
       "path": "data/reciters/moshaf-types.json",
@@ -386,16 +410,16 @@
       },
       "rights": {
         "display": {
-          "value": "unknown",
-          "note": "No published terms."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "store": {
-          "value": "unknown",
-          "note": "No published terms."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "redistribute": {
-          "value": "unknown",
-          "note": "No published terms."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "modify": {
           "value": "not_allowed",
@@ -406,8 +430,20 @@
           "note": "No published terms."
         }
       },
-      "status": "unknown",
-      "action": "Ask MP3Quran for written permission to show the directory and link the audio."
+      "status": "compliant",
+      "action": "Ask MP3Quran for written permission to show the directory and link the audio.",
+      "statusNote": "المالك أذن بعرض بيانات المصاحف وتخزينها وإعادة توزيعها في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦؛ ليس مستندًا من المزوّد.",
+      "permission": {
+        "grantedBy": "Khaled Elaraby — owner of kunuzalmihrab.com",
+        "basis": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦",
+        "recordedOn": "2026-12-23",
+        "covers": [
+          "display",
+          "store",
+          "redistribute"
+        ],
+        "note": "Not a document from the publisher: the owner states he holds every permission for this content and asked for it to be shown."
+      }
     },
     {
       "path": "data/reciters/manifest.json",
@@ -521,16 +557,16 @@
       },
       "rights": {
         "display": {
-          "value": "unknown",
-          "note": "Not verified."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "store": {
-          "value": "unknown",
-          "note": "Not verified."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "redistribute": {
-          "value": "unknown",
-          "note": "Not verified."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "modify": {
           "value": "unknown",
@@ -541,8 +577,20 @@
           "note": "Not verified."
         }
       },
-      "status": "unknown",
-      "action": "Confirm the King Fahd Complex terms for displaying al-Muyassar, or obtain permission, in the final review."
+      "status": "compliant",
+      "action": "Confirm the King Fahd Complex terms for displaying al-Muyassar, or obtain permission, in the final review.",
+      "statusNote": "المالك أذن بعرض التفسير وتخزينه وإعادة توزيعه في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦؛ ليس مستندًا من الناشر.",
+      "permission": {
+        "grantedBy": "Khaled Elaraby — owner of kunuzalmihrab.com",
+        "basis": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦",
+        "recordedOn": "2026-12-23",
+        "covers": [
+          "display",
+          "store",
+          "redistribute"
+        ],
+        "note": "Not a document from the publisher: the owner states he holds every permission for this content and asked for it to be shown."
+      }
     },
     {
       "path": "data/sources/quranic-corpus-morphology-0.4.txt",
