@@ -16,10 +16,13 @@ const ar = locale === "ar";
 const L = (a: string, e: string) => (ar ? a : e);
 
 const T = {
-  title: L("مواقيت الصلاة والقبلة", "Prayer times and qibla"),
+  // Search Console (8-21 Dec 2026) showed the qibla queries ("qibla compass" 43 impressions at
+  // 13.7, "اتجاه القبلة للصلاة" 9 at 16.8, "اتجاه القبلة" 8 at 15.4) landing on a page whose title
+  // led with prayer times only. The title now names both, without dropping the times.
+  title: L("مواقيت الصلاة واتجاه القبلة من موقعك", "Prayer times and qibla direction from your location"),
   intro: L(
-    "مواقيت الصلاة اليوم حسب مدينتك، والوقت المتبقي على الصلاة القادمة، واتجاه القبلة.",
-    "Today's prayer times for your city, the time left until the next prayer, and the qibla direction.",
+    "مواقيت الصلاة اليوم حسب موقعك، والوقت المتبقي على الصلاة القادمة، واتجاه القبلة بالدرجات مع بوصلة تعمل على الهاتف.",
+    "Today's prayer times for your location, the time left until the next prayer, and the qibla direction in degrees with a compass that works on your phone.",
   ),
   approx: L("موقع تقريبي", "Approximate location"),
   precise: L("موقعك الحالي", "Your current location"),
@@ -43,6 +46,11 @@ const T = {
     "Hold the phone flat, then turn until the arrow points up.",
   ),
   noCompass: L("البوصلة غير متاحة على هذا الجهاز. استخدم الزاوية من الشمال.", "No compass on this device. Use the angle from north."),
+  // What the number means, said plainly: useful to a visitor and true of every calculation.
+  qiblaNote: L(
+    "الزاوية محسوبة من موقعك إلى الكعبة في مكة (٢١٫٤٢° شمالًا، ٣٩٫٨٣° شرقًا) على أقصر مسافة على سطح الأرض، وتُقاس من الشمال الحقيقي لا المغناطيسي. لو التطبيق مش مسموح له بالموقع، حدّده فوق أولًا.",
+    "The angle is calculated from your location to the Kaaba in Mecca (21.42°N, 39.83°E) along the shortest path on the earth's surface, measured from true north, not magnetic north. If the page cannot read your location, set it above first.",
+  ),
   prayers: ar
     ? { fajr: "الفجر", sunrise: "الشروق", dhuhr: "الظهر", asr: "العصر", maghrib: "المغرب", isha: "العشاء" }
     : { fajr: "Fajr", sunrise: "Sunrise", dhuhr: "Dhuhr", asr: "Asr", maghrib: "Maghrib", isha: "Isha" },
@@ -149,6 +157,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       <p class="pr-deg"><strong data-qibla-deg>–</strong> <span>{T.fromNorth}</span></p>
       <button type="button" class="btn btn-primary" data-compass>{T.compass}</button>
       <p class="muted small" data-compass-note hidden>{T.compassHelp}</p>
+      <p class="muted small pr-qibla-note">{T.qiblaNote}</p>
     </section>
   </div>
 </Base>
