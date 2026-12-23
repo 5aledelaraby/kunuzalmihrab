@@ -1,8 +1,16 @@
-# Default gitleaks rules plus one reviewed false positive. Keep exceptions exact and justified.
+# Default gitleaks rules plus two reviewed false positives. Keep exceptions exact and justified.
 [extend]
 useDefault = true
 
 [allowlist]
-description = "Reviewed 2026-12-09: prose in docs/addendum-v2-audit.md, not a secret (generic-api-key matched 'pagination/sort/freshness')"
+description = "Reviewed false positives: prose in docs/addendum-v2-audit.md (2026-12-09), and the public IndexNow key (2026-12-23)"
 regexTarget = "line"
-regexes = ['''API governance: OpenAPI document, pagination/sort/freshness metadata, authorization library''']
+regexes = [
+  '''API governance: OpenAPI document, pagination/sort/freshness metadata, authorization library''',
+  # scripts/indexnow.ts and apps/website/public/390ade345c88a195f86464f7a64335ba.txt.
+  # An IndexNow key is public by design: the site serves it at
+  # https://kunuzalmihrab.com/390ade345c88a195f86464f7a64335ba.txt so search engines can check that
+  # the site owns it. It grants no access and protects no data; the worst case is someone submitting
+  # URLs for this site to IndexNow.
+  '''390ade345c88a195f86464f7a64335ba''',
+]
