@@ -1,0 +1,95 @@
+---
+/**
+ * One Quranic story: its ayahs with the Muyassar tafsir under each one, a two-sentence introduction
+ * whose every clause comes from that tafsir or the verse text, and the source named at the end.
+ * See lib/stories.ts. Arabic and English only for now.
+ */
+import { formatNumber } from "@mihrab/i18n";
+import AyahList from "../../../components/AyahList.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import ReaderToolbar from "../../../components/ReaderToolbar.astro";
+import TajweedLegend from "../../../components/TajweedLegend.astro";
+import Base from "../../../layouts/Base.astro";
+import { ayahs, surah as surahOf } from "../../../lib/data";
+import { SITE_URL, assertLocale, policy } from "../../../lib/site";
+import { STORIES, STORY_CATEGORIES } from "../../../lib/stories";
+
+export function getStaticPaths() {
+  const storyLocales = ["ar", "en"] as const;
+  return storyLocales.flatMap((locale) =>
+    STORIES.filter((s) => s.published).map((s) => ({ params: { locale, slug: s.id } })),
+  );
+}
+
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const story = STORIES.find((s) => s.id === Astro.params.slug && s.published)!;
+const byKey = new Map(ayahs.map((a) => [a.key, a]));
+const list = story.keys.flatMap((k) => (byKey.get(k) ? [byKey.get(k)!] : []));
+const surahNumbers = [...new Set(list.map((a) => a.surah))];
+const surahs = surahNumbers.map((n) => (ar ? surahOf(n).nameArabic : surahOf(n).nameSimple));
+const name = ar ? story.ar : story.en;
+const n = (v: number) => formatNumber(locale, v);
+const cat = STORY_CATEGORIES.find((c) => c.id === story.cat);
+// "The story of The people of the elephant" reads wrong; a lower-case first letter after "of" is
+// the English rule here.
+const enName = story.en.startsWith("The ") ? `the ${story.en.slice(4)}` : story.en;
+const title = ar ? `قصة ${story.ar}` : `The story of ${enName}`;
+const where = surahs.join(ar ? "، " : ", ");
+const description = ar
+  ? `${name} كما وردت في القرآن الكريم: ${n(list.length)} آية من سورة ${where}، مع التفسير الميسّر لكل آية والاستماع إليها.`
+  : `${enName} as it comes in the Quran: ${list.length} verses from Surah ${where}, each with its tafsir and listening.`;
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = policy.quranText
+  ? [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: title,
+        description,
+        inLanguage: locale,
+        url: `${siteRoot}/${locale}/stories/${story.id}`,
+        isPartOf: { "@type": "CollectionPage", url: `${siteRoot}/${locale}/stories` },
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: list.length,
+          itemListElement: list.map((a, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: `${surahOf(a.surah).nameArabic} ${a.ayah}`,
+            url: `${siteRoot}/${locale}/quran/${a.surah}/${a.ayah}`,
+          })),
+        },
+      },
+    ]
+  : [];
+---
+
+<Base locale={locale} title={title} description={description} path={`/stories/${story.id}`} noindex={!policy.quranText} jsonLd={jsonLd}>
+  <div class="reading">
+    <Breadcrumbs
+      locale={locale}
+      items={[
+        { name: ar ? "قصص القرآن" : "Quran stories", href: `/${locale}/stories` },
+        ...(cat ? [{ name: ar ? cat.ar : cat.en, href: `/${locale}/stories#${cat.id}` }] : []),
+        { name, href: `/${locale}/stories/${story.id}` },
+      ]}
+    />
+    <header class="surah-head">
+      <h1>{title}</h1>
+      <p class="muted">{description}</p>
+    </header>
+    {story.intro && <p class="lead story-intro">{ar ? story.intro.ar : story.intro.en}</p>}
+    <p class="muted small">
+      {ar ? "الآيات من القرآن الكريم، والتفسير: التفسير الميسّر" : "Verses from the Quran; tafsir: Al-Muyassar"}
+      {" — "}
+      <a href={`/${locale}/sources`}>{ar ? "صفحة المصادر" : "Sources"}</a>
+    </p>
+    <ReaderToolbar locale={locale} />
+    {policy.quranText && <TajweedLegend locale={locale} />}
+    {policy.quranText && <AyahList locale={locale} ayahs={list} surahHeaders />}
+    <p class="muted small">
+      <a href={`/${locale}/stories`}>{ar ? "كل قصص القرآن" : "All Quran stories"}</a>
+    </p>
+  </div>
+</Base>

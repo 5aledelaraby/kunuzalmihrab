@@ -1,0 +1,74 @@
+---
+/**
+ * All Quranic stories, grouped the way lib/stories.ts groups them. Only published stories appear,
+ * and the count on the page is the count of published ones: nothing promises a page that is not
+ * there yet.
+ */
+import { formatNumber } from "@mihrab/i18n";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Base from "../../../layouts/Base.astro";
+import { assertLocale, policy } from "../../../lib/site";
+import { STORIES, STORY_CATEGORIES } from "../../../lib/stories";
+
+export function getStaticPaths() {
+  const storyLocales = ["ar", "en"] as const;
+  return storyLocales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const published = STORIES.filter((s) => s.published);
+const n = (v: number) => formatNumber(locale, v);
+// Arabic counts: 1 قصة, 2 قصتان, 3-10 قصص, 11+ قصة.
+const stories = (v: number) =>
+  ar ? (v === 1 ? "قصة واحدة" : v === 2 ? "قصتان" : v <= 10 ? `${n(v)} قصص` : `${n(v)} قصة`) : `${v} stories`;
+const title = ar ? "قصص القرآن الكريم" : "Stories from the Quran";
+const description = ar
+  ? `قصص القرآن الكريم كما وردت في آياته: ${stories(published.length)}، كل قصة بآياتها وتفسيرها الميسّر لكل آية.`
+  : `Stories from the Quran as its verses tell them: ${published.length} stories, each with its verses and the tafsir of every verse.`;
+// Search-only words: what people type for these stories. Never rendered as page text.
+const keywords = [...new Set(published.flatMap((s) => s.synonyms))].slice(0, 40);
+---
+
+<Base locale={locale} title={title} description={description} path="/stories" keywords={keywords} noindex={!policy.quranText}>
+  <div class="reading">
+    <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/stories` }]} />
+    <header class="surah-head">
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+    </header>
+    {
+      STORY_CATEGORIES.map((c) => {
+        const items = published.filter((s) => s.cat === c.id);
+        if (!items.length) return null;
+        return (
+          <section id={c.id} aria-labelledby={`cat-${c.id}`}>
+            <h2 id={`cat-${c.id}`} class="section-title">{ar ? c.ar : c.en}</h2>
+            <ul class="story-list">
+              {items.map((s) => (
+                <li>
+                  <a href={`/${locale}/stories/${s.id}`}>{ar ? s.ar : s.en}</a>
+                  <span class="muted small">
+                    {" — "}
+                    {ar ? `${n(s.keys.length)} آية` : `${s.keys.length} verses`}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })
+    }
+    <p class="muted small">
+      {ar ? "كل صفحة تعرض آيات القصة وتفسيرها الميسّر، والمصدر مذكور في آخرها." : "Every page shows the story's verses with the Muyassar tafsir, and names its source."}
+    </p>
+  </div>
+</Base>
+
+<style>
+  .story-list {
+    margin: 0 0 var(--space-4);
+    padding-inline-start: 1.2rem;
+    line-height: 2;
+  }
+</style>
