@@ -5,6 +5,7 @@
  * definitions of the rules as quran.com colours them; judging one's tajweed stays with a teacher.
  */
 import { qget, tajweedNodes } from "../../lib/qcom";
+import { textOfHtml } from "../../lib/html-text";
 
 export interface Rule {
   ar: string;
@@ -167,7 +168,7 @@ function splitWords(html: string): string[] {
 }
 
 /** A chunk's text without its tags (and without any bracket of a broken tag). */
-const textOf = (html: string) => html.replace(/<[^>]*>/g, "").replace(/[<>]/g, "");
+const textOf = (html: string) => textOfHtml(html);
 
 /** The ayah's words with their tajweed colours and rules; null when the words cannot be matched. */
 export function tajweedWords(html: string, wordCount: number): TajweedWord[] | null {

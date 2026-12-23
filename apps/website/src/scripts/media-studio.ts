@@ -6,6 +6,7 @@
  * browser (MediaRecorder) from the canvas and the recitation audio; nothing is uploaded.
  */
 import { loadCatalog, type CatalogRecitation } from "../lib/catalog";
+import { textOfHtml, withoutElements } from "../lib/html-text";
 import { surahVerses } from "../lib/qcom";
 import { chapterVerses, pageFont, type QVerse } from "../lib/qcf";
 
@@ -253,10 +254,7 @@ async function init(D: Data) {
       ayahs = chosen.map((v) => ({
         n: Number(v.verse_key.split(":")[1]),
         words: v.words.map((w) => ({ text: w.code_v2, font: `qcf-p${w.page_number}`, pos: w.position })),
-        translation: (tmap.get(v.verse_key) ?? "")
-          .replace(/<sup[^>]*>.*?<\/sup>/g, "")
-          .replace(/<[^>]+>/g, "")
-          .replace(/[<>]/g, ""),
+        translation: textOfHtml(withoutElements(tmap.get(v.verse_key) ?? "", "sup")),
       }));
       timing = tm.filter((x) => x.ayah >= from && x.ayah <= to);
       status.textContent = "";
