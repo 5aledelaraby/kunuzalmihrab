@@ -45,7 +45,7 @@ export function decodeEntities(s: string): string {
       break;
     }
     out += s.slice(i, amp);
-    let j = amp + 1;
+    const j = amp + 1;
 
     if (s[j] === "#") {
       const hex = s[j + 1] === "x" || s[j + 1] === "X";
