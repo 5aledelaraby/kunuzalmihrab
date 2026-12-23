@@ -596,7 +596,13 @@ function init(D: Data) {
           const [s, a] = split(k);
           const item = el("div", "hz-sim-item");
           const link = el("a", "", ar ? `سورة ${surahName(s)}، الآية ${num(a)}` : `${surahName(s)} ${a}`);
-          (link as HTMLAnchorElement).href = `/${D.locale}/quran/${s}/${a}`;
+          // The link is built from checked numbers, never from text read out of the page: a surah is
+          // 1..114 and an ayah 1..286, so anything else leaves the link without a target.
+          const surahNo = Number(s);
+          const ayahNo = Number(a);
+          if (Number.isInteger(surahNo) && surahNo >= 1 && surahNo <= 114 && Number.isInteger(ayahNo) && ayahNo >= 1 && ayahNo <= 286) {
+            (link as HTMLAnchorElement).href = `/${D.locale}/quran/${surahNo}/${ayahNo}`;
+          }
           const text = el("p", "hz-sim-text");
           text.lang = "ar";
           text.dir = "rtl";
