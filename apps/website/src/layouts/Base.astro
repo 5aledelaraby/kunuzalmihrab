@@ -36,7 +36,29 @@ interface Props {
 const { locale, title, description, path, jsonLd = [], noindex = false, keywords = [], ogType = "website", articleDate } = Astro.props;
 const info = LOCALE_INFO[locale];
 const fullTitle = `${title} · ${t(locale, "brand.name")}`;
-const desc = description ?? t(locale, "brand.description");
+/**
+ * Search results show about 155-160 characters and cut the rest mid-word: on 2026-12-23 the Arabic
+ * surah descriptions were 173-179 characters and the English 184. Trimmed at a word boundary, in
+ * every language, from one place.
+ */
+function shortDescription(text: string): string {
+  if (text.length <= 158) return text;
+  const window = text.slice(0, 158);
+  // Prefer a clause boundary: a description that stops after "with the tafsir of Ibn Kathir and
+  // al-Sa'di and al-Tabari," reads finished, while one that stops after "the most famous" does not.
+  const boundary = Math.max(
+    window.lastIndexOf("، "),
+    window.lastIndexOf(", "),
+    window.lastIndexOf("؛ "),
+    window.lastIndexOf(" — "),
+    window.lastIndexOf("; "),
+  );
+  if (boundary >= 90) return `${window.slice(0, boundary).replace(/[\s،,.;؛:]+$/, "")}…`;
+  const space = window.slice(0, 155).lastIndexOf(" ");
+  const kept = space > 100 ? window.slice(0, space) : window.slice(0, 155);
+  return `${kept.replace(/[\s،,.;؛:]+$/, "")}…`;
+}
+const desc = shortDescription(description ?? t(locale, "brand.description"));
 const canonical = localizedUrl(SITE_URL, locale, path);
 const alts = alternates(SITE_URL, localesFor(path), path, "ar");
 const messages = messagesFor(locale);
