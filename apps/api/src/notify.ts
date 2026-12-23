@@ -75,6 +75,26 @@ function allowed(key: string, now = Date.now()): boolean {
 
 const ver = (m: RegExpMatchArray | null) => (m?.[1] ?? "").replace(/_/g, ".");
 
+/** The app whose built-in browser opened the page, when it is one we can name. */
+function inAppName(ua: string): string | null {
+  if (/FBAN|FBAV|FB_IAB/.test(ua)) return "فيسبوك";
+  if (/Instagram/.test(ua)) return "إنستجرام";
+  if (/GSA\//.test(ua)) return "تطبيق جوجل";
+  if (/TikTok|musical_ly/.test(ua)) return "تيك توك";
+  if (/\bLine\//.test(ua)) return "لاين";
+  if (/Snapchat/.test(ua)) return "سناب شات";
+  if (/Twitter/.test(ua)) return "إكس";
+  if (/LinkedInApp/.test(ua)) return "لينكد إن";
+  return null;
+}
+
+/** Where the page was opened: the installed app, an app's built-in browser, or a normal browser. */
+export function openFrom(ua: string, installed: boolean): string {
+  if (installed) return "تطبيق مثبت";
+  const app = inAppName(ua);
+  return app ? `متصفح جوه تطبيق (${app})` : "متصفح عادي";
+}
+
 export function deviceOf(ua: string, model?: string, platformVersion?: string): string {
   const android = ua.match(/Android ([\d.]+)/);
   const ios = ua.match(/(?:iPhone|CPU) OS ([\d_]+)/);
@@ -102,27 +122,15 @@ export function deviceOf(ua: string, model?: string, platformVersion?: string): 
       ? `Samsung Internet ${ver(ua.match(/SamsungBrowser\/(\d+)/))}`
       : /OPR\//.test(ua)
         ? "Opera"
-        : /FBAN|FBAV|FB_IAB/.test(ua)
-          ? "متصفح فيسبوك"
-          : /Instagram/.test(ua)
-            ? "متصفح إنستجرام"
-            : /GSA\//.test(ua)
-              ? "تطبيق جوجل"
-              : /TikTok|musical_ly/.test(ua)
-                ? "تيك توك"
-                : /\bLine\//.test(ua)
-                  ? "لاين"
-                  : /Snapchat/.test(ua)
-                    ? "سناب شات"
-                    : /Twitter/.test(ua)
-                      ? "إكس"
-                      : /CriOS|Chrome\//.test(ua)
-                        ? `Chrome ${ver(ua.match(/(?:CriOS|Chrome)\/(\d+)/))}`
-                        : /FxiOS|Firefox\//.test(ua)
-                          ? `Firefox ${ver(ua.match(/(?:FxiOS|Firefox)\/(\d+)/))}`
-                          : /Safari\//.test(ua)
-                            ? `Safari ${ver(ua.match(/Version\/(\d+)/))}`
-                            : "";
+        : inAppName(ua)
+          ? `متصفح ${inAppName(ua)}`
+          : /CriOS|Chrome\//.test(ua)
+            ? `Chrome ${ver(ua.match(/(?:CriOS|Chrome)\/(\d+)/))}`
+            : /FxiOS|Firefox\//.test(ua)
+              ? `Firefox ${ver(ua.match(/(?:FxiOS|Firefox)\/(\d+)/))}`
+              : /Safari\//.test(ua)
+                ? `Safari ${ver(ua.match(/Version\/(\d+)/))}`
+                : "";
   const kind =
     /iPad|Tablet/.test(ua) || (/Android/.test(ua) && !/Mobile/.test(ua))
       ? "📲 تابلت"
@@ -239,20 +247,63 @@ function clean(v: unknown, max: number): string {
   );
 }
 
-/** Where the visit came from, named: Google, a social app, another site (its domain), or direct. */
-function referrerKind(host: string | null): string {
+/**
+ * Where the visit came from, named: search engines, AI assistants, social apps, messaging, video,
+ * or the other site's own domain. Ordered most specific first, so "gemini.google.com" reads as an AI
+ * assistant and not as Google.
+ */
+export function referrerKind(host: string | null): string {
   if (!host) return "دخول مباشر";
-  const h = host.toLowerCase();
-  if (/^(www\.)?google\./.test(h) || /(^|\.)google\.[a-z.]+$/.test(h)) return "جوجل";
-  if (/bing\.|duckduckgo\.|yandex\.|yahoo\.|ecosia\.|brave\./.test(h)) return "محرك بحث آخر";
-  if (/facebook\.|fb\.me|m\.facebook/.test(h)) return "فيسبوك";
-  if (/instagram\./.test(h)) return "إنستجرام";
-  if (/tiktok\./.test(h)) return "تيك توك";
-  if (/twitter\.|t\.co|x\.com/.test(h)) return "إكس";
-  if (/whatsapp\.|wa\.me/.test(h)) return "واتساب";
-  if (/telegram\.|t\.me/.test(h)) return "تيليجرام";
-  if (/youtube\.|youtu\.be/.test(h)) return "يوتيوب";
-  return `موقع آخر (${host})`;
+  const h = host.toLowerCase().replace(/^www\./, "");
+  const on = (domain: string) => h === domain || h.endsWith(`.${domain}`);
+  // AI assistants first: their hosts sit under google.com / microsoft.com.
+  if (on("chatgpt.com") || on("chat.openai.com")) return "مساعد AI — ChatGPT";
+  if (on("perplexity.ai")) return "مساعد AI — Perplexity";
+  if (h === "gemini.google.com") return "مساعد AI — Gemini";
+  if (h === "copilot.microsoft.com") return "مساعد AI — Copilot";
+  if (on("claude.ai")) return "مساعد AI — Claude";
+  // Search engines.
+  if (on("google.com") || /(^|\.)google\.[a-z]{2,3}(\.[a-z]{2})?$/.test(h)) return "جوجل";
+  if (on("bing.com")) return "بينج";
+  if (on("duckduckgo.com")) return "دك دك جو";
+  if (on("yahoo.com")) return "ياهو";
+  if (on("yandex.com") || on("yandex.ru")) return "ياندكس";
+  if (on("baidu.com")) return "بايدو";
+  // Social.
+  if (on("facebook.com") || h === "fb.me" || h === "fb.com") return "فيسبوك";
+  if (on("instagram.com")) return "إنستجرام";
+  if (on("tiktok.com")) return "تيك توك";
+  if (on("twitter.com") || on("x.com") || h === "t.co") return "إكس";
+  if (on("snapchat.com")) return "سناب شات";
+  if (on("linkedin.com") || h === "lnkd.in") return "لينكد إن";
+  if (on("reddit.com")) return "ريديت";
+  if (on("pinterest.com") || on("pin.it")) return "بينتريست";
+  // Messaging.
+  if (on("whatsapp.com") || h === "wa.me") return "واتساب";
+  if (on("telegram.org") || on("t.me") || on("telegram.me")) return "تيليجرام";
+  if (on("signal.org") || h === "signal.me") return "سيجنال";
+  // Video.
+  if (on("youtube.com") || h === "youtu.be") return "يوتيوب";
+  return "موقع آخر";
+}
+
+/** Campaign tags from the landing URL, when the visitor arrived with any. */
+export function campaignOf(search: string): string {
+  if (!search) return "";
+  const q = new URLSearchParams(search.slice(0, 400));
+  const clean = (v: string | null) =>
+    (v ?? "")
+      .replace(/[^\p{L}\p{N}._\- ]/gu, "")
+      .trim()
+      .slice(0, 40);
+  const parts = [
+    ["source", clean(q.get("utm_source"))],
+    ["medium", clean(q.get("utm_medium"))],
+    ["campaign", clean(q.get("utm_campaign"))],
+  ]
+    .filter(([, v]) => v)
+    .map(([k, v]) => `${k}: ${v}`);
+  return parts.join(" · ");
 }
 
 function referrerHost(r: unknown, selfHost: string): string | null {
@@ -315,14 +366,10 @@ export async function eventFor(
         : "";
     const lg = clean(body.lg, 20);
     const tz = typeof body.tz === "string" && /^[A-Za-z+\-/:0-9]{2,20}$/.test(body.tz) ? body.tz : "";
-    const extra = [
-      sc ? `شاشة ${sc}` : "",
-      lg ? `اللغة ${lg}` : "",
-      tz ? `توقيت ${tz}` : "",
-      body.app === 1 ? "من التطبيق المثبّت" : "",
-    ]
+    const extra = [sc ? `شاشة ${sc}` : "", lg ? `اللغة ${lg}` : "", tz ? `توقيت ${tz}` : ""]
       .filter(Boolean)
       .join(" · ");
+    const campaign = campaignOf(clean(body.u, 200));
     const c = await catalog(env, request);
     const text = [
       who,
@@ -331,6 +378,8 @@ export async function eventFor(
       deviceOf(ua, model, pv),
       extra ? `🖥️ ${extra}` : null,
       `🔗 ${from ? `جاء من: ${referrerKind(from)} — ${from}` : referrerKind(null)}`,
+      campaign ? `🏷️ حملة — ${campaign}` : null,
+      `🚪 فتح من: ${openFrom(ua, body.app === 1)}`,
       `📄 فتح: ${pageName(path, c)}`,
       `🧭 المسار: ${path}`,
     ]

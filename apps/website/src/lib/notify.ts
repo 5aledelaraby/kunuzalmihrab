@@ -16,6 +16,8 @@ type Event =
       m?: string;
       pv?: string;
       tz?: string;
+      /** The landing URL's query string, only when it carries campaign tags. */
+      u?: string;
       app?: 1;
     }
   | { e: "play" | "download"; s: number; rid: number }
@@ -117,6 +119,7 @@ export function notifyVisit(): void {
         sc: `${screen.width}x${screen.height}@${Math.round(devicePixelRatio * 10) / 10}`,
         lg: navigator.language.slice(0, 20),
         tz: new Date().toLocaleTimeString("en", { timeZoneName: "short" }).split(" ").pop(),
+        ...(location.search.includes("utm_") ? { u: location.search.slice(0, 200) } : {}),
         ...h,
         ...(standalone ? { app: 1 as const } : {}),
       }),

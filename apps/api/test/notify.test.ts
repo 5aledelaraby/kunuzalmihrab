@@ -80,8 +80,45 @@ describe("visit notifications", () => {
     expect(text).toContain("فيسبوك");
     expect(text).toContain("🧭 المسار: /ar/quran/18");
     expect(text).toContain("توقيت +07");
-    expect(text).toContain("من التطبيق المثبّت");
+    expect(text).toContain("🚪 فتح من: تطبيق مثبت");
     expect(text).not.toContain("l.php");
+  });
+
+  it("names search engines, AI assistants, social apps and campaigns", async () => {
+    const cases: [string, string][] = [
+      ["https://www.google.com/", "جوجل"],
+      ["https://www.bing.com/search?q=x", "بينج"],
+      ["https://duckduckgo.com/", "دك دك جو"],
+      ["https://yandex.ru/", "ياندكس"],
+      ["https://chatgpt.com/c/1", "مساعد AI — ChatGPT"],
+      ["https://gemini.google.com/app", "مساعد AI — Gemini"],
+      ["https://claude.ai/chat", "مساعد AI — Claude"],
+      ["https://l.facebook.com/l.php?u=x", "فيسبوك"],
+      ["https://www.reddit.com/r/x", "ريديت"],
+      ["https://t.me/channel", "تيليجرام"],
+      ["https://youtu.be/abc", "يوتيوب"],
+      ["https://example.org/post", "موقع آخر"],
+    ];
+    for (const [referrer, label] of cases) {
+      const { res, upstream, waits } = send({ e: "visit", p: "/ar", r: referrer });
+      await res;
+      await Promise.all(waits);
+      expect(textOf(upstream).text, referrer).toContain(label);
+    }
+  });
+
+  it("adds the campaign tags and says how the page was opened", async () => {
+    const { res, upstream, waits } = send({
+      e: "visit",
+      p: "/ar/quran/18",
+      r: "https://www.instagram.com/",
+      u: "?utm_source=instagram&utm_medium=story&utm_campaign=ramadan",
+    });
+    await res;
+    await Promise.all(waits);
+    const text = textOf(upstream).text as string;
+    expect(text).toContain("حملة — source: instagram · medium: story · campaign: ramadan");
+    expect(text).toContain("🚪 فتح من: متصفح عادي");
   });
 
   it("marks returning visitors and adds screen and language", async () => {
