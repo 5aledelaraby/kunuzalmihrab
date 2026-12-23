@@ -29,6 +29,7 @@ interface Shown {
   kind: "list" | "words" | "passage";
   total: number;
   keys: string[];
+  intro?: { ar: string; en: string };
 }
 const ALL: Shown[] = [
   ...TOPICS.map((x) => ({ ...x, cat: TOPIC_CATEGORY[x.slug] ?? "aqidah", kind: "list" as const, total: x.keys.length })),
@@ -55,7 +56,7 @@ const title = !ar
 const where = surahNames.slice(0, 6).join("، ");
 // How the ayahs were gathered, said plainly (nothing is written about them but their tafsir).
 const description = !ar
-  ? `${list.length} ayahs of the Quran about ${tp.en.toLowerCase()}, from Surahs ${surahNames.slice(0, 6).join(", ")}, each with its English meaning.`
+  ? `${list.length} ayahs of the Quran about ${tp.en}, from Surahs ${surahNames.slice(0, 6).join(", ")}, each with its English meaning.`
   : tp.kind === "passage"
     ? `${tp.ar} كما وردت في القرآن الكريم: ${n(list.length)} ${ayahWord(list.length)} من سورة ${where}، مع التفسير الميسّر لكل آية والاستماع إليها.`
     : tp.kind === "words"
@@ -110,6 +111,17 @@ const jsonLd = policy.quranText ? [
       <h1>{title}</h1>
       <p class="muted">{description}</p>
     </header>
+    {
+      tp.intro && (
+        <>
+          <p class="lead topic-intro">{ar ? tp.intro.ar : tp.intro.en}</p>
+          <p class="muted small">
+            {ar ? "التفسير: التفسير الميسّر" : "Tafsir: Al-Muyassar"}{" — "}
+            <a href={`/${locale}/sources`}>{ar ? "صفحة المصادر" : "Sources"}</a>
+          </p>
+        </>
+      )
+    }
     <ReaderToolbar locale={locale} />
     {policy.quranText && <TajweedLegend locale={locale} />}
     {policy.quranText && <AyahList locale={locale} ayahs={list} surahHeaders />}
