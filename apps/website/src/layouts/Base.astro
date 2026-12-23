@@ -31,9 +31,11 @@ interface Props {
   /** Words people search for, for this page. */
   keywords?: string[];
   ogType?: "website" | "article";
+  /** A page-specific share image path ("/og/surah-18.png"); the brand card is the default. */
+  ogImage?: string;
   articleDate?: string;
 }
-const { locale, title, description, path, jsonLd = [], noindex = false, keywords = [], ogType = "website", articleDate } = Astro.props;
+const { locale, title, description, path, jsonLd = [], noindex = false, keywords = [], ogType = "website", articleDate, ogImage: ogImagePath } = Astro.props;
 const info = LOCALE_INFO[locale];
 const fullTitle = `${title} · ${t(locale, "brand.name")}`;
 /**
@@ -64,7 +66,9 @@ const alts = alternates(SITE_URL, localesFor(path), path, "ar");
 const messages = messagesFor(locale);
 const playerLabels = Object.fromEntries(Object.entries(messages).filter(([k]) => k.startsWith("player.") || k.startsWith("quran.surah") || ["audio.wordByWord", "audio.followAlong", "audio.otherRecitations"].includes(k)));
 const robots = noindex || ENVIRONMENT !== "production" ? "noindex, nofollow" : "index, follow";
-const ogImage = `${SITE_URL.replace(/\/$/, "")}/brand/og-${locale === "ar" ? "ar" : "en"}.png`;
+const ogImage = ogImagePath
+  ? `${SITE_URL.replace(/\/$/, "")}${ogImagePath}`
+  : `${SITE_URL.replace(/\/$/, "")}/brand/og-${locale === "ar" ? "ar" : "en"}.png`;
 const pageJsonLd = webPageJsonLd({ url: canonical, name: fullTitle, description: desc, inLanguage: locale, site: `${SITE_URL.replace(/\/$/, "")}/${locale}` });
 /**
  * One block of each @type per page, and exactly one BreadcrumbList.
