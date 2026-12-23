@@ -14,6 +14,7 @@ import Header from "../components/Header.astro";
 import BottomNav from "../components/BottomNav.astro";
 import AudioPlayer from "../components/player/AudioPlayer";
 import SiteSettings from "../components/SiteSettings.astro";
+import InstallGuide from "../components/InstallGuide.astro";
 import InstallPrompt from "../components/InstallPrompt.astro";
 import { defaultRecitation } from "../lib/data";
 import { ENVIRONMENT, SITE_URL, localesFor, policy } from "../lib/site";
@@ -137,6 +138,10 @@ import { sectionStyle } from "../lib/section-style";
     <Header locale={locale} path={path} />
     <SiteSettings locale={locale} path={path} />
     <main id="content" tabindex="-1" style={`--sec:${sectionStyle(path).c}`}>
+      {/* Every page except the home page, which carries the full card: one collapsed row that opens
+          the same per-device steps, so a visitor landing straight on a surah from Google finds the
+          way in without the text being pushed down. */}
+      {path !== "" && <InstallGuide locale={locale} variant="line" />}
       <slot />
     </main>
     <Footer locale={locale} />
