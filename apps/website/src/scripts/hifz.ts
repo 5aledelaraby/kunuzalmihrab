@@ -600,7 +600,14 @@ function init(D: Data) {
           // 1..114 and an ayah 1..286, so anything else leaves the link without a target.
           const surahNo = Number(s);
           const ayahNo = Number(a);
-          if (Number.isInteger(surahNo) && surahNo >= 1 && surahNo <= 114 && Number.isInteger(ayahNo) && ayahNo >= 1 && ayahNo <= 286) {
+          if (
+            Number.isInteger(surahNo) &&
+            surahNo >= 1 &&
+            surahNo <= 114 &&
+            Number.isInteger(ayahNo) &&
+            ayahNo >= 1 &&
+            ayahNo <= 286
+          ) {
             (link as HTMLAnchorElement).href = `/${D.locale}/quran/${surahNo}/${ayahNo}`;
           }
           const text = el("p", "hz-sim-text");
