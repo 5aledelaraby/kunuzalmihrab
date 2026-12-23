@@ -38,12 +38,20 @@ const next = ayahs[index + 1];
 const path = `/quran/${a.surah}/${a.ayah}`;
 const tafsir = muyassar?.verses[a.key] ? stripTashkeel(muyassar.verses[a.key]!) : "";
 const cut = (x: string, n: number) => (x.length > n ? `${x.slice(0, n).replace(/\s+\S*$/, "")}…` : x);
-const title = `سورة ${s.nameArabic} الآية ${num(a.ayah)} (${a.key}) — تفسير واستماع`;
-// The ayah is quoted whole (never cut); a long ayah leaves the description to its explanation.
+/**
+ * The title names the ayah in words and never as a pair of numbers. It used to read
+ * "سورة المؤمنون الآية ٥١ (23:51)", and Search Console showed Google matching "23:51" against
+ * arithmetic: /ar/quran/23/51 took 132 impressions for "٢٣ × ٥١ =" and "٢٣ × ٥١" with no click, and
+ * /ar/quran/73/16 took 87 for "٧٣ × ١٦ =" (8-21 December 2026). "الآية ٥١ من سورة المؤمنون" says
+ * what the page is and gives the arithmetic match nothing to hold on to.
+ */
+const title = `الآية ${num(a.ayah)} من سورة ${s.nameArabic} — تفسير واستماع`;
+// The description is the ayah itself, as the owner asked: the first words of the verse, whole and
+// never cut mid-word. The explanation only fills what is left of the snippet.
 const description =
-  a.textUthmani.length <= 180
-    ? `﴿${a.textUthmani}﴾${tafsir ? ` — التفسير الميسر: ${cut(tafsir, 300 - a.textUthmani.length)}` : ""}`
-    : `تفسير الآية ${num(a.ayah)} من سورة ${s.nameArabic}${tafsir ? `: ${cut(tafsir, 260)}` : ""}`;
+  a.textUthmani.length <= 160
+    ? `﴿${a.textUthmani}﴾${tafsir ? ` — التفسير الميسر: ${cut(tafsir, 250 - a.textUthmani.length)}` : ""}`
+    : `﴿${cut(a.textUthmani, 155)}﴾`;
 const label = (x: (typeof ayahs)[number]) => `${surahOf(x.surah).nameArabic} ${num(x.ayah)}`;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
