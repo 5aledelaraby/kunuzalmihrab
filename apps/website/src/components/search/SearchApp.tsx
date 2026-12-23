@@ -290,6 +290,15 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
     }
   }
 
+  // The API answers 5xx for a moment now and then (a Worker isolate restarting, a cold D1). One retry turns that
+  // blip into a normal search instead of the "search is unavailable" notice.
+  async function searchOnce(url: string, init: RequestInit): Promise<Response> {
+    const first = await fetch(url, init);
+    if (first.status < 500) return first;
+    await new Promise((r) => setTimeout(r, 400));
+    return fetch(url, init);
+  }
+
   async function run(query: string, phrase: boolean) {
     const term = query.trim();
     if (!term) return;
@@ -304,7 +313,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
     const params = new URLSearchParams({ q: term, mode: phrase ? "phrase" : "prefix", limit: "50" });
     history.replaceState(null, "", `?${new URLSearchParams({ q: term, ...(phrase ? { exact: "1" } : {}) })}`);
     try {
-      const res = await fetch(`${apiUrl}/v1/search?${params}`, {
+      const res = await searchOnce(`${apiUrl}/v1/search?${params}`, {
         signal: ctrl.signal,
         headers: { accept: "application/json" },
       });
@@ -435,7 +444,9 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
       )}
       <div aria-live="polite" className="status">
         {status === "loading" && <p className="muted">…</p>}
-        {status === "error" && <p className="notice">{L("search.error")}</p>}
+        {status === "error" && qf.state !== "loading" && qf.verses.length === 0 && (
+          <p className="notice">{L("search.error")}</p>
+        )}
         {status === "done" && (hits.length > 0 || extra.length === 0) && (
           <p className="muted" data-testid="result-count">
             {fmt.format(total)} {L("search.results")}

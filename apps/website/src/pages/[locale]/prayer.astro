@@ -27,6 +27,8 @@ const T = {
   locating: L("جارٍ تحديد الموقع…", "Finding your location…"),
   denied: L("لم يُسمح بتحديد الموقع. تُعرض المواقيت حسب موقعك التقريبي.", "Location was not allowed. Times are shown for your approximate location."),
   noPlace: L("حدّد موقعك لعرض المواقيت.", "Share your location to see the times."),
+  approxAsk: L("موقعك التقريبي من الشبكة:", "Your approximate network location:"),
+  useApprox: L("استخدم هذا الموقع", "Use this location"),
   next: L("الصلاة القادمة", "Next prayer"),
   in: L("بعد", "in"),
   method: L("طريقة الحساب", "Calculation method"),
@@ -95,6 +97,10 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       <span data-place>…</span>
       <button type="button" class="btn pr-locate" data-locate>{T.locate}</button>
     </div>
+    <p class="muted small" data-approx-note hidden>
+      <span data-approx-text></span>
+      <button type="button" class="btn" data-use-approx>{T.useApprox}</button>
+    </p>
     <p class="muted small" data-date></p>
 
     <section class="pr-next" data-next-card hidden>
@@ -199,6 +205,8 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       locating: string;
       denied: string;
       noPlace: string;
+      approxAsk: string;
+      useApprox: string;
       noCompass: string;
       prayers: Record<string, string>;
     };
@@ -206,6 +214,9 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     const lang = locale === "ar" ? "ar-EG" : locale;
     const $ = <E extends Element = HTMLElement>(s: string) => root.querySelector<E>(s)!;
     let saved = read<Saved | null>(KEYS.prayer, null);
+    // The network's guess at the visitor's city. It is shown but never saved by itself: a VPN or mobile data can put
+    // the visitor in another country, and a wrong city that sticks is worse than no city.
+    let approx: Saved | null = null;
 
     const fmt = new Intl.DateTimeFormat(lang, { hour: "numeric", minute: "2-digit" });
     const num = (n: number) => n.toLocaleString(lang, { minimumIntegerDigits: 2 });
@@ -223,23 +234,27 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     }
 
     function draw() {
-      if (!saved) {
+      // The place on screen is the one the visitor saved, or the network's suggestion until they confirm it.
+      const shown = saved ?? approx;
+      if (!shown) {
         $("[data-place]").textContent = T.noPlace;
         return;
       }
       // A saved choice from an older visit may be missing or unknown: fall back to the defaults
       // instead of leaving the times empty.
-      const lat = Number(saved.lat);
-      const lon = Number(saved.lon);
+      const lat = Number(shown.lat);
+      const lon = Number(shown.lon);
       if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
         saved = null;
+        approx = null;
         $("[data-place]").textContent = T.noPlace;
         return;
       }
       const method: MethodName =
-        saved.method && typeof CalculationMethod[saved.method] === "function" ? saved.method : "MuslimWorldLeague";
-      const s: Saved = { ...saved, lat, lon, method, madhab: saved.madhab === "hanafi" ? "hanafi" : "shafi" };
-      saved = s;
+        shown.method && typeof CalculationMethod[shown.method] === "function" ? shown.method : "MuslimWorldLeague";
+      const s: Saved = { ...shown, lat, lon, method, madhab: shown.madhab === "hanafi" ? "hanafi" : "shafi" };
+      if (saved) saved = s;
+      else approx = s;
       $("[data-place]").textContent = `${s.label}${s.precise ? "" : ` (${T.approx})`}`;
       $<HTMLSelectElement>("[data-method]").value = method;
       $<HTMLSelectElement>("[data-madhab]").value = s.madhab ?? "shafi";
@@ -305,7 +320,10 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     }
 
     const save = (patch: Partial<Saved>) => {
+      if (!saved && approx) saved = approx; // changing a setting adopts the place on screen
       if (!saved) return;
+      approx = null;
+      $("[data-approx-note]").hidden = true;
       saved = { ...saved, ...patch };
       write(KEYS.prayer, saved);
       render();
@@ -322,6 +340,8 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           $("[data-status]").textContent = "";
+          approx = null;
+          $("[data-approx-note]").hidden = true;
           saved = {
             ...(saved ?? { method: "MuslimWorldLeague" as MethodName }),
             lat: pos.coords.latitude,
@@ -368,32 +388,45 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
 
     showDate();
     render();
-    // First visit: the approximate city from our server, and the usual method of its country.
-    if (!saved || !saved.precise) {
+    // First visit only: the approximate city from our server, offered for confirmation with the usual method of its
+    // country. A visitor who already has a place saved keeps it: the network never replaces a choice.
+    if (!saved) {
       fetch("/geo")
         .then((r) => (r.ok ? r.json() : null))
         .then((g: { lat: number | null; lon: number | null; city: string | null; country: string | null } | null) => {
           if (!g || g.lat === null || g.lon === null) return;
-          if (saved?.precise) return;
+          if (saved) return; // the visitor chose a place while the request was in flight
           let country = g.country ?? "";
           try {
             country = new Intl.DisplayNames([lang], { type: "region" }).of(g.country ?? "") ?? country;
           } catch {
             // the code is shown
           }
-          saved = {
-            method: saved?.method ?? BY_COUNTRY[g.country ?? ""] ?? "MuslimWorldLeague",
-            madhab: saved?.madhab ?? "shafi",
+          const suggestion: Saved = {
+            method: BY_COUNTRY[g.country ?? ""] ?? "MuslimWorldLeague",
+            madhab: "shafi",
             lat: g.lat,
             lon: g.lon,
             label: [g.city, country].filter(Boolean).join(locale === "ar" ? "، " : ", "),
             precise: false,
           };
-          write(KEYS.prayer, saved);
+          approx = suggestion;
           render();
+          $("[data-approx-text]").textContent = `${T.approxAsk} ${suggestion.label}`;
+          $("[data-approx-note]").hidden = false;
         })
         .catch(() => undefined);
     }
+
+    // "Use this location": the visitor confirms the network's guess, and only then is it saved.
+    $<HTMLButtonElement>("[data-use-approx]").onclick = () => {
+      if (!approx) return;
+      saved = approx;
+      approx = null;
+      write(KEYS.prayer, saved);
+      $("[data-approx-note]").hidden = true;
+      render();
+    };
   }
   document.addEventListener("astro:page-load", init);
 </script>
