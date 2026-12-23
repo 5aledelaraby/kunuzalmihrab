@@ -24,7 +24,14 @@ const info = hizbIndex[n - 1];
 const num = (v: number) => formatNumber(locale, v);
 const title = `${t(locale, "quran.hizb")} ${num(n)}`;
 const startName = info ? surahName(surahOf(info.start.surah), locale) : "";
-const description = locale === "ar" ? `الحزب ${num(n)} من القرآن الكريم — يبدأ من سورة ${startName} الآية ${num(info?.start.ayah ?? 1)}.` : `Hizb ${n} of the Holy Quran — starts at Surah ${startName}, verse ${info?.start.ayah ?? 1}.`;
+// The description says where the hizb starts and ends and how much it holds: a visitor searching
+// "الحزب ١٩" wants to know what is in it before opening it (Search Console, 8-21 Dec 2026).
+const endInfo = info?.end;
+const endName = endInfo ? surahName(surahOf(endInfo.surah), locale) : "";
+const description =
+  locale === "ar"
+    ? `الحزب ${num(n)} من القرآن الكريم: ${num(verses.length)} آية من سورة ${startName} الآية ${num(info?.start.ayah ?? 1)} إلى سورة ${endName} الآية ${num(endInfo?.ayah ?? 1)}، مع التفسير والاستماع.`
+    : `Hizb ${n} of the Holy Quran: ${verses.length} verses from Surah ${startName}, verse ${info?.start.ayah ?? 1} to Surah ${endName}, verse ${endInfo?.ayah ?? 1}, with tafsir and listening.`;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
   "@context": "https://schema.org",
