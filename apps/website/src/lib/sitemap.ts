@@ -5,6 +5,7 @@ import { ayahs, pageIndex, reciters, riwayat, surahs } from "./data";
 import { GUIDES } from "./guides";
 import { HIFZ_ARTICLES } from "./hifz-articles";
 import { SITE_URL, localesFor, policy } from "./site";
+import { STORIES } from "./stories";
 import { TOPICS } from "./topics";
 import { MORE_TOPICS } from "./topics-more";
 
@@ -14,6 +15,14 @@ const variants = (path: string, lastmod?: string): SitemapUrl[] =>
     loc: localizedUrl(SITE_URL, l, path),
     ...(lastmod ? { lastmod } : {}),
     alternates: alternates(SITE_URL, localesFor(path), path, "ar"),
+  }));
+
+/** Stories are published in Arabic and English only, so they get their own hreflang pair. */
+const STORY_LOCALES = ["ar", "en"] as const;
+const storyVariants = (path: string): SitemapUrl[] =>
+  STORY_LOCALES.map((l) => ({
+    loc: localizedUrl(SITE_URL, l, path),
+    alternates: alternates(SITE_URL, STORY_LOCALES, path, "ar"),
   }));
 
 export const SITEMAPS = {
@@ -66,8 +75,15 @@ export const SITEMAPS = {
           ...pageIndex.flatMap((p) => variants(`/quran/page/${p.number}`)),
           ...Array.from({ length: 60 }, (_, i) => variants(`/quran/hizb/${i + 1}`)).flat(),
           ...variants("/topics"),
-          ...TOPICS.flatMap((tp) => variants(`/topics/${tp.slug}`)),
-          ...MORE_TOPICS.flatMap((tp) => variants(`/topics/${tp.slug}`)),
+          // The Moses-and-al-Khidr topic is a story page in Arabic and English now (it 301s there).
+          ...TOPICS.filter((tp) => tp.slug !== "musa-alkhidr").flatMap((tp) =>
+            variants(`/topics/${tp.slug}`),
+          ),
+          ...MORE_TOPICS.filter((tp) => tp.slug !== "musa-alkhidr").flatMap((tp) =>
+            variants(`/topics/${tp.slug}`),
+          ),
+          ...storyVariants("/stories"),
+          ...STORIES.filter((st) => st.published).flatMap((st) => storyVariants(`/stories/${st.id}`)),
         ]
       : [],
   ayahs: () => (policy.quranText ? ayahs.flatMap((a) => variants(`/quran/${a.surah}/${a.ayah}`)) : []),
