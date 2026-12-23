@@ -207,9 +207,12 @@ const T = {
     // Everywhere else the event normally arrives within a second. If it never comes, the strip still
     // shows the right way in for this browser, so a visitor is never left with nothing.
     const fallback: Kind = androidChrome() ? "android" : desktop() ? "desktop" : "how";
+    // 2s, not 5: the strip is the second place the owner wants the way in to be found, and five
+    // seconds of an empty bottom edge read as "there is nothing here". If Chrome's event arrives
+    // after the fallback line is painted, the listener above still swaps in the "أضف" button.
     setTimeout(() => {
       if (!deferred && bar.hidden && allowed()) paint(fallback);
-    }, 5000);
+    }, 2000);
   }
 
   init();
