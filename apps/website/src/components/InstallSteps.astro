@@ -1,0 +1,135 @@
+---
+/**
+ * The per-device install steps, shared by the home-page card (components/InstallGuide.astro) and
+ * the one-line reminder on inner pages. Only the block for the visitor's own device is shown; the
+ * rest stay behind «أجهزة أخرى».
+ */
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const ar = locale === "ar";
+
+const steps = ar
+  ? [
+      {
+        id: "android-chrome",
+        name: "كروم على أندرويد",
+        lines: ["اضغط زر «تثبيت» أو «أضف إلى الشاشة الرئيسية» في الشريط السفلي.", "أو من قائمة ⋮ اختر «تثبيت التطبيق»."],
+      },
+      {
+        id: "android-other",
+        name: "متصفحات أندرويد الأخرى",
+        lines: ["من القائمة اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت»."],
+      },
+      {
+        id: "ios-safari",
+        name: "سفاري على آيفون",
+        lines: ["اضغط زر المشاركة (المربع مع السهم).", "اختر «إضافة إلى الشاشة الرئيسية»، ثم «إضافة»."],
+      },
+      {
+        id: "ios-other",
+        name: "متصفحات آيفون الأخرى",
+        lines: ["من قائمة المتصفح اختر «مشاركة» ثم «إضافة إلى الشاشة الرئيسية»."],
+      },
+      {
+        id: "desktop",
+        name: "كروم أو إيدج على الكمبيوتر",
+        lines: ["اضغط أيقونة التثبيت في شريط العنوان.", "أو من قائمة المتصفح: «تثبيت كنوز المحراب»."],
+      },
+      {
+        id: "in-app",
+        name: "داخل تطبيق (فيسبوك، إنستجرام، تطبيق جوجل)",
+        lines: ["اضغط ⋮ أو ⋯ واختر «فتح في المتصفح».", "ثم اتبع خطوات المتصفح اللي فتح الموقع."],
+      },
+    ]
+  : [
+      {
+        id: "android-chrome",
+        name: "Chrome on Android",
+        lines: ["Tap “Install” or “Add to Home screen” in the strip below.", "Or open the ⋮ menu and choose “Install app”."],
+      },
+      {
+        id: "android-other",
+        name: "Other Android browsers",
+        lines: ["Open the browser menu and choose “Add to Home screen” or “Install”."],
+      },
+      {
+        id: "ios-safari",
+        name: "Safari on iPhone",
+        lines: ["Tap the Share button (square with an arrow).", "Choose “Add to Home Screen”, then “Add”."],
+      },
+      {
+        id: "ios-other",
+        name: "Other iPhone browsers",
+        lines: ["Open the browser menu, choose “Share”, then “Add to Home Screen”."],
+      },
+      {
+        id: "desktop",
+        name: "Chrome or Edge on a computer",
+        lines: ["Click the install icon in the address bar.", "Or choose “Install Kunuz Al Mihrab” from the browser menu."],
+      },
+      {
+        id: "in-app",
+        name: "Inside an app (Facebook, Instagram, Google app)",
+        lines: ["Tap ⋮ or ⋯ and choose “Open in browser”.", "Then follow the steps for that browser."],
+      },
+    ];
+const more = ar ? "أجهزة أخرى" : "Other devices";
+const how = ar ? "الصفحة الكاملة" : "The full page";
+---
+
+{
+  steps.map((s) => (
+    <div class="ig-step" data-ig-platform={s.id} hidden>
+      <p class="ig-name">{s.name}</p>
+      <ol>
+        {s.lines.map((l) => (
+          <li>{l}</li>
+        ))}
+      </ol>
+    </div>
+  ))
+}
+<p class="ig-fallback" data-ig-fallback hidden>
+  <a href={`/${locale}/install`}>{how}</a>
+</p>
+<details class="ig-more">
+  <summary>{more}</summary>
+  <ul>
+    {steps.map((s) => (
+      <li>
+        <span>{s.name}</span> — {s.lines.join(" ")}
+      </li>
+    ))}
+  </ul>
+</details>
+
+<style>
+  .ig-step ol {
+    margin: 0;
+    padding-inline-start: 1.2rem;
+    font-size: var(--text-sm);
+  }
+  .ig-name {
+    margin: 0 0 var(--space-1);
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+  .ig-fallback {
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+  .ig-more {
+    margin-block-start: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .ig-more summary {
+    cursor: pointer;
+  }
+  .ig-more ul {
+    margin: var(--space-1) 0 0;
+    padding-inline-start: 1.2rem;
+  }
+</style>

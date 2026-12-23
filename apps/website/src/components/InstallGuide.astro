@@ -1,4 +1,5 @@
 ---
+import InstallSteps from "./InstallSteps.astro";
 /**
  * «ثبّت كنوز المحراب»: a short, always-there card at the top of the home page that says how to put
  * the site on the home screen, with the steps for the device the visitor is actually using.
@@ -12,121 +13,55 @@
  */
 interface Props {
   locale: string;
+  /**
+   * "card": the full explanation, for the home page.
+   * "line": one collapsed line that opens the same steps, for every other page. The owner asked for
+   * this on 2026-12-23 so a visitor who lands straight on a surah from Google still finds the way
+   * in, without the reader being pushed down.
+   */
+  variant?: "card" | "line";
 }
-const { locale } = Astro.props;
+const { locale, variant = "card" } = Astro.props;
 const ar = locale === "ar";
 
 const title = ar ? "ثبّت كنوز المحراب على شاشتك" : "Put Kunuz Al Mihrab on your home screen";
 const intro = ar
   ? "زي أي تطبيق: أيقونة على الشاشة، وتفتح على القرآن مباشرة."
   : "Like any app: an icon on your screen that opens straight on the Quran.";
-const more = ar ? "أجهزة أخرى" : "Other devices";
-const steps = ar
-  ? [
-      {
-        id: "android-chrome",
-        name: "كروم على أندرويد",
-        lines: ["اضغط زر «تثبيت» أو «أضف إلى الشاشة الرئيسية» في الشريط السفلي.", "أو من قائمة ⋮ اختر «تثبيت التطبيق»."],
-      },
-      {
-        id: "android-other",
-        name: "متصفحات أندرويد الأخرى",
-        lines: ["من القائمة اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت»."],
-      },
-      {
-        id: "ios-safari",
-        name: "سفاري على آيفون",
-        lines: ["اضغط زر المشاركة (المربع مع السهم).", "اختر «إضافة إلى الشاشة الرئيسية»، ثم «إضافة»."],
-      },
-      {
-        id: "ios-other",
-        name: "متصفحات آيفون الأخرى",
-        lines: ["من قائمة المتصفح اختر «مشاركة» ثم «إضافة إلى الشاشة الرئيسية»."],
-      },
-      {
-        id: "desktop",
-        name: "كروم أو إيدج على الكمبيوتر",
-        lines: ["اضغط أيقونة التثبيت في شريط العنوان.", "أو من قائمة المتصفح: «تثبيت كنوز المحراب»."],
-      },
-      {
-        id: "in-app",
-        name: "داخل تطبيق (فيسبوك، إنستجرام، تطبيق جوجل)",
-        lines: ["اضغط ⋮ أو ⋯ واختر «فتح في المتصفح».", "ثم اتبع خطوات المتصفح اللي فتح الموقع."],
-      },
-    ]
-  : [
-      {
-        id: "android-chrome",
-        name: "Chrome on Android",
-        lines: ["Tap “Install” or “Add to Home screen” in the strip below.", "Or open the ⋮ menu and choose “Install app”."],
-      },
-      {
-        id: "android-other",
-        name: "Other Android browsers",
-        lines: ["Open the browser menu and choose “Add to Home screen” or “Install”."],
-      },
-      {
-        id: "ios-safari",
-        name: "Safari on iPhone",
-        lines: ["Tap the Share button (square with an arrow).", "Choose “Add to Home Screen”, then “Add”."],
-      },
-      {
-        id: "ios-other",
-        name: "Other iPhone browsers",
-        lines: ["Open the browser menu, choose “Share”, then “Add to Home Screen”."],
-      },
-      {
-        id: "desktop",
-        name: "Chrome or Edge on a computer",
-        lines: ["Click the install icon in the address bar.", "Or choose “Install Kunuz Al Mihrab” from the browser menu."],
-      },
-      {
-        id: "in-app",
-        name: "Inside an app (Facebook, Instagram, Google app)",
-        lines: ["Tap ⋮ or ⋯ and choose “Open in browser”.", "Then follow the steps for that browser."],
-      },
-    ];
-const how = ar ? "الصفحة الكاملة" : "The full page";
+const lineTitle = ar ? "ثبّت كنوز المحراب" : "Put Kunuz Al Mihrab on your screen";
+const lineAsk = ar ? "إزاي؟" : "How?";
 ---
 
-<section class="ig" data-install-guide aria-labelledby="ig-title" hidden>
+<section class={variant === "line" ? "ig ig--line" : "ig"} data-install-guide hidden>
   <div class="container ig-inner">
-    <p class="ig-kicker" aria-hidden="true">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3.5v10"></path>
-        <path d="m8 9.5 4 4 4-4"></path>
-        <path d="M5 15.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3.5"></path>
-      </svg>
-    </p>
-    <div class="ig-body">
-      <h2 id="ig-title">{title}</h2>
-      <p class="ig-intro">{intro}</p>
-      {
-        steps.map((s) => (
-          <div class="ig-step" data-ig-platform={s.id} hidden>
-            <p class="ig-name">{s.name}</p>
-            <ol>
-              {s.lines.map((l) => (
-                <li>{l}</li>
-              ))}
-            </ol>
+    {
+      variant === "line" ? (
+        <details class="ig-fold">
+          <summary>
+            <span class="ig-fold-title">{lineTitle}</span>
+            <span class="ig-fold-ask">{lineAsk}</span>
+          </summary>
+          <div class="ig-body">
+            <InstallSteps locale={locale} />
           </div>
-        ))
-      }
-      <p class="ig-fallback" data-ig-fallback hidden>
-        <a href={`/${locale}/install`}>{how}</a>
-      </p>
-      <details class="ig-more">
-        <summary>{more}</summary>
-        <ul>
-          {steps.map((s) => (
-            <li>
-              <span>{s.name}</span> — {s.lines.join(" ")}
-            </li>
-          ))}
-        </ul>
-      </details>
-    </div>
+        </details>
+      ) : (
+        <>
+          <p class="ig-kicker" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3.5v10"></path>
+              <path d="m8 9.5 4 4 4-4"></path>
+              <path d="M5 15.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3.5"></path>
+            </svg>
+          </p>
+          <div class="ig-body">
+            <h2 id="ig-title">{title}</h2>
+            <p class="ig-intro">{intro}</p>
+            <InstallSteps locale={locale} />
+          </div>
+        </>
+      )
+    }
   </div>
 </section>
 
@@ -171,6 +106,46 @@ const how = ar ? "الصفحة الكاملة" : "The full page";
 </script>
 
 <style>
+  /* Inner pages: one collapsed row, so the reader is never pushed down by more than the row. */
+  .ig--line {
+    padding-block: var(--space-1);
+  }
+  .ig--line .ig-inner {
+    display: block;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+  .ig-fold {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface));
+  }
+  .ig-fold > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: 0.3rem var(--space-3);
+    min-block-size: 2rem;
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    list-style: none;
+  }
+  .ig-fold > summary::-webkit-details-marker {
+    display: none;
+  }
+  .ig-fold-ask {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  .ig-fold[open] > summary {
+    border-block-end: 1px solid var(--color-border);
+  }
+  .ig-fold > .ig-body {
+    padding: var(--space-2) var(--space-3) var(--space-3);
+  }
   .ig {
     padding-block: var(--space-3) var(--space-1);
   }
@@ -206,32 +181,6 @@ const how = ar ? "الصفحة الكاملة" : "The full page";
     margin: 0 0 var(--space-2);
     color: var(--color-text-muted);
     font-size: var(--text-sm);
-  }
-  .ig-step ol {
-    margin: 0;
-    padding-inline-start: 1.2rem;
-    font-size: var(--text-sm);
-  }
-  .ig-name {
-    margin: 0 0 var(--space-1);
-    font-weight: 600;
-    font-size: var(--text-sm);
-  }
-  .ig-fallback {
-    margin: 0;
-    font-size: var(--text-sm);
-  }
-  .ig-more {
-    margin-block-start: var(--space-2);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-  }
-  .ig-more summary {
-    cursor: pointer;
-  }
-  .ig-more ul {
-    margin: var(--space-1) 0 0;
-    padding-inline-start: 1.2rem;
   }
   @media (max-width: 48rem) {
     .ig h2 {
