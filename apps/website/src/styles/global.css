@@ -38,7 +38,9 @@ body {
   font-family: var(--font-arabic);
   font-size: var(--text-md);
   line-height: var(--leading-normal);
-  padding-block-end: 9rem; /* room for the player bar */
+  padding-block-end: calc(
+    9rem + var(--install-bar-space, 0px)
+  ); /* room for the player bar and the install strip */
   text-rendering: optimizeLegibility;
 }
 :lang(en) body,
@@ -879,7 +881,7 @@ a.surah-card:hover .surah-num {
     --tabbar-h: calc(3.6rem + env(safe-area-inset-bottom));
   }
   body {
-    padding-block-end: calc(var(--tabbar-h) + 6.5rem);
+    padding-block-end: calc(var(--tabbar-h) + 6.5rem + var(--install-bar-space, 0px));
   }
 }
 html {

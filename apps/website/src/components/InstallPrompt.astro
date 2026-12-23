@@ -17,6 +17,21 @@ const ar = locale === "ar";
 const T = {
   title: ar ? "أضف كنوز المحراب لشاشتك" : "Add Kunuz Al Mihrab",
   ios: ar ? "من زر المشاركة في سفاري اختر «أضف إلى الشاشة الرئيسية»." : "In Safari, tap Share, then “Add to Home Screen”.",
+  // Inside Facebook, Instagram, TikTok and the rest of the in-app browsers the install event never
+  // fires: the line says so and points at the browser instead of leaving the visitor with nothing.
+  inapp: ar
+    ? "التثبيت مش شغال من جوه التطبيق. افتح الرابط في كروم، أو من قائمة ⋮ اختار «فتح في المتصفح»."
+    : "Installing does not work inside this app. Open the link in Chrome, or use ⋮ → “Open in browser”.",
+  // A desktop browser installs from the address bar; the line says where the icon is.
+  desktop: ar
+    ? "ثبّت كنوز المحراب من كروم أو إيدج: أيقونة التثبيت في شريط العنوان."
+    : "Install Kunuz Al Mihrab from Chrome or Edge: the install icon in the address bar.",
+  // Anything else: one clear way to the steps page.
+  howLine: ar ? "كيف أثبّت التطبيق؟" : "How do I install the app?",
+  // Android Chrome can also stay silent for a while: this line still leads to the steps page.
+  android: ar
+    ? "تثبيت كنوز المحراب من كروم: افتح الخطوات واتبعها."
+    : "Install Kunuz Al Mihrab from Chrome: open the steps and follow them.",
   add: ar ? "أضف" : "Add",
   how: ar ? "كيف؟" : "How?",
   close: ar ? "إغلاق" : "Close",
@@ -33,6 +48,10 @@ const T = {
   </span>
   <p class="ib-text" data-install-text>{T.title}</p>
   <p class="ib-ios" data-install-ios hidden>{T.ios}</p>
+  <p class="ib-ios" data-install-inapp hidden>{T.inapp}</p>
+  <p class="ib-ios" data-install-android hidden>{T.android}</p>
+  <p class="ib-ios" data-install-desktop hidden>{T.desktop}</p>
+  <p class="ib-ios" data-install-howline hidden>{T.howLine}</p>
   <button type="button" class="ib-add" data-install-add hidden>{T.add}</button>
   <a class="ib-how" href={`/${locale}/install`}>{T.how}</a>
   <button type="button" class="ib-close" data-install-close aria-label={T.close}>
@@ -71,6 +90,22 @@ const T = {
     matchMedia("(display-mode: fullscreen)").matches ||
     (navigator as unknown as { standalone?: boolean }).standalone === true;
 
+  /** Facebook, Instagram, TikTok, LINE, Snapchat and X open links in their own web view, where no
+   *  install prompt exists at all: the visitor has to move to a real browser first. */
+  const inApp = () =>
+    /FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|Snapchat|Twitter/i.test(navigator.userAgent);
+
+  /** A desktop browser: it can install the site, but from its own address bar. */
+  const desktop = () =>
+    !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) &&
+    /Windows NT|Macintosh|X11|CrOS|Linux/.test(navigator.userAgent);
+
+  /** Android Chrome, where beforeinstallprompt should arrive but can stay silent. */
+  const androidChrome = () =>
+    /Android/.test(navigator.userAgent) &&
+    /Chrome\/\d+/.test(navigator.userAgent) &&
+    !/EdgA|OPR\/|SamsungBrowser|CriOS|Firefox/i.test(navigator.userAgent);
+
   /** iPhone/iPad Safari, where no beforeinstallprompt exists and the Share sheet is the way in. */
   const iosSafari = () =>
     /iPhone|iPad|iPod/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
@@ -85,23 +120,42 @@ const T = {
     return true;
   };
 
+  /** Room for the strip, so it never sits on top of the page: the body grows by this much. */
+  function reserveRoom() {
+    const bar = document.querySelector<HTMLElement>("[data-install-bar]");
+    const root = document.documentElement;
+    if (!bar || bar.hidden) {
+      root.style.removeProperty("--install-bar-space");
+      return;
+    }
+    root.style.setProperty("--install-bar-space", `${Math.ceil(bar.getBoundingClientRect().height) + 16}px`);
+  }
+
   type InstallEvent = Event & { prompt?: () => Promise<void>; userChoice?: Promise<{ outcome: string }> };
   let deferred: InstallEvent | null = null;
 
-  function paint(kind: "add" | "ios") {
+  type Kind = "add" | "ios" | "inapp" | "android" | "desktop" | "how";
+
+  function paint(kind: Kind) {
     const bar = document.querySelector<HTMLElement>("[data-install-bar]");
     if (!bar || !allowed()) return;
     const add = bar.querySelector<HTMLElement>("[data-install-add]");
     const ios = bar.querySelector<HTMLElement>("[data-install-ios]");
+    const inapp = bar.querySelector<HTMLElement>("[data-install-inapp]");
+    const android = bar.querySelector<HTMLElement>("[data-install-android]");
+    const desk = bar.querySelector<HTMLElement>("[data-install-desktop]");
+    const how = bar.querySelector<HTMLElement>("[data-install-howline]");
     const text = bar.querySelector<HTMLElement>("[data-install-text]");
-    if (kind === "ios") {
-      if (ios) ios.hidden = false;
-      if (text) text.hidden = true;
-      if (add) add.hidden = true;
-    } else if (add) {
-      add.hidden = false;
-    }
+    // One variant at a time: the prompt wins over every fallback line.
+    if (text) text.hidden = kind !== "add";
+    if (add) add.hidden = kind !== "add";
+    if (ios) ios.hidden = kind !== "ios";
+    if (inapp) inapp.hidden = kind !== "inapp";
+    if (android) android.hidden = kind !== "android";
+    if (desk) desk.hidden = kind !== "desktop";
+    if (how) how.hidden = kind !== "how";
     bar.hidden = false;
+    reserveRoom();
     save({ shown: Date.now() });
   }
 
@@ -116,6 +170,7 @@ const T = {
     save({ installed: true });
     const bar = document.querySelector<HTMLElement>("[data-install-bar]");
     if (bar) bar.hidden = true;
+    reserveRoom();
   });
 
   function init() {
@@ -126,6 +181,7 @@ const T = {
     bar.querySelector<HTMLElement>("[data-install-close]")?.addEventListener("click", () => {
       save({ closed: Date.now() });
       bar.hidden = true;
+      reserveRoom();
     });
 
     bar.querySelector<HTMLElement>("[data-install-add]")?.addEventListener("click", async () => {
@@ -134,16 +190,26 @@ const T = {
       const choice = await deferred.userChoice?.catch(() => null);
       deferred = null;
       bar.hidden = true;
+      reserveRoom();
       if (choice?.outcome === "accepted") save({ installed: true });
       else save({ shown: Date.now() });
     });
 
     // iOS has no install event: one line about the Share sheet, under the same rules.
-    if (iosSafari()) paint("ios");
+    if (iosSafari()) return paint("ios");
+    // In-app browsers never fire the event, so say that instead of showing nothing.
+    if (inApp()) return paint("inapp");
+    // Everywhere else the event normally arrives within a second. If it never comes, the strip still
+    // shows the right way in for this browser, so a visitor is never left with nothing.
+    const fallback: Kind = androidChrome() ? "android" : desktop() ? "desktop" : "how";
+    setTimeout(() => {
+      if (!deferred && bar.hidden && allowed()) paint(fallback);
+    }, 5000);
   }
 
   init();
   document.addEventListener("astro:page-load", init);
+  window.addEventListener("resize", reserveRoom);
 </script>
 
 <style>
