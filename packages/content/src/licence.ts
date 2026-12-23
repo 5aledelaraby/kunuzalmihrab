@@ -12,9 +12,7 @@ import { z } from "zod";
 export const LICENCE_RIGHTS = ["allowed", "conditional", "not_allowed", "unknown"] as const;
 export type LicenceRight = (typeof LICENCE_RIGHTS)[number];
 
-const RightSchema = z
-  .object({ value: z.enum(LICENCE_RIGHTS), note: z.string().optional() })
-  .loose();
+const RightSchema = z.object({ value: z.enum(LICENCE_RIGHTS), note: z.string().optional() }).loose();
 
 const RightsSchema = z
   .object({ display: RightSchema, store: RightSchema, redistribute: RightSchema })
@@ -87,9 +85,7 @@ export function licenceWarnings(register: LicenceRegister): string[] {
     for (const right of ["display", "store", "redistribute"] as const) {
       const recorded = entry.rights[right];
       if (recorded.value === "not_allowed")
-        out.push(
-          `${path}: ${right} is not allowed by the licence register (${recorded.note ?? "no note"})`,
-        );
+        out.push(`${path}: ${right} is not allowed by the licence register (${recorded.note ?? "no note"})`);
       else if (recorded.value === "unknown" && right === "display")
         out.push(`${path}: display terms are unknown; permission still has to be confirmed`);
     }
