@@ -14,6 +14,7 @@ import Header from "../components/Header.astro";
 import BottomNav from "../components/BottomNav.astro";
 import AudioPlayer from "../components/player/AudioPlayer";
 import SiteSettings from "../components/SiteSettings.astro";
+import InstallPrompt from "../components/InstallPrompt.astro";
 import { defaultRecitation } from "../lib/data";
 import { ENVIRONMENT, SITE_URL, localesFor, policy } from "../lib/site";
 
@@ -140,6 +141,7 @@ import { sectionStyle } from "../lib/section-style";
     </main>
     <Footer locale={locale} />
     <BottomNav locale={locale} />
+    <InstallPrompt locale={locale} />
     {
       policy.reciters && (
         <AudioPlayer

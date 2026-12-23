@@ -1,0 +1,226 @@
+---
+/**
+ * «أضف كنوز المحراب على شاشتك»: a quiet strip that appears only when the browser says the site can be installed
+ * (Chrome's `beforeinstallprompt`) and then opens that same prompt. On iPhone, where the event does not exist, it
+ * shows the one-line Share → Add to Home Screen instruction instead.
+ *
+ * Owner's decision, 2026-12-23 (Play Store postponed): install from the browser should be visible, not hidden in
+ * Chrome's menu. Rules: never inside the installed app, never after the visitor closes it (60 days), and at most
+ * once every 14 days, so it is never a nag. State lives in localStorage under the site's usual prefix; every
+ * access is guarded, so private mode or a blocked storage never breaks the page.
+ */
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const ar = locale === "ar";
+const T = {
+  title: ar ? "أضف كنوز المحراب لشاشتك" : "Add Kunuz Al Mihrab",
+  ios: ar ? "من زر المشاركة في سفاري اختر «أضف إلى الشاشة الرئيسية»." : "In Safari, tap Share, then “Add to Home Screen”.",
+  add: ar ? "أضف" : "Add",
+  how: ar ? "كيف؟" : "How?",
+  close: ar ? "إغلاق" : "Close",
+};
+---
+
+<aside class="ib" data-install-bar role="region" aria-live="polite" hidden>
+  <span class="ib-mark" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.5v10"></path>
+      <path d="m8 9.5 4 4 4-4"></path>
+      <path d="M5 15.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3.5"></path>
+    </svg>
+  </span>
+  <p class="ib-text" data-install-text>{T.title}</p>
+  <p class="ib-ios" data-install-ios hidden>{T.ios}</p>
+  <button type="button" class="ib-add" data-install-add hidden>{T.add}</button>
+  <a class="ib-how" href={`/${locale}/install`}>{T.how}</a>
+  <button type="button" class="ib-close" data-install-close aria-label={T.close}>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M6 6l12 12M18 6 6 18"></path>
+    </svg>
+  </button>
+</aside>
+
+<script>
+  /** Local state for this strip only: { shown, closed, installed } as timestamps / flags. */
+  const KEY = "kunuz:v1:install";
+  const DAY = 86_400_000;
+  const SHOW_EVERY = 14 * DAY;
+  const STAY_AWAY = 60 * DAY;
+
+  type State = { shown?: number; closed?: number; installed?: boolean };
+  const state = (): State => {
+    try {
+      return JSON.parse(localStorage.getItem(KEY) ?? "{}") as State;
+    } catch {
+      return {};
+    }
+  };
+  const save = (patch: State) => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ ...state(), ...patch }));
+    } catch {
+      // private mode or blocked storage: the strip simply shows again next visit
+    }
+  };
+
+  /** Inside the installed app, or an installed iOS web app: nothing to offer. */
+  const installed = () =>
+    matchMedia("(display-mode: standalone)").matches ||
+    matchMedia("(display-mode: fullscreen)").matches ||
+    (navigator as unknown as { standalone?: boolean }).standalone === true;
+
+  /** iPhone/iPad Safari, where no beforeinstallprompt exists and the Share sheet is the way in. */
+  const iosSafari = () =>
+    /iPhone|iPad|iPod/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
+
+  const allowed = () => {
+    if (installed()) return false;
+    const s = state();
+    if (s.installed) return false;
+    const now = Date.now();
+    if (s.closed && now - s.closed < STAY_AWAY) return false;
+    if (s.shown && now - s.shown < SHOW_EVERY) return false;
+    return true;
+  };
+
+  type InstallEvent = Event & { prompt?: () => Promise<void>; userChoice?: Promise<{ outcome: string }> };
+  let deferred: InstallEvent | null = null;
+
+  function paint(kind: "add" | "ios") {
+    const bar = document.querySelector<HTMLElement>("[data-install-bar]");
+    if (!bar || !allowed()) return;
+    const add = bar.querySelector<HTMLElement>("[data-install-add]");
+    const ios = bar.querySelector<HTMLElement>("[data-install-ios]");
+    const text = bar.querySelector<HTMLElement>("[data-install-text]");
+    if (kind === "ios") {
+      if (ios) ios.hidden = false;
+      if (text) text.hidden = true;
+      if (add) add.hidden = true;
+    } else if (add) {
+      add.hidden = false;
+    }
+    bar.hidden = false;
+    save({ shown: Date.now() });
+  }
+
+  // Chrome/Edge/Android: the browser says the site is installable, and hands over the prompt to open.
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferred = e as InstallEvent;
+    paint("add");
+  });
+
+  window.addEventListener("appinstalled", () => {
+    save({ installed: true });
+    const bar = document.querySelector<HTMLElement>("[data-install-bar]");
+    if (bar) bar.hidden = true;
+  });
+
+  function init() {
+    const bar = document.querySelector<HTMLElement>("[data-install-bar]");
+    if (!bar || bar.dataset.bound === "1") return;
+    bar.dataset.bound = "1";
+
+    bar.querySelector<HTMLElement>("[data-install-close]")?.addEventListener("click", () => {
+      save({ closed: Date.now() });
+      bar.hidden = true;
+    });
+
+    bar.querySelector<HTMLElement>("[data-install-add]")?.addEventListener("click", async () => {
+      if (!deferred?.prompt) return;
+      await deferred.prompt();
+      const choice = await deferred.userChoice?.catch(() => null);
+      deferred = null;
+      bar.hidden = true;
+      if (choice?.outcome === "accepted") save({ installed: true });
+      else save({ shown: Date.now() });
+    });
+
+    // iOS has no install event: one line about the Share sheet, under the same rules.
+    if (iosSafari()) paint("ios");
+  }
+
+  init();
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .ib {
+    position: fixed;
+    inset-inline: var(--space-3);
+    inset-block-end: calc(env(safe-area-inset-bottom) + var(--space-3));
+    z-index: 44;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-inline: auto;
+    max-inline-size: 34rem;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: 0 6px 24px rgb(0 0 0 / 12%);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+  /* On phones the tab bar owns the bottom edge: the strip sits just above it. */
+  @media (max-width: 48rem) {
+    .ib {
+      inset-block-end: calc(env(safe-area-inset-bottom) + 3.75rem);
+    }
+  }
+  .ib-mark {
+    display: grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    flex: 0 0 auto;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+    color: var(--color-primary);
+  }
+  .ib-text,
+  .ib-ios {
+    margin: 0;
+    flex: 1 1 auto;
+  }
+  .ib-ios {
+    color: var(--color-text-muted);
+  }
+  .ib-add {
+    flex: 0 0 auto;
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-pill);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ib-how {
+    flex: 0 0 auto;
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .ib-close {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    inline-size: var(--touch);
+    block-size: var(--touch);
+    margin-inline-end: calc(var(--space-2) * -1);
+    border: 0;
+    background: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+  .ib :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+</style>

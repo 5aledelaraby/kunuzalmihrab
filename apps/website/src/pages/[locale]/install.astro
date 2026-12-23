@@ -1,0 +1,142 @@
+---
+/**
+ * How to install the site as an app, step by step. Linked from the install strip (components/InstallPrompt.astro)
+ * and reachable on its own: /ar/install and /en/install.
+ *
+ * Owner's decision, 2026-12-23 (Play Store postponed): the browser install is the app for now, so the steps have to
+ * be written down where a phone can read them. The illustration is drawn in SVG: no screenshot goes stale when the
+ * browser's menu changes wording.
+ */
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Base from "../../layouts/Base.astro";
+import { assertLocale, localePaths } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const L = (a: string, e: string) => (ar ? a : e);
+
+const T = {
+  title: L("ثبّت كنوز المحراب على شاشتك", "Install Kunuz Al Mihrab on your screen"),
+  intro: L(
+    "الموقع يشتغل كتطبيق من غير متجر: أيقونة على شاشتك، وفتح على ملء الشاشة من غير شريط عنوان، ونفس المحتوى يتحدّث لوحده.",
+    "The site works as an app without a store: an icon on your screen, full screen with no address bar, and the same content, updated by itself.",
+  ),
+  steps: L("الخطوات", "The steps"),
+  android: L("أندرويد (كروم أو إيدج)", "Android (Chrome or Edge)"),
+  androidSteps: [
+    L("افتح القائمة (⋮) في أعلى المتصفح.", "Open the browser menu (⋮)."),
+    L("اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».", "Choose “Install app” or “Add to Home screen”."),
+    L("أكّد: هتلاقي أيقونة كنوز المحراب على شاشتك.", "Confirm: the Kunuz Al Mihrab icon appears on your screen."),
+  ],
+  ios: L("آيفون وآيباد (سفاري)", "iPhone and iPad (Safari)"),
+  iosSteps: [
+    L("افتح الموقع في سفاري.", "Open the site in Safari."),
+    L("دوس زر المشاركة (المربع اللي طالع منه سهم).", "Tap Share (the square with the arrow)."),
+    L("اختار «أضف إلى الشاشة الرئيسية»، وبعدين «أضف».", "Choose “Add to Home Screen”, then “Add”."),
+  ],
+  desktop: L("الكمبيوتر (كروم أو إيدج)", "Computer (Chrome or Edge)"),
+  desktopSteps: [
+    L("دوس أيقونة التثبيت في شريط العنوان، أو من القائمة اختر «تثبيت».", "Click the install icon in the address bar, or choose “Install” from the menu."),
+    L("التطبيق يفتح في نافذة لوحده.", "The app opens in its own window."),
+  ],
+  noteTitle: L("حاجات تستاهل تعرفها", "Worth knowing"),
+  notes: [
+    L("التطبيق هو الموقع نفسه، فمفيش تحديث تنزّله: أي جديد يوصلك أول ما تفتح.", "The app is the site itself, so there is no update to download: anything new arrives the next time you open it."),
+    L("التثبيت مجاني ومش محتاج حساب.", "Installing is free and needs no account."),
+    L("لو حبيت تشيله: اضغط مطوّل على الأيقونة واختار «إزالة».", "To remove it: press and hold the icon, then choose “Remove”."),
+  ],
+  back: L("رجوع للرئيسية", "Back to the home page"),
+};
+const steps = [
+  { head: T.android, rows: T.androidSteps },
+  { head: T.ios, rows: T.iosSteps },
+  { head: T.desktop, rows: T.desktopSteps },
+];
+---
+
+<Base locale={locale} title={T.title} description={T.intro} path="/install">
+  <div class="container narrow install-page">
+    <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/install` }]} />
+    <h1>{T.title}</h1>
+    <p class="lead">{T.intro}</p>
+
+    <figure class="install-art" aria-hidden="true">
+      <svg viewBox="0 0 320 200" width="320" height="200" role="presentation">
+        <rect x="96" y="14" width="128" height="172" rx="20" fill="var(--color-surface)" stroke="var(--color-border)" stroke-width="2"></rect>
+        <rect x="104" y="26" width="112" height="148" rx="14" fill="var(--color-bg)"></rect>
+        <path d="M140 96h40M160 76v40" stroke="var(--color-primary)" stroke-width="4" stroke-linecap="round"></path>
+        <rect x="120" y="150" width="80" height="14" rx="7" fill="color-mix(in srgb, var(--color-primary) 14%, transparent)"></rect>
+        <path d="M246 58v30M246 58l-9 9M246 58l9 9" stroke="var(--color-link)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+        <rect x="226" y="96" width="40" height="30" rx="8" fill="var(--color-surface)" stroke="var(--color-border)" stroke-width="2"></rect>
+        <path d="M234 111h24" stroke="var(--color-text-muted)" stroke-width="3" stroke-linecap="round"></path>
+        <path d="M60 118h34M60 132h22" stroke="var(--color-border)" stroke-width="4" stroke-linecap="round"></path>
+      </svg>
+      <figcaption>{ar ? "أيقونة على الشاشة، وتفتح على ملء الشاشة." : "An icon on your screen, opening full screen."}</figcaption>
+    </figure>
+
+    <h2>{T.steps}</h2>
+    <div class="install-steps">
+      {
+        steps.map((s) => (
+          <section class="card install-step">
+            <h3>{s.head}</h3>
+            <ol>
+              {s.rows.map((r) => (
+                <li>{r}</li>
+              ))}
+            </ol>
+          </section>
+        ))
+      }
+    </div>
+
+    <section class="card install-notes">
+      <h2>{T.noteTitle}</h2>
+      <ul>
+        {T.notes.map((n) => (
+          <li>{n}</li>
+        ))}
+      </ul>
+    </section>
+
+    <p><a class="btn" href={`/${locale}`}>{T.back}</a></p>
+  </div>
+</Base>
+
+<style>
+  .install-page h1 {
+    margin-block-end: var(--space-3);
+  }
+  .install-art {
+    margin: var(--space-4) 0 var(--space-5);
+    text-align: center;
+  }
+  .install-art svg {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+  .install-art figcaption {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    margin-block-start: var(--space-2);
+  }
+  .install-steps {
+    display: grid;
+    gap: var(--space-3);
+    margin-block-end: var(--space-4);
+  }
+  .install-step h3 {
+    margin-block: 0 var(--space-2);
+  }
+  .install-step ol {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    line-height: 1.9;
+  }
+  .install-notes ul {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    line-height: 1.9;
+  }
+</style>
