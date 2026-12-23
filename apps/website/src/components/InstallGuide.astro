@@ -30,10 +30,14 @@ const intro = ar
   : "Like any app: an icon on your screen that opens straight on the Quran.";
 const lineTitle = ar ? "ثبّت كنوز المحراب" : "Put Kunuz Al Mihrab on your screen";
 const lineAsk = ar ? "إزاي؟" : "How?";
+// Inside the installed app there is nothing to install, but an empty space reads as if something
+// broke: one quiet line says the app is already there, with no steps and no button (2026-12-23).
+const done = ar ? "كنوز المحراب متثبت على جهازك ✓" : "Kunuz Al Mihrab is installed on your device ✓";
 ---
 
 <section class={variant === "line" ? "ig ig--line" : "ig"} data-install-guide hidden>
   <div class="container ig-inner">
+    <p class="ig-done" data-ig-done hidden>{done}</p>
     {
       variant === "line" ? (
         <details class="ig-fold">
@@ -93,8 +97,16 @@ const lineAsk = ar ? "إزاي؟" : "How?";
           : desktop
             ? "desktop"
             : "";
-    // Already open as the installed app: nothing to explain.
-    if (standalone) return;
+    // Already open as the installed app: no steps and no button, just one quiet line so the space
+    // does not read as broken. The install strip stays hidden on its own side.
+    if (standalone) {
+      const inner = bar.querySelector<HTMLElement>(".ig-inner");
+      const doneLine = bar.querySelector<HTMLElement>("[data-ig-done]");
+      if (doneLine) doneLine.hidden = false;
+      if (inner) inner.classList.add("ig-inner--done");
+      bar.hidden = false;
+      return;
+    }
     const shown = bar.querySelector<HTMLElement>(`[data-ig-platform="${platform}"]`);
     const fallback = bar.querySelector<HTMLElement>("[data-ig-fallback]");
     if (shown) shown.hidden = false;
@@ -109,6 +121,22 @@ const lineAsk = ar ? "إزاي؟" : "How?";
   /* Inner pages: one collapsed row, so the reader is never pushed down by more than the row. */
   .ig--line {
     padding-block: var(--space-1);
+  }
+  /* Installed app: one quiet line, no card, no steps, no button. */
+  .ig-inner--done {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    border-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
+  }
+  .ig-inner--done > :not(.ig-done) {
+    display: none;
+  }
+  .ig-done {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+    text-align: center;
   }
   .ig--line .ig-inner {
     display: block;
