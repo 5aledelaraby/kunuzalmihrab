@@ -188,10 +188,12 @@ jobs:
           echo "live site checks passed"
 
       - name: Open every page and file of the live site
-        # Right after a deploy some edge locations can still serve the previous pages for a minute,
-        # so one failed crawl is retried after a pause.
         # Right after a deploy the edge can still hand out a page from the previous version for a
         # moment; on failure wait a minute and check everything again before failing.
+        # The crawl has its own 5-minute budget and this step has a hard 14-minute ceiling, so a
+        # crawl that hangs fails the deploy loudly instead of sitting on a socket for 16 minutes
+        # and blocking the queue (2026-12-23, twice).
+        timeout-minutes: 14
         run: python3 tools/verify/crawl.py "$SITE" || { sleep 60; python3 tools/verify/crawl.py "$SITE"; }
 
       - name: Tell search engines about the update (IndexNow)
