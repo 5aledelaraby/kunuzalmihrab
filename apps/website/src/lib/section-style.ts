@@ -68,6 +68,16 @@ export const SECTION_STYLE: Record<string, { icon: SectionIcon; c: string; img: 
   "/encyclopedia": { icon: "bookshelf", c: "#7b5a2e", img: "books" },
   "/library": { icon: "libraryBooks", c: "#5b6abf", img: "card_index_dividers" },
   "/contact": { icon: "message", c: "#c2557a", img: "envelope" },
+  "/stories": { icon: "book", c: "#7a4fb0", img: "performing_arts" },
+  "/quran/fahras": { icon: "listView", c: "#2b7d6e", img: "bookmark_tabs" },
+  "/quran/juz": { icon: "pageView", c: "#14808a", img: "green_book" },
+  "/quran/hizb": { icon: "pageView", c: "#2f6aa8", img: "page_facing_up" },
+  "/quran/sajdah": { icon: "sparkle", c: "#b07a1f", img: "star_and_crescent" },
+  "/tajweed/practice": { icon: "sparkle", c: "#b0476b", img: "light_bulb" },
+  "/tajweed/check": { icon: "quiz", c: "#c07a1a", img: "memo" },
+  "/guides": { icon: "scrollText", c: "#5b6abf", img: "scroll" },
+  "/sources": { icon: "library", c: "#55606e", img: "notebook" },
+  "/install": { icon: "share", c: "#1f7a5a", img: "mobile_phone" },
 };
 
 /** Colours for lists without their own section (taken in turn). */

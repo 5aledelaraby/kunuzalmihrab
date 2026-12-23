@@ -206,4 +206,13 @@ export const bn: Record<MessageKey, string> = {
   "reciters.audioNote": "তিলাওয়াত সরাসরি MP3Quran.net-এর সার্ভার থেকে বাজে।",
   "sources.title.col": "উৎস",
   "footer.data": "তথ্য: Quran.com · AlQuran.cloud · MP3Quran.net",
+  "nav.stories": "কুরআনের কাহিনি",
+  "nav.surahIndex": "সূরার সূচি",
+  "nav.juz": "জুজ",
+  "nav.hizb": "হিজব",
+  "nav.sajdah": "সিজদার আয়াত",
+  "nav.tajweedPractice": "তাজবীদের অনুশীলন",
+  "nav.tajweedCheck": "তাজবীদের পরীক্ষা",
+  "nav.guides": "নির্দেশিকা ও নিবন্ধ",
+  "nav.install": "অ্যাপ ইনস্টল করুন",
 };

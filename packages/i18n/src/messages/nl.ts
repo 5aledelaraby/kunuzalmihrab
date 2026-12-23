@@ -207,4 +207,13 @@ export const nl: Record<MessageKey, string> = {
   "reciters.audioNote": "De recitaties worden rechtstreeks van de servers van MP3Quran.net afgespeeld.",
   "sources.title.col": "Bron",
   "footer.data": "Gegevens: Quran.com · AlQuran.cloud · MP3Quran.net",
+  "nav.stories": "Koranverhalen",
+  "nav.surahIndex": "Soera-overzicht",
+  "nav.juz": "Juz",
+  "nav.hizb": "Hizb",
+  "nav.sajdah": "Sujood-verzen",
+  "nav.tajweedPractice": "Tajweed-oefening",
+  "nav.tajweedCheck": "Tajweed-toets",
+  "nav.guides": "Gidsen en artikelen",
+  "nav.install": "App installeren",
 };

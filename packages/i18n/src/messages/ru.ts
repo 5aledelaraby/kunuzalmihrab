@@ -207,4 +207,13 @@ export const ru: Record<MessageKey, string> = {
   "reciters.audioNote": "Чтения воспроизводятся напрямую с серверов MP3Quran.net.",
   "sources.title.col": "Источник",
   "footer.data": "Данные: Quran.com · AlQuran.cloud · MP3Quran.net",
+  "nav.stories": "Коранические истории",
+  "nav.surahIndex": "Указатель сур",
+  "nav.juz": "Джузы",
+  "nav.hizb": "Хизбы",
+  "nav.sajdah": "Аяты земного поклона",
+  "nav.tajweedPractice": "Практика таджвида",
+  "nav.tajweedCheck": "Тест по таджвиду",
+  "nav.guides": "Руководства и статьи",
+  "nav.install": "Установить приложение",
 };

@@ -207,4 +207,13 @@ export const es: Record<MessageKey, string> = {
   "reciters.audioNote": "Las recitaciones se transmiten directamente desde los servidores de MP3Quran.net.",
   "sources.title.col": "Fuente",
   "footer.data": "Datos: Quran.com · AlQuran.cloud · MP3Quran.net",
+  "nav.stories": "Historias del Corán",
+  "nav.surahIndex": "Índice de suras",
+  "nav.juz": "Yuz (partes)",
+  "nav.hizb": "Hizb",
+  "nav.sajdah": "Versículos de prosternación",
+  "nav.tajweedPractice": "Práctica de tayuid",
+  "nav.tajweedCheck": "Examen de tayuid",
+  "nav.guides": "Guías y artículos",
+  "nav.install": "Instalar la app",
 };

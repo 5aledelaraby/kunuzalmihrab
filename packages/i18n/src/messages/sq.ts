@@ -207,4 +207,13 @@ export const sq: Record<MessageKey, string> = {
   "reciters.audioNote": "Recitimet transmetohen drejtpërdrejt nga serverët e MP3Quran.net.",
   "sources.title.col": "Burimi",
   "footer.data": "Të dhënat: Quran.com · AlQuran.cloud · MP3Quran.net",
+  "nav.stories": "Tregimet e Kuranit",
+  "nav.surahIndex": "Indeksi i sureve",
+  "nav.juz": "Xhuzët",
+  "nav.hizb": "Hizbët",
+  "nav.sajdah": "Ajetet e sexhdes",
+  "nav.tajweedPractice": "Praktikë taxhvid",
+  "nav.tajweedCheck": "Test taxhvid",
+  "nav.guides": "Udhëzues dhe artikuj",
+  "nav.install": "Instalo aplikacionin",
 };

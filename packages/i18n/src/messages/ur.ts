@@ -207,4 +207,13 @@ export const ur: Record<MessageKey, string> = {
   "reciters.audioNote": "تلاوتیں براہِ راست MP3Quran.net کے سرورز سے چلتی ہیں۔",
   "sources.title.col": "ماخذ",
   "footer.data": "ڈیٹا: Quran.com · AlQuran.cloud · MP3Quran.net",
+  "nav.stories": "قرآنی قصے",
+  "nav.surahIndex": "سورتوں کی فہرست",
+  "nav.juz": "پارے",
+  "nav.hizb": "احزاب",
+  "nav.sajdah": "سجدے کی آیات",
+  "nav.tajweedPractice": "تجوید کی مشق",
+  "nav.tajweedCheck": "تجوید کا امتحان",
+  "nav.guides": "رہنمائی اور مضامین",
+  "nav.install": "ایپ انسٹال کریں",
 };

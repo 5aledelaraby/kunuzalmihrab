@@ -207,4 +207,13 @@ export const tr: Record<MessageKey, string> = {
   "reciters.audioNote": "Tilavetler doğrudan MP3Quran.net sunucularından çalınır.",
   "sources.title.col": "Kaynak",
   "footer.data": "Veriler: Quran.com · AlQuran.cloud · MP3Quran.net",
+  "nav.stories": "Kur'an Kıssaları",
+  "nav.surahIndex": "Sure dizini",
+  "nav.juz": "Cüzler",
+  "nav.hizb": "Hizipler",
+  "nav.sajdah": "Secde ayetleri",
+  "nav.tajweedPractice": "Tecvid alıştırması",
+  "nav.tajweedCheck": "Tecvid sınavı",
+  "nav.guides": "Rehberler ve makaleler",
+  "nav.install": "Uygulamayı yükle",
 };
