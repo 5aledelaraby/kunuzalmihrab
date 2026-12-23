@@ -61,6 +61,29 @@ describe("visit notifications", () => {
     expect(msg.text).not.toContain("search?q");
   });
 
+  it("names the referrer category, the path, the timezone and the installed app", async () => {
+    const { res, upstream, waits } = send(
+      {
+        e: "visit",
+        p: "/ar/quran/18",
+        r: "https://l.facebook.com/l.php?u=x",
+        sc: "390x844@3",
+        lg: "ar",
+        tz: "+07",
+        app: 1,
+      },
+      { ip: "203.0.113.7" },
+    );
+    await res;
+    await Promise.all(waits);
+    const text = textOf(upstream).text as string;
+    expect(text).toContain("فيسبوك");
+    expect(text).toContain("🧭 المسار: /ar/quran/18");
+    expect(text).toContain("توقيت +07");
+    expect(text).toContain("من التطبيق المثبّت");
+    expect(text).not.toContain("l.php");
+  });
+
   it("marks returning visitors and adds screen and language", async () => {
     const { res, upstream, waits } = send({
       e: "visit",
