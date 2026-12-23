@@ -3,6 +3,7 @@ import { SearchResponse, SuggestResponse } from "@mihrab/contracts";
 import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import { LOCALE_TRANSLATION } from "../../lib/qf-translations";
 import { KEYS, pushCapped, read } from "../../lib/storage";
+import { textOfHtml, withoutElements } from "../../lib/html-text";
 
 interface Props {
   locale: Locale;
@@ -105,12 +106,10 @@ const QF_EMPTY: QfState = { state: "idle", verses: [], nav: [], total: 0, next: 
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", nbsp: " " };
 const plain = (html: string) =>
-  html
-    .replace(/<sup[^>]*>[\s\S]*?<\/sup>/g, "")
-    .replace(/<[^>]*>/g, "")
-    // Any bracket left from a broken tag goes too (the text is shown as text, never as HTML).
-    .replace(/[<>]/g, "")
-    .replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_, e: string) => ENTITIES[e] ?? "");
+  textOfHtml(withoutElements(html, "sup")).replace(
+    /&(amp|lt|gt|quot|#39|nbsp);/g,
+    (_, e: string) => ENTITIES[e] ?? "",
+  );
 
 /** The text of a result with the matched words marked (<em> in the answer); no HTML is inserted. */
 function pieces(html: string): Piece[] {
