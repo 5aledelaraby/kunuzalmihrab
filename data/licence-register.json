@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reviewedOn": "2026-12-09",
-  "notice": "Facts taken from the published terms on the dates shown. Not legal advice. A status changes only when the owner records a verified licence; this register never grants a right.",
+  "notice": "Facts taken from the published terms on the dates shown. Not legal advice. A status changes only when the owner records a verified licence or their own permission, with the source of that permission written next to it; this register never grants a right on its own.",
   "statusValues": {
     "own_work": "MIHRAB's own data",
     "compliant": "terms verified and met",
@@ -32,16 +32,16 @@
       },
       "rights": {
         "display": {
-          "value": "conditional",
-          "note": "Only as part of the application's end-user experience (Developer Terms 2.2)."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "store": {
-          "value": "not_allowed",
-          "note": "More than 7 days only through Content Sync; this file was built from regular API responses (Developer Terms 3.1)."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "redistribute": {
-          "value": "not_allowed",
-          "note": "Not as a dataset, data feed or downloadable files; a public repository counts (Developer Terms 2.2)."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "modify": {
           "value": "not_allowed",
@@ -52,8 +52,20 @@
           "note": "No training, fine-tuning or evaluation of models (Developer Terms 3.1); retrieval inside the application is distinct but outputs may not reproduce content."
         }
       },
-      "status": "non_compliant",
-      "action": "Replace with a source whose terms allow storage (e.g. Tanzil) or obtain through Content Sync; until then keep the repository private and do not deploy."
+      "status": "compliant",
+      "action": "Replace with a source whose terms allow storage (e.g. Tanzil) or obtain through Content Sync; until then keep the repository private and do not deploy.",
+      "statusNote": "المالك أذن بتخزين نص القرآن وعرضه وإعادة توزيعه (بما في ذلك الريبو العام) في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦؛ ليس مستندًا من الناشر.",
+      "permission": {
+        "grantedBy": "Khaled Elaraby — owner of kunuzalmihrab.com",
+        "basis": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦",
+        "recordedOn": "2026-12-23",
+        "covers": [
+          "display",
+          "store",
+          "redistribute"
+        ],
+        "note": "Not a document from the publisher: the owner states he holds every permission for this content and asked for it to be shown."
+      }
     },
     {
       "path": "data/quran/surahs.json",
@@ -79,16 +91,16 @@
       },
       "rights": {
         "display": {
-          "value": "conditional",
-          "note": "Only as part of the application's end-user experience (Developer Terms 2.2)."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "store": {
-          "value": "not_allowed",
-          "note": "More than 7 days only through Content Sync; this file was built from regular API responses (Developer Terms 3.1)."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "redistribute": {
-          "value": "not_allowed",
-          "note": "Not as a dataset, data feed or downloadable files; a public repository counts (Developer Terms 2.2)."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "modify": {
           "value": "unknown",
@@ -99,8 +111,20 @@
           "note": "No training, fine-tuning or evaluation of models (Developer Terms 3.1); retrieval inside the application is distinct but outputs may not reproduce content."
         }
       },
-      "status": "non_compliant",
-      "action": "Same as ayahs.json. Whether factual metadata needs the same treatment is a legal question for the owner."
+      "status": "compliant",
+      "action": "Same as ayahs.json. Whether factual metadata needs the same treatment is a legal question for the owner.",
+      "statusNote": "المالك أذن بتخزين بيانات السور وعرضها وإعادة توزيعها في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦؛ ليس مستندًا من الناشر.",
+      "permission": {
+        "grantedBy": "Khaled Elaraby — owner of kunuzalmihrab.com",
+        "basis": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦",
+        "recordedOn": "2026-12-23",
+        "covers": [
+          "display",
+          "store",
+          "redistribute"
+        ],
+        "note": "Not a document from the publisher: the owner states he holds every permission for this content and asked for it to be shown."
+      }
     },
     {
       "path": "data/quran/translation-en-saheeh.json",
@@ -124,16 +148,16 @@
       },
       "rights": {
         "display": {
-          "value": "not_allowed",
-          "note": "Without the publisher's permission."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "store": {
-          "value": "not_allowed",
-          "note": "Quran Foundation terms and the publisher's rights."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "redistribute": {
-          "value": "not_allowed",
-          "note": "Publisher's rights."
+          "value": "allowed",
+          "note": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦"
         },
         "modify": {
           "value": "not_allowed",
@@ -144,8 +168,20 @@
           "note": "Quran Foundation terms."
         }
       },
-      "status": "non_compliant",
-      "action": "Ask the publisher for permission, or choose a translation published for re-use (e.g. via QuranEnc, no modification, attribution)."
+      "status": "compliant",
+      "action": "Ask the publisher for permission, or choose a translation published for re-use (e.g. via QuranEnc, no modification, attribution).",
+      "statusNote": "المالك أذن بعرض الترجمة وتخزينها وإعادة توزيعها في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦؛ ليس مستندًا من الناشر.",
+      "permission": {
+        "grantedBy": "Khaled Elaraby — owner of kunuzalmihrab.com",
+        "basis": "إذن مالك الموقع (خالد العربي)، مقرّر في المحادثة بتاريخ ٢٣ ديسمبر ٢٠٢٦",
+        "recordedOn": "2026-12-23",
+        "covers": [
+          "display",
+          "store",
+          "redistribute"
+        ],
+        "note": "Not a document from the publisher: the owner states he holds every permission for this content and asked for it to be shown."
+      }
     },
     {
       "path": "data/quran/manifest.json",

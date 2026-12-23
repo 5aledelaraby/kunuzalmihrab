@@ -1,5 +1,6 @@
 import { FULL_LOCALES, LOCALES, isLocale, type Locale } from "@mihrab/i18n";
 import { manifest, recitersManifest } from "./data";
+import { mayDisplay, registerWarnings } from "./licence";
 import { MORE_TOPICS } from "./topics-more";
 
 /** Build environment. Production builds show only content whose licence is verified. */
@@ -55,11 +56,19 @@ const passedReview = (editionId: string | undefined) =>
 const uthmani = manifest.editions.find((e) => e.id === "uthmani");
 const translationEdition = manifest.editions.find((e) => e.kind === "translation");
 
-/** Licence and review gates, mirroring the API's policy (packages/content isDisplayable). */
+/**
+ * Licence and review gates. Two records have to agree: the source's status in the dataset
+ * manifest, and the licence register (data/licence-register.json), which is what a person checked
+ * against the published terms. The register wins where it is stricter: a dataset it marks
+ * "not_allowed" for display is withheld even while its source is still "pending".
+ */
 export const policy = {
-  quranText: displayable(uthmani?.sourceId ?? "") && passedReview(uthmani?.id),
-  translation: displayable(translationEdition?.sourceId ?? "") && passedReview(translationEdition?.id),
-  reciters: displayable(recitersManifest.sources[0]?.id ?? ""),
+  quranText: displayable(uthmani?.sourceId ?? "") && mayDisplay("quranText") && passedReview(uthmani?.id),
+  translation:
+    displayable(translationEdition?.sourceId ?? "") &&
+    mayDisplay("translation") &&
+    passedReview(translationEdition?.id),
+  reciters: displayable(recitersManifest.sources[0]?.id ?? "") && mayDisplay("reciters"),
   /** Search covers Quran text, translation and names; offered only when that text may be shown. */
   get search() {
     return this.quranText || this.translation;
@@ -73,6 +82,12 @@ export const policy = {
     return this.includesPending && !PUBLISH_PENDING;
   },
 };
+
+/**
+ * The register is the record of what was checked, so its gaps are printed on every build: a
+ * licence that was never confirmed shows up in the log instead of living quietly in a data file.
+ */
+for (const warning of registerWarnings()) console.warn(`licence: ${warning}`);
 
 /**
  * Owner decision 2026-12-10: the public site shows only what visitors can use. Section statuses,
