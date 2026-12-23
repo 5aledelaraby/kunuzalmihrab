@@ -77,9 +77,14 @@ export const policy = {
   includesPending:
     [...manifest.sources, ...recitersManifest.sources].some((s) => s.licenseStatus !== "verified") &&
     ALLOW_UNVERIFIED,
-  /** The pending-licence banner is for development and the private preview, not the public site. */
+  /**
+   * The pending-licence banner is for development and the private preview only. It is gated on the
+   * build environment itself, not on a switch: no environment variable can make it appear in a
+   * production build, so a visitor never sees a warning about the site he is reading.
+   * `scripts/verify-dist.ts` fails CI if the banner ever reaches a production `dist`.
+   */
   get pendingBanner() {
-    return this.includesPending && !PUBLISH_PENDING;
+    return ENVIRONMENT !== "production" && this.includesPending;
   },
 };
 
