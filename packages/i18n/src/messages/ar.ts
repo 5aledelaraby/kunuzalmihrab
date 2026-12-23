@@ -331,6 +331,15 @@ export const ar = {
   "footer.data": "البيانات: Quran.com · AlQuran.cloud · MP3Quran.net",
   "error.notFound": "الصفحة غير موجودة",
   "error.backHome": "العودة إلى الرئيسية",
+  "nav.stories": "قصص القرآن",
+  "nav.surahIndex": "فهرس السور",
+  "nav.juz": "الأجزاء",
+  "nav.hizb": "الأحزاب",
+  "nav.sajdah": "السجدات",
+  "nav.tajweedPractice": "تدريب التجويد",
+  "nav.tajweedCheck": "اختبار التجويد",
+  "nav.guides": "الأدلة والمقالات",
+  "nav.install": "ثبّت التطبيق",
 } as const;
 
 export type MessageKey = keyof typeof ar;

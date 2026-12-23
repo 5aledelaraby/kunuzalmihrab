@@ -204,4 +204,13 @@ export const zh: Record<MessageKey, string> = {
   "reciters.audioNote": "诵读音频直接来自 MP3Quran.net 的服务器。",
   "sources.title.col": "来源",
   "footer.data": "数据：Quran.com · AlQuran.cloud · MP3Quran.net",
+  "nav.stories": "古兰经故事",
+  "nav.surahIndex": "章节目录",
+  "nav.juz": "卷",
+  "nav.hizb": "赫兹布",
+  "nav.sajdah": "叩头节",
+  "nav.tajweedPractice": "诵读规则练习",
+  "nav.tajweedCheck": "诵读规则测试",
+  "nav.guides": "指南与文章",
+  "nav.install": "安装应用",
 };

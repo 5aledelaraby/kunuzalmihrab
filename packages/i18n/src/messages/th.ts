@@ -206,4 +206,13 @@ export const th: Record<MessageKey, string> = {
   "reciters.audioNote": "เสียงอ่านเล่นโดยตรงจากเซิร์ฟเวอร์ของ MP3Quran.net",
   "sources.title.col": "แหล่งที่มา",
   "footer.data": "ข้อมูล: Quran.com · AlQuran.cloud · MP3Quran.net",
+  "nav.stories": "เรื่องราวในอัลกุรอาน",
+  "nav.surahIndex": "สารบัญสูเราะฮ์",
+  "nav.juz": "ญุซ",
+  "nav.hizb": "ฮิซบ์",
+  "nav.sajdah": "อายะฮ์สุญูด",
+  "nav.tajweedPractice": "ฝึกตัจวีด",
+  "nav.tajweedCheck": "แบบทดสอบตัจวีด",
+  "nav.guides": "คู่มือและบทความ",
+  "nav.install": "ติดตั้งแอป",
 };

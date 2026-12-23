@@ -207,4 +207,13 @@ export const sw: Record<MessageKey, string> = {
   "reciters.audioNote": "Visomo vinachezwa moja kwa moja kutoka seva za MP3Quran.net.",
   "sources.title.col": "Chanzo",
   "footer.data": "Data: Quran.com · AlQuran.cloud · MP3Quran.net",
+  "nav.stories": "Hadithi za Kurani",
+  "nav.surahIndex": "Orodha ya sura",
+  "nav.juz": "Juz",
+  "nav.hizb": "Hizb",
+  "nav.sajdah": "Aya za sujud",
+  "nav.tajweedPractice": "Mazoezi ya tajwid",
+  "nav.tajweedCheck": "Mtihani wa tajwid",
+  "nav.guides": "Miongozo na makala",
+  "nav.install": "Sakinisha programu",
 };

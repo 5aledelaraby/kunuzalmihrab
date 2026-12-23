@@ -207,4 +207,13 @@ export const fa: Record<MessageKey, string> = {
   "reciters.audioNote": "تلاوت‌ها مستقیم از سرورهای MP3Quran.net پخش می‌شوند.",
   "sources.title.col": "منبع",
   "footer.data": "داده‌ها: Quran.com · AlQuran.cloud · MP3Quran.net",
+  "nav.stories": "داستان‌های قرآن",
+  "nav.surahIndex": "فهرست سوره‌ها",
+  "nav.juz": "جزءها",
+  "nav.hizb": "حزب‌ها",
+  "nav.sajdah": "آیات سجده",
+  "nav.tajweedPractice": "تمرین تجوید",
+  "nav.tajweedCheck": "آزمون تجوید",
+  "nav.guides": "راهنماها و مقاله‌ها",
+  "nav.install": "نصب برنامه",
 };

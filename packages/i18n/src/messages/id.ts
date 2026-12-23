@@ -207,4 +207,13 @@ export const id: Record<MessageKey, string> = {
   "reciters.audioNote": "Bacaan diputar langsung dari server MP3Quran.net.",
   "sources.title.col": "Sumber",
   "footer.data": "Data: Quran.com · AlQuran.cloud · MP3Quran.net",
+  "nav.stories": "Kisah Al-Quran",
+  "nav.surahIndex": "Indeks surah",
+  "nav.juz": "Juz",
+  "nav.hizb": "Hizb",
+  "nav.sajdah": "Ayat sujud",
+  "nav.tajweedPractice": "Latihan tajwid",
+  "nav.tajweedCheck": "Uji tajwid",
+  "nav.guides": "Panduan dan artikel",
+  "nav.install": "Pasang aplikasi",
 };

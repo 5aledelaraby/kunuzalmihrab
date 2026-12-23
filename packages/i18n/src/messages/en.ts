@@ -335,4 +335,13 @@ export const en: Record<MessageKey, string> = {
   "footer.data": "Data: Quran.com · AlQuran.cloud · MP3Quran.net",
   "error.notFound": "Page not found",
   "error.backHome": "Back to home",
+  "nav.stories": "Quran stories",
+  "nav.surahIndex": "Surah index",
+  "nav.juz": "Juz (parts)",
+  "nav.hizb": "Hizb",
+  "nav.sajdah": "Prostration verses",
+  "nav.tajweedPractice": "Tajweed practice",
+  "nav.tajweedCheck": "Tajweed test",
+  "nav.guides": "Guides and articles",
+  "nav.install": "Install the app",
 };

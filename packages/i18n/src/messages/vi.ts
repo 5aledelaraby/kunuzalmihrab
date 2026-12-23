@@ -207,4 +207,13 @@ export const vi: Record<MessageKey, string> = {
   "reciters.audioNote": "Các bài đọc phát trực tiếp từ máy chủ MP3Quran.net.",
   "sources.title.col": "Nguồn",
   "footer.data": "Dữ liệu: Quran.com · AlQuran.cloud · MP3Quran.net",
+  "nav.stories": "Câu chuyện trong Kinh Qur'an",
+  "nav.surahIndex": "Mục lục surah",
+  "nav.juz": "Juz",
+  "nav.hizb": "Hizb",
+  "nav.sajdah": "Câu lạy",
+  "nav.tajweedPractice": "Luyện tajweed",
+  "nav.tajweedCheck": "Kiểm tra tajweed",
+  "nav.guides": "Hướng dẫn và bài viết",
+  "nav.install": "Cài ứng dụng",
 };
