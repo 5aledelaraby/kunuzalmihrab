@@ -159,15 +159,18 @@ const ayat = tanzil.filter((a) => a.surah === result.surah && a.ayah >= result.f
 const surahAr = surahs.find((x) => x.number === result.surah).nameArabic;
 const range =
   result.from === result.to ? `الآية ${AD(result.from)}` : `الآيات ${AD(result.from)}–${AD(result.to)}`;
+const CREDIT = "الصوت: مؤسسة القرآن (Quran.com) · نص القرآن: مشروع تنزيل (tanzil.net)";
 const caption = [
   ayat.map((a) => a.text.split(/\s+/).filter(Boolean).join(" ")).join(" "),
   `سورة ${surahAr} · ${range}`,
   `القارئ: ${NAMES[result.reciter]}`,
-  "الصوت: مؤسسة القرآن (Quran.com) · نص القرآن: مشروع تنزيل (tanzil.net)",
+  CREDIT,
   `https://kunuzalmihrab.com/ar/quran/${result.surah}`,
   "كنوز المحراب · kunuzalmihrab.com",
 ].join("\n\n");
-if (!caption.includes("Quran.com") || !caption.includes("tanzil.net")) {
+// The credit line has to be in the caption exactly as written (a line of its own), not just a
+// substring that happens to contain the two names.
+if (!caption.split("\n\n").includes(CREDIT)) {
   console.error("caption lacks credit");
   process.exit(1);
 }
