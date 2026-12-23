@@ -190,10 +190,11 @@ jobs:
       - name: Open every page and file of the live site
         # Right after a deploy the edge can still hand out a page from the previous version for a
         # moment; on failure wait a minute and check everything again before failing.
-        # The crawl has its own 5-minute budget and this step has a hard 14-minute ceiling, so a
-        # crawl that hangs fails the deploy loudly instead of sitting on a socket for 16 minutes
-        # and blocking the queue (2026-12-23, twice).
-        timeout-minutes: 14
+        # The crawl has its own 10-minute budget and this step has a hard 25-minute ceiling (two
+        # attempts plus the pause), so a crawl that hangs fails the deploy loudly instead of sitting
+        # on a socket for 16 minutes and blocking the queue (2026-12-23, twice). 10 minutes, not 5:
+        # the first clean run on a GitHub runner took 285s of a 300s budget, which is no margin.
+        timeout-minutes: 25
         run: python3 tools/verify/crawl.py "$SITE" || { sleep 60; python3 tools/verify/crawl.py "$SITE"; }
 
       - name: Tell search engines about the update (IndexNow)

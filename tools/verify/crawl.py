@@ -29,7 +29,7 @@ WORKERS = int(sys.argv[2] if len(sys.argv) > 2 else os.environ.get("CRAWL_WORKER
 # finish must fail loudly inside the job's own timeout instead of hanging until someone cancels it.
 TIMEOUT = float(os.environ.get("CRAWL_TIMEOUT", "10"))
 ATTEMPTS = 2
-BUDGET = float(os.environ.get("CRAWL_BUDGET", "300"))
+BUDGET = float(os.environ.get("CRAWL_BUDGET", "600"))
 DEADLINE = time.monotonic() + BUDGET
 ERRORS = collections.Counter()
 ERRORS_LOCK = threading.Lock()
