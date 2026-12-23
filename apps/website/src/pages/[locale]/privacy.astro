@@ -8,10 +8,14 @@ export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
 // Owner decisions: 2026-12-10 (first line), 2026-12-18 (sign-in line, worded to cover every synced feature),
-// 2026-12-19 (analytics line, shown only while Cloudflare Web Analytics is on).
+// 2026-12-19 (analytics line, shown only while Cloudflare Web Analytics is on),
+// 2026-12-23 (visit-notification line: the owner asked for the page to say what the site really does).
 const analytics = ar
-  ? "نستخدم Cloudflare Web Analytics لقياس سرعة الصفحات، دون ملفات تعريف الارتباط (الكوكيز) ودون تتبّع شخصي."
-  : "We use Cloudflare Web Analytics to measure how fast pages load, without cookies and without personal tracking.";
+  ? "نستخدم Cloudflare Web Analytics لقياس سرعة الصفحات: أرقام مجمّعة، بلا ملفات تعريف ارتباط (كوكيز) وبلا تعريف بالزائر."
+  : "We use Cloudflare Web Analytics to measure how fast pages load: aggregate numbers, with no cookies and nothing that identifies a visitor.";
+const visits = ar
+  ? "مع كل زيارة تصل مالك الموقع رسالة على تيليجرام فيها: الدولة، والمدينة، ومزوّد الشبكة (شركة الإنترنت)، والمنطقة الزمنية ووقت الزيارة، وإحداثيات مقرّبة إلى نحو كيلومتر واحد. عنوان IP لا يُحفظ ولا يُرسل، ولا يُربط شيء من ذلك باسمك أو بحسابك."
+  : "Each visit sends the site owner a message on Telegram: the country, the city, the network provider (internet company), the time zone and time of the visit, and coordinates rounded to about a kilometre. No IP address is stored or sent, and none of it is linked to your name or your account.";
 const basePoints = ar
   ? [
       "لا يحتاج الموقع إلى حساب، ولا توجد فيه إعلانات.",
@@ -21,7 +25,7 @@ const basePoints = ar
       "The site needs no account and has no advertising.",
       "Signing in with Quran ID is optional: we keep only your first name and sign-in data to sync your data with your Quran.com account, and you can sign out at any time.",
     ];
-const points = WEB_ANALYTICS_ON ? [...basePoints, analytics] : basePoints;
+const points = WEB_ANALYTICS_ON ? [...basePoints, visits, analytics] : [...basePoints, visits];
 const privacyTitle = t(locale, "nav.privacy");
 const privacyDescription = locale === "ar" ? `سياسة الخصوصية في كنوز المحراب: ${points[0]}` : `Privacy at Kunuz Al Mihrab: ${points[0]}`;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
