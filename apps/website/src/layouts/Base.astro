@@ -44,6 +44,22 @@ const playerLabels = Object.fromEntries(Object.entries(messages).filter(([k]) =>
 const robots = noindex || ENVIRONMENT !== "production" ? "noindex, nofollow" : "index, follow";
 const ogImage = `${SITE_URL.replace(/\/$/, "")}/brand/og-${locale === "ar" ? "ar" : "en"}.png`;
 const pageJsonLd = webPageJsonLd({ url: canonical, name: fullTitle, description: desc, inLanguage: locale, site: `${SITE_URL.replace(/\/$/, "")}/${locale}` });
+/**
+ * One block of each @type per page, and exactly one BreadcrumbList.
+ *
+ * components/Breadcrumbs.astro already prints the breadcrumb trail as JSON-LD on every page that
+ * shows it (and every page that passes its own BreadcrumbList also renders that component), so the
+ * page-level copy was pure duplication: on 2026-12-23 every surah page shipped two identical
+ * BreadcrumbList blocks. Search engines treat that as noise, so the component is the single source
+ * here and any page-supplied BreadcrumbList is dropped before rendering.
+ */
+const structuredData = [pageJsonLd, ...jsonLd]
+  .filter((block) => (block as { "@type"?: unknown })["@type"] !== "BreadcrumbList")
+  .filter((block, i, all) => {
+    const type = (block as { "@type"?: unknown })["@type"];
+    if (typeof type !== "string") return true;
+    return all.findIndex((b) => (b as { "@type"?: unknown })["@type"] === type) === i;
+  });
 import { sectionStyle } from "../lib/section-style";
 ---
 
@@ -130,7 +146,7 @@ import { sectionStyle } from "../lib/section-style";
         </script>
       )
     }
-    {[pageJsonLd, ...jsonLd].map((d) => <script type="application/ld+json" set:html={jsonLdScript(d)} />)}
+    {structuredData.map((d) => <script type="application/ld+json" set:html={jsonLdScript(d)} />)}
   </head>
   <body>
     <a class="skip-link" href="#content">{t(locale, "nav.skip")}</a>
