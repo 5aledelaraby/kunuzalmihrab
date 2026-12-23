@@ -68,7 +68,7 @@ export const SECTION_STYLE: Record<string, { icon: SectionIcon; c: string; img: 
   "/encyclopedia": { icon: "bookshelf", c: "#7b5a2e", img: "books" },
   "/library": { icon: "libraryBooks", c: "#5b6abf", img: "card_index_dividers" },
   "/contact": { icon: "message", c: "#c2557a", img: "envelope" },
-  "/stories": { icon: "book", c: "#7a4fb0", img: "performing_arts" },
+  "/stories": { icon: "book", c: "#7a4fb0", img: "story_book" },
   "/quran/fahras": { icon: "listView", c: "#2b7d6e", img: "bookmark_tabs" },
   "/quran/juz": { icon: "pageView", c: "#14808a", img: "input_numbers" },
   "/quran/hizb": { icon: "pageView", c: "#2f6aa8", img: "card_file_box" },
