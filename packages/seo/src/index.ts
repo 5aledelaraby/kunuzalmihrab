@@ -200,3 +200,27 @@ export function robotsTxt(site: string, opts: { allowIndexing: boolean; sitemap:
     ? `User-agent: *\nAllow: /\n\nSitemap: ${trimSlash(site)}${opts.sitemap}\n`
     : `User-agent: *\nDisallow: /\n`;
 }
+
+/**
+ * robots.txt of the live site: every crawler may read every page, and only the helper addresses
+ * (which answer data, not pages) are left out.
+ *
+ * A rule is a prefix: "Disallow: /t" also shuts "/tr" and "/th", which kept every Turkish and Thai
+ * page away from search engines from 11 to 25 December 2026. `prefixes` must therefore end with
+ * "/"; an address that is one single file goes in `exact` and is written with "$" (end of address,
+ * RFC 9309).
+ */
+export function openRobotsTxt(
+  site: string,
+  opts: { intro?: string[]; bots: string[]; prefixes: string[]; exact: string[]; sitemap: string },
+): string {
+  const open = opts.prefixes.find((p) => !p.endsWith("/"));
+  if (open !== undefined) throw new Error(`robots.txt: "${open}" would also block longer addresses`);
+  const rules = [...opts.prefixes, ...opts.exact.map((p) => `${p}$`)].map((p) => `Disallow: ${p}`);
+  return [
+    ...(opts.intro?.length ? [...opts.intro.map((l) => `# ${l}`), ""] : []),
+    ...[...opts.bots, "*"].flatMap((bot) => [`User-agent: ${bot}`, "Allow: /", ...rules, ""]),
+    `Sitemap: ${trimSlash(site)}${opts.sitemap}`,
+    "",
+  ].join("\n");
+}
