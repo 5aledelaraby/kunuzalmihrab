@@ -1,0 +1,457 @@
+{
+ "home: early tap (more sheet)": [
+  {
+   "worst": [
+    "click",
+    96,
+    4,
+    28
+   ],
+   "lt": 2,
+   "ltMs": 132,
+   "ltMax": 81
+  },
+  {
+   "worst": [
+    "pointerdown",
+    96,
+    2,
+    17
+   ],
+   "lt": 3,
+   "ltMs": 186,
+   "ltMax": 80
+  },
+  {
+   "worst": [
+    "pointerdown",
+    112,
+    2,
+    35
+   ],
+   "lt": 2,
+   "ltMs": 145,
+   "ltMax": 91
+  }
+ ],
+ "home: more sheet": [
+  {
+   "worst": [
+    "click",
+    72,
+    3,
+    16
+   ],
+   "lt": 2,
+   "ltMs": 137,
+   "ltMax": 84
+  },
+  {
+   "worst": [
+    "click",
+    64,
+    2,
+    18
+   ],
+   "lt": 3,
+   "ltMs": 216,
+   "ltMax": 93
+  },
+  {
+   "worst": [
+    "click",
+    64,
+    2,
+    15
+   ],
+   "lt": 1,
+   "ltMs": 83,
+   "ltMax": 83
+  }
+ ],
+ "home: settings": [
+  {
+   "worst": [
+    "click",
+    32,
+    2,
+    22
+   ],
+   "lt": 3,
+   "ltMs": 186,
+   "ltMax": 80
+  },
+  {
+   "worst": [
+    "click",
+    32,
+    2,
+    24
+   ],
+   "lt": 3,
+   "ltMs": 191,
+   "ltMax": 84
+  },
+  {
+   "worst": [
+    "click",
+    32,
+    3,
+    23
+   ],
+   "lt": 3,
+   "ltMs": 187,
+   "ltMax": 81
+  }
+ ],
+ "home: play": [
+  {
+   "worst": [
+    "click",
+    48,
+    5,
+    26
+   ],
+   "lt": 3,
+   "ltMs": 220,
+   "ltMax": 86
+  },
+  {
+   "worst": [
+    "click",
+    40,
+    5,
+    23
+   ],
+   "lt": 2,
+   "ltMs": 134,
+   "ltMax": 83
+  },
+  {
+   "worst": [
+    "click",
+    40,
+    4,
+    20
+   ],
+   "lt": 2,
+   "ltMs": 132,
+   "ltMax": 82
+  }
+ ],
+ "home: theme": [
+  {
+   "worst": [
+    "click",
+    136,
+    65,
+    26
+   ],
+   "lt": 3,
+   "ltMs": 205,
+   "ltMax": 82
+  },
+  {
+   "worst": [
+    "click",
+    128,
+    59,
+    25
+   ],
+   "lt": 3,
+   "ltMs": 206,
+   "ltMax": 81
+  },
+  {
+   "worst": [
+    "click",
+    120,
+    56,
+    25
+   ],
+   "lt": 3,
+   "ltMs": 200,
+   "ltMax": 81
+  }
+ ],
+ "home: open surah list": [
+  {
+   "worst": [
+    "click",
+    32,
+    9,
+    23
+   ],
+   "lt": 4,
+   "ltMs": 329,
+   "ltMax": 114
+  },
+  {
+   "worst": [
+    "click",
+    32,
+    12,
+    21
+   ],
+   "lt": 4,
+   "ltMs": 317,
+   "ltMax": 107
+  },
+  {
+   "worst": [
+    "click",
+    32,
+    10,
+    18
+   ],
+   "lt": 3,
+   "ltMs": 296,
+   "ltMax": 127
+  }
+ ],
+ "surah 2: ayah menu": [
+  {
+   "worst": [
+    "click",
+    128,
+    7,
+    91
+   ],
+   "lt": 5,
+   "ltMs": 344,
+   "ltMax": 81
+  },
+  {
+   "worst": [
+    "click",
+    120,
+    6,
+    90
+   ],
+   "lt": 6,
+   "ltMs": 401,
+   "ltMax": 84
+  },
+  {
+   "worst": [
+    "click",
+    104,
+    8,
+    66
+   ],
+   "lt": 4,
+   "ltMs": 312,
+   "ltMax": 83
+  }
+ ],
+ "surah 2: play ayah": [
+  {
+   "worst": [
+    "click",
+    176,
+    38,
+    103
+   ],
+   "lt": 6,
+   "ltMs": 424,
+   "ltMax": 86
+  },
+  {
+   "worst": [
+    "click",
+    152,
+    35,
+    87
+   ],
+   "lt": 6,
+   "ltMs": 426,
+   "ltMax": 83
+  },
+  {
+   "worst": [
+    "click",
+    160,
+    36,
+    89
+   ],
+   "lt": 5,
+   "ltMs": 370,
+   "ltMax": 82
+  }
+ ],
+ "surah 2: bookmark": [
+  {
+   "worst": [
+    "click",
+    128,
+    12,
+    85
+   ],
+   "lt": 5,
+   "ltMs": 353,
+   "ltMax": 90
+  },
+  {
+   "worst": [
+    "click",
+    104,
+    12,
+    62
+   ],
+   "lt": 4,
+   "ltMs": 299,
+   "ltMax": 86
+  },
+  {
+   "worst": [
+    "click",
+    136,
+    13,
+    91
+   ],
+   "lt": 4,
+   "ltMs": 293,
+   "ltMax": 84
+  }
+ ],
+ "surah 2: settings": [
+  {
+   "worst": [
+    "click",
+    56,
+    6,
+    27
+   ],
+   "lt": 5,
+   "ltMs": 362,
+   "ltMax": 92
+  },
+  {
+   "worst": [
+    "click",
+    56,
+    6,
+    26
+   ],
+   "lt": 4,
+   "ltMs": 290,
+   "ltMax": 84
+  },
+  {
+   "worst": [
+    "click",
+    56,
+    6,
+    25
+   ],
+   "lt": 4,
+   "ltMs": 298,
+   "ltMax": 82
+  }
+ ],
+ "surah 2: theme": [
+  {
+   "worst": [
+    "click",
+    152,
+    70,
+    25
+   ],
+   "lt": 6,
+   "ltMs": 509,
+   "ltMax": 106
+  },
+  {
+   "worst": [
+    "click",
+    144,
+    65,
+    21
+   ],
+   "lt": 6,
+   "ltMs": 458,
+   "ltMax": 90
+  },
+  {
+   "worst": [
+    "click",
+    136,
+    63,
+    25
+   ],
+   "lt": 6,
+   "ltMs": 462,
+   "ltMax": 90
+  }
+ ],
+ "surah 36: settings": [
+  {
+   "worst": [
+    "click",
+    40,
+    6,
+    23
+   ],
+   "lt": 2,
+   "ltMs": 151,
+   "ltMax": 82
+  },
+  {
+   "worst": [
+    "click",
+    40,
+    6,
+    24
+   ],
+   "lt": 2,
+   "ltMs": 191,
+   "ltMax": 115
+  },
+  {
+   "worst": [
+    "click",
+    32,
+    6,
+    18
+   ],
+   "lt": 2,
+   "ltMs": 153,
+   "ltMax": 83
+  }
+ ],
+ "reciters: type": [
+  {
+   "worst": [
+    "pointerdown",
+    32,
+    2,
+    3
+   ],
+   "lt": 2,
+   "ltMs": 152,
+   "ltMax": 82
+  },
+  {
+   "worst": [
+    "pointerdown",
+    32,
+    2,
+    4
+   ],
+   "lt": 2,
+   "ltMs": 161,
+   "ltMax": 89
+  },
+  {
+   "worst": [
+    "pointerdown",
+    24,
+    1,
+    4
+   ],
+   "lt": 2,
+   "ltMs": 160,
+   "ltMax": 87
+  }
+ ]
+}
