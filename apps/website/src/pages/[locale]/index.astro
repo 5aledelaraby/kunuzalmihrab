@@ -237,7 +237,13 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
 </Base>
 
 <script>
+  import { ayahPath } from "../../lib/ayah-link";
+  import { flash } from "../../lib/flash";
+  import { withoutElements } from "../../lib/html-text";
+  import { qget, type QVerse } from "../../lib/qcom";
+  import { LOCALE_TRANSLATION } from "../../lib/qf-translations";
   import { KEYS, read } from "../../lib/storage";
+  import { ui, uiNumber } from "../../lib/ui-text";
 
   interface HomeData {
     names: string[];
@@ -283,7 +289,20 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
     if (hero && resume && name) hero.textContent = `${resume.textContent} · ${name}`;
   }
 
-  async function daily(ar: boolean) {
+  /** The meaning of an ayah in the page's language, as on the surah pages; null when it is not there in time. */
+  async function meaning(key: string, lang: string): Promise<string | null> {
+    const id = LOCALE_TRANSLATION[lang];
+    if (!id) return null;
+    const late = new Promise<null>((done) => window.setTimeout(() => done(null), 3000));
+    const own = qget<{ verse: QVerse }>(`/verses/by_key/${key}?translations=${id}`)
+      .then((b) => b.verse.translations?.[0]?.text ?? "")
+      .then((html) => new DOMParser().parseFromString(withoutElements(html, "sup"), "text/html").body.textContent.trim() || null)
+      .catch(() => null);
+    return Promise.race([own, late]);
+  }
+
+  async function daily(d: HomeData, lang: string) {
+    const ar = lang === "ar";
     const box = document.querySelector<HTMLElement>("[data-daily]");
     if (!box) return;
     const now = new Date();
@@ -299,25 +318,27 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
         tafsir: string | null;
         translation: string | null;
       };
-      const n = (x: number) => x.toLocaleString(ar ? "ar-EG" : "en");
       box.querySelector<HTMLElement>("[data-daily-text]")!.textContent = v.text;
       const ref = box.querySelector<HTMLAnchorElement>("[data-daily-ref]")!;
-      ref.textContent = ar ? `سورة ${v.surahAr} · ${n(v.ayah)}` : `${v.surahEn} ${v.key}`;
-      ref.href = ar ? `/ar/quran/${v.surah}/${v.ayah}` : `/en/quran/${v.surah}#v${v.surah}-${v.ayah}`;
-      const note = ar ? v.tafsir : v.translation;
+      const name = d.names[v.surah - 1] ?? v.surahEn;
+      ref.textContent = ar ? `سورة ${v.surahAr} · ${uiNumber(v.ayah)}` : `${name} ${uiNumber(v.surah)}:${uiNumber(v.ayah)}`;
+      ref.href = ayahPath(v.surah, v.ayah);
+      const own = ar || lang === "en" ? null : await meaning(v.key, lang);
+      const note = ar ? v.tafsir : (own ?? v.translation);
       const tf = box.querySelector<HTMLElement>("[data-daily-tafsir]")!;
       tf.textContent = note ?? "";
-      tf.dir = ar ? "rtl" : "ltr";
+      tf.dir = "auto";
+      tf.lang = ar || own ? lang : "en";
       const play = box.querySelector<HTMLElement>("[data-daily-play]");
       if (play) play.dataset.playAyah = v.key;
       const share = box.querySelector<HTMLButtonElement>("[data-daily-share]")!;
       share.onclick = async () => {
-        const text = `${v.text}\n— ${ar ? `سورة ${v.surahAr} (${v.ayah})` : `${v.surahEn} ${v.key}`}\n${location.origin}${ref.pathname}`;
+        const text = `${v.text}\n— ${ar ? `سورة ${v.surahAr} (${v.ayah})` : `${name} ${v.key}`}\n${location.origin}${ayahPath(v.surah, v.ayah)}`;
         try {
           if (navigator.share) await navigator.share({ text });
           else {
             await navigator.clipboard.writeText(text);
-            share.textContent = ar ? "تم النسخ ✓" : "Copied ✓";
+            flash(share, `✓ ${ui("common.copied")}`);
           }
         } catch {
           // the visitor closed the share sheet
@@ -332,7 +353,7 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
   function init() {
     const d = data();
     if (!d) return;
-    void daily(document.documentElement.lang === "ar");
+    void daily(d, document.documentElement.lang || "ar");
     const ar = document.documentElement.lang === "ar";
     continueReading(d, ar);
     resumeListening(d);

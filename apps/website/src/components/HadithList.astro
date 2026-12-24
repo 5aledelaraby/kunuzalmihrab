@@ -46,6 +46,8 @@ const num = (s: string) => (ar ? s.split(".").map((p) => formatNumber("ar", Numb
 </div>
 
 <script>
+  import { flash } from "../lib/flash";
+
   /** Letters only: marks, tatweel and alef/yaa forms set aside, so a plain search finds a vocalized text. */
   const plain = (s: string) =>
     s
@@ -86,9 +88,7 @@ const num = (s: string) => (ar ? s.split(".").map((p) => formatNumber("ar", Numb
       const url = `${location.origin}${location.pathname}#${li.id}`;
       try {
         await navigator.clipboard.writeText(url);
-        const was = b.textContent;
-        b.textContent = root.dataset.done ?? "✓";
-        window.setTimeout(() => (b.textContent = was), 1600);
+        flash(b, root.dataset.done ?? "✓");
       } catch {
         // the number link still works
       }

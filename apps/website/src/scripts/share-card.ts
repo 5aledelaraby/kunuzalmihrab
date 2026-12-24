@@ -5,6 +5,7 @@
  * and «copy the text». The ayah is drawn in the Madani Mushaf's own glyphs when the page has them.
  */
 import { ayahPath } from "../lib/ayah-link";
+import { flash } from "../lib/flash";
 import { keepTabInside } from "../lib/focus";
 import { ui, uiNumber } from "../lib/ui-text";
 
@@ -300,10 +301,12 @@ export async function openShare(input: CardInput) {
       return;
     }
     if (el.closest(".sc-text")) {
-      await navigator.clipboard?.writeText(`${input.plain}\n[${input.ref}]\n${url}`).catch(() => undefined);
-      const old = el.textContent;
-      el.textContent = `✓ ${ui("common.copied")}`;
-      setTimeout(() => (el.textContent = old), 1600);
+      try {
+        await navigator.clipboard.writeText(`${input.plain}\n[${input.ref}]\n${url}`);
+        flash(el, `✓ ${ui("common.copied")}`);
+      } catch (err) {
+        console.warn("[kunuz-al-mihrab] clipboard unavailable", err);
+      }
     }
   });
   // Escape closes the sheet, Tab stays inside it, and the focus goes back to where it was.

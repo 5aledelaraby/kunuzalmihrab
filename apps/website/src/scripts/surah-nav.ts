@@ -3,6 +3,7 @@
  * Ayah links go to the ayah on the surah page; page links to the mushaf page.
  */
 import { normalizeArabic } from "@mihrab/search";
+import { fullLocale } from "../lib/ayah-link";
 
 const fmt = (n: number, ar: boolean) => (ar ? n.toLocaleString("ar-EG") : String(n));
 
@@ -30,7 +31,7 @@ function fill(nav: HTMLElement, tab: string) {
       const li = document.createElement("li");
       li.dataset.q = String(p);
       const link = document.createElement("a");
-      link.href = `/${locale}/quran/page/${p}`;
+      link.href = `/${fullLocale(locale)}/quran/page/${p}`;
       link.textContent = fmt(p, ar);
       li.append(link);
       frag.append(li);

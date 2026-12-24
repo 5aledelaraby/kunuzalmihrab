@@ -141,6 +141,30 @@ test.describe("Quran ID", () => {
       .toBe(true);
   });
 
+  test("a bookmark removed while it is being sent is removed on Quran.com too", async ({ page }) => {
+    const sent = await fakeAccount(page);
+    let onItsWay = false;
+    let letGo = () => {};
+    const held = new Promise<void>((done) => (letGo = done));
+    await page.route("**/qf-user/v1/sync**", async (r) => {
+      if (r.request().method() === "POST" && !onItsWay) {
+        onItsWay = true;
+        await held;
+      }
+      return r.fallback();
+    });
+    await page.goto("/ar/quran/112");
+    await page.locator('[data-bookmark="112:2"]').click();
+    await expect.poll(() => onItsWay, { timeout: 15_000 }).toBe(true);
+    await page.locator('[data-bookmark="112:2"]').click();
+    letGo();
+    await expect
+      .poll(() => sent.some((s) => s.method === "POST" && JSON.stringify(s.body).includes('"DELETE"')), {
+        timeout: 15_000,
+      })
+      .toBe(true);
+  });
+
   test("signed in: the settings greet by name with the streak, and a khatma becomes a goal", async ({
     page,
   }) => {

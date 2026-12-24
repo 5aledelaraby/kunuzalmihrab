@@ -74,11 +74,11 @@ export async function removeSurah(recitationId: number, surah: number): Promise<
 export async function verifyDownloads(): Promise<void> {
   if (!offlineSupported()) return;
   const cache = await caches.open(CACHE);
-  const items = list();
-  const kept: string[] = [];
-  for (const item of items) {
+  const gone = new Set<string>();
+  for (const item of list()) {
     const [r, s] = item.split(":").map(Number);
-    if (r && s && (await cache.match(offlineAudioUrl(r, s)))) kept.push(item);
+    if (!r || !s || !(await cache.match(offlineAudioUrl(r, s)))) gone.add(item);
   }
-  if (kept.length !== items.length) save(kept);
+  // The list is read again: a download may have ended while the files were being looked up.
+  if (gone.size) save(list().filter((item) => !gone.has(item)));
 }
