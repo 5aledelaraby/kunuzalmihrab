@@ -37,3 +37,24 @@ test("the video maker opens on the ayah in the address, and on a real one when t
   await expect(page.locator("select[data-surah]")).toHaveValue("1");
   await expect(page.locator("[data-from]")).toHaveValue("1");
 });
+
+test("closing a panel, by its button or by Back, leaves the page as it was", async ({ page }) => {
+  await page.goto("/ar/contact");
+  const words = page.locator("textarea");
+  await words.fill("كلام لم يُرسل بعد");
+  const sheet = page.locator("[data-site-settings] [role=dialog]");
+  for (const close of [
+    () => page.keyboard.press("Escape"),
+    () => page.goBack({ waitUntil: "commit" }),
+    () => sheet.locator(".sheet-close").click(),
+  ]) {
+    await page.locator("header [data-open-site-settings]").click();
+    await expect(sheet).toBeVisible();
+    await close();
+    await expect(sheet).toBeHidden();
+    // Long enough for a page to be fetched and put in, if one were asked for.
+    await page.waitForTimeout(700);
+    await expect(words).toHaveValue("كلام لم يُرسل بعد");
+    await expect(page).toHaveURL(/\/ar\/contact$/);
+  }
+});

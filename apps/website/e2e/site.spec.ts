@@ -317,7 +317,7 @@ test.describe("follow along and offline audio", () => {
       r.fulfill({ json: { verses: [1, 2, 3, 4].map((v) => ({ verse_key: `112:${v}`, words: [word(v)] })) } }),
     );
     await page.goto("/ar/quran/112");
-    await page.locator("[data-view-switch] [data-view=mushaf]").first().click();
+    await page.locator("[data-view-switch] [data-view=mushaf]:visible").first().click();
     await expect(page.locator("#v112-3")).toBeHidden();
     await page.locator(".mw[data-key='112:3']").click();
     await page.locator("[data-bar-tafsir]").click();

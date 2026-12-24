@@ -181,8 +181,9 @@ async function openNotes(key: string) {
   const shown = ayah.querySelector<HTMLElement>(`.extra-box[data-kind="notes"]`);
   const btn = ayah.querySelector<HTMLButtonElement>("[data-notes]");
   if (shown) {
-    shown.remove();
-    btn?.setAttribute("aria-expanded", "false");
+    // Put away, not thrown away: words typed and not saved yet are still there at the next tap.
+    shown.hidden = !shown.hidden;
+    btn?.setAttribute("aria-expanded", String(!shown.hidden));
     return;
   }
   const box = el("div", "extra-box tafsir notes-box", "…");
