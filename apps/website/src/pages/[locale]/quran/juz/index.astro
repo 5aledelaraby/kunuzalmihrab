@@ -15,8 +15,9 @@ const link = (ref: { surah: number; ayah: number }) => `/${locale}/quran/${ref.s
 const quarter = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
 const title = t(locale, "quran.juzs");
 const description = locale === "ar"
-  ? "فهرس أجزاء القرآن الثلاثين وأحزابه الستين وأرباعه، مع موضع بداية كل منها."
-  : "Index of the 30 juz, 60 hizb and their quarters, with where each begins.";
+  ? "أجزاء القرآن الكريم الثلاثون وأحزابه الستون وأرباع كل حزب: من أي سورة وآية يبدأ كل منها، مع رابط لقراءة الجزء أو الحزب كاملًا مكتوبًا مع التفسير والاستماع."
+  : "Where each juz, hizb and quarter of the Quran begins: the surah and ayah of all 30 juz and 60 hizb, with a link to read each one in full with recitation.";
+const seoTitle = locale === "ar" ? "أجزاء القرآن الكريم الثلاثون وأحزابه الستون" : "The 30 juz and 60 hizb of the Quran";
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
   "@context": "https://schema.org",
@@ -38,10 +39,11 @@ const jsonLd = [{
 }];
 ---
 
-<Base locale={locale} title={title} path="/quran/juz" description={description} jsonLd={jsonLd}>
+<Base locale={locale} title={seoTitle} path="/quran/juz" description={description} jsonLd={jsonLd}>
   <div class="container">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: t(locale, "quran.juzs"), href: `/${locale}/quran/juz` }]} />
     <h1>{t(locale, "quran.juzs")}</h1>
+    <p class="muted">{description}</p>
     <ol class="grid juz-list">
       {
         juzIndex.map((j) => (

@@ -6,6 +6,7 @@ import Base from "../../../layouts/Base.astro";
 import { reciters, riwayahById, riwayat } from "../../../lib/data";
 import { PUBLIC_SITE, SITE_URL, assertLocale, localePaths, policy } from "../../../lib/site";
 import { reciterDirectoryDescription } from "../../../lib/reciter-seo";
+import { pageSeo } from "../../../lib/page-seo";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -38,7 +39,7 @@ const jsonLd = policy.reciters ? [{
 }] : [];
 ---
 
-<Base locale={locale} title={title} path="/reciters" description={description} jsonLd={[...jsonLd, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: title, item: `${SITE_URL}/${locale}/reciters` }] }]}>
+<Base locale={locale} {...pageSeo(locale, "reciters")} path="/reciters" jsonLd={[...jsonLd, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: title, item: `${SITE_URL}/${locale}/reciters` }] }]}>
   <div class="container">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "reciters.title"), href: `/${locale}/reciters` }]} />
     <h1>{t(locale, "reciters.title")}</h1>

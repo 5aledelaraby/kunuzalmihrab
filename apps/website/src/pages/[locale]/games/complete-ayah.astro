@@ -8,6 +8,7 @@ import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Base from "../../../layouts/Base.astro";
 import { surahs } from "../../../lib/data";
 import { assertLocale, localePaths, policy, SITE_URL } from "../../../lib/site";
+import { pageSeo } from "../../../lib/page-seo";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -65,7 +66,7 @@ const jsonLd = [
 ];
 ---
 
-<Base locale={locale} title={T.title} description={T.intro} path="/games/complete-ayah" jsonLd={jsonLd}>
+<Base locale={locale} {...pageSeo(locale, "gameWord")} path="/games/complete-ayah" jsonLd={jsonLd}>
   <div class="reading game" data-game data-labels={JSON.stringify(T)} data-names={JSON.stringify(surahs.map((s) => (ar ? s.nameArabic : s.nameSimple)))}>
     <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/games/complete-ayah` }]} />
     <h1>{T.title}</h1>

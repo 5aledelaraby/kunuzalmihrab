@@ -45,7 +45,13 @@ const cut = (x: string, n: number) => (x.length > n ? `${x.slice(0, n).replace(/
  * /ar/quran/73/16 took 87 for "٧٣ × ١٦ =" (8-21 December 2026). "الآية ٥١ من سورة المؤمنون" says
  * what the page is and gives the arithmetic match nothing to hold on to.
  */
-const title = `الآية ${num(a.ayah)} من سورة ${s.nameArabic} — تفسير واستماع`;
+const where = `تفسير الآية ${num(a.ayah)} من سورة ${s.nameArabic}`;
+/**
+ * People search an ayah by its own words, so a short one opens the title, whole. A longer one is
+ * never cut to fit: an ayah stopped halfway can say something else. Its page is named by its number.
+ * The text is the Mushaf's, untouched (the plain spelling only measures its width).
+ */
+const title = a.textSimple.length <= 45 ? `﴿${a.textUthmani}﴾ ${where}` : `${where} مع الاستماع`;
 // The description is the ayah itself, as the owner asked: the first words of the verse, whole and
 // never cut mid-word. The explanation only fills what is left of the snippet.
 const description =

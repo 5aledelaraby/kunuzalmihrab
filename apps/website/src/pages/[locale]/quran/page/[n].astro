@@ -18,14 +18,21 @@ export function getStaticPaths() {
 const locale = assertLocale(Astro.params.locale);
 const n = Number(Astro.params.n);
 const verses = all.filter((a) => a.page === n);
-const first = verses[0];
+const first = verses[0]!;
+const last = verses[verses.length - 1]!;
+const nameOf = (s: number) => surahName(surahOf(s), locale);
 const num = (v: number) => formatNumber(locale, v);
 const title = `${t(locale, "quran.page")} ${num(n)}`;
-const surahNames = [...new Set(verses.map((v) => v.surah))].map((s) => surahName(surahOf(s), locale));
+const surahNames = [...new Set(verses.map((v) => v.surah))].map(nameOf);
 const description =
   locale === "ar"
-    ? `اقرأ الصفحة ${num(n)} من المصحف الشريف برسم مصحف المدينة: ${surahNames.join("، ")} — الجزء ${num(first?.juz ?? 1)}، مع الاستماع للتلاوة وتتبّع الآيات.`
-    : `Read page ${n} of the Mushaf in the Madinah script: ${surahNames.join(", ")} — juz ${first?.juz ?? 1}, with recitation and ayah-by-ayah follow-along.`;
+    ? `الصفحة ${num(n)} من مصحف المدينة مكتوبة: من سورة ${nameOf(first.surah)} الآية ${num(first.ayah)} إلى سورة ${nameOf(last.surah)} الآية ${num(last.ayah)}، في الجزء ${num(first.juz)} والحزب ${num(first.hizb)}، مع التفسير والاستماع.`
+    : `Page ${n} of the Madinah Mushaf: Surah ${nameOf(first.surah)} ${first.ayah} to Surah ${nameOf(last.surah)} ${last.ayah}, in juz ${first.juz}, hizb ${first.hizb}, with translation and recitation.`;
+/** Search results: «صفحة ٣٧٨ من المصحف» and the surahs on it. */
+const seoTitle =
+  locale === "ar"
+    ? `الصفحة ${num(n)} من المصحف: ${surahNames.length === 1 ? "سورة" : "سور"} ${surahNames.slice(0, 3).join("، ")}`
+    : `Quran page ${n}: Surah ${surahNames.slice(0, 3).join(", ")}`;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
   "@context": "https://schema.org",
@@ -39,13 +46,14 @@ const jsonLd = [{
 }];
 ---
 
-<Base locale={locale} quranText title={title} description={description} path={`/quran/page/${n}`} noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
-  {policy.quranText && <ReaderBar locale={locale} surah={first?.surah ?? 1} page={n} juz={first?.juz ?? 1} hizb={first?.hizb ?? 1} />}
+<Base locale={locale} quranText title={seoTitle} description={description} path={`/quran/page/${n}`} noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
+  {policy.quranText && <ReaderBar locale={locale} surah={first.surah} page={n} juz={first.juz} hizb={first.hizb} />}
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: title, href: `/${locale}/quran/page/${n}` }]} />
     <header class="surah-head">
       <h1>{title}</h1>
-      <p class="muted">{t(locale, "quran.juz")} {num(first?.juz ?? 1)} · {surahNames.join(" · ")}</p>
+      <p class="muted">{t(locale, "quran.juz")} {num(first.juz)} · {surahNames.join(" · ")}</p>
+      <p class="muted">{description}</p>
       <form class="jump" data-page-jump>
         <label for="page-input">{t(locale, "quran.goToPage")}</label>
         <input id="page-input" class="input" type="number" min="1" max="604" inputmode="numeric" value={n} />
