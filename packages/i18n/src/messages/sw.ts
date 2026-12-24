@@ -498,6 +498,7 @@ export const sw: Translated = {
   "explore.all": "Sehemu zote",
   "explore.lastTwo": "Aya mbili za mwisho za Al-Baqarah",
   "offline.browsing": "Huna mtandao: nakala iliyohifadhiwa kwenye kifaa hiki inaonyeshwa.",
+  "offline.ready": "Qurani Tukufu na kurasa kuu sasa zinapatikana bila intaneti.",
   "installPage.art": "Ikoni kwenye skrini yako, inayofunguka skrini nzima.",
   "hadith.intro": "Hadithi za Mtume pamoja na maelezo, daraja na vyanzo, zimepangwa kwa mada.",
   "hadith.more": "Zaidi",

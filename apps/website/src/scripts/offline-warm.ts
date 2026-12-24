@@ -23,7 +23,6 @@ interface Manifest {
   pages: Record<string, string[]>;
 }
 
-const ar = () => document.documentElement.lang === "ar";
 let running = false;
 
 const stored = (key: string): string | null => {
@@ -97,13 +96,15 @@ async function warm() {
     .connection;
   if (conn?.saveData || /2g/.test(conn?.effectiveType ?? "")) return;
   running = true;
+  // The visitor's language: the Quran and the main pages are saved in it.
+  const lang = document.documentElement.lang || "ar";
   try {
     const m = (await fetch("/offline-manifest.json", { cache: "no-store" }).then((r) =>
       r.json(),
     )) as Manifest;
     const done = stored(DONE_KEY);
-    if (done === m.version) return;
-    const lang = ar() ? "ar" : "en";
+    const version = `${m.version}:${lang}`;
+    if (done === version) return;
     const jobs: [string, string][] = [
       ...m.assets.map((a): [string, string] => [STATIC, a]),
       ...(m.pages[lang] ?? []).map((p): [string, string] => [PAGES, p]),
@@ -118,15 +119,8 @@ async function warm() {
     }
     if (failed === 0) {
       const first = done === null;
-      store(DONE_KEY, m.version);
-      if (first)
-        afterFirstTouch(() =>
-          toast(
-            ar()
-              ? "القرآن الكريم وصفحات الموقع الرئيسية متاحة الآن دون إنترنت."
-              : "The Holy Quran and the main pages are now available offline.",
-          ),
-        );
+      store(DONE_KEY, version);
+      if (first) afterFirstTouch(() => toast(ui("offline.ready")));
     }
   } catch (err) {
     console.warn("[kunuz-al-mihrab] offline saving paused", err);
@@ -136,9 +130,6 @@ async function warm() {
 }
 
 function start() {
-  // The pages saved for offline use are the Arabic and English ones.
-  const lang = document.documentElement.lang;
-  if (lang !== "ar" && lang !== "en") return;
   if (!installed() && !returning) return;
   void idle(8000).then(warm);
 }

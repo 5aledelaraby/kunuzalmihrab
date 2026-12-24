@@ -557,6 +557,7 @@ export const en: Record<MessageKey, string> = {
   "explore.all": "All sections",
   "explore.lastTwo": "Last two ayahs of Al-Baqarah",
   "offline.browsing": "You're offline — showing the copy saved on this device.",
+  "offline.ready": "The Holy Quran and the main pages are now available offline.",
   "installPage.art": "An icon on your screen, opening full screen.",
   "hadith.intro": "Prophetic hadith with explanation, grading and sources, arranged by topic.",
   "hadith.more": "More",

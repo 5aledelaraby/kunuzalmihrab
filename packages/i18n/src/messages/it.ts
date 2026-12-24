@@ -499,6 +499,7 @@ export const it: Translated = {
   "explore.all": "Tutte le sezioni",
   "explore.lastTwo": "Gli ultimi due versetti di Al-Baqarah",
   "offline.browsing": "Sei offline: viene mostrata la copia salvata su questo dispositivo.",
+  "offline.ready": "Il Sacro Corano e le pagine principali sono ora disponibili offline.",
   "installPage.art": "Un'icona sullo schermo, che si apre a schermo intero.",
   "hadith.intro": "Hadith del Profeta con spiegazione, grado e fonti, ordinati per tema.",
   "hadith.more": "Altro",

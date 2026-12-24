@@ -496,6 +496,7 @@ export const nl: Translated = {
   "explore.all": "Alle onderdelen",
   "explore.lastTwo": "De laatste twee verzen van Al-Baqarah",
   "offline.browsing": "Je bent offline: je ziet de kopie die op dit apparaat is opgeslagen.",
+  "offline.ready": "De Heilige Koran en de hoofdpagina's zijn nu offline beschikbaar.",
   "installPage.art": "Een pictogram op je scherm, dat op volledig scherm opent.",
   "hadith.intro": "Hadith van de Profeet met uitleg, graad en bronnen, geordend per onderwerp.",
   "hadith.more": "Meer",

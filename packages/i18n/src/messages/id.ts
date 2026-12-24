@@ -495,6 +495,7 @@ export const id: Translated = {
   "explore.all": "Semua bagian",
   "explore.lastTwo": "Dua ayat terakhir Al-Baqarah",
   "offline.browsing": "Anda sedang offline: yang tampil adalah salinan yang tersimpan di perangkat ini.",
+  "offline.ready": "Al-Qur'an dan halaman utama kini tersedia tanpa internet.",
   "installPage.art": "Ikon di layar Anda, terbuka dalam layar penuh.",
   "hadith.intro": "Hadis Nabi dengan penjelasan, derajat, dan sumbernya, disusun menurut topik.",
   "hadith.more": "Lainnya",

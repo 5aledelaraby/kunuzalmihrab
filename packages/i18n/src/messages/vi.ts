@@ -493,6 +493,7 @@ export const vi: Translated = {
   "explore.all": "Tất cả các mục",
   "explore.lastTwo": "Hai câu cuối của chương Al-Baqarah",
   "offline.browsing": "Bạn đang ngoại tuyến: đang hiện bản đã lưu trên thiết bị này.",
+  "offline.ready": "Kinh Qur'an và các trang chính nay đã dùng được khi không có mạng.",
   "installPage.art": "Biểu tượng trên màn hình, mở ra toàn màn hình.",
   "hadith.intro": "Hadith của Nhà Tiên tri kèm giải thích, cấp độ và nguồn, xếp theo chủ đề.",
   "hadith.more": "Thêm",

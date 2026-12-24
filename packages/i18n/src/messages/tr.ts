@@ -495,6 +495,7 @@ export const tr: Translated = {
   "explore.all": "Tüm bölümler",
   "explore.lastTwo": "Bakara suresinin son iki ayeti",
   "offline.browsing": "Çevrimdışısınız: bu cihazda kayıtlı kopya gösteriliyor.",
+  "offline.ready": "Kur'an-ı Kerim ve ana sayfalar artık çevrimdışı kullanılabilir.",
   "installPage.art": "Ekranınızda bir simge, tam ekran açılır.",
   "hadith.intro": "Açıklaması, derecesi ve kaynaklarıyla, konulara göre düzenlenmiş hadisler.",
   "hadith.more": "Daha fazla",
