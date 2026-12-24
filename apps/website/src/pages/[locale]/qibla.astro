@@ -25,6 +25,10 @@ const T = {
     "Turn until the Kaaba stands under the arrow: that is the qibla.",
   ),
   start: L("شغّل البوصلة", "Turn on the compass"),
+  needTap: L(
+    "متصفحك (سفاري على الآيفون) مش بيسمح بتشغيل البوصلة غير بعد دوسة منك — ده قيد في المتصفح نفسه، مش في الموقع.",
+    "Your browser (Safari on iPhone) will not start the compass without a tap from you. That is the browser's rule, not the site's.",
+  ),
   restart: L("أعد المحاولة", "Try again"),
   turn: L("لف", "Turn"),
   right: L("يمين", "right"),
@@ -148,8 +152,9 @@ const cards = [
     <p class="qb-dist"><span>{T.distance}</span> <strong data-distance>–</strong></p>
     <p class="qb-state muted small" data-state-text></p>
 
+    <p class="qb-why muted small" data-why hidden></p>
     <div class="qb-actions">
-      <button type="button" class="btn btn-primary" data-start>{T.start}</button>
+      <button type="button" class="btn btn-primary qb-start" data-start hidden>{T.start}</button>
       <a class="btn" href={`/${locale}/prayer`}>{T.prayers}</a>
     </div>
   </div>
@@ -157,6 +162,7 @@ const cards = [
 
 <script>
   import { Coordinates, Qibla } from "adhan";
+  import { autoStartAllowed } from "../../lib/compass";
   import { KEYS, read, write } from "../../lib/storage";
 
   const KAABA = { lat: 21.4225, lon: 39.8262 };
@@ -187,6 +193,7 @@ const cards = [
     const distEl = $("[data-distance]");
     const stateEl = $("[data-state-text]");
     const startBtn = $<HTMLButtonElement>("[data-start]");
+    const whyEl = $("[data-why]");
 
     let bearing: number | null = null;
     let target: number | null = null; // newest absolute heading
@@ -288,9 +295,9 @@ const cards = [
       ease();
     }
 
-    async function startCompass() {
+    async function startCompass(alreadyAllowed = false) {
       const D = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> };
-      if (typeof D.requestPermission === "function") {
+      if (!alreadyAllowed && typeof D.requestPermission === "function") {
         let state = "denied";
         try {
           state = await D.requestPermission();
@@ -319,7 +326,22 @@ const cards = [
         startBtn.textContent = T.restart!;
       }, 3000);
     }
-    startBtn.onclick = () => void startCompass();
+    startBtn.onclick = () => {
+      whyEl.hidden = true;
+      void startCompass();
+    };
+
+    // Where the browser allows it, the dial starts by itself and the button never appears. Where a
+    // tap is required it cannot be avoided, so the button stays and says why it is there.
+    void autoStartAllowed().then((allowed) => {
+      if (allowed) {
+        void startCompass(true);
+        return;
+      }
+      whyEl.textContent = T.needTap!;
+      whyEl.hidden = false;
+      startBtn.hidden = false;
+    });
 
     // The place: the one /prayer saved, else the network's approximate city, else ask.
     function setPlace(p: Saved) {
@@ -501,6 +523,14 @@ const cards = [
   .qb-state {
     margin: 0;
     min-block-size: 1.2em;
+  }
+  .qb-start {
+    font-size: 1.05rem;
+    padding: 0.6rem 1.4rem;
+  }
+  .qb-why {
+    margin: 0;
+    max-inline-size: 34ch;
   }
   .qb-actions {
     display: flex;

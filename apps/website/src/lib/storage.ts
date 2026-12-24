@@ -33,6 +33,8 @@ export const KEYS = {
   prayer: "prayer",
   // The 99 names: which of them the visitor has marked as learned.
   asmaa: "asmaa",
+  // The compass: the visitor already let the browser share the heading.
+  compass: "compass",
 } as const;
 type Key = (typeof KEYS)[keyof typeof KEYS];
 
