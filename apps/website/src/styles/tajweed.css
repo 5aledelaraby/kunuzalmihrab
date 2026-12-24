@@ -216,6 +216,7 @@
 .tl-practice {
   display: grid;
   gap: var(--space-3);
+  margin-block-end: var(--space-4);
 }
 .tl-bar {
   display: flex;
