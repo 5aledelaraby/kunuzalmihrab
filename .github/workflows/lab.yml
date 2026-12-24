@@ -19,7 +19,41 @@ jobs:
               elif $j == "shots" then (range(0;4) | {ref:$r,job:"shots",part:tostring,args:""})
               elif $j == "inpab" then {ref:$r,job:"inpab",part:"1",args:(.base // "main")}
               else {ref:$r,job:$j,part:"1",args:""} end ] | {include:.}' lab/run.json)" >> "$GITHUB_OUTPUT"
+  iphone:
+    if: contains(github.event.head_commit.message, 'webkit')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: ["polish/finish", "fix/player-a11y"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: bash scripts/fetch-private-data.sh
+        env:
+          DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
+      - run: pnpm --filter @mihrab/website exec playwright install --with-deps webkit > /dev/null
+      - run: |
+          pnpm db:seed:generate > /dev/null
+          pnpm --filter @mihrab/api db:local:reset > /dev/null
+          pnpm --filter @mihrab/website build > /tmp/build.log 2>&1 || { tail -50 /tmp/build.log; exit 1; }
+      - run: |
+          cat > apps/website/playwright.webkit.config.ts <<'X'
+          import { defineConfig, devices } from "@playwright/test";
+          import base from "./playwright.config";
+          export default defineConfig({ ...base, retries: 1, projects: [{ name: "iphone", use: { ...devices["iPhone 15 Pro"] } }] });
+          X
+          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts
   go:
+    if: "!contains(github.event.head_commit.message, 'webkit')"
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 25
