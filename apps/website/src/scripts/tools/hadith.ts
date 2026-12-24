@@ -39,7 +39,22 @@ function init() {
   if (!box) return;
   const view = box.querySelector<HTMLElement>("[data-view]")!;
   const status = box.querySelector<HTMLElement>("[data-status]")!;
-  const lang = box.dataset.lang === "en" ? "en" : "ar";
+  // The hadith are published here in Arabic and English: Arabic readers get the first, everyone else the second.
+  const lang = box.dataset.lang === "ar" ? "ar" : "en";
+  /** Text of the hadith itself, marked with its own language and direction when the page is in another one. */
+  const said = <K extends keyof HTMLElementTagNameMap>(tag: K, text: string, cls?: string) => {
+    const e = el(tag, text, cls);
+    if (box.dataset.lang !== lang) {
+      e.lang = lang;
+      e.dir = lang === "ar" ? "rtl" : "ltr";
+    }
+    return e;
+  };
+  const labelled = (label: string | undefined, text: string, cls: string) => {
+    const p = el("p", `${label}: `, cls);
+    p.append(said("bdi", text));
+    return p;
+  };
   const L = JSON.parse(box.dataset.l ?? "{}") as Record<string, string>;
   const busy = (on: boolean) => (status.textContent = on ? (L.loading ?? "") : "");
   const fail = (err: unknown) => {
@@ -65,7 +80,7 @@ function init() {
         const shown = Number.isFinite(count)
           ? count.toLocaleString(lang === "ar" ? "ar-EG" : "en")
           : c.hadeeths_count;
-        b.append(el("span", c.title), el("span", shown, "muted small"));
+        b.append(said("span", c.title), el("span", shown, "muted small"));
         b.onclick = () => void list(c, 1);
         const li = el("li");
         li.append(b);
@@ -86,14 +101,14 @@ function init() {
       );
       const ul = keep ?? el("ul", undefined, "list");
       for (const h of r.data) {
-        const b = el("button", h.title, "btn");
+        const b = said("button", h.title, "btn");
         b.type = "button";
         b.onclick = () => void one(h.id, () => void list(cat, 1));
         const li = el("li");
         li.append(b);
         ul.append(li);
       }
-      const nodes: HTMLElement[] = [backButton(() => void categories()), el("h2", cat.title), ul];
+      const nodes: HTMLElement[] = [backButton(() => void categories()), said("h2", cat.title), ul];
       if (page < Number(r.meta.last_page)) {
         const more = el("button", L.more, "btn");
         more.type = "button";
@@ -112,18 +127,15 @@ function init() {
     try {
       const h = await get<Hadith>(`/hadeeths/one/?language=${lang}&id=${encodeURIComponent(id)}`);
       const article = el("article", undefined, "card");
-      article.append(el("h2", h.title), el("p", h.hadeeth, "text"));
-      article.append(
-        el("p", `${L.grade}: ${h.grade}`, "meta"),
-        el("p", `${L.source}: ${h.attribution}`, "muted"),
-      );
-      if (h.explanation) article.append(el("h2", L.explanation), el("p", h.explanation));
+      article.append(said("h2", h.title), said("p", h.hadeeth, "text"));
+      article.append(labelled(L.grade, h.grade, "meta"), labelled(L.source, h.attribution, "muted"));
+      if (h.explanation) article.append(el("h2", L.explanation), said("p", h.explanation));
       if (Array.isArray(h.hints) && h.hints.length) {
         const ul = el("ul");
-        h.hints.forEach((x) => ul.append(el("li", x)));
+        h.hints.forEach((x) => ul.append(said("li", x)));
         article.append(el("h2", L.lessons), ul);
       }
-      if (h.reference) article.append(el("h2", L.reference), el("p", h.reference, "muted small"));
+      if (h.reference) article.append(el("h2", L.reference), said("p", h.reference, "muted small"));
       view.replaceChildren(backButton(back), article);
       busy(false);
       view.scrollIntoView({ block: "start" });

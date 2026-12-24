@@ -4,6 +4,7 @@
  * word from four (the others come from the same surah). Built only from the Quran text
  * (/data/surah/N.json). Scores are kept on this device.
  */
+import { t, type MessageKey } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Base from "../../../layouts/Base.astro";
 import { surahs } from "../../../lib/data";
@@ -13,35 +14,21 @@ import { pageSeo } from "../../../lib/page-seo";
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
-const T = ar
-  ? {
-      title: "أكمل الآية",
-      intro: "تُعرض آية وفيها كلمة ناقصة: اختر الكلمة الصحيحة. لمراجعة الحفظ.",
-      scope: "من أين الأسئلة؟",
-      juz30: "جزء عمّ (من النبأ إلى الناس)",
-      juz29: "جزء تبارك (من الملك إلى المرسلات)",
-      surah: "سورة:",
-      correct: "صحيح",
-      wrong: "خطأ",
-      next: "السؤال التالي",
-      listen: "استمع للآية",
-      right: "أحسنت! ",
-      answer: "الإجابة: ",
-    }
-  : {
-      title: "Complete the ayah",
-      intro: "An ayah is shown with one word missing: pick the right word. For reviewing what you memorized.",
-      scope: "Questions from",
-      juz30: "Juz ʿAmma (An-Naba to An-Nas)",
-      juz29: "Juz Tabarak (Al-Mulk to Al-Mursalat)",
-      surah: "Surah:",
-      correct: "Correct",
-      wrong: "Wrong",
-      next: "Next question",
-      listen: "Listen",
-      right: "Well done! ",
-      answer: "Answer: ",
-    };
+const w = (key: MessageKey) => t(locale, key);
+const T = {
+  title: w("games.completeAyah"),
+  intro: w("games.completeAyahIntro"),
+  correct: w("games.correct"),
+  wrong: w("games.wrong"),
+  next: w("games.next"),
+  scope: w("games.scope"),
+  juz30: w("games.juz30Long"),
+  juz29: w("games.juz29Long"),
+  surah: `${w("quran.surah")}:`,
+  listen: ar ? "استمع للآية" : w("word.listen"),
+  right: w("games.right"),
+  answer: w("games.answer"),
+};
 const site = SITE_URL.replace(/\/$/, "");
 const jsonLd = [
   {
@@ -59,7 +46,7 @@ const jsonLd = [
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": ar ? "اختبر حفظك" : "Test your memorization", "item": `${site}/${locale}/games` },
+      { "@type": "ListItem", "position": 1, "name": t(locale, "nav.game"), "item": `${site}/${locale}/games` },
       { "@type": "ListItem", "position": 2, "name": T.title, "item": `${site}/${locale}/games/complete-ayah` },
     ],
   },
@@ -118,6 +105,7 @@ const jsonLd = [
 
 <script>
   import { KEYS, read, write } from "../../../lib/storage";
+  import { uiNumber } from "../../../lib/ui-text";
 
   interface A {
     a: number;
@@ -208,7 +196,7 @@ const jsonLd = [
           else sc.no++;
           write(KEYS.gameComplete, sc);
           showScore(root);
-          result.textContent = ok ? L.right ?? "" : `${L.answer ?? ""}${answer}`;
+          result.textContent = ok ? L.right ?? "" : `${L.answer ?? ""} ${answer}`;
           next.hidden = false;
           listen.hidden = false;
           next.focus();
@@ -220,7 +208,7 @@ const jsonLd = [
 
   function showScore(root: HTMLElement) {
     const sc = read<{ ok: number; no: number }>(KEYS.gameComplete, { ok: 0, no: 0 });
-    const f = (n: number) => (document.documentElement.lang === "ar" ? n.toLocaleString("ar-EG") : String(n));
+    const f = (n: number) => uiNumber(n);
     root.querySelector<HTMLElement>("[data-ok]")!.textContent = f(sc.ok);
     root.querySelector<HTMLElement>("[data-no]")!.textContent = f(sc.no);
   }
