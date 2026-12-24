@@ -30,6 +30,7 @@ interface BookData extends Place {
   wordsV: string;
   stop: string[];
   suras: string[];
+  ayas: number[];
 }
 interface Look {
   size: number;
@@ -77,6 +78,7 @@ function start() {
   const format: FormatOptions = {
     vols: book.vols,
     suras: book.suras,
+    ayas: book.ayas,
     quran: "/ar/quran",
     digits,
     volume: L.volume,

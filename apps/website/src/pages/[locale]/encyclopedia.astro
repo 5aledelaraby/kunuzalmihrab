@@ -1,110 +1,189 @@
 ---
-import { t } from "@mihrab/i18n";
-import { taxonomy, type TaxonomyNode } from "@mihrab/content/taxonomy";
+/**
+ * The encyclopedia's front page: every topic with its page, and everything the site holds, by kind.
+ * Topics and their chapters: lib/encyclopedia.ts.
+ */
+import { formatNumber, t } from "@mihrab/i18n";
+import "../../styles/encyclopedia.css";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import ColorIcon from "../../components/ColorIcon.astro";
+import Icon from "../../components/Icon.astro";
 import Base from "../../layouts/Base.astro";
-import { PUBLIC_SITE, assertLocale, fullLocalePaths, visibleSections } from "../../lib/site";
+import { AUTHORS, BOOKS, SUBJECTS, booksIn } from "../../lib/books/catalog";
+import { booksCount } from "../../lib/books/shelf-i18n";
+import { reciters } from "../../lib/data";
+import { ENTRIES, SECTIONS } from "../../lib/encyclopedia";
+import { COLLECTIONS, hadithCount } from "../../lib/hadith-books";
+import { sectionStyle } from "../../lib/section-style";
+import { SITE_GROUPS } from "../../lib/site-groups";
+import { SITE_URL, assertLocale, fullLocalePaths, policy } from "../../lib/site";
+import { STORIES, STORY_CATEGORIES } from "../../lib/stories";
+import { TOPIC_CATEGORIES } from "../../lib/topics";
+import { topicName, topicsIn } from "../../lib/topic-copy";
 
 export const getStaticPaths = fullLocalePaths;
 const locale = assertLocale(Astro.params.locale);
-const label = (n: TaxonomyNode) => (locale === "ar" ? n.ar : n.en);
-const pillars = visibleSections(taxonomy.pillars);
-const title = t(locale, "encyclopedia.title");
-const description = t(locale, PUBLIC_SITE ? "encyclopedia.introPublic" : "encyclopedia.intro");
+const ar = locale === "ar";
+const L = (a: string, e: string) => (ar ? a : e);
+const num = (v: number) => formatNumber(locale, v);
+const at = (href: string) => `/${locale}${href}`;
+const title = L("الموسوعة الإسلامية", "Islamic encyclopedia");
+const quranTopics = topicsIn(locale);
+const stories = STORIES.filter((s) => s.published);
+const hadiths = COLLECTIONS.reduce((n, c) => n + hadithCount(c), 0);
+const seoTitle = L(
+  `الموسوعة الإسلامية: ${num(ENTRIES.length)} موضوعًا من ${num(BOOKS.length)} كتابًا`,
+  `Islamic encyclopedia: ${ENTRIES.length} topics from ${BOOKS.length} books`,
+);
+const description = L(
+  "ابحث عن أي موضوع في العقيدة والعبادات والمعاملات والسيرة وقصص الأنبياء والأخلاق وعلوم القرآن والحديث، وافتح بابه في أمهات الكتب مع آياته وأحاديثه.",
+  "Find any topic in creed, worship, dealings, the Prophet's life, the prophets, character and the sciences of the Quran and hadith, and open its chapter in the classical books.",
+);
+const numbers = [
+  { href: "/quran", n: num(114), label: L("سورة", "surahs"), c: "#1f7a5a" },
+  { href: "/topics", n: num(quranTopics.length), label: L("موضوعًا قرآنيًا", "Quran topics"), c: "#2b7d6e" },
+  { href: "/hadith", n: num(hadiths), label: L("حديث", "hadiths"), c: "#a8473f" },
+  { href: "/books", n: num(BOOKS.length), label: L("كتابًا", "books"), c: "#8a5a2b" },
+  { href: "/books/authors", n: num(AUTHORS.length), label: L("مؤلفًا", "authors"), c: "#5b6abf" },
+  ...(policy.reciters ? [{ href: "/reciters", n: num(reciters.length), label: L("قارئًا", "reciters"), c: "#2f6aa8" }] : []),
+];
+const root = SITE_URL.replace(/\/$/, "");
 const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": title,
-    "description": description,
-    "inLanguage": locale,
-    "mainEntity": {
+    name: title,
+    description,
+    inLanguage: locale,
+    url: `${root}/${locale}/encyclopedia`,
+    mainEntity: {
       "@type": "ItemList",
-      "numberOfItems": pillars.length,
-      "itemListElement": pillars.map((pillar, index) => ({
+      numberOfItems: ENTRIES.length,
+      itemListElement: ENTRIES.map((e, i) => ({
         "@type": "ListItem",
-        "position": index + 1,
-        "name": label(pillar),
-        ...(pillar.href ? { "url": `/${locale}${pillar.href}` } : {}),
+        position: i + 1,
+        name: ar ? e.ar : e.en,
+        url: `${root}/${locale}/encyclopedia/${e.slug}`,
       })),
     },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": title, "item": `/${locale}/encyclopedia` },
-    ],
   },
 ];
 ---
 
-<Base locale={locale} title={title} path="/encyclopedia" description={description} jsonLd={jsonLd}>
-  <div class="container">
-    <Breadcrumbs locale={locale} items={[{ name: t(locale, "encyclopedia.title"), href: `/${locale}/encyclopedia` }]} />
-    <h1>{t(locale, "encyclopedia.title")}</h1>
-    <p class="lead">{t(locale, PUBLIC_SITE ? "encyclopedia.introPublic" : "encyclopedia.intro")}</p>
-    <div class="tree">
-      {
-        pillars.map((p) => (
-          <details class="card" open={p.status !== "planned"}>
-            <summary>
-              <span>{label(p)}</span>
-              {!PUBLIC_SITE && <span class="badge" data-status={p.status}>{t(locale, `status.${p.status}`)}</span>}
-            </summary>
-            {p.href && (
-              <p class="open-link">
-                <a href={`/${locale}${p.href}`}>{label(p)} →</a>
-              </p>
-            )}
-            {p.children && (
-              <ul>
-                {p.children.map((c) => (
-                  <li>
-                    {c.href ? <a href={`/${locale}${c.href}`}>{label(c)}</a> : <span>{label(c)}</span>} {!PUBLIC_SITE && <span class="badge" data-status={c.status}>{t(locale, `status.${c.status}`)}</span>}
-                    {c.children && (
-                      <ul>
-                        {c.children.map((g) => (
-                          <li>
-                            {label(g)} {!PUBLIC_SITE && <span class="badge" data-status={g.status}>{t(locale, `status.${g.status}`)}</span>}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </details>
-        ))
-      }
+<Base locale={locale} title={seoTitle} description={description} path="/encyclopedia" jsonLd={jsonLd}>
+  <div class="container en" data-encyclopedia>
+    <Breadcrumbs locale={locale} items={[{ name: title, href: at("/encyclopedia") }]} />
+    <header class="en-head">
+      <div>
+        <h1>{title}</h1>
+        <p class="lead">{L("كل موضوع بآياته وأحاديثه وأبوابه في أمهات الكتب.", "Every topic with its ayahs, its hadith and its chapters in the classical books.")}</p>
+      </div>
+      <ColorIcon href="/encyclopedia" size={84} />
+    </header>
+    <form class="en-find" role="search" action={at("/books/search")}>
+      <Icon name="search" />
+      <input class="input" type="search" name="q" data-en-find dir={ar ? "rtl" : "auto"} autocomplete="off" enterkeyhint="search" placeholder={L("ابحث عن موضوع: الزكاة، الصبر، غزوة بدر…", "Find a topic: zakah, patience, Badr…")} aria-label={L("ابحث في موضوعات الموسوعة", "Search the encyclopedia's topics")} />
+    </form>
+    <p class="muted" data-en-none role="status" hidden>{L("لا يوجد موضوع بهذا الاسم. اضغط بحث لتبحث عنه في نصوص الكتب.", "No topic by this name. Press search to look inside the books.")}</p>
+    <ul class="en-numbers" data-en-rest>
+      {numbers.map((x) => <li style={`--c:${x.c}`}><a href={at(x.href)}><strong>{x.n}</strong><span>{x.label}</span></a></li>)}
+    </ul>
+
+    <section>
+      <h2>{L("موضوعات الموسوعة", "Topics")}</h2>
+      <div class="en-sections">
+        {SECTIONS.map((s) => (
+          <article class="en-section" id={s.id} style={`--c:${s.color}`} data-en-section>
+            <h3><ColorIcon name={s.icon} size={40} />{ar ? s.ar : s.en}</h3>
+            <ul class="en-topics">
+              {s.topics.map((e) => <li data-en-topic={`${e.ar} ${e.en}`}><a href={at(`/encyclopedia/${e.slug}`)}>{ar ? e.ar : e.en}</a></li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <div data-en-rest>
+      <section>
+        <h2>{L("القرآن الكريم وتفسيره", "The Quran and its tafsir")}</h2>
+        <div class="en-tiles">
+          {[
+            { href: "/quran", label: L("السور والآيات والتفسير", "Surahs, ayahs and tafsir"), icon: "s/quran", c: "#1f7a5a" },
+            { href: "/encyclopedia/tafsir", label: L("تفسير كل سورة في الكتب", "Every surah in the books of tafsir"), icon: "s/surah-index", c: "#2b7d6e" },
+            { href: "/quran/juz", label: L("الأجزاء والأحزاب", "Juz and hizb"), icon: "s/juz", c: "#14808a" },
+            { href: "/quran/fahras", label: L("فهرس السور", "Surah index"), icon: "s/surah-index", c: "#5b6abf" },
+            { href: "/quran/page/1", label: L("المصحف بالصفحات", "Mushaf pages"), icon: "s/mushaf", c: "#8a5a2b" },
+            { href: "/quran/sajdah", label: L("آيات السجدة", "Sajdah ayahs"), icon: "s/sajdah", c: "#b07a1f" },
+          ].map((x) => <a href={at(x.href)} style={`--c:${x.c}`}><ColorIcon name={x.icon} size={40} /><strong>{x.label}</strong></a>)}
+        </div>
+        <h3>{L("مواضيع القرآن", "Quran topics")}</h3>
+        {TOPIC_CATEGORIES.map((c) => {
+          const list = quranTopics.filter((q) => q.cat === c.id);
+          return list.length > 0 && (
+            <details class="en-group">
+              <summary>{ar ? c.ar : c.en} ({num(list.length)})</summary>
+              <ul class="en-topics">{list.map((q) => <li><a href={at(`/topics/${q.slug}`)}>{topicName(q.slug, locale)}</a></li>)}</ul>
+            </details>
+          );
+        })}
+        <h3>{L("قصص القرآن", "Stories of the Quran")}</h3>
+        {STORY_CATEGORIES.map((c) => {
+          const list = stories.filter((s) => s.cat === c.id);
+          return list.length > 0 && (
+            <details class="en-group">
+              <summary>{ar ? c.ar : c.en} ({num(list.length)})</summary>
+              <ul class="en-topics">{list.map((s) => <li><a href={at(`/stories/${s.id}`)}>{ar ? s.ar : s.en}</a></li>)}</ul>
+            </details>
+          );
+        })}
+      </section>
+
+      <section>
+        <h2>{L("كتب الحديث", "Hadith collections")}</h2>
+        <div class="en-tiles">
+          {COLLECTIONS.map((c) => (
+            <a href={at(`/hadith/${c.id}`)} style="--c:#a8473f">
+              <ColorIcon href="/hadith" size={40} />
+              <span><strong>{ar ? c.ar : c.en}</strong><span class="muted small">{num(hadithCount(c))} {L("حديث", "hadiths")}</span></span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>{L("الكتب الإسلامية", "Islamic books")}</h2>
+        <div class="en-tiles">
+          {SUBJECTS.filter((s) => booksIn(s.id).length > 0).map((s) => (
+            <a href={at(`/books/subject/${s.id}`)} style={`--c:${s.color}`}>
+              <ColorIcon name={s.icon} size={40} />
+              <span><strong>{ar ? s.ar : s.en}</strong><span class="muted small">{booksCount(locale, booksIn(s.id).length, num(booksIn(s.id).length))}</span></span>
+            </a>
+          ))}
+        </div>
+        <p class="en-more">
+          <a href={at("/books")}>{L("كل الكتب", "All books")}</a>
+          <a href={at("/books/authors")}>{L("المؤلفون", "Authors")}</a>
+          <a href={at("/books/search")}>{L("ابحث في نصوص الكتب", "Search inside the books")}</a>
+        </p>
+      </section>
+
+      <section>
+        <h2>{L("كل أقسام الموقع", "Everything on the site")}</h2>
+        {SITE_GROUPS.map((g) => (
+          <>
+            <h3>{t(locale, g.title)}</h3>
+            <div class="en-tiles">
+              {g.items.filter((i) => i.href !== "/encyclopedia").map((i) => (
+                <a href={at(i.href)} style={`--c:${sectionStyle(i.href).c}`}><ColorIcon href={i.href} size={40} /><strong>{t(locale, i.label)}</strong></a>
+              ))}
+            </div>
+          </>
+        ))}
+      </section>
     </div>
   </div>
 </Base>
 
-<style>
-  .tree {
-    display: grid;
-    gap: var(--space-2);
-  }
-  summary {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-2);
-    align-items: center;
-    cursor: pointer;
-    font-weight: 700;
-    min-block-size: var(--touch);
-  }
-  .open-link {
-    margin: var(--space-2) 0 0;
-    font-weight: 600;
-  }
-  ul {
-    margin: var(--space-2) 0;
-    padding-inline-start: var(--space-5);
-  }
-  li {
-    margin-block: var(--space-1);
-  }
-</style>
+<script>
+  import "../../scripts/encyclopedia";
+</script>

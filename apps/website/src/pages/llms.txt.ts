@@ -1,6 +1,7 @@
 import { t } from "@mihrab/i18n";
 import type { APIRoute } from "astro";
 import { BOOKS } from "../lib/books/catalog";
+import { ENTRIES } from "../lib/encyclopedia";
 import { COLLECTIONS } from "../lib/hadith-books";
 import { ADHKAR_PAGES } from "../lib/adhkar-pages";
 import { EGYPT_CITIES } from "../lib/prayer-cities";
@@ -46,7 +47,7 @@ export const GET: APIRoute = () => {
     `- [الأحاديث — Hadith](${site}/ar/hadith): ${COLLECTIONS.map((c) => c.en).join(", ")}, book by book in Arabic; [الأذكار — Adhkar](${site}/ar/adhkar), with ${ADHKAR_PAGES.length} Arabic pages by occasion quoted from the hadith collections, e.g. ${site}/ar/adhkar/sabah and ${site}/ar/adhkar/istikhara`,
     `- [الكتب الإسلامية — Islamic books](${site}/ar/books): ${BOOKS.length} classic books in Arabic in full (tafsir, hadith, creed, fiqh, seerah, history, language), a page per book with its contents, and [search inside all of them](${site}/ar/books/search)`,
     `- [مواقيت الصلاة — Prayer times](${site}/ar/prayer), with a page for each of ${EGYPT_CITIES.length} Egyptian cities, e.g. ${site}/ar/prayer/cairo; [إمساكية رمضان — Ramadan timetable for Egypt](${site}/ar/prayer/ramadan); [القبلة — Qibla compass](${site}/ar/qibla)`,
-    `- [الموسوعة — Encyclopedia](${site}/ar/encyclopedia)`,
+    `- [الموسوعة — Encyclopedia](${site}/ar/encyclopedia): ${ENTRIES.length} topics (creed, worship, dealings, seerah, the prophets, character, Quran and hadith sciences), each with its chapters in the books, its hadith and its ayahs; [every surah in the books of tafsir](${site}/ar/encyclopedia/tafsir)`,
     `- [English home](${site}/en)`,
     "",
     "## Optional",
