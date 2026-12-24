@@ -130,14 +130,20 @@ export function hadithByNumber([id, n]: Ref): QuotedHadith {
   throw new Error(`Hadith ${id} ${n} is not in data/hadith/collections.json`);
 }
 
-const AYAH_REFS: Record<string, Ref[]> = {
-  "2:255": [["muslim", 810]],
-  "2:285": [["bukhari", 5009]],
-  "2:286": [["bukhari", 5009]],
-  "5:3": [["bukhari", 45]],
+/** Whether the page of a surah has a section on the merit of reading it. */
+export const hasMerit = (surah: number): boolean => REFS[surah]?.asked === true;
+
+const AYAH_REFS: Record<string, { title: string; ref: Ref }> = {
+  "2:255": { title: "ما فضل آية الكرسي؟", ref: ["muslim", 810] },
+  "2:285": { title: "ما فضل الآيتين من آخر سورة البقرة؟", ref: ["bukhari", 5009] },
+  "2:286": { title: "ما فضل الآيتين من آخر سورة البقرة؟", ref: ["bukhari", 5009] },
+  "5:3": { title: "الآية في الحديث الصحيح", ref: ["bukhari", 45] },
 };
 
-export const hadithOfAyah = (key: string): QuotedHadith[] => (AYAH_REFS[key] ?? []).map(hadithByNumber);
+export function hadithOfAyah(key: string): { title: string; list: QuotedHadith[] } | undefined {
+  const x = AYAH_REFS[key];
+  return x && { title: x.title, list: [hadithByNumber(x.ref)] };
+}
 
 export function hadithOfSurah(
   surah: number,
