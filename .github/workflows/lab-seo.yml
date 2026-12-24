@@ -42,7 +42,7 @@ jobs:
           SITE_URL: https://kunuzalmihrab.com
           PUBLIC_API_URL: https://kunuzalmihrab.com
       - name: Audit
-        run: test -f out/build-error.txt || node lab/audit.mjs site/apps/website/dist out
+        run: test -f out/build-error.txt || node --max-old-space-size=12000 lab/audit.mjs site/apps/website/dist out
       - name: Screenshots
         if: always()
         run: |
