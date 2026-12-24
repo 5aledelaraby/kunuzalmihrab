@@ -42,7 +42,7 @@ const others = [...peers.slice(at + 1), ...peers.slice(0, at)].slice(0, 16);
         <>
           <header class="head">
             <div>
-              <h1 lang={locale === "ar" ? "ar" : "en"}>{name}</h1>
+              <h1 class="page-title" lang={locale === "ar" ? "ar" : "en"}>{name}</h1>
               {locale === "en" && <p class="lead" lang="ar">{r.nameAr}</p>}
               <p class="muted">{t(locale, "reciters.noBio")}</p>
             </div>
@@ -52,16 +52,16 @@ const others = [...peers.slice(at + 1), ...peers.slice(0, at)].slice(0, 16);
             </button>
           </header>
           <p class="muted">
-            {num(r.recitations.length)} · {num(total)} {t(locale, "reciters.surahsAvailable")}{!PUBLIC_SITE && ` · ${t(locale, "reciters.audioNote")}`}
+            {t(locale, "reciters.recitations")}: {num(r.recitations.length)} · {t(locale, "reciters.surahsAvailable")}: {num(total)}{!PUBLIC_SITE && ` · ${t(locale, "reciters.audioNote")}`}
           </p>
           <h2>{t(locale, "reciters.recitations")}</h2>
           {r.recitations.map((m) => (
-            <section class="card rec">
+            <section class="card rec-card">
               <div class="rec-head">
                 <div>
                   <h3>{locale === "ar" ? m.nameAr : (m.nameEn ?? m.nameAr)}</h3>
                   <span class="badge">{t(locale, "reciters.riwayah")}: {riwayahName(m.riwayahId)}</span>{" "}
-                  <span class="badge">{num(m.surahs.length)} {t(locale, "reciters.surahsAvailable")}</span>
+                  <span class="badge">{t(locale, "reciters.surahsAvailable")}: {num(m.surahs.length)}</span>
                 </div>
                 <div class="rec-actions">
                   <button type="button" class="btn btn-primary" data-play-recitation={m.id}>
@@ -173,7 +173,7 @@ const others = [...peers.slice(at + 1), ...peers.slice(0, at)].slice(0, 16);
     gap: var(--space-3);
     flex-wrap: wrap;
   }
-  .rec {
+  .rec-card {
     margin-block-end: var(--space-4);
   }
   .rec-head {
@@ -183,8 +183,22 @@ const others = [...peers.slice(at + 1), ...peers.slice(0, at)].slice(0, 16);
     flex-wrap: wrap;
     align-items: flex-start;
   }
-  .rec h3 {
+  .rec-card h3 {
     font-size: var(--text-lg);
+  }
+  .rec-card summary {
+    list-style: none;
+  }
+  .rec-card summary::-webkit-details-marker {
+    display: none;
+  }
+  .rec-card summary::after {
+    content: "▾";
+    margin-inline-start: var(--space-2);
+    color: var(--color-text-muted);
+  }
+  .rec-card details[open] > summary::after {
+    content: "▴";
   }
   .rec-actions {
     display: flex;

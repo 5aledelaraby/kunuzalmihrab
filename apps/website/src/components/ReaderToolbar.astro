@@ -320,25 +320,6 @@ import QuranIdAccount from "./QuranIdAccount.astro";
     backdrop-filter: none;
     z-index: 60;
   }
-  .qc-pop :global(.sheet-close) {
-    position: absolute;
-    inset-block-start: 0.75rem;
-    inset-inline-end: 0.75rem;
-    display: grid;
-    place-items: center;
-    inline-size: 2.25rem;
-    block-size: 2.25rem;
-    border-radius: 50%;
-    border: 0;
-    background: color-mix(in srgb, var(--color-text) 9%, transparent);
-    color: var(--color-text);
-    font-size: 1rem;
-    cursor: pointer;
-    z-index: 1;
-  }
-  .qc-pop :global(.sheet-close:hover) {
-    background: color-mix(in srgb, var(--color-text) 16%, transparent);
-  }
   /* On phones the panels open as a sheet at the bottom of the screen, over a dimmed page. */
   @media (max-width: 48rem) {
     .qc-pop {

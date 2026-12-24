@@ -116,6 +116,8 @@ const jsonLd = [
     let p = cache.get(s);
     if (!p) {
       p = fetch(`/data/surah/${s}.json`).then((r) => r.json() as Promise<A[]>);
+      // A failed load is not kept, so the next try asks again.
+      p.catch(() => cache.delete(s));
       cache.set(s, p);
     }
     return p;

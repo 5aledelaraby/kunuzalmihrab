@@ -13,6 +13,7 @@ import {
   verifyDownloads,
 } from "../lib/offline-audio";
 import { KEYS, read } from "../lib/storage";
+import { uiNumber } from "../lib/ui-text";
 
 const busy = new Set<string>();
 
@@ -49,7 +50,9 @@ async function render(box: HTMLElement) {
     try {
       await downloadSurah(rid, surah, (f) => {
         dl.textContent =
-          f === null ? `${dl.dataset.labelBusy}…` : `${dl.dataset.labelBusy} ${Math.round(f * 100)}٪`;
+          f === null
+            ? `${dl.dataset.labelBusy}…`
+            : `${dl.dataset.labelBusy} ${uiNumber(f, { style: "percent", maximumFractionDigits: 0 })}`;
       });
     } catch (err) {
       console.error("[kunuz-al-mihrab] download failed", err);
@@ -108,7 +111,7 @@ async function renderAll(box: HTMLElement) {
     try {
       for (const s of missing) {
         if (run.stop) break;
-        btn.textContent = `${btn.dataset.labelBusy} ${done}/${surahs.length} · ${btn.dataset.labelStop}`;
+        btn.textContent = `${btn.dataset.labelBusy} ${uiNumber(done)}/${uiNumber(surahs.length)} · ${btn.dataset.labelStop}`;
         await downloadSurah(rid, s, () => undefined);
         done += 1;
       }
