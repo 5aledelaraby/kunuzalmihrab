@@ -89,14 +89,14 @@ function securityHeaders() {
         /**
          * Legacy addresses that search engines still hold and that no longer exist. Search Console
          * (8-21 Dec 2026) showed 219 impressions going to 404s: /ar/qibla (102), /pt/qibla (50),
-         * /nl/qibla (40), /en/qibla (8), and /{ar,en,nl}/prayer-times (19). The real page is
-         * /{locale}/prayer, so every locale gets both a permanent redirect. Written for every
-         * published locale, not just the three that showed up, so a language that surfaces later is
-         * already covered.
+         * /nl/qibla (40), /en/qibla (8), and /{ar,en,nl}/prayer-times (19). /{locale}/qibla is its
+         * own page now (owner request, 24 Dec 2026), so only prayer-times still redirects, to
+         * /{locale}/prayer. Written for every published locale, not just the three that showed up,
+         * so a language that surfaces later is already covered.
          */
         // 700001 is a reciter id that was indexed and is no longer in the dataset (1 impression in
         // the same export): it goes to the reciters index rather than to a 404.
-        const legacy = ["qibla", "prayer-times"];
+        const legacy = ["prayer-times"];
         const redirects = [
           "",
           ...LOCALES.flatMap((locale) => legacy.map((old) => `/${locale}/${old} /${locale}/prayer 301`)),
