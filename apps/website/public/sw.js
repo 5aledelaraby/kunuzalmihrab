@@ -13,6 +13,7 @@ const VERSION = "kunuz-v2"; // cache names; keep in step with src/scripts/offlin
 const PAGES = `${VERSION}-pages`;
 const STATIC = `${VERSION}-static`;
 const AUDIO = "kunuz-audio"; // survives VERSION changes: downloads are the listener's
+const BOOKS = "kunuz-books"; // the same for books the reader saved
 const START = ["/ar", "/en", "/manifest.webmanifest", "/favicon.svg", "/icon-192.png"];
 const SLOW_MS = 2000; // how long to wait for the network before showing a saved page
 const MATCH = { ignoreSearch: true, ignoreVary: true };
@@ -97,7 +98,11 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((k) => k !== AUDIO && !k.startsWith(VERSION)).map((k) => caches.delete(k))),
+        Promise.all(
+          keys
+            .filter((k) => k !== AUDIO && k !== BOOKS && !k.startsWith(VERSION))
+            .map((k) => caches.delete(k)),
+        ),
       )
       .then(() => self.registration.navigationPreload?.enable())
       .then(() => self.clients.claim()),
@@ -168,12 +173,13 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Small data files (the audio catalogue): fresh when online, the saved copy when offline.
+  // Small data files (the audio catalogue): fresh when online, the saved copy when offline. Book files
+  // are saved only when the reader asks for the book.
   if (url.pathname.startsWith("/data/")) {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res.ok) {
+          if (res.ok && !url.pathname.startsWith("/data/books/")) {
             const copy = res.clone();
             caches.open(PAGES).then((c) => c.put(req, copy));
           }
