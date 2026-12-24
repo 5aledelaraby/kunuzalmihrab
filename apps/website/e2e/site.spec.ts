@@ -204,6 +204,7 @@ test.describe("accessibility and mobile", () => {
     "/ar/media",
     "/ur/adhkar",
     "/ar/adhkar/sabah",
+    "/ar/asmaa/ar-razzaq",
     "/ar/topics",
   ]) {
     test(`no serious axe violations on ${path}`, async ({ page }) => {
