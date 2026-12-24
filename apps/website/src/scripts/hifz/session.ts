@@ -76,6 +76,8 @@ const STUCK_MS = 3000;
 /** The way of listening that suits this device best: not the browser's own on iPhone (see speech.ts). */
 export const defaultEngine = (): Engine => (appleTouch() || !speechSupported() ? "ai" : "browser");
 
+const MICROPHONE = new Set<FailCode>(["denied", "nomic", "start", "deaf"]);
+
 export type MakeListener = (engine: Engine, ev: ListenerEvents, s: LiveSession) => Listener;
 const makeListener: MakeListener = (engine, ev, s) =>
   engine === "browser"
@@ -312,12 +314,12 @@ export class LiveSession {
   /** A way of listening has failed: the other one takes over, or the session waits for the reader. */
   private cannot(engine: Engine, code: FailCode) {
     this.failed.add(engine);
-    // Without permission or a microphone, the AI's refusal is the last word.
-    const other =
-      engine === "ai" && (code === "denied" || code === "nomic") ? null : this.usable(this.engine);
+    // When it is the microphone itself (refused, taken by a call, silent), the browser's own
+    // recognition would fare no better.
+    const other = engine === "ai" && MICROPHONE.has(code) ? null : this.usable(this.engine);
     if (other && other !== engine) {
-      // It stays with the one that works, also after a pause.
-      this.chosen = other;
+      // It stays with the one that works, also after a pause; on iPhone only the AI goes on hearing.
+      if (other === "ai" || !appleTouch()) this.chosen = other;
       this.engine = other;
       this.ev.switched?.(other);
       this.show();

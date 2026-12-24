@@ -209,6 +209,24 @@ describe("a live session goes on when a way of listening fails", () => {
     expect(s.session.engine).toBe("ai");
   });
 
+  it("a microphone taken by a call stays with the AI, for the reader to go on with", async () => {
+    const s = studio();
+    s.session.use("ai");
+    s.session.start();
+    await pass(400);
+    s.say("قل هو الله احد");
+    s.failNow("start");
+    await pass(1000);
+    expect(s.session.phase).toBe("paused");
+    expect(s.session.error).toBe("start");
+    expect(s.switched).toEqual([]);
+    s.session.toggle();
+    await pass(400);
+    expect(s.session.phase).toBe("listening");
+    expect(s.session.engine).toBe("ai");
+    expect(s.session.aligner.next()).toBe(4);
+  });
+
   it("a refused microphone is not asked for again by itself", async () => {
     const s = studio({ ai: true, browser: false });
     s.fail = { ai: "denied" };
