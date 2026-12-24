@@ -181,6 +181,7 @@ export const PICKS = [
   "sirat-ibn-hisham",
   "ihya",
   "bulugh-maram",
+  "fath-bari",
   "adhkar",
   "zad-maad",
   "aqidah-tahawiyya",
@@ -188,11 +189,13 @@ export const PICKS = [
   "daa-dawa",
   "shamail-tirmidhi",
   "tafsir-jalalayn",
+  "tafsir-tabari",
   "risala-shafii",
   "bidayat-mujtahid",
   "muqaddimat-ibn-khaldun",
   "ajurrumiyya",
   "sayd-khatir",
+  "bidaya-nihaya",
   "rihlat-ibn-battuta",
 ].flatMap((slug) => BOOKS.filter((b) => b.slug === slug));
 
