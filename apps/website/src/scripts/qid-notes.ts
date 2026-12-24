@@ -7,10 +7,10 @@
  * already has notes gets a «ملاحظاتي (n)» button. Nobody else makes any request.
  */
 import { api, can, decodeEntities, hint, me, signIn, SignedOut, type Me } from "../lib/qid";
+import { uiNumber } from "../lib/ui-text";
+import { isArabic as ar, tr } from "./ayah-tools-text";
 
-const ar = () => document.documentElement.lang === "ar";
-const tr = (a: string, e: string) => (ar() ? a : e);
-const num = (x: number) => x.toLocaleString(ar() ? "ar-EG" : "en");
+const num = (x: number) => uiNumber(x);
 
 interface Note {
   id: string;
@@ -121,7 +121,9 @@ function renderNote(key: string, n: Note, list: HTMLElement, m: Me) {
   const meta = el("p", "qa-by");
   const date = n.createdAt ? new Date(n.createdAt) : null;
   meta.textContent = [
-    date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString(ar() ? "ar-EG" : "en") : "",
+    date && !Number.isNaN(date.getTime())
+      ? date.toLocaleDateString(ar() ? "ar-EG" : document.documentElement.lang)
+      : "",
     published ? tr("منشورة على QuranReflect", "Published on QuranReflect") : "",
   ]
     .filter(Boolean)
