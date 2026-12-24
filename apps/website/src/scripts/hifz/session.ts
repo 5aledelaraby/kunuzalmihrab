@@ -7,6 +7,7 @@
  * closes the microphone until things are that way. So any order of presses, however fast, ends in
  * the state of the last one, with one microphone open at most.
  */
+import { micFree } from "../../lib/mic-audio";
 import { LiveAligner, type FollowSnapshot, type Heard } from "./follow";
 import { AiListener, liveSupported } from "./live";
 import {
@@ -287,10 +288,11 @@ export class LiveSession {
       if (this.listener && (!this.want || this.listener.engine !== this.engine)) this.drop();
       else if (this.want && !this.listener) {
         const engine = this.engine;
-        // The browser's recognition keeps the microphone until its last round has ended.
-        const last = this.used[this.used.length - 1];
-        if (last?.engine === "browser") {
-          await last.settled(1600);
+        // The browser's recognition (this session's or an earlier one's) may still be letting go of
+        // the microphone.
+        const free = micFree();
+        if (free) {
+          await free;
           if (this.engine !== engine || !this.want) continue;
         }
         const l = this.make(engine, this.events(engine), this);

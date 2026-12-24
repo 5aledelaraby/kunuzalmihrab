@@ -9,7 +9,9 @@ const pass = (ms: number) => vi.advanceTimersByTimeAsync(ms);
 const right = (s: LiveSession) => s.aligner.states.filter((x) => x === "ok").length;
 
 beforeEach(() => void vi.useFakeTimers());
-afterEach(() => {
+afterEach(async () => {
+  // The last round lets go of the microphone.
+  await pass(2000);
   vi.useRealTimers();
   vi.unstubAllGlobals();
 });
@@ -48,6 +50,25 @@ describe("the browser's own recognition", () => {
     expect(s.engine).toBe("browser");
     expect(rec.maxOpen).toBe(1);
     s.cancel();
+  });
+
+  it("another passage opened in the middle waits until the microphone is let go of", async () => {
+    const { rec } = setup("chrome");
+    for (const next of ["browser", "ai", "browser"] as const) {
+      const first = new LiveSession(passage, ev, "browser");
+      first.start();
+      await pass(100);
+      first.cancel();
+      const second = new LiveSession(passage, ev, next);
+      second.start();
+      await pass(2000);
+      expect(second.phase).toBe("listening");
+      expect(second.engine).toBe(next);
+      expect(rec.open).toBe(next === "browser" ? 1 : 0);
+      second.cancel();
+      await pass(100);
+    }
+    expect(rec.maxOpen).toBe(1);
   });
 
   it("on iPhone, where only the first round hears, the AI takes over and nothing is lost", async () => {

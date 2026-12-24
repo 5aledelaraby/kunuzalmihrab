@@ -73,6 +73,20 @@ export function releaseMic(
 }
 
 /**
+ * The browser's own speech recognition keeps the microphone until its round has really ended:
+ * whatever opens one next waits for that, or a phone gives it silence.
+ */
+let held: Promise<unknown> | null = null;
+export function holdMic(until: Promise<unknown>) {
+  const all = Promise.all([held, until]).then(() => {
+    if (held === all) held = null;
+  });
+  held = all;
+}
+/** Null when the microphone is free now, else a promise that it will be. */
+export const micFree = () => held;
+
+/**
  * getUserMedia that gives up after `ms` (it can hang on some phones), so the page can say so. A
  * microphone that opens after that is closed at once.
  */
@@ -83,21 +97,22 @@ export function openMic(ms = 10000): Promise<MediaStream> {
       over = true;
       reject(new Error("mic timeout"));
     }, ms);
-    navigator.mediaDevices
-      .getUserMedia({
+    const ask = () =>
+      navigator.mediaDevices.getUserMedia({
         // Recitation is melodic: noise suppression and echo cancellation (made for calls) can blur it.
         audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true, channelCount: 1 },
-      })
-      .then(
-        (stream) => {
-          clearTimeout(timer);
-          if (over) stream.getTracks().forEach((t) => t.stop());
-          else resolve(stream);
-        },
-        (e: unknown) => {
-          clearTimeout(timer);
-          reject(e as Error);
-        },
-      );
+      });
+    const free = micFree();
+    (free ? free.then(ask) : ask()).then(
+      (stream) => {
+        clearTimeout(timer);
+        if (over) stream.getTracks().forEach((t) => t.stop());
+        else resolve(stream);
+      },
+      (e: unknown) => {
+        clearTimeout(timer);
+        reject(e as Error);
+      },
+    );
   });
 }

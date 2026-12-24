@@ -94,15 +94,22 @@ export function initReveal(c: Ctx): Panel {
     showCounts();
   }
 
+  /** Nothing of an earlier passage is left while the next one loads. */
+  function clear() {
+    words = [];
+    ends = [];
+    uncovered = [];
+    ratings = new Map();
+    peeked = new Set();
+    rating = -1;
+    rateBox.hidden = true;
+  }
+
   async function open(ks: string[]) {
     const t = ++turn;
     keys = ks;
     seed = Math.floor(Math.random() * 1e9);
-    ratings = new Map();
-    peeked = new Set();
-    words = [];
-    ends = [];
-    rateBox.hidden = true;
+    clear();
     c.$("[data-reveal-ref]").textContent = `${c.label(keys)} — ${c.ayahsTxt(keys.length)}`;
     box.hidden = false;
     await build(t);
@@ -192,9 +199,8 @@ export function initReveal(c: Ctx): Panel {
   function close() {
     turn++;
     box.hidden = true;
-    rateBox.hidden = true;
     keys = [];
-    words = [];
+    clear();
   }
 
   c.$<HTMLButtonElement>("[data-reveal-finish]").onclick = async () => {

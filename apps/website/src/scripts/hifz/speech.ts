@@ -9,6 +9,7 @@
  * session goes on with the AI: on iPhone and iPad that is after the first round, because Safari's
  * later ones open the microphone and hear nothing (WebKit bug 321436, iOS 27).
  */
+import { holdMic } from "../../lib/mic-audio";
 import { align } from "./align";
 import type { Heard } from "./follow";
 import { ListenError, appleTouch, type FailCode, type Listener, type ListenerEvents } from "./listener";
@@ -69,7 +70,12 @@ class Round {
   error = "";
   started = Date.now();
   last = Date.now();
-  constructor(readonly rec: SR) {}
+  /** Resolves when the browser has let go of the microphone. */
+  readonly ended: Promise<void>;
+  finish: () => void = () => undefined;
+  constructor(readonly rec: SR) {
+    this.ended = new Promise((r) => (this.finish = r));
+  }
 
   /** The words not heard before in this round. */
   fresh(text: string, final = true): string[] {
@@ -80,6 +86,14 @@ class Round {
     return words(rest);
   }
 }
+
+const abort = (r: Round) => {
+  try {
+    r.rec.abort();
+  } catch {
+    // Already ended.
+  }
+};
 
 export class BrowserListener implements Listener {
   readonly engine = "browser" as const;
@@ -126,19 +140,18 @@ export class BrowserListener implements Listener {
     this.ev.level(0);
     if (!r) return;
     this.closing = r;
+    holdMic(r.ended);
     try {
       r.rec.stop();
     } catch {
       this.over(r);
     }
     setTimeout(() => {
-      if (this.closing !== r) return;
-      try {
-        r.rec.abort();
-      } catch {
-        // Already ended.
+      if (this.closing === r) {
+        abort(r);
+        this.over(r);
       }
-      this.over(r);
+      r.finish();
     }, LAST_WORDS_MS);
   }
 
@@ -152,8 +165,11 @@ export class BrowserListener implements Listener {
 
   destroy() {
     this.gone = true;
+    const r = this.round ?? this.closing;
     this.close();
     this.closing = null;
+    // Its last words are not waited for: the microphone is let go of at once.
+    if (r) abort(r);
   }
 
   private fail(code: FailCode) {
@@ -202,7 +218,10 @@ export class BrowserListener implements Listener {
       this.result(r, e.resultIndex, e.results);
     };
     rec.onerror = (e) => (r.error = e.error);
-    rec.onend = () => this.over(r);
+    rec.onend = () => {
+      this.over(r);
+      r.finish();
+    };
     this.round = r;
     try {
       rec.start();
@@ -260,6 +279,7 @@ export class BrowserListener implements Listener {
     if (!closing && this.round !== r) return;
     if (closing) this.closing = null;
     else this.round = null;
+    r.finish();
     r.rec.onresult = r.rec.onerror = r.rec.onend = null;
     r.rec.onstart = r.rec.onaudiostart = r.rec.onspeechstart = null;
     if (this.gone) return;
@@ -302,11 +322,7 @@ export class BrowserListener implements Listener {
     if (!r || !this.on) return;
     this.ev.passed(this.opened ? 0 : 1);
     if (this.opened || Date.now() - r.last < QUIET_MS) return;
-    try {
-      r.rec.abort();
-    } catch {
-      // Already ended.
-    }
+    abort(r);
     // The browser may never say that it ended.
     setTimeout(() => this.over(r), 500);
     r.last = Date.now();
