@@ -8,6 +8,7 @@
 import { formatNumber, t, type Locale } from "@mihrab/i18n";
 import QuotedHadith from "./QuotedHadith.astro";
 import { surah as surahOf } from "../lib/data";
+import { surahInBooks } from "../lib/encyclopedia";
 import { knownReciters } from "../lib/known-reciters";
 import { surahName } from "../lib/names";
 import { policy } from "../lib/site";
@@ -29,6 +30,8 @@ const pages = [...new Set(surahOf(n).pages)];
 const topics = topicsOfSurah(n, locale);
 const topicsTitle = topicWords(locale).ofSurah(copy.full, surahName(surahOf(n), locale));
 const hadith = ar ? hadithOfSurah(n, copy.full) : undefined;
+/** The surah in the best known books of tafsir; the rest are on the page of all the surahs. */
+const tafsir = full ? surahInBooks(n).slice(0, 8) : [];
 const voices =
   full && policy.reciters
     ? knownReciters.filter((r) => r.recitations.some((m) => m.surahs.includes(n))).slice(0, 10)
@@ -60,6 +63,19 @@ const places = full
       <nav aria-labelledby="surah-places">
         <h2 id="surah-places">{ar ? `${copy.full} في المصحف` : `${copy.full} in the Mushaf`}</h2>
         <ul>{places.map((x) => <li><a href={`/${locale}/quran/${x.href}`}>{x.text}</a></li>)}</ul>
+      </nav>
+    )
+  }
+  {
+    tafsir.length > 0 && (
+      <nav aria-labelledby="surah-tafsir">
+        <h2 id="surah-tafsir">{ar ? `تفسير ${copy.full} في الكتب` : `${copy.full} in the books of tafsir`}</h2>
+        <ul>
+          {tafsir.map((x) => (
+            <li><a href={`/${locale}${x.href}`}>{ar ? x.book.ar : x.book.en}</a></li>
+          ))}
+          <li><a href={`/${locale}/encyclopedia/tafsir#s${n}`}>{ar ? "كل كتب التفسير" : "All the books of tafsir"}</a></li>
+        </ul>
       </nav>
     )
   }

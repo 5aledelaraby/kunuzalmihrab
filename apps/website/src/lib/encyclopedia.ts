@@ -225,3 +225,7 @@ export const surahInBooks = (n: number): { book: Book; href: string }[] =>
     const book = bookOf.get(b);
     return book ? [{ book, href: address(b, part, block) }] : [];
   });
+
+/** The topics that lead to one of the site's pages, so that the page can lead back to them. */
+export const entriesFor = (path: string): Topic[] =>
+  ENTRIES.filter((e) => [...e.quran, ...e.pages].some((l) => l.href === path));

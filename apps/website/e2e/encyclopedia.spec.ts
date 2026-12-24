@@ -45,3 +45,14 @@ test("the site's search hands its words to the encyclopedia", async ({ page }) =
   await expect(page.locator("[data-en-find]")).toHaveValue("بدر");
   await expect(page.locator("[data-en-topic]:visible").first()).toContainText("بدر");
 });
+
+test("a surah's page opens the surah in a book of tafsir", async ({ page }) => {
+  await page.goto("/ar/quran/112");
+  const books = page.getByRole("navigation", { name: /في الكتب/ });
+  await expect(books.getByRole("link", { name: "كل كتب التفسير" })).toHaveAttribute(
+    "href",
+    "/ar/encyclopedia/tafsir#s112",
+  );
+  await books.getByRole("link", { name: "ابن كثير" }).click();
+  await expect(page.locator("[data-chapter]")).toContainText("الإخلاص");
+});
