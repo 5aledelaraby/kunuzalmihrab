@@ -47,6 +47,15 @@ export interface ShelfWords {
   s: string[];
 }
 
+/** «8 books», with the word Arabic wants after each number. */
+export function booksCount(locale: Locale, n: number, shown: string): string {
+  if (locale !== "ar") return SHELF[locale].count.replace("{n}", shown);
+  const last = n % 100;
+  if (n === 1) return "كتاب واحد";
+  if (n === 2) return "كتابان";
+  return `${shown} ${last >= 3 && last <= 10 ? "كتب" : last >= 11 ? "كتابًا" : "كتاب"}`;
+}
+
 export const SHELF: Record<Locale, ShelfWords> = {
   ar: {
     title: "الكتب الإسلامية",

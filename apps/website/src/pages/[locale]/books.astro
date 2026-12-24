@@ -8,7 +8,7 @@ import ColorIcon from "../../components/ColorIcon.astro";
 import Icon from "../../components/Icon.astro";
 import Base from "../../layouts/Base.astro";
 import { BOOKS, BOOKS_VERSION, PICKS, SUBJECTS, booksIn } from "../../lib/books/catalog";
-import { SHELF, SUBJECT_ORDER } from "../../lib/books/shelf-i18n";
+import { SHELF, SUBJECT_ORDER, booksCount } from "../../lib/books/shelf-i18n";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
@@ -69,7 +69,7 @@ const jsonLd = [
         {subjects.map((s) => (
           <a class="bk-subject" href={`/${to}/books/subject/${s.id}`} style={`--c:${s.color}`}>
             <ColorIcon name={s.icon} size={44} />
-            <span><strong>{s.label}</strong><span class="muted small">{fill(W.count, s.n)}</span></span>
+            <span><strong>{s.label}</strong><span class="muted small">{booksCount(locale, s.n, num(s.n))}</span></span>
           </a>
         ))}
       </div>
