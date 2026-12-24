@@ -24,9 +24,9 @@ import { FATAL, Phrases, recognizer, srClass, type Ahead, type SR } from "./reco
 const IDLE_MS = 90_000;
 /** What was said between two surahs is still read by the next within this time. */
 const CARRY_MS = 15_000;
-/** Nothing heard for this long: from a round that has not heard anything yet, and from one that has. */
+/** Nothing heard for this long, since a recitation began to listen and since its last words, is said. */
 const QUIET_NEW_MS = 9_000;
-const QUIET_MS = 20_000;
+const QUIET_MS = 12_000;
 /** The round starts this long after the cue has been spoken; the cue itself is waited for at most this long. */
 const CUE_GAP_MS = 400;
 const CUE_MAX_MS = 6_000;
@@ -157,6 +157,8 @@ export class PhoneListener implements Listener {
   private watch: ReturnType<typeof setInterval> | undefined;
   private timer: ReturnType<typeof setTimeout> | undefined;
   private failures = 0;
+  /** Something was heard since it began to listen, or since the round was changed. */
+  private heard = false;
   /** Changes when a round being prepared is no longer wanted. */
   private turn = 0;
 
@@ -239,6 +241,7 @@ export class PhoneListener implements Listener {
   private take() {
     clearTimeout(ear.idle);
     ear.user = this;
+    this.heard = false;
     const carried = ear.carry && Date.now() - ear.since < CARRY_MS;
     const between = carried ? ear.between : [];
     ear.carry = false;
@@ -283,6 +286,7 @@ export class PhoneListener implements Listener {
     const r = new Round(rec);
     ear.round = r;
     ear.used = true;
+    this.heard = false;
     try {
       sessionStorage.setItem(USED_KEY, "1");
     } catch {
@@ -322,6 +326,7 @@ export class PhoneListener implements Listener {
   private said(sure: string[], interim: string[]) {
     this.ready();
     if (!sure.length && !interim.length) return;
+    this.heard = true;
     this.failures = 0;
     this.ev.trouble(null);
     this.ev.level(0.35);
@@ -358,7 +363,7 @@ export class PhoneListener implements Listener {
     this.ev.passed(this.opened ? 0 : 1);
     const r = ear.round;
     if (this.opened || !r?.begun) return;
-    if (Date.now() - r.last >= (r.heard ? QUIET_MS : QUIET_NEW_MS)) this.ev.trouble("quiet");
+    if (Date.now() - r.last >= (this.heard ? QUIET_MS : QUIET_NEW_MS)) this.ev.trouble("quiet");
   }
 }
 

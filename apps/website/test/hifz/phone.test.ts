@@ -241,6 +241,23 @@ describe("«فوري» on iPhone", () => {
     s.cancel();
   });
 
+  it("a round that went deaf while it waited is noticed within seconds of going on", async () => {
+    const s = session(ikhlas);
+    s.start();
+    await pass(50);
+    await recite(ikhlas.slice(0, 4));
+    s.pause();
+    await pass(5000);
+    s.start();
+    await pass(10_000);
+    expect(s.trouble).toBe("quiet");
+    // The words come after all: it was only a silence.
+    await recite(ikhlas.slice(4, 8));
+    expect(s.trouble).toBe(null);
+    expect(right(s)).toBe(8);
+    s.cancel();
+  });
+
   it("before iOS 27 a new round needs no words first", async () => {
     Object.assign(navigator as object, { userAgent: IPHONE.replace("Version/27.2", "Version/26.5") });
     const s = session(ikhlas);
