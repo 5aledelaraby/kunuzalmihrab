@@ -6,10 +6,10 @@
  * Only for visitors signed in here; nobody else makes any request.
  */
 import { api, can, hint, me, signIn, SignedOut, type Me } from "../lib/qid";
+import { uiNumber } from "../lib/ui-text";
+import { isArabic as ar, tr } from "./ayah-tools-text";
 
-const ar = () => document.documentElement.lang === "ar";
-const tr = (a: string, e: string) => (ar() ? a : e);
-const num = (x: number) => x.toLocaleString(ar() ? "ar-EG" : "en");
+const num = (x: number) => uiNumber(x);
 const MUSHAF = 1;
 
 interface Collection {

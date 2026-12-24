@@ -1,0 +1,16 @@
+---
+/**
+ * The words of the tools under an ayah (questions, hadith, reflections, readings, notes, collections) in
+ * the page's language, for scripts/ayah-tools-text.ts. Arabic and English are in the scripts.
+ */
+import type { Locale } from "@mihrab/i18n";
+import { jsonLdScript } from "@mihrab/seo";
+
+interface Props {
+  locale: Locale;
+}
+const all = import.meta.glob<Record<string, string>>("../lib/ayah-tools-tr/*.json", { eager: true, import: "default" });
+const words = all[`../lib/ayah-tools-tr/${Astro.props.locale}.json`];
+---
+
+{words && <script is:inline type="application/json" data-ayah-tool-words set:html={jsonLdScript(words)} />}

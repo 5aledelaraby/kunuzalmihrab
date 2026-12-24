@@ -16,6 +16,7 @@ import collections
 import csv
 import hashlib
 import json
+import os
 import re
 import sys
 from multiprocessing import Pool
@@ -32,7 +33,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "data" / "books"
 
 PART = 7000  # letters in one reading page (about five printed pages)
-PACK = 480_000  # bytes of one file a phone downloads (about 105 KB on the wire)
+PACK = int(os.environ.get("PACK", 480_000))  # bytes of one file a phone downloads (about 105 KB on the wire)
 SHELF = 150_000  # bytes of one file of contents: small books share one
 BUNDLE = 24_000_000  # bytes of one file in the repository, which holds many packs end to end
 

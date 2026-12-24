@@ -4,10 +4,10 @@
  * scripts/ayah-extras.ts only for signed-in visitors.
  */
 import { api, can, decodeEntities, me, signIn, SignedOut } from "../lib/qid";
+import { uiNumber } from "../lib/ui-text";
+import { tr } from "./ayah-tools-text";
 
-const ar = () => document.documentElement.lang === "ar";
-const tr = (a: string, e: string) => (ar() ? a : e);
-const num = (x: number) => x.toLocaleString(ar() ? "ar-EG" : "en");
+const num = (x: number) => uiNumber(x);
 
 export interface ReflectPost {
   id?: number;
@@ -40,13 +40,13 @@ function needsScope(into: HTMLElement) {
     "p",
     "qa-by",
     tr(
-      "لتفعيل هذه الخاصية، سجّل الدخول بحساب Quran ID مرة أخرى. ",
-      "To use this, sign in with Quran ID again. ",
+      "لتفعيل هذه الخاصية، سجّل الدخول بحساب Quran ID مرة أخرى.",
+      "To use this, sign in with Quran ID again.",
     ),
   );
   const b = button(tr("الدخول", "Sign in"));
   b.addEventListener("click", signIn);
-  p.append(b);
+  p.append(" ", b);
   into.append(p);
 }
 

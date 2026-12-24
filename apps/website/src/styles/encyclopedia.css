@@ -1,0 +1,241 @@
+/* The encyclopedia: its front page, a topic's page and the surahs in the books of tafsir. */
+.en section {
+  margin-block-start: var(--space-6);
+}
+.en-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.en-head h1 {
+  margin-block-end: var(--space-1);
+}
+.en-head p {
+  margin-block-end: var(--space-2);
+}
+.en-head img {
+  flex: none;
+}
+.en-find {
+  position: relative;
+  margin-block: var(--space-3) var(--space-2);
+}
+.en-find svg {
+  position: absolute;
+  inset-inline-start: 0.9rem;
+  inset-block-start: calc(50% - 0.65rem);
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+.en-find .input {
+  padding-inline-start: 2.6rem;
+  border-radius: var(--radius-pill);
+}
+.en-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.en-numbers a {
+  display: grid;
+  justify-items: center;
+  padding: var(--space-2);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--c) 8%, var(--color-bg));
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+.en-numbers strong {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--c) 72%, var(--color-text));
+}
+.en-numbers span {
+  font-size: var(--text-sm);
+}
+.en-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+.en-section {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--c) 22%, var(--color-border));
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--c) 9%, var(--color-bg)),
+    color-mix(in srgb, var(--c) 3%, var(--color-bg))
+  );
+  scroll-margin-top: 5rem;
+}
+.en-section h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-end: var(--space-2);
+  font-size: var(--text-lg);
+}
+.en-section[hidden],
+.en-topics li[hidden] {
+  display: none;
+}
+.en-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.en-topics a,
+.en-more a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.4rem;
+  padding: 0.2rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--c, var(--color-primary)) 26%, var(--color-border));
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+.en-topics a:hover,
+.en-more a:hover {
+  border-color: var(--c, var(--color-primary));
+}
+.en-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block-start: var(--space-3);
+}
+.en-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
+  gap: var(--space-2);
+}
+.en-tiles a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 4rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--c) 22%, var(--color-border));
+  background: color-mix(in srgb, var(--c) 7%, var(--color-bg));
+  color: inherit;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.en-tiles a:hover {
+  border-color: var(--c);
+}
+.en-tiles img {
+  flex: none;
+}
+.en-tiles strong {
+  display: block;
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+/* ---------------------------------------------------------------- a topic */
+.en-quote {
+  position: relative;
+  margin: var(--space-4) 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--c) 22%, var(--color-border));
+  background: color-mix(in srgb, var(--c) 7%, var(--color-bg));
+}
+.en-quote p {
+  margin-block-end: var(--space-3);
+  font-size: 1.12rem;
+  line-height: 2;
+}
+.en-quote footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.en-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 0 var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.en-list a {
+  display: block;
+  padding: 0.65rem 0.2rem;
+  border-block-end: 1px solid var(--color-border);
+  color: inherit;
+  text-decoration: none;
+}
+.en-list a:hover strong {
+  color: var(--color-link);
+}
+.en-list strong {
+  display: block;
+  font-weight: 600;
+}
+.en-group h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block: var(--space-4) var(--space-1);
+  font-size: var(--text-lg);
+}
+.en-group summary {
+  min-block-size: var(--touch);
+  display: flex;
+  align-items: center;
+  color: var(--color-link);
+  cursor: pointer;
+}
+.en-next {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+.en-next a:last-child {
+  text-align: end;
+  justify-content: flex-end;
+}
+
+/* ---------------------------------------------------------------- the surahs in the books of tafsir */
+.en-surah {
+  border-block-end: 1px solid var(--color-border);
+  scroll-margin-top: 5rem;
+}
+.en-surah summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 3rem;
+  cursor: pointer;
+}
+.en-surah summary span:first-child {
+  inline-size: 2.2rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+.en-surah[hidden] {
+  display: none;
+}
+.en-surah .en-topics {
+  padding-block: var(--space-1) var(--space-4);
+}

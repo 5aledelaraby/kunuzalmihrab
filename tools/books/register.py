@@ -12,6 +12,7 @@ WHAT = {
     "books": "one line per book: its slug, chapters, printed pages and opening",
     "words": "the index of the words in the texts, for search",
     "manifest": "which books are in which files",
+    "topics": "for each topic of the encyclopedia, the chapters on it in the books and the opening words of one",
 }
 LICENCE = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
 

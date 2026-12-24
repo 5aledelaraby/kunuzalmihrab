@@ -4,6 +4,7 @@
  * with their text from Quran Foundation, a link to read them in place, and a remove button.
  */
 import { t } from "@mihrab/i18n";
+import AyahToolWords from "../../components/AyahToolWords.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { surahs } from "../../lib/data";
@@ -30,6 +31,7 @@ const names = surahs.map((s) => (ar ? s.nameArabic : s.nameSimple));
       <h2>{t(locale, "bookmarks.collections")}</h2>
       <div class="coll-holder" data-coll-list></div>
     </section>
+    <AyahToolWords locale={locale} />
   </div>
 </Base>
 

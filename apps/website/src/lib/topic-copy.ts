@@ -161,6 +161,21 @@ const AFTER_AN: [RegExp, string][] = [
 /** Passages named by themselves: «ما السورة التي تحدثت عن أول ما نزل» asks nothing. */
 const NOT_ASKED = new Set(["almuawwidhat", "awwal-ma-nazal", "asma-allah-alhusna"]);
 
+/** Short questions people ask that the ayahs of a topic answer by themselves, each with its place. */
+const ALSO_ASKED: Record<string, TopicCopy["answers"]> = {
+  alkutub: [
+    {
+      q: "ما الكتاب الذي أُنزل على موسى عليه السلام؟",
+      a: "التوراة، كما في التفسير الميسّر للآية ٣ من سورة آل عمران والآية ٤٣ من سورة القصص.",
+    },
+    { q: "على من أُنزل الإنجيل؟", a: "على عيسى عليه السلام، كما في الآية ٤٦ من سورة المائدة." },
+    {
+      q: "على من أُنزل الزبور؟",
+      a: "على داود عليه السلام، كما في الآية ١٦٣ من سورة النساء والآية ٥٥ من سورة الإسراء.",
+    },
+  ],
+};
+
 const TIMES = new Intl.PluralRules("ar");
 function times(n: number): string {
   const form = TIMES.select(n);
@@ -184,7 +199,7 @@ function arabicCopy(tp: TopicEntry, bySurah: Map<number, number[]>): TopicCopy {
       : names.length === 2
         ? `سورتي ${names[0]!} و${names[1]!}`
         : `سور ${names.slice(0, 6).join("، ")}`;
-  const answers: TopicCopy["answers"] = [];
+  const answers: TopicCopy["answers"] = [...(ALSO_ASKED[tp.slug] ?? [])];
   // «غزوة بدر», «قصة قارون»: a story is searched by its name; the rest by «آيات عن…».
   const story = tp.kind === "passage" || tp.ar.startsWith("قصة");
 

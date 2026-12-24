@@ -127,7 +127,7 @@ export const localePaths = () => LOCALES.map((locale) => ({ params: { locale } }
 export const fullLocalePaths = () => FULL_LOCALES.map((locale) => ({ params: { locale } }));
 /** Paths that exist only in the full languages (other languages are redirected by the site worker). */
 export const FULL_ONLY =
-  /^\/(quran\/(page|hizb)(\/|$)|reciters\/|hadith\/|tajweed(\/|$)|stories(\/|$)|books\/|library$|encyclopedia$|sources$)/;
+  /^\/(quran\/(page|hizb)(\/|$)|reciters\/|hadith\/|tajweed(\/|$)|stories(\/|$)|books\/|library$|encyclopedia(\/|$)|sources$)/;
 /** The languages the memorization articles and the guides are written in (lib/articles-i18n.ts). */
 export const ARTICLE_LOCALES = [
   "ar",
@@ -173,6 +173,13 @@ export function assertLocale(value: string | undefined): Locale {
   if (!isLocale(value)) throw new Error(`Unknown locale ${value}`);
   return value;
 }
+
+/**
+ * A link from a menu to one of the site's sections. Some are in Arabic and English only: the other
+ * languages link straight to the English page, where the worker would redirect them anyway.
+ */
+export const sectionHref = (locale: Locale, path: string) =>
+  `/${localesFor(path).includes(locale) ? locale : "en"}${path}`;
 
 /** Locale-prefixed internal link. */
 export const href = (locale: Locale, path = "") => `/${locale}${path}`;

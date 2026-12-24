@@ -1,7 +1,11 @@
 import { t } from "@mihrab/i18n";
 import type { APIRoute } from "astro";
 import { juzIndex, surahs } from "../lib/data";
+import { COLLECTIONS, hadithCount } from "../lib/hadith-books";
+import { EGYPT_CITIES } from "../lib/prayer-cities";
 import { SITE_URL, policy } from "../lib/site";
+import { STORIES } from "../lib/stories";
+import { storyTitle } from "../lib/story-copy";
 import { TOPICS, TOPIC_CATEGORIES, TOPIC_CATEGORY } from "../lib/topics";
 import { MORE_TOPICS } from "../lib/topics-more";
 
@@ -65,8 +69,24 @@ export const GET: APIRoute = () => {
                 ]
               : [];
           }),
+          "## Stories — قصص القرآن",
+          "",
+          ...STORIES.filter((s) => s.published).map(
+            (s) =>
+              `- [${storyTitle(s, "ar")} — ${storyTitle(s, "en")}](${site}/ar/stories/${s.id}) · [English](${site}/en/stories/${s.id})`,
+          ),
+          "",
         ]
       : []),
+    "## Hadith — الأحاديث",
+    "",
+    ...COLLECTIONS.map((c) => `- [${c.ar} — ${c.en}](${site}/ar/hadith/${c.id}) · ${hadithCount(c)} hadith`),
+    "",
+    "## Prayer times in Egypt — مواقيت الصلاة في مصر",
+    "",
+    `- [إمساكية رمضان — Ramadan timetable](${site}/ar/prayer/ramadan)`,
+    ...EGYPT_CITIES.map((c) => `- [${c.name}](${site}/ar/prayer/${c.slug})`),
+    "",
     "## Other sections",
     "",
     `- [حفظ القرآن وتسميعه — Memorize the Quran](${site}/ar/hifz) (listen and repeat, recite and check, spaced review, daily plan)`,
@@ -74,7 +94,7 @@ export const GET: APIRoute = () => {
     `- [فهرس السور — Surah index](${site}/ar/quran/fahras) · [آيات السجدة — Sajdah ayahs](${site}/ar/quran/sajdah)`,
     `- [الأحاديث — Hadith](${site}/ar/hadith) · [الأذكار — Adhkar](${site}/ar/adhkar) · [الأدعية — Duas](${site}/ar/duas) · [الموسوعة — Encyclopedia](${site}/ar/encyclopedia)`,
     `- [صانع فيديو الآيات — Ayah video maker](${site}/ar/media) · [اختبر حفظك — Test your memorization](${site}/ar/games)`,
-    `- [تعليم القرآن بالتجويد — Learn tajweed](${site}/ar/tajweed) · [صحيح البخاري](${site}/ar/hadith/bukhari) · [صحيح مسلم](${site}/ar/hadith/muslim) · [الأربعون النووية](${site}/ar/hadith/nawawi) · [مواقيت الصلاة — Prayer times](${site}/ar/prayer)`,
+    `- [تعليم القرآن بالتجويد — Learn tajweed](${site}/ar/tajweed) · [مواقيت الصلاة — Prayer times](${site}/ar/prayer) · [القبلة — Qibla](${site}/ar/qibla)`,
     "",
     "## Sources",
     "",
