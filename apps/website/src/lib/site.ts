@@ -174,5 +174,12 @@ export function assertLocale(value: string | undefined): Locale {
   return value;
 }
 
+/**
+ * A link from a menu to one of the site's sections. Some are in Arabic and English only: the other
+ * languages link straight to the English page, where the worker would redirect them anyway.
+ */
+export const sectionHref = (locale: Locale, path: string) =>
+  `/${localesFor(path).includes(locale) ? locale : "en"}${path}`;
+
 /** Locale-prefixed internal link. */
 export const href = (locale: Locale, path = "") => `/${locale}${path}`;

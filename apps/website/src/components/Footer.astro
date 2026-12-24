@@ -2,7 +2,7 @@
 import { t, type Locale } from "@mihrab/i18n";
 import { OWNER } from "../lib/owner";
 import { articleWords } from "../lib/articles-i18n";
-import { ARTICLE_LOCALES, PUBLIC_SITE } from "../lib/site";
+import { ARTICLE_LOCALES, PUBLIC_SITE, sectionHref } from "../lib/site";
 import { SITE_GROUPS } from "../lib/site-groups";
 
 interface Props {
@@ -23,7 +23,7 @@ const guidesWord = articleWords(guidesLocale);
             <ul>
               {g.items.map((i) => (
                 <li>
-                  <a href={`/${locale}${i.href}`}>{t(locale, i.label)}</a>
+                  <a href={sectionHref(locale, i.href)}>{t(locale, i.label)}</a>
                 </li>
               ))}
             </ul>

@@ -12,7 +12,7 @@ import { TOPICS } from "../../lib/topics";
 import Wordmark from "../../components/Wordmark.astro";
 import Base from "../../layouts/Base.astro";
 import { defaultRecitation, surahs } from "../../lib/data";
-import { PUBLIC_SITE, SITE_URL, assertLocale, localePaths, policy, visibleSections } from "../../lib/site";
+import { PUBLIC_SITE, SITE_URL, assertLocale, localePaths, policy, sectionHref, visibleSections } from "../../lib/site";
 import { surahName } from "../../lib/names";
 import { SITE_GROUPS } from "../../lib/site-groups";
 import { OWNER } from "../../lib/owner";
@@ -90,7 +90,7 @@ const names = surahs.map((s) => surahName(s, locale));
           <ul class="tiles plain">
             {g.items.map((it) => (
               <li>
-                <a class="tile" href={`/${locale}${it.href}`} style={`--c:${sectionStyle(it.href).c}`}>
+                <a class="tile" href={sectionHref(locale, it.href)} style={`--c:${sectionStyle(it.href).c}`}>
                   <span class="tile-icon cl">
                     <ColorIcon href={it.href} size={34} />
                   </span>
@@ -137,7 +137,7 @@ const names = surahs.map((s) => surahName(s, locale));
             <nav class="hq-tabs" aria-label={t(locale, "nav.quran")}>
               <a aria-current="page" href={`/${locale}/quran`}>{t(locale, "quran.surahs")}</a>
               <a href={`/${locale}/quran/juz`}>{t(locale, "quran.juzs")}</a>
-              <a href={`/${locale}/quran/page/1`}>{t(locale, "quran.pages")}</a>
+              <a href={sectionHref(locale, "/quran/page/1")}>{t(locale, "quran.pages")}</a>
             </nav>
           </div>
           <ul class="grid list plain hq-list">
@@ -206,7 +206,7 @@ const names = surahs.map((s) => surahName(s, locale));
         visibleSections(taxonomy.pillars).map((p, i) => (
           <li style={`--c:${p.href ? sectionStyle(p.href).c : PALETTE[i % PALETTE.length]}`}>
             {p.href ? (
-              <a class="card pillar" href={`/${locale}${p.href}`}>
+              <a class="card pillar" href={sectionHref(locale, p.href)}>
                 <span class="pillar-name">
                   <span class="pillar-ic cl"><ColorIcon href={p.href} size={22} /></span>
                   {locale === "ar" ? p.ar : p.en}

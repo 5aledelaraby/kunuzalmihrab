@@ -1,6 +1,6 @@
 ---
 import { LOCALES, LOCALE_INFO, t, type Locale } from "@mihrab/i18n";
-import { localesFor } from "../lib/site";
+import { localesFor, sectionHref } from "../lib/site";
 import ColorIcon from "./ColorIcon.astro";
 import Icon from "./Icon.astro";
 import { SITE_GROUPS } from "../lib/site-groups";
@@ -31,7 +31,7 @@ const mainHrefs = new Set(links.map((l) => l.href));
 const moreGroups = SITE_GROUPS.map((g) => ({
   title: t(locale, g.title),
   items: g.items
-    .map((i) => ({ href: `/${locale}${i.href}`, label: t(locale, i.label) }))
+    .map((i) => ({ href: sectionHref(locale, i.href), label: t(locale, i.label) }))
     .filter((i) => !mainHrefs.has(i.href)),
 })).filter((g) => g.items.length);
 const moreLinks = moreGroups.flatMap((g) => g.items);
