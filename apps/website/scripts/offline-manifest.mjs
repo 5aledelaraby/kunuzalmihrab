@@ -43,7 +43,11 @@ const TOOLS = [
   "contact",
 ];
 const pages = {};
-for (const l of ["ar", "en"]) {
+// Every language of the site: the folders of dist/ that hold a Quran index.
+const languages = readdirSync(dist).filter(
+  (d) => /^[a-z]{2}$/.test(d) && existsSync(join(dist, d, "quran.html")),
+);
+for (const l of languages) {
   const list = [`/${l}`, `/${l}/quran`];
   for (let n = 1; n <= 114; n++) list.push(`/${l}/quran/${n}`);
   for (const t of TOOLS) list.push(`/${l}/${t}`);
@@ -51,7 +55,7 @@ for (const l of ["ar", "en"]) {
 }
 
 const hash = createHash("sha1");
-for (const p of [...assets, ...pages.ar, ...pages.en]) {
+for (const p of [...assets, ...Object.values(pages).flat()]) {
   const f =
     existsSync(join(dist, p)) && statSync(join(dist, p)).isFile() ? join(dist, p) : join(dist, `${p}.html`);
   hash.update(p).update(readFileSync(f));
@@ -59,5 +63,5 @@ for (const p of [...assets, ...pages.ar, ...pages.en]) {
 const version = hash.digest("hex").slice(0, 12);
 writeFileSync(join(dist, "offline-manifest.json"), JSON.stringify({ version, assets, pages }));
 console.log(
-  `offline manifest ${version}: ${assets.length} files, ${pages.ar.length} + ${pages.en.length} pages`,
+  `offline manifest ${version}: ${assets.length} files, ${pages.ar.length} pages in ${languages.length} languages`,
 );

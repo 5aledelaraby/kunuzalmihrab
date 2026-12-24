@@ -82,7 +82,7 @@ const jsonLd = [
     </header>
     <form class="en-find" role="search" action={at("/books/search")}>
       <Icon name="search" />
-      <input class="input" type="search" name="q" data-en-find dir="auto" autocomplete="off" enterkeyhint="search" placeholder={L("ابحث عن موضوع: الزكاة، الصبر، غزوة بدر…", "Find a topic: zakah, patience, Badr…")} aria-label={L("ابحث في موضوعات الموسوعة", "Search the encyclopedia's topics")} />
+      <input class="input" type="search" name="q" data-en-find dir={ar ? "rtl" : "auto"} autocomplete="off" enterkeyhint="search" placeholder={L("ابحث عن موضوع: الزكاة، الصبر، غزوة بدر…", "Find a topic: zakah, patience, Badr…")} aria-label={L("ابحث في موضوعات الموسوعة", "Search the encyclopedia's topics")} />
     </form>
     <p class="muted" data-en-none role="status" hidden>{L("لا يوجد موضوع بهذا الاسم. اضغط بحث لتبحث عنه في نصوص الكتب.", "No topic by this name. Press search to look inside the books.")}</p>
     <ul class="en-numbers" data-en-rest>

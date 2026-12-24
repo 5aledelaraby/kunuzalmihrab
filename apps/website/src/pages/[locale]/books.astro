@@ -49,7 +49,7 @@ const jsonLd = [
     </header>
     <form class="bk-find" action={`/${to}/books/search`} role="search" data-find>
       <Icon name="search" />
-      <input class="input" type="search" name="q" placeholder={W.find} aria-label={W.find} autocomplete="off" dir="auto" enterkeyhint="search" />
+      <input class="input" type="search" name="q" placeholder={W.find} aria-label={W.find} autocomplete="off" dir={ar ? "rtl" : "auto"} enterkeyhint="search" />
       <button class="btn btn-primary">{W.inside}</button>
     </form>
     <div class="bk-found" data-found role="status" aria-live="polite"></div>

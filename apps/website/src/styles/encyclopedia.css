@@ -170,6 +170,9 @@
   justify-content: space-between;
   gap: var(--space-2);
 }
+.en-quote cite {
+  font-style: normal;
+}
 .en-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));

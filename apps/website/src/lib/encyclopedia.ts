@@ -98,6 +98,14 @@ const LOOK: Record<string, [string, string]> = {
   usul: ["s/surah-index", "#5b6abf"],
   arabic: ["s/memorisation", "#8a6a3a"],
 };
+/** A chapter's name without the edition's numbering and brackets: "( 9 كتاب الزكاة )" → "كتاب الزكاة". */
+const plain = (title: string) => {
+  const name = title
+    .replace(/^[^\p{L}«]+/u, "")
+    .replace(/ \) \d+$/, "")
+    .replace(/[\s[(:،.*"]+$/u, "");
+  return (/[([]/.test(name) ? name : name.replace(/[)\]]/g, "").replace(/[\s:،.]+$/u, "")) || title;
+};
 const address = (slug: string, part: number, block: number) =>
   `/books/${slug}#${part + 1}${block > 0 ? `.${block + 1}` : ""}`;
 
@@ -175,7 +183,7 @@ for (const [section, slug = "", ar = "", en = "", names = "", not = "", links = 
   const own = links.split(" ").filter(Boolean).map(linkTo);
   const chapters = f.chapters.flatMap(([b, title, part, block]) => {
     const book = bookOf.get(b);
-    return book ? [{ book, title, href: address(b, part, block) }] : [];
+    return book ? [{ book, title: plain(title), href: address(b, part, block) }] : [];
   });
   const q = f.quote;
   const quoted = q && bookOf.get(q[0]);
