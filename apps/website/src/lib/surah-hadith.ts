@@ -8,10 +8,10 @@
 import { formatNumber } from "@mihrab/i18n";
 import { bookTitle, collection } from "./hadith-books";
 
-type Ref = ["bukhari" | "muslim" | "tirmidhi", number];
+export type HadithRef = ["bukhari" | "muslim" | "tirmidhi" | "ibnmajah", number];
 
 /** `asked` marks the surahs whose hadith are about the merit of reading them. */
-const REFS: Record<number, { asked?: true; refs: Ref[] }> = {
+const REFS: Record<number, { asked?: true; refs: HadithRef[] }> = {
   1: {
     asked: true,
     refs: [
@@ -116,7 +116,7 @@ export interface QuotedHadith {
   href: string;
 }
 
-export function hadithByNumber([id, n]: Ref): QuotedHadith {
+export function hadithByNumber([id, n]: HadithRef): QuotedHadith {
   const c = collection(id);
   for (const b of c?.books ?? []) {
     const hit = b.h.find((h) => h[0] === String(n));
@@ -133,7 +133,7 @@ export function hadithByNumber([id, n]: Ref): QuotedHadith {
 /** Whether the page of a surah has a section on the merit of reading it. */
 export const hasMerit = (surah: number): boolean => REFS[surah]?.asked === true;
 
-const AYAH_REFS: Record<string, { title: string; ref: Ref }> = {
+const AYAH_REFS: Record<string, { title: string; ref: HadithRef }> = {
   "2:255": { title: "ما فضل آية الكرسي؟", ref: ["muslim", 810] },
   "2:285": { title: "ما فضل الآيتين من آخر سورة البقرة؟", ref: ["bukhari", 5009] },
   "2:286": { title: "ما فضل الآيتين من آخر سورة البقرة؟", ref: ["bukhari", 5009] },

@@ -2,6 +2,7 @@ import { t } from "@mihrab/i18n";
 import type { APIRoute } from "astro";
 import { juzIndex, surahs } from "../lib/data";
 import { COLLECTIONS, hadithCount } from "../lib/hadith-books";
+import { ADHKAR_PAGES } from "../lib/adhkar-pages";
 import { EGYPT_CITIES } from "../lib/prayer-cities";
 import { SITE_URL, policy } from "../lib/site";
 import { STORIES } from "../lib/stories";
@@ -81,6 +82,10 @@ export const GET: APIRoute = () => {
     "## Hadith — الأحاديث",
     "",
     ...COLLECTIONS.map((c) => `- [${c.ar} — ${c.en}](${site}/ar/hadith/${c.id}) · ${hadithCount(c)} hadith`),
+    "",
+    "## Adhkar and duas by occasion, from the hadith — أذكار وأدعية مكتوبة",
+    "",
+    ...ADHKAR_PAGES.map((p) => `- [${p.name}](${site}/ar/adhkar/${p.slug})`),
     "",
     "## Prayer times in Egypt — مواقيت الصلاة في مصر",
     "",

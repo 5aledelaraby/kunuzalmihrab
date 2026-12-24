@@ -4,6 +4,7 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { assertLocale, localePaths } from "../../lib/site";
 import { pageSeo } from "../../lib/page-seo";
+import { ADHKAR_PAGES } from "../../lib/adhkar-pages";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -99,6 +100,23 @@ const jsonLd = [
       }
     </ul>
 
+    {
+      locale === "ar" && (
+        <nav aria-labelledby="adhkar-pages">
+          <h2 id="adhkar-pages">أذكار وأدعية مكتوبة</h2>
+          <ul class="pages">
+            {ADHKAR_PAGES.map((p) => (
+              <li>
+                <a class="btn" href={`/ar/adhkar/${p.slug}`}>
+                  {p.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+
     <h2>{L.tasbih}</h2>
     <section class="tasbih card" data-tasbih>
       <div class="row">
@@ -132,6 +150,14 @@ const jsonLd = [
     padding: 0;
     display: grid;
     gap: var(--space-3);
+  }
+  .pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-5);
+    padding: 0;
+    list-style: none;
   }
   .dhikr {
     font-family: var(--font-quran, inherit);

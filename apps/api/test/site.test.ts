@@ -58,8 +58,15 @@ describe("pages made only in Arabic and English", () => {
     // The juz pages are in every language.
     const juz = await site.fetch(new Request("https://kunuzalmihrab.com/ur/quran/juz/30"), env, ctx);
     expect(juz.status).toBe(200);
-    // Tajweed lessons and hadith books.
-    for (const path of ["tajweed", "tajweed/madd", "tajweed/matn/tuhfa", "hadith/bukhari/2"]) {
+    // Tajweed lessons, hadith books and stories.
+    for (const path of [
+      "tajweed",
+      "tajweed/madd",
+      "tajweed/matn/tuhfa",
+      "hadith/bukhari/2",
+      "stories",
+      "stories/yusuf",
+    ]) {
       const r = await site.fetch(new Request(`https://kunuzalmihrab.com/tr/${path}`), env, ctx);
       expect(r.headers.get("location")).toBe(`https://kunuzalmihrab.com/en/${path}`);
     }

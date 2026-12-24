@@ -1,6 +1,6 @@
 ---
 import { LOCALES, LOCALE_INFO, t, type Locale } from "@mihrab/i18n";
-import { localesFor, sectionHref } from "../lib/site";
+import { localesFor, parentPath, sectionHref } from "../lib/site";
 import ColorIcon from "./ColorIcon.astro";
 import Icon from "./Icon.astro";
 import { SITE_GROUPS } from "../lib/site-groups";
@@ -47,7 +47,7 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
     <div class="actions">
       {
         path !== "" && (
-          <a class="btn btn-icon on-band back" href={`/${locale}${path.split("/").slice(0, -1).join("/")}`} data-back aria-label={t(locale, "nav.back")} title={t(locale, "nav.back")}>
+          <a class="btn btn-icon on-band back" href={`/${locale}${parentPath(path)}`} data-back aria-label={t(locale, "nav.back")} title={t(locale, "nav.back")}>
             <Icon name="chevron" />
           </a>
         )
