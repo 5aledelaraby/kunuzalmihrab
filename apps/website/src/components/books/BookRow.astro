@@ -1,0 +1,29 @@
+---
+/** One book in a list: its cover, title, author and size. */
+import type { Locale } from "@mihrab/i18n";
+import { formatNumber } from "@mihrab/i18n";
+import type { Book } from "../../lib/books/catalog";
+import { bookWords } from "../../lib/books/ui";
+import BookCover from "./BookCover.astro";
+
+interface Props {
+  locale: Locale;
+  book: Book;
+  /** Leave the author out (on the author's own list). */
+  plain?: boolean;
+}
+const { locale, book, plain = false } = Astro.props;
+const ar = locale === "ar";
+const L = bookWords(locale);
+const n = (v: number) => formatNumber(ar ? "ar" : "en", v).replace(/[,٬]/g, "");
+---
+
+<a class="bk-row" href={`/${ar ? "ar" : "en"}/books/${book.slug}`}>
+  <BookCover book={book} size="s" />
+  <span class="bk-row-in">
+    <strong>{ar ? book.ar : book.en}</strong>
+    {!ar && <span class="bk-row-ar" lang="ar" dir="rtl">{book.ar}</span>}
+    {!plain && <span class="muted small">{ar ? book.author.ar : book.author.en} · {n(book.author.ah)} {L.ah}</span>}
+    <span class="muted small bk-row-about">{ar ? book.aboutAr : book.aboutEn}</span>
+  </span>
+</a>

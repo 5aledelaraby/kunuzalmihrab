@@ -84,6 +84,7 @@ export const id: Translated = {
   "brand.description": "Platform lengkap untuk ilmu Al-Qur'an dan keislaman.",
   "nav.library": "Pustaka saya",
   "nav.encyclopedia": "Ensiklopedia",
+  "nav.books": "Kitab-kitab Islam",
   "nav.sources": "Sumber",
   "nav.privacy": "Privasi",
   "footer.rights": "Hak cipta dilindungi © Kunuz Al Mihrab (kunuzalmihrab.com)",

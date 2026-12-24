@@ -84,6 +84,7 @@ export const ur: Translated = {
   "brand.description": "قرآن اور اسلامی علوم کا ایک جامع پلیٹ فارم۔",
   "nav.library": "میری لائبریری",
   "nav.encyclopedia": "انسائیکلوپیڈیا",
+  "nav.books": "اسلامی کتب",
   "nav.sources": "مآخذ",
   "nav.privacy": "رازداری",
   "footer.rights": "جملہ حقوق محفوظ ہیں © کنوز المحراب (kunuzalmihrab.com)",

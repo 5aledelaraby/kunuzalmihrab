@@ -35,6 +35,10 @@ export const KEYS = {
   asmaa: "asmaa",
   // The compass: the visitor already let the browser share the heading.
   compass: "compass",
+  // The books: where each one was left, the reader's own bookmarks, and how the text looks.
+  books: "books",
+  bookMarks: "book-marks",
+  bookReader: "book-reader",
 } as const;
 type Key = (typeof KEYS)[keyof typeof KEYS];
 
@@ -71,6 +75,29 @@ export interface RecentAudio {
   recitationId: number;
   reciterId: number;
   surah: number;
+  at: number;
+}
+
+/** Where a book was left: newest first, one entry for each book. */
+export interface BookPlace {
+  slug: string;
+  title: string;
+  /** Page and block, from 0. */
+  part: number;
+  block: number;
+  /** How far into the book, 0 to 1. */
+  at01: number;
+  chapter?: string;
+  at: number;
+}
+export interface BookMark {
+  slug: string;
+  title: string;
+  part: number;
+  block: number;
+  /** The paragraph's first words, as they stand in the book. */
+  words: string;
+  chapter?: string;
   at: number;
 }
 

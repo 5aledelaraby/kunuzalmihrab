@@ -1,5 +1,6 @@
 import { COLLECTIONS } from "./hadith-books";
 import { LESSONS } from "./tajweed-lessons";
+import { AUTHORS, BOOKS, SUBJECTS, booksIn } from "./books/catalog";
 import { alternates, localizedUrl, type SitemapUrl } from "@mihrab/seo";
 import { ayahs, pageIndex, reciters, riwayat, surahs } from "./data";
 import { GUIDES } from "./guides";
@@ -75,6 +76,13 @@ export const SITEMAPS = {
         ]
       : [],
   ayahs: () => (policy.quranText ? ayahs.flatMap((a) => variants(`/quran/${a.surah}/${a.ayah}`)) : []),
+  books: () => [
+    ...variants("/books"),
+    ...variants("/books/search"),
+    ...(AUTHORS.length > 0 ? variants("/books/authors") : []),
+    ...SUBJECTS.filter((s) => booksIn(s.id).length > 0).flatMap((s) => variants(`/books/subject/${s.id}`)),
+    ...BOOKS.flatMap((b) => variants(`/books/${b.slug}`)),
+  ],
   reciters: () =>
     policy.reciters
       ? [

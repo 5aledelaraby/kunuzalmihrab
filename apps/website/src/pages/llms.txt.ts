@@ -1,5 +1,6 @@
 import { t } from "@mihrab/i18n";
 import type { APIRoute } from "astro";
+import { BOOKS } from "../lib/books/catalog";
 import { SITE_URL, policy } from "../lib/site";
 
 /** /llms.txt: a short Markdown map of the site for AI assistants (llmstxt.org). */
@@ -36,6 +37,7 @@ export const GET: APIRoute = () => {
     `- [تعليم القرآن بالتجويد — Learn tajweed](${site}/ar/tajweed): 12 lessons with coloured examples from the Quran, Tuhfat al-Atfal and al-Jazariyyah in full, «name the rule» practice`,
     `- [اختبر حفظك — Test your memorization](${site}/ar/games)`,
     `- [الأحاديث — Hadith](${site}/ar/hadith): Sahih al-Bukhari, Sahih Muslim and an-Nawawi's Forty, book by book; [الأذكار — Adhkar](${site}/ar/adhkar)`,
+    `- [الكتب الإسلامية — Islamic books](${site}/ar/books): ${BOOKS.length} classic books in Arabic in full (tafsir, hadith, creed, fiqh, seerah, history, language), a page per book with its contents, and [search inside all of them](${site}/ar/books/search)`,
     `- [مواقيت الصلاة والقبلة — Prayer times and qibla](${site}/ar/prayer)`,
     `- [الموسوعة — Encyclopedia](${site}/ar/encyclopedia)`,
     `- [English home](${site}/en)`,

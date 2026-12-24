@@ -1,0 +1,57 @@
+---
+/** Search inside all the books at once (scripts/books/library-search.ts). */
+import { formatNumber } from "@mihrab/i18n";
+import "../../../styles/books.css";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Base from "../../../layouts/Base.astro";
+import { BOOKS, BOOKS_VERSION, SUBJECTS, TEXT_VERSION, booksIn } from "../../../lib/books/catalog";
+import { SHELF } from "../../../lib/books/shelf-i18n";
+import { bookWords } from "../../../lib/books/ui";
+import { assertLocale, fullLocalePaths } from "../../../lib/site";
+
+export const getStaticPaths = fullLocalePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const L = bookWords(locale);
+const W = SHELF[locale];
+const n = formatNumber(ar ? "ar" : "en", BOOKS.length);
+const title = ar ? `البحث في نصوص ${n} كتابًا إسلاميًا` : `Search inside ${n} Islamic books`;
+const description = ar
+  ? "اكتب كلمة أو جملة بالعربية وشاهد مواضعها في كتب التفسير والحديث والفقه والسيرة واللغة، مع رابط يفتح الكتاب على الموضع نفسه."
+  : "Type Arabic words and see where they stand in the books of tafsir, hadith, fiqh, seerah and language, with a link that opens each book at the place.";
+const more = {
+  all: ar ? "كل الأقسام" : "All subjects",
+  allBooks: ar ? "كل الكتب" : "All books",
+  inBooks: ar ? "{n} موضع في {b} كتاب" : "{n} places in {b} books",
+  examples: ar ? "أمثلة" : "Examples",
+};
+const examples = ["إنما الأعمال بالنيات", "الصبر على البلاء", "بر الوالدين", "ليلة القدر", "صلاة الجمعة", "حسن الخلق"];
+---
+
+<Base locale={locale} title={title} description={description} path="/books/search">
+  <div class="reading bk-shelf" data-library-search data-locale={locale} data-v={BOOKS_VERSION} data-tv={TEXT_VERSION} data-words={JSON.stringify({ ...L, ...more })}>
+    <Breadcrumbs locale={locale} items={[{ name: L.books, href: `/${locale}/books` }, { name: L.searchAll, href: `/${locale}/books/search` }]} />
+    <h1>{L.searchAll}</h1>
+    <form class="bk-search" data-form role="search">
+      <input class="input" type="search" name="q" dir="auto" placeholder={L.searchHint} aria-label={L.searchAll} autocomplete="off" enterkeyhint="search" />
+      <div class="bk-search-row">
+        <label class="bk-check"><input type="checkbox" name="phrase" />{L.phrase}</label>
+        <select class="input" name="in" aria-label={W.subjects}>
+          <option value="">{more.all}</option>
+          {SUBJECTS.filter((s) => booksIn(s.id).length > 0).map((s) => <option value={s.id}>{ar ? s.ar : s.en}</option>)}
+        </select>
+      </div>
+    </form>
+    <p class="muted" data-count role="status" aria-live="polite"></p>
+    <div class="bk-chips" data-books></div>
+    <div class="bk-results" data-results></div>
+    <div class="bk-chips" data-examples aria-label={more.examples}>
+      {examples.map((x) => <button type="button" lang="ar" dir="rtl">{x}</button>)}
+    </div>
+    <p><a class="btn" href={`/${locale}/books`}>{W.title}</a></p>
+  </div>
+</Base>
+
+<script>
+  import "../../../scripts/books/library-search";
+</script>

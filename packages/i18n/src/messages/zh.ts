@@ -84,6 +84,7 @@ export const zh: Translated = {
   "brand.description": "全面的古兰经与伊斯兰知识平台。",
   "nav.library": "我的书库",
   "nav.encyclopedia": "百科",
+  "nav.books": "伊斯兰书籍",
   "nav.sources": "资料来源",
   "nav.privacy": "隐私",
   "footer.rights": "版权所有 © Kunuz Al Mihrab (kunuzalmihrab.com)",

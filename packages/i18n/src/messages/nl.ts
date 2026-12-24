@@ -84,6 +84,7 @@ export const nl: Translated = {
   "brand.description": "Een volledig platform voor kennis over de Koran en de islam.",
   "nav.library": "Mijn bibliotheek",
   "nav.encyclopedia": "Encyclopedie",
+  "nav.books": "Islamitische boeken",
   "nav.sources": "Bronnen",
   "nav.privacy": "Privacy",
   "footer.rights": "Alle rechten voorbehouden © Kunuz Al Mihrab (kunuzalmihrab.com)",

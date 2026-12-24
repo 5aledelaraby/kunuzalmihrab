@@ -84,6 +84,7 @@ export const pt: Translated = {
   "brand.description": "Uma plataforma completa de conhecimento corânico e islâmico.",
   "nav.library": "Minha biblioteca",
   "nav.encyclopedia": "Enciclopédia",
+  "nav.books": "Livros islâmicos",
   "nav.sources": "Fontes",
   "nav.privacy": "Privacidade",
   "footer.rights": "Todos os direitos reservados © Kunuz Al Mihrab (kunuzalmihrab.com)",

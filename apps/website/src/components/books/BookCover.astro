@@ -1,0 +1,19 @@
+---
+/** A book's cover: drawn from its subject's colour, with its title and author. Decorative. */
+import type { Book } from "../../lib/books/catalog";
+
+interface Props {
+  book: Book;
+  size?: "s" | "m" | "l";
+}
+const { book, size = "m" } = Astro.props;
+// Long titles drop what stands in brackets: the page beside the cover gives the full title.
+const title = book.ar.replace(/\s*\([^)]*\)/g, "");
+---
+
+<span class:list={["bk-cover", `bk-cover-${size}`]} style={`--c:${book.subject.color}`} lang="ar" dir="rtl" aria-hidden="true">
+  <span class="bk-cover-in">
+    <span class="bk-cover-t" data-long={title.length > 26 ? "" : undefined}>{title}</span>
+    <span class="bk-cover-a">{book.author.ar}</span>
+  </span>
+</span>
