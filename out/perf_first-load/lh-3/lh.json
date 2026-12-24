@@ -1,0 +1,369 @@
+{
+ "/ar/search": {
+  "median": {
+   "score": 100,
+   "fcp": 1060,
+   "lcp": 1060,
+   "tbt": 10,
+   "cls": 0,
+   "si": 1218,
+   "kb": 267
+  },
+  "runs": [
+   {
+    "score": 100,
+    "fcp": 1063,
+    "lcp": 1063,
+    "tbt": 14,
+    "cls": 0,
+    "si": 1288,
+    "kb": 267
+   },
+   {
+    "score": 100,
+    "fcp": 1059,
+    "lcp": 1059,
+    "tbt": 11,
+    "cls": 0,
+    "si": 1220,
+    "kb": 267
+   },
+   {
+    "score": 100,
+    "fcp": 1060,
+    "lcp": 1060,
+    "tbt": 10,
+    "cls": 0,
+    "si": 1218,
+    "kb": 267
+   },
+   {
+    "score": 100,
+    "fcp": 1060,
+    "lcp": 1060,
+    "tbt": 5,
+    "cls": 0,
+    "si": 1199,
+    "kb": 267
+   },
+   {
+    "score": 100,
+    "fcp": 1059,
+    "lcp": 1059,
+    "tbt": 9,
+    "cls": 0,
+    "si": 1207,
+    "kb": 267
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "kb": 18
+   },
+   "Font": {
+    "n": 3,
+    "kb": 105
+   },
+   "Script": {
+    "n": 27,
+    "kb": 126
+   },
+   "Stylesheet": {
+    "n": 2,
+    "kb": 14
+   },
+   "Manifest": {
+    "n": 1,
+    "kb": 1
+   },
+   "Other": {
+    "n": 2,
+    "kb": 1
+   },
+   "Fetch": {
+    "n": 269,
+    "kb": 2
+   }
+  },
+  "lcpEl": "يشمل البحث نص القرآن الكريم وترجمات معانيه، ويُكمَّل بمحرك بحث Quran Foundation.",
+  "lcpSel": "div.reading > astro-island > div.search-app > p.muted",
+  "shifts": "[]",
+  "longTasks": [
+   {
+    "url": "https://localhost:4443/_astro/client.Dq5US3Tk.js",
+    "duration": 68,
+    "startTime": 2109.23
+   },
+   {
+    "url": "https://localhost:4443/ar/search",
+    "duration": 53,
+    "startTime": 980.23
+   }
+  ],
+  "fonts": [
+   [
+    "ibm-plex-sans-arabic-arabic-400-normal.CyU-ddYS.woff2",
+    42,
+    20
+   ],
+   [
+    "ibm-plex-sans-arabic-arabic-600-normal.0pRdybE_.woff2",
+    45,
+    20
+   ],
+   [
+    "ibm-plex-sans-arabic-latin-400-normal.Bo5KPYvw.woff2",
+    19,
+    83
+   ]
+  ],
+  "imgs": 0
+ },
+ "/ar/qibla": {
+  "median": {
+   "score": 100,
+   "fcp": 1060,
+   "lcp": 1060,
+   "tbt": 0,
+   "cls": 0.055,
+   "si": 1411,
+   "kb": 240
+  },
+  "runs": [
+   {
+    "score": 99,
+    "fcp": 1061,
+    "lcp": 1061,
+    "tbt": 3,
+    "cls": 0.064,
+    "si": 1599,
+    "kb": 240
+   },
+   {
+    "score": 100,
+    "fcp": 1060,
+    "lcp": 1060,
+    "tbt": 5,
+    "cls": 0.055,
+    "si": 1391,
+    "kb": 240
+   },
+   {
+    "score": 99,
+    "fcp": 1060,
+    "lcp": 1060,
+    "tbt": 0,
+    "cls": 0.064,
+    "si": 1610,
+    "kb": 240
+   },
+   {
+    "score": 100,
+    "fcp": 1060,
+    "lcp": 1060,
+    "tbt": 0,
+    "cls": 0.055,
+    "si": 1409,
+    "kb": 240
+   },
+   {
+    "score": 100,
+    "fcp": 1060,
+    "lcp": 1060,
+    "tbt": 0,
+    "cls": 0.055,
+    "si": 1411,
+    "kb": 240
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "kb": 18
+   },
+   "Font": {
+    "n": 3,
+    "kb": 105
+   },
+   "Script": {
+    "n": 27,
+    "kb": 98
+   },
+   "Stylesheet": {
+    "n": 2,
+    "kb": 15
+   },
+   "Manifest": {
+    "n": 1,
+    "kb": 1
+   },
+   "Fetch": {
+    "n": 270,
+    "kb": 2
+   },
+   "Other": {
+    "n": 2,
+    "kb": 1
+   }
+  },
+  "lcpEl": "أدِر هاتفك حتى تقف الكعبة تحت السهم، فتكون في اتجاه القبلة.",
+  "lcpSel": "body > main#content > div.container > p.lead",
+  "shifts": "[{\"type\":\"table\",\"headings\":[{\"key\":\"node\",\"valueType\":\"node\",\"subItemsHeading\":{\"key\":\"extra\"},\"label\":\"Element\"},{\"key\":\"score\",\"valueType\":\"numeric\",\"subItemsHeading\":{\"key\":\"cause\",\"valueType\":\"text\"},\"granularity\":0.001,\"label\":\"Layout shift score\"}],\"items\":[{\"node\":{\"type\":\"text\",\"value\":\"Total\"},\"score\":0.00002142665442860963},{\"node\":{\"type\":\"node\",\"lhId\":\"page-1-P\",\"path\":\"1,HTML,1,BODY,5,MAIN,2,DIV,10,P\",\"selector\":\"body > main#content > div.container > p.qb-state\",\"boundingRect\":{\"top\":894,\"bottom\":943,\"left\":15,\"right\":397,\"width\":382,\"height\":50},\"snippet\":\"<p class=\\\"qb-state muted small\\\" data-state-text=\\\"\\\" data-astro-cid-f2amolpp=\\\"\\\">\",\"nodeLabel\":\"جهازك لا يوفّر اتجاهًا مطلقًا للبوصلة. استخدم الزاوية من الشمال بالبوصلة العادية.\"},\"score\":0.00002142665442860963}]},{\"type\":\"table\",\"headings\":[{\"key\":\"node\",\"valueType\":\"node\",\"subItemsHeading\":{\"key\":\"extra\"},\"label\":\"Element\"},{\"key\":\"score\",\"valueType\":\"numeric\",\"subItemsHeading\":{\"key\":\"cause\",\"valueType\":\"text\"},\"granularity\":0.001,\"label\":\"Layout shift score\"}],\"items\":[{\"node\":{\"type\":\"text\",\"value\":\"Total\"},\"score\":0.05492709301600389},{\"node\":{\"type\":\"node\",\"lhId\":\"page-2-svg\",\"path\":\"1,HTML,1,BODY,5,MAIN,2,DIV,6,DIV,0,svg\",\"selector\":\"main#content > div.container > div.qb-dial > svg\",\"boundingRect\":{\"top\":464,\"bottom\":794,\"left\":41,\"right\":371,\"width\":330,\"height\":330},\"snippet\":\"<svg viewBox=\\\"0 0 220 220\\\" role=\\\"img\\\" aria-label=\\\"اتجاه القبلة\\\" data-astro-cid-f2amolpp=\\\"\\\">\",\"nodeLabel\":\"اتجاه ا",
+  "longTasks": [
+   {
+    "url": "https://localhost:4443/ar/qibla",
+    "duration": 52.000000000000114,
+    "startTime": 988.541
+   },
+   {
+    "url": "Unattributable",
+    "duration": 52,
+    "startTime": 909.541
+   }
+  ],
+  "fonts": [
+   [
+    "ibm-plex-sans-arabic-arabic-400-normal.CyU-ddYS.woff2",
+    42,
+    18
+   ],
+   [
+    "ibm-plex-sans-arabic-arabic-600-normal.0pRdybE_.woff2",
+    45,
+    18
+   ],
+   [
+    "ibm-plex-sans-arabic-latin-400-normal.Bo5KPYvw.woff2",
+    19,
+    87
+   ]
+  ],
+  "imgs": 0
+ },
+ "/en": {
+  "median": {
+   "score": 100,
+   "fcp": 1060,
+   "lcp": 1060,
+   "tbt": 0,
+   "cls": 0,
+   "si": 1071,
+   "kb": 528
+  },
+  "runs": [
+   {
+    "score": 100,
+    "fcp": 1060,
+    "lcp": 1060,
+    "tbt": 0,
+    "cls": 0,
+    "si": 1071,
+    "kb": 528
+   },
+   {
+    "score": 100,
+    "fcp": 1060,
+    "lcp": 1060,
+    "tbt": 13,
+    "cls": 0,
+    "si": 1120,
+    "kb": 528
+   },
+   {
+    "score": 100,
+    "fcp": 1060,
+    "lcp": 1060,
+    "tbt": 18,
+    "cls": 0,
+    "si": 1125,
+    "kb": 528
+   },
+   {
+    "score": 100,
+    "fcp": 1060,
+    "lcp": 1060,
+    "tbt": 0,
+    "cls": 0,
+    "si": 1060,
+    "kb": 528
+   },
+   {
+    "score": 100,
+    "fcp": 1060,
+    "lcp": 1060,
+    "tbt": 0,
+    "cls": 0,
+    "si": 1060,
+    "kb": 528
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "kb": 22
+   },
+   "Font": {
+    "n": 3,
+    "kb": 175
+   },
+   "Script": {
+    "n": 26,
+    "kb": 97
+   },
+   "Stylesheet": {
+    "n": 2,
+    "kb": 16
+   },
+   "Manifest": {
+    "n": 1,
+    "kb": 1
+   },
+   "Image": {
+    "n": 32,
+    "kb": 213
+   },
+   "Fetch": {
+    "n": 270,
+    "kb": 3
+   },
+   "Other": {
+    "n": 2,
+    "kb": 1
+   }
+  },
+  "lcpEl": "Your Quran and knowledge, right in your pocket",
+  "lcpSel": "section.hero > div.container > div.hero-inner > h1",
+  "shifts": "[]",
+  "longTasks": [
+   {
+    "url": "https://localhost:4443/en",
+    "duration": 77,
+    "startTime": 1004.886
+   },
+   {
+    "url": "Unattributable",
+    "duration": 51,
+    "startTime": 910.886
+   }
+  ],
+  "fonts": [
+   [
+    "inter-latin-wght-normal.B-_oQOMI.woff2",
+    47,
+    22
+   ],
+   [
+    "amiri-quran-arabic-400-normal.wRcqfVJx.woff2",
+    45,
+    234
+   ],
+   [
+    "inter-latin-ext-wght-normal.D1UEuuI2.woff2",
+    83,
+    235
+   ]
+  ],
+  "imgs": 32
+ }
+}
