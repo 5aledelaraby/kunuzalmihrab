@@ -41,6 +41,8 @@ const MONTH = new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "long", 
 const rows = Array.from({ length: 12 }, (_, m) => [day(year, m + 1, 1), day(year, m + 1, 15)])
   .flat()
   .map((d) => ({ label: MONTH.format(d), times: dayTimes(city, d) }));
+/** In a table the column already says morning or evening; without ص and م it fits a phone. */
+const bare = (time: string) => time.replace(/\s*[صم]$/, "");
 const title = `مواقيت الصلاة في ${city.name} اليوم وموعد أذان الفجر والمغرب`;
 const description = `مواقيت الصلاة اليوم في ${city.name}: الفجر والشروق والظهر والعصر والمغرب والعشاء، والوقت المتبقي على الأذان القادم، وإمساكية رمضان ${num(ramadan.hijriYear)}، ومواقيت السنة كلها.`;
 const answers = [
@@ -145,7 +147,7 @@ const jsonLd = [
               rows.map((r) => (
                 <tr>
                   <th scope="row">{r.label}</th>
-                  {PRAYERS.map((p) => <td>{r.times[p]}</td>)}
+                  {PRAYERS.map((p) => <td>{bare(r.times[p])}</td>)}
                 </tr>
               ))
             }
@@ -294,6 +296,13 @@ const jsonLd = [
     padding: var(--space-2);
     border-block-end: 1px solid var(--color-border);
     text-align: start;
+  }
+  @media (max-width: 40rem) {
+    th,
+    td {
+      padding-inline: 0.25rem;
+      font-size: var(--text-xs);
+    }
   }
   .cp-near {
     display: flex;

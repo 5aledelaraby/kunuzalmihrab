@@ -13,11 +13,13 @@ const DATE = new Intl.DateTimeFormat("ar-EG", { weekday: "long", day: "numeric",
 const YEAR = new Intl.DateTimeFormat("ar-EG", { year: "numeric", timeZone: "UTC" });
 const rows = ramadan.days.map((d, i) => ({ n: i + 1, date: DATE.format(d), times: dayTimes(city, d) }));
 const first = rows[0]!;
+const start = `${first.date} ${YEAR.format(ramadan.days[0]!)}`;
+/** In a table the column already says morning or evening; without ص and م it fits a phone. */
+const bare = (time: string) => time.replace(/\s*[صم]$/, "");
 ---
 
 <p>
-  أول أيام رمضان {num(ramadan.hijriYear)} بحسب تقويم أم القرى: {first.date}
-  {YEAR.format(ramadan.days[0]!)}، والشهر فيه {num(ramadan.length)} يومًا، والعبرة برؤية الهلال. في أول يوم يؤذَّن الفجر في {city.name} الساعة {first.times.fajr}، والمغرب
+  أول أيام رمضان {num(ramadan.hijriYear)} بحسب تقويم أم القرى: {start}، والشهر فيه {num(ramadan.length)} يومًا، والعبرة برؤية الهلال. في أول يوم يؤذَّن الفجر في {city.name} الساعة {first.times.fajr}، والمغرب
   الساعة {first.times.maghrib}.
 </p>
 <div class="rt-scroll">
@@ -34,8 +36,8 @@ const first = rows[0]!;
         rows.map((r) => (
           <tr>
             <th scope="row">{num(r.n)}</th>
-            <td>{r.date}</td>
-            {PRAYERS.map((p) => <td>{r.times[p]}</td>)}
+            <td class="rt-day">{r.date}</td>
+            {PRAYERS.map((p) => <td>{bare(r.times[p])}</td>)}
           </tr>
         ))
       }
@@ -58,5 +60,15 @@ const first = rows[0]!;
     padding: var(--space-2);
     border-block-end: 1px solid var(--color-border);
     text-align: start;
+  }
+  @media (max-width: 40rem) {
+    th,
+    td {
+      padding-inline: 0.2rem;
+      font-size: var(--text-xs);
+    }
+    .rt-day {
+      white-space: normal;
+    }
   }
 </style>
