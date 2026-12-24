@@ -1,0 +1,82 @@
+{
+  "home": {
+    "title": "Kur'an-ı Kerim oku, dinle ve ezberle",
+    "description": "Kur'an-ı Kerim'i Arapça baştan sona okuyun, {reciters} okuyucudan dinleyin; meal, sesli ezber kontrolü, namaz vakitleri ve kıble yönü bir arada. Ücretsiz."
+  },
+  "quran": {
+    "title": "Kur'an-ı Kerim oku: 114 sure Arapça",
+    "description": "Kur'an'ın 114 suresi Arapça metni, meali ve sesli okunuşuyla; her surenin ayet sayısı ve indirildiği yer."
+  },
+  "fahras": {
+    "title": "Kur'an surelerinin sırası ve ayet sayıları (114 sure)",
+    "description": "Kur'an'ın bütün sureleri tek tabloda: sure numarası, adı, ayet sayısı, Mekki veya Medeni oluşu, iniş sırası, cüzü ve mushaf sayfaları."
+  },
+  "sajdah": {
+    "title": "Kur'an'daki secde ayetleri listesi",
+    "description": "Medine Mushafı'nda işaretlenen tilavet secdesi ayetleri: sure adı, ayet numarası, sayfası ve sesli okunuşuyla."
+  },
+  "reciters": {
+    "title": "Kur'an okuyucuları: {reciters} sesten dinle",
+    "description": "Kur'an'ı {reciters} okuyucudan dinleyin: Hafs, Verş, Kalun ve diğer rivayetler; her okuyucunun mevcut sureleriyle."
+  },
+  "radio": {
+    "title": "Kur'an radyosu online: kesintisiz tilavet",
+    "description": "Tarayıcınızda Kur'an radyosu: tanınmış okuyucular; Kehf, Yasin, Mülk ve Rahman sureleri farklı seslerden, kesintisiz."
+  },
+  "duas": {
+    "title": "Kur'an'daki «Rabbena» ayetleri",
+    "description": "Kur'an'da «Rabbena» (Rabbimiz) diye seslenilen bütün ayetler; peygamberlerin ve müminlerin duaları da aralarında, Arapça metin ve sesli okunuşla."
+  },
+  "adhkar": {
+    "title": "Online zikirmatik ve günlük zikir sayacı",
+    "description": "Tarayıcıda çalışan zikirmatik, yükleme gerekmez: zikri ve hedefi seçin, saymak için dokunun. Günlük zikirler ve kaynakları da var."
+  },
+  "asmaa": {
+    "title": "Esmaül Hüsna: Allah'ın 99 ismi Arapça ve okunuşu",
+    "description": "Allah'ın 99 ismi Arapça yazılışı ve okunuşuyla; her gün için bir isim ve öğrenirken takip edebileceğiniz bir liste."
+  },
+  "hadith": {
+    "title": "Açıklamalı hadisler: Buhari, Müslim ve diğerleri",
+    "description": "Konularına göre açıklaması, derecesi ve kaynağıyla hadisler; Sahih-i Buhari, Sahih-i Müslim, Sünenler ve Nevevi'nin Kırk Hadisi'nin Arapça metni."
+  },
+  "khatma": {
+    "title": "Hatim planı: 30 günde veya seçtiğiniz sürede",
+    "description": "Kur'an'ı kaç günde hatmetmek istediğinizi seçin: 604 sayfa günlere eşit bölünür, her günün payını ve ilerlemenizi görürsünüz."
+  },
+  "media": {
+    "title": "Sesli ayet videosu ve ayet görseli hazırlama",
+    "description": "Seçtiğiniz okuyucunun sesiyle ayet videosu veya tek ayetlik görsel hazırlayın: hikâye, kare ya da yatay boyutta, ücretsiz indirin."
+  },
+  "games": {
+    "title": "Kur'an ezber testi: ezberini dene",
+    "description": "Kur'an metninden hazırlanan kısa alıştırmalar: ayeti tamamla, hangi sureden olduğunu bul, ayet sayısını tahmin et."
+  },
+  "gameWord": {
+    "title": "Ayeti tamamla: Kur'an ezber testi",
+    "description": "Kur'an'dan bir ayet bir kelimesi eksik olarak gösterilir, doğru kelimeyi seçersiniz. Ezber tekrarı için kısa bir alıştırma."
+  },
+  "gameSurah": {
+    "title": "Bu ayet hangi sureden? Kur'an testi",
+    "description": "Kur'an'dan bir ayet gösterilir, hangi surede geçtiğini seçersiniz. Sureleri tanımak ve ezber tekrarı için kısa bir alıştırma."
+  },
+  "gameCount": {
+    "title": "Hangi sure kaç ayet? Kur'an testi",
+    "description": "Kur'an'dan bir sure adı verilir, kaç ayet olduğunu seçersiniz. 114 sureyi tanımak için kısa bir alıştırma."
+  },
+  "qibla": {
+    "title": "Kıble yönü bulma: online kıble pusulası",
+    "description": "Bulunduğunuz yerden kıble yönünü uygulama yüklemeden tarayıcıdaki pusulayla bulun: kuzeye göre derece ve Mekke'ye uzaklık."
+  },
+  "prayer": {
+    "title": "Bulunduğunuz yere göre bugünün namaz vakitleri",
+    "description": "Bulunduğunuz yerde bugünün namaz vakitleri: imsak, güneş, öğle, ikindi, akşam ve yatsı; bir sonraki namaza kalan süreyle."
+  },
+  "topics": {
+    "title": "Konularına göre Kur'an ayetleri",
+    "description": "Konularına göre toplanmış Kur'an ayetleri: sabır, tövbe, rahmet, namaz, dua, ölüm ve diğerleri; Arapça metin ve sesli okunuşla."
+  },
+  "explore": {
+    "title": "En çok okunan sureler, ayetler ve Kur'an konuları",
+    "description": "Kehf, Yasin, Mülk ve Ayetel Kürsi gibi en çok okunan sure ve ayetler, Kur'an'ın konuları ve sitenin bütün bölümleri bir sayfada."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "home": {
+    "title": "Lire, écouter et mémoriser le Coran en ligne",
+    "description": "Lisez le Coran entier en arabe et écoutez {reciters} récitateurs : traduction, mémorisation vérifiée à la voix, horaires de prière et qibla. Gratuit."
+  },
+  "quran": {
+    "title": "Lire le Coran en ligne : les 114 sourates",
+    "description": "Les 114 sourates du Coran en arabe, avec traduction et récitation, le nombre de versets de chaque sourate et son lieu de révélation."
+  },
+  "fahras": {
+    "title": "Liste des 114 sourates du Coran dans l'ordre",
+    "description": "Toutes les sourates du Coran dans un tableau : numéro, nom, nombre de versets, mecquoise ou médinoise, ordre de révélation, juz et pages du Mushaf."
+  },
+  "sajdah": {
+    "title": "Versets de prosternation (sajda) dans le Coran",
+    "description": "Les versets de prosternation signalés dans le Mushaf de Médine, avec la sourate, le numéro du verset et la page de chacun, et la récitation."
+  },
+  "reciters": {
+    "title": "Récitateurs du Coran : {reciters} voix à écouter",
+    "description": "Écoutez le Coran par {reciters} récitateurs : Hafs, Warsh, Qalun et d'autres lectures, avec les sourates disponibles pour chaque récitateur."
+  },
+  "radio": {
+    "title": "Radio Coran en ligne : récitation sans interruption",
+    "description": "Écoutez la radio du Coran dans votre navigateur : des récitateurs connus, les sourates Al-Kahf, Ya-Sin et Al-Mulk par plusieurs voix, sans interruption."
+  },
+  "duas": {
+    "title": "Les versets « Rabbana » du Coran",
+    "description": "Tous les versets du Coran contenant l'appel « Rabbana » (notre Seigneur), dont les invocations des prophètes et des croyants, en arabe avec la récitation."
+  },
+  "adhkar": {
+    "title": "Tasbih électronique et compteur d'adhkar en ligne",
+    "description": "Un chapelet électronique dans votre navigateur, sans installation : choisissez le dhikr et touchez pour compter. Avec les adhkar du jour et leur source."
+  },
+  "asmaa": {
+    "title": "Les 99 noms d'Allah en arabe et en phonétique",
+    "description": "Les 99 noms d'Allah écrits en arabe avec leur transcription, un nom pour chaque jour et une liste pour les apprendre et suivre vos progrès."
+  },
+  "hadith": {
+    "title": "Hadiths expliqués : Boukhari, Mouslim et autres",
+    "description": "Des hadiths classés par thème avec explication, degré et source, et le texte arabe de Sahih al-Boukhari, Sahih Mouslim, des Sunan et des Quarante de Nawawi."
+  },
+  "khatma": {
+    "title": "Programme de khatma : terminer le Coran en 30 jours",
+    "description": "Choisissez en combien de jours terminer le Coran : les 604 pages sont réparties également et vous voyez la portion du jour et votre progression."
+  },
+  "media": {
+    "title": "Créer une vidéo ou une image de versets du Coran",
+    "description": "Créez une vidéo de versets avec le récitateur de votre choix, ou l'image d'un verset, au format story, carré ou large. Téléchargement gratuit."
+  },
+  "games": {
+    "title": "Quiz de mémorisation du Coran",
+    "description": "De courts exercices pour réviser votre mémorisation à partir du texte du Coran : compléter le verset, trouver la sourate, deviner le nombre de versets."
+  },
+  "gameWord": {
+    "title": "Complétez le verset : quiz de mémorisation du Coran",
+    "description": "Un verset du Coran s'affiche avec un mot manquant : choisissez le bon mot. Un exercice rapide pour réviser les sourates apprises."
+  },
+  "gameSurah": {
+    "title": "De quelle sourate vient ce verset ? Quiz du Coran",
+    "description": "Un verset du Coran s'affiche : choisissez la sourate dont il est tiré. Un quiz rapide pour mieux connaître les sourates."
+  },
+  "gameCount": {
+    "title": "Combien de versets dans chaque sourate ? Quiz",
+    "description": "Une sourate du Coran est nommée : choisissez son nombre de versets. Un quiz rapide sur les 114 sourates."
+  },
+  "qibla": {
+    "title": "Direction de la qibla : boussole en ligne",
+    "description": "Trouvez la qibla depuis votre position avec une boussole dans le navigateur, sans application : angle par rapport au nord et distance de La Mecque."
+  },
+  "prayer": {
+    "title": "Horaires de prière aujourd'hui selon votre position",
+    "description": "Les horaires de prière du jour là où vous êtes : Fajr, lever du soleil, Dhuhr, Asr, Maghrib et Isha, et le temps restant avant la prochaine prière."
+  },
+  "topics": {
+    "title": "Versets du Coran par thème",
+    "description": "Des versets du Coran réunis par thème : patience, pardon, miséricorde, prière, invocation, mort et d'autres, en arabe avec la récitation."
+  },
+  "explore": {
+    "title": "Sourates, versets et thèmes du Coran les plus lus",
+    "description": "Les sourates et versets les plus lus, comme Al-Kahf, Ya-Sin, Al-Mulk et le verset du Trône, les thèmes du Coran et toutes les rubriques du site."
+  }
+}

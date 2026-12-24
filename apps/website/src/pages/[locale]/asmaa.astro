@@ -13,6 +13,7 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { NAMES } from "../../lib/asmaa";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
+import { pageSeo } from "../../lib/page-seo";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -57,7 +58,7 @@ const jsonLd = [
 ];
 ---
 
-<Base locale={locale} title={T.title} description={T.intro} path="/asmaa" jsonLd={jsonLd}>
+<Base locale={locale} {...pageSeo(locale, "asmaa")} path="/asmaa" jsonLd={jsonLd}>
   <div class="container narrow" data-asmaa data-locale={locale} data-t={JSON.stringify(T)}>
     <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/asmaa` }]} />
     <h1>{T.title}</h1>

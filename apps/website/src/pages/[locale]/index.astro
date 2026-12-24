@@ -14,6 +14,8 @@ import { defaultRecitation, surahs } from "../../lib/data";
 import { PUBLIC_SITE, SITE_URL, assertLocale, localePaths, policy, visibleSections } from "../../lib/site";
 import { surahName } from "../../lib/names";
 import { SITE_GROUPS } from "../../lib/site-groups";
+import { OWNER } from "../../lib/owner";
+import { pageSeo } from "../../lib/page-seo";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -24,12 +26,11 @@ const names = surahs.map((s) => surahName(s, locale));
 
 <Base
   locale={locale}
-  title={t(locale, "brand.tagline")}
-  description={t(locale, "brand.descriptor")}
+  {...pageSeo(locale, "home")}
   path=""
   jsonLd={[
-    websiteJsonLd({ url: `${SITE_URL}/${locale}`, name: t(locale, "brand.name"), alternateName: t(locale === "ar" ? "en" : "ar", "brand.name"), inLanguage: locale, ...(policy.search ? { searchUrlTemplate: `${SITE_URL}/${locale}/search?q={q}` } : {}) }),
-    organizationJsonLd({ url: SITE_URL, name: t(locale, "brand.name"), alternateName: t(locale === "ar" ? "en" : "ar", "brand.name"), logo: `${SITE_URL.replace(/\/$/, "")}/icon-512.png` }),
+    websiteJsonLd({ url: `${SITE_URL}/${locale}`, name: t(locale, "brand.name"), alternateName: [t(locale === "ar" ? "en" : "ar", "brand.name"), new URL(SITE_URL).hostname], inLanguage: locale, ...(policy.search ? { searchUrlTemplate: `${SITE_URL}/${locale}/search?q={q}` } : {}) }),
+    organizationJsonLd({ url: SITE_URL, name: t(locale, "brand.name"), alternateName: t(locale === "ar" ? "en" : "ar", "brand.name"), logo: `${SITE_URL.replace(/\/$/, "")}/icon-512.png`, sameAs: [OWNER.facebook] }),
   ]}
 >
   <InstallGuide locale={locale} />

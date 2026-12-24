@@ -12,6 +12,7 @@
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
+import { pageSeo } from "../../lib/page-seo";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -93,7 +94,7 @@ const cards = [
 ];
 ---
 
-<Base locale={locale} title={T.title} description={T.intro} path="/qibla" jsonLd={jsonLd}>
+<Base locale={locale} {...pageSeo(locale, "qibla")} path="/qibla" jsonLd={jsonLd}>
   <div class="container narrow qb" data-qibla data-state="searching" data-locale={locale} data-t={JSON.stringify(T)}>
     <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/qibla` }]} />
     <h1>{T.title}</h1>

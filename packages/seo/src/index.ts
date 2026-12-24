@@ -53,7 +53,7 @@ export function breadcrumbJsonLd(items: Crumb[]) {
 export function websiteJsonLd(opts: {
   url: string;
   name: string;
-  alternateName?: string;
+  alternateName?: string | string[];
   inLanguage: string;
   searchUrlTemplate?: string;
 }) {
@@ -82,6 +82,8 @@ export function organizationJsonLd(opts: {
   name: string;
   alternateName?: string;
   logo: string;
+  /** The organization's own pages elsewhere (social profiles). */
+  sameAs?: string[];
 }) {
   return {
     "@context": "https://schema.org",
@@ -90,6 +92,7 @@ export function organizationJsonLd(opts: {
     name: opts.name,
     ...(opts.alternateName ? { alternateName: opts.alternateName } : {}),
     logo: opts.logo,
+    ...(opts.sameAs?.length ? { sameAs: opts.sameAs } : {}),
   };
 }
 
