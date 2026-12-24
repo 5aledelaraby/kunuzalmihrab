@@ -21,7 +21,6 @@ const L = ar
       explanation: "الشرح",
       lessons: "من فوائد الحديث",
       reference: "المراجع",
-      credit: "المصدر: موسوعة الأحاديث النبوية (HadeethEnc.com)",
     }
   : {
       title: "Hadith",
@@ -35,7 +34,6 @@ const L = ar
       explanation: "Explanation",
       lessons: "Lessons",
       reference: "References",
-      credit: "Source: Encyclopedia of Translated Prophetic Hadiths (HadeethEnc.com)",
     };
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
@@ -67,7 +65,6 @@ const jsonLd = [{
       <p class="muted" data-status role="status" aria-live="polite">{L.loading}</p>
       <div data-view></div>
     </div>
-    <p class="muted small">{L.credit}</p>
   </div>
 </Base>
 

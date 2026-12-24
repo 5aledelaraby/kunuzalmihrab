@@ -23,6 +23,25 @@ const basePoints = ar
       "Signing in with Quran ID is optional: we keep only your first name and sign-in data to sync your data with your Quran.com account, and you can sign out at any time.",
     ];
 const points = WEB_ANALYTICS_ON ? [...basePoints, analytics] : basePoints;
+// How the site works, kept off the content pages (owner request 2026-12-24): a reader who wants
+// it finds it here; a reader who came for the Quran does not have to read past it.
+const notes = ar
+  ? [
+      "اتجاه القبلة محسوب من موقعك إلى الكعبة في مكة (٢١٫٤٢° شمالًا، ٣٩٫٨٣° شرقًا) على أقصر مسافة على سطح الأرض، ويُقاس من الشمال الحقيقي لا المغناطيسي. ولو المتصفح مش مسموح له بالموقع، حدّده من صفحة مواقيت الصلاة أولًا.",
+      "الفيديو في صفحة صانع الفيديو يُصنع على جهازك، ولا يُرفع إلى أي مكان.",
+      "ما تحفظه في «مكتبتي» يبقى على جهازك فقط، ولا يُرسَل إلى الموقع.",
+      "عدّاد الأذكار يحفظ تقدّمك على جهازك.",
+      "نتائج التدريبات تُحفظ على جهازك.",
+      "ما تعلّمته من الأسماء الحسنى يُحفظ على جهازك.",
+    ]
+  : [
+      "The qibla angle is calculated from your location to the Kaaba in Mecca (21.42°N, 39.83°E) along the shortest path on the earth's surface, and is measured from true north, not magnetic north. If the browser is not allowed your location, set it on the prayer times page first.",
+      "The video from the video maker is made on your own device and never uploaded.",
+      "What you keep in «My library» stays on your device and is not sent to the site.",
+      "The adhkar counter keeps your progress on your device.",
+      "Exercise results are kept on your device.",
+      "What you mark as learned in the 99 names is kept on your device.",
+    ];
 const privacyTitle = t(locale, "nav.privacy");
 const privacyDescription = locale === "ar" ? `سياسة الخصوصية في كنوز المحراب: ${points[0]}` : `Privacy at Kunuz Al Mihrab: ${points[0]}`;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
@@ -49,6 +68,10 @@ const jsonLd = [{
     <h1>{t(locale, "nav.privacy")}</h1>
     <ul>
       {points.map((p) => <li>{p}</li>)}
+    </ul>
+    <h2>{ar ? "ملاحظات عن طريقة عمل الموقع" : "Notes on how the site works"}</h2>
+    <ul>
+      {notes.map((p) => <li>{p}</li>)}
     </ul>
   </div>
 </Base>

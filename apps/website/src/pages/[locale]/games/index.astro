@@ -10,8 +10,8 @@ const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
 const title = ar ? "اختبر حفظك" : "Test your memorization";
 const intro = ar
-  ? "تدريبات قصيرة لمراجعة الحفظ ومعرفة سور القرآن الكريم، مبنية من نص المصحف فقط. نتيجتك تُحفظ على جهازك."
-  : "Short exercises to review what you memorized and get to know the surahs, built only from the Quran text. Your score stays on your device.";
+  ? "تدريبات قصيرة لمراجعة الحفظ ومعرفة سور القرآن الكريم، مبنية من نص المصحف فقط."
+  : "Short exercises to review what you memorized and get to know the surahs, built only from the Quran text.";
 const games = [
   {
     href: "/games/complete-ayah",

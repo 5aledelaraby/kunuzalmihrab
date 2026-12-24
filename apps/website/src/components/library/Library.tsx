@@ -45,7 +45,6 @@ export default function Library({ locale, labels, surahNames }: Props) {
 
   return (
     <div className="library">
-      <p className="muted">{L("library.localNote")}</p>
       <section>
         <h2>{L("library.bookmarks")}</h2>
         {bookmarks.length === 0 ? (

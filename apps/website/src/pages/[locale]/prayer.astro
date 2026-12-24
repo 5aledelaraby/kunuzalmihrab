@@ -62,11 +62,6 @@ const T = {
   right: L("يمين", "right"),
   left: L("يسار", "left"),
   aligned: L("أنت في اتجاه القبلة", "You are facing the qibla"),
-  // What the number means, said plainly: useful to a visitor and true of every calculation.
-  qiblaNote: L(
-    "الزاوية محسوبة من موقعك إلى الكعبة في مكة (٢١٫٤٢° شمالًا، ٣٩٫٨٣° شرقًا) على أقصر مسافة على سطح الأرض، وتُقاس من الشمال الحقيقي لا المغناطيسي. لو التطبيق مش مسموح له بالموقع، حدّده فوق أولًا.",
-    "The angle is calculated from your location to the Kaaba in Mecca (21.42°N, 39.83°E) along the shortest path on the earth's surface, measured from true north, not magnetic north. If the page cannot read your location, set it above first.",
-  ),
   prayers: ar
     ? { fajr: "الفجر", sunrise: "الشروق", dhuhr: "الظهر", asr: "العصر", maghrib: "المغرب", isha: "العشاء" }
     : { fajr: "Fajr", sunrise: "Sunrise", dhuhr: "Dhuhr", asr: "Asr", maghrib: "Maghrib", isha: "Isha" },
@@ -179,7 +174,6 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
         <button type="button" class="btn pr-close" data-close hidden>{T.close}</button>
       </div>
       <p class="muted small" data-compass-note hidden>{T.compassHelp}</p>
-      <p class="muted small pr-qibla-note">{T.qiblaNote}</p>
     </section>
   </div>
 </Base>

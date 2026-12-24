@@ -45,6 +45,20 @@ const datasets = [
  */
 const NOTES = [
   {
+    title: locale === "ar" ? "الأحاديث النبوية" : "Hadith",
+    body:
+      locale === "ar"
+        ? "الشرح والدرجة والتخريج من موسوعة الأحاديث النبوية (HadeethEnc.com)، والنص العربي من مشروع hadith-api المفتوح المصدر (رخصة Unlicense)."
+        : "Explanation, grading and sources from the Encyclopedia of Translated Prophetic Hadiths (HadeethEnc.com); the Arabic text from the open-source hadith-api project (Unlicense).",
+  },
+  {
+    title: locale === "ar" ? "أحكام التجويد" : "Tajweed rules",
+    body:
+      locale === "ar"
+        ? "نص الآيات وألوان التجويد وأصوات الكلمات من Quran Foundation."
+        : "Ayah text, tajweed colours and word audio: Quran Foundation.",
+  },
+  {
     title: locale === "ar" ? "أسماء الله الحسنى" : "The 99 Names of Allah",
     body:
       locale === "ar"
