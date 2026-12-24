@@ -73,6 +73,44 @@ describe("the tables", () => {
   });
 });
 
+describe("the encyclopedia's topics", () => {
+  interface Found {
+    topics: Record<
+      string,
+      { chapters: [string, string, number, number][]; quotes: [string, number, number, string][] }
+    >;
+    surahs: Record<string, [string, number, number][]>;
+  }
+  const found = read<Found>("data/books/topics.json");
+  const topics = table("topics.tsv");
+  it("each have a section, a name in both languages and somewhere to lead", () => {
+    const sections = new Set(table("topic-sections.tsv").map((s) => s.id));
+    expect(new Set(topics.map((t) => t.slug)).size).toBe(topics.length);
+    for (const t of topics) {
+      expect(sections, t.slug).toContain(t.section);
+      expect(t.name_ar && t.name_en, t.slug).toBeTruthy();
+      expect(["tafsir"]).not.toContain(t.slug);
+      const n = found.topics[t.slug ?? ""]?.chapters.length ?? 0;
+      expect(n + (t.links ? 1 : 0), `${t.slug} leads nowhere`).toBeGreaterThan(0);
+    }
+  });
+  it("lead only to places the books have", () => {
+    const places = [
+      ...Object.values(found.topics).flatMap((t) => [
+        ...t.chapters.map((c) => [c[0], c[2]] as const),
+        ...t.quotes.map((q) => [q[0], q[1]] as const),
+      ]),
+      ...Object.values(found.surahs).flatMap((s) => s.map((p) => [p[0], p[1]] as const)),
+    ];
+    for (const [slug, part] of places) {
+      const b = manifest.books[slug];
+      expect(b, slug).toBeDefined();
+      expect(part).toBeLessThan(b?.parts ?? 0);
+    }
+    expect(Object.keys(found.surahs)).toHaveLength(114);
+  });
+});
+
 describe("the imported files", () => {
   it("follow one another without a gap", () => {
     let next = 0;

@@ -1,6 +1,7 @@
 import { t } from "@mihrab/i18n";
 import type { APIRoute } from "astro";
 import { BOOKS } from "../lib/books/catalog";
+import { ENTRIES } from "../lib/encyclopedia";
 import { SITE_URL, policy } from "../lib/site";
 
 /** /llms.txt: a short Markdown map of the site for AI assistants (llmstxt.org). */
@@ -39,7 +40,7 @@ export const GET: APIRoute = () => {
     `- [الأحاديث — Hadith](${site}/ar/hadith): Sahih al-Bukhari, Sahih Muslim and an-Nawawi's Forty, book by book; [الأذكار — Adhkar](${site}/ar/adhkar)`,
     `- [الكتب الإسلامية — Islamic books](${site}/ar/books): ${BOOKS.length} classic books in Arabic in full (tafsir, hadith, creed, fiqh, seerah, history, language), a page per book with its contents, and [search inside all of them](${site}/ar/books/search)`,
     `- [مواقيت الصلاة والقبلة — Prayer times and qibla](${site}/ar/prayer)`,
-    `- [الموسوعة — Encyclopedia](${site}/ar/encyclopedia)`,
+    `- [الموسوعة — Encyclopedia](${site}/ar/encyclopedia): ${ENTRIES.length} topics (creed, worship, dealings, seerah, the prophets, character, Quran and hadith sciences), each with its chapters in the books, its hadith and its ayahs; [every surah in the books of tafsir](${site}/ar/encyclopedia/tafsir)`,
     `- [English home](${site}/en)`,
     "",
     "## Optional",

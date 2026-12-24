@@ -24,12 +24,21 @@ non-commercial use only). The text is never written, corrected or summarized her
 3. `pip install brotli zopfli`, then
    `python3 tools/books/import_books.py <corpus> --segment 05 --books slug-one,slug-two`
    (`--all-new` takes every book that has no text yet).
-4. `python3 tools/books/register.py`, then `pnpm check`.
+4. `python3 tools/books/topics.py` finds the encyclopedia's topics in the new books too.
+5. `python3 tools/books/register.py`, then `pnpm check`.
 
 Nothing else is needed: the build makes a page for every imported book, and the lists, the sitemap and
 the search include it. A batch is never rewritten once it is live, because readers' phones keep its
 files; if a text has to change, import the books again and raise `TEXT_VERSION` in
 `apps/website/src/lib/books/catalog.ts`.
+
+## The encyclopedia's topics
+
+`topics.tsv` has a line per topic: its section (`topic-sections.tsv`), address, names, what a chapter on
+it is called (`names`: patterns on the heading without vowels and without «كتاب», «باب»), what only looks
+like it (`not`), and the site's own pages about it (`links`). `topics.py` looks for these names in the
+contents of every imported book and writes `data/books/topics.json`;
+`python3 tools/books/topics.py --names zakah` shows which headings a topic finds.
 
 Only books whose author died long enough ago for the work to be free are taken, and only texts that
 OpenITI publishes under its licence.

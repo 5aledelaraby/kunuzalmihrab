@@ -30,7 +30,18 @@ const squash = (s: string) =>
 export function snippet(text: string, terms: ReadonlySet<string>): DocumentFragment {
   const hits = matches(text, terms);
   const frag = document.createDocumentFragment();
-  const at = hits[0]?.start ?? 0;
+  // Start where the most of the words stand close together, not at the first «من» of a long paragraph.
+  let at = hits[0]?.start ?? 0;
+  let most = 0;
+  hits.forEach((h, i) => {
+    const near = new Set<string>();
+    for (let k = i; k < hits.length && (hits[k]?.end ?? 0) < h.start + 130; k++)
+      near.add(fold(text.slice(hits[k]?.start, hits[k]?.end)));
+    if (near.size > most) {
+      most = near.size;
+      at = h.start;
+    }
+  });
   let from = Math.max(0, at - 60);
   if (from > 0) from = text.indexOf(" ", from) + 1 || from;
   let to = Math.min(text.length, from + 190);

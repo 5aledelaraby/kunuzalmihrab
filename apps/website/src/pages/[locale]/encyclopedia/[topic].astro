@@ -1,0 +1,175 @@
+---
+/** One topic of the encyclopedia: a book's words on it, and its place in the Quran, the hadith and the books. */
+import { formatNumber } from "@mihrab/i18n";
+import "../../../styles/encyclopedia.css";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import ColorIcon from "../../../components/ColorIcon.astro";
+import Icon from "../../../components/Icon.astro";
+import Base from "../../../layouts/Base.astro";
+import { booksCount } from "../../../lib/books/shelf-i18n";
+import { ENTRIES, bySubject, type Topic } from "../../../lib/encyclopedia";
+import { SITE_URL, assertLocale, fullLocalePaths } from "../../../lib/site";
+
+export const getStaticPaths = () =>
+  fullLocalePaths().flatMap(({ params }) => ENTRIES.map((topic) => ({ params: { ...params, topic: topic.slug }, props: { topic } })));
+interface Props {
+  topic: Topic;
+}
+const locale = assertLocale(Astro.params.locale);
+const { topic } = Astro.props;
+const { section } = topic;
+const ar = locale === "ar";
+const L = (a: string, e: string) => (ar ? a : e);
+const num = (v: number) => formatNumber(locale, v);
+const at = (href: string) => `/${locale}${href}`;
+const name = ar ? topic.ar : topic.en;
+const path = `/encyclopedia/${topic.slug}`;
+const groups = bySubject(topic);
+const quran = topic.quran.filter((l) => ar || l.en);
+const books = topic.chapters.length;
+const LAW = ["taharah", "salah", "pillars", "family", "muamalat", "hudud"];
+/** Which books the sections are read in, for the page's title. */
+const IN: Record<string, [string, string]> = {
+  aqeedah: ["في كتب العقيدة والحديث", "in the books of creed and hadith"],
+  akhirah: ["في كتب العقيدة والحديث", "in the books of creed and hadith"],
+  ulum: ["في كتب علوم القرآن", "in the books on the sciences of the Quran"],
+  hadith: ["في كتب علوم الحديث", "in the books of hadith sciences"],
+  seerah: ["في كتب السيرة والتاريخ", "in the books of seerah and history"],
+  prophets: ["في كتب التاريخ وقصص الأنبياء", "in the books of history and the prophets"],
+  adab: ["في كتب الحديث والرقائق", "in the books of hadith and the heart"],
+  dhikr: ["في كتب الأذكار والحديث", "in the books of adhkar and hadith"],
+  usul: ["في كتب أصول الفقه", "in the books of usul al-fiqh"],
+  arabic: ["في كتب اللغة العربية", "in the books of Arabic"],
+};
+const law = LAW.includes(section.id);
+const title = law
+  ? L(`أحكام ${name} في كتب الفقه والحديث`, `${name} in the books of fiqh and hadith`)
+  : L(`${name} ${IN[section.id]?.[0] ?? ""}`, `${name} ${IN[section.id]?.[1] ?? ""}`);
+const names = topic.chapters.slice(0, 40).filter((_, i, a) => i % Math.max(1, Math.floor(a.length / 4)) === 0).slice(0, 4).map((c) => (ar ? c.book.ar : c.book.en));
+const count = booksCount(locale, books, num(books));
+const description = L(
+  `${name} في ${count}${names.length > 0 ? `، منها ${names.join("، ")}` : ""}. كل باب بموضعه في الكتاب${topic.hadith.length > 0 ? "، مع أبواب الحديث" : ""}${quran.length > 0 ? " وآيات القرآن" : ""}.`,
+  `${name} in ${count}${names.length > 0 ? `, such as ${names.join(", ")}` : ""}. Each chapter opens at its place${topic.hadith.length > 0 ? ", with the hadith chapters" : ""}${quran.length > 0 ? " and the ayahs" : ""}.`,
+);
+const i = ENTRIES.indexOf(topic);
+const prev = ENTRIES[i - 1];
+const next = ENTRIES[i + 1];
+const siblings = section.topics.filter((x) => x !== topic);
+const root = SITE_URL.replace(/\/$/, "");
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: title,
+    description,
+    inLanguage: locale,
+    url: `${root}/${locale}${path}`,
+    about: { "@type": "Thing", name },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: books,
+      itemListElement: topic.chapters.slice(0, 60).map((c, k) => ({
+        "@type": "ListItem",
+        position: k + 1,
+        name: `${c.title} (${ar ? c.book.ar : c.book.en})`,
+        url: `${root}/${locale}/books/${c.book.slug}`,
+      })),
+    },
+  },
+];
+const FIRST = 6;
+---
+
+<Base locale={locale} title={title} description={description} path={path} jsonLd={jsonLd} ogType="article">
+  <div class="container en" style={`--c:${section.color}`}>
+    <Breadcrumbs
+      locale={locale}
+      items={[
+        { name: L("الموسوعة", "Encyclopedia"), href: at("/encyclopedia") },
+        { name: ar ? section.ar : section.en, href: at(`/encyclopedia#${section.id}`) },
+        { name, href: at(path) },
+      ]}
+    />
+    <header class="en-head">
+      <div>
+        <h1>{name}</h1>
+        <p class="lead">
+          {books > 0
+            ? L(`أبوابه في ${count}${topic.hadith.length > 0 ? " وفي كتب الحديث" : ""}، تفتح كل باب في موضعه.`, `Its chapters in ${count}${topic.hadith.length > 0 ? " and in the hadith collections" : ""}, each opening at its place.`)
+            : ar ? section.ar : section.en}
+        </p>
+      </div>
+      <ColorIcon name={section.icon} size={84} />
+    </header>
+
+    {topic.quote && (
+      <blockquote class="en-quote" cite={`${root}/${locale}${topic.quote.href}`}>
+        <p lang="ar" dir="rtl">{topic.quote.words}</p>
+        <footer>
+          <cite lang="ar">{topic.quote.book.ar}، {topic.quote.book.author.ar}</cite>
+          <a class="btn" href={at(topic.quote.href)}>{L("أكمل في الكتاب", "Read on in the book")}</a>
+        </footer>
+      </blockquote>
+    )}
+
+    {quran.length > 0 && (
+      <section>
+        <h2>{L("في القرآن الكريم", "In the Quran")}</h2>
+        <ul class="en-topics">{quran.map((l) => <li><a href={at(l.href)}>{ar ? l.ar : l.en}</a></li>)}</ul>
+      </section>
+    )}
+    {topic.hadith.length > 0 && (
+      <section>
+        <h2>{L("في كتب الحديث", "In the hadith collections")}</h2>
+        <ul class="en-topics">{topic.hadith.map((l) => <li><a href={at(l.href)}>{ar ? l.ar : l.en}</a></li>)}</ul>
+      </section>
+    )}
+    {topic.pages.length > 0 && (
+      <section>
+        <h2>{L("على الموقع", "On this site")}</h2>
+        <ul class="en-topics">{topic.pages.map((l) => <li><a href={at(l.href)}>{ar ? l.ar : l.en}</a></li>)}</ul>
+      </section>
+    )}
+
+    {groups.length > 0 && (
+      <section>
+        <h2>{L("أبوابه في الكتب", "Its chapters in the books")}</h2>
+        {groups.map((g) => {
+          const row = (c: (typeof g.chapters)[number]) => (
+            <li>
+              <a href={at(c.href)}>
+                <strong lang="ar" dir="auto">{c.title}</strong>
+                <span class="muted small">{ar ? `${c.book.ar} · ${c.book.author.ar}` : `${c.book.en} · ${c.book.author.en}`}</span>
+              </a>
+            </li>
+          );
+          return (
+            <div class="en-group">
+              <h3><ColorIcon name={g.subject.icon} size={32} />{ar ? g.subject.ar : g.subject.en}</h3>
+              <ul class="en-list">{g.chapters.slice(0, g.chapters.length === FIRST + 1 ? FIRST + 1 : FIRST).map(row)}</ul>
+              {g.chapters.length > FIRST + 1 && (
+                <details>
+                  <summary>{L("المزيد", "More")} ({num(g.chapters.length - FIRST)})</summary>
+                  <ul class="en-list">{g.chapters.slice(FIRST).map(row)}</ul>
+                </details>
+              )}
+            </div>
+          );
+        })}
+      </section>
+    )}
+
+    <p class="en-more">
+      <a href={`${at("/books/search")}?q=${encodeURIComponent(topic.ar.replace(/ ﷺ/g, ""))}`}><Icon name="search" />&nbsp;{L(`ابحث عن «${topic.ar}» في نصوص كل الكتب`, `Search for “${topic.ar}” in all the books`)}</a>
+    </p>
+
+    <section>
+      <h2>{ar ? section.ar : section.en}</h2>
+      <ul class="en-topics">{siblings.map((x) => <li><a href={at(`/encyclopedia/${x.slug}`)}>{ar ? x.ar : x.en}</a></li>)}</ul>
+    </section>
+    <nav class="en-more en-next" aria-label={L("موضوعات أخرى", "Other topics")}>
+      {prev ? <a href={at(`/encyclopedia/${prev.slug}`)}>{ar ? prev.ar : prev.en}</a> : <span></span>}
+      {next && <a href={at(`/encyclopedia/${next.slug}`)}>{ar ? next.ar : next.en}</a>}
+    </nav>
+  </div>
+</Base>
