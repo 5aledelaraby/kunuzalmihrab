@@ -4,20 +4,20 @@ import { verseAnchor } from "@mihrab/quran";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
 import Base from "../../../../layouts/Base.astro";
 import { ayahByKey, juzIndex, openingWords, rubIndex, surah as surahOf } from "../../../../lib/data";
-import { SITE_URL, assertLocale, fullLocalePaths, policy } from "../../../../lib/site";
+import { SITE_URL, assertLocale, localePaths, localesFor, policy } from "../../../../lib/site";
+import { juzListCopy } from "../../../../lib/juz-copy";
 import { surahName } from "../../../../lib/names";
 
-export const getStaticPaths = fullLocalePaths;
+export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const num = (v: number) => formatNumber(locale, v);
 const name = (s: number) => surahName(surahOf(s), locale);
 const link = (ref: { surah: number; ayah: number }) => `/${locale}/quran/${ref.surah}#${verseAnchor(ref)}`;
 const quarter = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
 const title = t(locale, "quran.juzs");
-const description = locale === "ar"
-  ? "أجزاء القرآن الكريم الثلاثون وأحزابه الستون وأرباع كل حزب: من أي سورة وآية يبدأ كل منها، مع رابط لقراءة الجزء أو الحزب كاملًا مكتوبًا مع التفسير والاستماع."
-  : "Where each juz, hizb and quarter of the Quran begins: the surah and ayah of all 30 juz and 60 hizb, with a link to read each one in full with recitation.";
-const seoTitle = locale === "ar" ? "أجزاء القرآن الكريم الثلاثون وأحزابه الستون" : "The 30 juz and 60 hizb of the Quran";
+const { title: seoTitle, description, quarters } = juzListCopy(locale);
+// The hizb pages are in Arabic and English only; elsewhere a hizb links to its first ayah.
+const hizbPages = localesFor("/quran/hizb/1").includes(locale);
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
   "@context": "https://schema.org",
@@ -59,7 +59,7 @@ const jsonLd = [{
       }
     </ol>
 
-    <h2>{t(locale, "quran.hizbQuarters")}</h2>
+    <h2>{quarters}</h2>
     {
       juzIndex.map((j) => (
         <details class="card hizb">
@@ -71,7 +71,7 @@ const jsonLd = [{
               .filter((r) => ayahByKey.get(`${r.start.surah}:${r.start.ayah}`)?.juz === j.number)
               .map((r) => (
                 <li>
-                  <a href={(r.number - 1) % 4 === 0 ? `/${locale}/quran/hizb/${Math.ceil(r.number / 4)}` : link(r.start)}>
+                  <a href={hizbPages && (r.number - 1) % 4 === 0 ? `/${locale}/quran/hizb/${Math.ceil(r.number / 4)}` : link(r.start)}>
                     {(r.number - 1) % 4 === 0 ? `${t(locale, "quran.hizb")} ${num(Math.ceil(r.number / 4))}` : `${quarter(r.number)} ${t(locale, "quran.hizb")} ${num(Math.ceil(r.number / 4))}`}
                   </a>
                   <span class="muted">
