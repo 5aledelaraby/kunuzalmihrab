@@ -40,6 +40,7 @@ export const vi: Record<MessageKey, string> = {
   "nav.hadith": "Hadith",
   "nav.adhkar": "Adhkar",
   "nav.asmaa": "99 tên của Allah",
+  "nav.qibla": "Qibla",
   "nav.more": "Thêm",
   "nav.back": "Quay lại",
   "nav.menu": "Menu",

@@ -40,6 +40,7 @@ export const fr: Record<MessageKey, string> = {
   "nav.hadith": "Hadith",
   "nav.adhkar": "Adhkar",
   "nav.asmaa": "Les 99 noms d'Allah",
+  "nav.qibla": "Qibla",
   "nav.more": "Plus",
   "nav.back": "Retour",
   "nav.menu": "Menu",

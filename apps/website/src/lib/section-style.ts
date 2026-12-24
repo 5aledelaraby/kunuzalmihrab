@@ -55,6 +55,7 @@ export const SECTION_STYLE: Record<string, { icon: SectionIcon; c: string; img: 
   "/radio": { icon: "radio", c: "#b07a1f", img: "radio" },
   "/khatma": { icon: "khatma", c: "#45559e", img: "spiral_calendar" },
   "/prayer": { icon: "mosque", c: "#2f6aa8", img: "k/prayer" },
+  "/qibla": { icon: "compass", c: "#45559e", img: "kaaba" },
   "/media": { icon: "film", c: "#9a3f6d", img: "clapper_board" },
   "/topics": { icon: "tags", c: "#2b7d6e", img: "label" },
   "/duas": { icon: "handHeart", c: "#b0476b", img: "palms_up_together" },

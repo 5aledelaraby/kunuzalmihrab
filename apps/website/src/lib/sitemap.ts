@@ -39,6 +39,7 @@ export const SITEMAPS = {
       "/contact",
       "/hadith",
       "/asmaa",
+      "/qibla",
       "/adhkar",
       "/radio",
       "/khatma",

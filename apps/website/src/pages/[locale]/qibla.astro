@@ -1,0 +1,499 @@
+---
+/**
+ * The qibla, on its own page (owner request 2026-12-24): the compass as the page rather than a card
+ * inside the prayer times, with the dial built the way a real compass reads.
+ *
+ * The Kaaba is the destination and the arrow is the phone, so the dial turns and the arrow does
+ * not: the ring rotates by the negative heading, which carries the Kaaba marker round to its true
+ * bearing. When the Kaaba sits under the arrow the phone is facing it. The cardinal letters travel
+ * with the ring but stay upright, so they are readable at any angle. The bearing comes from the
+ * visitor's place, the same one /prayer keeps.
+ */
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Base from "../../layouts/Base.astro";
+import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const L = (a: string, e: string) => (ar ? a : e);
+
+const T = {
+  title: L("اتجاه القبلة", "Qibla direction"),
+  intro: L(
+    "أدِر هاتفك حتى تقف الكعبة تحت السهم، فتكون في اتجاه القبلة.",
+    "Turn until the Kaaba stands under the arrow: that is the qibla.",
+  ),
+  start: L("شغّل البوصلة", "Turn on the compass"),
+  restart: L("أعد المحاولة", "Try again"),
+  turn: L("لف", "Turn"),
+  right: L("يمين", "right"),
+  left: L("يسار", "left"),
+  aligned: L("أنت في اتجاه القبلة", "You are facing the qibla"),
+  distance: L("المسافة إلى مكة", "Distance to Makkah"),
+  km: L("كم", "km"),
+  fromNorth: L("درجة من الشمال", "degrees from north"),
+  locating: L("جارٍ تحديد موقعك…", "Finding your location…"),
+  locate: L("حدّد موقعي بدقة", "Use my precise location"),
+  precise: L("موقعك الحالي", "Your current location"),
+  denied: L("لم يُسمح بتحديد الموقع.", "Location was not allowed."),
+  approx: L("موقع تقريبي", "Approximate location"),
+  noPlace: L("حدّد موقعك لعرض القبلة.", "Share your location to see the qibla."),
+  noAbsolute: L(
+    "جهازك لا يوفّر اتجاهًا مطلقًا للبوصلة. استخدم الزاوية من الشمال بالبوصلة العادية.",
+    "This device does not report an absolute heading. Use the angle from north with an ordinary compass.",
+  ),
+  deniedCompass: L(
+    "لم يُسمح باستخدام البوصلة. استخدم الزاوية من الشمال، أو اسمح بالوصول إلى حركة الجهاز من إعدادات المتصفح.",
+    "Compass permission was not given. Use the angle from north, or allow motion access in your browser settings.",
+  ),
+  noCompass: L("البوصلة غير متاحة على هذا الجهاز.", "No compass on this device."),
+  hold: L("امسك الهاتف أفقيًا.", "Hold the phone flat."),
+  prayers: L("مواقيت الصلاة", "Prayer times"),
+  n: L("ش", "N"),
+  e: L("ق", "E"),
+  s: L("ج", "S"),
+  w: L("غ", "W"),
+};
+
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: T.title,
+    description: T.intro,
+    applicationCategory: "LifestyleApplication",
+    operatingSystem: "Web browser",
+    inLanguage: locale,
+    url: `${siteRoot}/${locale}/qibla`,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+      { "@type": "ListItem", position: 2, name: T.title, item: `${siteRoot}/${locale}/qibla` },
+    ],
+  },
+];
+// 36 ticks, a longer one every 30 degrees.
+const ticks = Array.from({ length: 36 }, (_, i) => i * 10);
+// The cardinal letters sit at a fixed place on the dial; each one is counter-rotated in the script
+// so it stays upright while its position travels with the ring.
+const cards = [
+  { key: "n", x: 110, y: 52, north: true },
+  { key: "s", x: 110, y: 172, north: false },
+  { key: "w", x: 46, y: 115, north: false },
+  { key: "e", x: 174, y: 115, north: false },
+];
+---
+
+<Base locale={locale} title={T.title} description={T.intro} path="/qibla" jsonLd={jsonLd}>
+  <div class="container narrow qb" data-qibla data-state="searching" data-locale={locale} data-t={JSON.stringify(T)}>
+    <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/qibla` }]} />
+    <h1>{T.title}</h1>
+    <p class="lead">{T.intro}</p>
+
+    <div class="qb-place">
+      <span aria-hidden="true">📍</span>
+      <span data-place>{T.noPlace}</span>
+      <button type="button" class="btn qb-locate" data-locate>{T.locate}</button>
+    </div>
+
+    <div class="qb-dial">
+      <svg viewBox="0 0 220 220" role="img" aria-label={T.title}>
+        <circle class="qb-ring" cx="110" cy="110" r="97" />
+        <g class="qb-rot" data-rot>
+          {ticks.map((deg) => (
+            <line
+              class={deg % 30 === 0 ? "qb-tick qb-tick-major" : "qb-tick"}
+              x1="110"
+              y1="17"
+              x2="110"
+              y2={deg % 30 === 0 ? 25 : 23}
+              transform={`rotate(${deg} 110 110)`}
+            />
+          ))}
+          {cards.map((c) => (
+            <text
+              class={c.north ? "qb-card qb-card-n" : "qb-card"}
+              x={c.x}
+              y={c.y}
+              text-anchor="middle"
+              data-at={`${c.x},${c.y}`}
+            >
+              {T[c.key as "n"]}
+            </text>
+          ))}
+          <g data-kaaba>
+            <g class="qb-kaaba" transform="translate(110 34)">
+              <circle class="qb-halo" r="17" />
+              <rect x="-10" y="-10" width="20" height="20" rx="3" />
+              <rect class="qb-band" x="-10" y="-3.5" width="20" height="4" />
+              <rect class="qb-door" x="-2.5" y="4" width="5" height="6" rx="1" />
+            </g>
+          </g>
+        </g>
+        <circle class="qb-hub" cx="110" cy="110" r="2" />
+        <g class="qb-arrow">
+          <path d="M110 3 l7.5 12 h-15 z" />
+          <line x1="110" y1="15" x2="110" y2="21" />
+        </g>
+      </svg>
+    </div>
+
+    <p class="qb-deg"><strong data-deg>–</strong> <span>{T.fromNorth}</span></p>
+    <p class="qb-turn" data-turn hidden></p>
+    <p class="qb-dist"><span>{T.distance}</span> <strong data-distance>–</strong></p>
+    <p class="qb-state muted small" data-state-text></p>
+
+    <div class="qb-actions">
+      <button type="button" class="btn btn-primary" data-start>{T.start}</button>
+      <a class="btn" href={`/${locale}/prayer`}>{T.prayers}</a>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { Coordinates, Qibla } from "adhan";
+  import { KEYS, read, write } from "../../lib/storage";
+
+  const KAABA = { lat: 21.4225, lon: 39.8262 };
+  const EASE = 0.22;
+
+  type Saved = { lat: number; lon: number; label: string; precise?: boolean };
+
+  function init() {
+    const root = document.querySelector<HTMLElement>("[data-qibla]");
+    if (!root) return;
+    const T = JSON.parse(root.dataset.t ?? "{}") as Record<string, string>;
+    const ar = root.dataset.locale === "ar";
+    const lang = ar ? "ar-EG" : (root.dataset.locale ?? "en");
+    const $ = <E extends Element = HTMLElement>(s: string) => root.querySelector<E>(s)!;
+
+    const rot = $("[data-rot]");
+    const kaaba = $("[data-kaaba]");
+    const cards = Array.from(root.querySelectorAll<SVGTextElement>("[data-at]")).map((el) => {
+      const [x, y] = (el.dataset.at ?? "0,0").split(",").map(Number);
+      return { el, x: x!, y: y! };
+    });
+    const degEl = $("[data-deg]");
+    const turnEl = $("[data-turn]");
+    const distEl = $("[data-distance]");
+    const stateEl = $("[data-state-text]");
+    const startBtn = $<HTMLButtonElement>("[data-start]");
+
+    let bearing: number | null = null;
+    let target: number | null = null; // newest absolute heading
+    let eased = 0;
+    let easedInit = false;
+    let lastRaw: number | null = null;
+    let repeats = 0;
+    let sawRelative = false;
+    let compassOn = false;
+    let raf = 0;
+    let compassTimer = 0;
+    let listening = false;
+
+    const wrap = (d: number) => ((d % 360) + 360) % 360;
+    const shortest = (a: number, b: number) => ((b - a + 540) % 360) - 180;
+    const num = (n: number) => n.toLocaleString(lang);
+
+    function distanceKm(lat: number, lon: number) {
+      const R = 6371;
+      const rad = (d: number) => (d * Math.PI) / 180;
+      const dLat = rad(KAABA.lat - lat);
+      const dLon = rad(KAABA.lon - lon);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat)) * Math.cos(rad(KAABA.lat)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+    }
+
+    function setTurn() {
+      if (bearing === null || target === null) {
+        turnEl.hidden = true;
+        return;
+      }
+      const off = shortest(target, bearing);
+      turnEl.hidden = false;
+      turnEl.textContent =
+        Math.abs(off) <= 3 ? T.aligned! : `${T.turn} ${num(Math.round(Math.abs(off)))}° ${off > 0 ? T.right : T.left}`;
+    }
+
+    function paint() {
+      // The dial turns, the arrow does not: rotating by the negative heading carries the Kaaba
+      // round to its true bearing. The letters travel with the ring but are turned back so they
+      // stay upright and readable at any angle.
+      rot.setAttribute("transform", `rotate(${-eased} 110 110)`);
+      for (const c of cards) c.el.setAttribute("transform", `rotate(${eased} ${c.x} ${c.y})`);
+      if (bearing !== null) kaaba.setAttribute("transform", `rotate(${bearing} 110 110)`);
+      const aligned = bearing !== null && target !== null && Math.abs(shortest(target, bearing)) <= 3;
+      root.dataset.aligned = aligned ? "1" : "0";
+      setTurn();
+    }
+
+    function ease() {
+      if (raf) return;
+      const frame = () => {
+        raf = 0;
+        if (target === null) return;
+        if (!easedInit) {
+          eased = target;
+          easedInit = true;
+        }
+        const d = shortest(eased, target);
+        eased = Math.abs(d) < 0.1 ? eased + d : eased + d * EASE;
+        paint();
+        if (Math.abs(shortest(eased, target)) >= 0.1) raf = requestAnimationFrame(frame);
+      };
+      raf = requestAnimationFrame(frame);
+    }
+
+    function onTurn(e: DeviceOrientationEvent) {
+      const ios = (e as unknown as { webkitCompassHeading?: number }).webkitCompassHeading;
+      let h: number | null = null;
+      if (typeof ios === "number" && Number.isFinite(ios) && ios >= 0) h = wrap(ios);
+      else if (e.absolute === true && typeof e.alpha === "number" && Number.isFinite(e.alpha)) h = wrap(360 - e.alpha);
+      if (h === null) {
+        sawRelative = true;
+        return;
+      }
+      // A sensor that repeats one value is not new information: ignore the burst, keep the last
+      // real heading, so the dial does not crawl on stale samples.
+      if (lastRaw !== null && Math.abs(shortest(lastRaw, h)) < 0.05) {
+        repeats += 1;
+        if (repeats > 8) return;
+      } else {
+        repeats = 0;
+      }
+      lastRaw = h;
+      target = h;
+      compassOn = true;
+      window.clearTimeout(compassTimer);
+      root.dataset.state = "live";
+      stateEl.textContent = T.hold!;
+      startBtn.hidden = true;
+      ease();
+    }
+
+    async function startCompass() {
+      const D = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> };
+      if (typeof D.requestPermission === "function") {
+        let state = "denied";
+        try {
+          state = await D.requestPermission();
+        } catch {
+          state = "denied";
+        }
+        if (state !== "granted") {
+          stateEl.textContent = T.deniedCompass!;
+          startBtn.hidden = false;
+          startBtn.textContent = T.restart!;
+          return;
+        }
+      }
+      if (!listening) {
+        listening = true;
+        window.addEventListener("deviceorientationabsolute", onTurn as EventListener);
+        window.addEventListener("deviceorientation", onTurn);
+      }
+      stateEl.textContent = T.hold!;
+      window.clearTimeout(compassTimer);
+      compassTimer = window.setTimeout(() => {
+        if (compassOn) return;
+        root.dataset.state = "idle";
+        stateEl.textContent = (sawRelative ? T.noAbsolute : T.noCompass)!;
+        startBtn.hidden = false;
+        startBtn.textContent = T.restart!;
+      }, 3000);
+    }
+    startBtn.onclick = () => void startCompass();
+
+    // The place: the one /prayer saved, else the network's approximate city, else ask.
+    function setPlace(p: Saved) {
+      const coords = new Coordinates(p.lat, p.lon);
+      bearing = Qibla(coords);
+      $("[data-place]").textContent = `${p.label}${p.precise ? "" : ` (${T.approx})`}`;
+      degEl.textContent = `${num(Math.round(bearing))}°`;
+      distEl.textContent = `${num(Math.round(distanceKm(p.lat, p.lon)))} ${T.km}`;
+      kaaba.setAttribute("transform", `rotate(${bearing} 110 110)`);
+      paint();
+    }
+
+    const saved = read<Saved | null>(KEYS.prayer, null);
+    if (saved && Number.isFinite(saved.lat) && Number.isFinite(saved.lon)) {
+      setPlace(saved);
+      root.dataset.state = "idle";
+    } else {
+      stateEl.textContent = T.locating!;
+      fetch("/geo")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((g: { lat: number | null; lon: number | null; city: string | null; country: string | null } | null) => {
+          if (g && typeof g.lat === "number" && typeof g.lon === "number") {
+            const label = [g.city, g.country].filter(Boolean).join(ar ? "، " : ", ");
+            setPlace({ lat: g.lat, lon: g.lon, label: label || T.approx!, precise: false });
+            root.dataset.state = "idle";
+            stateEl.textContent = "";
+          } else {
+            stateEl.textContent = T.noPlace!;
+          }
+        })
+        .catch(() => (stateEl.textContent = T.noPlace!));
+    }
+    $<HTMLButtonElement>("[data-locate]").onclick = () => {
+      stateEl.textContent = T.locating!;
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const p: Saved = {
+            lat: pos.coords.latitude,
+            lon: pos.coords.longitude,
+            label: T.precise!,
+            precise: true,
+          };
+          const prev = read<Saved | null>(KEYS.prayer, null);
+          write(KEYS.prayer, { ...(prev ?? {}), lat: p.lat, lon: p.lon, label: p.label, precise: true });
+          setPlace(p);
+          stateEl.textContent = "";
+        },
+        () => (stateEl.textContent = T.denied!),
+        { enableHighAccuracy: false, timeout: 15_000, maximumAge: 600_000 },
+      );
+    };
+  }
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .qb {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-3);
+  }
+  .qb-place {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+  .qb-locate {
+    font-size: 0.85rem;
+    padding: 0.25rem 0.6rem;
+  }
+  .qb-dial {
+    inline-size: min(86vw, 22rem);
+    aspect-ratio: 1;
+    margin-block: var(--space-2);
+    transition: opacity 0.4s ease;
+  }
+  .qb-dial svg {
+    inline-size: 100%;
+    block-size: 100%;
+    display: block;
+  }
+  .qb-ring {
+    fill: none;
+    stroke: var(--color-border);
+    stroke-width: 2;
+    transition:
+      stroke 0.35s ease,
+      stroke-width 0.35s ease;
+  }
+  .qb-tick {
+    stroke: #cfc9bb;
+    stroke-width: 1;
+  }
+  .qb-tick-major {
+    stroke: #c9a24f;
+    stroke-width: 2;
+  }
+  .qb-card {
+    font-size: 14px;
+    font-weight: 600;
+    fill: #9a9282;
+  }
+  .qb-card-n {
+    font-size: 17px;
+    font-weight: 700;
+    fill: #a8473f;
+  }
+  .qb-hub {
+    fill: #cfc9bb;
+  }
+  .qb-kaaba rect {
+    fill: #1d1d1f;
+  }
+  .qb-kaaba .qb-band {
+    fill: #c9a24f;
+  }
+  .qb-kaaba .qb-door {
+    fill: #c9a24f;
+    opacity: 0.85;
+  }
+  .qb-kaaba .qb-halo {
+    fill: none;
+    stroke: #1f7a5a;
+    stroke-width: 1.5;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .qb-arrow path {
+    fill: #1f7a5a;
+  }
+  .qb-arrow line {
+    stroke: #1f7a5a;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  /* Searching: the dial waits, dimmed and breathing, until a heading arrives. */
+  .qb[data-state="searching"] .qb-dial {
+    opacity: 0.62;
+    animation: qb-pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes qb-pulse {
+    50% {
+      opacity: 0.85;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .qb[data-state="searching"] .qb-dial {
+      animation: none;
+    }
+  }
+  .qb[data-aligned="1"] .qb-ring {
+    stroke: #1f7a5a;
+    stroke-width: 4;
+  }
+  .qb[data-aligned="1"] .qb-kaaba .qb-halo {
+    opacity: 1;
+  }
+  .qb-deg {
+    margin: 0;
+  }
+  .qb-deg strong {
+    font-size: var(--text-xl);
+  }
+  .qb-turn {
+    margin: 0;
+    font-weight: 700;
+    color: #1f7a5a;
+  }
+  .qb-dist {
+    display: flex;
+    gap: 0.4rem;
+    justify-content: center;
+    margin: 0;
+  }
+  .qb-state {
+    margin: 0;
+    min-block-size: 1.2em;
+  }
+  .qb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: center;
+    margin-block: var(--space-3);
+  }
+</style>

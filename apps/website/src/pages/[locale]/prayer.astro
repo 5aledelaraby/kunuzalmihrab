@@ -39,6 +39,7 @@ const T = {
   asrShafi: L("الجمهور (الشافعي والمالكي والحنبلي)", "Standard (Shafi'i, Maliki, Hanbali)"),
   asrHanafi: L("الحنفي", "Hanafi"),
   qibla: L("اتجاه القبلة", "Qibla direction"),
+  qiblaPage: L("صفحة القبلة", "Qibla page"),
   fromNorth: L("درجة من الشمال", "degrees from north"),
   compass: L("شغّل البوصلة", "Turn on the compass"),
   compassHelp: L(
@@ -173,6 +174,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
         <button type="button" class="btn" data-expand aria-expanded="false">{T.fullscreen}</button>
         <button type="button" class="btn pr-close" data-close hidden>{T.close}</button>
       </div>
+      <a class="btn pr-qibla-page" href={`/${locale}/qibla`}>{T.qiblaPage}</a>
       <p class="muted small" data-compass-note hidden>{T.compassHelp}</p>
     </section>
   </div>
@@ -698,6 +700,10 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     gap: var(--space-3);
     margin-block: var(--space-4);
     text-align: center;
+  }
+  .pr-qibla-page {
+    font-size: 0.85rem;
+    padding: 0.25rem 0.6rem;
   }
   .pr-actions {
     display: flex;

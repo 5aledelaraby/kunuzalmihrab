@@ -40,6 +40,7 @@ export const fa: Record<MessageKey, string> = {
   "nav.hadith": "حدیث",
   "nav.adhkar": "اذکار",
   "nav.asmaa": "اسماء حسنی",
+  "nav.qibla": "قبله",
   "nav.more": "بیشتر",
   "nav.back": "بازگشت",
   "nav.menu": "منو",

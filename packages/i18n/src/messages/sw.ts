@@ -40,6 +40,7 @@ export const sw: Record<MessageKey, string> = {
   "nav.hadith": "Hadithi",
   "nav.adhkar": "Adhkar",
   "nav.asmaa": "Majina 99 ya Mwenyezi Mungu",
+  "nav.qibla": "Kibla",
   "nav.more": "Zaidi",
   "nav.back": "Rudi",
   "nav.menu": "Menyu",

@@ -18,6 +18,7 @@ export const ar = {
   "nav.hadith": "الأحاديث",
   "nav.adhkar": "الأذكار",
   "nav.asmaa": "أسماء الله الحسنى",
+  "nav.qibla": "القبلة",
   "home.tools": "أدوات يومية",
   "nav.contact": "تواصل واقتراحات",
   "footer.rights": "جميع الحقوق محفوظة © موقع كنوز المحراب (kunuzalmihrab.com)",

@@ -17,6 +17,7 @@ export const en: Record<MessageKey, string> = {
   "nav.hadith": "Hadith",
   "nav.adhkar": "Adhkar",
   "nav.asmaa": "The 99 Names",
+  "nav.qibla": "Qibla",
   "home.tools": "Daily tools",
   "nav.contact": "Contact & suggestions",
   "footer.rights": "All rights reserved © Kunuz Al Mihrab (kunuzalmihrab.com)",

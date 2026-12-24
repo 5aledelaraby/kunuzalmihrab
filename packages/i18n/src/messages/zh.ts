@@ -40,6 +40,7 @@ export const zh: Record<MessageKey, string> = {
   "nav.hadith": "圣训",
   "nav.adhkar": "记主词",
   "nav.asmaa": "安拉的99个美名",
+  "nav.qibla": "朝拜方向",
   "nav.more": "更多",
   "nav.back": "返回",
   "nav.menu": "菜单",
