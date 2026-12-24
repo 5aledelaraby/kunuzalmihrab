@@ -1,0 +1,317 @@
+{
+ "/ar": {
+  "median": {
+   "score": 83,
+   "fcp": 1061,
+   "lcp": 2713,
+   "tbt": 46,
+   "cls": 0.251,
+   "si": 1287,
+   "kb": 598
+  },
+  "runs": [
+   {
+    "score": 83,
+    "fcp": 1063,
+    "lcp": 2713,
+    "tbt": 76,
+    "cls": 0.251,
+    "si": 1287,
+    "kb": 598
+   },
+   {
+    "score": 84,
+    "fcp": 1063,
+    "lcp": 2713,
+    "tbt": 46,
+    "cls": 0.251,
+    "si": 1410,
+    "kb": 598
+   },
+   {
+    "score": 83,
+    "fcp": 1061,
+    "lcp": 2861,
+    "tbt": 49,
+    "cls": 0.251,
+    "si": 1385,
+    "kb": 598
+   },
+   {
+    "score": 84,
+    "fcp": 1060,
+    "lcp": 2710,
+    "tbt": 6,
+    "cls": 0.251,
+    "si": 1187,
+    "kb": 598
+   },
+   {
+    "score": 83,
+    "fcp": 1061,
+    "lcp": 2861,
+    "tbt": 31,
+    "cls": 0.251,
+    "si": 1218,
+    "kb": 598
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "kb": 22
+   },
+   "Script": {
+    "n": 26,
+    "kb": 98
+   },
+   "Stylesheet": {
+    "n": 2,
+    "kb": 17
+   },
+   "Manifest": {
+    "n": 1,
+    "kb": 1
+   },
+   "Image": {
+    "n": 32,
+    "kb": 213
+   },
+   "Font": {
+    "n": 8,
+    "kb": 244
+   },
+   "Fetch": {
+    "n": 296,
+    "kb": 3
+   },
+   "Other": {
+    "n": 2,
+    "kb": 1
+   }
+  },
+  "lcpEl": "اضغط زر «تثبيت» أو «أضف إلى الشاشة الرئيسية» في الشريط السفلي.",
+  "lcpSel": "div.ig-body > div.ig-step > ol > li",
+  "shifts": "[{\"type\":\"table\",\"headings\":[{\"key\":\"node\",\"valueType\":\"node\",\"subItemsHeading\":{\"key\":\"extra\"},\"label\":\"Element\"},{\"key\":\"score\",\"valueType\":\"numeric\",\"subItemsHeading\":{\"key\":\"cause\",\"valueType\":\"text\"},\"granularity\":0.001,\"label\":\"Layout shift score\"}],\"items\":[{\"node\":{\"type\":\"text\",\"value\":\"Total\"},\"score\":0.25134405408339583},{\"node\":{\"type\":\"node\",\"lhId\":\"page-38-DIV\",\"path\":\"1,HTML,1,BODY,5,MAIN,2,SECTION,0,DIV\",\"selector\":\"body > main#content > section.hero > div.container\",\"boundingRect\":{\"top\":274,\"bottom\":725,\"left\":15,\"right\":397,\"width\":382,\"height\":452},\"snippet\":\"<div class=\\\"container hero-card\\\" data-astro-cid-5qqjv3h6=\\\"\\\">\",\"nodeLabel\":\"قرآنك وعلمك… في جيبك\\n\\nاسمع · اقرأ · احفظ · افهم — أونلاين وأوفلاين\\n\\nاستمع الآن\\n…\"},\"score\":0.2446920182068094},{\"node\":{\"type\":\"node\",\"lhId\":\"page-36-DIV\",\"path\":\"1,HTML,1,BODY,5,MAIN,2,SECTION,0,DIV,0,DIV,4,DIV\",\"selector\":\"section.hero > div.container > div.hero-inner > div.cta\",\"boundingRect\":{\"top\":494,\"bottom\":538,\"left\":73,\"right\":339,\"width\":265,\"height\":44},\"snippet\":\"<div class=\\\"cta\\\" data-astro-cid-5qqjv3h6=\\\"\\\">\",\"nodeLabel\":\"استمع الآن\\nابدأ القراءة\"},\"score\":0.004267738314404494,\"subItems\":{\"type\":\"subitems\",\"items\":[{\"extra\":{\"type\":\"url\",\"value\":\"https://localhost:4443/_astro/ibm-plex-sans-arabic-arabic-700-normal.DrtBj6UE.woff2\"},\"cause\":\"Web font\"},{\"extra\":{\"type\":\"url\",\"value\":\"https://localhost:4443/_astro/ibm-plex-sans-arabic-arabic-600-normal.0pRdybE_.woff2\"},\"cause\":\"Web font\"},{\"extra\":{\"type\":",
+  "longTasks": [
+   {
+    "url": "https://localhost:4443/ar",
+    "duration": 98,
+    "startTime": 1017.357
+   },
+   {
+    "url": "Unattributable",
+    "duration": 77,
+    "startTime": 1115.357
+   },
+   {
+    "url": "Unattributable",
+    "duration": 63,
+    "startTime": 912.357
+   }
+  ],
+  "fonts": [
+   [
+    "ibm-plex-sans-arabic-arabic-400-normal.CyU-ddYS.woff2",
+    42,
+    120
+   ],
+   [
+    "ibm-plex-sans-arabic-arabic-700-normal.DrtBj6UE.woff2",
+    43,
+    120
+   ],
+   [
+    "ibm-plex-sans-arabic-arabic-600-normal.0pRdybE_.woff2",
+    45,
+    121
+   ],
+   [
+    "ibm-plex-sans-arabic-latin-600-normal.KrqB56Mw.woff2",
+    20,
+    121
+   ],
+   [
+    "ibm-plex-sans-arabic-latin-400-normal.Bo5KPYvw.woff2",
+    19,
+    121
+   ],
+   [
+    "ibm-plex-sans-arabic-latin-700-normal.BzSf6GNr.woff2",
+    19,
+    122
+   ],
+   [
+    "amiri-quran-arabic-400-normal.wRcqfVJx.woff2",
+    45,
+    330
+   ],
+   [
+    "amiri-quran-latin-400-normal.w9exIk9i.woff2",
+    12,
+    331
+   ]
+  ],
+  "imgs": 32
+ },
+ "/ar/quran/36": {
+  "median": {
+   "score": 99,
+   "fcp": 1060,
+   "lcp": 1060,
+   "tbt": 39,
+   "cls": 0.067,
+   "si": 1599,
+   "kb": 529
+  },
+  "runs": [
+   {
+    "score": 99,
+    "fcp": 1060,
+    "lcp": 1060,
+    "tbt": 39,
+    "cls": 0.067,
+    "si": 1599,
+    "kb": 529
+   },
+   {
+    "score": 99,
+    "fcp": 1060,
+    "lcp": 1060,
+    "tbt": 17,
+    "cls": 0.061,
+    "si": 1544,
+    "kb": 529
+   },
+   {
+    "score": 99,
+    "fcp": 1060,
+    "lcp": 1060,
+    "tbt": 29,
+    "cls": 0.067,
+    "si": 1795,
+    "kb": 529
+   },
+   {
+    "score": 99,
+    "fcp": 1060,
+    "lcp": 1060,
+    "tbt": 52,
+    "cls": 0.067,
+    "si": 1797,
+    "kb": 529
+   },
+   {
+    "score": 99,
+    "fcp": 1060,
+    "lcp": 1060,
+    "tbt": 47,
+    "cls": 0.067,
+    "si": 1458,
+    "kb": 529
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "kb": 39
+   },
+   "Script": {
+    "n": 37,
+    "kb": 125
+   },
+   "Stylesheet": {
+    "n": 4,
+    "kb": 16
+   },
+   "Manifest": {
+    "n": 1,
+    "kb": 1
+   },
+   "Font": {
+    "n": 9,
+    "kb": 332
+   },
+   "Image": {
+    "n": 3,
+    "kb": 0
+   },
+   "Fetch": {
+    "n": 302,
+    "kb": 16
+   },
+   "Other": {
+    "n": 2,
+    "kb": 1
+   }
+  },
+  "lcpEl": "اقرأ واستمع إلى سورة يس كاملة (السورة ٣٦)، وعدد آياتها ٨٣. نزلت في مكة المكرمة،…",
+  "lcpSel": "main#content > div.reading > section.surah-intro > p.intro-desc",
+  "shifts": "[{\"type\":\"table\",\"headings\":[{\"key\":\"node\",\"valueType\":\"node\",\"subItemsHeading\":{\"key\":\"extra\"},\"label\":\"Element\"},{\"key\":\"score\",\"valueType\":\"numeric\",\"subItemsHeading\":{\"key\":\"cause\",\"valueType\":\"text\"},\"granularity\":0.001,\"label\":\"Layout shift score\"}],\"items\":[{\"node\":{\"type\":\"text\",\"value\":\"Total\"},\"score\":0.06666757891222555},{\"node\":{\"type\":\"node\",\"lhId\":\"page-5-DIV\",\"path\":\"1,HTML,1,BODY,5,MAIN,4,DIV\",\"selector\":\"body > main#content > div.reading\",\"boundingRect\":{\"top\":208,\"bottom\":30528,\"left\":15,\"right\":397,\"width\":382,\"height\":30320},\"snippet\":\"<div class=\\\"reading\\\" data-astro-cid-ayddi54y=\\\"\\\">\",\"nodeLabel\":\"الرئيسية\\nالقرآن الكريم\\nسورة يس\\n036 surah\\n٣٦. سورة يس\\n\\nمكية · ٨٣ آية\\n\\nاقرأ واستم…\"},\"score\":0.04528939285746997},{\"node\":{\"type\":\"node\",\"lhId\":\"page-1-P\",\"path\":\"1,HTML,1,BODY,5,MAIN,4,DIV,7,DIV,0,SECTION,0,P\",\"selector\":\"div.reading > div.verses > section > p.bismillah\",\"boundingRect\":{\"top\":683,\"bottom\":726,\"left\":15,\"right\":397,\"width\":382,\"height\":43},\"snippet\":\"<p class=\\\"bismillah\\\" lang=\\\"ar\\\" dir=\\\"rtl\\\" data-astro-cid-6ndeirva=\\\"\\\">\",\"nodeLabel\":\"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ\"},\"score\":0.01668793263257203,\"subItems\":{\"type\":\"subitems\",\"items\":[{\"extra\":{\"type\":\"url\",\"value\":\"https://localhost:4443/_astro/ibm-plex-sans-arabic-latin-600-normal.KrqB56Mw.woff2\"},\"cause\":\"Web font\"},{\"extra\":{\"type\":\"url\",\"value\":\"https://localhost:4443/_astro/ibm-plex-sans-arabic-arabic-400-normal.CyU-ddYS.woff2\"},\"cause\":\"Web font\"},{\"extra\":{\"type\":\"ur",
+  "longTasks": [
+   {
+    "url": "https://localhost:4443/ar/quran/36",
+    "duration": 111,
+    "startTime": 1071.7530000000002
+   },
+   {
+    "url": "Unattributable",
+    "duration": 77,
+    "startTime": 910.753
+   },
+   {
+    "url": "https://localhost:4443/ar/quran/36",
+    "duration": 53,
+    "startTime": 1213.7530000000002
+   }
+  ],
+  "fonts": [
+   [
+    "ibm-plex-sans-arabic-latin-600-normal.KrqB56Mw.woff2",
+    20,
+    119
+   ],
+   [
+    "ibm-plex-sans-arabic-arabic-400-normal.CyU-ddYS.woff2",
+    42,
+    119
+   ],
+   [
+    "ibm-plex-sans-arabic-arabic-700-normal.DrtBj6UE.woff2",
+    43,
+    119
+   ],
+   [
+    "ibm-plex-sans-arabic-latin-400-normal.Bo5KPYvw.woff2",
+    19,
+    119
+   ],
+   [
+    "sura_names.woff2",
+    88,
+    119
+   ],
+   [
+    "amiri-quran-arabic-400-normal.wRcqfVJx.woff2",
+    45,
+    120
+   ],
+   [
+    "ibm-plex-sans-arabic-latin-700-normal.BzSf6GNr.woff2",
+    19,
+    121
+   ],
+   [
+    "ibm-plex-sans-arabic-arabic-600-normal.0pRdybE_.woff2",
+    45,
+    121
+   ],
+   [
+    "amiri-quran-latin-400-normal.w9exIk9i.woff2",
+    12,
+    121
+   ]
+  ],
+  "imgs": 3
+ }
+}
