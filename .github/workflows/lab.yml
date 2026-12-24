@@ -57,14 +57,16 @@ jobs:
           PUBLIC_API_URL: https://kunuzalmihrab.com
       - name: Tools
         run: |
+          mkdir -p /tmp/t && cp -r lab /tmp/t/lab && cd /tmp/t
           openssl req -x509 -newkey rsa:2048 -nodes -keyout lab/key.pem -out lab/cert.pem -days 2 -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost" 2>/dev/null
           npm init -y > /dev/null && npm i --no-audit --no-fund lighthouse@13 chrome-launcher@1 playwright@1.63.0 @axe-core/playwright@4 > /dev/null
           npx playwright install --with-deps chromium > /dev/null
           echo "CHROME_PATH=$(node -e 'console.log(require("playwright").chromium.executablePath())')" >> "$GITHUB_ENV"
       - name: Measure
         run: |
-          node lab/serve.mjs site/apps/website/dist 4443 & sleep 2
-          O=out/$(echo "${{ matrix.ref }}" | tr / _)/${{ matrix.job }}-${{ matrix.part }}
+          W=$PWD; cd /tmp/t
+          node lab/serve.mjs $W/site/apps/website/dist 4443 & sleep 2
+          O=$W/out/$(echo "${{ matrix.ref }}" | tr / _)/${{ matrix.job }}-${{ matrix.part }}
           mkdir -p "$O"
           case "${{ matrix.job }}" in
             lh) node lab/lh.mjs "$O" https://localhost:4443 5 ${{ matrix.args }} ;;
@@ -76,4 +78,4 @@ jobs:
         run: |
           git config user.name lab; git config user.email lab@users.noreply.github.com
           B=lab-results/${{ github.run_number }}-${{ strategy.job-index }}
-          git checkout -q --orphan r && git rm -rq --cached . && git add -f out && git commit -qm "lab results" && git push -qf origin r:refs/heads/$B
+          git checkout -q --orphan r && git rm -rq --cached . && rm -rf site && git add -f out && git commit -qm "lab results" && git push -qf origin r:refs/heads/$B
