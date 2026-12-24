@@ -135,6 +135,8 @@ export async function handleQf(request: Request, env: QfEnv, ctx: ExecutionConte
       "content-type": "application/json; charset=utf-8",
       "cache-control": path.startsWith("verses/random") ? "no-store" : "public, max-age=86400",
       "x-content-source": source,
+      // Search engines read this to draw the page (robots.txt); it is data, not a page of its own.
+      "x-robots-tag": "noindex",
     },
   });
   if (!path.startsWith("verses/random")) ctx.waitUntil(cache.put(cacheKey, out.clone()));
