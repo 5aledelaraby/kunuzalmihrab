@@ -17,6 +17,8 @@ export interface FormatOptions {
   mark?: ReadonlySet<string>;
   /** Surah names in Arabic without vowels, 0-based: a named ayah becomes a link to it. */
   suras?: readonly string[];
+  /** How many ayahs each surah has: a misprinted number in a book does not become a link. */
+  ayas?: readonly number[];
   /** Where the site's ayah pages are, e.g. "/ar/quran". */
   quran?: string;
   /** Arabic-Indic digits, or Western ones. */
@@ -78,7 +80,9 @@ function inline(text: string, o: FormatOptions): string {
     const suras = o.suras;
     out = out.replace(REF, (all, name: string, aya: string) => {
       const n = suraNumber(name, suras);
-      return n ? `<a class="bk-ref" href="${o.quran}/${n}/${Number(aya)}">${all}</a>` : all;
+      return n && Number(aya) > 0 && Number(aya) <= (o.ayas?.[n - 1] ?? 286)
+        ? `<a class="bk-ref" href="${o.quran}/${n}/${Number(aya)}">${all}</a>`
+        : all;
     });
   }
   return out;

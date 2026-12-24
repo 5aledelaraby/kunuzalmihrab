@@ -32,7 +32,8 @@ const name = ar ? author.ar : author.en;
 const about = ar ? book.aboutAr : book.aboutEn;
 const head = bookHead(book.slug);
 const suras = surahs.map((s) => s.nameArabic);
-const format = { vols: book.vols, suras, quran: "/ar/quran", digits, volume: L.volume, page: L.page };
+const ayas = surahs.map((s) => s.versesCount);
+const format = { vols: book.vols, suras, ayas, quran: "/ar/quran", digits, volume: L.volume, page: L.page };
 const opening = partHtml(head.first, format);
 const top = Math.min(...head.toc.map((h) => h[0]), 9);
 const chapters = head.toc.filter((h) => h[0] === top);
@@ -57,6 +58,7 @@ const data = {
   wordsV: BOOKS_VERSION,
   stop: STOP,
   suras,
+  ayas,
 };
 
 const e = book.edition;

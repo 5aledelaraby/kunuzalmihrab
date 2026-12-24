@@ -377,6 +377,10 @@ const cards = [
 </script>
 
 <style>
+  /* The bar under the title follows the centred title. */
+  .qb > :global(h1)::after {
+    margin-inline: auto;
+  }
   .qb {
     display: grid;
     justify-items: center;
@@ -454,10 +458,10 @@ const cards = [
     transition: opacity 0.35s ease;
   }
   .qb-arrow path {
-    fill: #1f7a5a;
+    fill: color-mix(in srgb, #1f7a5a 78%, var(--color-text));
   }
   .qb-arrow line {
-    stroke: #1f7a5a;
+    stroke: color-mix(in srgb, #1f7a5a 78%, var(--color-text));
     stroke-width: 2;
     stroke-linecap: round;
   }

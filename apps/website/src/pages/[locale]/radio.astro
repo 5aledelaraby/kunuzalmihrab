@@ -7,7 +7,9 @@ import { formatNumber, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Icon from "../../components/Icon.astro";
 import Base from "../../layouts/Base.astro";
+import { surahs } from "../../lib/data";
 import { knownReciters } from "../../lib/known-reciters";
+import { surahName } from "../../lib/names";
 import { SITE_URL, assertLocale, localePaths, policy } from "../../lib/site";
 import { pageSeo } from "../../lib/page-seo";
 
@@ -21,14 +23,7 @@ const famous = knownReciters.flatMap((r) => {
   const best = [...r.recitations].sort((a, b) => b.surahs.length - a.surahs.length)[0];
   return best && best.surahs.length >= 60 ? [{ id: best.id, nameAr: r.nameAr, nameEn: r.nameEn, count: best.surahs.length }] : [];
 });
-const SURAHS = [
-  { n: 18, ar: "الكهف", en: "Al-Kahf" },
-  { n: 36, ar: "يس", en: "Ya-Sin" },
-  { n: 67, ar: "الملك", en: "Al-Mulk" },
-  { n: 55, ar: "الرحمن", en: "Ar-Rahman" },
-  { n: 56, ar: "الواقعة", en: "Al-Waqi'ah" },
-  { n: 2, ar: "البقرة", en: "Al-Baqarah" },
-];
+const SURAHS = [18, 36, 67, 55, 56, 2].map((n) => ({ n, name: surahName(surahs[n - 1]!, locale) }));
 const T = {
   title: ar ? "إذاعة القرآن الكريم" : t(locale, "nav.radio"),
   intro: t(locale, "radio.intro"),
@@ -53,7 +48,7 @@ const jsonLd = [{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+    { "@type": "ListItem", position: 1, name: t(locale, "nav.home"), item: `${siteRoot}/${locale}` },
     { "@type": "ListItem", position: 2, name: T.title, item: `${siteRoot}/${locale}/radio` },
   ],
 }];
@@ -85,8 +80,8 @@ const jsonLd = [{
                   {String(s.n).padStart(3, "0")}
                 </span>
                 <span>
-                  <strong>{ar ? `سورة ${s.ar}` : `${t(locale, "quran.surah")} ${s.en}`}</strong>
-                  <span class="st-sub">{T.surahText(ar ? s.ar : s.en)}</span>
+                  <strong>{t(locale, "quran.surah")} {s.name}</strong>
+                  <span class="st-sub">{T.surahText(s.name)}</span>
                 </span>
               </button>
             ))}

@@ -16,6 +16,8 @@ interface Options {
   title: (gid: number, block: number) => string;
   pick?: (gid: number, block: number) => void;
   href: (gid: number, block: number) => string;
+  /** Of the places shown together, those with the words side by side come first. */
+  closest?: boolean;
   /** False once another search has begun. */
   live: () => boolean;
 }
@@ -26,11 +28,11 @@ const squash = (s: string) =>
     .replace(/[^\u0621-\u064a0-9]+/g, " ")
     .trim();
 
-/** About 170 letters around the first words found, cut at spaces, with the words highlighted. */
-export function snippet(text: string, terms: ReadonlySet<string>): DocumentFragment {
-  const hits = matches(text, terms);
-  const frag = document.createDocumentFragment();
-  // Start where the most of the words stand close together, not at the first «من» of a long paragraph.
+/** Where the most of the words stand close together, and how many: not the first «من» of a long paragraph. */
+function closest(
+  text: string,
+  hits: readonly { start: number; end: number }[],
+): { at: number; most: number } {
   let at = hits[0]?.start ?? 0;
   let most = 0;
   hits.forEach((h, i) => {
@@ -42,6 +44,14 @@ export function snippet(text: string, terms: ReadonlySet<string>): DocumentFragm
       at = h.start;
     }
   });
+  return { at, most };
+}
+
+/** About 170 letters around the first words found, cut at spaces, with the words highlighted. */
+export function snippet(text: string, terms: ReadonlySet<string>): DocumentFragment {
+  const hits = matches(text, terms);
+  const frag = document.createDocumentFragment();
+  const { at } = closest(text, hits);
   let from = Math.max(0, at - 60);
   if (from > 0) from = text.indexOf(" ", from) + 1 || from;
   let to = Math.min(text.length, from + 190);
@@ -95,6 +105,7 @@ export async function showHits(out: HTMLElement, hits: readonly Hit[], o: Option
     const goal = shown + BATCH;
     // A phrase may stand on few of the pages that hold its words: look on a bounded number each time.
     const stop = Math.min(hits.length, n + (phrase ? 60 : BATCH));
+    const rows: { a: HTMLElement; most: number }[] = [];
     while (n < stop && shown < goal) {
       const chunk = hits.slice(n, n + 5);
       n += chunk.length;
@@ -113,7 +124,8 @@ export async function showHits(out: HTMLElement, hits: readonly Hit[], o: Option
         const p = document.createElement("p");
         p.dir = "rtl";
         p.lang = "ar";
-        p.append(snippet(plain(blocks[block] ?? ""), o.terms));
+        const text = plain(blocks[block] ?? "");
+        p.append(snippet(text, o.terms));
         const mark = [
           ...blocks
             .slice(0, block + 1)
@@ -134,9 +146,12 @@ export async function showHits(out: HTMLElement, hits: readonly Hit[], o: Option
             e.preventDefault();
             pick(h.gid, block);
           });
-        out.insertBefore(a, status);
+        if (o.closest) rows.push({ a, most: closest(text, matches(text, o.terms)).most });
+        else out.insertBefore(a, status);
       });
     }
+    rows.sort((x, y) => y.most - x.most);
+    for (const { a } of rows) out.insertBefore(a, status);
     status.remove();
     if (n < hits.length) out.append(more);
     else if (shown === 0 && hits.length > 0) {

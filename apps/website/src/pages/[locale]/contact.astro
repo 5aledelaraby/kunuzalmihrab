@@ -32,7 +32,7 @@ const jsonLd = [{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: locale === "ar" ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+    { "@type": "ListItem", position: 1, name: t(locale, "nav.home"), item: `${siteRoot}/${locale}` },
     { "@type": "ListItem", position: 2, name: contactTitle, item: `${siteRoot}/${locale}/contact` },
   ],
 }];
@@ -43,7 +43,7 @@ const jsonLd = [{
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.contact"), href: `/${locale}/contact` }]} />
     <h1>{t(locale, "nav.contact")}</h1>
     <p class="lead">{t(locale, "contact.intro")}</p>
-    <p>
+    <p class="ways">
       <a class="btn btn-primary" href={OWNER.whatsappLink} rel="noopener" target="_blank">
         {t(locale, "footer.whatsapp")}: <span dir="ltr">{OWNER.whatsappDisplay}</span>
       </a>
@@ -98,6 +98,11 @@ const jsonLd = [{
 </script>
 
 <style>
+  .ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
   .contact {
     display: grid;
     gap: var(--space-3);

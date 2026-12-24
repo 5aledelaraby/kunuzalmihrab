@@ -18,10 +18,11 @@ const ar = locale === "ar";
 const list = ayahs.filter((a) => a.sajdah !== null);
 const n = (v: number) => formatNumber(locale, v);
 const names = [...new Set(list.map((a) => surahName(surahOf(a.surah), locale)))];
-const title = ar ? `آيات السجدة في القرآن الكريم (${n(list.length)} ${ayahWord(list.length)})` : `The ${list.length} ayahs of prostration (sajdah) in the Quran`;
+const seo = pageSeo(locale, "sajdah");
+const title = ar ? `آيات السجدة في القرآن الكريم (${n(list.length)} ${ayahWord(list.length)})` : locale === "en" ? `The ${list.length} ayahs of prostration (sajdah) in the Quran` : seo.title;
 const description = ar
   ? `آيات السجدة في المصحف الشريف، ${n(list.length)} ${ayahWord(list.length)} في سور ${names.join("، ")}، كما هي معلّمة في مصحف المدينة، مع التفسير الميسّر والاستماع لكل آية.`
-  : `The ${list.length} ayahs of prostration marked in the Madinah Mushaf, in Surahs ${names.join(", ")}, each with its meaning and recitation.`;
+  : locale !== "en" ? seo.description : `The ${list.length} ayahs of prostration marked in the Madinah Mushaf, in Surahs ${names.join(", ")}, each with its meaning and recitation.`;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
   "@context": "https://schema.org",
@@ -45,18 +46,18 @@ const jsonLd = [{
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: t(locale, "nav.quran"), item: `${siteRoot}/${locale}/quran` },
-    { "@type": "ListItem", position: 2, name: ar ? "آيات السجدة" : "Ayahs of prostration", item: `${siteRoot}/${locale}/quran/sajdah` },
+    { "@type": "ListItem", position: 2, name: t(locale, "nav.sajdah"), item: `${siteRoot}/${locale}/quran/sajdah` },
   ],
 }];
 ---
 
-<Base locale={locale} quranText {...pageSeo(locale, "sajdah")} path="/quran/sajdah" noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
+<Base locale={locale} quranText {...seo} path="/quran/sajdah" noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
   <div class="reading">
     <Breadcrumbs
       locale={locale}
       items={[
         { name: t(locale, "nav.quran"), href: `/${locale}/quran` },
-        { name: ar ? "آيات السجدة" : "Ayahs of prostration", href: `/${locale}/quran/sajdah` },
+        { name: t(locale, "nav.sajdah"), href: `/${locale}/quran/sajdah` },
       ]}
     />
     <header class="surah-head">

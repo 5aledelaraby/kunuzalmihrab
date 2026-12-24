@@ -1,6 +1,6 @@
 ---
 import { LOCALES, LOCALE_INFO, t, type Locale } from "@mihrab/i18n";
-import { localesFor, sectionHref } from "../lib/site";
+import { localesFor, parentPath, sectionHref } from "../lib/site";
 import ColorIcon from "./ColorIcon.astro";
 import Icon from "./Icon.astro";
 import { SITE_GROUPS } from "../lib/site-groups";
@@ -47,7 +47,7 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
     <div class="actions">
       {
         path !== "" && (
-          <a class="btn btn-icon on-band back" href={`/${locale}${path.split("/").slice(0, -1).join("/")}`} data-back aria-label={t(locale, "nav.back")} title={t(locale, "nav.back")}>
+          <a class="btn btn-icon on-band back" href={`/${locale}${parentPath(path)}`} data-back aria-label={t(locale, "nav.back")} title={t(locale, "nav.back")}>
             <Icon name="chevron" />
           </a>
         )
@@ -120,20 +120,20 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
 
 <script>
   // Back: return to the previous page of this site when there is one, else go up one level.
-  document.addEventListener("click", (e) => {
+  // Pages here change without a full load, so the referrer alone does not know about them. Listens
+  // before the page switcher does, so that a press goes one way only.
+  document.addEventListener("click", goBack, true);
+  function goBack(e: MouseEvent): void {
     const a = (e.target as Element | null)?.closest<HTMLAnchorElement>("[data-back]");
     if (!a) return;
-    let fromHere = false;
-    try {
-      fromHere = !!document.referrer && new URL(document.referrer).origin === location.origin;
-    } catch {
-      fromHere = false;
-    }
-    if (fromHere && history.length > 1) {
+    const nav = (window as { navigation?: { canGoBack?: boolean } }).navigation;
+    const step = (history.state as { index?: number } | null)?.index ?? 0;
+    const cameFromHere = document.referrer.startsWith(`${location.origin}/`) && history.length > 1;
+    if (nav?.canGoBack ?? (step > 0 || cameFromHere)) {
       e.preventDefault();
       history.back();
     }
-  });
+  }
 </script>
 
 <style>

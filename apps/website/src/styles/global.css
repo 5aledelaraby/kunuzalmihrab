@@ -956,20 +956,6 @@ html.sheet-open body {
     z-index: 55;
     background: rgb(0 0 0 / 0.5);
   }
-  .tab-more .sheet-close {
-    position: absolute;
-    inset-block-start: 0.75rem;
-    inset-inline-end: 0.75rem;
-    display: grid;
-    place-items: center;
-    inline-size: 2.25rem;
-    block-size: 2.25rem;
-    border-radius: 50%;
-    border: 0;
-    background: color-mix(in srgb, var(--color-text) 9%, transparent);
-    color: var(--color-text);
-    cursor: pointer;
-  }
 }
 
 /* Word-by-word follow-along (Quran.com recitations, scripts/follow-along.ts). */
@@ -1706,7 +1692,8 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
   overflow: hidden;
 }
 .surah-intro .intro-desc {
-  text-align: start;
+  text-align: center;
+  text-wrap: balance;
 }
 .surah-intro {
   padding: var(--space-4) var(--space-4) var(--space-4);
@@ -2207,6 +2194,27 @@ a.surah-card:hover .surah-num {
   justify-content: center;
 }
 
+/* The ✕ of every sheet and panel (scripts/panels.ts adds it). */
+.sheet-close {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-text) 9%, transparent);
+  color: var(--color-text);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.sheet-close:hover {
+  background: color-mix(in srgb, var(--color-text) 16%, transparent);
+}
+
 /* Language list (header globe) */
 .lang-pick > summary {
   list-style: none;
@@ -2261,6 +2269,11 @@ a.surah-card:hover .surah-num {
   color: var(--color-text);
   text-decoration: none;
   font-size: var(--text-md);
+  /* Each name is written in its own direction, and all of them start on the page's side. */
+  text-align: left;
+}
+[dir="rtl"] .lang-sheet a {
+  text-align: right;
 }
 .lang-sheet a:hover {
   background: var(--color-surface);
@@ -2350,6 +2363,11 @@ a.surah-card:hover .surah-num {
 .verses article.ayah {
   content-visibility: auto;
   contain-intrinsic-size: auto 340px;
+}
+/* …but not the ayah whose «⋯» menu is open: the menu is taller than a short ayah, and would be cut at
+   its edge and covered by the next one. */
+.verses article.ayah:has(details.ab-more[open]) {
+  content-visibility: visible;
 }
 section.mushaf[data-mushaf] {
   content-visibility: auto;
@@ -2442,6 +2460,7 @@ section.mushaf[data-mushaf] {
 /* Each section's own colour (lib/section-style.ts, set on <main> as --sec): a short bar under the
    page title, so sections are told apart at a glance. */
 main > .container > h1::after,
+main > .reading > h1::after,
 main h1.page-title::after {
   content: "";
   display: block;
@@ -2563,7 +2582,12 @@ main h1.page-title::after {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
+}
+/* Opened from the reading bar's gear: its own (empty) button takes no line of the card. */
+body:has(.reader-bar) .surah-intro .settings-panel {
+  position: absolute;
 }
 .surah-intro .toolbar > .tb-listen {
   flex: 1 1 100%;
@@ -2630,4 +2654,61 @@ main h1.page-title::after {
 .hz-learn .cicon {
   inline-size: 1.2rem;
   block-size: 1.2rem;
+}
+
+/* ---- Small things every page shares ---- */
+
+/* The one-line install row sits close under the header, and leaves air before the page itself. */
+main:has(> .ig--line):not(:has(> .reader-bar)) {
+  padding-block-start: var(--space-3);
+}
+main:not(:has(> .reader-bar)) > .ig--line {
+  padding-block: 0 var(--space-4);
+}
+main:has(> .reading) > .ig--line .ig-inner {
+  inline-size: min(100% - 2rem, var(--reading-max));
+}
+
+/* Cards that open something are white on the light theme everywhere, like the home page's; the tint
+   stays for cards that hold a form or a result. */
+:root[data-theme="light"] main a.card {
+  background-color: var(--color-bg);
+}
+
+/* Drop-downs: the browser's own arrow sits on the very edge of the field. This one is drawn in the
+   text colour, so it follows every theme, on the side where the line ends. */
+select.input,
+.st-field select {
+  appearance: none;
+  padding-inline-end: 2.4rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentcolor 50%),
+    linear-gradient(135deg, currentcolor 50%, transparent 50%);
+  background-repeat: no-repeat;
+  background-size: 0.36rem 0.36rem;
+  background-position:
+    calc(100% - 1.3rem) 55%,
+    calc(100% - 0.95rem) 55%;
+}
+[dir="rtl"] select.input:not([dir="ltr"]),
+[dir="rtl"] .st-field select {
+  background-position:
+    0.95rem 55%,
+    1.3rem 55%;
+}
+
+/* A hint longer than its field ends in «…» instead of being cut through a letter. */
+input:placeholder-shown {
+  text-overflow: ellipsis;
+}
+
+/* Numbered steps in the page's own digits. */
+:where(html[lang="ar"]) ol {
+  list-style-type: arabic-indic;
+}
+:where(html[lang="fa"]) ol {
+  list-style-type: persian;
+}
+:where(html[lang="bn"]) ol {
+  list-style-type: bengali;
 }

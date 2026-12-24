@@ -26,6 +26,20 @@ export interface JuzCopy {
   description: string;
   prev: string;
   next: string;
+  /** The heading of the list of the juz's surahs. */
+  surahs: string;
+}
+
+/** The surahs of a juz in order, each with the ayahs of it that fall in the juz. */
+export function juzSurahs(n: number): { surah: number; from: number; to: number }[] {
+  const list: { surah: number; from: number; to: number }[] = [];
+  for (const a of ayahs) {
+    if (a.juz !== n) continue;
+    const last = list[list.length - 1];
+    if (last?.surah === a.surah) last.to = a.ayah;
+    else list.push({ surah: a.surah, from: a.ayah, to: a.ayah });
+  }
+  return list;
 }
 
 export function juzCopy(locale: Locale, n: number): JuzCopy {
@@ -43,6 +57,7 @@ export function juzCopy(locale: Locale, n: number): JuzCopy {
     const nick = known?.ar;
     return {
       ...pager,
+      surahs: `سور ${nick ?? `الجزء ${num(n)}`} بالترتيب`,
       heading: `الجزء ${num(n)}${nick ? ` (${nick})` : ""}`,
       title: nick
         ? `${nick} مكتوب كامل: الجزء ${arabicOrdinal(n)} من القرآن`
@@ -55,6 +70,7 @@ export function juzCopy(locale: Locale, n: number): JuzCopy {
     const nick = known ? ` (${known.en})` : "";
     return {
       ...pager,
+      surahs: `Surahs in juz ${n}`,
       heading: `Juz ${n}${nick}`,
       title: `Juz ${n}${nick} of the Quran: read and listen in full`,
       description: `Juz ${n}${nick} of the Quran in full: Surah ${start} ${first.ayah} to Surah ${end} ${last.ayah}, pages ${pages} of the Mushaf, in Arabic with translation and recitation.`,
@@ -77,6 +93,7 @@ export function juzCopy(locale: Locale, n: number): JuzCopy {
     description: fill(c.desc),
     prev: c.prev,
     next: c.next,
+    surahs: fill(c.surahs),
   };
 }
 

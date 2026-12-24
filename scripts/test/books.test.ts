@@ -164,6 +164,7 @@ describe("a page as HTML", () => {
     volume: "الجزء",
     page: "صفحة",
     suras: ["الفاتحة", "البقرة"],
+    ayas: [7, 286],
     quran: "/ar/quran",
   };
   it("shows printed page numbers without putting them in what is copied", () => {
@@ -177,6 +178,8 @@ describe("a page as HTML", () => {
   it("links a named ayah to its page, and nothing else in brackets", () => {
     expect(blockHtml("p[البقرة: 255]", 0, o)).toContain('href="/ar/quran/2/255"');
     expect(blockHtml("p[الحديث: 255]", 0, o)).not.toContain("href");
+    // An ayah the surah does not have: a slip in the printed book.
+    expect(blockHtml("p[البقرة: 461]", 0, o)).not.toContain("href");
   });
   it("keeps the two halves of a line of verse apart", () => {
     const html = blockHtml("vبدأت ببسم الله في النظم أولا ... تبارك رحمانا رحيما وموئلا", 0, o);

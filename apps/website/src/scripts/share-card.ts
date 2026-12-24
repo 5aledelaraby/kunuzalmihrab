@@ -4,6 +4,10 @@
  * the phone's share sheet (or downloaded), plus a video with the recitation (the media studio)
  * and «copy the text». The ayah is drawn in the Madani Mushaf's own glyphs when the page has them.
  */
+import { ayahPath } from "../lib/ayah-link";
+import { keepTabInside } from "../lib/focus";
+import { ui, uiNumber } from "../lib/ui-text";
+
 export interface CardWord {
   text: string;
   font: string;
@@ -17,7 +21,8 @@ export interface CardInput {
   plain: string;
 }
 
-const ar = () => document.documentElement.lang === "ar";
+const lang = () => document.documentElement.lang || "ar";
+const ar = () => lang() === "ar";
 const W = 1080;
 const H = 1350;
 const GOLD = "#e6c77d";
@@ -84,12 +89,12 @@ function layout(ctx: CanvasRenderingContext2D, words: CardWord[], size: number, 
 
 /** The site's one share template: an ayah inside a lit mihrab, palm and wheat, the brand below. */
 async function render(input: CardInput): Promise<HTMLCanvasElement> {
-  const ui = getComputedStyle(document.body).fontFamily;
+  const uiFont = getComputedStyle(document.body).fontFamily;
   await Promise.all(
     [...new Set(input.words.map((w) => w.font))].map((f) => document.fonts.load(`40px ${f}`).catch(() => [])),
   );
   await Promise.all([
-    document.fonts.load(`700 40px ${ui}`).catch(() => []),
+    document.fonts.load(`700 40px ${uiFont}`).catch(() => []),
     document.fonts.load(`80px "Amiri Quran"`).catch(() => []),
   ]);
   const [palm, wheat, logo] = await loadArt();
@@ -202,7 +207,7 @@ async function render(input: CardInput): Promise<HTMLCanvasElement> {
   // The reference in a gold pill.
   ctx.direction = "rtl";
   ctx.textAlign = "center";
-  ctx.font = `700 36px ${ui}`;
+  ctx.font = `700 36px ${uiFont}`;
   const rw = ctx.measureText(input.ref).width + 70;
   roundRect(ctx, W / 2 - rw / 2, 930, rw, 68, 34);
   ctx.fillStyle = "rgba(230,199,125,0.16)";
@@ -219,7 +224,7 @@ async function render(input: CardInput): Promise<HTMLCanvasElement> {
   ctx.font = `76px "Amiri Quran", serif`;
   ctx.fillText("كنوز المحراب", W / 2, 1250);
   ctx.fillStyle = "rgba(247,238,219,0.72)";
-  ctx.font = `600 28px ${ui}`;
+  ctx.font = `600 28px ${uiFont}`;
   ctx.fillText("kunuzalmihrab.com", W / 2, 1302);
   return canvas;
 }
@@ -240,12 +245,13 @@ const toBlob = (c: HTMLCanvasElement) =>
 /** Opens the share sheet for an ayah: the picture, ready to share, and a video with the recitation. */
 export async function openShare(input: CardInput) {
   document.querySelector(".sc-sheet")?.remove();
-  const A = ar();
-  const [s, n] = input.key.split(":");
+  const before = document.activeElement as HTMLElement | null;
+  const [s = "", n = ""] = input.key.split(":");
   const box = document.createElement("div");
   box.className = "sc-sheet";
   box.setAttribute("role", "dialog");
-  box.setAttribute("aria-label", A ? "شارك الآية" : "Share the ayah");
+  box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-label", ui("quran.shareImage"));
   box.innerHTML = `<div class="sc-panel">
     <div class="sc-head"><strong></strong><button type="button" class="btn btn-icon sc-x">✕</button></div>
     <div class="sc-preview"><img alt=""><span class="sc-wait"></span></div>
@@ -258,21 +264,22 @@ export async function openShare(input: CardInput) {
   </div>`;
   const $ = <T extends HTMLElement>(q: string) => box.querySelector<T>(q)!;
   $("strong").textContent = input.ref;
-  $(".sc-share").textContent = A ? "↗ شارك الصورة" : "↗ Share the picture";
+  $(".sc-x").setAttribute("aria-label", ui("common.close"));
+  $(".sc-share").textContent = `↗ ${ui("quran.shareImage")}`;
   const video = $<HTMLAnchorElement>(".sc-video");
-  video.textContent = A ? "🎬 فيديو بصوت القارئ" : "🎬 Video with the recitation";
-  video.href = `/${A ? "ar" : "en"}/media?s=${s}&a=${n}`;
-  $(".sc-dl").textContent = A ? "⬇ تحميل" : "⬇ Download";
-  $(".sc-text").textContent = A ? "انسخ النص" : "Copy text";
+  video.textContent = `🎬 ${ui("share.video")}`;
+  video.href = `/${lang()}/media?s=${s}&a=${n}`;
+  $(".sc-dl").textContent = `⬇ ${ui("share.download")}`;
+  $(".sc-text").textContent = ui("share.copyText");
   const im = $<HTMLImageElement>("img");
   const wait = $(".sc-wait");
-  wait.textContent = A ? "يجهّز الصورة…" : "Preparing…";
+  wait.textContent = ui("share.preparing");
   let canvas: HTMLCanvasElement | null = null;
-  const url = `${location.origin}/${A ? "ar" : "en"}/quran/${s}/${n}`;
+  const url = location.origin + ayahPath(s, n);
   const name = `kunuz-${input.key.replace(":", "-")}.png`;
   box.addEventListener("click", async (e) => {
     const el = e.target as HTMLElement;
-    if (el === box || el.closest(".sc-x")) return box.remove();
+    if (el === box || el.closest(".sc-x")) return close();
     if (el.closest(".sc-share") || el.closest(".sc-dl")) {
       if (!canvas) return;
       const blob = await toBlob(canvas);
@@ -295,18 +302,24 @@ export async function openShare(input: CardInput) {
     if (el.closest(".sc-text")) {
       await navigator.clipboard?.writeText(`${input.plain}\n[${input.ref}]\n${url}`).catch(() => undefined);
       const old = el.textContent;
-      el.textContent = A ? "✓ نُسخ" : "✓ Copied";
+      el.textContent = `✓ ${ui("common.copied")}`;
       setTimeout(() => (el.textContent = old), 1600);
     }
   });
-  document.addEventListener(
-    "keydown",
-    (e) => {
-      if (e.key === "Escape") box.remove();
-    },
-    { once: true },
-  );
+  // Escape closes the sheet, Tab stays inside it, and the focus goes back to where it was.
+  const onKey = (e: KeyboardEvent) => {
+    if (!box.isConnected) return document.removeEventListener("keydown", onKey);
+    if (e.key === "Escape") return close();
+    keepTabInside(box, e);
+  };
+  function close() {
+    box.remove();
+    document.removeEventListener("keydown", onKey);
+    before?.focus({ preventScroll: true });
+  }
+  document.addEventListener("keydown", onKey);
   document.body.append(box);
+  $(".sc-share").focus({ preventScroll: true });
   canvas = await render(input);
   im.src = canvas.toDataURL("image/jpeg", 0.85);
   wait.textContent = "";
@@ -321,5 +334,7 @@ export async function refOf(key: string) {
     .catch(() => []);
   const [s, a] = key.split(":").map(Number) as [number, number];
   const x = (await names).find((y) => y.n === s);
-  return ar() ? `سورة ${x?.ar ?? s} — الآية ${a.toLocaleString("ar-EG")}` : `Surah ${x?.en ?? s} — ayah ${a}`;
+  return ar()
+    ? `سورة ${x?.ar ?? s} — الآية ${a.toLocaleString("ar-EG")}`
+    : `${ui("quran.surah")} ${x?.en ?? s} — ${ui("quran.ayah")} ${uiNumber(a)}`;
 }
