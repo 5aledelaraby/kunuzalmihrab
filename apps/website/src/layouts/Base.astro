@@ -157,8 +157,41 @@ import { sectionStyle } from "../lib/section-style";
             console.warn("[kunuz-al-mihrab] reader preferences unavailable", e);
           }
         }
+        /**
+         * Which install steps this visitor needs (components/InstallGuide.astro shows them with CSS).
+         * Decided here, before the first paint: when a later script un-hid the card, it pushed the
+         * whole first screen down (layout shift 0.30 on the home page, 24 Dec 2026).
+         */
+        function install() {
+          var d = document.documentElement;
+          var ua = navigator.userAgent;
+          var ios = /iPhone|iPad|iPod/.test(ua);
+          var android = /Android/.test(ua);
+          var kind = "other";
+          if (
+            matchMedia("(display-mode: standalone)").matches ||
+            matchMedia("(display-mode: fullscreen)").matches ||
+            navigator.standalone === true
+          ) {
+            // Already the installed app: the share line, unless it was closed in the last week.
+            kind = "app";
+            try {
+              var closed = (JSON.parse(localStorage.getItem("kunuz:v1:share") || "{}") || {}).closed;
+              if (closed && Date.now() - closed < 6048e5) kind = "none";
+            } catch (e) {
+              // storage blocked: the line shows
+            }
+          } else if (/FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|Snapchat|Twitter|GSA\//i.test(ua)) kind = "in-app";
+          else if (ios) kind = /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua) ? "ios-safari" : "ios-other";
+          else if (android)
+            kind = /Chrome\/\d+/.test(ua) && !/EdgA|OPR\/|SamsungBrowser|Firefox/.test(ua) ? "android-chrome" : "android-other";
+          else if (!/Mobile/i.test(ua) && /Windows NT|Macintosh|X11|CrOS|Linux/.test(ua)) kind = "desktop";
+          d.dataset.install = kind;
+        }
         apply();
+        install();
         document.addEventListener("astro:after-swap", apply);
+        document.addEventListener("astro:after-swap", install);
       })();
     </script>
     <ClientRouter />
