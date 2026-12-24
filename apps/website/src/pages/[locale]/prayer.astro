@@ -9,6 +9,7 @@
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
+import { pageSeo } from "../../lib/page-seo";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -106,7 +107,7 @@ const jsonLd = [
 const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
 ---
 
-<Base locale={locale} title={T.title} description={T.intro} path="/prayer" jsonLd={jsonLd}>
+<Base locale={locale} {...pageSeo(locale, "prayer")} path="/prayer" jsonLd={jsonLd}>
   <div class="container narrow" data-prayer data-locale={locale} data-t={JSON.stringify(T)}>
     <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/prayer` }]} />
     <h1>{T.title}</h1>

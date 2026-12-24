@@ -81,7 +81,7 @@ const how = ar ? "الصفحة الكاملة" : "The full page";
 
 {
   steps.map((s) => (
-    <div class="ig-step" data-ig-platform={s.id} hidden>
+    <div class="ig-step" data-ig-platform={s.id}>
       <p class="ig-name">{s.name}</p>
       <ol>
         {s.lines.map((l) => (
@@ -91,7 +91,7 @@ const how = ar ? "الصفحة الكاملة" : "The full page";
     </div>
   ))
 }
-<p class="ig-fallback" data-ig-fallback hidden>
+<p class="ig-fallback" data-ig-fallback>
   <a href={`/${locale}/install`}>{how}</a>
 </p>
 <details class="ig-more">
@@ -106,6 +106,20 @@ const how = ar ? "الصفحة الكاملة" : "The full page";
 </details>
 
 <style>
+  /* One block: the visitor's own device (html[data-install], set in the page head). */
+  .ig-step,
+  .ig-fallback {
+    display: none;
+  }
+  :global(html[data-install="android-chrome"]) [data-ig-platform="android-chrome"],
+  :global(html[data-install="android-other"]) [data-ig-platform="android-other"],
+  :global(html[data-install="ios-safari"]) [data-ig-platform="ios-safari"],
+  :global(html[data-install="ios-other"]) [data-ig-platform="ios-other"],
+  :global(html[data-install="desktop"]) [data-ig-platform="desktop"],
+  :global(html[data-install="in-app"]) [data-ig-platform="in-app"],
+  :global(html[data-install="other"]) .ig-fallback {
+    display: block;
+  }
   .ig-step ol {
     margin: 0;
     padding-inline-start: 1.2rem;

@@ -1,0 +1,82 @@
+{
+  "home": {
+    "title": "Read, listen to and memorize the Quran online",
+    "description": "Read the whole Quran in Arabic and listen to {reciters} reciters, with tafsir, translation, a voice check of your memorization, prayer times and qibla. Free."
+  },
+  "quran": {
+    "title": "Read the Quran online: all 114 surahs",
+    "description": "All 114 surahs of the Quran in Arabic, with translation, tafsir and recitation, how many ayahs each has and where it was revealed. Or read by juz and page."
+  },
+  "fahras": {
+    "title": "List of the 114 surahs of the Quran in order",
+    "description": "Every surah of the Quran in one table: its number, name, number of ayahs, Makki or Madani, order of revelation, juz and pages in the Mushaf."
+  },
+  "sajdah": {
+    "title": "List of the sajdah ayahs in the Quran",
+    "description": "The ayahs of prostration (sajdah tilawah) marked in the Madinah Mushaf, with the surah, ayah number and page of each one, its translation and recitation."
+  },
+  "reciters": {
+    "title": "Quran reciters: listen to {reciters} voices",
+    "description": "Listen to the Quran by {reciters} reciters: Hafs, Warsh, Qalun and other riwayat, murattal and mujawwad, with the surahs available for each reciter."
+  },
+  "radio": {
+    "title": "Quran radio online: recitation that never stops",
+    "description": "Play Quran radio in your browser: stations of well-known reciters, Al-Kahf, Ya-Sin and Al-Mulk in many voices, and a mixed station that keeps going."
+  },
+  "duas": {
+    "title": "Rabbana ayahs in the Quran, with translation",
+    "description": "Every ayah of the Quran with the call “Rabbana” (our Lord), among them the supplications of prophets and believers, in Arabic with translation and recitation."
+  },
+  "adhkar": {
+    "title": "Digital tasbih counter and daily adhkar online",
+    "description": "A digital tasbih in your browser, nothing to install: pick the dhikr and the target, then tap to count. With daily adhkar and the source of each one."
+  },
+  "asmaa": {
+    "title": "The 99 Names of Allah in Arabic with meanings",
+    "description": "All 99 Names of Allah in Arabic with their spelling and meaning in English, a name for each day, and a list that helps you learn them and keep track."
+  },
+  "hadith": {
+    "title": "Hadith with explanation: Bukhari, Muslim and more",
+    "description": "Hadith by topic with explanation, grading and sources, and the Arabic text of Sahih al-Bukhari, Sahih Muslim, the Sunan and an-Nawawi's Forty."
+  },
+  "khatma": {
+    "title": "Quran khatma plan: finish the Quran in 30 days or less",
+    "description": "Choose how many days you want to finish the Quran in. The 604 pages are split evenly, and you see each day's portion and your progress."
+  },
+  "media": {
+    "title": "Quran video and image maker with recitation",
+    "description": "Make a video of Quran ayahs with the reciter you choose, or a picture of any ayah, in story, square or wide size. Free to download and share."
+  },
+  "games": {
+    "title": "Quran memorization quizzes: test what you know",
+    "description": "Short quizzes to review your memorization, made from the text of the Quran: complete the ayah, name the surah, and guess the number of ayahs."
+  },
+  "gameWord": {
+    "title": "Complete the ayah: a Quran memorization quiz",
+    "description": "An ayah of the Quran appears with one word missing, and you choose the right word. A quick way to review the surahs you have memorized."
+  },
+  "gameSurah": {
+    "title": "Which surah is this ayah from? Quran quiz",
+    "description": "An ayah of the Quran appears and you choose the surah it comes from. A quick quiz to get to know the surahs and review your memorization."
+  },
+  "gameCount": {
+    "title": "How many ayahs are in each surah? Quran quiz",
+    "description": "A surah of the Quran is named and you choose how many ayahs it has. A quick quiz on the 114 surahs."
+  },
+  "qibla": {
+    "title": "Qibla direction now: online qibla compass",
+    "description": "Find the qibla from where you are with a compass in your browser, no app needed: the angle from north in degrees, the distance to Makkah, and how to use it."
+  },
+  "prayer": {
+    "title": "Prayer times today for your location",
+    "description": "Today's prayer times where you are: Fajr, sunrise, Dhuhr, Asr, Maghrib and Isha, with the time left until the next prayer and your country's method."
+  },
+  "topics": {
+    "title": "Quran verses by topic, with translation",
+    "description": "Verses of the Quran gathered by topic: patience, forgiveness, mercy, prayer, supplication, death and more, each with its English meaning and recitation."
+  },
+  "explore": {
+    "title": "Popular surahs, ayahs and topics of the Quran",
+    "description": "The surahs and ayahs people read most, such as Al-Kahf, Ya-Sin, Al-Mulk and Ayat al-Kursi, the topics of the Quran, and every section of the site."
+  }
+}

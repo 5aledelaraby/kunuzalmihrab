@@ -1,5 +1,5 @@
 ---
-import { ayahCount } from "../../../../lib/count";
+import { ayahCount, ayahWord } from "../../../../lib/count";
 import { FULL_LOCALES, formatNumber, t } from "@mihrab/i18n";
 import AyahList from "../../../../components/AyahList.astro";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
@@ -11,6 +11,7 @@ import Base from "../../../../layouts/Base.astro";
 import { ayahs as all, hizbIndex, surah as surahOf } from "../../../../lib/data";
 import { SITE_URL, assertLocale, policy } from "../../../../lib/site";
 import { surahName } from "../../../../lib/names";
+import { arabicOrdinal } from "../../../../lib/ordinal";
 
 export function getStaticPaths() {
   return FULL_LOCALES.flatMap((locale) => hizbIndex.map((j) => ({ params: { locale, n: String(j.number) } })));
@@ -28,10 +29,20 @@ const startName = info ? surahName(surahOf(info.start.surah), locale) : "";
 // "الحزب ١٩" wants to know what is in it before opening it (Search Console, 8-21 Dec 2026).
 const endInfo = info?.end;
 const endName = endInfo ? surahName(surahOf(endInfo.surah), locale) : "";
+const pageRange = `${num(pages[0] ?? 1)}–${num(pages[pages.length - 1] ?? 1)}`;
 const description =
   locale === "ar"
-    ? `الحزب ${num(n)} من القرآن الكريم: ${num(verses.length)} آية من سورة ${startName} الآية ${num(info?.start.ayah ?? 1)} إلى سورة ${endName} الآية ${num(endInfo?.ayah ?? 1)}، مع التفسير والاستماع.`
-    : `Hizb ${n} of the Holy Quran: ${verses.length} verses from Surah ${startName}, verse ${info?.start.ayah ?? 1} to Surah ${endName}, verse ${endInfo?.ayah ?? 1}, with tafsir and listening.`;
+    ? `الحزب ${arabicOrdinal(n)} من القرآن الكريم مكتوب كاملًا: ${num(verses.length)} ${ayahWord(verses.length)} من سورة ${startName} الآية ${num(info?.start.ayah ?? 1)} إلى سورة ${endName} الآية ${num(endInfo?.ayah ?? 1)}، في الجزء ${arabicOrdinal(verses[0]?.juz ?? 1)}، الصفحات ${pageRange}.`
+    : `Hizb ${n} of the Quran in full: ${verses.length} ayahs, from Surah ${startName} ${info?.start.ayah ?? 1} to Surah ${endName} ${endInfo?.ayah ?? 1}, in juz ${verses[0]?.juz ?? 1}, pages ${pageRange} of the Mushaf, with translation and recitation.`;
+/** Search results: «الحزب ١٩ مكتوب» and which surahs it covers. */
+const seoTitle =
+  locale === "ar"
+    ? startName === endName
+      ? `الحزب ${num(n)} مكتوب كامل: من سورة ${startName}`
+      : `الحزب ${num(n)} مكتوب كامل: من ${startName} إلى ${endName}`
+    : startName === endName
+      ? `Hizb ${n} of the Quran: from Surah ${startName}`
+      : `Hizb ${n} of the Quran: ${startName} to ${endName}`;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
   "@context": "https://schema.org",
@@ -45,13 +56,14 @@ const jsonLd = [{
 }];
 ---
 
-<Base locale={locale} title={title} description={description} path={`/quran/hizb/${n}`} noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
+<Base locale={locale} quranText title={seoTitle} description={description} path={`/quran/hizb/${n}`} noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
   {policy.quranText && <ReaderBar locale={locale} surah={verses[0]?.surah ?? 1} page={verses[0]?.page ?? 1} juz={verses[0]?.juz ?? 1} hizb={n} />}
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: t(locale, "quran.juzs"), href: `/${locale}/quran/juz` }, { name: title, href: `/${locale}/quran/hizb/${n}` }]} />
     <header class="surah-head">
       <h1>{title}</h1>
       <p class="muted">{t(locale, "quran.startsAt")} {startName} {num(info?.start.ayah ?? 1)} · {ayahCount(locale, info?.verseCount ?? 0)}</p>
+      <p class="muted">{description}</p>
     </header>
     <ReaderToolbar locale={locale} />
     {policy.quranText && <TajweedLegend locale={locale} />}

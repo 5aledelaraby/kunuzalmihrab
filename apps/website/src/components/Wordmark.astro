@@ -15,7 +15,9 @@ interface Props {
   textOnly?: boolean;
 }
 const { height = 36, title, markOnly = false, textOnly = false } = Astro.props;
-const id = `lg${Math.random().toString(36).slice(2, 8)}`;
+// One fixed id for each shape of the logo. A random one made every page of the site different after
+// every build, so no saved copy of a page ever matched and each deploy sent all of them again.
+const id = markOnly ? "logo-gold-mark" : textOnly ? "logo-gold-text" : "logo-gold";
 const vb = markOnly ? "440 5 100 100" : textOnly ? "0 0 424 110" : "0 0 540 110";
 const ratio = markOnly ? 1 : textOnly ? 424 / 110 : 540 / 110;
 ---

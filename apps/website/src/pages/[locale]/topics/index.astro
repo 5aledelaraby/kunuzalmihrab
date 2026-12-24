@@ -11,6 +11,7 @@ import { TOPIC_CATEGORIES, TOPIC_CATEGORY, TOPICS } from "../../../lib/topics";
 import { MORE_TOPICS } from "../../../lib/topics-more";
 import { articleWords } from "../../../lib/articles-i18n";
 import { ARTICLE_LOCALES } from "../../../lib/site";
+import { pageSeo } from "../../../lib/page-seo";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -60,7 +61,7 @@ const COLORS: Record<string, string> = {
 };
 ---
 
-<Base locale={locale} title={title} description={intro} path="/topics" jsonLd={jsonLd}>
+<Base locale={locale} {...pageSeo(locale, "topics")} path="/topics" jsonLd={jsonLd}>
   <div class="container">
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/topics` }]} />
     <h1>{title}</h1>

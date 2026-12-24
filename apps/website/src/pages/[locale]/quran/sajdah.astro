@@ -10,6 +10,7 @@ import Base from "../../../layouts/Base.astro";
 import { ayahs, surah as surahOf } from "../../../lib/data";
 import { surahName } from "../../../lib/names";
 import { SITE_URL, assertLocale, localePaths, policy } from "../../../lib/site";
+import { pageSeo } from "../../../lib/page-seo";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -49,7 +50,7 @@ const jsonLd = [{
 }];
 ---
 
-<Base locale={locale} title={title} description={description} path="/quran/sajdah" noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
+<Base locale={locale} quranText {...pageSeo(locale, "sajdah")} path="/quran/sajdah" noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
   <div class="reading">
     <Breadcrumbs
       locale={locale}

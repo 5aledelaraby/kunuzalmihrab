@@ -1,0 +1,82 @@
+{
+  "home": {
+    "title": "Đọc, nghe và học thuộc Kinh Qur'an trực tuyến",
+    "description": "Đọc trọn Kinh Qur'an tiếng Ả Rập và nghe {reciters} giọng đọc, có bản dịch, kiểm tra học thuộc bằng giọng nói, giờ cầu nguyện và hướng Qibla. Miễn phí."
+  },
+  "quran": {
+    "title": "Kinh Qur'an trực tuyến: đủ 114 chương",
+    "description": "Đủ 114 chương (surah) của Kinh Qur'an bằng tiếng Ả Rập, kèm bản dịch và giọng đọc, số câu của mỗi chương và nơi mặc khải."
+  },
+  "fahras": {
+    "title": "Danh sách 114 chương Kinh Qur'an theo thứ tự",
+    "description": "Tất cả các chương của Kinh Qur'an trong một bảng: số thứ tự, tên, số câu, Makkah hay Madinah, thứ tự mặc khải, juz và số trang."
+  },
+  "sajdah": {
+    "title": "Các câu phủ phục (sajdah) trong Kinh Qur'an",
+    "description": "Các câu phủ phục được đánh dấu trong bản Mushaf Madinah, kèm tên chương, số câu, số trang và phần tụng đọc."
+  },
+  "reciters": {
+    "title": "Người xướng đọc Kinh Qur'an: nghe {reciters} giọng",
+    "description": "Nghe Kinh Qur'an qua {reciters} người xướng đọc: Hafs, Warsh, Qalun và các lối đọc khác, kèm các chương có sẵn của từng người."
+  },
+  "radio": {
+    "title": "Radio Kinh Qur'an trực tuyến: đọc không ngừng",
+    "description": "Nghe radio Kinh Qur'an ngay trên trình duyệt: các giọng đọc nổi tiếng, chương Al-Kahf, Ya-Sin, Al-Mulk và Ar-Rahman, phát liên tục."
+  },
+  "duas": {
+    "title": "Các câu «Rabbana» trong Kinh Qur'an",
+    "description": "Tất cả các câu trong Kinh Qur'an có lời gọi «Rabbana» (Lạy Chúa chúng con), trong đó có lời cầu xin của các vị sứ giả và tín đồ, kèm giọng đọc."
+  },
+  "adhkar": {
+    "title": "Tràng hạt điện tử và bộ đếm dhikr trực tuyến",
+    "description": "Tràng hạt điện tử trên trình duyệt, không cần cài đặt: chọn câu dhikr và số lần rồi chạm để đếm. Có dhikr hằng ngày kèm nguồn."
+  },
+  "asmaa": {
+    "title": "99 tên của Allah bằng tiếng Ả Rập và phiên âm",
+    "description": "99 tên của Allah bằng tiếng Ả Rập kèm phiên âm, mỗi ngày một tên và danh sách giúp học thuộc, theo dõi tiến độ."
+  },
+  "hadith": {
+    "title": "Hadith có giải thích: Bukhari, Muslim và hơn nữa",
+    "description": "Hadith theo chủ đề kèm giải thích, mức độ xác thực và nguồn, cùng văn bản Ả Rập của Sahih al-Bukhari, Sahih Muslim, Sunan và Bốn mươi Hadith Nawawi."
+  },
+  "khatma": {
+    "title": "Kế hoạch đọc hết Kinh Qur'an trong 30 ngày",
+    "description": "Chọn số ngày bạn muốn đọc hết Kinh Qur'an: 604 trang được chia đều, bạn thấy phần đọc mỗi ngày và tiến độ của mình."
+  },
+  "media": {
+    "title": "Tạo video và hình ảnh câu Kinh Qur'an",
+    "description": "Tạo video các câu Kinh với giọng đọc bạn chọn, hoặc hình ảnh một câu, theo khổ story, vuông hoặc ngang. Tải về miễn phí."
+  },
+  "games": {
+    "title": "Trắc nghiệm học thuộc Kinh Qur'an",
+    "description": "Các bài tập ngắn để ôn lại từ văn bản Kinh Qur'an: điền từ còn thiếu, đoán chương và đoán số câu của chương."
+  },
+  "gameWord": {
+    "title": "Điền từ vào câu Kinh: ôn học thuộc Kinh Qur'an",
+    "description": "Một câu Kinh Qur'an hiện ra thiếu một từ và bạn chọn từ đúng. Bài tập nhanh để ôn các chương đã thuộc."
+  },
+  "gameSurah": {
+    "title": "Câu này thuộc chương nào? Trắc nghiệm Kinh Qur'an",
+    "description": "Một câu Kinh Qur'an hiện ra và bạn chọn chương chứa câu đó. Bài tập nhanh để hiểu rõ hơn các chương."
+  },
+  "gameCount": {
+    "title": "Mỗi chương có bao nhiêu câu? Trắc nghiệm",
+    "description": "Tên một chương được nêu ra và bạn chọn số câu của chương đó. Bài tập nhanh về 114 chương Kinh Qur'an."
+  },
+  "qibla": {
+    "title": "Hướng Qibla trực tuyến: la bàn Qibla",
+    "description": "Tìm hướng Qibla từ nơi bạn đứng bằng la bàn trên trình duyệt, không cần ứng dụng: góc tính từ hướng bắc và khoảng cách tới Makkah."
+  },
+  "prayer": {
+    "title": "Giờ cầu nguyện hôm nay theo vị trí của bạn",
+    "description": "Giờ cầu nguyện hôm nay tại nơi bạn ở: Fajr, mặt trời mọc, Dhuhr, Asr, Maghrib và Isha, cùng thời gian còn lại đến lần kế tiếp."
+  },
+  "topics": {
+    "title": "Các câu Kinh Qur'an theo chủ đề",
+    "description": "Các câu Kinh Qur'an theo chủ đề: kiên nhẫn, sám hối, nhân từ, lễ nguyện, cầu xin, cái chết và nhiều chủ đề khác, kèm giọng đọc."
+  },
+  "explore": {
+    "title": "Chương, câu và chủ đề Kinh Qur'an được đọc nhiều",
+    "description": "Những chương và câu được đọc nhiều như Al-Kahf, Ya-Sin, Al-Mulk và Ayat al-Kursi, các chủ đề Kinh Qur'an và mọi mục của trang."
+  }
+}

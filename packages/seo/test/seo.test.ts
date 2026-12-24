@@ -5,6 +5,7 @@ import {
   jsonLdScript,
   localizedUrl,
   organizationJsonLd,
+  openRobotsTxt,
   webPageJsonLd,
   robotsTxt,
   sitemapIndexXml,
@@ -97,5 +98,53 @@ describe("organization and page schemas", () => {
       "@type": "WebPage",
       isPartOf: { "@type": "WebSite", url: "https://kunuzalmihrab.com/ar" },
     });
+  });
+});
+
+describe("robots.txt of the live site", () => {
+  const body = openRobotsTxt("https://s/", {
+    intro: ["hello"],
+    bots: ["Googlebot"],
+    prefixes: ["/v1/", "/qf/"],
+    exact: ["/t", "/recite"],
+    sitemap: "/sitemap-index.xml",
+  });
+  /** The rules of the "*" group, matched as RFC 9309 says: a prefix, or the whole address with "$". */
+  const blocked = (path: string) =>
+    body
+      .slice(body.indexOf("User-agent: *"))
+      .split("\n")
+      .filter((l) => l.startsWith("Disallow: "))
+      .map((l) => l.slice("Disallow: ".length))
+      .some((r) => (r.endsWith("$") ? path === r.slice(0, -1) : path.startsWith(r)));
+
+  it("leaves the pages of every language open", () => {
+    for (const l of "ar en fr id it nl pt ru sq th tr ur zh ms es sw vi bn fa".split(" "))
+      for (const p of [`/${l}`, `/${l}/quran/1`, `/${l}/reciters`]) expect(blocked(p), p).toBe(false);
+  });
+
+  it("closes the helper addresses only", () => {
+    expect(["/v1/search", "/qf/chapters", "/t", "/recite"].map(blocked)).toEqual([true, true, true, true]);
+    expect(body).toContain("User-agent: Googlebot\nAllow: /\n");
+    expect(body).toContain("Sitemap: https://s/sitemap-index.xml\n");
+  });
+
+  it("lets the engines that run scripts read what the page shows", () => {
+    const txt = openRobotsTxt("https://s", {
+      bots: ["Googlebot", "GPTBot"],
+      prefixes: ["/qf/"],
+      exact: [],
+      renderers: ["Googlebot"],
+      needed: ["/qf/verses/"],
+      sitemap: "/s.xml",
+    });
+    expect(txt).toContain("User-agent: Googlebot\nAllow: /\nAllow: /qf/verses/\nDisallow: /qf/\n");
+    expect(txt).toContain("User-agent: GPTBot\nAllow: /\nDisallow: /qf/\n");
+  });
+
+  it("refuses a prefix that would also block longer addresses", () => {
+    expect(() =>
+      openRobotsTxt("https://s", { bots: [], prefixes: ["/t"], exact: [], sitemap: "/s.xml" }),
+    ).toThrow(/longer addresses/);
   });
 });

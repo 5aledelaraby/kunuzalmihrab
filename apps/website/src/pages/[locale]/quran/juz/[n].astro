@@ -11,6 +11,7 @@ import Base from "../../../../layouts/Base.astro";
 import { ayahs as all, juzIndex, surah as surahOf } from "../../../../lib/data";
 import { SITE_URL, assertLocale, policy } from "../../../../lib/site";
 import { surahName } from "../../../../lib/names";
+import { arabicOrdinal } from "../../../../lib/ordinal";
 
 export function getStaticPaths() {
   return FULL_LOCALES.flatMap((locale) => juzIndex.map((j) => ({ params: { locale, n: String(j.number) } })));
@@ -33,10 +34,18 @@ const title = `${t(locale, "quran.juz")} ${num(n)}${nick ? ` (${nick})` : ""}`;
 const startName = info ? surahName(surahOf(info.start.surah), locale) : "";
 const last = verses[verses.length - 1];
 const endName = last ? surahName(surahOf(last.surah), locale) : "";
+const pageRange = `${num(pages[0] ?? 1)}–${num(pages[pages.length - 1] ?? 1)}`;
+/** Search results: the words people type («جزء عم مكتوب كامل», «الجزء الأول»), then what is in it. */
+const seoTitle =
+  locale === "ar"
+    ? nick
+      ? `${nick} مكتوب كامل: الجزء ${arabicOrdinal(n)} من القرآن`
+      : `الجزء ${arabicOrdinal(n)} من القرآن مكتوب كامل (الجزء ${num(n)})`
+    : `Juz ${n}${nick ? ` (${nick})` : ""} of the Quran: read and listen in full`;
 const description =
   locale === "ar"
-    ? `اقرأ الجزء ${num(n)}${nick ? ` (${nick})` : ""} من القرآن الكريم واستمع إليه: من سورة ${startName} الآية ${num(info?.start.ayah ?? 1)} إلى سورة ${endName} الآية ${num(last?.ayah ?? 1)}، برسم المصحف مع التفسير الميسّر.`
-    : `Read and listen to juz ${n}${nick ? ` (${nick})` : ""} of the Quran: from Surah ${startName}, ayah ${info?.start.ayah ?? 1} to Surah ${endName}, ayah ${last?.ayah ?? 1}, in the Mushaf script.`;
+    ? `الجزء ${arabicOrdinal(n)}${nick ? ` (${nick})` : ""} من القرآن الكريم مكتوب كاملًا: من سورة ${startName} الآية ${num(info?.start.ayah ?? 1)} إلى سورة ${endName} الآية ${num(last?.ayah ?? 1)}، الصفحات ${pageRange}، مع التفسير والاستماع.`
+    : `Juz ${n}${nick ? ` (${nick})` : ""} of the Quran in full: Surah ${startName} ${info?.start.ayah ?? 1} to Surah ${endName} ${last?.ayah ?? 1}, pages ${pageRange} of the Mushaf, in Arabic with translation and recitation.`;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
   "@context": "https://schema.org",
@@ -50,13 +59,14 @@ const jsonLd = [{
 }];
 ---
 
-<Base locale={locale} title={title} description={description} path={`/quran/juz/${n}`} noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
+<Base locale={locale} quranText title={seoTitle} description={description} path={`/quran/juz/${n}`} noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
   {policy.quranText && <ReaderBar locale={locale} surah={verses[0]?.surah ?? 1} page={verses[0]?.page ?? 1} juz={n} hizb={verses[0]?.hizb ?? 1} />}
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: t(locale, "quran.juzs"), href: `/${locale}/quran/juz` }, { name: title, href: `/${locale}/quran/juz/${n}` }]} />
     <header class="surah-head">
       <h1>{title}</h1>
       <p class="muted">{t(locale, "quran.startsAt")} {startName} {num(info?.start.ayah ?? 1)} · {ayahCount(locale, info?.verseCount ?? 0)}</p>
+      <p class="muted">{description}</p>
     </header>
     <ReaderToolbar locale={locale} />
     {policy.quranText && <TajweedLegend locale={locale} />}

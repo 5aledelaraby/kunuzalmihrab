@@ -8,6 +8,7 @@ import { surahs } from "../../../lib/data";
 import { surahName } from "../../../lib/names";
 import { articleWords } from "../../../lib/articles-i18n";
 import { ARTICLE_LOCALES, SITE_URL, assertLocale, localePaths } from "../../../lib/site";
+import { pageSeo } from "../../../lib/page-seo";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -37,7 +38,7 @@ const jsonLd = [{
 }];
 ---
 
-<Base locale={locale} title={t(locale, "nav.quran")} path="/quran" description={description} jsonLd={jsonLd}>
+<Base locale={locale} {...pageSeo(locale, "quran")} path="/quran" jsonLd={jsonLd}>
   <div class="container">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }]} />
     <h1>{t(locale, "nav.quran")}</h1>
