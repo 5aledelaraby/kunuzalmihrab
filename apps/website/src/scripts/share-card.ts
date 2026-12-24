@@ -5,6 +5,7 @@
  * and «copy the text». The ayah is drawn in the Madani Mushaf's own glyphs when the page has them.
  */
 import { ayahPath } from "../lib/ayah-link";
+import { keepTabInside } from "../lib/focus";
 import { ui, uiNumber } from "../lib/ui-text";
 
 export interface CardWord {
@@ -309,12 +310,7 @@ export async function openShare(input: CardInput) {
   const onKey = (e: KeyboardEvent) => {
     if (!box.isConnected) return document.removeEventListener("keydown", onKey);
     if (e.key === "Escape") return close();
-    if (e.key !== "Tab") return;
-    const stops = [...box.querySelectorAll<HTMLElement>("button, a[href]")];
-    const end = e.shiftKey ? stops[0] : stops.at(-1);
-    if (document.activeElement !== end && box.contains(document.activeElement)) return;
-    e.preventDefault();
-    (e.shiftKey ? stops.at(-1) : stops[0])?.focus();
+    keepTabInside(box, e);
   };
   function close() {
     box.remove();
