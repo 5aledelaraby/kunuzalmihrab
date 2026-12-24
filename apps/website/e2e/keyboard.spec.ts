@@ -45,3 +45,32 @@ test.describe("keyboard", () => {
     await expect(page.locator("[role=tab][data-tab=learning]")).toHaveAttribute("aria-selected", "true");
   });
 });
+
+test("the ayah's share sheet speaks the page's language, keeps the focus and copies a link that opens", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text: string) => void ((window as unknown as { copied: string }).copied = text),
+      },
+    });
+  });
+  await page.goto("/fr/quran/112");
+  await page.locator("#v112-2 details.ab-more > summary").click();
+  await page.locator("#v112-2 [data-ayah-image]").click();
+  const sheet = page.locator(".sc-sheet");
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator(".sc-share")).toBeFocused();
+  await expect(sheet.locator(".sc-text")).toHaveText("Copier le texte");
+  await expect(sheet.locator(".sc-video")).toHaveAttribute("href", "/fr/media?s=112&a=2");
+  await sheet.locator(".sc-text").click();
+  const copied = await page.evaluate(() => (window as unknown as { copied: string }).copied);
+  const link = new URL(copied.trim().split("\n").at(-1)!);
+  expect(link.pathname + link.hash).toBe("/fr/quran/112#v112-2");
+  // Tab goes round inside the sheet, and Escape still closes it after other keys.
+  for (let i = 0; i < 8; i++) await page.keyboard.press("Tab");
+  expect(await sheet.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(sheet).toHaveCount(0);
+});
