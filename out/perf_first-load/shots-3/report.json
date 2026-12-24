@@ -1,0 +1,7301 @@
+{
+ "ar_tajweed_check": {
+  "p": "/ar/tajweed/check",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ar",
+    "HisnLabs Tajweed v2"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "quran-transcript"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "(MIT)."
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1869,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ar_quran_sajdah": {
+  "p": "/ar/quran/sajdah",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 7173,
+  "axe": [
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 14,
+    "ex": [
+     "a[href=\"/ar/quran/7/206\"] :: Text inside the element is not included in the accessible name",
+     "a[href=\"/ar/quran/13/15\"] :: Text inside the element is not included in the accessible name",
+     "a[href=\"/ar/quran/16/50\"] :: Text inside the element is not included in the accessible name"
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ar_hifz": {
+  "p": "/ar/hifz",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ar",
+    "0.75×"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "1×"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "1.25×"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 5294,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ar_stories": {
+  "p": "/ar/stories",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2629,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ar_quran_36": {
+  "p": "/ar/quran/36",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 31639,
+  "axe": [
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 83,
+    "ex": [
+     "a[href=\"/ar/quran/36/1\"] :: Text inside the element is not included in the accessible name",
+     "a[href=\"/ar/quran/36/2\"] :: Text inside the element is not included in the accessible name",
+     "a[href=\"/ar/quran/36/3\"] :: Text inside the element is not included in the accessible name"
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ar_media": {
+  "p": "/ar/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2424,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ar_hadith_bukhari": {
+  "p": "/ar/hadith/bukhari",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 9513,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ar_library": {
+  "p": "/ar/library",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1562,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ar_guides": {
+  "p": "/ar/guides",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 3675,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "ex": [
+     "a[href$=\"listen-and-repeat\"] > strong :: Element has insufficient color contrast of 4.32 (foreground color: #14808a, background color: #f2f7f4, font size: 11.3pt (15px), font weight",
+     "a[href$=\"similar-ayahs\"] > strong :: Element has insufficient color contrast of 4.32 (foreground color: #14808a, background color: #f2f7f4, font size: 11.3pt (15px), font weight"
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ar_terms": {
+  "p": "/ar/terms",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1507,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "en_quran_page_3": {
+  "p": "/en/quran/page/3",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "en",
+    "أ-"
+   ],
+   [
+    "arabic-in-ltr",
+    "en",
+    "أ+"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 5046,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "en": {
+  "p": "/en",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 7226,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "en_hifz_recite_aloud": {
+  "p": "/en/hifz/recite-aloud",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4421,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "en_reciters": {
+  "p": "/en/reciters",
+  "errs": [],
+  "over": 15,
+  "off": [
+   "SPAN.badge 84..404",
+   "SUMMARY.tab 304..405"
+  ],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 31804,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "en_tajweed_practice": {
+  "p": "/en/tajweed/practice",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1553,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "en_duas": {
+  "p": "/en/duas",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "en",
+    "Our Lord, indeed we have heard a caller [i.e., Prophet Muḥammad (ﷺ)] calling to "
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24864,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "en_games": {
+  "p": "/en/games",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1705,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "en_asmaa": {
+  "p": "/en/asmaa",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 13204,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "en_search": {
+  "p": "/en/search",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1382,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "en_install": {
+  "p": "/en/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2490,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "en_sources": {
+  "p": "/en/sources",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2873,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ur_topics_creation": {
+  "p": "/ur/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ur",
+    "Put Kunuz Al Mihrab on your screen"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "How?"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Click the install icon in the address bar."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Or choose “Install Kunuz Al Mihrab” from the browser menu."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Other devices"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Chrome on Android"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Tap “Install” or “Add to Home screen” in the strip below. Or open the ⋮ menu a"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Other Android browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Open the browser menu and choose “Add to Home screen” or “Install”."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Safari on iPhone"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Tap the Share button (square with an arrow). Choose “Add to Home Screen”, then"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Other iPhone browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Open the browser menu, choose “Share”, then “Add to Home Screen”."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Click the install icon in the address bar. Or choose “Install Kunuz Al Mihrab”"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Inside an app (Facebook, Instagram, Google app)"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Tap ⋮ or ⋯ and choose “Open in browser”. Then follow the steps for that browse"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Topics"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "The universe and nature"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Signs in creation"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Signs in creation in the Quran"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "19 ayahs of the Quran about Signs in creation, from Surahs Al-Baqarah, Ali 'Imra"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Could not load right now; please try again."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Related topics"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "All topics →"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 8541,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ur_hadith": {
+  "p": "/ur/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ur",
+    "Put Kunuz Al Mihrab on your screen"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "How?"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Click the install icon in the address bar."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Or choose “Install Kunuz Al Mihrab” from the browser menu."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Other devices"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Chrome on Android"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Tap “Install” or “Add to Home screen” in the strip below. Or open the ⋮ menu a"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Other Android browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Open the browser menu and choose “Add to Home screen” or “Install”."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Safari on iPhone"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Tap the Share button (square with an arrow). Choose “Add to Home Screen”, then"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Other iPhone browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Open the browser menu, choose “Share”, then “Add to Home Screen”."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Click the install icon in the address bar. Or choose “Install Kunuz Al Mihrab”"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Inside an app (Facebook, Instagram, Google app)"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Tap ⋮ or ⋯ and choose “Open in browser”. Then follow the steps for that browse"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Hadith"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Hadith"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Prophetic hadith with explanation, grading and sources, arranged by topic."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Sahih al-Bukhari"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "7574 hadith"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Sahih Muslim"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "2962 hadith"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Sunan Abi Dawud"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "5272 hadith"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Sunan an-Nasa'i"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "5679 hadith"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Jami' at-Tirmidhi"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "3924 hadith"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Sunan Ibn Majah"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "4338 hadith"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Muwatta Malik"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "1829 hadith"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "An-Nawawi's Forty Hadith"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "42 hadith"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Forty Hadith Qudsi"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "40 hadith"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Forty Hadith of Shah Waliullah Dehlawi"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "40 hadith"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2515,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ur_media": {
+  "p": "/ur/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ur",
+    "Put Kunuz Al Mihrab on your screen"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "How?"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Click the install icon in the address bar."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Or choose “Install Kunuz Al Mihrab” from the browser menu."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Other devices"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Chrome on Android"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Tap “Install” or “Add to Home screen” in the strip below. Or open the ⋮ menu a"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Other Android browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Open the browser menu and choose “Add to Home screen” or “Install”."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Safari on iPhone"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Tap the Share button (square with an arrow). Choose “Add to Home Screen”, then"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Other iPhone browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Open the browser menu, choose “Share”, then “Add to Home Screen”."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Click the install icon in the address bar. Or choose “Install Kunuz Al Mihrab”"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Inside an app (Facebook, Instagram, Google app)"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Tap ⋮ or ⋯ and choose “Open in browser”. Then follow the steps for that browse"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ayah video & image maker"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ayah video & image maker"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Choose ayahs, a reciter and a background, then download a video with the recitat"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Could not prepare it, please try again."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "▶ Preview with sound"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Download video"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Download image"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ayahs & reciter"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Background"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Text"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Style"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Surah"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "From ayah"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "To ayah"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Up to 20 ayahs per video"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Reciter"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Orientation"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Portrait (story)"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Square"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Landscape"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2538,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ur_reciters": {
+  "p": "/ur/reciters",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ur",
+    "Put Kunuz Al Mihrab on your screen"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "How?"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Click the install icon in the address bar."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Or choose “Install Kunuz Al Mihrab” from the browser menu."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Other devices"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Chrome on Android"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Tap “Install” or “Add to Home screen” in the strip below. Or open the ⋮ menu a"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Other Android browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Open the browser menu and choose “Add to Home screen” or “Install”."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Safari on iPhone"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Tap the Share button (square with an arrow). Choose “Add to Home Screen”, then"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Other iPhone browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Open the browser menu, choose “Share”, then “Add to Home Screen”."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Click the install icon in the address bar. Or choose “Install Kunuz Al Mihrab”"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Inside an app (Facebook, Instagram, Google app)"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Tap ⋮ or ⋯ and choose “Open in browser”. Then follow the steps for that browse"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "Ibrahim Al-Akdar"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "Ibrahim Al-Jebreen"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "Ibrahim Aljormy"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "Ibrahim Aldosari"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Warsh A'n Nafi'"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "Ibrahem Assadan"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "Ibrahim Al-Shahri"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "Ibrahim Al-Asiri"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "Ibrahim Kshidan"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Qalon A'n Nafi'"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "Ahmad Alhuthaifi"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "Ahmad Al-Hawashi"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "Ahmed Al-Swailem"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24843,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ur_explore": {
+  "p": "/ur/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ur",
+    "Put Kunuz Al Mihrab on your screen"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "How?"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Click the install icon in the address bar."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Or choose “Install Kunuz Al Mihrab” from the browser menu."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Other devices"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Chrome on Android"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Tap “Install” or “Add to Home screen” in the strip below. Or open the ⋮ menu a"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Other Android browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Open the browser menu and choose “Add to Home screen” or “Install”."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Safari on iPhone"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Tap the Share button (square with an arrow). Choose “Add to Home Screen”, then"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Other iPhone browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Open the browser menu, choose “Share”, then “Add to Home Screen”."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Click the install icon in the address bar. Or choose “Install Kunuz Al Mihrab”"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Inside an app (Facebook, Instagram, Google app)"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Tap ⋮ or ⋯ and choose “Open in browser”. Then follow the steps for that browse"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Explore"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Explore"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Surahs and passages people read often, topics to look up in the Quran, and every"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Often read"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ayat al-Kursi"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Al-Baqarah 255"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Last two ayahs of Al-Baqarah"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Al-Baqarah 285–286"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Surah Al-Kahf"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Surah Ya-Sin"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Surah Al-Mulk"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Surah Ar-Rahman"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Surah Al-Waqi'ah"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Surah Al-Muzzammil"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Surah Al-Fatihah"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Surah Al-Ikhlas"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Surah Al-Falaq"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Surah An-Nas"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Topics in the Quran"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Each topic's ayahs with their meaning."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Patience"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Repentance"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Allah's mercy"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 5012,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ur_privacy": {
+  "p": "/ur/privacy",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ur",
+    "Put Kunuz Al Mihrab on your screen"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "How?"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Click the install icon in the address bar."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Or choose “Install Kunuz Al Mihrab” from the browser menu."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Other devices"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Chrome on Android"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Tap “Install” or “Add to Home screen” in the strip below. Or open the ⋮ menu a"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Other Android browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Open the browser menu and choose “Add to Home screen” or “Install”."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Safari on iPhone"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Tap the Share button (square with an arrow). Choose “Add to Home Screen”, then"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Other iPhone browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Open the browser menu, choose “Share”, then “Add to Home Screen”."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Click the install icon in the address bar. Or choose “Install Kunuz Al Mihrab”"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Inside an app (Facebook, Instagram, Google app)"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "— Tap ⋮ or ⋯ and choose “Open in browser”. Then follow the steps for that browse"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "The site needs no account and has no advertising."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Signing in with Quran ID is optional: we keep only your first name and sign-in d"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "We use Cloudflare Web Analytics to measure how fast pages load: aggregate number"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Notes on how the site works"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "The qibla angle is calculated from your location to the Kaaba in Mecca (21.42°N,"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "The video from the video maker is made on your own device and never uploaded."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "What you keep in «My library» stays on your device and is not sent to the site."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "The adhkar counter keeps your progress on your device."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Exercise results are kept on your device."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "What you mark as learned in the 99 names is kept on your device."
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1910,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "fa_khatma": {
+  "p": "/fa/khatma",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "fa",
+    "Put Kunuz Al Mihrab on your screen"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "How?"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Click the install icon in the address bar."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Or choose “Install Kunuz Al Mihrab” from the browser menu."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other devices"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome on Android"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap “Install” or “Add to Home screen” in the strip below. Or open the ⋮ menu a"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other Android browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Open the browser menu and choose “Add to Home screen” or “Install”."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Safari on iPhone"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap the Share button (square with an arrow). Choose “Add to Home Screen”, then"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other iPhone browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Open the browser menu, choose “Share”, then “Add to Home Screen”."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Click the install icon in the address bar. Or choose “Install Kunuz Al Mihrab”"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Inside an app (Facebook, Instagram, Google app)"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap ⋮ or ⋯ and choose “Open in browser”. Then follow the steps for that browse"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Finish the Quran (khatma)"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Finish the Quran (khatma)"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Pick how many days you want to finish the Quran in. We split the 604 mushaf page"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Number of days"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "20.1 pages a day, about"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Start"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1649,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "fa_quran": {
+  "p": "/fa/quran",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "fa",
+    "Put Kunuz Al Mihrab on your screen"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "How?"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Click the install icon in the address bar."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Or choose “Install Kunuz Al Mihrab” from the browser menu."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other devices"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome on Android"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap “Install” or “Add to Home screen” in the strip below. Or open the ⋮ menu a"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other Android browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Open the browser menu and choose “Add to Home screen” or “Install”."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Safari on iPhone"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap the Share button (square with an arrow). Choose “Add to Home Screen”, then"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other iPhone browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Open the browser menu, choose “Share”, then “Add to Home Screen”."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Click the install icon in the address bar. Or choose “Install Kunuz Al Mihrab”"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Inside an app (Facebook, Instagram, Google app)"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap ⋮ or ⋯ and choose “Open in browser”. Then follow the steps for that browse"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Juz"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Surah index"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Sajdah ayahs"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Quran topics and ayahs"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Reading and memorization guides"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 10688,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "fa_prayer": {
+  "p": "/fa/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "fa",
+    "Put Kunuz Al Mihrab on your screen"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "How?"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Click the install icon in the address bar."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Or choose “Install Kunuz Al Mihrab” from the browser menu."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other devices"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome on Android"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap “Install” or “Add to Home screen” in the strip below. Or open the ⋮ menu a"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other Android browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Open the browser menu and choose “Add to Home screen” or “Install”."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Safari on iPhone"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap the Share button (square with an arrow). Choose “Add to Home Screen”, then"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other iPhone browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Open the browser menu, choose “Share”, then “Add to Home Screen”."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Click the install icon in the address bar. Or choose “Install Kunuz Al Mihrab”"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Inside an app (Facebook, Instagram, Google app)"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap ⋮ or ⋯ and choose “Open in browser”. Then follow the steps for that browse"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Prayer times and qibla direction from your location"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Prayer times and qibla direction from your location"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Today's prayer times for your location, the time left until the next prayer, and"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Share your location to see the times."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Use my precise location"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Fajr"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Sunrise"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Dhuhr"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Asr"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Maghrib"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Isha"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Calculation method"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Calculation method"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Asr time"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Qibla direction"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "N"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "degrees from north"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Distance to Makkah"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Turn on the compass"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Full screen"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Qibla page"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2465,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "fa_bookmarks": {
+  "p": "/fa/bookmarks",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "fa",
+    "Put Kunuz Al Mihrab on your screen"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "How?"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Click the install icon in the address bar."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Or choose “Install Kunuz Al Mihrab” from the browser menu."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other devices"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome on Android"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap “Install” or “Add to Home screen” in the strip below. Or open the ⋮ menu a"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other Android browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Open the browser menu and choose “Add to Home screen” or “Install”."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Safari on iPhone"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap the Share button (square with an arrow). Choose “Add to Home Screen”, then"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other iPhone browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Open the browser menu, choose “Share”, then “Add to Home Screen”."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Click the install icon in the address bar. Or choose “Install Kunuz Al Mihrab”"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Inside an app (Facebook, Instagram, Google app)"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap ⋮ or ⋯ and choose “Open in browser”. Then follow the steps for that browse"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Saved ayahs"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Saved ayahs"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Ayahs you saved with the bookmark button. Kept on this device, and synced with y"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "No saved ayahs yet. Tap the bookmark button next to any ayah."
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1384,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "fa_duas": {
+  "p": "/fa/duas",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "fa",
+    "Put Kunuz Al Mihrab on your screen"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "How?"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Click the install icon in the address bar."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Or choose “Install Kunuz Al Mihrab” from the browser menu."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other devices"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome on Android"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap “Install” or “Add to Home screen” in the strip below. Or open the ⋮ menu a"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other Android browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Open the browser menu and choose “Add to Home screen” or “Install”."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Safari on iPhone"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap the Share button (square with an arrow). Choose “Add to Home Screen”, then"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other iPhone browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Open the browser menu, choose “Share”, then “Add to Home Screen”."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Click the install icon in the address bar. Or choose “Install Kunuz Al Mihrab”"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Inside an app (Facebook, Instagram, Google app)"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap ⋮ or ⋯ and choose “Open in browser”. Then follow the steps for that browse"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "“Our Lord” in the Quran"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "“Our Lord” in the Quran"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Every place where people call on their Lord with “Rabbana” (our Lord) — 61 ayahs"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24094,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "fa_install": {
+  "p": "/fa/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "fa",
+    "Put Kunuz Al Mihrab on your screen"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "How?"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Click the install icon in the address bar."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Or choose “Install Kunuz Al Mihrab” from the browser menu."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other devices"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome on Android"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap “Install” or “Add to Home screen” in the strip below. Or open the ⋮ menu a"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other Android browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Open the browser menu and choose “Add to Home screen” or “Install”."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Safari on iPhone"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap the Share button (square with an arrow). Choose “Add to Home Screen”, then"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other iPhone browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Open the browser menu, choose “Share”, then “Add to Home Screen”."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Click the install icon in the address bar. Or choose “Install Kunuz Al Mihrab”"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Inside an app (Facebook, Instagram, Google app)"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap ⋮ or ⋯ and choose “Open in browser”. Then follow the steps for that browse"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Install Kunuz Al Mihrab on your screen"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Install Kunuz Al Mihrab on your screen"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "The site works as an app without a store: an icon on your screen, full screen wi"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "An icon on your screen, opening full screen."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "The steps"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Android (Chrome or Edge)"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Open the browser menu (⋮)."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Choose “Install app” or “Add to Home screen”."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Confirm: the Kunuz Al Mihrab icon appears on your screen."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "iPhone and iPad (Safari)"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Open the site in Safari."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Tap Share (the square with the arrow)."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Choose “Add to Home Screen”, then “Add”."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Computer (Chrome or Edge)"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Click the install icon in the address bar, or choose “Install” from the menu."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "The app opens in its own window."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Worth knowing"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "The app is the site itself, so there is no update to download: anything new arri"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Installing is free and needs no account."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "To remove it: press and hold the icon, then choose “Remove”."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Back to the home page"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2490,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "fa_radio": {
+  "p": "/fa/radio",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "fa",
+    "Put Kunuz Al Mihrab on your screen"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "How?"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Click the install icon in the address bar."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Or choose “Install Kunuz Al Mihrab” from the browser menu."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other devices"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome on Android"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap “Install” or “Add to Home screen” in the strip below. Or open the ⋮ menu a"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other Android browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Open the browser menu and choose “Add to Home screen” or “Install”."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Safari on iPhone"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap the Share button (square with an arrow). Choose “Add to Home Screen”, then"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Other iPhone browsers"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Open the browser menu, choose “Share”, then “Add to Home Screen”."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Chrome or Edge on a computer"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Click the install icon in the address bar. Or choose “Install Kunuz Al Mihrab”"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Inside an app (Facebook, Instagram, Google app)"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "— Tap ⋮ or ⋯ and choose “Open in browser”. Then follow the steps for that browse"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Quran radio"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Quran radio"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Pick a station and the recitations play on their own, without end, in random ord"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Mixed recitations"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Different reciters and surahs, one after another."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "One surah, many reciters"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Surah Al-Kahf"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Surah Al-Kahf by different reciters"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Surah Ya-Sin"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Surah Ya-Sin by different reciters"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Surah Al-Mulk"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Surah Al-Mulk by different reciters"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Surah Ar-Rahman"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Surah Ar-Rahman by different reciters"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Surah Al-Waqi'ah"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Surah Al-Waqi'ah by different reciters"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Surah Al-Baqarah"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Surah Al-Baqarah by different reciters"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Reciter stations"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Mishary Alafasi"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Mohammed Siddiq Al-Minshawi"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Mahmoud Khalil Al-Hussary"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Abdulrahman Alsudaes"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2928,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "fr_hadith": {
+  "p": "/fr/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "fr",
+    "القرآن الكريم وعلومه"
+   ],
+   [
+    "arabic-in-ltr",
+    "fr",
+    "١٩٧"
+   ],
+   [
+    "arabic-in-ltr",
+    "fr",
+    "الحديث وعلومه"
+   ],
+   [
+    "arabic-in-ltr",
+    "fr",
+    "١٦"
+   ],
+   [
+    "arabic-in-ltr",
+    "fr",
+    "العقيدة"
+   ],
+   [
+    "arabic-in-ltr",
+    "fr",
+    "٧٢٥"
+   ],
+   [
+    "arabic-in-ltr",
+    "fr",
+    "الفقه وأصوله"
+   ],
+   [
+    "arabic-in-ltr",
+    "fr",
+    "١٬٨٢٠"
+   ],
+   [
+    "arabic-in-ltr",
+    "fr",
+    "الفضائل والآداب"
+   ],
+   [
+    "arabic-in-ltr",
+    "fr",
+    "١٬٠٢٢"
+   ],
+   [
+    "arabic-in-ltr",
+    "fr",
+    "الدعوة والحسبة"
+   ],
+   [
+    "arabic-in-ltr",
+    "fr",
+    "١٤٠"
+   ],
+   [
+    "arabic-in-ltr",
+    "fr",
+    "السيرة والتاريخ"
+   ],
+   [
+    "arabic-in-ltr",
+    "fr",
+    "٣٥٣"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2511,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "fr_topics_creation": {
+  "p": "/fr/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "fr",
+    "أ-"
+   ],
+   [
+    "arabic-in-ltr",
+    "fr",
+    "أ+"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 8616,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "fr_reciters": {
+  "p": "/fr/reciters",
+  "errs": [],
+  "over": 15,
+  "off": [
+   "SPAN.badge 84..404",
+   "SUMMARY.tab 304..405"
+  ],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24815,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "fr_media": {
+  "p": "/fr/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2528,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "fr_explore": {
+  "p": "/fr/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4837,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "fr_privacy": {
+  "p": "/fr/privacy",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1932,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "tr_khatma": {
+  "p": "/tr/khatma",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1670,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "tr_quran": {
+  "p": "/tr/quran",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 10710,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "tr_prayer": {
+  "p": "/tr/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2516,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "tr_bookmarks": {
+  "p": "/tr/bookmarks",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1406,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "tr_duas": {
+  "p": "/tr/duas",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 25652,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "tr_install": {
+  "p": "/tr/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2540,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "tr_radio": {
+  "p": "/tr/radio",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2949,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "id_hadith": {
+  "p": "/id/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "id",
+    "القرآن الكريم وعلومه"
+   ],
+   [
+    "arabic-in-ltr",
+    "id",
+    "١٩٧"
+   ],
+   [
+    "arabic-in-ltr",
+    "id",
+    "الحديث وعلومه"
+   ],
+   [
+    "arabic-in-ltr",
+    "id",
+    "١٦"
+   ],
+   [
+    "arabic-in-ltr",
+    "id",
+    "العقيدة"
+   ],
+   [
+    "arabic-in-ltr",
+    "id",
+    "٧٢٥"
+   ],
+   [
+    "arabic-in-ltr",
+    "id",
+    "الفقه وأصوله"
+   ],
+   [
+    "arabic-in-ltr",
+    "id",
+    "١٬٨٢٠"
+   ],
+   [
+    "arabic-in-ltr",
+    "id",
+    "الفضائل والآداب"
+   ],
+   [
+    "arabic-in-ltr",
+    "id",
+    "١٬٠٢٢"
+   ],
+   [
+    "arabic-in-ltr",
+    "id",
+    "الدعوة والحسبة"
+   ],
+   [
+    "arabic-in-ltr",
+    "id",
+    "١٤٠"
+   ],
+   [
+    "arabic-in-ltr",
+    "id",
+    "السيرة والتاريخ"
+   ],
+   [
+    "arabic-in-ltr",
+    "id",
+    "٣٥٣"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2511,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "id_topics_creation": {
+  "p": "/id/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "id",
+    "أ-"
+   ],
+   [
+    "arabic-in-ltr",
+    "id",
+    "أ+"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 8616,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "id_reciters": {
+  "p": "/id/reciters",
+  "errs": [],
+  "over": 15,
+  "off": [
+   "SPAN.badge 84..404",
+   "SUMMARY.tab 304..405"
+  ],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24815,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "id_media": {
+  "p": "/id/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2528,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "id_explore": {
+  "p": "/id/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4837,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "id_privacy": {
+  "p": "/id/privacy",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1932,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "vi_khatma": {
+  "p": "/vi/khatma",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1658,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "vi_quran": {
+  "p": "/vi/quran",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 10732,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "vi_prayer": {
+  "p": "/vi/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2452,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "vi_bookmarks": {
+  "p": "/vi/bookmarks",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1428,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "vi_duas": {
+  "p": "/vi/duas",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24137,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "vi_install": {
+  "p": "/vi/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2533,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "vi_radio": {
+  "p": "/vi/radio",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2971,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "zh_hadith": {
+  "p": "/zh/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "zh",
+    "القرآن الكريم وعلومه"
+   ],
+   [
+    "arabic-in-ltr",
+    "zh",
+    "١٩٧"
+   ],
+   [
+    "arabic-in-ltr",
+    "zh",
+    "الحديث وعلومه"
+   ],
+   [
+    "arabic-in-ltr",
+    "zh",
+    "١٦"
+   ],
+   [
+    "arabic-in-ltr",
+    "zh",
+    "العقيدة"
+   ],
+   [
+    "arabic-in-ltr",
+    "zh",
+    "٧٢٥"
+   ],
+   [
+    "arabic-in-ltr",
+    "zh",
+    "الفقه وأصوله"
+   ],
+   [
+    "arabic-in-ltr",
+    "zh",
+    "١٬٨٢٠"
+   ],
+   [
+    "arabic-in-ltr",
+    "zh",
+    "الفضائل والآداب"
+   ],
+   [
+    "arabic-in-ltr",
+    "zh",
+    "١٬٠٢٢"
+   ],
+   [
+    "arabic-in-ltr",
+    "zh",
+    "الدعوة والحسبة"
+   ],
+   [
+    "arabic-in-ltr",
+    "zh",
+    "١٤٠"
+   ],
+   [
+    "arabic-in-ltr",
+    "zh",
+    "السيرة والتاريخ"
+   ],
+   [
+    "arabic-in-ltr",
+    "zh",
+    "٣٥٣"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2490,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "zh_topics_creation": {
+  "p": "/zh/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "zh",
+    "أ-"
+   ],
+   [
+    "arabic-in-ltr",
+    "zh",
+    "أ+"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 8595,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "zh_reciters": {
+  "p": "/zh/reciters",
+  "errs": [],
+  "over": 15,
+  "off": [
+   "SPAN.badge 84..404",
+   "SUMMARY.tab 304..405"
+  ],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24793,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "zh_media": {
+  "p": "/zh/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2507,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "zh_privacy": {
+  "p": "/zh/privacy",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1910,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "zh_explore": {
+  "p": "/zh/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4815,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ru_khatma": {
+  "p": "/ru/khatma",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1644,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ru_quran": {
+  "p": "/ru/quran",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 10740,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ru_prayer": {
+  "p": "/ru/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2463,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ru_bookmarks": {
+  "p": "/ru/bookmarks",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1413,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ru_duas": {
+  "p": "/ru/duas",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24123,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ru_install": {
+  "p": "/ru/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2519,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ru_radio": {
+  "p": "/ru/radio",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2957,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "bn_hadith": {
+  "p": "/bn/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "bn",
+    "القرآن الكريم وعلومه"
+   ],
+   [
+    "arabic-in-ltr",
+    "bn",
+    "١٩٧"
+   ],
+   [
+    "arabic-in-ltr",
+    "bn",
+    "الحديث وعلومه"
+   ],
+   [
+    "arabic-in-ltr",
+    "bn",
+    "١٦"
+   ],
+   [
+    "arabic-in-ltr",
+    "bn",
+    "العقيدة"
+   ],
+   [
+    "arabic-in-ltr",
+    "bn",
+    "٧٢٥"
+   ],
+   [
+    "arabic-in-ltr",
+    "bn",
+    "الفقه وأصوله"
+   ],
+   [
+    "arabic-in-ltr",
+    "bn",
+    "١٬٨٢٠"
+   ],
+   [
+    "arabic-in-ltr",
+    "bn",
+    "الفضائل والآداب"
+   ],
+   [
+    "arabic-in-ltr",
+    "bn",
+    "١٬٠٢٢"
+   ],
+   [
+    "arabic-in-ltr",
+    "bn",
+    "الدعوة والحسبة"
+   ],
+   [
+    "arabic-in-ltr",
+    "bn",
+    "١٤٠"
+   ],
+   [
+    "arabic-in-ltr",
+    "bn",
+    "السيرة والتاريخ"
+   ],
+   [
+    "arabic-in-ltr",
+    "bn",
+    "٣٥٣"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2490,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "bn_topics_creation": {
+  "p": "/bn/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "bn",
+    "أ-"
+   ],
+   [
+    "arabic-in-ltr",
+    "bn",
+    "أ+"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 8595,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "bn_reciters": {
+  "p": "/bn/reciters",
+  "errs": [],
+  "over": 15,
+  "off": [
+   "SPAN.badge 84..404",
+   "SUMMARY.tab 304..405"
+  ],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24793,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "bn_media": {
+  "p": "/bn/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2507,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "bn_explore": {
+  "p": "/bn/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4815,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "bn_privacy": {
+  "p": "/bn/privacy",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1910,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "th_khatma": {
+  "p": "/th/khatma",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1614,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "th_quran": {
+  "p": "/th/quran",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 10688,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "th_prayer": {
+  "p": "/th/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2409,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "th_bookmarks": {
+  "p": "/th/bookmarks",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1384,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "th_duas": {
+  "p": "/th/duas",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24094,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "th_install": {
+  "p": "/th/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2490,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "th_radio": {
+  "p": "/th/radio",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2928,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "es_hadith": {
+  "p": "/es/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "es",
+    "القرآن الكريم وعلومه"
+   ],
+   [
+    "arabic-in-ltr",
+    "es",
+    "١٩٧"
+   ],
+   [
+    "arabic-in-ltr",
+    "es",
+    "الحديث وعلومه"
+   ],
+   [
+    "arabic-in-ltr",
+    "es",
+    "١٦"
+   ],
+   [
+    "arabic-in-ltr",
+    "es",
+    "العقيدة"
+   ],
+   [
+    "arabic-in-ltr",
+    "es",
+    "٧٢٥"
+   ],
+   [
+    "arabic-in-ltr",
+    "es",
+    "الفقه وأصوله"
+   ],
+   [
+    "arabic-in-ltr",
+    "es",
+    "١٬٨٢٠"
+   ],
+   [
+    "arabic-in-ltr",
+    "es",
+    "الفضائل والآداب"
+   ],
+   [
+    "arabic-in-ltr",
+    "es",
+    "١٬٠٢٢"
+   ],
+   [
+    "arabic-in-ltr",
+    "es",
+    "الدعوة والحسبة"
+   ],
+   [
+    "arabic-in-ltr",
+    "es",
+    "١٤٠"
+   ],
+   [
+    "arabic-in-ltr",
+    "es",
+    "السيرة والتاريخ"
+   ],
+   [
+    "arabic-in-ltr",
+    "es",
+    "٣٥٣"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2552,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "es_topics_creation": {
+  "p": "/es/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "es",
+    "أ-"
+   ],
+   [
+    "arabic-in-ltr",
+    "es",
+    "أ+"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 8657,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "es_reciters": {
+  "p": "/es/reciters",
+  "errs": [],
+  "over": 15,
+  "off": [
+   "SPAN.badge 84..404",
+   "SUMMARY.tab 304..405"
+  ],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24855,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "es_media": {
+  "p": "/es/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2569,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "es_privacy": {
+  "p": "/es/privacy",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1972,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "es_explore": {
+  "p": "/es/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4877,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ms_quran": {
+  "p": "/ms/quran",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 10688,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ms_khatma": {
+  "p": "/ms/khatma",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1614,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ms_prayer": {
+  "p": "/ms/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2409,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ms_duas": {
+  "p": "/ms/duas",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24094,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ms_bookmarks": {
+  "p": "/ms/bookmarks",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1384,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ms_install": {
+  "p": "/ms/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2490,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ms_radio": {
+  "p": "/ms/radio",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2928,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "pt_hadith": {
+  "p": "/pt/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "pt",
+    "القرآن الكريم وعلومه"
+   ],
+   [
+    "arabic-in-ltr",
+    "pt",
+    "١٩٧"
+   ],
+   [
+    "arabic-in-ltr",
+    "pt",
+    "الحديث وعلومه"
+   ],
+   [
+    "arabic-in-ltr",
+    "pt",
+    "١٦"
+   ],
+   [
+    "arabic-in-ltr",
+    "pt",
+    "العقيدة"
+   ],
+   [
+    "arabic-in-ltr",
+    "pt",
+    "٧٢٥"
+   ],
+   [
+    "arabic-in-ltr",
+    "pt",
+    "الفقه وأصوله"
+   ],
+   [
+    "arabic-in-ltr",
+    "pt",
+    "١٬٨٢٠"
+   ],
+   [
+    "arabic-in-ltr",
+    "pt",
+    "الفضائل والآداب"
+   ],
+   [
+    "arabic-in-ltr",
+    "pt",
+    "١٬٠٢٢"
+   ],
+   [
+    "arabic-in-ltr",
+    "pt",
+    "الدعوة والحسبة"
+   ],
+   [
+    "arabic-in-ltr",
+    "pt",
+    "١٤٠"
+   ],
+   [
+    "arabic-in-ltr",
+    "pt",
+    "السيرة والتاريخ"
+   ],
+   [
+    "arabic-in-ltr",
+    "pt",
+    "٣٥٣"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2530,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "pt_topics_creation": {
+  "p": "/pt/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "pt",
+    "أ-"
+   ],
+   [
+    "arabic-in-ltr",
+    "pt",
+    "أ+"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 8635,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "pt_media": {
+  "p": "/pt/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2547,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "pt_reciters": {
+  "p": "/pt/reciters",
+  "errs": [],
+  "over": 15,
+  "off": [
+   "SPAN.badge 84..404",
+   "SUMMARY.tab 304..405"
+  ],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24833,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "pt_privacy": {
+  "p": "/pt/privacy",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1950,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "pt_explore": {
+  "p": "/pt/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4855,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "it_khatma": {
+  "p": "/it/khatma",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1636,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "it_quran": {
+  "p": "/it/quran",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 10710,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "it_prayer": {
+  "p": "/it/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2430,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "it_bookmarks": {
+  "p": "/it/bookmarks",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1406,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "it_duas": {
+  "p": "/it/duas",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24115,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "it_install": {
+  "p": "/it/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2512,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "it_radio": {
+  "p": "/it/radio",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2949,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "nl_hadith": {
+  "p": "/nl/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "nl",
+    "القرآن الكريم وعلومه"
+   ],
+   [
+    "arabic-in-ltr",
+    "nl",
+    "١٩٧"
+   ],
+   [
+    "arabic-in-ltr",
+    "nl",
+    "الحديث وعلومه"
+   ],
+   [
+    "arabic-in-ltr",
+    "nl",
+    "١٦"
+   ],
+   [
+    "arabic-in-ltr",
+    "nl",
+    "العقيدة"
+   ],
+   [
+    "arabic-in-ltr",
+    "nl",
+    "٧٢٥"
+   ],
+   [
+    "arabic-in-ltr",
+    "nl",
+    "الفقه وأصوله"
+   ],
+   [
+    "arabic-in-ltr",
+    "nl",
+    "١٬٨٢٠"
+   ],
+   [
+    "arabic-in-ltr",
+    "nl",
+    "الفضائل والآداب"
+   ],
+   [
+    "arabic-in-ltr",
+    "nl",
+    "١٬٠٢٢"
+   ],
+   [
+    "arabic-in-ltr",
+    "nl",
+    "الدعوة والحسبة"
+   ],
+   [
+    "arabic-in-ltr",
+    "nl",
+    "١٤٠"
+   ],
+   [
+    "arabic-in-ltr",
+    "nl",
+    "السيرة والتاريخ"
+   ],
+   [
+    "arabic-in-ltr",
+    "nl",
+    "٣٥٣"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2508,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "nl_topics_creation": {
+  "p": "/nl/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "nl",
+    "أ-"
+   ],
+   [
+    "arabic-in-ltr",
+    "nl",
+    "أ+"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 8613,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "nl_reciters": {
+  "p": "/nl/reciters",
+  "errs": [],
+  "over": 15,
+  "off": [
+   "SPAN.badge 84..404",
+   "SUMMARY.tab 304..405"
+  ],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24812,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "nl_media": {
+  "p": "/nl/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2525,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "nl_explore": {
+  "p": "/nl/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4834,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "nl_privacy": {
+  "p": "/nl/privacy",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1929,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "sq_khatma": {
+  "p": "/sq/khatma",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1633,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "sq_quran": {
+  "p": "/sq/quran",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 10707,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "sq_prayer": {
+  "p": "/sq/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2427,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "sq_bookmarks": {
+  "p": "/sq/bookmarks",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1403,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "sq_duas": {
+  "p": "/sq/duas",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24112,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "sq_install": {
+  "p": "/sq/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2509,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "sq_radio": {
+  "p": "/sq/radio",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2946,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "sw_hadith": {
+  "p": "/sw/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "sw",
+    "القرآن الكريم وعلومه"
+   ],
+   [
+    "arabic-in-ltr",
+    "sw",
+    "١٩٧"
+   ],
+   [
+    "arabic-in-ltr",
+    "sw",
+    "الحديث وعلومه"
+   ],
+   [
+    "arabic-in-ltr",
+    "sw",
+    "١٦"
+   ],
+   [
+    "arabic-in-ltr",
+    "sw",
+    "العقيدة"
+   ],
+   [
+    "arabic-in-ltr",
+    "sw",
+    "٧٢٥"
+   ],
+   [
+    "arabic-in-ltr",
+    "sw",
+    "الفقه وأصوله"
+   ],
+   [
+    "arabic-in-ltr",
+    "sw",
+    "١٬٨٢٠"
+   ],
+   [
+    "arabic-in-ltr",
+    "sw",
+    "الفضائل والآداب"
+   ],
+   [
+    "arabic-in-ltr",
+    "sw",
+    "١٬٠٢٢"
+   ],
+   [
+    "arabic-in-ltr",
+    "sw",
+    "الدعوة والحسبة"
+   ],
+   [
+    "arabic-in-ltr",
+    "sw",
+    "١٤٠"
+   ],
+   [
+    "arabic-in-ltr",
+    "sw",
+    "السيرة والتاريخ"
+   ],
+   [
+    "arabic-in-ltr",
+    "sw",
+    "٣٥٣"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2519,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "sw_topics_creation": {
+  "p": "/sw/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "sw",
+    "أ-"
+   ],
+   [
+    "arabic-in-ltr",
+    "sw",
+    "أ+"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 8624,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "sw_media": {
+  "p": "/sw/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2536,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "sw_reciters": {
+  "p": "/sw/reciters",
+  "errs": [],
+  "over": 15,
+  "off": [
+   "SPAN.badge 84..404",
+   "SUMMARY.tab 304..405"
+  ],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24822,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "sw_privacy": {
+  "p": "/sw/privacy",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1939,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "sw_explore": {
+  "p": "/sw/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4844,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ar_prayer_dark": {
+  "p": "/ar/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ar",
+    "N"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2319,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ar_quran_1_dark": {
+  "p": "/ar/quran/1",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 3809,
+  "axe": [
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 7,
+    "ex": [
+     "a[href=\"/ar/quran/1/1\"] :: Text inside the element is not included in the accessible name",
+     "a[href=\"/ar/quran/1/2\"] :: Text inside the element is not included in the accessible name",
+     "a[href=\"/ar/quran/1/3\"] :: Text inside the element is not included in the accessible name"
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ar_hadith_dark": {
+  "p": "/ar/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2490,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ar_prayer_w360": {
+  "p": "/ar/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ar",
+    "N"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2319,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ar_reciters_w1280": {
+  "p": "/ar/reciters",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 1126x23",
+   "A. 58x23",
+   "A. 30x23",
+   "A. 101x23"
+  ],
+  "h": 8244,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     ".main-nav :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ },
+ "ar_settings": {
+  "p": "/ar",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 6913,
+  "axe": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "n": 2,
+    "ex": [
+     ".tile-group[aria-label=\"القرآن الكريم\"] :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable",
+     ".foot-groups :: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+    ]
+   }
+  ]
+ }
+}
