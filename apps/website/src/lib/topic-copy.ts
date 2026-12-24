@@ -155,6 +155,9 @@ export function arabicRanges(list: number[]): string {
   return `${list.length === 1 ? "الآية" : "الآيات"} ${text}`;
 }
 
+/** Passages read as a wird: people look for them written out, «خواتيم سورة البقرة مكتوبة». */
+const RECITED = new Set(["khawatim-albaqarah", "almuawwidhat", "awakhir-alhashr"]);
+
 /** Names whose words change after «عن» (the nominative ending of a plural or of «ذو»). */
 const AFTER_AN: [RegExp, string][] = [
   [/المنافقون/, "المنافقين"],
@@ -215,13 +218,15 @@ function arabicCopy(tp: TopicEntry, bySurah: Map<number, number[]>): TopicCopy {
     const one = names.length === 1;
     const inSurahs = names.map((x) => `سورة ${x}`).join(" و");
     // A name that already says its surah, or explains itself after a colon, is not lengthened.
-    const title = /سورة|:/.test(tp.ar)
-      ? `${tp.ar}، الآيات مع التفسير`
-      : names.length > 2
-        ? `${about} في القرآن الكريم: الآيات والتفسير`
-        : about.includes("القرآن")
-          ? `${about}: ${inSurahs}، مع التفسير`
-          : `${about} في القرآن الكريم: ${inSurahs}`;
+    const title = RECITED.has(tp.slug)
+      ? `${tp.ar.replace(/(:|$)/, " مكتوبة$1")}، مع التفسير والاستماع`
+      : /سورة|:/.test(tp.ar)
+        ? `${tp.ar}، الآيات مع التفسير`
+        : names.length > 2
+          ? `${about} في القرآن الكريم: الآيات والتفسير`
+          : about.includes("القرآن")
+            ? `${about}: ${inSurahs}، مع التفسير`
+            : `${about} في القرآن الكريم: ${inSurahs}`;
     if (!tp.ar.includes("سورة") && !NOT_ASKED.has(tp.slug))
       answers.push({
         q: `${one ? "ما السورة التي تحدثت" : "ما السور التي تحدثت"} عن ${about}؟`,
