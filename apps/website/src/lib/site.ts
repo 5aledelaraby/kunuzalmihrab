@@ -181,5 +181,18 @@ export function assertLocale(value: string | undefined): Locale {
 export const sectionHref = (locale: Locale, path: string) =>
   `/${localesFor(path).includes(locale) ? locale : "en"}${path}`;
 
+/** Folders with no page of their own: one level up from their pages is the section's list. */
+const FOLDERS: Record<string, string> = {
+  "/quran/page": "/quran",
+  "/quran/hizb": "/quran/juz",
+  "/reciters/riwayah": "/reciters",
+  "/tajweed/matn": "/tajweed",
+};
+/** One level up from a path such as "/quran/page/5" (the back button's address). */
+export function parentPath(path: string): string {
+  const up = path.split("/").slice(0, -1).join("/");
+  return FOLDERS[up] ?? up;
+}
+
 /** Locale-prefixed internal link. */
 export const href = (locale: Locale, path = "") => `/${locale}${path}`;

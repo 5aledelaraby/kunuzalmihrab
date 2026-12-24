@@ -137,6 +137,10 @@ const jsonLd = [
     font-size: var(--text-lg);
     line-height: 2.1;
   }
+  /* A few short ayahs: drawn at once, so that no empty space waits for them. */
+  .ad-item :global(article.ayah) {
+    content-visibility: visible;
+  }
   .ad-row {
     display: flex;
     flex-wrap: wrap;
