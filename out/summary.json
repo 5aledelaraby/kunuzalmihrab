@@ -1,0 +1,886 @@
+{
+ "files": 14386,
+ "html": 13348,
+ "byTop": {
+  "(root)": 42,
+  "_astro": 137,
+  "ar": 8123,
+  "bn": 212,
+  "brand": 10,
+  "data": 600,
+  "en": 1600,
+  "es": 212,
+  "fa": 212,
+  "fr": 212,
+  "icons": 72,
+  "id": 212,
+  "it": 212,
+  "models": 2,
+  "ms": 212,
+  "nl": 212,
+  "og": 114,
+  "pt": 212,
+  "ru": 212,
+  "social": 82,
+  "sq": 212,
+  "sw": 212,
+  "th": 212,
+  "tr": 212,
+  "ur": 212,
+  "vi": 212,
+  "zh": 212
+ },
+ "sections": {
+  "adhkar/*": {
+   "pages": 25,
+   "words": 1111,
+   "min": 502,
+   "inbound": 25,
+   "minIn": 25,
+   "size": 89
+  },
+  "adhkar": {
+   "pages": 19,
+   "words": 352,
+   "min": 166,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 78
+  },
+  "asmaa": {
+   "pages": 19,
+   "words": 1361,
+   "min": 850,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 149
+  },
+  "bookmarks": {
+   "pages": 19,
+   "words": 290,
+   "min": 94,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 79
+  },
+  "contact": {
+   "pages": 19,
+   "words": 296,
+   "min": 100,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 76
+  },
+  "duas": {
+   "pages": 19,
+   "words": 3143,
+   "min": 2685,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 202
+  },
+  "encyclopedia": {
+   "pages": 2,
+   "words": 305,
+   "min": 276,
+   "inbound": 6674,
+   "minIn": 5222,
+   "size": 74
+  },
+  "explore": {
+   "pages": 19,
+   "words": 430,
+   "min": 188,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 91
+  },
+  "games/*": {
+   "pages": 57,
+   "words": 373,
+   "min": 106,
+   "inbound": 19,
+   "minIn": 19,
+   "size": 82
+  },
+  "games": {
+   "pages": 19,
+   "words": 303,
+   "min": 94,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 77
+  },
+  "guides/*": {
+   "pages": 114,
+   "words": 408,
+   "min": 110,
+   "inbound": 24,
+   "minIn": 24,
+   "size": 78
+  },
+  "guides": {
+   "pages": 19,
+   "words": 745,
+   "min": 137,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 84
+  },
+  "hadith/*/*": {
+   "pages": 790,
+   "words": 7087,
+   "min": 294,
+   "inbound": 4,
+   "minIn": 3,
+   "size": 156
+  },
+  "hadith/*": {
+   "pages": 20,
+   "words": 1325,
+   "min": 553,
+   "inbound": 59,
+   "minIn": 11,
+   "size": 99
+  },
+  "hadith": {
+   "pages": 19,
+   "words": 312,
+   "min": 137,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 77
+  },
+  "hifz/*": {
+   "pages": 190,
+   "words": 596,
+   "min": 120,
+   "inbound": 29,
+   "minIn": 28,
+   "size": 81
+  },
+  "hifz": {
+   "pages": 19,
+   "words": 1944,
+   "min": 1723,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 149
+  },
+  "install": {
+   "pages": 19,
+   "words": 404,
+   "min": 125,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 77
+  },
+  "khatma": {
+   "pages": 19,
+   "words": 325,
+   "min": 112,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 84
+  },
+  "library": {
+   "pages": 2,
+   "words": 273,
+   "min": 254,
+   "inbound": 6674,
+   "minIn": 5222,
+   "size": 75
+  },
+  "media": {
+   "pages": 19,
+   "words": 601,
+   "min": 377,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 97
+  },
+  "prayer/*": {
+   "pages": 74,
+   "words": 937,
+   "min": 927,
+   "inbound": 12,
+   "minIn": 1,
+   "size": 96
+  },
+  "prayer": {
+   "pages": 19,
+   "words": 429,
+   "min": 138,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 85
+  },
+  "privacy": {
+   "pages": 19,
+   "words": 430,
+   "min": 266,
+   "inbound": 18,
+   "minIn": 18,
+   "size": 75
+  },
+  "qibla": {
+   "pages": 19,
+   "words": 461,
+   "min": 164,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 90
+  },
+  "quran/*/*": {
+   "pages": 8134,
+   "words": 1227,
+   "min": 429,
+   "inbound": 27,
+   "minIn": 3,
+   "size": 126
+  },
+  "quran/*": {
+   "pages": 2223,
+   "words": 2727,
+   "min": 649,
+   "inbound": 244,
+   "minIn": 51,
+   "size": 214
+  },
+  "quran": {
+   "pages": 19,
+   "words": 1631,
+   "min": 1248,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 136
+  },
+  "radio": {
+   "pages": 19,
+   "words": 410,
+   "min": 166,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 83
+  },
+  "reciters/*": {
+   "pages": 492,
+   "words": 615,
+   "min": 340,
+   "inbound": 23,
+   "minIn": 3,
+   "size": 100
+  },
+  "reciters/*/*": {
+   "pages": 36,
+   "words": 424,
+   "min": 341,
+   "inbound": 33,
+   "minIn": 19,
+   "size": 80
+  },
+  "reciters": {
+   "pages": 19,
+   "words": 2434,
+   "min": 2094,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 229
+  },
+  "search": {
+   "pages": 19,
+   "words": 279,
+   "min": 94,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 79
+  },
+  "sources": {
+   "pages": 2,
+   "words": 442,
+   "min": 414,
+   "inbound": 6674,
+   "minIn": 5222,
+   "size": 76
+  },
+  "stories/*": {
+   "pages": 68,
+   "words": 2187,
+   "min": 538,
+   "inbound": 15,
+   "minIn": 4,
+   "size": 141
+  },
+  "stories": {
+   "pages": 2,
+   "words": 505,
+   "min": 454,
+   "inbound": 6674,
+   "minIn": 5222,
+   "size": 79
+  },
+  "tajweed/*": {
+   "pages": 28,
+   "words": 558,
+   "min": 292,
+   "inbound": 957,
+   "minIn": 3,
+   "size": 80
+  },
+  "tajweed/*/*": {
+   "pages": 4,
+   "words": 1185,
+   "min": 904,
+   "inbound": 11,
+   "minIn": 8,
+   "size": 87
+  },
+  "tajweed": {
+   "pages": 2,
+   "words": 559,
+   "min": 489,
+   "inbound": 6674,
+   "minIn": 5222,
+   "size": 80
+  },
+  "terms": {
+   "pages": 19,
+   "words": 343,
+   "min": 178,
+   "inbound": 18,
+   "minIn": 18,
+   "size": 74
+  },
+  "topics/*": {
+   "pages": 644,
+   "words": 1390,
+   "min": 419,
+   "inbound": 37,
+   "minIn": 20,
+   "size": 118
+  },
+  "topics": {
+   "pages": 19,
+   "words": 522,
+   "min": 159,
+   "inbound": 719,
+   "minIn": 230,
+   "size": 88
+  },
+  "home": {
+   "pages": 19,
+   "words": 1765,
+   "min": 1322,
+   "inbound": 9384,
+   "minIn": 8142,
+   "size": 147
+  }
+ },
+ "sitemaps": {
+  "/sitemap-ayahs.xml": {
+   "urls": 6236,
+   "bytes": 1567800,
+   "lastmod": 0
+  },
+  "/sitemap-core.xml": {
+   "urls": 1745,
+   "bytes": 1867924,
+   "lastmod": 304
+  },
+  "/sitemap-index.xml": {
+   "urls": 4,
+   "bytes": 420,
+   "lastmod": 0
+  },
+  "/sitemap-quran.xml": {
+   "urls": 4797,
+   "bytes": 6506697,
+   "lastmod": 0
+  },
+  "/sitemap-reciters.xml": {
+   "urls": 528,
+   "bytes": 183825,
+   "lastmod": 0
+  }
+ },
+ "problems": {
+  "noindex": {
+   "n": 40,
+   "ex": [
+    "/ar/bookmarks",
+    "/ar/library",
+    "/ar/search",
+    "/bn/bookmarks",
+    "/bn/search",
+    "/en/bookmarks",
+    "/en/library",
+    "/en/search",
+    "/es/bookmarks",
+    "/es/search",
+    "/fa/bookmarks",
+    "/fa/search",
+    "/fr/bookmarks",
+    "/fr/search",
+    "/id/bookmarks",
+    "/id/search",
+    "/it/bookmarks",
+    "/it/search",
+    "/ms/bookmarks",
+    "/ms/search",
+    "/nl/bookmarks",
+    "/nl/search",
+    "/pt/bookmarks",
+    "/pt/search",
+    "/ru/bookmarks"
+   ]
+  },
+  "title over 70 characters": {
+   "n": 3764,
+   "ex": [
+    "/ar/hadith/bukhari/43 (77) كتاب في الاستقراض وأداء الديون والحجر والتفليس من صحيح البخاري · كنوز المحراب",
+    "/ar/hadith/bukhari/62 (72) كتاب فضائل أصحاب النبي ﷺ من صحيح البخاري مكتوبًا بالتشكيل · كنوز المحراب",
+    "/ar/hadith/bukhari/88 (71) كتاب استتابة المرتدين والمعاندين وقتالهم من صحيح البخاري · كنوز المحراب",
+    "/ar/hadith/dehlawi (72) أربعون ولي الله الدهلوي كاملة مكتوبة بالتشكيل (٤٠ حديثًا) · كنوز المحراب",
+    "/ar/hadith/ibnmajah/3 (71) كتاب الأذان والسنة فيها من سنن ابن ماجه مكتوبًا بالتشكيل · كنوز المحراب",
+    "/ar/hadith/muslim/40 (73) كتاب الألفاظ من الأدب وغيرها من صحيح مسلم مكتوبًا بالتشكيل · كنوز المحراب",
+    "/ar/hadith/muslim/5 (71) كتاب المساجد ومواضع الصلاة من صحيح مسلم مكتوبًا بالتشكيل · كنوز المحراب",
+    "/ar/hadith/muslim/51 (73) كتاب صفات المنافقين وأحكامهم من صحيح مسلم مكتوبًا بالتشكيل · كنوز المحراب",
+    "/ar/hadith/muslim/53 (74) كتاب الجنة وصفة نعيمها وأهلها من صحيح مسلم مكتوبًا بالتشكيل · كنوز المحراب",
+    "/ar/hadith/muslim/6 (71) كتاب صلاة المسافرين وقصرها من صحيح مسلم مكتوبًا بالتشكيل · كنوز المحراب",
+    "/ar/hadith/nasai/15 (73) كتاب تقصير الصلاة في السفر من سنن النسائي مكتوبًا بالتشكيل · كنوز المحراب",
+    "/ar/hadith/nasai/28 (72) كتاب الخيل والسباق والرمي من سنن النسائي مكتوبًا بالتشكيل · كنوز المحراب",
+    "/ar/hifz (76) حفظ القرآن وتسميعه أونلاين مجانًا — تسميع بالصوت وتصحيح الحفظ · كنوز المحراب",
+    "/ar/prayer/abu-simbel (71) مواقيت الصلاة في أبو سمبل اليوم وموعد أذان الفجر والمغرب · كنوز المحراب",
+    "/ar/prayer/ain-sokhna (75) مواقيت الصلاة في العين السخنة اليوم وموعد أذان الفجر والمغرب · كنوز المحراب",
+    "/ar/prayer/alexandria (73) مواقيت الصلاة في الإسكندرية اليوم وموعد أذان الفجر والمغرب · كنوز المحراب",
+    "/ar/prayer/badr (72) مواقيت الصلاة في مدينة بدر اليوم وموعد أذان الفجر والمغرب · كنوز المحراب",
+    "/ar/prayer/bahariya (78) مواقيت الصلاة في الواحات البحرية اليوم وموعد أذان الفجر والمغرب · كنوز المحراب",
+    "/ar/prayer/beni-suef (71) مواقيت الصلاة في بني سويف اليوم وموعد أذان الفجر والمغرب · كنوز المحراب",
+    "/ar/prayer/borg-elarab (72) مواقيت الصلاة في برج العرب اليوم وموعد أذان الفجر والمغرب · كنوز المحراب",
+    "/ar/prayer/farafra (71) مواقيت الصلاة في الفرافرة اليوم وموعد أذان الفجر والمغرب · كنوز المحراب",
+    "/ar/prayer/ismailia (74) مواقيت الصلاة في الإسماعيلية اليوم وموعد أذان الفجر والمغرب · كنوز المحراب",
+    "/ar/prayer/kafr-eldawwar (73) مواقيت الصلاة في كفر الدوار اليوم وموعد أذان الفجر والمغرب · كنوز المحراب",
+    "/ar/prayer/kafr-elsheikh (72) مواقيت الصلاة في كفر الشيخ اليوم وموعد أذان الفجر والمغرب · كنوز المحراب",
+    "/ar/prayer/kom-ombo (71) مواقيت الصلاة في كوم أمبو اليوم وموعد أذان الفجر والمغرب · كنوز المحراب"
+   ]
+  },
+  "under 3 internal links to it": {
+   "n": 1,
+   "ex": [
+    "/ar/prayer/ramadan"
+   ]
+  },
+  "description under 70 characters": {
+   "n": 210,
+   "ex": [
+    "/ar/sources (68)",
+    "/zh/adhkar (45)",
+    "/zh/asmaa (42)",
+    "/zh/contact (47)",
+    "/zh/duas (53)",
+    "/zh/explore (46)",
+    "/zh/games/ayah-count (31)",
+    "/zh/games/complete-ayah (33)",
+    "/zh/games/which-surah (34)",
+    "/zh/games (39)",
+    "/zh/guides/adhkar-counter (39)",
+    "/zh/guides/ayah-video-maker (49)",
+    "/zh/guides/khatma-planner (45)",
+    "/zh/guides/quran-radio (43)",
+    "/zh/guides/quran-search (44)",
+    "/zh/guides/read-quran-online (47)",
+    "/zh/guides (58)",
+    "/zh/hadith (56)",
+    "/zh/hifz/ai-recitation (43)",
+    "/zh/hifz/daily-routine (47)",
+    "/zh/hifz/guide (46)",
+    "/zh/hifz/hide-and-reveal (47)",
+    "/zh/hifz/juz-amma-kids (51)",
+    "/zh/hifz/listen-and-repeat (47)",
+    "/zh/hifz/mushaf-page-a-day (43)"
+   ]
+  }
+ },
+ "linkErrors": [
+  "link to a redirect|/ar/quran/page x604 e.g. /ar/quran/page/1",
+  "link to a redirect|/en/quran/page x604 e.g. /en/quran/page/1",
+  "link to a page redirected by the worker (302)|/bn/encyclopedia x213 e.g. /bn/adhkar",
+  "link to a page redirected by the worker (302)|/es/encyclopedia x213 e.g. /es/adhkar",
+  "link to a page redirected by the worker (302)|/fa/encyclopedia x213 e.g. /fa/adhkar",
+  "link to a page redirected by the worker (302)|/fr/encyclopedia x213 e.g. /fr/adhkar",
+  "link to a page redirected by the worker (302)|/id/encyclopedia x213 e.g. /id/adhkar",
+  "link to a page redirected by the worker (302)|/it/encyclopedia x213 e.g. /it/adhkar",
+  "link to a page redirected by the worker (302)|/ms/encyclopedia x213 e.g. /ms/adhkar",
+  "link to a page redirected by the worker (302)|/nl/encyclopedia x213 e.g. /nl/adhkar",
+  "link to a page redirected by the worker (302)|/pt/encyclopedia x213 e.g. /pt/adhkar",
+  "link to a page redirected by the worker (302)|/ru/encyclopedia x213 e.g. /ru/adhkar",
+  "link to a page redirected by the worker (302)|/sq/encyclopedia x213 e.g. /sq/adhkar",
+  "link to a page redirected by the worker (302)|/sw/encyclopedia x213 e.g. /sw/adhkar",
+  "link to a page redirected by the worker (302)|/th/encyclopedia x213 e.g. /th/adhkar",
+  "link to a page redirected by the worker (302)|/tr/encyclopedia x213 e.g. /tr/adhkar",
+  "link to a page redirected by the worker (302)|/ur/encyclopedia x213 e.g. /ur/adhkar",
+  "link to a page redirected by the worker (302)|/vi/encyclopedia x213 e.g. /vi/adhkar",
+  "link to a page redirected by the worker (302)|/zh/encyclopedia x213 e.g. /zh/adhkar",
+  "link to a redirect|/ar/quran/hizb x60 e.g. /ar/quran/hizb/1",
+  "link to a redirect|/en/quran/hizb x60 e.g. /en/quran/hizb/1",
+  "link to a redirect|/ar/reciters/riwayah x18 e.g. /ar/reciters/riwayah/1",
+  "link to a redirect|/en/reciters/riwayah x18 e.g. /en/reciters/riwayah/1",
+  "link to a redirect|/ar/tajweed/matn x2 e.g. /ar/tajweed/matn/jazariyya",
+  "link to a redirect|/en/tajweed/matn x2 e.g. /en/tajweed/matn/jazariyya",
+  "link to a page redirected by the worker (302)|/bn/tajweed x1 e.g. /bn/hifz",
+  "link to a page redirected by the worker (302)|/bn/tajweed/check x1 e.g. /bn/hifz",
+  "link to a page redirected by the worker (302)|/bn/tajweed/practice x1 e.g. /bn/hifz",
+  "link to a page redirected by the worker (302)|/bn/reciters/1 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/2 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/164 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/178 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/204 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/21191 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/3 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/279 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/205 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/6 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/252 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/201 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/259 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/5 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/256 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/265 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/7 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/8 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/137 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/203 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/278 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/9 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/153 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/12 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/154 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/253 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/10 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/11 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/208 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/13 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/15 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/16 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/211 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/14 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/21188 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/302 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/21208 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/21203 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/254 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/217 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/268 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/17 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/194 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/18 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/181 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/21186 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/163 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/21183 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/286 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/162 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/19 x1 e.g. /bn/reciters",
+  "link to a page redirected by the worker (302)|/bn/reciters/20 x1 e.g. /bn/reciters"
+ ],
+ "linkErrorCount": 4564,
+ "duplicateTitles": 1,
+ "duplicateTitleExamples": [
+  [
+   "Memorize and recite the Quran online for free — check your memorization aloud · Kunuz Al Mihrab",
+   9,
+   [
+    "/en/hifz",
+    "/it/hifz",
+    "/nl/hifz",
+    "/pt/hifz"
+   ]
+  ]
+ ],
+ "duplicateDescriptions": 10,
+ "duplicateDescriptionExamples": [
+  [
+   "Memorize the Quran online for free: listen and repeat, recite aloud while AI mar",
+   10,
+   [
+    "/en/hifz",
+    "/fa/hifz",
+    "/it/hifz",
+    "/nl/hifz"
+   ]
+  ],
+  [
+   "﴿وَمَآ أَسْـَٔلُكُمْ عَلَيْهِ مِنْ أَجْرٍ ۖ إِنْ أَجْرِىَ إِلَّا عَلَىٰ رَبِّ ٱ",
+   3,
+   [
+    "/ar/quran/26/127",
+    "/ar/quran/26/164",
+    "/ar/quran/26/180"
+   ]
+  ],
+  [
+   "﴿يَـٰبَنِىٓ إِسْرَٰٓءِيلَ ٱذْكُرُوا۟ نِعْمَتِىَ ٱلَّتِىٓ أَنْعَمْتُ عَلَيْكُمْ و",
+   2,
+   [
+    "/ar/quran/2/122",
+    "/ar/quran/2/47"
+   ]
+  ],
+  [
+   "﴿تِلْكَ أُمَّةٌ قَدْ خَلَتْ ۖ لَهَا مَا كَسَبَتْ وَلَكُم مَّا كَسَبْتُمْ ۖ وَلَا",
+   2,
+   [
+    "/ar/quran/2/134",
+    "/ar/quran/2/141"
+   ]
+  ],
+  [
+   "﴿وَلَقَدِ ٱسْتُهْزِئَ بِرُسُلٍ مِّن قَبْلِكَ فَحَاقَ بِٱلَّذِينَ سَخِرُوا۟ مِنْه",
+   2,
+   [
+    "/ar/quran/21/41",
+    "/ar/quran/6/10"
+   ]
+  ],
+  [
+   "﴿ٱلَّذِينَ يُقِيمُونَ ٱلصَّلَوٰةَ وَيُؤْتُونَ ٱلزَّكَوٰةَ وَهُم بِٱلْـَٔاخِرَةِ ",
+   2,
+   [
+    "/ar/quran/27/3",
+    "/ar/quran/31/4"
+   ]
+  ],
+  [
+   "﴿وَمَا تَأْتِيهِم مِّنْ ءَايَةٍ مِّنْ ءَايَـٰتِ رَبِّهِمْ إِلَّا كَانُوا۟ عَنْهَ",
+   2,
+   [
+    "/ar/quran/36/46",
+    "/ar/quran/6/4"
+   ]
+  ],
+  [
+   "﴿ سَبَّحَ لِلَّهِ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۖ وَهُوَ ٱلْعَزِيزُ",
+   2,
+   [
+    "/ar/quran/59/1",
+    "/ar/quran/61/1"
+   ]
+  ],
+  [
+   "﴿هُوَ ٱلَّذِىٓ أَرْسَلَ رَسُولَهُۥ بِٱلْهُدَىٰ وَدِينِ ٱلْحَقِّ لِيُظْهِرَهُۥ عَ",
+   2,
+   [
+    "/ar/quran/61/9",
+    "/ar/quran/9/33"
+   ]
+  ],
+  [
+   "﴿يَـٰٓأَيُّهَا ٱلنَّبِىُّ جَـٰهِدِ ٱلْكُفَّارَ وَٱلْمُنَـٰفِقِينَ وَٱغْلُظْ عَلَ",
+   2,
+   [
+    "/ar/quran/66/9",
+    "/ar/quran/9/73"
+   ]
+  ]
+ ],
+ "duplicateBodies": 0,
+ "duplicateBodyExamples": [],
+ "englishInOtherLanguages": {
+  "adhkar": {
+   "pages": 17,
+   "enWords": 43,
+   "words": 5922,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "asmaa": {
+   "pages": 17,
+   "enWords": 1998,
+   "words": 23282,
+   "titleEn": 2,
+   "exTitle": "/it/asmaa: I 99 nomi di Allah in arabo con la pronuncia · Kunuz Al Mihrab"
+  },
+  "bookmarks": {
+   "pages": 17,
+   "enWords": 41,
+   "words": 4940,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "contact": {
+   "pages": 17,
+   "enWords": 45,
+   "words": 5045,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "duas": {
+   "pages": 17,
+   "enWords": 44,
+   "words": 48948,
+   "titleEn": 1,
+   "exTitle": "/nl/duas: De «Rabbana»-verzen in de Koran · Kunuz Al Mihrab"
+  },
+  "explore": {
+   "pages": 17,
+   "enWords": 49,
+   "words": 7327,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "games/*": {
+   "pages": 51,
+   "enWords": 132,
+   "words": 19015,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "games": {
+   "pages": 17,
+   "enWords": 45,
+   "words": 5158,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "guides/*": {
+   "pages": 102,
+   "enWords": 408,
+   "words": 41657,
+   "titleEn": 1,
+   "exTitle": "/nl/guides/quran-search: Zoeken in de Koran op woord of zin, met of zonder klinkertekens · Kunuz Al Mihrab"
+  },
+  "guides": {
+   "pages": 17,
+   "enWords": 66,
+   "words": 12613,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "hadith": {
+   "pages": 17,
+   "enWords": 58,
+   "words": 5321,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "hifz/*": {
+   "pages": 170,
+   "enWords": 600,
+   "words": 101263,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "hifz": {
+   "pages": 17,
+   "enWords": 1587,
+   "words": 33193,
+   "titleEn": 9,
+   "exTitle": "/fa/hifz: Memorize and recite the Quran online for free — check your memorization aloud · کنوز المحراب"
+  },
+  "install": {
+   "pages": 17,
+   "enWords": 62,
+   "words": 6862,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "khatma": {
+   "pages": 17,
+   "enWords": 44,
+   "words": 5528,
+   "titleEn": 2,
+   "exTitle": "/it/khatma: Piano di khatma: finire il Corano in 30 giorni · Kunuz Al Mihrab"
+  },
+  "media": {
+   "pages": 17,
+   "enWords": 45,
+   "words": 10222,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "prayer": {
+   "pages": 17,
+   "enWords": 49,
+   "words": 7203,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "privacy": {
+   "pages": 17,
+   "enWords": 993,
+   "words": 7357,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "qibla": {
+   "pages": 17,
+   "enWords": 51,
+   "words": 7757,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "quran/*": {
+   "pages": 2499,
+   "enWords": 9484,
+   "words": 8511149,
+   "titleEn": 116,
+   "exTitle": "/it/quran/1: Sura Al-Fatihah: in arabo, con traduzione e audio · Kunuz Al Mihrab"
+  },
+  "quran": {
+   "pages": 17,
+   "enWords": 193,
+   "words": 27783,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "radio": {
+   "pages": 17,
+   "enWords": 66,
+   "words": 6983,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "reciters": {
+   "pages": 17,
+   "enWords": 177,
+   "words": 41169,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "search": {
+   "pages": 17,
+   "enWords": 44,
+   "words": 4752,
+   "titleEn": 1,
+   "exTitle": "/nl/search: Zoeken in de Heilige Koran · Kunuz Al Mihrab"
+  },
+  "terms": {
+   "pages": 17,
+   "enWords": 449,
+   "words": 5855,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "topics/*": {
+   "pages": 408,
+   "enWords": 1141,
+   "words": 378284,
+   "titleEn": 2,
+   "exTitle": "/it/topics/tawakkul: Versetti del Corano sulla fiducia in Allah · Kunuz Al Mihrab"
+  },
+  "topics": {
+   "pages": 17,
+   "enWords": 64,
+   "words": 7748,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "": {
+   "pages": 17,
+   "enWords": 195,
+   "words": 30084,
+   "titleEn": 0,
+   "exTitle": ""
+  }
+ }
+}
