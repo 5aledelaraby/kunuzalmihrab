@@ -1,0 +1,259 @@
+{
+ "ar_tajweed_practice": {
+  "p": "/ar/tajweed/practice",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1702,
+  "axe": []
+ },
+ "en_tajweed_check": {
+  "p": "/en/tajweed/check",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "en",
+    "(Apache-2.0)، phonetic script:"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2055,
+  "axe": []
+ },
+ "ar_quran_2_255": {
+  "p": "/ar/quran/2/255",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 3025,
+  "axe": []
+ },
+ "ar_asmaa": {
+  "p": "/ar/asmaa",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ar",
+    "Al-Basit"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "The Expander"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 13603,
+  "axe": []
+ },
+ "ar_prayer_dark": {
+  "p": "/ar/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 3617,
+  "axe": []
+ },
+ "ar_tajweed_dark": {
+  "p": "/ar/tajweed",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4062,
+  "axe": []
+ },
+ "ar_radio_dark": {
+  "p": "/ar/radio",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 3058,
+  "axe": []
+ },
+ "ar_explore_sepia": {
+  "p": "/ar/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4643,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "ex": [
+     "a[href$=\"dua\"] :: Element has insufficient color contrast of 4.36 (foreground color: #9b5d12, background color: #f7e7d2, font size: 11.3pt (15px), font weight",
+     ".ex-topics.plain:nth-child(11) > li[data-astro-cid-mymse5cj=\"\"]:nth-child(5) > .topic :: Element has insufficient color contrast of 4.36 (foreground color: #9b5d12, background color: #f7e7d2, font size: 11.3pt (15px), font weight"
+    ]
+   }
+  ]
+ },
+ "th_explore": {
+  "p": "/th/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4988,
+  "axe": []
+ },
+ "menu_more": {
+  "p": "/ar",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 7197,
+  "axe": []
+ }
+}
