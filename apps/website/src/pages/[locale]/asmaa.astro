@@ -35,10 +35,6 @@ const T = {
   emptyLearning: L("تعلّمت كل الأسماء. ما شاء الله.", "You have marked every name as learned."),
   emptyLearned: L("لم تعلّم اسمًا بعد. اضغط «تعلّمت هذا الاسم» تحت أي اسم.", "No names marked yet. Press «Mark as learned» under any name."),
   progress: L("تعلّمت", "Learned"),
-  source: L(
-    "الأسماء كما في جامع الترمذي ٣٥٠٧، كتاب الدعوات، من بيانات الموقع نفسها. وقال الترمذي: هذا حديث غريب. والنطق بالحروف اللاتينية ومعاني الأسماء بالإنكليزية من عمل الموقع، لم تُراجَع بعد.",
-    "The names as in Jami' at-Tirmidhi 3507, book 48, from this site's own hadith data; at-Tirmidhi called it a gharib narration. The Latin spellings and the English meanings are the site's own work and have not been reviewed yet.",
-  ),
 };
 
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
@@ -101,7 +97,6 @@ const jsonLd = [
         ))
       }
     </ol>
-    <p class="muted small nm-src">{T.source}</p>
   </div>
 </Base>
 
@@ -316,9 +311,6 @@ const jsonLd = [
   }
   .nm-mark[aria-pressed="true"] .nm-mark-off {
     display: inline;
-  }
-  .nm-src {
-    margin-block-start: var(--space-4);
   }
   @media (max-width: 30rem) {
     .nm-row {

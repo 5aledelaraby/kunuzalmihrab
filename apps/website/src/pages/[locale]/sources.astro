@@ -39,6 +39,19 @@ const datasets = [
     ],
   },
 ];
+/**
+ * Notes on where content comes from, shown to the public: the owner asked (2026-12-24) that these
+ * belong on this page rather than on the content pages themselves.
+ */
+const NOTES = [
+  {
+    title: locale === "ar" ? "أسماء الله الحسنى" : "The 99 Names of Allah",
+    body:
+      locale === "ar"
+        ? "الأسماء كما في جامع الترمذي ٣٥٠٧، كتاب الدعوات، من بيانات الموقع نفسها. وقال الترمذي: هذا حديث غريب. والنطق بالحروف اللاتينية ومعاني الأسماء بالإنكليزية من عمل الموقع، ولم تُراجَع بعد."
+        : "The names as in Jami' at-Tirmidhi 3507, book 48, from this site's own hadith data; at-Tirmidhi called it a gharib narration. The Latin spellings and the English meanings are the site's own work and have not been reviewed yet.",
+  },
+];
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
   "@context": "https://schema.org",
@@ -64,6 +77,17 @@ const date = (iso: string) => new Date(iso).toLocaleDateString(locale === "ar" ?
     <h1>{t(locale, "sources.title")}</h1>
     <p class="lead">{t(locale, PUBLIC_SITE ? "sources.introPublic" : "sources.intro")}</p>
     <p>{locale === "ar" ? "بيانات القرآن مقدّمة من Quran Foundation." : "Quran data provided by Quran Foundation."}</p>
+    <section>
+      <h2>{locale === "ar" ? "من أين يأتي المحتوى" : "Where the content comes from"}</h2>
+      {
+        NOTES.map((n) => (
+          <div class="card">
+            <h3>{n.title}</h3>
+            <p>{n.body}</p>
+          </div>
+        ))
+      }
+    </section>
     {
       datasets.map((d) => (
         <section>
