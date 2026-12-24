@@ -14,6 +14,9 @@ pnpm install --frozen-lockfile
 # repository), set in the Worker's Settings > Builds > Variables and secrets.
 test -n "${DATA_TOKEN:-}" || fail "the build secret DATA_TOKEN is missing in Cloudflare (Settings > Builds > Variables and secrets), so the licensed data files cannot be fetched"
 bash scripts/fetch-private-data.sh
+# Every merge to main goes live through this script, without waiting for the checks on GitHub. So the
+# data gates run here too: changed Quran text stops the deploy, and the site stays as it is.
+pnpm data:verify || fail "the data gates found a problem (see the lines above)"
 pnpm db:seed:generate
 pnpm --filter @mihrab/website build
 
