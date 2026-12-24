@@ -33,13 +33,17 @@ export default function Library({ locale, labels, surahNames }: Props) {
     return () => window.removeEventListener("kunuz:storage", refresh);
   }, []);
 
+  const num = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : locale, { useGrouping: false });
   const reciterName = (id: number) => {
     const r = catalog?.recitations.find((x) => x.reciterId === id);
     return r ? (locale === "ar" ? r.reciterAr : (r.reciterEn ?? r.reciterAr)) : `#${id}`;
   };
   const verseLink = (key: string) => {
     const [s, a] = key.split(":").map(Number) as [number, number];
-    return { href: `/${locale}/quran/${s}#v${s}-${a}`, label: `${surahNames[s - 1] ?? s} · ${key}` };
+    return {
+      href: `/${locale}/quran/${s}#v${s}-${a}`,
+      label: `${surahNames[s - 1] ?? s} · ${num.format(s)}:${num.format(a)}`,
+    };
   };
   const empty = <p className="muted">{L("library.empty")}</p>;
 
@@ -82,9 +86,9 @@ export default function Library({ locale, labels, surahNames }: Props) {
           <ul className="items">
             {history.map((h) => (
               <li key={h.surah}>
-                <a href={h.url.replace(/^\/(ar|en)\//, `/${locale}/`)}>{verseLink(h.key).label}</a>
+                <a href={h.url.replace(/^\/[a-z]{2}\//, `/${locale}/`)}>{verseLink(h.key).label}</a>
                 <span className="muted">
-                  {new Date(h.at).toLocaleDateString(locale === "ar" ? "ar-EG" : "en")}
+                  {new Date(h.at).toLocaleDateString(locale === "ar" ? "ar-EG" : locale)}
                 </span>
               </li>
             ))}

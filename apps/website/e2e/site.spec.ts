@@ -117,7 +117,7 @@ test.describe("Quran reading", () => {
     await page.reload();
     await expect(page.locator('[data-bookmark="2:255"]')).toHaveAttribute("aria-pressed", "true");
     await page.goto("/ar/library");
-    await expect(page.locator(".library")).toContainText("2:255");
+    await expect(page.locator(".library")).toContainText("٢:٢٥٥");
   });
 
   test("reading settings change font size, mode and script", async ({ page }) => {
@@ -171,6 +171,10 @@ test.describe("search (API)", () => {
     await expect(first).toContainText("١١٢:١");
     await first.locator("a").click();
     await expect(page).toHaveURL(/\/ar\/quran\/112\/1$/);
+    // «Back» shows the search again, not the ayah under the search's address.
+    await page.goBack();
+    await expect(page).toHaveURL(/\/ar\/search\?q=/);
+    await expect(page.locator(".results li").first()).toContainText("١١٢:١");
   });
 
   test("shows a clear error when the API is unreachable", async ({ page }) => {

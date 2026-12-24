@@ -19,7 +19,7 @@ const surahNames = surahs.map((s) => surahName(s, locale));
     <h1>{t(locale, "search.title")}</h1>
     {
       policy.search ? (
-        <SearchApp client:load locale={locale} apiUrl={BROWSER_API_URL} labels={labels} surahNames={surahNames} />
+        <SearchApp client:load locale={locale} apiUrl={BROWSER_API_URL} labels={labels} surahNames={surahNames} ayahCounts={surahs.map((s) => s.versesCount)} />
       ) : (
         <p class="notice">{t(locale, "search.unavailable")}</p>
       )
