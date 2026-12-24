@@ -1,12 +1,17 @@
 /**
- * The instant engine for live recitation: the browser's own speech recognition (Web Speech API;
- * Google's service in Chrome, Apple's in Safari). Words appear as they are spoken, with no cost to
- * the site, but less accurately on recitation than the AI engine (live.ts), and with no recording.
- * It offers the same surface as LiveSession, so the live panel works with either.
+ * Listening with the browser's own speech recognition («فوري»; Web Speech API: Google's service in
+ * Chrome, Apple's in Safari). Words appear as they are spoken, with no cost to the site, but less
+ * accurately on recitation than the AI (live.ts), and with no recording.
+ *
+ * Browsers end recognition by themselves (after a silence, after a minute or so, when the network
+ * blinks), so listening is a chain of rounds: a new one starts as soon as one ends, and the words
+ * still being spoken when it ended are kept. When new rounds hear nothing it says so, and the
+ * session goes on with the AI: on iPhone and iPad that is after the first round, because Safari's
+ * later ones open the microphone and hear nothing (WebKit bug 321436, iOS 27).
  */
 import { align } from "./align";
-import { LiveAligner, type Heard, type LiveEvents, type LiveResult } from "./live";
-import { ReciteError } from "./voice";
+import type { Heard } from "./follow";
+import { ListenError, appleTouch, type FailCode, type Listener, type ListenerEvents } from "./listener";
 
 interface SR {
   lang: string;
@@ -16,14 +21,17 @@ interface SR {
   start(): void;
   stop(): void;
   abort(): void;
-  onresult:
-    | ((e: {
-        resultIndex: number;
-        results: ArrayLike<{ isFinal: boolean; length: number; [k: number]: { transcript: string } }>;
-      }) => void)
-    | null;
+  onstart: (() => void) | null;
+  onaudiostart: (() => void) | null;
+  onspeechstart: (() => void) | null;
+  onresult: ((e: { resultIndex: number; results: ArrayLike<Result> }) => void) | null;
   onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
+}
+interface Result {
+  isFinal: boolean;
+  length: number;
+  [k: number]: { transcript: string };
 }
 type SRClass = new () => SR;
 const srClass = (): SRClass | undefined =>
@@ -37,113 +45,207 @@ export const speechSupported = () => !!srClass();
 
 const words = (t: string) => t.split(/\s+/).filter(Boolean);
 
-export class BrowserSession {
-  readonly aligner: LiveAligner;
-  readonly peeks = new Set<number>();
-  readonly clips = new Map<number, Blob>();
-  paused = false;
-  running = false;
-  private rec: SR | null = null;
-  private done = 0;
-  /** The final text of this round of recognition (Chrome on Android repeats it in each result). */
-  private said = "";
-  private started = 0;
-  private spent = 0;
+/** A round that gives no sign of life for this long is ended and another one started. */
+const QUIET_MS = 10_000;
+/** Rounds in a row that heard nothing before the session is told. */
+const EMPTY = 4;
+/** Time a round is given to hand over its last words once it is asked to stop. */
+const LAST_WORDS_MS = 1500;
 
-  constructor(
-    passage: string[],
-    private ev: LiveEvents,
-  ) {
-    this.aligner = new LiveAligner(passage);
-  }
+const FATAL: Record<string, FailCode> = {
+  "not-allowed": "denied",
+  "service-not-allowed": "unavailable",
+  "language-not-supported": "unavailable",
+};
 
-  get seconds() {
-    return (this.spent + (this.running && !this.paused ? Date.now() - this.started : 0)) / 1000;
-  }
+/** One run of the browser's recognition, from start to end. */
+class Round {
+  done = 0;
+  /** The final text of this round (Chrome on Android repeats it in each result). */
+  said = "";
+  /** Words not final yet. */
+  interim: string[] = [];
+  heard = false;
+  error = "";
+  started = Date.now();
+  last = Date.now();
+  constructor(readonly rec: SR) {}
 
-  async start() {
-    const Rec = srClass();
-    if (!Rec) throw new ReciteError("unavailable");
-    const rec = new Rec();
-    rec.lang = "ar-SA";
-    rec.continuous = true;
-    rec.interimResults = true;
-    // Several guesses per phrase: the one that fits the passage where the reader is wins.
-    rec.maxAlternatives = 4;
-    rec.onresult = (e) => {
-      if (!this.running || this.paused) return;
-      const at = this.seconds;
-      const fresh: Heard[] = [];
-      let interim: string[] = [];
-      for (let i = e.resultIndex; i < e.results.length; i++) {
-        const r = e.results[i]!;
-        if (r.isFinal && i >= this.done) {
-          const ws = this.newWords(this.best(r));
-          for (const w of ws) fresh.push({ w, t0: at, t1: at });
-          this.done = i + 1;
-        } else if (!r.isFinal) interim = interim.concat(this.newWords(r[0]?.transcript ?? "", false));
-      }
-      if (fresh.length) this.aligner.add(fresh);
-      // Words still being spoken are shown at once, without settling anything.
-      if (interim.length) {
-        const a = this.aligner;
-        const hs = a.heard
-          .slice(a.baseH)
-          .map((h) => h.w)
-          .concat(interim);
-        const r = align(hs, a.words.slice(a.baseW), { open: true });
-        r.states.forEach((s, j) => {
-          a.states[a.baseW + j] = s;
-          const h = r.heardOf[j]!;
-          a.heardOf[a.baseW + j] = h >= 0 && a.baseH + h < a.heard.length ? a.baseH + h : -1;
-        });
-      }
-      this.ev.update();
-      if (this.aligner.next() < 0) this.ev.complete?.();
-    };
-    rec.onerror = (e) => {
-      if (e.error === "no-speech" || e.error === "aborted") return;
-      this.ev.error?.(e.error === "not-allowed" || e.error === "service-not-allowed" ? "mic" : "network");
-    };
-    // Browsers end recognition after a silence; it starts again while the session runs.
-    rec.onend = () => {
-      this.done = 0;
-      this.said = "";
-      if (this.running && !this.paused) {
-        try {
-          rec.start();
-        } catch {
-          // already started
-        }
-      }
-    };
-    this.rec = rec;
-    this.started = Date.now();
-    this.running = true;
-    rec.start();
-  }
-
-  /** The words not heard before in this round (Chrome on Android repeats earlier text). */
-  private newWords(text: string, final = true): string[] {
+  /** The words not heard before in this round. */
+  fresh(text: string, final = true): string[] {
     const t = text.trim();
     let rest = t;
     if (this.said && t.startsWith(this.said)) rest = t.slice(this.said.length);
     if (final) this.said = t.startsWith(this.said) ? t : `${this.said} ${t}`.trim();
     return words(rest);
   }
+}
+
+export class BrowserListener implements Listener {
+  readonly engine = "browser" as const;
+  private on = false;
+  private round: Round | null = null;
+  /** The round that was asked to stop and may still give its last words. */
+  private closing: Round | null = null;
+  private empty = 0;
+  private failures: Record<string, number> = {};
+  private timer: ReturnType<typeof setTimeout> | undefined;
+  private watch: ReturnType<typeof setInterval> | undefined;
+  private opened: { ok(): void; no(e: ListenError): void } | null = null;
+  private ended: (() => void)[] = [];
+  private gone = false;
+
+  constructor(
+    private ev: ListenerEvents,
+    /** The passage's words ahead of the reader, and what was heard but is not settled yet. */
+    private ahead: () => { heard: string[]; words: string[] },
+    private oneRound = appleTouch(),
+  ) {}
+
+  open(): Promise<void> {
+    if (!srClass()) return Promise.reject(new ListenError("unavailable"));
+    this.on = true;
+    this.empty = 0;
+    this.failures = {};
+    clearInterval(this.watch);
+    this.watch = setInterval(() => this.check(), 1000);
+    return new Promise((ok, no) => {
+      this.opened = { ok, no };
+      this.next(0);
+    });
+  }
+
+  close() {
+    this.on = false;
+    clearTimeout(this.timer);
+    clearInterval(this.watch);
+    this.opened?.ok();
+    this.opened = null;
+    const r = this.round;
+    this.round = null;
+    this.ev.level(0);
+    if (!r) return;
+    this.closing = r;
+    try {
+      r.rec.stop();
+    } catch {
+      this.over(r);
+    }
+    setTimeout(() => {
+      if (this.closing !== r) return;
+      try {
+        r.rec.abort();
+      } catch {
+        // Already ended.
+      }
+      this.over(r);
+    }, LAST_WORDS_MS);
+  }
+
+  async settled(ms: number) {
+    if (!this.closing) return;
+    await Promise.race([
+      new Promise<void>((r) => this.ended.push(r)),
+      new Promise<void>((r) => setTimeout(r, ms)),
+    ]);
+  }
+
+  destroy() {
+    this.gone = true;
+    this.close();
+    this.closing = null;
+  }
+
+  private fail(code: FailCode) {
+    const waiting = this.opened;
+    this.opened = null;
+    this.on = false;
+    clearTimeout(this.timer);
+    clearInterval(this.watch);
+    if (waiting) waiting.no(new ListenError(code));
+    else this.ev.failed(code);
+  }
+
+  /** Starts a round once the last one has really ended (the first, inside the tap that asked for it). */
+  private next(delay: number) {
+    clearTimeout(this.timer);
+    const go = () => {
+      if (!this.on || this.round) return;
+      if (this.closing) this.ended.push(go);
+      else this.begin();
+    };
+    if (delay) this.timer = setTimeout(go, delay);
+    else go();
+  }
+
+  private begin() {
+    const Rec = srClass()!;
+    const rec = new Rec();
+    rec.lang = "ar-SA";
+    rec.continuous = true;
+    rec.interimResults = true;
+    // Several guesses per phrase: the one that fits the passage where the reader is wins.
+    rec.maxAlternatives = 4;
+    const r = new Round(rec);
+    const alive = () => {
+      r.last = Date.now();
+      if (this.round !== r) return;
+      this.opened?.ok();
+      this.opened = null;
+    };
+    rec.onstart = alive;
+    rec.onaudiostart = alive;
+    rec.onspeechstart = alive;
+    rec.onresult = (e) => {
+      if (this.gone || (this.round !== r && this.closing !== r)) return;
+      alive();
+      this.result(r, e.resultIndex, e.results);
+    };
+    rec.onerror = (e) => (r.error = e.error);
+    rec.onend = () => this.over(r);
+    this.round = r;
+    try {
+      rec.start();
+    } catch {
+      r.error = "start";
+      this.over(r);
+    }
+  }
+
+  private result(r: Round, from: number, results: ArrayLike<Result>) {
+    const t = this.ev.now();
+    const sure: Heard[] = [];
+    r.interim = [];
+    for (let i = from; i < results.length; i++) {
+      const x = results[i]!;
+      if (x.isFinal && i >= r.done) {
+        for (const w of r.fresh(this.best(r, x))) sure.push({ w, t0: t, t1: t });
+        r.done = i + 1;
+      } else if (!x.isFinal) r.interim.push(...r.fresh(x[0]?.transcript ?? "", false));
+    }
+    if (sure.length || r.interim.length) {
+      r.heard = true;
+      this.empty = 0;
+      this.failures = {};
+      this.ev.trouble(null);
+      this.ev.level(0.35);
+      setTimeout(() => this.ev.level(0), 350);
+    }
+    if (sure.length) this.ev.heard(sure);
+    if (r.interim.length) this.ev.interim(r.interim);
+  }
 
   /** Of the recognizer's guesses for a phrase, the one matching most words of the passage ahead. */
-  private best(r: { length: number; [k: number]: { transcript: string } }): string {
-    const a = this.aligner;
-    const before = a.heard.slice(a.baseH).map((h) => h.w);
-    const ahead = a.words.slice(a.baseW);
-    let pick = r[0]?.transcript ?? "";
+  private best(r: Round, x: Result): string {
+    const { heard, words: ahead } = this.ahead();
+    let pick = x[0]?.transcript ?? "";
     let top = -1;
-    for (let k = 0; k < r.length; k++) {
-      const t = r[k]?.transcript ?? "";
-      const tail = this.said && t.trim().startsWith(this.said) ? t.trim().slice(this.said.length) : t;
-      const res = align(before.concat(words(tail)), ahead, { open: true });
-      const ok = res.states.filter((x) => x === "ok").length;
+    for (let k = 0; k < x.length; k++) {
+      const t = x[k]?.transcript ?? "";
+      const tail = r.said && t.trim().startsWith(r.said) ? t.trim().slice(r.said.length) : t;
+      const ok = align(heard.concat(words(tail)), ahead, { open: true }).states.filter(
+        (s) => s === "ok",
+      ).length;
       if (ok > top) {
         top = ok;
         pick = t;
@@ -152,45 +254,61 @@ export class BrowserSession {
     return pick;
   }
 
-  pause() {
-    if (!this.running || this.paused) return;
-    this.spent += Date.now() - this.started;
-    this.paused = true;
-    this.rec?.stop();
-  }
-
-  resume() {
-    if (!this.running || !this.paused) return;
-    this.paused = false;
-    this.started = Date.now();
-    try {
-      this.rec?.start();
-    } catch {
-      // already started
+  /** A round has ended: its last words are kept, and another one starts while listening is wanted. */
+  private over(r: Round) {
+    const closing = this.closing === r;
+    if (!closing && this.round !== r) return;
+    if (closing) this.closing = null;
+    else this.round = null;
+    r.rec.onresult = r.rec.onerror = r.rec.onend = null;
+    r.rec.onstart = r.rec.onaudiostart = r.rec.onspeechstart = null;
+    if (this.gone) return;
+    // Words shown but never confirmed (Safari ends without confirming them): they were said.
+    if (r.interim.length) {
+      const t = this.ev.now();
+      this.ev.heard(r.interim.map((w) => ({ w, t0: t, t1: t })));
+      r.interim = [];
     }
-  }
-
-  peek(): number {
-    const j = this.aligner.next();
-    if (j >= 0) this.peeks.add(j);
-    return j;
-  }
-
-  async finish(): Promise<LiveResult> {
-    const seconds = this.seconds;
-    this.running = false;
-    this.rec?.stop();
-    this.aligner.settleAll();
-    this.ev.update();
-    return { audio: null, seconds };
-  }
-
-  cancel() {
-    this.running = false;
-    try {
-      this.rec?.abort();
-    } catch {
-      // already stopped
+    const waiting = this.ended.splice(0);
+    if (closing) {
+      waiting.forEach((f) => f());
+      return;
     }
+    if (!this.on) return;
+    if (FATAL[r.error]) return this.fail(FATAL[r.error]!);
+    if (r.error === "network" && typeof navigator !== "undefined" && navigator.onLine === false) {
+      this.ev.trouble("offline");
+      this.next(1500);
+      return;
+    }
+    if (r.error && r.error !== "no-speech" && r.error !== "aborted") {
+      const n = (this.failures[r.error] = (this.failures[r.error] ?? 0) + 1);
+      if (n >= 3) return this.fail(r.error === "network" ? "network" : "start");
+      this.ev.trouble("reconnecting");
+      this.next(400 * n);
+      return;
+    }
+    if (this.oneRound) return this.fail("deaf");
+    if (!r.heard) {
+      this.empty++;
+      if (this.empty >= EMPTY) return this.fail("deaf");
+    }
+    // A round that ended almost as it began is not hurried into another.
+    this.next(r.heard || Date.now() - r.started > 2000 ? 0 : 400 * 2 ** this.empty);
+  }
+
+  private check() {
+    const r = this.round;
+    if (!r || !this.on) return;
+    this.ev.passed(this.opened ? 0 : 1);
+    if (this.opened || Date.now() - r.last < QUIET_MS) return;
+    try {
+      r.rec.abort();
+    } catch {
+      // Already ended.
+    }
+    // The browser may never say that it ended.
+    setTimeout(() => this.over(r), 500);
+    r.last = Date.now();
   }
 }

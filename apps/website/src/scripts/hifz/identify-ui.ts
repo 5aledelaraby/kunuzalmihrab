@@ -4,7 +4,7 @@
  */
 import { toWords } from "./align";
 import { identify } from "./identify";
-import { button, quietSite, type Ctx } from "./ui";
+import { button, type Ctx } from "./ui";
 import { Recorder, ReciteError, prepare, transcribe, voiceSupported } from "./voice";
 import { tx } from "./tx";
 
@@ -30,64 +30,72 @@ export function initIdentify(c: Ctx) {
     }
     return "1:1";
   };
-  const reset = () => {
+  /** idle → opening → recording → searching → idle; the button follows it. */
+  type State = "idle" | "opening" | "recording" | "searching";
+  let state: State = "idle";
+  /** Changes with every press: an answer to an earlier one is dropped. */
+  let turn = 0;
+  const show = (s: State) => {
+    state = s;
     clearInterval(timer);
-    btn.setAttribute("aria-pressed", "false");
-    lab.textContent = T.identify ?? "";
+    btn.setAttribute("aria-pressed", String(s === "recording" || s === "opening"));
+    btn.setAttribute("aria-busy", String(s === "opening" || s === "searching"));
+    lab.textContent =
+      (s === "recording" ? T.identifyStop : s === "opening" ? T.liveOpening : T.identify) ?? "";
+    if (s === "idle" || s === "searching") c.turn.free("identify");
   };
   async function stopAndFind() {
-    reset();
-    btn.disabled = true;
+    show("searching");
+    const t = ++turn;
     status.textContent = ar ? "جارٍ البحث عن الآية…" : tx("Looking for the ayah…");
     try {
       const blob = await rec.stop();
       const { text } = await transcribe(await prepare(blob));
       const found = await identify(toWords(text));
+      if (t !== turn) return;
       if (!found.length) {
         status.textContent = `${T.identifyNone}${text ? ` (${T.heard}: «${text}»)` : ""}`;
         return;
       }
       status.textContent = `${T.heard}: «${text}»`;
-      out.replaceChildren(
-        ...(await Promise.all(
-          found.map(async (f) => {
-            const key = keyAt(f.index);
-            const [s, a] = c.split(key);
-            const li = c.el("li");
-            const head = c.el(
-              "strong",
-              "",
-              ar
-                ? `سورة ${c.surahName(s)} — الآية ${c.num(a)}`
-                : tx("Surah {0} — ayah {1}", c.surahName(s), a),
-            );
-            const words = await c.wordsOf(key);
-            const snip = c.el(
-              "span",
-              "hz-ayah-snip",
-              words.slice(0, 16).join(" ") + (words.length > 16 ? " …" : ""),
-            );
-            snip.lang = "ar";
-            snip.dir = "rtl";
-            const actions = c.el("div", "hz-actions");
-            actions.append(
-              button(`📖 ${T.chooseThis}`, "btn btn-primary hz-play-mini", () => {
-                c.applyRange({ kind: "ayahs", s, from: a, to: Math.min(c.countOf(s), a + 4), p: 1 });
-                c.setOverride(null);
-                out.replaceChildren();
-                status.textContent = "";
-                c.showTab("learn");
-              }),
-            );
-            const link = c.el("a", "btn hz-play-mini", T.openAyah);
-            link.href = `/ar/quran/${s}/${a}`;
-            actions.append(link);
-            li.append(head, snip, actions);
-            return li;
-          }),
-        )),
+      const items = await Promise.all(
+        found.map(async (f) => {
+          const key = keyAt(f.index);
+          const [s, a] = c.split(key);
+          const li = c.el("li");
+          const head = c.el(
+            "strong",
+            "",
+            ar ? `سورة ${c.surahName(s)} — الآية ${c.num(a)}` : tx("Surah {0} — ayah {1}", c.surahName(s), a),
+          );
+          const words = await c.wordsOf(key);
+          const snip = c.el(
+            "span",
+            "hz-ayah-snip",
+            words.slice(0, 16).join(" ") + (words.length > 16 ? " …" : ""),
+          );
+          snip.lang = "ar";
+          snip.dir = "rtl";
+          const actions = c.el("div", "hz-actions");
+          actions.append(
+            button(`📖 ${T.chooseThis}`, "btn btn-primary hz-play-mini", () => {
+              c.applyRange({ kind: "ayahs", s, from: a, to: Math.min(c.countOf(s), a + 4), p: 1 });
+              c.setOverride(null);
+              out.replaceChildren();
+              status.textContent = "";
+              c.showTab("learn");
+            }),
+          );
+          const link = c.el("a", "btn hz-play-mini", T.openAyah);
+          link.href = `/ar/quran/${s}/${a}`;
+          actions.append(link);
+          li.append(head, snip, actions);
+          return li;
+        }),
       );
+      if (t === turn) out.replaceChildren(...items);
     } catch (e) {
+      if (t !== turn) return;
       const code = e instanceof ReciteError ? e.code : (e as { name?: string })?.name;
       status.textContent =
         code === "silent"
@@ -102,42 +110,44 @@ export function initIdentify(c: Ctx) {
               ? "تعذّر البحث الآن، جرّب بعد قليل."
               : tx("Could not search now; try again shortly.");
     } finally {
-      btn.disabled = false;
+      if (t === turn) show("idle");
     }
   }
+  const cancel = () => {
+    if (state === "idle") return;
+    turn++;
+    rec.cancel();
+    show("idle");
+    status.textContent = "";
+  };
+  rec.onLost = () => {
+    if (state === "recording") void stopAndFind();
+  };
   btn.onclick = async () => {
-    if (rec.active) {
-      await stopAndFind();
-      return;
-    }
-    c.stopAudio();
-    quietSite();
+    if (state === "recording") return stopAndFind();
+    // Pressed again while the microphone opens or the search runs: it is called off.
+    if (state !== "idle") return cancel();
     out.replaceChildren();
+    status.textContent = "";
+    const t = ++turn;
+    c.turn.take("identify", cancel);
+    show("opening");
     try {
-      await rec.start();
+      if (!(await rec.start()) || t !== turn) return;
     } catch (e) {
+      if (t !== turn) return;
+      show("idle");
       const name = (e as { name?: string })?.name;
       status.textContent =
-        name === "NotAllowedError" || name === "SecurityError"
-          ? ar
-            ? "اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح."
-            : tx("Allow this site to use the microphone in your browser settings.")
-          : ar
-            ? "تعذّر بدء التسجيل."
-            : tx("Recording could not start.");
+        (name === "NotAllowedError" || name === "SecurityError" ? T.eDenied : T.eStart) ?? "";
       return;
     }
-    btn.setAttribute("aria-pressed", "true");
-    lab.textContent = T.identifyStop ?? "";
+    show("recording");
     status.textContent = T.identifyHelp ?? "";
     timer = window.setInterval(() => {
-      if (rec.active && (Date.now() - rec.started) / 1000 >= MAX) void stopAndFind();
+      if (state === "recording" && (Date.now() - rec.started) / 1000 >= MAX) void stopAndFind();
     }, 500);
   };
-  const cancel = () => {
-    reset();
-    rec.cancel();
-  };
-  document.addEventListener("astro:before-swap", cancel, { once: true });
+  c.bye.addEventListener("abort", cancel);
   return { cancel };
 }

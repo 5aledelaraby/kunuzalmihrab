@@ -96,8 +96,6 @@ const T = {
   mine: L("تسجيلي", "My recording"),
   sheikh: L("الشيخ", "The reciter"),
   retry: L("أعد المحاولة", "Try again"),
-  revealWord: L("اكشف كلمة", "Reveal a word"),
-  revealAyah: L("اكشف الآية", "Reveal the ayah"),
   listen: L("استمع للشيخ", "Listen to the reciter"),
   right: L("حفظتها", "I got it"),
   wrong: L("أخطأت", "I made a mistake"),
@@ -212,7 +210,6 @@ const T = {
   revealAll: L("اكشف الكل", "Reveal all"),
   revealAgain: L("أخفِ من جديد", "Hide again"),
   revealFinish: L("إنهاء وحفظ", "Finish and save"),
-  liveStart: L("ابدأ التسميع", "Start reciting"),
   livePause: L("إيقاف مؤقت", "Pause"),
   liveResume: L("متابعة", "Resume"),
   livePeek: L("لمحة", "Peek"),
@@ -221,6 +218,30 @@ const T = {
   liveChecking: L("جارٍ التحقق…", "Checking…"),
   livePaused: L("متوقف مؤقتًا", "Paused"),
   liveFinishing: L("جارٍ إنهاء الجلسة…", "Finishing the session…"),
+  liveSkip: L("اعرض النتيجة الآن", "Show the result now"),
+  liveOpening: L("لحظة، نفتح الميكروفون…", "Opening the microphone…"),
+  liveAsk: L("إن سألك المتصفح عن الميكروفون فاختر «سماح».", "If your browser asks about the microphone, choose «Allow»."),
+  liveKept: L("هذا تسميعك من حيث توقفت؛ اضغط «متابعة» لتكمل.", "This is your recitation where you left it; press «Resume» to go on."),
+  liveNothing: L("لم نسمع شيئًا من المقطع؛ اضغط الميكروفون واقرأ.", "We did not hear any of the passage; press the microphone and recite."),
+  liveRestart: L("من البداية", "From the beginning"),
+  backToIt: L("ارجع إلى التسميع", "Back to the recitation"),
+  savedBefore: L("حفظنا تسميعك السابق في سجل الجلسات.", "Your earlier recitation is saved in the session history."),
+  // The microphone or the connection, while listening goes on.
+  tInterrupted: L("الميكروفون مشغول بمكالمة أو تطبيق آخر؛ سنكمل حين يعود.", "A call or another app is using the microphone; we will go on when it is back."),
+  tOffline: L("انقطع الإنترنت؛ أكمل القراءة وسنراجعها حين يعود.", "You are offline; keep reciting and we will check it when the connection is back."),
+  tBack: L("نستعيد الصوت…", "Getting the sound back…"),
+  toAi: L("نتابعك الآن بالذكاء الاصطناعي؛ أكمل من حيث وقفت.", "The AI is following you now; go on from where you stopped."),
+  toBrowser: L("نتابعك الآن بالتعرّف الفوري؛ أكمل من حيث وقفت.", "Instant recognition is following you now; go on from where you stopped."),
+  // Why listening stopped, and what to do.
+  eDenied: L("اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح ثم أعد المحاولة.", "Allow this site to use the microphone in your browser settings, then try again."),
+  eInApp: L("الميكروفون لا يُفتح داخل هذا التطبيق؛ افتح الصفحة في سفاري أو كروم.", "The microphone does not open inside this app; open the page in Safari or Chrome."),
+  eNoMic: L("لم نجد ميكروفونًا في هذا الجهاز.", "No microphone was found on this device."),
+  eDeaf: L("الميكروفون مفتوح لكن صوتك لا يصلنا. اضغط «متابعة»، وإن تكرّر ذلك فأعد تحميل الصفحة؛ تسميعك محفوظ.", "The microphone is open but your voice does not reach us. Press «Resume», and if it happens again reload the page; your recitation is kept."),
+  eUnavailable: L("التعرّف على الصوت غير متاح الآن. تسميعك محفوظ، ويمكنك الإكمال بـ«اكشف بالضغط».", "Speech recognition is unavailable now. Your recitation is kept, and you can go on with «Tap to reveal»."),
+  eQuota: L("انتهى حد اليوم المجاني للذكاء الاصطناعي، ويعود غدًا. تسميعك محفوظ، ويمكنك الإكمال بـ«اكشف بالضغط».", "Today's free AI allowance is used up, and comes back tomorrow. Your recitation is kept, and you can go on with «Tap to reveal»."),
+  eBusy: L("الخدمة مشغولة الآن. تسميعك محفوظ؛ انتظر دقيقة ثم اضغط «متابعة».", "The service is busy now. Your recitation is kept; wait a minute, then press «Resume»."),
+  eNetwork: L("تحقّق من اتصال الإنترنت ثم اضغط «متابعة».", "Check your internet connection, then press «Resume»."),
+  eStart: L("تعذّر فتح الميكروفون؛ أعد المحاولة.", "The microphone did not open; try again."),
   cOk: L("صحيح", "Right"),
   cBad: L("أخطاء", "Mistakes"),
   cPeek: L("لمحات", "Peeks"),
@@ -468,7 +489,7 @@ const learnChips = [
         <label class="hz-check" data-live-opts><input type="checkbox" data-strict /> {T.strict}</label>
         <label class="hz-check" data-hint-opt><input type="checkbox" data-hint-first checked /> {T.hintFirst}</label>
         <label class="hz-check" data-tajweed-opt hidden><input type="checkbox" data-show-tajweed /> {T.showTajweed}</label>
-        <p class="hz-warn" data-voice-unsupported hidden>{L("متصفحك لا يتيح التسجيل هنا؛ افتح الصفحة في سفاري أو كروم، أو اختر «أكشف بنفسي».", "Your browser cannot record here; open the page in Safari or Chrome, or choose «I reveal it myself».")}</p>
+        <p class="hz-warn" data-voice-unsupported hidden>{L("متصفحك لا يتيح التسجيل هنا؛ افتح الصفحة في سفاري أو كروم، أو اختر «اكشف بالضغط».", "Your browser cannot record here; open the page in Safari or Chrome, or choose «Tap to reveal».")}</p>
         <div class="hz-live-buttons hz-start-row">
           <button type="button" class="btn btn-primary" data-start-test>{T.startTest}</button>
           <button type="button" class="btn" data-random-test>{T.randomTest}</button>
@@ -508,12 +529,13 @@ const learnChips = [
         <div class="card ayah-text hz-live-text" data-live-text lang="ar" dir="rtl"></div>
         <div class="hz-live-bar" data-live-controls>
           <div class="hz-live-buttons">
-            <button type="button" class="hz-mic" data-live-mic aria-pressed="false"><span class="hz-mic-dot" aria-hidden="true"></span><span data-live-label>{T.liveStart}</span></button>
-            <button type="button" class="btn" data-live-pause hidden>⏸ <span data-live-pause-label>{T.livePause}</span></button>
+            <button type="button" class="hz-mic" data-live-mic aria-pressed="false"><span class="hz-mic-dot" aria-hidden="true"></span><span data-live-label>{T.micStart}</span></button>
+            <button type="button" class="btn" data-live-pause hidden><span data-live-pause-icon aria-hidden="true">⏸</span> <span data-live-pause-label>{T.livePause}</span></button>
             <button type="button" class="btn" data-live-peek hidden>👁 {T.livePeek}</button>
-            <button type="button" class="btn btn-primary" data-live-finish hidden>✓ {T.liveFinish}</button>
+            <button type="button" class="btn btn-primary" data-live-finish hidden>✓ <span data-live-finish-label>{T.liveFinish}</span></button>
           </div>
           <p class="hz-status" data-live-status role="status"></p>
+          <button type="button" class="hz-restart" data-live-restart hidden>↻ {T.liveRestart}</button>
         </div>
       </div>
 
@@ -565,9 +587,7 @@ const learnChips = [
           </div>
           <p class="hz-score" data-score role="status"></p>
 
-          <div class="hz-actions" data-self-actions>
-            <button type="button" class="btn" data-reveal-word>{T.revealWord}</button>
-            <button type="button" class="btn" data-reveal-ayah>{T.revealAyah}</button>
+          <div class="hz-actions">
             <button type="button" class="btn" data-listen>🔊 {T.listen}</button>
           </div>
 
@@ -1155,6 +1175,16 @@ const learnChips = [
   .hz-mic:disabled {
     opacity: 0.6;
     cursor: wait;
+  }
+  .hz-restart {
+    padding: 0.5rem 0.9rem;
+    border: 0;
+    background: none;
+    color: var(--color-link);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    cursor: pointer;
   }
   @keyframes hz-pulse {
     50% {
@@ -2252,6 +2282,11 @@ const learnChips = [
   .hifz .hz-mic[aria-pressed="true"] {
     background: linear-gradient(135deg, #c62845, var(--hz-bad));
     box-shadow: 0 0 0 calc(4px + var(--lvl, 0) * 18px) color-mix(in srgb, var(--hz-bad) 22%, transparent);
+  }
+  /* Opening, or its sound has stopped for a moment: amber, so red always means «we hear you». */
+  .hifz .hz-mic[aria-pressed="true"][aria-busy="true"] {
+    background: linear-gradient(135deg, #8a5200, #a86400);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--hz-miss) 25%, transparent);
   }
   /* The result: a big score with a coloured band. */
   .hifz .hz-result {

@@ -3,6 +3,8 @@
  * The recording is decoded in the browser and resampled to 16 kHz mono WAV (what the recognizer
  * uses), split at a quiet moment into parts of at most 140 seconds, and sent part by part.
  */
+import { openMic } from "../../lib/mic-audio";
+
 export const voiceSupported = () =>
   typeof navigator !== "undefined" &&
   !!navigator.mediaDevices?.getUserMedia &&
@@ -25,12 +27,17 @@ export function recordingType(): string | undefined {
   return types.find((t) => MediaRecorder.isTypeSupported(t));
 }
 
+/** Records the reader once, from a press to the next. */
 export class Recorder {
   private rec: MediaRecorder | null = null;
   private stream: MediaStream | null = null;
   private chunks: Blob[] = [];
   private meter: { ctx: AudioContext; analyser: AnalyserNode; buf: Float32Array<ArrayBuffer> } | null = null;
+  /** Changes with every start, stop and cancel: a microphone that opens after that is closed again. */
+  private turn = 0;
   started = 0;
+  /** The phone took the microphone away while recording. */
+  onLost: (() => void) | null = null;
   get active() {
     return this.rec?.state === "recording";
   }
@@ -43,11 +50,17 @@ export class Recorder {
     for (const v of m.buf) peak = Math.max(peak, Math.abs(v));
     return peak;
   }
-  async start() {
-    this.stream = await navigator.mediaDevices.getUserMedia({
-      // Recitation is melodic: noise suppression and echo cancellation (made for calls) can blur it.
-      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true, channelCount: 1 },
-    });
+  /** Resolves false when it was cancelled before the microphone opened. */
+  async start(): Promise<boolean> {
+    this.cancel();
+    const turn = ++this.turn;
+    const stream = await openMic(45_000);
+    if (turn !== this.turn) {
+      stream.getTracks().forEach((t) => t.stop());
+      return false;
+    }
+    this.stream = stream;
+    for (const t of stream.getTracks()) t.onended = () => this.onLost?.();
     try {
       const AC =
         window.AudioContext ||
@@ -55,46 +68,61 @@ export class Recorder {
       const ctx = new AC();
       const analyser = ctx.createAnalyser();
       analyser.fftSize = 1024;
-      ctx.createMediaStreamSource(this.stream).connect(analyser);
+      ctx.createMediaStreamSource(stream).connect(analyser);
       this.meter = { ctx, analyser, buf: new Float32Array(analyser.fftSize) };
       void ctx.resume().catch(() => undefined);
     } catch {
       this.meter = null;
     }
-    const type = recordingType();
-    this.rec = new MediaRecorder(this.stream, type ? { mimeType: type } : undefined);
-    this.chunks = [];
-    this.rec.ondataavailable = (e) => {
-      if (e.data.size) this.chunks.push(e.data);
-    };
-    this.rec.start(250);
+    const chunks: Blob[] = [];
+    this.chunks = chunks;
+    try {
+      const type = recordingType();
+      this.rec = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+      this.rec.ondataavailable = (e) => {
+        if (e.data.size) chunks.push(e.data);
+      };
+      this.rec.start(250);
+    } catch (e) {
+      this.release();
+      throw e;
+    }
     this.started = Date.now();
+    return true;
   }
   stop(): Promise<Blob> {
+    this.turn++;
+    const r = this.rec;
+    const chunks = this.chunks;
+    this.rec = null;
     return new Promise((resolve) => {
-      const r = this.rec;
       if (!r || r.state === "inactive") {
         this.release();
-        resolve(new Blob(this.chunks));
+        resolve(new Blob(chunks, { type: r?.mimeType || "audio/webm" }));
         return;
       }
       r.onstop = () => {
         this.release();
-        resolve(new Blob(this.chunks, { type: r.mimeType || "audio/webm" }));
+        resolve(new Blob(chunks, { type: r.mimeType || "audio/webm" }));
       };
       r.stop();
     });
   }
   cancel() {
+    this.turn++;
     try {
       if (this.rec && this.rec.state !== "inactive") this.rec.stop();
     } catch {
       // already stopped
     }
+    this.rec = null;
     this.release();
   }
   private release() {
-    this.stream?.getTracks().forEach((t) => t.stop());
+    this.stream?.getTracks().forEach((t) => {
+      t.onended = null;
+      t.stop();
+    });
     this.stream = null;
     void this.meter?.ctx.close().catch(() => undefined);
     this.meter = null;
@@ -182,7 +210,7 @@ export async function prepare(blob: Blob): Promise<Prepared> {
 }
 
 export class ReciteError extends Error {
-  constructor(public code: "busy" | "slow" | "unavailable" | "network" | "silent" | "long") {
+  constructor(public code: "busy" | "slow" | "unavailable" | "quota" | "network" | "silent" | "long") {
     super(code);
   }
 }
@@ -190,21 +218,33 @@ export class ReciteError extends Error {
 /** A recognized word and its time in the recording, in seconds. */
 export type TimedWord = [word: string, start: number, end: number];
 
+/** An answer that takes longer than this is not coming (a dropped connection can wait forever). */
+const ANSWER_MS = 25_000;
+
 /** Sends one 16 kHz WAV part to /recite: its text, words with times, and how long the speech lasted. */
 export async function recognize(part: Blob): Promise<{ text: string; speech: number; words: TimedWord[] }> {
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), ANSWER_MS);
   let res: Response;
+  let body: { text?: string; speech?: number; words?: unknown; error?: string };
   try {
-    res = await fetch("/recite", { method: "POST", headers: { "content-type": "audio/wav" }, body: part });
+    res = await fetch("/recite", {
+      method: "POST",
+      headers: { "content-type": "audio/wav" },
+      body: part,
+      signal: stop.signal,
+    });
+    body = (await res.json().catch(() => ({}))) as typeof body;
+    if (stop.signal.aborted) throw new Error("timeout");
   } catch {
     throw new ReciteError("network");
+  } finally {
+    clearTimeout(timer);
   }
   if (res.status === 429) throw new ReciteError("slow");
-  if (res.status === 503 || res.status === 404) {
-    const body = (await res.json().catch(() => ({}))) as { error?: string };
-    throw new ReciteError(body.error === "busy" ? "busy" : "unavailable");
-  }
+  if (res.status === 503 || res.status === 404)
+    throw new ReciteError(body.error === "busy" || body.error === "quota" ? body.error : "unavailable");
   if (!res.ok) throw new ReciteError("busy");
-  const body = (await res.json().catch(() => ({}))) as { text?: string; speech?: number; words?: unknown };
   const words = Array.isArray(body.words)
     ? (body.words as unknown[])
         .filter((w): w is TimedWord => Array.isArray(w) && typeof w[0] === "string")
@@ -219,7 +259,12 @@ export async function transcribe(p: Prepared): Promise<{ text: string; speech: n
   const texts: string[] = [];
   let speech = 0;
   for (const part of p.parts) {
-    const r = await recognize(part);
+    // A blink of the network or a busy moment: once more before saying that it failed.
+    const r = await recognize(part).catch(async (e: unknown) => {
+      if (!(e instanceof ReciteError) || !["busy", "network"].includes(e.code)) throw e;
+      await new Promise((ok) => setTimeout(ok, 1500));
+      return recognize(part);
+    });
     if (r.text) texts.push(r.text);
     speech += r.speech;
   }
