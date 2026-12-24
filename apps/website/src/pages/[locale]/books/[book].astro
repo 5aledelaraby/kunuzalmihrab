@@ -79,10 +79,11 @@ const by = (n: string) =>
         ? `لأبي ${n.slice(4)}`
         : `ل${n}`;
 /** As people type it: «كتاب بستان العارفين للإمام النووي», without the «(للنووي)» the library's list needs. */
-const called = `${/^(ال)?كتاب /.test(title) ? "" : "كتاب "}${title.replace(/ \(ل[^)]*\)$/, "")}`;
+const bare = name.replace("الإمام ", "");
+const called = `${/^(ال)?كتاب /.test(title) ? "" : "كتاب "}${title.replace(/ \(ل[^)]*\)$/, "").replace(` (${bare})`, "")}`;
 /** «كتاب مقدمة ابن خلدون»: a title that holds its author's name doesn't say it twice. */
 const pageTitle = ar
-  ? called.includes(name.replace("الإمام ", ""))
+  ? called.includes(bare)
     ? called
     : `${called} ${by(name)}`
   : `${title} by ${name} (${book.ar})`;
