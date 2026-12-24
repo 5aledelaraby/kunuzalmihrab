@@ -33,6 +33,7 @@ export const es: Translated = {
   "nav.listen": "Escuchar",
   "nav.hifzShort": "Memorizar",
   "nav.prayer": "Horarios de oración",
+  "nav.hijri": "Fecha hijri",
   "nav.reciters": "Recitadores",
   "nav.search": "Buscar",
   "nav.hadith": "Hadiz",

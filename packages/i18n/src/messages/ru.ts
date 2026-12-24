@@ -33,6 +33,7 @@ export const ru: Translated = {
   "nav.listen": "Слушать",
   "nav.hifzShort": "Заучивание",
   "nav.prayer": "Время намаза",
+  "nav.hijri": "Дата по хиджре",
   "nav.reciters": "Чтецы",
   "nav.search": "Поиск",
   "nav.hadith": "Хадисы",

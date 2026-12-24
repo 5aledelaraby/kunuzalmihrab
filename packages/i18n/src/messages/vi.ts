@@ -33,6 +33,7 @@ export const vi: Translated = {
   "nav.listen": "Nghe",
   "nav.hifzShort": "Học thuộc",
   "nav.prayer": "Giờ cầu nguyện",
+  "nav.hijri": "Ngày Hijri",
   "nav.reciters": "Người đọc",
   "nav.search": "Tìm kiếm",
   "nav.hadith": "Hadith",

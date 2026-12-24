@@ -180,6 +180,7 @@ test.describe("accessibility and mobile", () => {
     "/en/search",
     "/ar/qibla",
     "/ar/prayer",
+    "/ar/hijri",
     "/ar/media",
     "/ur/adhkar",
     "/ar/topics",

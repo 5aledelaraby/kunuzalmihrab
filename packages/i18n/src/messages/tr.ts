@@ -33,6 +33,7 @@ export const tr: Translated = {
   "nav.listen": "Dinle",
   "nav.hifzShort": "Ezber",
   "nav.prayer": "Namaz vakitleri",
+  "nav.hijri": "Hicri tarih",
   "nav.reciters": "Kâriler",
   "nav.search": "Ara",
   "nav.hadith": "Hadis",

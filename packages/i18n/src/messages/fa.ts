@@ -33,6 +33,7 @@ export const fa: Translated = {
   "nav.listen": "بشنوید",
   "nav.hifzShort": "حفظ",
   "nav.prayer": "اوقات نماز",
+  "nav.hijri": "تاریخ قمری",
   "nav.reciters": "قاریان",
   "nav.search": "جستجو",
   "nav.hadith": "حدیث",

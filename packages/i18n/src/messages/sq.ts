@@ -33,6 +33,7 @@ export const sq: Translated = {
   "nav.listen": "Dëgjo",
   "nav.hifzShort": "Përmendsh",
   "nav.prayer": "Kohët e namazit",
+  "nav.hijri": "Data hixhri",
   "nav.reciters": "Lexuesit",
   "nav.search": "Kërko",
   "nav.hadith": "Hadithe",
