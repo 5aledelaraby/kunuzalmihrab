@@ -2364,6 +2364,11 @@ a.surah-card:hover .surah-num {
   content-visibility: auto;
   contain-intrinsic-size: auto 340px;
 }
+/* …but not the ayah whose «⋯» menu is open: the menu is taller than a short ayah, and would be cut at
+   its edge and covered by the next one. */
+.verses article.ayah:has(details.ab-more[open]) {
+  content-visibility: visible;
+}
 section.mushaf[data-mushaf] {
   content-visibility: auto;
   contain-intrinsic-size: auto 1000px;
