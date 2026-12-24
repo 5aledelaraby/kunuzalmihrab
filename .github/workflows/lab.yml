@@ -1,0 +1,79 @@
+name: Lab measurements (temporary)
+on:
+  push:
+    branches: ["lab/measure"]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.p.outputs.m }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          echo "m=$(jq -c '
+            [ .refs[] as $r | .jobs[] as $j |
+              if $j == "lh" then ({ref:$r,job:"lh",part:"1",args:"/ar /ar/quran/36"},{ref:$r,job:"lh",part:"2",args:"/ar/quran/2 /ar/reciters"},{ref:$r,job:"lh",part:"3",args:"/ar/search /ar/qibla /en"})
+              elif $j == "shots" then (range(0;4) | {ref:$r,job:"shots",part:tostring,args:""})
+              else {ref:$r,job:$j,part:"1",args:""} end ] | {include:.}' lab/run.json)" >> "$GITHUB_OUTPUT"
+  go:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          path: site
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: site/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+        working-directory: site
+      - run: bash scripts/fetch-private-data.sh
+        working-directory: site
+        env:
+          DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
+      - name: Build the way production does
+        working-directory: site
+        run: |
+          pnpm db:seed:generate
+          pnpm --filter @mihrab/website build > /tmp/build.log 2>&1 || { tail -50 /tmp/build.log; exit 1; }
+        env:
+          MIHRAB_ENV: production
+          MIHRAB_PUBLISH_PENDING: "true"
+          SITE_URL: https://kunuzalmihrab.com
+          PUBLIC_API_URL: https://kunuzalmihrab.com
+      - name: Tools
+        run: |
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout lab/key.pem -out lab/cert.pem -days 2 -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost" 2>/dev/null
+          npm init -y > /dev/null && npm i --no-audit --no-fund lighthouse@13 chrome-launcher@1 playwright@1.63.0 @axe-core/playwright@4 > /dev/null
+          npx playwright install --with-deps chromium > /dev/null
+          echo "CHROME_PATH=$(node -e 'console.log(require("playwright").chromium.executablePath())')" >> "$GITHUB_ENV"
+      - name: Measure
+        run: |
+          node lab/serve.mjs site/apps/website/dist 4443 & sleep 2
+          O=out/$(echo "${{ matrix.ref }}" | tr / _)/${{ matrix.job }}-${{ matrix.part }}
+          mkdir -p "$O"
+          case "${{ matrix.job }}" in
+            lh) node lab/lh.mjs "$O" https://localhost:4443 5 ${{ matrix.args }} ;;
+            inp) node lab/inp.mjs "$O" https://localhost:4443 ;;
+            shots) jq '[to_entries[] | select(.key % 4 == ${{ matrix.part }}) | .value]' lab/pages.json > /tmp/p.json; node lab/shots.mjs "$O" https://localhost:4443 /tmp/p.json ;;
+          esac
+      - name: Hand the results back on their own branch
+        if: always()
+        run: |
+          git config user.name lab; git config user.email lab@users.noreply.github.com
+          B=lab-results/${{ github.run_number }}-${{ strategy.job-index }}
+          git checkout -q --orphan r && git rm -rq --cached . && git add -f out && git commit -qm "lab results" && git push -qf origin r:refs/heads/$B
