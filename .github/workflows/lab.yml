@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: ["polish/finish", "fix/player-a11y"]
+        ref: ["polish/finish"]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,7 +51,10 @@ jobs:
           import base from "./playwright.config";
           export default defineConfig({ ...base, retries: 1, projects: [{ name: "iphone", use: { ...devices["iPhone 15 Pro"] } }] });
           X
-          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts
+          git fetch -q --depth 1 origin lab/measure && git show FETCH_HEAD:lab/wk/wk-debug.spec.ts > apps/website/e2e/wk-debug.spec.ts
+          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts wk-debug
+      - if: always()
+        run: cat apps/website/test-results/*/error-context.md 2>/dev/null | head -400
   go:
     if: "!contains(github.event.head_commit.message, 'webkit')"
     needs: plan
