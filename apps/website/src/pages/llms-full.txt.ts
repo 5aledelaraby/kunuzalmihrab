@@ -8,6 +8,7 @@ import { SITE_URL, policy } from "../lib/site";
 import { STORIES } from "../lib/stories";
 import { storyTitle } from "../lib/story-copy";
 import { TOPICS, TOPIC_CATEGORIES, TOPIC_CATEGORY } from "../lib/topics";
+import { topicName } from "../lib/topic-copy";
 import { MORE_TOPICS } from "../lib/topics-more";
 
 /**
@@ -18,8 +19,7 @@ export const GET: APIRoute = () => {
   const site = SITE_URL.replace(/\/$/, "");
   const place = (p: string) => (p === "makkah" ? "Makki / مكية" : "Madani / مدنية");
   const topics = [
-    ...TOPICS.map((x) => ({ slug: x.slug, ar: x.ar, en: x.en })),
-    ...MORE_TOPICS.map((x) => ({ slug: x.slug, ar: x.ar, en: "" })),
+    ...[...TOPICS, ...MORE_TOPICS].map((x) => ({ slug: x.slug, ar: x.ar, en: topicName(x.slug, "en") })),
   ];
   const lines = [
     `# ${t("ar", "brand.name")} — ${t("en", "brand.name")} (full map)`,
@@ -65,7 +65,10 @@ export const GET: APIRoute = () => {
               ? [
                   `### ${c.ar} — ${c.en}`,
                   "",
-                  ...list.map((x) => `- [${x.ar}${x.en ? ` — ${x.en}` : ""}](${site}/ar/topics/${x.slug})`),
+                  ...list.map(
+                    (x) =>
+                      `- [${x.ar}](${site}/ar/topics/${x.slug}) · [${x.en}](${site}/en/topics/${x.slug})`,
+                  ),
                   "",
                 ]
               : [];

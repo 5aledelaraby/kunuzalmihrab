@@ -70,10 +70,25 @@ const path = `/books/${book.slug}`;
 const root = SITE_URL.replace(/\/$/, "");
 const url = `${root}/${locale}${path}`;
 /** «لِـ» joined to a name: للإمام، لابن، لأبي. */
-const by = (n: string) => (n.startsWith("ال") ? `لل${n.slice(2)}` : n.startsWith("أبو ") ? `لأبي ${n.slice(4)}` : `ل${n}`);
-const pageTitle = ar ? `${title} | ${name}` : `${title} by ${name} (${book.ar})`;
+const by = (n: string) =>
+  n.startsWith("الل")
+    ? n.slice(1)
+    : n.startsWith("ال")
+      ? `لل${n.slice(2)}`
+      : n.startsWith("أبو ")
+        ? `لأبي ${n.slice(4)}`
+        : `ل${n}`;
+/** As people type it: «كتاب بستان العارفين للإمام النووي», without the «(للنووي)» the library's list needs. */
+const bare = name.replace("الإمام ", "");
+const called = `${/^(ال)?كتاب /.test(title) ? "" : "كتاب "}${title.replace(/ \(ل[^)]*\)$/, "").replace(` (${bare})`, "")}`;
+/** «كتاب مقدمة ابن خلدون»: a title that holds its author's name doesn't say it twice. */
+const pageTitle = ar
+  ? called.includes(bare)
+    ? called
+    : `${called} ${by(name)}`
+  : `${title} by ${name} (${book.ar})`;
 const description = ar
-  ? `اقرأ كتاب ${title} ${by(name)} (ت ${year(author.ah)} هـ) كاملًا أونلاين مع بحث وفهرس وعلامات. ${about}`
+  ? `اقرأ ${called} ${by(name)} (ت ${year(author.ah)} هـ) كاملًا أونلاين مع بحث وفهرس وعلامات. ${about}`
   : `Read ${title} by ${name} (d. ${author.ah} AH) in full in Arabic, with search, contents and bookmarks. ${about}`;
 const jsonLd = [
   {
@@ -92,7 +107,7 @@ const jsonLd = [
   },
 ];
 const keywords = ar
-  ? [title, `كتاب ${title}`, `${title} ${name}`, `قراءة ${title}`, `كتب ${name}`, subject.ar]
+  ? [title, pageTitle, `${title} ${name}`, `قراءة ${title}`, `كتب ${name}`, subject.ar]
   : [title, book.ar, name, `${title} Arabic`, subject.en];
 
 ---

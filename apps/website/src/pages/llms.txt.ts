@@ -25,7 +25,7 @@ export const GET: APIRoute = () => {
     ...(policy.quranText
       ? [
           `- [صفحة لكل آية — One page per ayah](${site}/ar/quran/2/255): e.g. /ar/quran/{surah}/{ayah}, with tafsir, listening and topics`,
-          `- [مواضيع القرآن — Quran topics](${site}/ar/topics): ${TOPICS.length + MORE_TOPICS.length} topics in Arabic (${TOPICS.length} in every language), each the ayahs that mention it or a well-known passage, with tafsir and short answers (how many times, in which surahs)`,
+          `- [مواضيع القرآن — Quran topics](${site}/ar/topics): ${TOPICS.length + MORE_TOPICS.length} topics in Arabic and English (${TOPICS.length} of them in every language), each the ayahs that mention it or a well-known passage, with tafsir and short answers (how many times, in which surahs)`,
           `- [قصص القرآن — Stories from the Quran](${site}/ar/stories): ${STORIES.filter((s) => s.published).length} stories, each with its ayahs and tafsir`,
           `- [فهرس السور — Surah index](${site}/ar/quran/fahras): ayah counts, Makki/Madani, order of revelation`,
           `- [آيات السجدة — Sajdah ayahs](${site}/ar/quran/sajdah)`,

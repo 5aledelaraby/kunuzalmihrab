@@ -154,15 +154,15 @@ export const ARTICLE_LOCALES = [
 export const ARTICLE_PATH = /^\/(hifz\/|guides(\/|$))/;
 /** The languages a path (such as "/quran/page/5") exists in. */
 export const localesFor = (path: string): readonly Locale[] =>
-  AR_ONLY.test(path) || AR_TOPICS.has(path)
+  AR_ONLY.test(path)
     ? ["ar"]
-    : FULL_ONLY.test(path)
+    : FULL_ONLY.test(path) || FULL_TOPICS.has(path)
       ? FULL_LOCALES
       : ARTICLE_PATH.test(path)
         ? ARTICLE_LOCALES
         : LOCALES;
-/** Topics made in Arabic only (lib/topics-more.ts). */
-const AR_TOPICS = new Set(MORE_TOPICS.map((t) => `/topics/${t.slug}`));
+/** Topics made in Arabic and English only (lib/topics-more.ts). */
+const FULL_TOPICS = new Set(MORE_TOPICS.map((t) => `/topics/${t.slug}`));
 /**
  * Paths made in Arabic only: one page per ayah (pages/[locale]/quran/[surah]/[ayah].astro), the prayer
  * times of Egypt's cities (pages/[locale]/prayer/) and the adhkar by occasion (pages/[locale]/adhkar/).
@@ -186,6 +186,7 @@ const FOLDERS: Record<string, string> = {
   "/quran/page": "/quran",
   "/quran/hizb": "/quran/juz",
   "/reciters/riwayah": "/reciters",
+  "/books/subject": "/books",
   "/tajweed/matn": "/tajweed",
 };
 /** One level up from a path such as "/quran/page/5" (the back button's address). */

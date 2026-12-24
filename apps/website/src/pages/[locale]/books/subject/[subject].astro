@@ -30,7 +30,7 @@ const count = booksCount(locale, books.length, n);
 const path = `/books/subject/${subject.id}`;
 const root = SITE_URL.replace(/\/$/, "");
 const names = books.slice(0, 4).map((b) => (ar ? b.ar : b.en));
-const title = ar ? `كتب ${name}: ${count} للقراءة أونلاين` : `${name}: ${n} Arabic books to read online`;
+const title = ar ? `${/^كتب /.test(name) ? "" : "كتب "}${name}: ${count} للقراءة أونلاين` : `${name}: ${n} Arabic books to read online`;
 const description = ar
   ? `${subject.aboutAr} اقرأ كاملًا: ${names.join("، ")} وغيرها.`
   : `${subject.aboutEn} Read in full: ${names.join(", ")} and more.`;
