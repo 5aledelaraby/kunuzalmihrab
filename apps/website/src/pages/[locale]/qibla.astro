@@ -143,7 +143,7 @@ const cards = [
       </svg>
     </div>
 
-    <p class="qb-deg"><strong data-deg>–</strong> <span>{T.fromNorth}</span></p>
+    <p class="qb-deg"><strong data-deg dir="ltr">–</strong> <span>{T.fromNorth}</span></p>
     <p class="qb-turn" data-turn hidden></p>
     <p class="qb-dist"><span>{T.distance}</span> <strong data-distance>–</strong></p>
     <p class="qb-state muted small" data-state-text></p>
@@ -217,8 +217,16 @@ const cards = [
       }
       const off = shortest(target, bearing);
       turnEl.hidden = false;
-      turnEl.textContent =
-        Math.abs(off) <= 3 ? T.aligned! : `${T.turn} ${num(Math.round(Math.abs(off)))}° ${off > 0 ? T.right : T.left}`;
+      if (Math.abs(off) <= 3) {
+        turnEl.textContent = T.aligned!;
+        return;
+      }
+      // The number and its degree sign stay left-to-right inside the right-to-left sentence, so
+      // «54°» does not read as «°54».
+      const deg = document.createElement("bdi");
+      deg.dir = "ltr";
+      deg.textContent = `${num(Math.round(Math.abs(off)))}°`;
+      turnEl.replaceChildren(`${T.turn} `, deg, ` ${off > 0 ? T.right : T.left}`);
     }
 
     function paint() {
