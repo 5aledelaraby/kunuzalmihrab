@@ -108,6 +108,8 @@ import { sectionStyle } from "../lib/section-style";
     <meta name="description" content={desc} />
     {keywords.length > 0 && <meta name="keywords" content={keywords.join(locale === "ar" ? "، " : ", ")} />}
     <meta name="robots" content={robots} />
+    {/* The image of a page may be shown large in results, and the snippet as long as fits the question. */}
+    {!robots.startsWith("noindex") && <meta name="robots" content="max-image-preview:large, max-snippet:-1" />}
     <link rel="canonical" href={canonical} />
     {alts.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     <meta property="og:site_name" content={t(locale, "brand.name")} />

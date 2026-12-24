@@ -20,6 +20,7 @@ import {
   wikiUrl,
   type Lesson,
 } from "../../../lib/tajweed-lessons";
+import { lessonSeo } from "../../../lib/tajweed-seo";
 
 export function getStaticPaths() {
   return (["ar", "en"] as const).flatMap((locale) => LESSONS.map((lesson) => ({ params: { locale, lesson: lesson.slug }, props: { locale, lesson } })));
@@ -32,7 +33,8 @@ const prev = LESSONS[i - 1];
 const next = LESSONS[i + 1];
 const section = L("تعليم القرآن بالتجويد", "Learn the Quran with tajweed");
 const title = ar ? lesson.ar : lesson.en;
-const description = ar ? `${lesson.ar}: ${lesson.sumAr} بأمثلة من المصحف ومن متن التحفة والجزرية.` : `${lesson.en}: ${lesson.sumEn} With examples from the Quran and lines from the classic poems.`;
+const seo = lessonSeo(lesson.slug, ar);
+const description = seo.description;
 const items = Object.fromEntries(lesson.rules.map((r) => [r, (EXAMPLES[r] ?? []).slice(0, 12)]));
 const used = new Set(Object.values(items).flatMap((x) => surahsIn(x)));
 const surahNames = Object.fromEntries(surahs.filter((s) => used.has(s.number)).map((s) => [s.number, s.nameArabic]));
@@ -55,7 +57,7 @@ const jsonLd = [
 
 <Base
   locale={locale}
-  title={`${title} — ${section}`}
+  title={seo.title}
   description={description}
   path={`/tajweed/${lesson.slug}`}
   jsonLd={jsonLd}
