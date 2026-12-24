@@ -9,6 +9,7 @@ import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import TajweedLegend from "../../../components/TajweedLegend.astro";
 import Base from "../../../layouts/Base.astro";
 import { ayahs, surah as surahOf } from "../../../lib/data";
+import { entriesFor } from "../../../lib/encyclopedia";
 import { SITE_URL, assertLocale, policy } from "../../../lib/site";
 import { STORIES, STORY_CATEGORIES } from "../../../lib/stories";
 import { otherStories, storyCopy, storyTitle, topicOfStory } from "../../../lib/story-copy";
@@ -48,6 +49,7 @@ const cat = STORY_CATEGORIES.find((c) => c.id === story.cat);
 const { title, heading, description, answers } = storyCopy(story, ar ? "ar" : "en");
 const topic = ar ? topicOfStory(story) : undefined;
 const others = otherStories(story);
+const inBooks = entriesFor(`/stories/${story.id}`);
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = policy.quranText
   ? [
@@ -132,6 +134,20 @@ const jsonLd = policy.quranText
         )
       }
     </section>
+    {
+      inBooks.length > 0 && (
+        <nav class="story-more" aria-labelledby="story-books">
+          <h2 id="story-books">{ar ? "في الموسوعة وكتب العلماء" : "In the encyclopedia and the books"}</h2>
+          <ul>
+            {inBooks.map((e) => (
+              <li>
+                <a href={`/${locale}/encyclopedia/${e.slug}`}>{ar ? e.ar : e.en}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
     <nav class="story-more" aria-labelledby="story-others">
       <h2 id="story-others">{ar ? "قصص أخرى من القرآن" : "More stories from the Quran"}</h2>
       <ul>
