@@ -65,7 +65,7 @@ const jsonLd = policy.reciters ? [{
                 <a class="card reciter" href={`/${locale}/reciters/${r.id}`}>
                   <span class="rc-avatar" aria-hidden="true" lang="ar">{[...r.nameAr.trim()][0]}</span>
                   <span class="rc-text">
-                    <strong lang="ar">{locale === "ar" ? r.nameAr : (r.nameEn ?? r.nameAr)}</strong>
+                    <strong lang={locale === "ar" || !r.nameEn ? "ar" : undefined}>{locale === "ar" ? r.nameAr : (r.nameEn ?? r.nameAr)}</strong>
                     {locale === "en" && <span class="muted" lang="ar">{r.nameAr}</span>}
                     <span class="riw">
                       {[...new Set(r.recitations.map((m) => m.riwayahId))].map((id) => <span class="badge">{rname(id)}</span>)}
@@ -182,5 +182,10 @@ const jsonLd = policy.reciters ? [{
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-1);
+  }
+  /* A long riwayah name takes two lines on a narrow phone instead of widening the page. */
+  .riw .badge {
+    white-space: normal;
+    text-align: start;
   }
 </style>

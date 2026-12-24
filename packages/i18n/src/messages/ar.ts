@@ -552,6 +552,17 @@ export const ar = {
   "hadith.explanation": "الشرح",
   "hadith.lessons": "من فوائد الحديث",
   "hadith.reference": "المراجع",
+  "footer.links": "روابط الموقع",
+  "adhkar.title": "الأذكار والسبحة",
+  "adhkar.intro": "عدّاد للأذكار اليومية وسبحة إلكترونية.",
+  "adhkar.today": "أذكار اليوم",
+  "adhkar.source": "المصدر",
+  "adhkar.tasbih": "السبحة الإلكترونية",
+  "adhkar.tap": "اضغط للتسبيح",
+  "adhkar.target": "الهدف",
+  "adhkar.open": "مفتوح",
+  "adhkar.day": "اليوم",
+  "adhkar.reset": "تصفير",
 } as const;
 
 export type MessageKey = keyof typeof ar;

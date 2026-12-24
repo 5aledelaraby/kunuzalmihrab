@@ -167,6 +167,13 @@ test.describe("accessibility and mobile", () => {
     "/en/encyclopedia",
     "/ar/sources",
     "/ar/hifz",
+    "/en/reciters",
+    "/en/search",
+    "/ar/qibla",
+    "/ar/prayer",
+    "/ar/media",
+    "/ur/adhkar",
+    "/ar/topics",
   ]) {
     test(`no serious axe violations on ${path}`, async ({ page }) => {
       await page.goto(path);

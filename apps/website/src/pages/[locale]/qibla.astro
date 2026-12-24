@@ -87,10 +87,10 @@ const ticks = Array.from({ length: 36 }, (_, i) => i * 10);
 // The cardinal letters sit at a fixed place on the dial; each one is counter-rotated in the script
 // so it stays upright while its position travels with the ring.
 const cards = [
-  { key: "n", x: 110, y: 52, north: true },
-  { key: "s", x: 110, y: 172, north: false },
-  { key: "w", x: 46, y: 115, north: false },
-  { key: "e", x: 174, y: 115, north: false },
+  { key: "n", x: 110, y: 62, north: true },
+  { key: "s", x: 110, y: 166, north: false },
+  { key: "w", x: 56, y: 115, north: false },
+  { key: "e", x: 164, y: 115, north: false },
 ];
 ---
 
@@ -136,7 +136,8 @@ const cards = [
               {T[c.key as "n"]}
             </text>
           ))}
-          <g data-kaaba>
+          {/* Shown once the place, and so its direction, is known. */}
+          <g data-kaaba style="display:none">
             <g class="qb-kaaba" transform="translate(110 34)">
               <circle class="qb-halo" r="17" />
               <rect x="-10" y="-10" width="20" height="20" rx="3" />
@@ -154,9 +155,10 @@ const cards = [
     </div>
 
     <p class="qb-deg"><strong data-deg dir="ltr">–</strong> <span>{T.fromNorth}</span></p>
-    <p class="qb-turn" data-turn hidden></p>
+    <p class="qb-turn" data-turn aria-hidden="true" hidden></p>
+    <p class="visually-hidden" aria-live="polite" data-turn-say></p>
     <p class="qb-dist"><span>{T.distance}</span> <strong data-distance>–</strong></p>
-    <p class="qb-state muted small" data-state-text></p>
+    <p class="qb-state muted small" role="status" data-state-text></p>
 
     <div class="qb-actions">
       <a class="btn" href={`/${locale}/prayer`}>{T.prayers}</a>
@@ -166,7 +168,7 @@ const cards = [
 
 <script>
   import { Coordinates, Qibla } from "adhan";
-  import { autoStartAllowed } from "../../lib/compass";
+  import { announcer, autoStartAllowed } from "../../lib/compass";
   import { KEYS, read, write } from "../../lib/storage";
 
   const KAABA = { lat: 21.4225, lon: 39.8262 };
@@ -194,6 +196,7 @@ const cards = [
     });
     const degEl = $("[data-deg]");
     const turnEl = $("[data-turn]");
+    const say = announcer($("[data-turn-say]"));
     const distEl = $("[data-distance]");
     const stateEl = $("[data-state-text]");
     const startBtn = $<HTMLButtonElement>("[data-start]");
@@ -238,6 +241,7 @@ const cards = [
       turnEl.hidden = false;
       if (Math.abs(off) <= 3) {
         turnEl.textContent = T.aligned!;
+        say(turnEl.textContent);
         return;
       }
       // The number and its degree sign stay left-to-right inside the right-to-left sentence, so
@@ -246,6 +250,7 @@ const cards = [
       deg.dir = "ltr";
       deg.textContent = `${num(Math.round(Math.abs(off)))}°`;
       turnEl.replaceChildren(`${T.turn} `, deg, ` ${off > 0 ? T.right : T.left}`);
+      say(turnEl.textContent ?? "");
     }
 
     function paint() {
@@ -356,6 +361,7 @@ const cards = [
     function setPlace(p: Saved) {
       const coords = new Coordinates(p.lat, p.lon);
       bearing = Qibla(coords);
+      kaaba.style.display = "";
       $("[data-place]").textContent = `${p.label}${p.precise ? "" : ` (${T.approx})`}`;
       degEl.textContent = `${num(Math.round(bearing))}°`;
       distEl.textContent = `${num(Math.round(distanceKm(p.lat, p.lon)))} ${T.km}`;
@@ -467,6 +473,8 @@ const cards = [
   }
   .qb-kaaba rect {
     fill: #1d1d1f;
+    stroke: color-mix(in srgb, var(--color-text) 45%, transparent);
+    stroke-width: 0.6;
   }
   .qb-kaaba .qb-band {
     fill: #c9a24f;
@@ -521,7 +529,7 @@ const cards = [
   .qb-turn {
     margin: 0;
     font-weight: 700;
-    color: #1f7a5a;
+    color: color-mix(in srgb, #1f7a5a 78%, var(--color-text));
   }
   .qb-dist {
     display: flex;
