@@ -46,7 +46,7 @@ test("contents lead to a chapter, and Back closes the sheet or returns to the pl
   await expect(text(page)).toBeVisible();
   await page.locator("[data-top] [data-show=contents]").last().click();
   await page.locator("[data-toc-filter]").fill("كتاب السلام");
-  await page.locator("[data-toc] a").first().click();
+  await page.locator("[data-toc] a", { hasText: /^كتاب السلام$/ }).click();
   await expect(sheet).toBeHidden();
   await expect(page.locator("[data-chapter]")).toContainText("السلام");
   await page.goBack();
