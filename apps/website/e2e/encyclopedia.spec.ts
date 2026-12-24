@@ -37,3 +37,11 @@ test("a surah opens in a book of tafsir", async ({ page }) => {
   await expect(page).toHaveURL(/tafsir-ibn-kathir#\d+/);
   await expect(page.locator("[data-chapter]")).toContainText("الكهف");
 });
+
+test("the site's search hands its words to the encyclopedia", async ({ page }) => {
+  await page.goto("/ar/search");
+  await page.locator("#sq").fill("بدر");
+  await page.locator('[data-search-also][href*="encyclopedia"]').click();
+  await expect(page.locator("[data-en-find]")).toHaveValue("بدر");
+  await expect(page.locator("[data-en-topic]:visible").first()).toContainText("بدر");
+});

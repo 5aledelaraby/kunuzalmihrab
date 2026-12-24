@@ -39,6 +39,8 @@ function start() {
     e.preventDefault();
     link?.click();
   });
+  // The site's search page sends its words here.
+  input.value ||= new URLSearchParams(location.search).get("q") ?? "";
   if (input.value) show();
 }
 
