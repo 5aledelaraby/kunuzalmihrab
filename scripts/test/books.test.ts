@@ -77,7 +77,7 @@ describe("the encyclopedia's topics", () => {
   interface Found {
     topics: Record<
       string,
-      { chapters: [string, string, number, number][]; quotes: [string, number, number, string][] }
+      { chapters: [string, string, number, number][]; quote: [string, number, number, string] | null }
     >;
     surahs: Record<string, [string, number, number][]>;
   }
@@ -98,7 +98,7 @@ describe("the encyclopedia's topics", () => {
     const places = [
       ...Object.values(found.topics).flatMap((t) => [
         ...t.chapters.map((c) => [c[0], c[2]] as const),
-        ...t.quotes.map((q) => [q[0], q[1]] as const),
+        ...(t.quote ? [[t.quote[0], t.quote[1]] as const] : []),
       ]),
       ...Object.values(found.surahs).flatMap((s) => s.map((p) => [p[0], p[1]] as const)),
     ];

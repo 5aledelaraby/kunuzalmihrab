@@ -33,7 +33,7 @@ interface Found {
       /** [book, heading, page, block] */
       chapters: [string, string, number, number][];
       /** [book, page, block, words] */
-      quotes: [string, number, number, string][];
+      quote: [string, number, number, string] | null;
     }
   >;
   /** Surah number → [book, page, block] */
@@ -169,7 +169,7 @@ export const SECTIONS: Section[] = table("topic-sections.tsv").map(([id = "", ar
 for (const [section, slug = "", ar = "", en = "", names = "", not = "", links = ""] of table("topics.tsv")) {
   const s = SECTIONS.find((x) => x.id === section);
   if (!s) throw new Error(`topics.tsv: ${slug} is in an unknown section`);
-  const f = found.topics[slug] ?? { chapters: [], quotes: [] };
+  const f = found.topics[slug] ?? { chapters: [], quote: null };
   const yes = new RegExp(`^(?:${names})$`);
   const no = not ? new RegExp(`^(?:${not})$`) : null;
   const own = links.split(" ").filter(Boolean).map(linkTo);
@@ -177,7 +177,7 @@ for (const [section, slug = "", ar = "", en = "", names = "", not = "", links = 
     const book = bookOf.get(b);
     return book ? [{ book, title, href: address(b, part, block) }] : [];
   });
-  const [q] = f.quotes;
+  const q = f.quote;
   const quoted = q && bookOf.get(q[0]);
   s.topics.push({
     slug,

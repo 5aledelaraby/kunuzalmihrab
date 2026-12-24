@@ -46,7 +46,7 @@ LAW = ["hadith", "hadith-commentary", "heart", "fiqh"]
 QUOTED = {
     "aqeedah": ["sharh-tahawiyya", "kitab-tawhid", "itiqad-bayhaqi", "riyad-salihin", "ihya"],
     "akhirah": ["tadhkira-qurtubi", "nihaya-fitan", "bath-nushur", "sharh-tahawiyya", "riyad-salihin", "ihya"],
-    "ulum": ["itqan", "burhan-zarkashi", "tibyan", "tamhid-tajwid", "nashr"],
+    "ulum": ["burhan-zarkashi", "itqan", "tibyan", "tamhid-tajwid", "nashr"],
     "hadith": ["muqaddimat-ibn-salah", "taqrib-nawawi", "tadrib-rawi", "fath-mughith"],
     "seerah": ["sirat-ibn-hisham", "uyun-athar", "fusul-sira", "zad-maad", "shifa"],
     "prophets": ["qisas-anbiya", "bidaya-nihaya", "tarikh-tabari"],
@@ -55,7 +55,10 @@ QUOTED = {
     "usul": ["rawdat-nazir", "irshad-fuhul", "mustasfa", "ihkam-amidi", "waraqat"],
     "arabic": ["sharh-ibn-aqil", "awdah-masalik", "idah-balagha", "mufassal", "ajurrumiyya"],
 }
-LAW_QUOTED = ["bidayat-mujtahid", "mughni", "hidaya", "ikhtiyar", "muhadhdhab", "kafi-ibn-abdulbarr"]
+DEFINING = ["ikhtiyar", "rawd-murbi", "kifayat-akhyar"]
+COMPARING = ["mughni", "bidayat-mujtahid"]
+#: How a book of law says what a word means.
+DEFINES = re.compile(r"(?<![\u0621-\u064a])(لغة|في اللغة|وشرعا|في الشرع|في الشريعة|واصطلاحا|عبارة عن)(?![\u0621-\u064a])")
 #: Other names the books give some surahs, besides the usual one (surah number: names).
 SURAHS = {
     1: "فاتحه الكتاب|ام القران|الحمد|ام الكتاب", 9: "براءه", 17: "بني اسراييل|سبحان|الاسري", 32: "الم السجده|تنزيل السجده|المضاجع",
@@ -112,7 +115,7 @@ class Library:
                 self.open[key] = json.loads(gzip.decompress(h.read(s["packs"][i])))
         return self.open[key][gid - s["packStarts"][i]]
 
-    def opening(self, slug: str, part: int, block: int, want: int = 520) -> str:
+    def opening(self, slug: str, part: int, block: int, want: int = 440) -> str:
         """The first words under a heading, whole sentences where it has them."""
         b = self.manifest["books"][slug]
         out = ""
@@ -140,8 +143,39 @@ class Library:
         return text[: text.rfind(" ", 0, want)] + " …"
 
 
+#: Names for both the times of prayer and the places where ihram begins: the chapters around tell which.
+TWO = {"المواقيت", "الميقات", "مواقيت"}
+HAJJ = re.compile("الحج|المناسك|النسك|الاحرام|العمره|المحرم|الميقات|طيف|اهل مكه")
+
+
+def alternatives(pattern: str) -> list[re.Pattern]:
+    """The names of a topic one by one, the plainest first, as topics.tsv has them."""
+    out, depth, start = [], 0, 0
+    for i, c in enumerate(pattern + "|"):
+        depth += {"(": 1, ")": -1}.get(c, 0)
+        if c == "|" and depth == 0:
+            one = pattern[start:i]
+            start = i + 1
+            if one.startswith("(") and closes(one) == len(one) - 1 and not one.startswith("(?"):
+                out += alternatives(one[1:-1])
+            else:
+                out.append(re.compile(one))
+    return out
+
+
+def closes(text: str) -> int:
+    """Where the bracket that text opens with is closed."""
+    depth = 0
+    for i, c in enumerate(text):
+        depth += {"(": 1, ")": -1}.get(c, 0)
+        if depth == 0:
+            return i
+    return -1
+
+
 def find(lib: Library, topic: dict[str, str], names: dict[str, list]) -> list[tuple]:
     yes = re.compile(topic["names"])
+    each = alternatives(topic["names"])
     no = re.compile(topic["not"]) if topic["not"] else None
     where = WHERE.get(topic["section"], LAW)
     out = []
@@ -150,14 +184,18 @@ def find(lib: Library, topic: dict[str, str], names: dict[str, list]) -> list[tu
         if not (subject in where or ("fiqh" in where and subject.startswith("fiqh"))):
             continue
         best = None
-        for level, title, part, block, name in names[b["slug"]]:
+        toc = names[b["slug"]]
+        for i, (level, title, part, block, name) in enumerate(toc):
             if len(name) > 64 or not yes.fullmatch(name) or (no and no.fullmatch(name)):
                 continue
-            rank = (level, len(name))
+            if name in TWO and (topic["section"] == "pillars") != any(HAJJ.search(h[4]) for h in toc[max(i - 4, 0) : i] + toc[i + 1 : i + 4]):
+                continue
+            order = next(k for k, x in enumerate(each) if x.fullmatch(name))
+            rank = (order, level, len(name))
             if best is None or rank < best[0]:
                 best = (rank, title, part, block, name)
         if best:
-            out.append((b["slug"], best[1], best[2], best[3], best[4]))
+            out.append((b["slug"], best[1], best[2], best[3], best[4], best[0][0]))
     return out
 
 
@@ -193,6 +231,25 @@ def surahs(lib: Library) -> dict[int, list]:
     return out
 
 
+def quoted(lib: Library, topic: dict[str, str], by: dict[str, tuple]) -> list | None:
+    """Where the page's quotation starts and what it says: a book of the section on the topic's main chapter.
+
+    Schools of law differ on rulings, so of their books only a definition is quoted; a book that sets the
+    schools' views side by side serves where there is none.
+    """
+    law = topic["section"] not in QUOTED
+    own = topic.get("quote", "").split()
+    if own == ["-"]:
+        return None
+    options = []
+    for i, slug in enumerate(own or QUOTED.get(topic["section"], [*DEFINING, *COMPARING])):
+        if slug in by:
+            text = lib.opening(slug, by[slug][2], by[slug][3])
+            if len(text) > 160 and (own or not law or slug in COMPARING or DEFINES.search(text[:260])):
+                options.append(((by[slug][5] if not own else 0, i), [slug, by[slug][2], by[slug][3], text]))
+    return min(options)[1] if options else None
+
+
 def main() -> None:
     lib = Library()
     names = {
@@ -213,13 +270,8 @@ def main() -> None:
     for t in topics:
         found = find(lib, t, names)
         by = {f[0]: f for f in found}
-        quotes = []
-        for slug in [*QUOTED.get(t["section"], LAW_QUOTED), *[f[0] for f in found]]:
-            if slug in by and len(quotes) < 1:
-                text = lib.opening(slug, by[slug][2], by[slug][3])
-                if len(text) > 160:
-                    quotes.append([slug, by[slug][2], by[slug][3], text])
-        out[t["slug"]] = {"chapters": [[s, re.sub(r"\s+", " ", PAGE.sub("", title)).strip(), p, k] for s, title, p, k, _ in found], "quotes": quotes}
+        quote = quoted(lib, t, by)
+        out[t["slug"]] = {"chapters": [[s, re.sub(r"\s+", " ", PAGE.sub("", title)).strip(), p, k] for s, title, p, k, *_ in found], "quote": quote}
     by_surah = surahs(lib)
     (DATA / "topics.json").write_text(json.dumps({"topics": out, "surahs": by_surah}, ensure_ascii=False, separators=(",", ":")) + "\n", "utf8")
     print(len(out), "topics,", sum(len(x["chapters"]) for x in out.values()), "chapters;", sum(map(len, by_surah.values())), "places of surahs in", len({p[0] for v in by_surah.values() for p in v}), "books")

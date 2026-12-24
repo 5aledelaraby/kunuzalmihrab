@@ -106,7 +106,7 @@ const FIRST = 6;
       <blockquote class="en-quote" cite={`${root}/${locale}${topic.quote.href}`}>
         <p lang="ar" dir="rtl">{topic.quote.words}</p>
         <footer>
-          <cite lang="ar">{topic.quote.book.ar}، {topic.quote.book.author.ar}</cite>
+          <cite lang={locale}>{ar ? `${topic.quote.book.ar}، ${topic.quote.book.author.ar}` : `${topic.quote.book.en}, ${topic.quote.book.author.en}`}{law && <span class="muted small"> ({ar ? topic.quote.book.subject.ar : topic.quote.book.subject.en})</span>}</cite>
           <a class="btn" href={at(topic.quote.href)}>{L("أكمل في الكتاب", "Read on in the book")}</a>
         </footer>
       </blockquote>
