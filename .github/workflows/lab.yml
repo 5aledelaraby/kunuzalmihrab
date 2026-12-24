@@ -88,6 +88,7 @@ jobs:
               node lab/serve.mjs /tmp/dist-b 4444 & sleep 2
               for i in 1 2 3; do for v in "a 4443" "b 4444"; do set -- $v; mkdir -p "$O/$1$i"; node lab/inp.mjs "$O/$1$i" https://localhost:$2; done; done ;;
             inp) node lab/inp.mjs "$O" https://localhost:4443 ;;
+            nav) node lab/inp.mjs "$O" https://localhost:4443 nav ;;
             shots) jq '[to_entries[] | select(.key % 4 == ${{ matrix.part }}) | .value]' lab/pages.json > /tmp/p.json; node lab/shots.mjs "$O" https://localhost:4443 /tmp/p.json ;;
           esac
       - name: Hand the results back on their own branch
