@@ -48,6 +48,10 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Licensed data from the private repository
+        run: bash scripts/fetch-private-data.sh
+        env:
+          DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
 
       - name: Cloudflare secrets are present
         run: |

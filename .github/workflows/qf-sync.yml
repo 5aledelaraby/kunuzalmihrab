@@ -26,6 +26,10 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Licensed data from the private repository
+        run: bash scripts/fetch-private-data.sh
+        env:
+          DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
       - name: Compare with Quran Foundation
         env:
           QF_CLIENT_ID: ${{ secrets.QF_CLIENT_ID }}

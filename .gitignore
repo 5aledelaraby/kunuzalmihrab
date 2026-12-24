@@ -22,3 +22,13 @@ __pycache__/
 
 # Per-surah Open Graph images are generated at build time (scripts/og-surahs.ts)
 apps/website/public/og
+
+# Licensed data: kept in the private repository, fetched by scripts/fetch-private-data.sh
+data/quran/ayahs.json
+data/quran/surahs.json
+data/quran/tafsir-ar-muyassar.json
+data/quran/translation-en-saheeh.json
+data/reciters/reciters.json
+data/reciters/riwayat.json
+data/reciters/moshaf-types.json
+apps/website/public/data/tajweed-ref/
