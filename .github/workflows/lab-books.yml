@@ -29,7 +29,7 @@ jobs:
         env:
           MIHRAB_ENV: production
           MIHRAB_PUBLISH_PENDING: "true"
-      - run: pnpm --filter @mihrab/website exec playwright test books lab --project mobile
+      - run: pnpm --filter @mihrab/website exec playwright test books encyclopedia lab --project mobile
         continue-on-error: true
       - name: Pictures
         if: always()

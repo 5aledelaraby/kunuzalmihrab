@@ -100,3 +100,32 @@ test("wide", async ({ page }) => {
   await page.goto("/ar/books/sirat-ibn-hisham#20");
   await shot(page, "30-reader-wide");
 });
+
+test("encyclopedia", async ({ page }) => {
+  await page.goto("/ar/encyclopedia");
+  await shot(page, "40-enc", true);
+  await page.locator("[data-en-find]").fill("الصيام");
+  await shot(page, "41-enc-find");
+  await page.goto("/en/encyclopedia");
+  await shot(page, "42-enc-en");
+  for (const [i, s] of ["zakah", "tawhid", "badr", "sabr", "musa", "naskh"].entries()) {
+    const r = await page.goto(`/ar/encyclopedia/${s}`);
+    console.log("TOPIC", s, r?.status());
+    await shot(page, `43-${i}-${s}`, true);
+  }
+  await page.goto("/en/encyclopedia/zakah");
+  await shot(page, "44-topic-en", true);
+  await page.goto("/ar/encyclopedia/tafsir");
+  await page.locator("details[data-en-topic] summary").nth(1).click();
+  await shot(page, "45-tafsir");
+});
+test.describe("encyclopedia wide", () => {
+  test.use({ viewport: { width: 1280, height: 850 }, deviceScaleFactor: 1 });
+  test("wide", async ({ page }) => {
+    await page.goto("/ar/encyclopedia");
+    await shot(page, "46-enc-wide", true);
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/ar/encyclopedia/zakah");
+    await shot(page, "47-topic-dark");
+  });
+});
