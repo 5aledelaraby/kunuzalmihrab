@@ -1,0 +1,117 @@
+{
+  "names": {
+    "sabr": {
+      "name": "A paciência",
+      "about": "a paciência"
+    },
+    "tawbah": {
+      "name": "O arrependimento",
+      "about": "o arrependimento"
+    },
+    "rahmah": {
+      "name": "A misericórdia de Allah",
+      "about": "a misericórdia de Allah"
+    },
+    "dua": {
+      "name": "A súplica (dua)",
+      "about": "a súplica (dua)"
+    },
+    "salah": {
+      "name": "A oração",
+      "about": "a oração"
+    },
+    "siyam": {
+      "name": "O jejum",
+      "about": "o jejum"
+    },
+    "zakah": {
+      "name": "O zakat e a caridade",
+      "about": "o zakat e a caridade"
+    },
+    "hajj": {
+      "name": "O hajj",
+      "about": "o hajj"
+    },
+    "taqwa": {
+      "name": "A piedade (taqwa)",
+      "about": "a piedade (taqwa)"
+    },
+    "shukr": {
+      "name": "A gratidão",
+      "about": "a gratidão"
+    },
+    "ilm": {
+      "name": "O conhecimento",
+      "about": "o conhecimento"
+    },
+    "parents": {
+      "name": "A bondade com os pais",
+      "about": "a bondade com os pais"
+    },
+    "orphans": {
+      "name": "Os órfãos",
+      "about": "os órfãos"
+    },
+    "dhikr": {
+      "name": "A recordação de Allah",
+      "about": "a recordação de Allah"
+    },
+    "adl": {
+      "name": "A justiça",
+      "about": "a justiça"
+    },
+    "jannah": {
+      "name": "O Paraíso",
+      "about": "o Paraíso"
+    },
+    "tawakkul": {
+      "name": "A confiança em Allah",
+      "about": "a confiança em Allah"
+    },
+    "honesty": {
+      "name": "A veracidade",
+      "about": "a veracidade"
+    },
+    "forgiveness": {
+      "name": "O perdão",
+      "about": "o perdão"
+    },
+    "family": {
+      "name": "A família e o casamento",
+      "about": "a família e o casamento"
+    },
+    "prophets": {
+      "name": "Os profetas",
+      "about": "os profetas"
+    },
+    "mercy_prophet": {
+      "name": "O caráter do Profeta",
+      "about": "o caráter do Profeta"
+    },
+    "death": {
+      "name": "A morte e a outra vida",
+      "about": "a morte e a outra vida"
+    },
+    "creation": {
+      "name": "Os sinais na criação",
+      "about": "os sinais na criação"
+    }
+  },
+  "groups": {
+    "aqidah": "A fé",
+    "ibadat": "A adoração",
+    "akhlaq": "O caráter e o trato",
+    "usrah": "A família e a sociedade",
+    "anbiya": "Os profetas",
+    "qasas": "Histórias e acontecimentos",
+    "kawn": "O universo e a natureza"
+  },
+  "title": "Versículos do Alcorão sobre {about}",
+  "desc": "{count} versículos do Alcorão sobre {about}, das suratas {surahs} e outras, em árabe com tradução em português e recitação.",
+  "descAll": "{count} versículos do Alcorão sobre {about} ({surahs}), em árabe com tradução em português e recitação.",
+  "index": "Temas do Alcorão",
+  "related": "Temas relacionados",
+  "all": "Todos os temas",
+  "count": "{count} versículos com tradução",
+  "hTopics": "Temas da surata {name}"
+}

@@ -1,0 +1,117 @@
+{
+  "names": {
+    "sabr": {
+      "name": "La patience",
+      "about": "la patience"
+    },
+    "tawbah": {
+      "name": "Le repentir",
+      "about": "le repentir"
+    },
+    "rahmah": {
+      "name": "La miséricorde d'Allah",
+      "about": "la miséricorde d'Allah"
+    },
+    "dua": {
+      "name": "L'invocation (doua)",
+      "about": "l'invocation (doua)"
+    },
+    "salah": {
+      "name": "La prière",
+      "about": "la prière"
+    },
+    "siyam": {
+      "name": "Le jeûne",
+      "about": "le jeûne"
+    },
+    "zakah": {
+      "name": "La zakat et l'aumône",
+      "about": "la zakat et l'aumône"
+    },
+    "hajj": {
+      "name": "Le hajj",
+      "about": "le hajj"
+    },
+    "taqwa": {
+      "name": "La piété (taqwa)",
+      "about": "la piété (taqwa)"
+    },
+    "shukr": {
+      "name": "La gratitude",
+      "about": "la gratitude"
+    },
+    "ilm": {
+      "name": "Le savoir",
+      "about": "le savoir"
+    },
+    "parents": {
+      "name": "La bonté envers les parents",
+      "about": "la bonté envers les parents"
+    },
+    "orphans": {
+      "name": "Les orphelins",
+      "about": "les orphelins"
+    },
+    "dhikr": {
+      "name": "Le rappel d'Allah (dhikr)",
+      "about": "le rappel d'Allah (dhikr)"
+    },
+    "adl": {
+      "name": "La justice",
+      "about": "la justice"
+    },
+    "jannah": {
+      "name": "Le Paradis",
+      "about": "le Paradis"
+    },
+    "tawakkul": {
+      "name": "La confiance en Allah",
+      "about": "la confiance en Allah"
+    },
+    "honesty": {
+      "name": "La véracité",
+      "about": "la véracité"
+    },
+    "forgiveness": {
+      "name": "Le pardon",
+      "about": "le pardon"
+    },
+    "family": {
+      "name": "La famille et le mariage",
+      "about": "la famille et le mariage"
+    },
+    "prophets": {
+      "name": "Les prophètes",
+      "about": "les prophètes"
+    },
+    "mercy_prophet": {
+      "name": "Le caractère du Prophète",
+      "about": "le caractère du Prophète"
+    },
+    "death": {
+      "name": "La mort et l'au-delà",
+      "about": "la mort et l'au-delà"
+    },
+    "creation": {
+      "name": "Les signes dans la création",
+      "about": "les signes dans la création"
+    }
+  },
+  "groups": {
+    "aqidah": "La foi",
+    "ibadat": "L'adoration",
+    "akhlaq": "Le caractère et les relations",
+    "usrah": "La famille et la société",
+    "anbiya": "Les prophètes",
+    "qasas": "Récits et événements",
+    "kawn": "L'univers et la nature"
+  },
+  "title": "Versets du Coran sur {about}",
+  "desc": "{count} versets du Coran sur {about}, des sourates {surahs} et d'autres, en arabe avec traduction en français et récitation.",
+  "descAll": "{count} versets du Coran sur {about} ({surahs}), en arabe avec traduction en français et récitation.",
+  "index": "Les thèmes du Coran",
+  "related": "Thèmes proches",
+  "all": "Tous les thèmes",
+  "count": "{count} versets avec traduction",
+  "hTopics": "Thèmes de la sourate {name}"
+}

@@ -1,0 +1,117 @@
+{
+  "names": {
+    "sabr": {
+      "name": "Kiên nhẫn",
+      "about": "sự kiên nhẫn"
+    },
+    "tawbah": {
+      "name": "Sám hối",
+      "about": "sự sám hối"
+    },
+    "rahmah": {
+      "name": "Lòng nhân từ của Allah",
+      "about": "lòng nhân từ của Allah"
+    },
+    "dua": {
+      "name": "Cầu nguyện (dua)",
+      "about": "lời cầu nguyện (dua)"
+    },
+    "salah": {
+      "name": "Lễ nguyện Salah",
+      "about": "lễ nguyện Salah"
+    },
+    "siyam": {
+      "name": "Nhịn chay",
+      "about": "việc nhịn chay"
+    },
+    "zakah": {
+      "name": "Zakat và bố thí",
+      "about": "zakat và bố thí"
+    },
+    "hajj": {
+      "name": "Hành hương Hajj",
+      "about": "hành hương Hajj"
+    },
+    "taqwa": {
+      "name": "Kính sợ Allah (taqwa)",
+      "about": "lòng kính sợ Allah (taqwa)"
+    },
+    "shukr": {
+      "name": "Lòng biết ơn",
+      "about": "lòng biết ơn"
+    },
+    "ilm": {
+      "name": "Kiến thức",
+      "about": "kiến thức"
+    },
+    "parents": {
+      "name": "Hiếu thảo với cha mẹ",
+      "about": "sự hiếu thảo với cha mẹ"
+    },
+    "orphans": {
+      "name": "Trẻ mồ côi",
+      "about": "trẻ mồ côi"
+    },
+    "dhikr": {
+      "name": "Tưởng nhớ Allah",
+      "about": "sự tưởng nhớ Allah"
+    },
+    "adl": {
+      "name": "Công lý",
+      "about": "công lý"
+    },
+    "jannah": {
+      "name": "Thiên Đàng",
+      "about": "Thiên Đàng"
+    },
+    "tawakkul": {
+      "name": "Phó thác cho Allah",
+      "about": "sự phó thác cho Allah"
+    },
+    "honesty": {
+      "name": "Trung thực",
+      "about": "sự trung thực"
+    },
+    "forgiveness": {
+      "name": "Tha thứ",
+      "about": "sự tha thứ"
+    },
+    "family": {
+      "name": "Gia đình và hôn nhân",
+      "about": "gia đình và hôn nhân"
+    },
+    "prophets": {
+      "name": "Các vị Nabi",
+      "about": "các vị Nabi"
+    },
+    "mercy_prophet": {
+      "name": "Phẩm hạnh của Nabi",
+      "about": "phẩm hạnh của Nabi"
+    },
+    "death": {
+      "name": "Cái chết và đời sau",
+      "about": "cái chết và đời sau"
+    },
+    "creation": {
+      "name": "Dấu hiệu trong tạo hóa",
+      "about": "các dấu hiệu trong tạo hóa"
+    }
+  },
+  "groups": {
+    "aqidah": "Đức tin",
+    "ibadat": "Thờ phượng",
+    "akhlaq": "Đạo đức và ứng xử",
+    "usrah": "Gia đình và xã hội",
+    "anbiya": "Các vị Nabi",
+    "qasas": "Câu chuyện và sự kiện",
+    "kawn": "Vũ trụ và thiên nhiên"
+  },
+  "title": "Các câu Kinh Qur'an về {about}",
+  "desc": "{count} câu Kinh Qur'an về {about}, từ các chương {surahs} và những chương khác, tiếng Ả Rập kèm bản dịch tiếng Việt và tụng đọc.",
+  "descAll": "{count} câu Kinh Qur'an về {about} ({surahs}), tiếng Ả Rập kèm bản dịch tiếng Việt và tụng đọc.",
+  "index": "Các chủ đề trong Kinh Qur'an",
+  "related": "Chủ đề liên quan",
+  "all": "Tất cả chủ đề",
+  "count": "{count} câu kèm bản dịch",
+  "hTopics": "Chủ đề trong Surah {name}"
+}
