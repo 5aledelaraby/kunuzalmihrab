@@ -21,7 +21,7 @@
 5. **Duplicate detection** — by plan key; duplicates are reported, never merged.
 6. **Reference validation** — e.g. every recitation's riwayah exists.
 7. **Relationship resolution** — cross-record checks (e.g. recitation ids unique across reciters).
-8. **Licence validation** — `restricted`/`unknown` sources are refused; `pending` allowed with a warning (no production display).
+8. **Licence validation** — `restricted`/`unknown` sources are refused; `pending` allowed with a warning (shown in production while the gate is off, [licence-gate.md](../docs/licence-gate.md)).
 9. **Preview** — counts, rejection rate, first records; report written to `reports/imports/`.
 10. **Human approval** — `--approve "<name>"`; without it nothing is written.
 11. **Batch import** — batched writes with checkpoints.

@@ -42,7 +42,7 @@ const pending = [...quran.manifest.sources, ...rec.manifest.sources].filter(
   (s) => s.licenseStatus !== "verified",
 );
 console.log(
-  `Licences: ${pending.length} source(s) not yet verified → production display is blocked for them:`,
+  `Licences: ${pending.length} source(s) not yet verified. Production shows them while the licence gate is off (docs/licence-gate.md):`,
 );
 for (const s of pending) console.log(`    - ${s.id} (${s.licenseStatus})`);
 

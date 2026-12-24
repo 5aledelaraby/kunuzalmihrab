@@ -1,5 +1,6 @@
-import { TOPICS } from "./topics";
-import { MORE_TOPICS } from "./topics-more";
+import type { Locale } from "@mihrab/i18n";
+import { STORIES } from "./stories";
+import { topicName, topicsIn, type TopicEntry } from "./topic-copy";
 
 interface SurahTopic {
   slug: string;
@@ -10,28 +11,17 @@ interface SurahTopic {
   share: number;
 }
 
-/** Slugs whose Arabic and English pages moved to the stories. */
-const MOVED = new Set(["musa-alkhidr"]);
-
-function build(ar: boolean): Map<number, SurahTopic[]> {
+function build(locale: Locale): Map<number, SurahTopic[]> {
   const out = new Map<number, SurahTopic[]>();
-  const all = [
-    ...TOPICS.map((x) => ({ slug: x.slug, name: ar ? x.ar : x.en, keys: x.keys })),
-    ...(ar ? MORE_TOPICS.map((x) => ({ slug: x.slug, name: x.ar, keys: x.keys })) : []),
-  ];
-  const seen = new Set<string>();
-  for (const x of all) {
-    if (MOVED.has(x.slug) || seen.has(x.slug)) continue;
-    seen.add(x.slug);
-    const keys = [...new Set(x.keys)];
+  for (const x of topicsIn(locale)) {
     const count = new Map<number, number>();
-    for (const k of keys) {
+    for (const k of x.keys) {
       const s = Number(k.split(":")[0]);
       count.set(s, (count.get(s) ?? 0) + 1);
     }
     for (const [s, here] of count) {
       const list = out.get(s) ?? [];
-      list.push({ slug: x.slug, name: x.name, here, share: here / keys.length });
+      list.push({ slug: x.slug, name: topicName(x.slug, locale), here, share: here / x.keys.length });
       out.set(s, list);
     }
   }
@@ -40,9 +30,22 @@ function build(ar: boolean): Map<number, SurahTopic[]> {
   return out;
 }
 
-const BUILT = { ar: build(true), en: build(false) };
+const BUILT = new Map<Locale, Map<number, SurahTopic[]>>();
 
 /** The topics that this surah's ayahs speak about, the ones it holds most of first. */
-export function topicsOfSurah(surah: number, ar: boolean, limit = 14): SurahTopic[] {
-  return (BUILT[ar ? "ar" : "en"].get(surah) ?? []).slice(0, limit);
+export function topicsOfSurah(surah: number, locale: Locale, limit = 14): SurahTopic[] {
+  const all = BUILT.get(locale) ?? build(locale);
+  BUILT.set(locale, all);
+  return (all.get(surah) ?? []).slice(0, limit);
+}
+
+/** The stories that tell a good part of a topic's ayahs (Arabic and English only, like the stories). */
+export function storiesOfTopic(topic: TopicEntry): typeof STORIES {
+  const keys = new Set(topic.keys);
+  return STORIES.filter((s) => s.published)
+    .map((s) => ({ s, shared: s.keys.filter((k) => keys.has(k)).length }))
+    .filter((x) => x.shared >= 3 && x.shared >= 0.2 * Math.min(keys.size, x.s.keys.length))
+    .sort((a, b) => b.shared - a.shared)
+    .slice(0, 3)
+    .map((x) => x.s);
 }

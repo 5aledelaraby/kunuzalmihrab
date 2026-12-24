@@ -1,0 +1,117 @@
+{
+  "names": {
+    "sabr": {
+      "name": "Sabar",
+      "about": "sabar"
+    },
+    "tawbah": {
+      "name": "Taubat",
+      "about": "taubat"
+    },
+    "rahmah": {
+      "name": "Rahmat Allah",
+      "about": "rahmat Allah"
+    },
+    "dua": {
+      "name": "Doa",
+      "about": "doa"
+    },
+    "salah": {
+      "name": "Salat",
+      "about": "salat"
+    },
+    "siyam": {
+      "name": "Puasa",
+      "about": "puasa"
+    },
+    "zakah": {
+      "name": "Zakat dan sedekah",
+      "about": "zakat dan sedekah"
+    },
+    "hajj": {
+      "name": "Haji",
+      "about": "haji"
+    },
+    "taqwa": {
+      "name": "Takwa",
+      "about": "takwa"
+    },
+    "shukr": {
+      "name": "Syukur",
+      "about": "syukur"
+    },
+    "ilm": {
+      "name": "Ilmu",
+      "about": "ilmu"
+    },
+    "parents": {
+      "name": "Berbakti kepada orang tua",
+      "about": "berbakti kepada orang tua"
+    },
+    "orphans": {
+      "name": "Anak yatim",
+      "about": "anak yatim"
+    },
+    "dhikr": {
+      "name": "Zikir kepada Allah",
+      "about": "zikir kepada Allah"
+    },
+    "adl": {
+      "name": "Keadilan",
+      "about": "keadilan"
+    },
+    "jannah": {
+      "name": "Surga",
+      "about": "surga"
+    },
+    "tawakkul": {
+      "name": "Tawakal kepada Allah",
+      "about": "tawakal kepada Allah"
+    },
+    "honesty": {
+      "name": "Kejujuran",
+      "about": "kejujuran"
+    },
+    "forgiveness": {
+      "name": "Memaafkan dan ampunan",
+      "about": "memaafkan dan ampunan"
+    },
+    "family": {
+      "name": "Keluarga dan pernikahan",
+      "about": "keluarga dan pernikahan"
+    },
+    "prophets": {
+      "name": "Para nabi dan rasul",
+      "about": "para nabi dan rasul"
+    },
+    "mercy_prophet": {
+      "name": "Akhlak Nabi",
+      "about": "akhlak Nabi"
+    },
+    "death": {
+      "name": "Kematian dan akhirat",
+      "about": "kematian dan akhirat"
+    },
+    "creation": {
+      "name": "Penciptaan alam semesta",
+      "about": "penciptaan alam semesta"
+    }
+  },
+  "groups": {
+    "aqidah": "Iman dan akidah",
+    "ibadat": "Ibadah",
+    "akhlaq": "Akhlak dan muamalah",
+    "usrah": "Keluarga dan masyarakat",
+    "anbiya": "Para nabi",
+    "qasas": "Kisah dan peristiwa",
+    "kawn": "Alam semesta"
+  },
+  "title": "Ayat Al-Qur'an tentang {about}",
+  "desc": "{count} ayat Al-Qur'an tentang {about}, dari Surah {surahs} dan lainnya, dalam tulisan Arab dengan terjemahan Indonesia dan audionya.",
+  "descAll": "{count} ayat Al-Qur'an tentang {about}, dari Surah {surahs}, dalam tulisan Arab dengan terjemahan Indonesia dan audionya.",
+  "index": "Tema-tema Al-Qur'an",
+  "related": "Tema terkait",
+  "all": "Semua tema",
+  "count": "{count} ayat dengan terjemahan",
+  "hTopics": "Tema dalam Surah {name}"
+}

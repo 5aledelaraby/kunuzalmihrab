@@ -5,7 +5,7 @@ import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
 import Base from "../../../../layouts/Base.astro";
 import { reciters, riwayat } from "../../../../lib/data";
 import { SITE_URL, assertLocale, policy } from "../../../../lib/site";
-import { riwayahSeo } from "../../../../lib/reciter-seo";
+import { riwayahLabel, riwayahSeo } from "../../../../lib/reciter-seo";
 
 export function getStaticPaths() {
   // (getStaticPaths runs on its own: it cannot use values defined below it.)
@@ -17,9 +17,9 @@ const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
 const w = used.find((x) => String(x.id) === Astro.params.id)!;
 const list = reciters.filter((r) => r.recitations.some((m) => m.riwayahId === w.id));
-const name = ar ? w.nameAr : (w.nameEn ?? w.nameAr);
+const name = riwayahLabel(w.id, ar ? "ar" : "en");
 const n = (v: number) => formatNumber(locale, v);
-const seo = riwayahSeo(locale, name, n(list.length));
+const seo = riwayahSeo(ar ? "ar" : "en", w.id, n(list.length));
 const jsonLd = policy.reciters ? [{
   "@context": "https://schema.org",
   "@type": "CollectionPage",

@@ -1,106 +1,74 @@
 ---
 /**
- * One Quran topic: its ayahs with text, tafsir (Arabic) or translation (English). See lib/topics.ts
- * (hand-picked, every language) and lib/topics-more.ts (built from the Quran text, Arabic only).
+ * One Quran topic: its ayahs with text, tafsir (Arabic) or translation. See lib/topics.ts (hand-picked,
+ * every language) and lib/topics-more.ts (built from the Quran text, Arabic only); the words around
+ * the ayahs are in lib/topic-copy.ts.
  */
-import { ayahWord } from "../../../lib/count";
-import { LOCALES, formatNumber } from "@mihrab/i18n";
+import { LOCALES, t } from "@mihrab/i18n";
 import AyahList from "../../../components/AyahList.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import ReaderToolbar from "../../../components/ReaderToolbar.astro";
 import TajweedLegend from "../../../components/TajweedLegend.astro";
 import Base from "../../../layouts/Base.astro";
-import { ayahs, surah as surahOf } from "../../../lib/data";
+import { ayahByKey } from "../../../lib/data";
 import { SITE_URL, assertLocale, policy } from "../../../lib/site";
-import { TOPIC_CATEGORIES, TOPIC_CATEGORY, TOPICS, type TopicCategory } from "../../../lib/topics";
-import { MORE_TOPICS } from "../../../lib/topics-more";
+import { storiesOfTopic } from "../../../lib/surah-topics";
+import { topicCopy, topicGroup, topicName, topicsIn, topicWords } from "../../../lib/topic-copy";
 
 export function getStaticPaths() {
-  return [
-    // The Moses-and-al-Khidr topic is now a story page in Arabic and English; those two URLs get a
-    // permanent redirect instead of a second page carrying the same verses.
-    ...LOCALES.flatMap((locale) =>
-      TOPICS.filter((tp) => !(tp.slug === "musa-alkhidr" && (locale === "ar" || locale === "en"))).map(
-        (tp) => ({ params: { locale, slug: tp.slug } }),
-      ),
-    ),
-    ...MORE_TOPICS.filter((tp) => tp.slug !== "musa-alkhidr").map((tp) => ({ params: { locale: "ar", slug: tp.slug } })),
-  ];
+  return LOCALES.flatMap((locale) => topicsIn(locale).map((tp) => ({ params: { locale, slug: tp.slug } })));
 }
-interface Shown {
-  slug: string;
-  ar: string;
-  en: string;
-  cat: TopicCategory;
-  kind: "list" | "words" | "passage";
-  total: number;
-  keys: string[];
-  intro?: { ar: string; en: string };
-}
-const ALL: Shown[] = [
-  ...TOPICS.map((x) => ({ ...x, cat: TOPIC_CATEGORY[x.slug] ?? "aqidah", kind: "list" as const, total: x.keys.length })),
-  ...MORE_TOPICS.map((x) => ({ ...x, en: x.ar })),
-];
+
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
-const tp = ALL.find((x) => x.slug === Astro.params.slug)!;
-const byKey = new Map(ayahs.map((a) => [a.key, a]));
-const order = (k: string) => {
-  const [s, a] = k.split(":").map(Number) as [number, number];
-  return s * 1000 + a;
-};
-const list = [...new Set(tp.keys)].sort((a, b) => order(a) - order(b)).flatMap((k) => (byKey.get(k) ? [byKey.get(k)!] : []));
-const surahNames = [...new Set(list.map((a) => a.surah))].map((s) => (ar ? surahOf(s).nameArabic : surahOf(s).nameSimple));
-const name = ar ? tp.ar : tp.en;
-const n = (v: number) => formatNumber(locale, v);
-const cat = TOPIC_CATEGORIES.find((c) => c.id === tp.cat);
-const title = !ar
-  ? `${tp.en} in the Quran`
-  : tp.kind === "passage"
-    ? `${tp.ar} — آيات من القرآن الكريم`
-    : `${tp.ar} في القرآن الكريم`;
-const where = surahNames.slice(0, 6).join("، ");
-// How the ayahs were gathered, said plainly (nothing is written about them but their tafsir).
-const description = !ar
-  ? `${list.length} ayahs of the Quran about ${tp.en}, from Surahs ${surahNames.slice(0, 6).join(", ")}, each with its English meaning.`
-  : tp.kind === "passage"
-    ? `${tp.ar} كما وردت في القرآن الكريم: ${n(list.length)} ${ayahWord(list.length)} من سورة ${where}، مع التفسير الميسّر لكل آية والاستماع إليها.`
-    : tp.kind === "words"
-      ? tp.total > list.length
-        ? `${n(list.length)} ${ayahWord(list.length)} مختارة من ${n(tp.total)} ${ayahWord(tp.total)} ورد فيها ذكر ${tp.ar} في القرآن الكريم، من سور ${where}، مع التفسير الميسّر لكل آية.`
-        : `الآيات التي ورد فيها ذكر ${tp.ar} في القرآن الكريم (${n(list.length)} ${ayahWord(list.length)}) من سور ${where}، مع التفسير الميسّر لكل آية.`
-      : `${n(list.length)} ${ayahWord(list.length)} من القرآن الكريم عن ${tp.ar}، من سور ${where}، مع التفسير الميسّر لكل آية.`;
-// Related topics: the same group first (in this page's language), then the topics page.
-const shownHere = ALL.filter((x) => ar || x.kind === "list");
-const others = shownHere.filter((x) => x.slug !== tp.slug && x.cat === tp.cat).slice(0, 18);
+const here = topicsIn(locale);
+const tp = here.find((x) => x.slug === Astro.params.slug)!;
+const list = tp.keys.map((k) => ayahByKey.get(k)!);
+const name = topicName(tp.slug, locale);
+const group = topicGroup(tp.cat, locale);
+const words = topicWords(locale);
+const { title, description, answers } = topicCopy(tp, locale);
+// Related topics: the ones after this one in its group, round to the start, so that every topic of a
+// long group is linked and not only the first ones.
+const same = here.filter((x) => x.cat === tp.cat);
+const at = same.indexOf(tp);
+const others = [...same.slice(at + 1), ...same.slice(0, at)].slice(0, 18);
+const stories = ar || locale === "en" ? storiesOfTopic(tp) : [];
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
-const jsonLd = policy.quranText ? [
-{
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  name: title, description, inLanguage: locale,
-  url: `${siteRoot}/${locale}/topics/${tp.slug}`,
-  about: { "@type": "Thing", name },
-  mainEntity: {
-    "@type": "ItemList", numberOfItems: list.length,
-    itemListElement: list.map((a, index) => ({
-      "@type": "ListItem", position: index + 1,
-      name: `${a.surah}:${a.ayah}`,
-      url: `${siteRoot}/ar/quran/${a.surah}/${a.ayah}`,
-    })),
-  },
-},
-{
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
-      { "@type": "ListItem", position: 2, name: ar ? "مواضيع القرآن" : "Topics", item: `${siteRoot}/${locale}/topics` },
-      ...(cat ? [{ "@type": "ListItem", position: 3, name: ar ? cat.ar : cat.en, item: `${siteRoot}/${locale}/topics#${cat.id}` }] : []),
-      { "@type": "ListItem", position: cat ? 4 : 3, name, item: `${siteRoot}/${locale}/topics/${tp.slug}` },
-    ],
-  },
-] : [];
+const url = `${siteRoot}/${locale}/topics`;
+const jsonLd = policy.quranText
+  ? [
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: title,
+        description,
+        inLanguage: locale,
+        url: `${url}/${tp.slug}`,
+        about: { "@type": "Thing", name },
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: list.length,
+          itemListElement: list.map((a, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: `${a.surah}:${a.ayah}`,
+            url: `${siteRoot}/ar/quran/${a.surah}/${a.ayah}`,
+          })),
+        },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: t(locale, "nav.home"), item: `${siteRoot}/${locale}` },
+          { "@type": "ListItem", position: 2, name: t(locale, "nav.topics"), item: url },
+          { "@type": "ListItem", position: 3, name: group, item: `${url}#${tp.cat}` },
+          { "@type": "ListItem", position: 4, name, item: `${url}/${tp.slug}` },
+        ],
+      },
+    ]
+  : [];
 ---
 
 <Base locale={locale} title={title} description={description} path={`/topics/${tp.slug}`} noindex={!policy.quranText} jsonLd={jsonLd}>
@@ -108,8 +76,8 @@ const jsonLd = policy.quranText ? [
     <Breadcrumbs
       locale={locale}
       items={[
-        { name: ar ? "مواضيع القرآن" : "Topics", href: `/${locale}/topics` },
-        ...(cat ? [{ name: ar ? cat.ar : cat.en, href: `/${locale}/topics#${cat.id}` }] : []),
+        { name: t(locale, "nav.topics"), href: `/${locale}/topics` },
+        { name: group, href: `/${locale}/topics#${tp.cat}` },
         { name, href: `/${locale}/topics/${tp.slug}` },
       ]}
     />
@@ -117,32 +85,47 @@ const jsonLd = policy.quranText ? [
       <h1>{title}</h1>
       <p class="muted">{description}</p>
     </header>
-    {
-      tp.intro && (
-        <>
-          <p class="lead topic-intro">{ar ? tp.intro.ar : tp.intro.en}</p>
-          <p class="muted small">
-            {ar ? "التفسير: التفسير الميسّر" : "Tafsir: Al-Muyassar"}{" — "}
-            <a href={`/${locale}/sources`}>{ar ? "صفحة المصادر" : "Sources"}</a>
-          </p>
-        </>
-      )
-    }
     <ReaderToolbar locale={locale} />
     {policy.quranText && <TajweedLegend locale={locale} />}
     {policy.quranText && <AyahList locale={locale} ayahs={list} surahHeaders />}
-    <nav class="related" aria-label={ar ? "مواضيع قريبة" : "Related topics"}>
-      <h2 class="section-title">{ar ? `مواضيع أخرى في ${cat?.ar ?? "القرآن"}` : "Related topics"}</h2>
+    {
+      answers.length > 0 && (
+        <section class="topic-answers">
+          {answers.map((x) => (
+            <>
+              <h2>{x.q}</h2>
+              <p>{x.a}</p>
+            </>
+          ))}
+        </section>
+      )
+    }
+    {
+      stories.length > 0 && (
+        <nav class="related" aria-labelledby="topic-stories">
+          <h2 id="topic-stories" class="section-title">{ar ? "القصة كاملة" : "The full story"}</h2>
+          <ul>
+            {stories.map((st) => (
+              <li>
+                <a href={`/${locale}/stories/${st.id}`}>{ar ? (st.titleAr ?? `قصة ${st.ar}`) : (st.titleEn ?? st.en)}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+    <nav class="related" aria-labelledby="topic-others">
+      <h2 id="topic-others" class="section-title">{words.related(group)}</h2>
       <ul>
         {
           others.map((o) => (
             <li>
-              <a href={`/${locale}/topics/${o.slug}`}>{ar ? o.ar : o.en}</a>
+              <a href={`/${locale}/topics/${o.slug}`}>{topicName(o.slug, locale)}</a>
             </li>
           ))
         }
         <li>
-          <a class="all" href={`/${locale}/topics`}>{ar ? "كل المواضيع ←" : "All topics →"}</a>
+          <a class="all" href={`/${locale}/topics`}>{words.all}</a>
         </li>
       </ul>
     </nav>
@@ -150,6 +133,16 @@ const jsonLd = policy.quranText ? [
 </Base>
 
 <style>
+  .topic-answers {
+    margin-block: var(--space-6);
+  }
+  .topic-answers h2 {
+    margin: var(--space-4) 0 var(--space-1);
+    font-size: var(--text-md);
+  }
+  .topic-answers p {
+    margin: 0;
+  }
   .related ul {
     list-style: none;
     padding: 0;

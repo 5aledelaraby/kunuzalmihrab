@@ -133,7 +133,7 @@ export async function runIngestion<T>(
   stages.push({ stage: "licence_validation", ok: licenceOk, detail: `licence ${plan.source.licenseStatus}` });
   if (plan.source.licenseStatus === "pending")
     warnings.push(
-      "source licence is pending: imported records cannot be displayed in production until it is verified",
+      "source licence is pending: imported records are displayed in production only while the licence gate is off (docs/licence-gate.md)",
     );
   if (!licenceOk) {
     issue({

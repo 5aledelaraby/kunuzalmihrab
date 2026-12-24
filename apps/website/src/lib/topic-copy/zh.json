@@ -1,0 +1,117 @@
+{
+  "names": {
+    "sabr": {
+      "name": "忍耐",
+      "about": "忍耐"
+    },
+    "tawbah": {
+      "name": "忏悔",
+      "about": "忏悔"
+    },
+    "rahmah": {
+      "name": "真主的仁慈",
+      "about": "真主的仁慈"
+    },
+    "dua": {
+      "name": "祈祷（杜阿）",
+      "about": "祈祷（杜阿）"
+    },
+    "salah": {
+      "name": "礼拜",
+      "about": "礼拜"
+    },
+    "siyam": {
+      "name": "斋戒",
+      "about": "斋戒"
+    },
+    "zakah": {
+      "name": "天课与施舍",
+      "about": "天课与施舍"
+    },
+    "hajj": {
+      "name": "朝觐",
+      "about": "朝觐"
+    },
+    "taqwa": {
+      "name": "敬畏",
+      "about": "敬畏"
+    },
+    "shukr": {
+      "name": "感恩",
+      "about": "感恩"
+    },
+    "ilm": {
+      "name": "知识",
+      "about": "知识"
+    },
+    "parents": {
+      "name": "孝敬父母",
+      "about": "孝敬父母"
+    },
+    "orphans": {
+      "name": "孤儿",
+      "about": "孤儿"
+    },
+    "dhikr": {
+      "name": "记念真主",
+      "about": "记念真主"
+    },
+    "adl": {
+      "name": "公正",
+      "about": "公正"
+    },
+    "jannah": {
+      "name": "天园",
+      "about": "天园"
+    },
+    "tawakkul": {
+      "name": "信赖真主",
+      "about": "信赖真主"
+    },
+    "honesty": {
+      "name": "诚实",
+      "about": "诚实"
+    },
+    "forgiveness": {
+      "name": "宽恕",
+      "about": "宽恕"
+    },
+    "family": {
+      "name": "家庭与婚姻",
+      "about": "家庭与婚姻"
+    },
+    "prophets": {
+      "name": "众先知",
+      "about": "众先知"
+    },
+    "mercy_prophet": {
+      "name": "先知的品德",
+      "about": "先知的品德"
+    },
+    "death": {
+      "name": "死亡与后世",
+      "about": "死亡与后世"
+    },
+    "creation": {
+      "name": "创造中的迹象",
+      "about": "创造中的迹象"
+    }
+  },
+  "groups": {
+    "aqidah": "信仰",
+    "ibadat": "功修",
+    "akhlaq": "品德与交往",
+    "usrah": "家庭与社会",
+    "anbiya": "众先知",
+    "qasas": "故事与事件",
+    "kawn": "宇宙与自然"
+  },
+  "title": "《古兰经》关于{about}的经文",
+  "desc": "《古兰经》关于{about}的{count}节经文，选自{surahs}等章，附阿拉伯语原文、中文译文与诵读。",
+  "descAll": "《古兰经》关于{about}的{count}节经文，出自{surahs}章，附阿拉伯语原文、中文译文与诵读。",
+  "index": "《古兰经》主题",
+  "related": "相关主题",
+  "all": "全部主题",
+  "count": "{count}节经文（附译文）",
+  "hTopics": "{full}的主题"
+}

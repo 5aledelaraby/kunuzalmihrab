@@ -205,7 +205,7 @@ add(
 const unverified = n("SELECT COUNT(*) AS n FROM sources WHERE license_status <> 'verified'");
 add(
   "licence.sources",
-  "Sources with unverified licences (blocks production display)",
+  "Sources with unverified licences (shown in production while the licence gate is off, docs/licence-gate.md)",
   "warning",
   unverified === 0,
   `${unverified} source(s) not verified`,

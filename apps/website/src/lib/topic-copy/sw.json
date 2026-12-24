@@ -1,0 +1,117 @@
+{
+  "names": {
+    "sabr": {
+      "name": "Subira",
+      "about": "subira"
+    },
+    "tawbah": {
+      "name": "Toba",
+      "about": "toba"
+    },
+    "rahmah": {
+      "name": "Rehema ya Allah",
+      "about": "rehema ya Allah"
+    },
+    "dua": {
+      "name": "Dua",
+      "about": "dua"
+    },
+    "salah": {
+      "name": "Sala",
+      "about": "sala"
+    },
+    "siyam": {
+      "name": "Saumu",
+      "about": "saumu"
+    },
+    "zakah": {
+      "name": "Zaka na sadaka",
+      "about": "zaka na sadaka"
+    },
+    "hajj": {
+      "name": "Hija",
+      "about": "hija"
+    },
+    "taqwa": {
+      "name": "Uchamungu (taqwa)",
+      "about": "uchamungu (taqwa)"
+    },
+    "shukr": {
+      "name": "Shukrani",
+      "about": "shukrani"
+    },
+    "ilm": {
+      "name": "Elimu",
+      "about": "elimu"
+    },
+    "parents": {
+      "name": "Wema kwa wazazi",
+      "about": "wema kwa wazazi"
+    },
+    "orphans": {
+      "name": "Yatima",
+      "about": "yatima"
+    },
+    "dhikr": {
+      "name": "Kumkumbuka Allah",
+      "about": "kumkumbuka Allah"
+    },
+    "adl": {
+      "name": "Uadilifu",
+      "about": "uadilifu"
+    },
+    "jannah": {
+      "name": "Pepo",
+      "about": "Pepo"
+    },
+    "tawakkul": {
+      "name": "Kumtegemea Allah",
+      "about": "kumtegemea Allah"
+    },
+    "honesty": {
+      "name": "Ukweli",
+      "about": "ukweli"
+    },
+    "forgiveness": {
+      "name": "Msamaha",
+      "about": "msamaha"
+    },
+    "family": {
+      "name": "Familia na ndoa",
+      "about": "familia na ndoa"
+    },
+    "prophets": {
+      "name": "Manabii",
+      "about": "manabii"
+    },
+    "mercy_prophet": {
+      "name": "Tabia ya Mtume",
+      "about": "tabia ya Mtume"
+    },
+    "death": {
+      "name": "Kifo na Akhera",
+      "about": "kifo na Akhera"
+    },
+    "creation": {
+      "name": "Ishara katika uumbaji",
+      "about": "ishara katika uumbaji"
+    }
+  },
+  "groups": {
+    "aqidah": "Imani",
+    "ibadat": "Ibada",
+    "akhlaq": "Tabia na mahusiano",
+    "usrah": "Familia na jamii",
+    "anbiya": "Manabii",
+    "qasas": "Visa na matukio",
+    "kawn": "Ulimwengu na maumbile"
+  },
+  "title": "Aya za Qurani kuhusu {about}",
+  "desc": "Aya {count} za Qurani kuhusu {about}, kutoka sura za {surahs} na nyinginezo, kwa Kiarabu pamoja na tafsiri ya Kiswahili na kisomo.",
+  "descAll": "Aya {count} za Qurani kuhusu {about} ({surahs}), kwa Kiarabu pamoja na tafsiri ya Kiswahili na kisomo.",
+  "index": "Mada za Qurani",
+  "related": "Mada zinazokaribiana",
+  "all": "Mada zote",
+  "count": "Aya {count} pamoja na tafsiri",
+  "hTopics": "Mada za Surah {name}"
+}
