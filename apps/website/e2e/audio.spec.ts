@@ -30,6 +30,26 @@ test.describe("audio player", () => {
     expect(rate).toBe(1.25);
   });
 
+  test("the options sheet takes the focus, keeps it, and gives it back", async ({ page }) => {
+    await stubAudio(page);
+    await page.goto("/ar/quran/1");
+    await page.locator("[data-play-surah]").click();
+    await expect(page.locator(".player")).toHaveAttribute("data-status", "playing");
+    const options = page.getByTestId("player-options");
+    const sheet = page.locator(".player-sheet");
+    await options.focus();
+    await page.keyboard.press("Enter");
+    await expect(sheet).toBeFocused();
+    for (let i = 0; i < 25; i++) {
+      await page.keyboard.press("Tab");
+      expect(await sheet.evaluate((s) => s.contains(document.activeElement))).toBe(true);
+    }
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
+    await expect(options).toBeFocused();
+    await expect(page.locator(".player")).toHaveAttribute("data-status", "playing");
+  });
+
   test("keeps playing across page navigation", async ({ page }) => {
     await stubAudio(page);
     await page.goto("/ar/quran/1");

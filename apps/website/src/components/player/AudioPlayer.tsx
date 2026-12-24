@@ -115,6 +115,10 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
   /** The full "now playing" view (title tap): surah, reciter, the ayah being recited and big controls. */
   const [full, setFull] = useState(false);
   const npClose = useRef<HTMLButtonElement>(null);
+  const npBox = useRef<HTMLDivElement>(null);
+  const sheetBox = useRef<HTMLDivElement>(null);
+  const expandBtn = useRef<HTMLButtonElement>(null);
+  const optionsBtn = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (full) npClose.current?.focus();
   }, [full]);
@@ -134,6 +138,38 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
       window.removeEventListener("keydown", onKey);
     };
   }, [full]);
+  /* Focus for keyboard and screen reader users: the options sheet takes it when it opens (and when it
+     turns to the reciters), Tab stays inside the open sheet, Escape closes it, and the button that
+     opened a sheet gets the focus back. */
+  const lastOpen = useRef<"menu" | "full" | null>(null);
+  useEffect(() => {
+    const now = menu ? "menu" : full ? "full" : null;
+    const before = lastOpen.current;
+    lastOpen.current = now;
+    if (now === "menu") sheetBox.current?.focus({ preventScroll: true });
+    if (now === null && before && (!document.activeElement || document.activeElement === document.body))
+      (before === "menu" ? optionsBtn : expandBtn).current?.focus({ preventScroll: true });
+    if (!now) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && now === "menu") closeMenu();
+      if (e.key !== "Tab") return;
+      const box = (now === "menu" ? sheetBox : npBox).current;
+      const items = [
+        ...(box?.querySelectorAll<HTMLElement>("a[href], button, input, select, summary") ?? []),
+      ].filter((x) => x.getClientRects().length > 0);
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!box || !first || !last) return;
+      const at = document.activeElement;
+      const outside = !box.contains(at);
+      if (e.shiftKey ? at === first || at === box || outside : at === last || outside) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menu, full]);
   const closeFull = () => {
     if ((history.state as { kunuzPanel?: boolean } | null)?.kunuzPanel) history.back();
     else setFull(false);
@@ -787,6 +823,10 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
           {toast}
         </div>
       )}
+      {/* Always on the page: a live region that arrives together with its words is often not read out. */}
+      <p className="visually-hidden" role="status">
+        {track ? statusText : ""}
+      </p>
       {track && (
         <section className="player" aria-label={L("player.region")} data-status={state.status}>
           <div className="player-inner">
@@ -809,6 +849,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
             <div className="player-meta">
               <span className="ptime">{formatDuration(time)}</span>
               <button
+                ref={expandBtn}
                 type="button"
                 className="player-read"
                 title={L("player.expand")}
@@ -824,7 +865,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
               <span className="ptime">{formatDuration(duration)}</span>
             </div>
             {statusText && (
-              <p className="player-status" aria-live="polite">
+              <p className="player-status">
                 {statusText}
                 {state.status === "error" && (
                   <button type="button" className="link-btn" onClick={() => dispatch({ type: "play" })}>
@@ -835,6 +876,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
             )}
             <div className="player-row">
               <button
+                ref={optionsBtn}
                 type="button"
                 className="pbtn"
                 aria-label={L("player.options")}
@@ -851,7 +893,6 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
                 className="pbtn"
                 aria-label={muted ? L("player.unmute") : L("player.mute")}
                 title={muted ? L("player.unmute") : L("player.mute")}
-                aria-pressed={muted}
                 onClick={() => setMuted((m) => !m)}
               >
                 <Svg d={muted ? ICON.muted : ICON.volume} />
@@ -905,7 +946,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
       {track && full && (
         <>
           <div className="player-scrim np-scrim" aria-hidden="true" onClick={closeFull} />
-          <div className="np" role="dialog" aria-modal="true" aria-label={L("player.nowPlaying")}>
+          <div ref={npBox} className="np" role="dialog" aria-modal="true" aria-label={L("player.nowPlaying")}>
             <div className="np-head">
               <button
                 ref={npClose}
@@ -947,7 +988,8 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
                 </span>
               )}
             </p>
-            <div className="np-ayah" aria-live="polite">
+            {/* Not a live region: a screen reader would talk over the recitation at every ayah. */}
+            <div className="np-ayah">
               {curAyah !== null ? (
                 // Owner request 2026-12-18: tapping the ayah opens its mushaf page, where it is lit.
                 <a
@@ -1050,7 +1092,14 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
       {track && menu && (
         <>
           <div className="player-scrim" aria-hidden="true" onClick={closeMenu} />
-          <div className="player-sheet" role="dialog" aria-label={L("player.options")}>
+          <div
+            ref={sheetBox}
+            className="player-sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-label={L(menu === "main" ? "player.options" : "player.chooseReciter")}
+            tabIndex={-1}
+          >
             {menu === "main" ? (
               <>
                 <div className="sheet-head">
@@ -1073,7 +1122,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
                 </button>
                 <div className="sheet-row">
                   <span className="sheet-label">{L("player.speed")}</span>
-                  <span className="chips">
+                  <span className="chips" role="group" aria-label={L("player.speed")}>
                     {SPEEDS.map((v) => (
                       <button
                         key={v}
@@ -1089,7 +1138,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
                 </div>
                 <div className="sheet-row">
                   <span className="sheet-label">{L("player.repeat")}</span>
-                  <span className="chips">
+                  <span className="chips" role="group" aria-label={L("player.repeat")}>
                     {(["off", "one", "all"] as RepeatMode[]).map((m) => (
                       <button
                         key={m}
@@ -1116,7 +1165,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
                 </label>
                 <div className="sheet-row">
                   <span className="sheet-label">{L("player.surahNav")}</span>
-                  <span className="chips">
+                  <span className="chips" role="group" aria-label={L("player.surahNav")}>
                     <button type="button" className="chip" onClick={() => dispatch({ type: "prev" })}>
                       {L("player.prevSurah")}
                     </button>
