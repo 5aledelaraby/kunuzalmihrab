@@ -66,7 +66,9 @@ test("the ayah menu opens where the whole of it can be seen and tapped", async (
   for (const height of [844, 560]) {
     await page.setViewportSize({ width: 390, height });
     // The «⋯» button just above the tab bar.
-    await dots.evaluate((el) => window.scrollBy(0, el.getBoundingClientRect().bottom - (window.innerHeight - 90)));
+    await dots.evaluate((el) =>
+      window.scrollBy(0, el.getBoundingClientRect().bottom - (window.innerHeight - 90)),
+    );
     await dots.click();
     await expect
       .poll(async () =>
