@@ -44,9 +44,11 @@ const shareText = ar
   : "Try Kunuz Al Mihrab - Quran, listening and memorisation. You can install it on your screen from the browser.";
 ---
 
-<section class={variant === "line" ? "ig ig--line" : "ig"} data-install-guide hidden>
+{/* What shows is decided by html[data-install], set in the page head before the first paint
+     (layouts/Base.astro), so nothing moves when the scripts arrive. */}
+<section class={variant === "line" ? "ig ig--line" : "ig"} data-install-guide>
   <div class="container ig-inner">
-    <div class="ig-share" data-ig-share hidden>
+    <div class="ig-share" data-ig-share>
       <p class="ig-share-ask">{shareAsk}</p>
       <button type="button" class="ig-share-btn" data-ig-share-btn>{shareBtn}</button>
       <button type="button" class="ig-share-btn" data-ig-copy hidden>{copyBtn}</button>
@@ -90,61 +92,8 @@ const shareText = ar
 </section>
 
 <script>
-  function showGuide() {
-    const bar = document.querySelector<HTMLElement>("[data-install-guide]");
-    if (!bar) return;
-    const ua = navigator.userAgent;
-    const standalone =
-      matchMedia("(display-mode: standalone)").matches ||
-      matchMedia("(display-mode: fullscreen)").matches ||
-      (navigator as unknown as { standalone?: boolean }).standalone === true;
-    const inApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|Snapchat|Twitter|GSA\//i.test(ua);
-    const ios = /iPhone|iPad|iPod/.test(ua);
-    const safari = ios && /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
-    const android = /Android/.test(ua);
-    const chrome = /Chrome\/\d+/.test(ua) && !/EdgA|OPR\/|SamsungBrowser|CriOS|Firefox/.test(ua);
-    const desktop = !/Android|iPhone|iPad|iPod|Mobile/i.test(ua) && /Windows NT|Macintosh|X11|CrOS|Linux/.test(ua);
-    const platform = inApp
-      ? "in-app"
-      : ios
-        ? safari
-          ? "ios-safari"
-          : "ios-other"
-        : android
-          ? chrome
-            ? "android-chrome"
-            : "android-other"
-          : desktop
-            ? "desktop"
-            : "";
-    // Already open as the installed app: nothing about installing. In its place a share line, which
-    // the visitor can close for a week like the strip.
-    if (standalone) {
-      const inner = bar.querySelector<HTMLElement>(".ig-inner");
-      const share = bar.querySelector<HTMLElement>("[data-ig-share]");
-      if (!share || shareClosed()) return;
-      if (inner) inner.classList.add("ig-inner--share");
-      share.hidden = false;
-      bar.hidden = false;
-      return;
-    }
-    const shown = bar.querySelector<HTMLElement>(`[data-ig-platform="${platform}"]`);
-    const fallback = bar.querySelector<HTMLElement>("[data-ig-fallback]");
-    if (shown) shown.hidden = false;
-    else if (fallback) fallback.hidden = false;
-    bar.hidden = false;
-  }
   /** The share line stays away for a week after the visitor closes it (same rule as the strip). */
   const SHARE_KEY = "kunuz:v1:share";
-  const WEEK = 7 * 86_400_000;
-  function shareClosed(): boolean {
-    try {
-      const raw = JSON.parse(localStorage.getItem(SHARE_KEY) ?? "{}") as { closed?: number };
-      return Boolean(raw.closed && Date.now() - raw.closed < WEEK);
-    } catch {
-      return false;
-    }
-  }
   function closeShare() {
     try {
       localStorage.setItem(SHARE_KEY, JSON.stringify({ closed: Date.now() }));
@@ -189,17 +138,12 @@ const shareText = ar
     });
     box.querySelector<HTMLElement>("[data-ig-share-close]")?.addEventListener("click", () => {
       closeShare();
-      const bar = document.querySelector<HTMLElement>("[data-install-guide]");
-      if (bar) bar.hidden = true;
+      document.documentElement.dataset.install = "none";
     });
   }
 
-  showGuide();
   wireShare();
-  document.addEventListener("astro:page-load", () => {
-    showGuide();
-    wireShare();
-  });
+  document.addEventListener("astro:page-load", wireShare);
 </script>
 
 <style>
@@ -207,16 +151,26 @@ const shareText = ar
   .ig--line {
     padding-block: var(--space-1);
   }
-  /* Installed app: one quiet share line, no card, no steps, no install button. */
-  .ig-inner--share {
-    display: block;
-    padding: var(--space-2) var(--space-3);
-    border-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
-  }
-  .ig-inner--share > :not(.ig-share) {
+  /* Nothing without scripts (the steps depend on the device), and nothing once the installed app's
+     share line has been closed. */
+  .ig,
+  .ig-share {
     display: none;
   }
-  .ig-share {
+  :global(html[data-install]:not([data-install="none"])) .ig {
+    display: block;
+  }
+  /* Installed app: one quiet share line, no card, no steps, no install button. */
+  :global(html[data-install="app"]) .ig .ig-inner {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 30%, transparent);
+    background: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface));
+  }
+  :global(html[data-install="app"]) .ig .ig-inner > :not(.ig-share) {
+    display: none;
+  }
+  :global(html[data-install="app"]) .ig-share {
     display: flex;
     align-items: center;
     gap: var(--space-2);

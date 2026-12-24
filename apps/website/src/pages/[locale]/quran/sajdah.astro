@@ -49,7 +49,7 @@ const jsonLd = [{
 }];
 ---
 
-<Base locale={locale} title={title} description={description} path="/quran/sajdah" noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
+<Base locale={locale} quranText title={title} description={description} path="/quran/sajdah" noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
   <div class="reading">
     <Breadcrumbs
       locale={locale}

@@ -81,6 +81,9 @@ function securityHeaders() {
 /data/*
   Cache-Control: public, max-age=3600
 
+/icons/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+
 /sw.js
   Cache-Control: no-cache
 `;

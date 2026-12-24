@@ -101,7 +101,7 @@ export const themes: Record<ThemeName, ThemeColors> = {
 
 export const typography = {
   fontArabic: '"IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif',
-  fontLatin: '"Inter Variable", "Inter", system-ui, sans-serif',
+  fontLatin: '"Inter Variable", "Inter Fallback", system-ui, sans-serif',
   /** Quran text needs a Quranic typeface; see ADR-0004. */
   fontQuran: '"Amiri Quran", "Amiri", "Noto Naskh Arabic", serif',
   scale: {

@@ -43,9 +43,15 @@ body {
   ); /* room for the player bar and the install strip */
   text-rendering: optimizeLegibility;
 }
-:lang(en) body,
-html[lang="en"] body {
+/* Every left-to-right language reads in the Latin face. Until 25 Dec 2026 only English did: the others
+   used the Arabic face's Latin letters, which have no Vietnamese or Cyrillic, so words mixed two
+   fonts. */
+html[dir="ltr"] body {
   font-family: var(--font-latin), var(--font-arabic);
+}
+/* Turkish: ğ, ş, ı and İ are in Inter's 85 KB extension file; the phone's own face has them already. */
+html[lang="tr"] body {
+  font-family: system-ui, var(--font-latin), sans-serif;
 }
 img,
 svg {
