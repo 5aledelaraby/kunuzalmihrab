@@ -49,12 +49,6 @@ const topics = [
   ["الذكر", "Remembrance", "#45559e", "الذكر"],
   ["العدل", "Justice", "#8a6a1f", "عدل"],
 ];
-// Pages inside the Quran section with a picture of their own.
-const OWN_IMG: Record<string, string> = {
-  "/quran/juz": "bookmark_tabs",
-  "/quran/fahras": "page_facing_up",
-  "/quran/sajdah": "star_and_crescent",
-};
 const sections: { href: string; icon: Parameters<typeof Icon>[0]["name"]; ar: string; en: string; c: string }[] = [
   { href: "/hifz", icon: "brain", ar: "حفظ القرآن وتسميعه", en: "Memorize the Quran", c: "#14808a" },
   { href: "/topics", icon: "tags", ar: "مواضيع القرآن", en: "Quran topics", c: "#1f7a5a" },
@@ -162,7 +156,7 @@ const jsonLd = [{
           <li>
             <a class="card ex-sec" href={`/${locale}${s.href}`} style={`--c:${s.c}`}>
               <span class="ex-icon" aria-hidden="true">
-                <ColorIcon href={s.href} name={OWN_IMG[s.href]} size={28} />
+                <ColorIcon href={s.href} size={28} />
               </span>
               <strong>{ar ? s.ar : s.en}</strong>
             </a>
