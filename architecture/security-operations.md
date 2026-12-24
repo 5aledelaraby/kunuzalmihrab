@@ -2,12 +2,12 @@
 
 ## Environments and configuration
 
-|              | development                           | staging                                                     | production                                                        |
-| ------------ | ------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------- |
-| API          | `wrangler dev`, local D1              | `kunuz-al-mihrab-api-staging`, D1 `kunuz-al-mihrab-staging` | `kunuz-al-mihrab-api-production`, D1 `kunuz-al-mihrab-production` |
-| Website      | `astro dev` / Workers runtime preview | `kunuz-al-mihrab-website-staging`                           | `kunuz-al-mihrab-website-production`                              |
-| Licence mode | pending shown with banner             | pending shown with banner                                   | **verified only (forced in code)**                                |
-| Indexing     | noindex                               | noindex                                                     | index                                                             |
+|              | development                           | staging                                                     | production                                                                          |
+| ------------ | ------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| API          | `wrangler dev`, local D1              | `kunuz-al-mihrab-api-staging`, D1 `kunuz-al-mihrab-staging` | `kunuz-al-mihrab-api-production`, D1 `kunuz-al-mihrab-production`                   |
+| Website      | `astro dev` / Workers runtime preview | `kunuz-al-mihrab-website-staging`                           | `kunuz-al-mihrab-website-production`                                                |
+| Licence mode | pending shown with banner             | pending shown with banner                                   | **pending shown, no banner: gate off** ([licence-gate.md](../docs/licence-gate.md)) |
+| Indexing     | noindex                               | noindex                                                     | index                                                                               |
 
 Configuration is validated at startup (`apps/api/src/config.ts`, Zod). Staging/production resource ids are placeholders until the account exists (blocked).
 

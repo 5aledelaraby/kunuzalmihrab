@@ -3,12 +3,14 @@ import { manifest, recitersManifest } from "./data";
 import { mayDisplay, registerWarnings } from "./licence";
 import { MORE_TOPICS } from "./topics-more";
 
-/** Build environment. Production builds show only content whose licence is verified. */
+/** Build environment. What each one shows of sources without a verified licence: docs/licence-gate.md. */
 export const ENVIRONMENT = (process.env.MIHRAB_ENV ?? "development") as
   "development" | "staging" | "production";
 /**
- * Owner decision 2026-12-09: production shows licence-pending content without scholarly review.
- * Set by .github/workflows/deploy-production.yml; without it production stays verified-only.
+ * The licence gate is switched off in production (owner decision 2026-12-09): with this true, the site
+ * shows sources whose licence is still pending, without scholarly review. Set to true by
+ * tools/deploy/cloudflare-build.sh (every merge to main) and .github/workflows/deploy-production.yml.
+ * Without it production would show verified sources only. The whole picture: docs/licence-gate.md.
  */
 export const PUBLISH_PENDING = ENVIRONMENT === "production" && process.env.MIHRAB_PUBLISH_PENDING === "true";
 export const ALLOW_UNVERIFIED =
@@ -33,7 +35,7 @@ const displayable = (id: string) => {
 };
 
 /**
- * Review 2026-12: a production build shows a Quran edition only if the production API lists
+ * With the gate on (it is off now, see PUBLISH_PENDING), a production build shows a Quran edition only if the production API lists
  * it, i.e. its licence is verified AND it was published after editorial and scholarly review
  * (enforced in the database). An owner's import or licence approval alone is not enough.
  * Fails closed: no answer from the API means no Quran text in the build.
@@ -81,7 +83,6 @@ export const policy = {
    * The pending-licence banner is for development and the private preview only. It is gated on the
    * build environment itself, not on a switch: no environment variable can make it appear in a
    * production build, so a visitor never sees a warning about the site he is reading.
-   * `scripts/verify-dist.ts` fails CI if the banner ever reaches a production `dist`.
    */
   get pendingBanner() {
     return ENVIRONMENT !== "production" && this.includesPending;
@@ -93,6 +94,18 @@ export const policy = {
  * licence that was never confirmed shows up in the log instead of living quietly in a data file.
  */
 for (const warning of registerWarnings()) console.warn(`licence: ${warning}`);
+
+/** The state of the gate, in the log of every production build (not on any page). */
+if (ENVIRONMENT === "production") {
+  const pending = [...manifest.sources, ...recitersManifest.sources]
+    .filter((s) => s.licenseStatus === "pending")
+    .map((s) => s.id);
+  console.warn(
+    PUBLISH_PENDING
+      ? `licence gate: OFF (MIHRAB_PUBLISH_PENDING=true). In use without a verified licence: ${pending.join(", ") || "none"}. See docs/licence-gate.md`
+      : `licence gate: ON. Left out until verified: ${pending.join(", ") || "none"}`,
+  );
+}
 
 /**
  * Owner decision 2026-12-10: the public site shows only what visitors can use. Section statuses,

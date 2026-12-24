@@ -43,12 +43,12 @@ Admin app (CMS, queues UI, diff viewer UI, bulk editing, dashboards) · authenti
 
 ## Blocked by missing data or credentials
 
-| Item                                                                   | Needs                                                        |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Production display of Quran text, translation, reciter directory       | Licence verification of the four sources                     |
-| Staging/production deploy, backups, restore drills, rate limiting, WAF | Domain + Cloudflare account + owner approval                 |
-| Hadith, tafsir and encyclopedia content                                | Licensed datasets                                            |
-| Owner approval of the current datasets                                 | Owner runs the import with `--approve` (or records approval) |
+| Item                                                                        | Needs                                                        |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Turning the production licence gate on ([licence-gate.md](licence-gate.md)) | Licence verification of the four sources                     |
+| Staging/production deploy, backups, restore drills, rate limiting, WAF      | Domain + Cloudflare account + owner approval                 |
+| Hadith, tafsir and encyclopedia content                                     | Licensed datasets                                            |
+| Owner approval of the current datasets                                      | Owner runs the import with `--approve` (or records approval) |
 
 ## Requires human scholarly review
 

@@ -1,6 +1,6 @@
 # ADR-0003: Licence gate enforced in code
 
-**Status:** accepted · 2026-12-09
+**Status:** accepted · 2026-12-09, changed the same day: the owner had the gate switched off in production. How it runs now: [licence-gate.md](../licence-gate.md). The text below is the original decision.
 
 **Context.** The brief forbids bypassing licensing and publishing unverified material, yet the product must be built and reviewed before every licence is confirmed.
 
