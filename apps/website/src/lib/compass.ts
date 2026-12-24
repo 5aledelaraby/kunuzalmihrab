@@ -48,14 +48,17 @@ export async function ask(): Promise<boolean> {
 }
 
 /**
- * Whether the page may start the compass on its own right now: always where there is no gate,
- * otherwise only when this browser said yes before and will say it again without a tap.
+ * Whether the page may start the compass on its own right now.
+ *
+ * Asking is the test: Chrome answers "granted" straight away with no prompt and no gesture, even
+ * where it exposes the permission API, so the dial starts on its own and no button is needed. iOS
+ * Safari answers with an error outside a tap, which is the one case where the button has to stay.
  */
 export async function autoStartAllowed(): Promise<boolean> {
-  if (!needsGesture()) {
-    write(KEYS.compass, true);
-    return true;
-  }
-  if (!remembered()) return false;
-  return ask();
+  // A browser that neither grants nor refuses outside a tap would otherwise leave the page waiting
+  // with neither a dial nor a button, so a slow answer counts as a no.
+  return Promise.race([
+    ask().catch(() => false),
+    new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 1200)),
+  ]);
 }
