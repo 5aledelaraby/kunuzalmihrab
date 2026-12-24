@@ -638,18 +638,18 @@
     },
     {
       "path": "data/hadith/collections.json",
-      "sha256": "a515708ddb4166d9b7fa9e910295eeb001b537c526d3267ab5bd7e3ee2d7ee20",
+      "sha256": "c7e025734142751ff273bc93f38631743122e42122a96a98302cbca8f0d2e1cb",
       "hashed": true,
-      "records": 10578,
+      "records": 31700,
       "contains": [
-        "Sahih al-Bukhari, Sahih Muslim and an-Nawawi's Forty: fully vocalized Arabic text, numbers, books; Arabic book titles added by MIHRAB (owner review)"
+        "Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Sunan an-Nasa'i, Jami' at-Tirmidhi, Sunan Ibn Majah, Muwatta Malik, an-Nawawi's Forty, Forty Hadith Qudsi and Forty Hadith of Shah Waliullah Dehlawi: fully vocalized Arabic text, numbers, books; Arabic book titles added by MIHRAB (the first three reviewed by the owner, the seven added 2026-12-24 not yet)"
       ],
       "sourceIds": [
         "hadith-api"
       ],
-      "provider": "fawazahmed0/hadith-api (editions ara-bukhari, ara-muslim, ara-nawawi), built by tools/hadith/build_hadith.py (white space and direction marks cleaned; Muslim grouped by Abd al-Baqi number)",
-      "providerVersion": "GitHub main, 2026-12-18",
-      "retrievedAt": "2026-12-18T08:05:00Z",
+      "provider": "fawazahmed0/hadith-api (editions ara-bukhari, ara-muslim, ara-abudawud, ara-nasai, ara-tirmidhi, ara-ibnmajah, ara-malik, ara-nawawi, ara-qudsi, ara-dehlawi), built by tools/hadith/build_hadith.py (white space and direction marks cleaned; empty entries dropped; Muslim grouped by Abd al-Baqi number; the Dehlawi edition's Persian yeh and kaf written as Arabic yeh and kaf)",
+      "providerVersion": "GitHub main, 2026-12-24",
+      "retrievedAt": "2026-12-24T04:13:23Z",
       "licence": {
         "document": "The Unlicense (public domain dedication), LICENSE in https://github.com/fawazahmed0/hadith-api",
         "documentDate": null,
@@ -670,7 +670,7 @@
         },
         "modify": {
           "value": "allowed",
-          "note": "Only white space and direction marks were changed; the hadith text is as received."
+          "note": "Only white space, direction marks and the Dehlawi edition's Persian letters were changed; the hadith text is as received."
         },
         "aiUse": {
           "value": "allowed",
@@ -678,7 +678,7 @@
         }
       },
       "status": "compliant",
-      "action": "Keep the text as received; credit the hadith-api project on the collection pages."
+      "action": "Keep the text as received; credit the hadith-api project on the collection pages. The seven collections added 2026-12-24 carry Arabic book titles MIHRAB wrote; the owner should review them."
     },
     {
       "path": "data/tajweed/matn.json",

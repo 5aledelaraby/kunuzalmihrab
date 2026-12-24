@@ -1,6 +1,6 @@
 import json, re, sys
 sys.path.insert(0,'.')
-from titles import BUKHARI, MUSLIM
+from titles import BUKHARI, MUSLIM, ABUDAWUD, NASAI, TIRMIDHI, IBNMAJAH, MALIK, QUDSI, DEHLAWI
 # Source: https://github.com/fawazahmed0/hadith-api (Unlicense), files editions/ara-{bukhari,muslim,nawawi}.min.json
 import os
 SRC=os.environ.get('HADITH_API_EDITIONS','editions')
@@ -9,9 +9,11 @@ def clean(t):
     t=re.sub(r'\s+',' ',t).strip()
     return t
 def numstr(x):
+    # Tirmidhi numbers repeated hadiths as 3604.02, 3604.03...; keep the fraction exactly as the
+    # source wrote it (one-digit rounding collapsed them all onto 3604).
     if isinstance(x,float):
-        i=int(x); sub=round((x-i)*10) if round((x-i)*10)==round((x-i)*10,3) else None
-        return f"{i}" if not sub else f"{i}.{sub}"
+        s=repr(x)
+        return s[:-2] if s.endswith('.0') else s
     return str(x)
 out={}
 # Bukhari
@@ -57,6 +59,39 @@ out['muslim']={'books':[{'n':b,'ar':MUSLIM[b],'en':en[str(b)].strip(),'h':books[
 d=json.load(open(f'{SRC}/ara-nawawi.min.json'))
 h=[[str(x['hadithnumber']),clean(x['text'])] for x in d['hadiths'] if clean(x['text'])]
 out['nawawi']={'books':[{'n':1,'ar':'الأربعون النووية','en':'Forty Hadith of an-Nawawi','h':h}]}
+# --- The seven collections added 2026-12-24 (owner request: the reference app's 17 collections).
+# Same source, same cleaning, one entry per hadith, books keyed by the source's book number.
+EXTRA = [
+    ("abudawud", ABUDAWUD),
+    ("nasai", NASAI),
+    ("tirmidhi", TIRMIDHI),
+    ("ibnmajah", IBNMAJAH),
+    ("malik", MALIK),
+    ("qudsi", QUDSI),
+    ("dehlawi", DEHLAWI),
+]
+def build_extra(cid, titles):
+    d = json.load(open(f'{SRC}/ara-{cid}.min.json'))
+    en = d['metadata']['sections']
+    books = {}
+    for h in d['hadiths']:
+        t = clean(h['text'])
+        if cid == 'dehlawi':
+            # The source writes this collection in Persian orthography: ی and ک, not ي and ك.
+            t = t.replace('\u06cc', '\u064a').replace('\u06a9', '\u0643')
+        if not t:
+            continue
+        books.setdefault(h['reference']['book'], []).append([numstr(h['arabicnumber']), t])
+    missing = sorted(b for b in books if b not in titles)
+    if missing:
+        raise SystemExit(f'{cid}: no Arabic title for books {missing}')
+    return {'books': [
+        {'n': b, 'ar': titles[b], 'en': en.get(str(b), '').strip(),
+         'h': sorted(books[b], key=lambda x: float(x[0]))}
+        for b in sorted(books)]}
+for cid, t in EXTRA:
+    out[cid] = build_extra(cid, t)
+
 for k,v in out.items():
     print(k, len(v['books']), sum(len(b['h']) for b in v['books']))
 json.dump(out, open(os.path.join(os.path.dirname(__file__),'../../data/hadith/collections.json'),'w'), ensure_ascii=False)
