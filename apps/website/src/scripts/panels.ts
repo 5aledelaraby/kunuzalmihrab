@@ -6,6 +6,7 @@
  *    back to the button that opened it.
  * Panels are <details class="qc-panel"> elements with a .qc-pop child.
  */
+import { keepTabInside } from "../lib/focus";
 import { ui } from "../lib/ui-text";
 
 const PANEL = "details.qc-panel";
@@ -13,8 +14,6 @@ let closingByCode = false;
 
 const openPanels = () => [...document.querySelectorAll<HTMLDetailsElement>(`${PANEL}[open]`)];
 const label = () => ui("common.close");
-const FOCUSABLE =
-  "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex='0']";
 const dialogOf = (d: Element) => d.querySelector<HTMLElement>(":scope > .qc-pop[role=dialog]");
 /** What had the focus when a dialog panel opened, to give it back when the panel closes. */
 const openers = new WeakMap<Element, Element | null>();
@@ -30,7 +29,7 @@ function moveFocus(d: HTMLDetailsElement) {
     const now = document.activeElement;
     // This runs a moment after the panel opened: a quick hand may already be on one of its buttons.
     const inside = box.contains(now);
-    openers.set(d, d.contains(now) && !inside ? now : lastFocus);
+    openers.set(d, inside || !now || now === document.body ? lastFocus : now);
     box.tabIndex = -1;
     if (!inside) box.focus({ preventScroll: true });
     return;
@@ -121,17 +120,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeAll();
   if (e.key !== "Tab") return;
   const box = openPanels().map(dialogOf).find(Boolean);
-  if (!box) return;
-  const items = [...box.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((x) => x.getClientRects().length);
-  const first = items[0];
-  const last = items[items.length - 1];
-  if (!first || !last) return;
-  const at = document.activeElement;
-  const outside = !box.contains(at);
-  if (e.shiftKey ? at === first || at === box || outside : at === last || outside) {
-    e.preventDefault();
-    (e.shiftKey ? last : first).focus();
-  }
+  if (box) keepTabInside(box, e);
 });
 document.addEventListener("astro:page-load", () => {
   document.documentElement.classList.remove("sheet-open");

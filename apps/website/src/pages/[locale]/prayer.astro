@@ -109,7 +109,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       <h2 id="qibla-title" class="h3">{text.title}</h2>
       <div class="pr-dial" data-dial>
         <span class="pr-n" aria-hidden="true">{["ar", "ur", "fa"].includes(locale) ? "ش" : "N"}</span>
-        <div class="pr-needle" data-needle aria-hidden="true">
+        <div class="pr-needle" data-needle aria-hidden="true" style="visibility:hidden">
           <span class="pr-kaaba">🕋</span>
         </div>
       </div>
@@ -288,6 +288,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       const deg = Qibla(coords);
       root.dataset.qibla = String(deg);
       $("[data-qibla-deg]").textContent = `${Math.round(deg).toLocaleString(lang)}°`;
+      $("[data-needle]").style.visibility = "";
       if (!compassOn) $("[data-needle]").style.transform = `rotate(${deg}deg)`;
       // How far Makkah is, and, once the compass runs, how far left or right to turn.
       $("[data-distance]").textContent = `${Math.round(distanceKm(lat, lon)).toLocaleString(lang)} ${T.km}`;
