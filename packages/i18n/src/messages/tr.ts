@@ -39,6 +39,7 @@ export const tr: Record<MessageKey, string> = {
   "nav.search": "Ara",
   "nav.hadith": "Hadis",
   "nav.adhkar": "Zikirler",
+  "nav.asmaa": "Esmâ-i Hüsnâ",
   "nav.more": "Daha fazla",
   "nav.back": "Geri",
   "nav.menu": "Menü",

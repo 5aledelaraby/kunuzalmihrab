@@ -39,6 +39,7 @@ export const nl: Record<MessageKey, string> = {
   "nav.search": "Zoeken",
   "nav.hadith": "Hadith",
   "nav.adhkar": "Adhkar",
+  "nav.asmaa": "De 99 namen van Allah",
   "nav.more": "Meer",
   "nav.back": "Terug",
   "nav.menu": "Menu",

@@ -44,6 +44,7 @@ export const SITE_GROUPS: SiteGroup[] = [
     title: "group.sunnah",
     items: [
       { href: "/hadith", label: "nav.hadith" },
+      { href: "/asmaa", label: "nav.asmaa" },
       { href: "/adhkar", label: "nav.adhkar" },
       { href: "/prayer", label: "nav.prayer" },
     ],

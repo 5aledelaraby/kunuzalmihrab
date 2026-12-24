@@ -39,6 +39,7 @@ export const th: Record<MessageKey, string> = {
   "nav.search": "ค้นหา",
   "nav.hadith": "หะดีษ",
   "nav.adhkar": "ซิกร์",
+  "nav.asmaa": "99 พระนามของอัลลอฮ์",
   "nav.more": "เพิ่มเติม",
   "nav.back": "กลับ",
   "nav.menu": "เมนู",

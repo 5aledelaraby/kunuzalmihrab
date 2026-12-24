@@ -31,6 +31,8 @@ export const KEYS = {
   qidPrefs: "qid-prefs",
   // Prayer times: the place (approximate or precise) and the calculation choices.
   prayer: "prayer",
+  // The 99 names: which of them the visitor has marked as learned.
+  asmaa: "asmaa",
 } as const;
 type Key = (typeof KEYS)[keyof typeof KEYS];
 

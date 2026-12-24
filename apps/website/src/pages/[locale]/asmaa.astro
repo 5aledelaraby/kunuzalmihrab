@@ -1,0 +1,335 @@
+---
+/**
+ * The 99 names (owner request 2026-12-24, taken from the reference app he sent): the name of the
+ * day, the list, and the two learning tabs (تعلّم / تعلّمت), saved on this device the way /hifz
+ * and /adhkar already save theirs.
+ *
+ * The Arabic is at-Tirmidhi's enumeration (3507, book 48) from this site's own hadith data. The
+ * Latin spelling and the English meaning are MIHRAB's own and await the owner's review: see
+ * lib/asmaa.ts, which says the same at the data.
+ */
+import { formatNumber } from "@mihrab/i18n";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Base from "../../layouts/Base.astro";
+import { NAMES, SOURCE } from "../../lib/asmaa";
+import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const L = (a: string, e: string) => (ar ? a : e);
+const num = (v: number) => formatNumber(locale, v);
+
+const T = {
+  title: L("أسماء الله الحسنى", "The 99 Names of Allah"),
+  intro: L(
+    "التسعة والتسعون اسمًا كما جاءت في حديث الترمذي، مع معنى كل اسم ونطقه بالحروف اللاتينية، واسم اليوم، وتتبّع ما تعلّمته على جهازك.",
+    "The ninety-nine names as at-Tirmidhi narrates them, with each name's meaning and Latin spelling, a name for each day, and what you have learned kept on your device.",
+  ),
+  ofDay: L("اسم اليوم", "Name of the day"),
+  all: L("الكل", "All"),
+  learning: L("أتعلّم", "Learning"),
+  learned: L("تعلّمت", "Learned"),
+  learn: L("تعلّمت هذا الاسم", "Mark as learned"),
+  unlearn: L("إلغاء التعلّم", "Unmark"),
+  emptyLearning: L("تعلّمت كل الأسماء. ما شاء الله.", "You have marked every name as learned."),
+  emptyLearned: L("لم تعلّم اسمًا بعد. اضغط «تعلّمت هذا الاسم» تحت أي اسم.", "No names marked yet. Press «Mark as learned» under any name."),
+  progress: L("تعلّمت", "Learned"),
+  source: L(
+    "الأسماء كما في جامع الترمذي ٣٥٠٧، كتاب الدعوات، من بيانات الموقع نفسها. وقال الترمذي: هذا حديث غريب. والنطق بالحروف اللاتينية ومعاني الأسماء بالإنكليزية من عمل الموقع، لم تُراجَع بعد.",
+    "The names as in Jami' at-Tirmidhi 3507, book 48, from this site's own hadith data; at-Tirmidhi called it a gharib narration. The Latin spellings and the English meanings are the site's own work and have not been reviewed yet.",
+  ),
+};
+
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: T.title,
+    numberOfItems: NAMES.length,
+    itemListElement: NAMES.map((x) => ({ "@type": "ListItem", position: x.n, name: x.ar })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+      { "@type": "ListItem", position: 2, name: T.title, item: `${siteRoot}/${locale}/asmaa` },
+    ],
+  },
+];
+---
+
+<Base locale={locale} title={T.title} description={T.intro} path="/asmaa" jsonLd={jsonLd}>
+  <div class="container narrow" data-asmaa data-locale={locale} data-t={JSON.stringify(T)}>
+    <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/asmaa` }]} />
+    <h1>{T.title}</h1>
+    <p class="lead">{T.intro}</p>
+
+    <section class="card nm-day" aria-labelledby="nm-day-title">
+      <h2 id="nm-day-title" class="nm-day-label">{T.ofDay}</h2>
+      <p class="nm-day-ar" data-day-ar dir="rtl">…</p>
+      <p class="nm-day-tr" data-day-tr></p>
+      <p class="nm-day-en" data-day-en></p>
+    </section>
+
+    <div class="nm-tabs" role="tablist" aria-label={T.title}>
+      <button type="button" role="tab" class="nm-tab" data-tab="all" aria-selected="true">{T.all}</button>
+      <button type="button" role="tab" class="nm-tab" data-tab="learning" aria-selected="false">{T.learning}</button>
+      <button type="button" role="tab" class="nm-tab" data-tab="learned" aria-selected="false">{T.learned}</button>
+    </div>
+    <p class="nm-progress muted small"><span>{T.progress}</span> <strong data-progress>{num(0)}</strong> <span>/ {num(NAMES.length)}</span></p>
+
+    <p class="muted small" data-empty hidden></p>
+
+    <ol class="nm-list plain">
+      {
+        NAMES.map((x) => (
+          <li class="nm-row" data-name={x.n} data-learned="0">
+            <span class="nm-n" aria-hidden="true">{num(x.n)}</span>
+            <span class="nm-ar" dir="rtl" lang="ar">{x.ar}</span>
+            <span class="nm-meta">
+              <span class="nm-tr" lang="en" dir="ltr">{x.tr}</span>
+              <span class="nm-en" lang="en" dir="ltr">{x.en}</span>
+            </span>
+            <button type="button" class="btn nm-mark" data-mark={x.n} aria-pressed="false">
+              <span class="nm-mark-on">{T.learn}</span>
+              <span class="nm-mark-off">{T.unlearn}</span>
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="muted small nm-src">{T.source}</p>
+  </div>
+</Base>
+
+<script>
+  import { KEYS, read, write } from "../../lib/storage";
+
+  function init() {
+    const root = document.querySelector<HTMLElement>("[data-asmaa]");
+    if (!root) return;
+    const T = JSON.parse(root.dataset.t ?? "{}") as {
+      all: string;
+      learning: string;
+      learned: string;
+      emptyLearning: string;
+      emptyLearned: string;
+    };
+    const locale = root.dataset.locale ?? "ar";
+    const lang = locale === "ar" ? "ar-EG" : locale;
+    const rows = [...root.querySelectorAll<HTMLElement>(".nm-row")];
+    const day = root.querySelector<HTMLElement>("[data-day-ar]");
+    const tabButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-tab]")];
+    const progress = root.querySelector<HTMLElement>("[data-progress]");
+    const empty = root.querySelector<HTMLElement>("[data-empty]");
+
+    // The name of the day: the same name for everyone on the same day, and a new one tomorrow.
+    // Days since the epoch, so it does not depend on the visitor's clock beyond the date.
+    const today = new Date();
+    const dayIndex = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86_400_000);
+    const ofDay = rows[dayIndex % rows.length];
+    if (ofDay) {
+      const ar = ofDay.querySelector<HTMLElement>(".nm-ar")?.textContent ?? "";
+      const tr = ofDay.querySelector<HTMLElement>(".nm-tr")?.textContent ?? "";
+      const en = ofDay.querySelector<HTMLElement>(".nm-en")?.textContent ?? "";
+      if (day) day.textContent = ar;
+      const trEl = root.querySelector<HTMLElement>("[data-day-tr]");
+      const enEl = root.querySelector<HTMLElement>("[data-day-en]");
+      if (trEl) trEl.textContent = tr;
+      if (enEl) enEl.textContent = en;
+    }
+
+    let learned = new Set<number>(read<number[]>(KEYS.asmaa, []));
+    let tab: "all" | "learning" | "learned" = "all";
+
+    function paint() {
+      let shown = 0;
+      for (const row of rows) {
+        const n = Number(row.dataset.name);
+        const isLearned = learned.has(n);
+        row.dataset.learned = isLearned ? "1" : "0";
+        const mark = row.querySelector<HTMLButtonElement>("[data-mark]");
+        if (mark) mark.setAttribute("aria-pressed", String(isLearned));
+        const visible = tab === "all" || (tab === "learning" && !isLearned) || (tab === "learned" && isLearned);
+        row.hidden = !visible;
+        if (visible) shown += 1;
+      }
+      if (progress) progress.textContent = learned.size.toLocaleString(lang);
+      for (const b of tabButtons) b.setAttribute("aria-selected", String(b.dataset.tab === tab));
+      if (empty) {
+        empty.hidden = shown > 0;
+        empty.textContent = tab === "learned" ? T.emptyLearned : tab === "learning" ? T.emptyLearning : "";
+      }
+    }
+
+    for (const b of tabButtons) {
+      b.onclick = () => {
+        tab = (b.dataset.tab as "all" | "learning" | "learned") ?? "all";
+        paint();
+      };
+    }
+    for (const row of rows) {
+      const mark = row.querySelector<HTMLButtonElement>("[data-mark]");
+      if (!mark) continue;
+      mark.onclick = () => {
+        const n = Number(row.dataset.name);
+        if (learned.has(n)) learned.delete(n);
+        else learned.add(n);
+        learned = new Set(learned);
+        write(KEYS.asmaa, [...learned]);
+        paint();
+      };
+    }
+    paint();
+  }
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .nm-day {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
+    margin-block: var(--space-4);
+    padding: var(--space-4);
+    text-align: center;
+  }
+  .nm-day-label {
+    margin: 0;
+    font-size: var(--text-sm, 0.9rem);
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  .nm-day-ar {
+    margin: 0;
+    font-family: var(--font-quran, inherit);
+    font-size: 2.4rem;
+    line-height: 1.6;
+    color: #7a4fb0;
+  }
+  .nm-day-tr {
+    margin: 0;
+    font-size: var(--text-xl);
+    font-weight: 700;
+  }
+  .nm-day-en {
+    margin: 0;
+    color: var(--color-muted);
+  }
+  .nm-tabs {
+    display: flex;
+    gap: var(--space-2);
+    margin-block: var(--space-4) var(--space-2);
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: var(--color-surface, #f3f4f2);
+  }
+  .nm-tab {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .nm-tab[aria-selected="true"] {
+    background: var(--color-bg, #fff);
+    font-weight: 700;
+    box-shadow: 0 2px 8px -4px rgb(0 0 0 / 0.35);
+  }
+  .nm-progress {
+    margin: 0 0 var(--space-3);
+  }
+  .nm-list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+  }
+  .nm-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "n ar meta"
+      "n meta2 meta";
+    align-items: center;
+    gap: 0.25rem var(--space-3);
+    padding-block: var(--space-3);
+    border-block-end: 1px solid var(--color-border);
+  }
+  .nm-row[hidden] {
+    display: none;
+  }
+  .nm-n {
+    grid-area: n;
+    display: grid;
+    place-items: center;
+    inline-size: 2.2rem;
+    block-size: 2.2rem;
+    border: 1px solid #c9a24f;
+    border-radius: 50%;
+    color: #a5822f;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .nm-row[data-learned="1"] .nm-n {
+    background: #1f7a5a;
+    border-color: #1f7a5a;
+    color: #fff;
+  }
+  .nm-ar {
+    grid-area: ar;
+    font-family: var(--font-quran, inherit);
+    font-size: 1.7rem;
+    line-height: 1.6;
+    color: #1f7a5a;
+  }
+  .nm-meta {
+    grid-area: meta;
+    display: grid;
+    gap: 0.1rem;
+    justify-items: end;
+    text-align: end;
+  }
+  .nm-tr {
+    font-weight: 700;
+  }
+  .nm-en {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+  }
+  .nm-mark {
+    grid-area: meta2;
+    justify-self: end;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+  }
+  .nm-mark-off {
+    display: none;
+  }
+  .nm-mark[aria-pressed="true"] .nm-mark-on {
+    display: none;
+  }
+  .nm-mark[aria-pressed="true"] .nm-mark-off {
+    display: inline;
+  }
+  .nm-src {
+    margin-block-start: var(--space-4);
+  }
+  @media (max-width: 30rem) {
+    .nm-row {
+      grid-template-columns: auto 1fr;
+      grid-template-areas:
+        "n ar"
+        "meta meta2";
+    }
+    .nm-meta {
+      justify-items: start;
+      text-align: start;
+    }
+  }
+</style>
