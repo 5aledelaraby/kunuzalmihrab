@@ -1,0 +1,117 @@
+{
+  "names": {
+    "sabr": {
+      "name": "Geduld",
+      "about": "geduld"
+    },
+    "tawbah": {
+      "name": "Berouw",
+      "about": "berouw"
+    },
+    "rahmah": {
+      "name": "De barmhartigheid van Allah",
+      "about": "de barmhartigheid van Allah"
+    },
+    "dua": {
+      "name": "Smeekbede (dua)",
+      "about": "smeekbede (dua)"
+    },
+    "salah": {
+      "name": "Het gebed",
+      "about": "het gebed"
+    },
+    "siyam": {
+      "name": "Vasten",
+      "about": "vasten"
+    },
+    "zakah": {
+      "name": "Zakat en liefdadigheid",
+      "about": "zakat en liefdadigheid"
+    },
+    "hajj": {
+      "name": "De hadj",
+      "about": "de hadj"
+    },
+    "taqwa": {
+      "name": "Godsvrees (taqwa)",
+      "about": "godsvrees (taqwa)"
+    },
+    "shukr": {
+      "name": "Dankbaarheid",
+      "about": "dankbaarheid"
+    },
+    "ilm": {
+      "name": "Kennis",
+      "about": "kennis"
+    },
+    "parents": {
+      "name": "Goedheid voor de ouders",
+      "about": "goedheid voor de ouders"
+    },
+    "orphans": {
+      "name": "Wezen",
+      "about": "wezen"
+    },
+    "dhikr": {
+      "name": "Het gedenken van Allah",
+      "about": "het gedenken van Allah"
+    },
+    "adl": {
+      "name": "Rechtvaardigheid",
+      "about": "rechtvaardigheid"
+    },
+    "jannah": {
+      "name": "Het Paradijs",
+      "about": "het Paradijs"
+    },
+    "tawakkul": {
+      "name": "Vertrouwen op Allah",
+      "about": "vertrouwen op Allah"
+    },
+    "honesty": {
+      "name": "Eerlijkheid",
+      "about": "eerlijkheid"
+    },
+    "forgiveness": {
+      "name": "Vergeving",
+      "about": "vergeving"
+    },
+    "family": {
+      "name": "Gezin en huwelijk",
+      "about": "gezin en huwelijk"
+    },
+    "prophets": {
+      "name": "De profeten",
+      "about": "de profeten"
+    },
+    "mercy_prophet": {
+      "name": "Het karakter van de Profeet",
+      "about": "het karakter van de Profeet"
+    },
+    "death": {
+      "name": "De dood en het hiernamaals",
+      "about": "de dood en het hiernamaals"
+    },
+    "creation": {
+      "name": "Tekenen in de schepping",
+      "about": "de tekenen in de schepping"
+    }
+  },
+  "groups": {
+    "aqidah": "Geloof",
+    "ibadat": "Aanbidding",
+    "akhlaq": "Karakter en omgang",
+    "usrah": "Gezin en samenleving",
+    "anbiya": "Profeten",
+    "qasas": "Verhalen en gebeurtenissen",
+    "kawn": "Het heelal en de natuur"
+  },
+  "title": "Koranverzen over {about}",
+  "desc": "{count} Koranverzen over {about}, uit de soera's {surahs} en andere, in het Arabisch met Nederlandse vertaling en recitatie.",
+  "descAll": "{count} Koranverzen over {about} ({surahs}), in het Arabisch met Nederlandse vertaling en recitatie.",
+  "index": "Thema's in de Koran",
+  "related": "Verwante thema's",
+  "all": "Alle thema's",
+  "count": "{count} verzen met vertaling",
+  "hTopics": "Thema's in soera {name}"
+}

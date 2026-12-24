@@ -69,13 +69,7 @@ export const SITEMAPS = {
           ...pageIndex.flatMap((p) => variants(`/quran/page/${p.number}`)),
           ...Array.from({ length: 60 }, (_, i) => variants(`/quran/hizb/${i + 1}`)).flat(),
           ...variants("/topics"),
-          // The Moses-and-al-Khidr topic is a story page in Arabic and English now (it 301s there).
-          ...TOPICS.filter((tp) => tp.slug !== "musa-alkhidr").flatMap((tp) =>
-            variants(`/topics/${tp.slug}`),
-          ),
-          ...MORE_TOPICS.filter((tp) => tp.slug !== "musa-alkhidr").flatMap((tp) =>
-            variants(`/topics/${tp.slug}`),
-          ),
+          ...[...TOPICS, ...MORE_TOPICS].flatMap((tp) => variants(`/topics/${tp.slug}`)),
           ...variants("/stories"),
           ...STORIES.filter((st) => st.published).flatMap((st) => variants(`/stories/${st.id}`)),
         ]

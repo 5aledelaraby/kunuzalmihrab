@@ -1,0 +1,117 @@
+{
+  "names": {
+    "sabr": {
+      "name": "Patience",
+      "about": "patience"
+    },
+    "tawbah": {
+      "name": "Repentance",
+      "about": "repentance"
+    },
+    "rahmah": {
+      "name": "The mercy of Allah",
+      "about": "the mercy of Allah"
+    },
+    "dua": {
+      "name": "Supplication (dua)",
+      "about": "supplication (dua)"
+    },
+    "salah": {
+      "name": "Prayer",
+      "about": "prayer"
+    },
+    "siyam": {
+      "name": "Fasting",
+      "about": "fasting"
+    },
+    "zakah": {
+      "name": "Zakah and charity",
+      "about": "zakah and charity"
+    },
+    "hajj": {
+      "name": "Hajj",
+      "about": "Hajj"
+    },
+    "taqwa": {
+      "name": "Taqwa (God-consciousness)",
+      "about": "taqwa (God-consciousness)"
+    },
+    "shukr": {
+      "name": "Gratitude",
+      "about": "gratitude"
+    },
+    "ilm": {
+      "name": "Knowledge",
+      "about": "knowledge"
+    },
+    "parents": {
+      "name": "Kindness to parents",
+      "about": "kindness to parents"
+    },
+    "orphans": {
+      "name": "Orphans",
+      "about": "orphans"
+    },
+    "dhikr": {
+      "name": "Remembrance of Allah",
+      "about": "the remembrance of Allah"
+    },
+    "adl": {
+      "name": "Justice",
+      "about": "justice"
+    },
+    "jannah": {
+      "name": "Paradise",
+      "about": "Paradise"
+    },
+    "tawakkul": {
+      "name": "Trust in Allah",
+      "about": "trust in Allah"
+    },
+    "honesty": {
+      "name": "Truthfulness",
+      "about": "truthfulness"
+    },
+    "forgiveness": {
+      "name": "Forgiveness",
+      "about": "forgiveness"
+    },
+    "family": {
+      "name": "Family and marriage",
+      "about": "family and marriage"
+    },
+    "prophets": {
+      "name": "The prophets",
+      "about": "the prophets"
+    },
+    "mercy_prophet": {
+      "name": "The Prophet's character",
+      "about": "the Prophet's character"
+    },
+    "death": {
+      "name": "Death and the hereafter",
+      "about": "death and the hereafter"
+    },
+    "creation": {
+      "name": "Signs in creation",
+      "about": "the signs in creation"
+    }
+  },
+  "groups": {
+    "aqidah": "Faith",
+    "ibadat": "Worship",
+    "akhlaq": "Character and dealings",
+    "usrah": "Family and society",
+    "anbiya": "Prophets",
+    "qasas": "Stories and events",
+    "kawn": "The universe and nature"
+  },
+  "title": "Quran verses about {about}",
+  "desc": "{count} verses of the Quran about {about}, from surahs {surahs} and others, in Arabic with their English meaning and recitation.",
+  "descAll": "{count} verses of the Quran about {about}, from {surahs}, in Arabic with their English meaning and recitation.",
+  "index": "Topics in the Quran",
+  "related": "Related topics",
+  "all": "All topics",
+  "count": "{count} verses with their meaning",
+  "hTopics": "Topics in {full}"
+}

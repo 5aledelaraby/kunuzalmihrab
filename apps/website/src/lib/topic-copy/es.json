@@ -1,0 +1,117 @@
+{
+  "names": {
+    "sabr": {
+      "name": "La paciencia",
+      "about": "la paciencia"
+    },
+    "tawbah": {
+      "name": "El arrepentimiento",
+      "about": "el arrepentimiento"
+    },
+    "rahmah": {
+      "name": "La misericordia de Allah",
+      "about": "la misericordia de Allah"
+    },
+    "dua": {
+      "name": "La súplica (dua)",
+      "about": "la súplica (dua)"
+    },
+    "salah": {
+      "name": "La oración",
+      "about": "la oración"
+    },
+    "siyam": {
+      "name": "El ayuno",
+      "about": "el ayuno"
+    },
+    "zakah": {
+      "name": "El azaque y la caridad",
+      "about": "el azaque y la caridad"
+    },
+    "hajj": {
+      "name": "La peregrinación (hajj)",
+      "about": "la peregrinación (hajj)"
+    },
+    "taqwa": {
+      "name": "La piedad (taqwa)",
+      "about": "la piedad (taqwa)"
+    },
+    "shukr": {
+      "name": "La gratitud",
+      "about": "la gratitud"
+    },
+    "ilm": {
+      "name": "El conocimiento",
+      "about": "el conocimiento"
+    },
+    "parents": {
+      "name": "La bondad con los padres",
+      "about": "la bondad con los padres"
+    },
+    "orphans": {
+      "name": "Los huérfanos",
+      "about": "los huérfanos"
+    },
+    "dhikr": {
+      "name": "El recuerdo de Allah",
+      "about": "el recuerdo de Allah"
+    },
+    "adl": {
+      "name": "La justicia",
+      "about": "la justicia"
+    },
+    "jannah": {
+      "name": "El Paraíso",
+      "about": "el Paraíso"
+    },
+    "tawakkul": {
+      "name": "La confianza en Allah",
+      "about": "la confianza en Allah"
+    },
+    "honesty": {
+      "name": "La veracidad",
+      "about": "la veracidad"
+    },
+    "forgiveness": {
+      "name": "El perdón",
+      "about": "el perdón"
+    },
+    "family": {
+      "name": "La familia y el matrimonio",
+      "about": "la familia y el matrimonio"
+    },
+    "prophets": {
+      "name": "Los profetas",
+      "about": "los profetas"
+    },
+    "mercy_prophet": {
+      "name": "El carácter del Profeta",
+      "about": "el carácter del Profeta"
+    },
+    "death": {
+      "name": "La muerte y la otra vida",
+      "about": "la muerte y la otra vida"
+    },
+    "creation": {
+      "name": "Los signos en la creación",
+      "about": "los signos en la creación"
+    }
+  },
+  "groups": {
+    "aqidah": "La fe",
+    "ibadat": "La adoración",
+    "akhlaq": "El carácter y el trato",
+    "usrah": "La familia y la sociedad",
+    "anbiya": "Los profetas",
+    "qasas": "Relatos y acontecimientos",
+    "kawn": "El universo y la naturaleza"
+  },
+  "title": "Versículos del Corán sobre {about}",
+  "desc": "{count} aleyas (versículos) del Corán sobre {about}, de las suras {surahs} y otras, en árabe con traducción al español y recitación.",
+  "descAll": "{count} aleyas (versículos) del Corán sobre {about} ({surahs}), en árabe con traducción al español y recitación.",
+  "index": "Temas del Corán",
+  "related": "Temas relacionados",
+  "all": "Todos los temas",
+  "count": "{count} aleyas con traducción",
+  "hTopics": "Temas de la sura {name}"
+}

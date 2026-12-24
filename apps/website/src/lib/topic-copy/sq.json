@@ -1,0 +1,117 @@
+{
+  "names": {
+    "sabr": {
+      "name": "Durimi",
+      "about": "durimin"
+    },
+    "tawbah": {
+      "name": "Pendimi",
+      "about": "pendimin"
+    },
+    "rahmah": {
+      "name": "Mëshira e Allahut",
+      "about": "mëshirën e Allahut"
+    },
+    "dua": {
+      "name": "Lutja (duaja)",
+      "about": "lutjen (duanë)"
+    },
+    "salah": {
+      "name": "Namazi",
+      "about": "namazin"
+    },
+    "siyam": {
+      "name": "Agjërimi",
+      "about": "agjërimin"
+    },
+    "zakah": {
+      "name": "Zekati dhe sadakaja",
+      "about": "zekatin dhe sadakanë"
+    },
+    "hajj": {
+      "name": "Haxhi",
+      "about": "haxhin"
+    },
+    "taqwa": {
+      "name": "Devotshmëria (takvaja)",
+      "about": "devotshmërinë (takvanë)"
+    },
+    "shukr": {
+      "name": "Mirënjohja",
+      "about": "mirënjohjen"
+    },
+    "ilm": {
+      "name": "Dituria",
+      "about": "diturinë"
+    },
+    "parents": {
+      "name": "Mirësia ndaj prindërve",
+      "about": "mirësinë ndaj prindërve"
+    },
+    "orphans": {
+      "name": "Jetimët",
+      "about": "jetimët"
+    },
+    "dhikr": {
+      "name": "Përmendja e Allahut",
+      "about": "përmendjen e Allahut"
+    },
+    "adl": {
+      "name": "Drejtësia",
+      "about": "drejtësinë"
+    },
+    "jannah": {
+      "name": "Xheneti",
+      "about": "xhenetin"
+    },
+    "tawakkul": {
+      "name": "Mbështetja tek Allahu",
+      "about": "mbështetjen tek Allahu"
+    },
+    "honesty": {
+      "name": "Sinqeriteti",
+      "about": "sinqeritetin"
+    },
+    "forgiveness": {
+      "name": "Falja",
+      "about": "faljen"
+    },
+    "family": {
+      "name": "Familja dhe martesa",
+      "about": "familjen dhe martesën"
+    },
+    "prophets": {
+      "name": "Profetët",
+      "about": "profetët"
+    },
+    "mercy_prophet": {
+      "name": "Karakteri i Profetit",
+      "about": "karakterin e Profetit"
+    },
+    "death": {
+      "name": "Vdekja dhe bota tjetër",
+      "about": "vdekjen dhe botën tjetër"
+    },
+    "creation": {
+      "name": "Shenjat në krijim",
+      "about": "shenjat në krijim"
+    }
+  },
+  "groups": {
+    "aqidah": "Besimi",
+    "ibadat": "Adhurimi",
+    "akhlaq": "Sjellja dhe marrëdhëniet",
+    "usrah": "Familja dhe shoqëria",
+    "anbiya": "Profetët",
+    "qasas": "Rrëfime dhe ngjarje",
+    "kawn": "Gjithësia dhe natyra"
+  },
+  "title": "Ajete të Kuranit për {about}",
+  "desc": "{count} ajete të Kuranit për {about}, nga suret {surahs} dhe të tjera, në arabisht me përkthim në shqip dhe recitim.",
+  "descAll": "{count} ajete të Kuranit për {about} ({surahs}), në arabisht me përkthim në shqip dhe recitim.",
+  "index": "Temat e Kuranit",
+  "related": "Tema të afërta",
+  "all": "Të gjitha temat",
+  "count": "{count} ajete me përkthim",
+  "hTopics": "Temat e sures {name}"
+}

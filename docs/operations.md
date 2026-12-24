@@ -25,14 +25,16 @@ A data refresh is a content change: review the diff, keep review items, and get 
 
 ## Environment variables
 
-| Variable                     | Where         | Meaning                                            |
-| ---------------------------- | ------------- | -------------------------------------------------- |
-| `ENVIRONMENT`                | API           | development / staging / production                 |
-| `ALLOW_UNVERIFIED_LICENSES`  | API           | show `pending` sources (ignored in production)     |
-| `ALLOWED_ORIGINS`            | API           | CORS allow-list                                    |
-| `MIHRAB_ENV`                 | website build | development / staging / production                 |
-| `MIHRAB_ALLOW_UNVERIFIED`    | website build | `false` to hide pending sources outside production |
-| `SITE_URL`, `PUBLIC_API_URL` | website build | canonical site URL; API base URL                   |
+| Variable                        | Where         | Meaning                                                                             |
+| ------------------------------- | ------------- | ----------------------------------------------------------------------------------- |
+| `ENVIRONMENT`                   | API           | development / staging / production                                                  |
+| `ALLOW_UNVERIFIED_LICENSES`     | API           | show `pending` sources; in production only together with the next one               |
+| `PUBLISH_PENDING_IN_PRODUCTION` | API           | `true` now: production shows `pending` sources ([licence-gate.md](licence-gate.md)) |
+| `MIHRAB_PUBLISH_PENDING`        | website build | the same for the website's production build; `true` now                             |
+| `ALLOWED_ORIGINS`               | API           | CORS allow-list                                                                     |
+| `MIHRAB_ENV`                    | website build | development / staging / production                                                  |
+| `MIHRAB_ALLOW_UNVERIFIED`       | website build | `false` to hide pending sources outside production                                  |
+| `SITE_URL`, `PUBLIC_API_URL`    | website build | canonical site URL; API base URL                                                    |
 
 ## Domain: kunuzalmihrab.com
 

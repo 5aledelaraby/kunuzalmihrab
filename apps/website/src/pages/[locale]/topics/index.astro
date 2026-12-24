@@ -3,30 +3,37 @@
  * Topics of the Quran, in groups. Arabic shows every topic (hand-picked ones and the ones built from
  * the Quran text, lib/topics-more.ts); other languages show the hand-picked topics.
  */
-import { formatNumber } from "@mihrab/i18n";
+import { formatNumber, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Base from "../../../layouts/Base.astro";
-import { SITE_URL, assertLocale, localePaths } from "../../../lib/site";
-import { TOPIC_CATEGORIES, TOPIC_CATEGORY, TOPICS } from "../../../lib/topics";
-import { MORE_TOPICS } from "../../../lib/topics-more";
 import { articleWords } from "../../../lib/articles-i18n";
-import { ARTICLE_LOCALES } from "../../../lib/site";
 import { pageSeo } from "../../../lib/page-seo";
+import { ARTICLE_LOCALES, SITE_URL, assertLocale, localePaths } from "../../../lib/site";
+import { topicGroup, topicName, topicsIn, topicWords } from "../../../lib/topic-copy";
+import { TOPIC_CATEGORIES } from "../../../lib/topics";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
 const L = articleWords(locale);
 const hasGuides = (ARTICLE_LOCALES as readonly string[]).includes(locale);
-const all = [
-  ...TOPICS.map((x) => ({ slug: x.slug, name: ar ? x.ar : x.en, cat: TOPIC_CATEGORY[x.slug] ?? "aqidah", count: x.keys.length })),
-  ...(ar ? MORE_TOPICS.map((x) => ({ slug: x.slug, name: x.ar, cat: x.cat, count: x.keys.length })) : []),
-];
-const groups = TOPIC_CATEGORIES.map((c) => ({ ...c, items: all.filter((x) => x.cat === c.id) })).filter((g) => g.items.length);
-const title = ar ? "مواضيع القرآن الكريم" : "Topics in the Quran";
+const words = topicWords(locale);
+const all = topicsIn(locale).map((x) => ({
+  slug: x.slug,
+  name: topicName(x.slug, locale),
+  cat: x.cat,
+  count: x.keys.length,
+}));
+const groups = TOPIC_CATEGORIES.map((c) => ({
+  id: c.id,
+  name: topicGroup(c.id, locale),
+  items: all.filter((x) => x.cat === c.id),
+})).filter((g) => g.items.length);
+const title = words.index;
+const seo = pageSeo(locale, "topics");
 const intro = ar
   ? `مواضيع القرآن الكريم في الإيمان، والعبادات، والأخلاق، والأسرة، وقصص الأنبياء، والكون — لكل موضوع آياته مع التفسير الميسّر والاستماع (عدد المواضيع: ${formatNumber("ar", all.length)}).`
-  : "Ayahs of the Quran gathered by topic — patience, repentance, mercy, prayer, supplication and more — each with its meaning.";
+  : seo.description;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
   "@context": "https://schema.org",
@@ -45,7 +52,7 @@ const jsonLd = [{
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+      { "@type": "ListItem", position: 1, name: t(locale, "nav.home"), item: `${siteRoot}/${locale}` },
       { "@type": "ListItem", position: 2, name: title, item: `${siteRoot}/${locale}/topics` },
     ],
   },
@@ -61,21 +68,21 @@ const COLORS: Record<string, string> = {
 };
 ---
 
-<Base locale={locale} {...pageSeo(locale, "topics")} path="/topics" jsonLd={jsonLd}>
+<Base locale={locale} {...seo} path="/topics" jsonLd={jsonLd}>
   <div class="container">
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/topics` }]} />
     <h1>{title}</h1>
     <p class="lead">{intro}</p>
-    <nav class="related-links" aria-label={ar ? "موارد قرآنية مرتبطة" : "Related Quran resources"}>
-      <a href={`/${locale}/quran`}>{ar ? "فهرس القرآن الكريم" : "Quran surah index"}</a>
+    <nav class="related-links" aria-label={t(locale, "nav.quran")}>
+      <a href={`/${locale}/quran`}>{t(locale, "nav.quran")}</a>
       {hasGuides && <a href={`/${locale}/guides`}>{L("أدلة القراءة والحفظ", "Reading and memorization guides")}</a>}
     </nav>
     {
       groups.length > 1 && (
-        <nav class="t-jump" aria-label={ar ? "أقسام المواضيع" : "Topic groups"}>
+        <nav class="t-jump" aria-label={title}>
           {groups.map((g) => (
             <a href={`#${g.id}`} style={`--c:${COLORS[g.id]}`}>
-              {ar ? g.ar : g.en} <span>{formatNumber(locale, g.items.length)}</span>
+              {g.name} <span>{formatNumber(locale, g.items.length)}</span>
             </a>
           ))}
         </nav>
@@ -84,15 +91,13 @@ const COLORS: Record<string, string> = {
     {
       groups.map((g) => (
         <section class="t-group" id={g.id} style={`--c:${COLORS[g.id]}`}>
-          <h2 class="t-head">{ar ? g.ar : g.en}</h2>
+          <h2 class="t-head">{g.name}</h2>
           <ul class="t-grid">
             {g.items.map((tp) => (
               <li>
                 <a class="card t-card" href={`/${locale}/topics/${tp.slug}`}>
                   <strong>{tp.name}</strong>
-                  <span class="muted">
-                    {formatNumber(locale, tp.count)} {ar ? "آية مع التفسير" : "ayahs with their meaning"}
-                  </span>
+                  <span class="muted">{words.count(tp.count)}</span>
                 </a>
               </li>
             ))}

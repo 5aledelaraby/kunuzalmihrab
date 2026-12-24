@@ -7,7 +7,7 @@ Production releases need the owner's explicit approval (brief rule 20).
 - [ ] `pnpm check` passes (typecheck, lint, unit/integration tests, data integrity gate).
 - [ ] `pnpm --filter @mihrab/api db:local:reset && pnpm --filter @mihrab/website build && pnpm test:e2e` passes (desktop + mobile).
 - [ ] `pnpm data:verify`: no failed cross-checks; review items acknowledged.
-- [ ] Every source displayed in production has `license_status = verified` (production enforces this anyway — confirm nothing important is unexpectedly hidden).
+- [ ] Licence gate: production shows `pending` sources (the gate is off, [licence-gate.md](licence-gate.md)). A new source in this release: its terms are read and its status recorded.
 - [ ] New migrations tested on a copy of production data; rollback plan written.
 - [ ] Content changes passed editorial review (status `approved`, reviewer recorded).
 - [ ] No secrets in the diff; dependencies audited.

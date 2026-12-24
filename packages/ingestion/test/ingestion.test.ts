@@ -150,7 +150,7 @@ describe("pipeline", () => {
     );
     const pending = await runIngestion(plan(good, "pending"), { runId: "r5", mode: "preview" });
     expect(pending.status).toBe("previewed");
-    expect(pending.warnings.join()).toContain("cannot be displayed in production");
+    expect(pending.warnings.join()).toContain("displayed in production only while the licence gate is off");
   });
 
   it("requires a named human approval to apply", async () => {

@@ -1,15 +1,17 @@
 ---
 /**
  * The end of a surah's page: short answers to what people ask about the surah, all read from the
- * Quran data (lib/surah-copy.ts), then links to its juz, its topics and its reciters. The linked
- * pages exist in Arabic and English, so only those two languages show the links.
+ * Quran data (lib/surah-copy.ts), then links to its topics. Arabic and English also link to its juz,
+ * hizb and pages and to its reciters: those pages exist in these two languages only.
  */
 import { formatNumber, t, type Locale } from "@mihrab/i18n";
 import { surah as surahOf } from "../lib/data";
 import { knownReciters } from "../lib/known-reciters";
+import { surahName } from "../lib/names";
 import { policy } from "../lib/site";
 import type { SurahCopy } from "../lib/surah-copy";
 import { topicsOfSurah } from "../lib/surah-topics";
+import { topicWords } from "../lib/topic-copy";
 
 interface Props {
   locale: Locale;
@@ -21,7 +23,8 @@ const ar = locale === "ar";
 const full = ar || locale === "en";
 const num = (v: number) => formatNumber(locale, v);
 const pages = [...new Set(surahOf(n).pages)];
-const topics = full ? topicsOfSurah(n, ar) : [];
+const topics = topicsOfSurah(n, locale);
+const topicsTitle = topicWords(locale).ofSurah(copy.full, surahName(surahOf(n), locale));
 const voices =
   full && policy.reciters
     ? knownReciters.filter((r) => r.recitations.some((m) => m.surahs.includes(n))).slice(0, 10)
@@ -58,7 +61,7 @@ const places = full
   {
     topics.length > 0 && (
       <nav aria-labelledby="surah-topics">
-        <h2 id="surah-topics">{ar ? `مواضيع في ${copy.full}` : `Topics in ${copy.full}`}</h2>
+        <h2 id="surah-topics">{topicsTitle}</h2>
         <ul>{topics.map((x) => <li><a href={`/${locale}/topics/${x.slug}`}>{x.name}</a></li>)}</ul>
       </nav>
     )
