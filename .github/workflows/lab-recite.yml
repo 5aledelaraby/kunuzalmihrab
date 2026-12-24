@@ -11,9 +11,13 @@ jobs:
       - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
       - name: The live speech service hears a short surah
         run: |
-          curl -fsS -o s.mp3 https://server8.mp3quran.net/afs/112.mp3
-          ffmpeg -v error -i s.mp3 -ac 1 -ar 16000 -c:a pcm_s16le s.wav
-          ls -l s.mp3 s.wav
+          i=0
+          for w in 001_001 001_002 001_003 001_004 002_001 002_002; do
+            i=$((i+1)); curl -fsSL -o w$i.mp3 https://audio.qurancdn.com/wbw/112_$w.mp3; file w$i.mp3
+            ffmpeg -v error -i w$i.mp3 -ac 1 -ar 16000 -c:a pcm_s16le w$i.wav; echo "file 'w$i.wav'" >> list
+          done
+          ffmpeg -v error -f concat -i list -ac 1 -ar 16000 -c:a pcm_s16le s.wav
+          ls -l s.wav
           curl -sS -o out.json -w 'http %{http_code} in %{time_total}s\n' -H 'content-type: audio/wav' \
             --data-binary @s.wav https://kunuzalmihrab.com/recite
           head -c 1500 out.json
