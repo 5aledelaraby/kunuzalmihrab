@@ -91,6 +91,17 @@ test.describe("Quran reading", () => {
     await expect(share).toHaveAttribute("title", "مشاركة السورة");
   });
 
+  test("the verse of the day stays in the reader's language", async ({ page }) => {
+    await page.route("**/qf/verses/by_key/**", (r) =>
+      r.fulfill({
+        json: { verse: { translations: [{ text: "Le sens en français.<sup foot_note=1>1</sup>" }] } },
+      }),
+    );
+    await page.goto("/fr");
+    await expect(page.locator("[data-daily-tafsir]")).toHaveText("Le sens en français.");
+    await expect(page.locator("[data-daily-ref]")).toHaveAttribute("href", /^\/fr\/quran\/\d+#v\d+-\d+$/);
+  });
+
   test("mushaf page and juz navigation come from the data", async ({ page }) => {
     await page.goto("/ar/quran/page/604");
     await expect(page.locator(".surah-divider")).toHaveCount(3);
