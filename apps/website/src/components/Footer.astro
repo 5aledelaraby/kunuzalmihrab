@@ -45,7 +45,7 @@ const guidesWord = articleWords(guidesLocale);
       // site's footer. Those pages still exist at their addresses.
       PUBLIC_SITE ? (
         <p class="muted links">
-          <a href={`/${locale}/encyclopedia`}>{t(locale, "nav.encyclopedia")}</a>
+          <a href={sectionHref(locale, "/encyclopedia")}>{t(locale, "nav.encyclopedia")}</a>
           <span aria-hidden="true">·</span>
           <a href={`/${guidesLocale}/guides`}>{guidesWord("الأدلة", "Guides")}</a>
           <span aria-hidden="true">·</span>
@@ -55,7 +55,7 @@ const guidesWord = articleWords(guidesLocale);
         <p class="muted links">
           <a href={`/${locale}/sources`}>{t(locale, "nav.sources")}</a>
           <span aria-hidden="true">·</span>
-          <a href={`/${locale}/encyclopedia`}>{t(locale, "nav.encyclopedia")}</a>
+          <a href={sectionHref(locale, "/encyclopedia")}>{t(locale, "nav.encyclopedia")}</a>
           <span aria-hidden="true">·</span>
           <span aria-hidden="true">·</span>
           <a href={`/${locale}/privacy`}>{t(locale, "nav.privacy")}</a>

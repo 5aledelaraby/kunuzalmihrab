@@ -1,5 +1,6 @@
 import type { Locale } from "@mihrab/i18n";
 import { useEffect, useState } from "react";
+import { fullLocale } from "../../lib/ayah-link";
 import { loadCatalog, type Catalog } from "../../lib/catalog";
 import { KEYS, read, write, type Bookmark, type HistoryEntry, type RecentAudio } from "../../lib/storage";
 
@@ -103,7 +104,7 @@ export default function Library({ locale, labels, surahNames }: Props) {
           <ul className="items">
             {favs.map((id) => (
               <li key={id}>
-                <a href={`/${locale}/reciters/${id}`}>{reciterName(id)}</a>
+                <a href={`/${fullLocale(locale)}/reciters/${id}`}>{reciterName(id)}</a>
                 <button
                   type="button"
                   className="btn"

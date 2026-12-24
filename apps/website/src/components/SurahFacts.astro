@@ -10,7 +10,7 @@ import QuotedHadith from "./QuotedHadith.astro";
 import { surah as surahOf } from "../lib/data";
 import { knownReciters } from "../lib/known-reciters";
 import { surahName } from "../lib/names";
-import { policy } from "../lib/site";
+import { policy, sectionHref } from "../lib/site";
 import type { SurahCopy } from "../lib/surah-copy";
 import { hadithOfSurah } from "../lib/surah-hadith";
 import { topicsOfSurah } from "../lib/surah-topics";
@@ -77,7 +77,7 @@ const places = full
         <h2 id="surah-voices">{ar ? `استمع إلى ${copy.full} بصوت` : `Listen to ${copy.full} by`}</h2>
         <ul>
           {voices.map((r) => (
-            <li><a href={`/${locale}/reciters/${r.id}`}>{ar ? r.nameAr : (r.nameEn ?? r.nameAr)}</a></li>
+            <li><a href={sectionHref(locale, `/reciters/${r.id}`)}>{ar ? r.nameAr : (r.nameEn ?? r.nameAr)}</a></li>
           ))}
         </ul>
       </nav>

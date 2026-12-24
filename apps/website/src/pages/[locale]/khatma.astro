@@ -115,6 +115,7 @@ const jsonLd = [{
 <script is:inline type="application/json" id="kh-data" set:html={jsonLdScript(data)} />
 
 <script>
+  import { fullLocale } from "../../lib/ayah-link";
   import { KEYS, read, write } from "../../lib/storage";
 
   type Plan = { days: number; start: string; done: number[] };
@@ -156,7 +157,7 @@ const jsonLd = [{
     };
     const label = (p: { from: number; to: number }) =>
       `${D.t.pages} ${n(p.from)}${p.to > p.from ? `–${n(p.to)}` : ""} · ${where(p.from)}`;
-    const pageHref = (page: number) => `/${D.locale}/quran/page/${page}`;
+    const pageHref = (page: number) => `/${fullLocale(D.locale)}/quran/page/${page}`;
     const dayIndex = (pl: Plan) => {
       const start = new Date(pl.start + "T00:00:00");
       const today = new Date();

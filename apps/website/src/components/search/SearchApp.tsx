@@ -1,6 +1,7 @@
 import type { Locale } from "@mihrab/i18n";
 import { SearchResponse, SuggestResponse } from "@mihrab/contracts";
 import { useEffect, useRef, useState, type SyntheticEvent } from "react";
+import { fullLocale } from "../../lib/ayah-link";
 import { LOCALE_TRANSLATION } from "../../lib/qf-translations";
 import { KEYS, pushCapped, read } from "../../lib/storage";
 import { textOfHtml, withoutElements } from "../../lib/html-text";
@@ -189,7 +190,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames, ayahCoun
     const [kind, key = ""] = entityId.split(":");
     return kind === "surah"
       ? `/${locale}/quran/${key}`
-      : `/${locale}/reciters/${key.replace(/^mp3quran-/, "")}`;
+      : `/${fullLocale(locale)}/reciters/${key.replace(/^mp3quran-/, "")}`;
   };
   const abort = useRef<AbortController | null>(null);
   const fmt = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : locale, { useGrouping: false });
@@ -215,7 +216,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames, ayahCoun
       case "hizb":
         return n <= 60
           ? {
-              href: `/${locale}/quran/hizb/${n}`,
+              href: `/${fullLocale(locale)}/quran/hizb/${n}`,
               label: ar ? `الحزب ${fmt.format(n)}` : plain(it.name),
               id: `hizb:${n}`,
             }
@@ -223,7 +224,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames, ayahCoun
       case "page":
         return n <= 604
           ? {
-              href: `/${locale}/quran/page/${n}`,
+              href: `/${fullLocale(locale)}/quran/page/${n}`,
               label: ar ? `الصفحة ${fmt.format(n)}` : plain(it.name),
               id: `page:${n}`,
             }

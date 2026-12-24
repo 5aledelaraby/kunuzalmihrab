@@ -4,7 +4,7 @@ import { normalizeArabic } from "@mihrab/search";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Base from "../../../layouts/Base.astro";
 import { reciters, riwayahById, riwayat } from "../../../lib/data";
-import { PUBLIC_SITE, SITE_URL, assertLocale, localePaths, policy } from "../../../lib/site";
+import { PUBLIC_SITE, SITE_URL, assertLocale, localePaths, policy, sectionHref } from "../../../lib/site";
 import { reciterDirectoryDescription } from "../../../lib/reciter-seo";
 import { pageSeo } from "../../../lib/page-seo";
 
@@ -33,7 +33,7 @@ const jsonLd = policy.reciters ? [{
       "@type": "ListItem",
       position: index + 1,
       name: locale === "ar" ? r.nameAr : (r.nameEn ?? r.nameAr),
-      url: `${SITE_URL}/${locale}/reciters/${r.id}`,
+      url: `${SITE_URL}${sectionHref(locale, `/reciters/${r.id}`)}`,
     })),
   },
 }] : [];
@@ -62,7 +62,7 @@ const jsonLd = policy.reciters ? [{
           <ul class="grid plain" id="rlist">
             {reciters.map((r) => (
               <li data-search={normalizeArabic(`${r.nameAr} ${r.nameEn ?? ""}`)} data-riwayat={`,${[...new Set(r.recitations.map((m) => m.riwayahId))].join(",")},`}>
-                <a class="card reciter" href={`/${locale}/reciters/${r.id}`}>
+                <a class="card reciter" href={sectionHref(locale, `/reciters/${r.id}`)}>
                   <span class="rc-avatar" aria-hidden="true" lang="ar">{[...r.nameAr.trim()][0]}</span>
                   <span class="rc-text">
                     <strong lang={locale === "ar" || !r.nameEn ? "ar" : undefined}>{locale === "ar" ? r.nameAr : (r.nameEn ?? r.nameAr)}</strong>
@@ -81,7 +81,7 @@ const jsonLd = policy.reciters ? [{
             <ul>
               {used.map((w) => (
                 <li>
-                  <a href={`/${locale}/reciters/riwayah/${w.id}`}>{locale === "ar" ? w.nameAr : (w.nameEn ?? w.nameAr)}</a>
+                  <a href={sectionHref(locale, `/reciters/riwayah/${w.id}`)}>{locale === "ar" ? w.nameAr : (w.nameEn ?? w.nameAr)}</a>
                 </li>
               ))}
             </ul>
