@@ -12,6 +12,7 @@ import TajweedLegend from "../../../components/TajweedLegend.astro";
 import Base from "../../../layouts/Base.astro";
 import { ayahByKey } from "../../../lib/data";
 import { SITE_URL, assertLocale, policy } from "../../../lib/site";
+import { storyTitle } from "../../../lib/story-copy";
 import { storiesOfTopic } from "../../../lib/surah-topics";
 import { topicCopy, topicGroup, topicName, topicsIn, topicWords } from "../../../lib/topic-copy";
 
@@ -107,7 +108,7 @@ const jsonLd = policy.quranText
           <ul>
             {stories.map((st) => (
               <li>
-                <a href={`/${locale}/stories/${st.id}`}>{ar ? (st.titleAr ?? `قصة ${st.ar}`) : (st.titleEn ?? st.en)}</a>
+                <a href={`/${locale}/stories/${st.id}`}>{storyTitle(st, ar ? "ar" : "en")}</a>
               </li>
             ))}
           </ul>

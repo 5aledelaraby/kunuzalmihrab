@@ -9,10 +9,12 @@ import { join } from "node:path";
 import { formatNumber, t } from "@mihrab/i18n";
 import AyahList from "../../../../components/AyahList.astro";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import QuotedHadith from "../../../../components/QuotedHadith.astro";
 import ReaderToolbar from "../../../../components/ReaderToolbar.astro";
 import Base from "../../../../layouts/Base.astro";
 import { ayahs, muyassar, surah as surahOf } from "../../../../lib/data";
 import { SITE_URL, assertLocale, policy } from "../../../../lib/site";
+import { hadithOfAyah } from "../../../../lib/surah-hadith";
 import { stripTashkeel } from "../../../../lib/text";
 import { TOPICS } from "../../../../lib/topics";
 import { MORE_TOPICS } from "../../../../lib/topics-more";
@@ -79,9 +81,13 @@ const title = known
     ? `﴿${a.textUthmani}﴾ ${where}`
     : `${where} مع الاستماع`;
 // The description is the ayah itself, as the owner asked: the first words of the verse, whole and
-// never cut mid-word. The explanation only fills what is left of the snippet.
+// never cut mid-word. The explanation only fills what is left of the snippet. A short ayah ends with
+// its place, since some come word for word in many places (31 times in ar-Rahman).
+const place = `سورة ${s.nameArabic}، الآية ${num(a.ayah)}، الصفحة ${num(a.page)}`;
 const description =
-  a.textUthmani.length <= 160
+  a.textUthmani.length <= 80
+    ? `﴿${a.textUthmani}﴾ (${place})${tafsir ? ` — التفسير الميسر: ${cut(tafsir, 200 - a.textUthmani.length)}` : ""}`
+    : a.textUthmani.length <= 160
     ? `﴿${a.textUthmani}﴾${tafsir ? ` — التفسير الميسر: ${cut(tafsir, 250 - a.textUthmani.length)}` : ""}`
     : `﴿${cut(a.textUthmani, 155)}﴾`;
 const label = (x: (typeof ayahs)[number]) => `${surahOf(x.surah).nameArabic} ${num(x.ayah)}`;
@@ -92,6 +98,7 @@ const ogImagePath = existsSync(join(process.cwd(), "public", "og", `surah-${a.su
   ? `/og/surah-${a.surah}.png`
   : undefined;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const hadith = hadithOfAyah(a.key);
 const jsonLd = [{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -124,6 +131,7 @@ const jsonLd = [{
       <ReaderToolbar locale={locale} playSurah={a.surah} ayahCount={s.versesCount} />
     </section>
     <AyahList locale={locale} ayahs={[a]} />
+    {hadith && <QuotedHadith title={hadith.title} list={hadith.list} />}
     <p class="ayah-context">
       <a class="btn btn-primary" href={`/${locale}/quran/${a.surah}#v${a.surah}-${a.ayah}`}>اقرأ الآية في سورة {s.nameArabic}</a>
       <a class="btn" href={`/${locale}/quran/page/${a.page}`}>الصفحة {num(a.page)} في المصحف</a>

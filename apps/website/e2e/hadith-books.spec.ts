@@ -22,4 +22,14 @@ test.describe("hadith collections", () => {
     await page.goto("/ar/hadith");
     await expect(page.locator(".hb-col")).toHaveCount(10);
   });
+
+  test("a surah page quotes the hadith about it and links to its place", async ({ page }) => {
+    await page.goto("/ar/quran/112");
+    const quoted = page.locator(".quoted-hadith");
+    await expect(quoted.locator("h2")).toHaveText("ما فضل سورة الإخلاص؟");
+    await expect(quoted.locator("figure")).toHaveCount(3);
+    await quoted.locator("figcaption a").first().click();
+    await expect(page).toHaveURL(/\/ar\/hadith\/bukhari\/66#h5013$/);
+    await expect(page.locator("#h5013")).toBeVisible();
+  });
 });
