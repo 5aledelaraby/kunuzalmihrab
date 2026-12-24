@@ -8,6 +8,14 @@ import { ENVIRONMENT, SITE_URL } from "../lib/site";
  * not pages) are kept out so crawls spend their time on the pages themselves.
  */
 const HELPERS = ["/v1/", "/qf/", "/qf-audio/", "/offline-audio/", "/audio-timing/"];
+/**
+ * The verses' translations (and the translators' names, /qf/resources/) are read after the page opens (scripts/qcom-reader.ts).
+ * With /qf/ closed, Google saw the surah pages of 17 languages with no word of the translation in
+ * them. The engines that run scripts may read that folder; the answers themselves are not indexed
+ * (X-Robots-Tag, apps/api/src/qf-proxy.ts).
+ */
+const RENDERERS = ["Googlebot", "Bingbot", "Applebot", "YandexBot"];
+const NEEDED = ["/qf/verses/by_chapter/", "/qf/resources/"];
 /** Single addresses, not folders: they start like the Turkish and Thai pages (/tr, /th). */
 const HELPER_FILES = ["/t", "/recite"];
 const BOTS = [
@@ -43,6 +51,8 @@ export const GET: APIRoute = () => {
           bots: BOTS,
           prefixes: HELPERS,
           exact: HELPER_FILES,
+          renderers: RENDERERS,
+          needed: NEEDED,
           sitemap: "/sitemap-index.xml",
         })
       : robotsTxt(SITE_URL, { allowIndexing: false, sitemap: "/sitemap-index.xml" });

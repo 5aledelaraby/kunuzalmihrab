@@ -212,17 +212,31 @@ export function robotsTxt(site: string, opts: { allowIndexing: boolean; sitemap:
  * page away from search engines from 11 to 25 December 2026. `prefixes` must therefore end with
  * "/"; an address that is one single file goes in `exact` and is written with "$" (end of address,
  * RFC 9309).
+ *
+ * `renderers` are the search engines that run a page's scripts before they index it, and `needed`
+ * the helper folders whose answers are part of what the reader sees. A closed folder is missing
+ * from the page they index, so they (and only they) may fetch it: the longer rule wins.
  */
 export function openRobotsTxt(
   site: string,
-  opts: { intro?: string[]; bots: string[]; prefixes: string[]; exact: string[]; sitemap: string },
+  opts: {
+    intro?: string[];
+    bots: string[];
+    prefixes: string[];
+    exact: string[];
+    renderers?: string[];
+    needed?: string[];
+    sitemap: string;
+  },
 ): string {
-  const open = opts.prefixes.find((p) => !p.endsWith("/"));
+  const open = [...opts.prefixes, ...(opts.needed ?? [])].find((p) => !p.endsWith("/"));
   if (open !== undefined) throw new Error(`robots.txt: "${open}" would also block longer addresses`);
+  const allow = (bot: string) =>
+    ["/", ...(opts.renderers?.includes(bot) ? (opts.needed ?? []) : [])].map((p) => `Allow: ${p}`);
   const rules = [...opts.prefixes, ...opts.exact.map((p) => `${p}$`)].map((p) => `Disallow: ${p}`);
   return [
     ...(opts.intro?.length ? [...opts.intro.map((l) => `# ${l}`), ""] : []),
-    ...[...opts.bots, "*"].flatMap((bot) => [`User-agent: ${bot}`, "Allow: /", ...rules, ""]),
+    ...[...opts.bots, "*"].flatMap((bot) => [`User-agent: ${bot}`, ...allow(bot), ...rules, ""]),
     `Sitemap: ${trimSlash(site)}${opts.sitemap}`,
     "",
   ].join("\n");

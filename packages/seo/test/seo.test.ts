@@ -129,6 +129,19 @@ describe("robots.txt of the live site", () => {
     expect(body).toContain("Sitemap: https://s/sitemap-index.xml\n");
   });
 
+  it("lets the engines that run scripts read what the page shows", () => {
+    const txt = openRobotsTxt("https://s", {
+      bots: ["Googlebot", "GPTBot"],
+      prefixes: ["/qf/"],
+      exact: [],
+      renderers: ["Googlebot"],
+      needed: ["/qf/verses/"],
+      sitemap: "/s.xml",
+    });
+    expect(txt).toContain("User-agent: Googlebot\nAllow: /\nAllow: /qf/verses/\nDisallow: /qf/\n");
+    expect(txt).toContain("User-agent: GPTBot\nAllow: /\nDisallow: /qf/\n");
+  });
+
   it("refuses a prefix that would also block longer addresses", () => {
     expect(() =>
       openRobotsTxt("https://s", { bots: [], prefixes: ["/t"], exact: [], sitemap: "/s.xml" }),
