@@ -28,6 +28,10 @@ export interface RecitersDataset {
 export function loadRecitersDataset(dir: string = DEFAULT_RECITERS_DIR): RecitersDataset {
   const read = (name: string) => readFileSync(join(dir, name));
   const manifest = RecitersManifestSchema.parse(JSON.parse(read("manifest.json").toString("utf8")));
+  // A file the manifest does not list has no checksum, so a change in it would pass unseen.
+  const listed = new Set(manifest.files.map((f) => f.path));
+  for (const file of ["reciters.json", "riwayat.json", "moshaf-types.json"])
+    if (!listed.has(file)) throw new Error(`The manifest has no checksum for ${file}`);
   for (const f of manifest.files) {
     const actual = createHash("sha256").update(read(f.path)).digest("hex");
     if (actual !== f.sha256) throw new Error(`Checksum mismatch for ${f.path}`);
