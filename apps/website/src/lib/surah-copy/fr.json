@@ -1,0 +1,22 @@
+{
+  "full": "Sourate {name}",
+  "title": "Sourate {name} : texte arabe, traduction et écoute",
+  "desc": "Lisez la sourate {name} en entier : {count} versets en arabe avec la traduction en français, sourate {place}, pages {pages}. Écoutez la récitation et suivez verset par verset.",
+  "mk": "mecquoise",
+  "md": "médinoise",
+  "h": "À propos de la sourate {name}",
+  "qCount": "Combien de versets compte la sourate {name} ?",
+  "aCount": "La sourate {name} compte {count} versets.",
+  "qWhere": "Dans quel juz et à quelles pages se trouve la sourate {name} ?",
+  "aWhere": "Juz’ : {juz}. Hizb : {hizb}. Pages du mushaf de Médine : {pages}.",
+  "qPlace": "La sourate {name} est-elle mecquoise ou médinoise ?",
+  "aPlace": "La sourate {name} est {place}. Dans l’ordre de la révélation, elle porte le numéro {order}.",
+  "qNumber": "Quel est le numéro de la sourate {name} dans le Coran ?",
+  "aNumber": "La sourate {name} est la sourate n° {n} sur 114.",
+  "prev": "Avant elle : {prev}.",
+  "next": "Après elle : {next}.",
+  "qSajdah": "Y a-t-il une prosternation dans la sourate {name} ?",
+  "aSajdah": "Oui, au verset {ayahs}.",
+  "qBig": "Comment lire la sourate {name} en gros caractères ?",
+  "aBig": "Ouvrez « {settings} » au-dessus de la sourate et appuyez sur « {larger} »."
+}

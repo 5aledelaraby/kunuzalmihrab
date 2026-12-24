@@ -37,7 +37,7 @@ const counts = surahs.map((s) => s.versesCount);
     <ol class="nav-list" data-nav-list="surah">
       {
         surahs.map((s) => (
-          <li data-q={`${s.number} ${s.nameArabic} ${s.nameSimple.toLowerCase()}`}>
+          <li data-q={`${s.number} ${s.nameArabic} ${s.nameSimple.toLowerCase()} ${name(s.number).toLowerCase()}`}>
             <a href={`/${locale}/quran/${s.number}`} aria-current={s.number === surah ? "true" : undefined}>
               <span class="n">{num(s.number)}</span>
               {name(s.number)}

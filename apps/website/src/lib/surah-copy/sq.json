@@ -1,0 +1,22 @@
+{
+  "full": "Surja {name}",
+  "title": "Surja {name}: arabisht, përkthim dhe dëgjim",
+  "desc": "Lexoni të plotë suren {name}: {count} ajete në arabisht me përkthim në shqip, sure {place}, faqet {pages}. Dëgjoni recitimin dhe ndiqeni ajet pas ajeti.",
+  "mk": "mekase",
+  "md": "medinase",
+  "h": "Rreth sures {name}",
+  "qCount": "Sa ajete ka surja {name}?",
+  "aCount": "Surja {name} ka {count} ajete.",
+  "qWhere": "Në cilin xhuz dhe në cilat faqe është surja {name}?",
+  "aWhere": "Xhuzi: {juz}. Hizbi: {hizb}. Faqet në mushafin e Medinës: {pages}.",
+  "qPlace": "A është surja {name} mekase apo medinase?",
+  "aPlace": "Surja {name} është {place}. Sipas radhës së shpalljes ka numrin {order}.",
+  "qNumber": "Cili është numri i sures {name} në Kuran?",
+  "aNumber": "Surja {name} është surja numër {n} nga 114.",
+  "prev": "Para saj është {prev}.",
+  "next": "Pas saj vjen {next}.",
+  "qSajdah": "A ka sexhde në suren {name}?",
+  "aSajdah": "Po, në ajetin {ayahs}.",
+  "qBig": "Si ta lexoj suren {name} me shkronja më të mëdha?",
+  "aBig": "Hapni “{settings}” mbi suren dhe shtypni “{larger}”."
+}

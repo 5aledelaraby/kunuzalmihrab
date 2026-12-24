@@ -1,0 +1,22 @@
+{
+  "full": "Surah {name}",
+  "title": "Surah {name}: teks Arab, terjemahan dan audio",
+  "desc": "Baca Surah {name} penuh {count} ayat dalam tulisan Arab dengan terjemahan bahasa Melayu, surah {place}, halaman {pages}. Dengar bacaannya dan ikuti ayat demi ayat.",
+  "mk": "Makkiyah",
+  "md": "Madaniyah",
+  "h": "Tentang Surah {name}",
+  "qCount": "Surah {name} ada berapa ayat?",
+  "aCount": "Surah {name} mempunyai {count} ayat.",
+  "qWhere": "Surah {name} dalam juzuk berapa dan muka surat berapa?",
+  "aWhere": "Surah {name} terletak dalam juzuk {juz}, hizb {hizb}, muka surat {pages} dalam mushaf Madinah.",
+  "qPlace": "Adakah Surah {name} surah Makkiyah atau Madaniyah?",
+  "aPlace": "Surah {name} ialah surah {place}. Mengikut susunan penurunan wahyu, ia yang ke-{order}.",
+  "qNumber": "Surah {name} surah yang ke berapa dalam al-Quran?",
+  "aNumber": "Surah {name} ialah surah ke-{n} daripada 114 surah.",
+  "prev": "Sebelumnya Surah {prev}.",
+  "next": "Selepasnya Surah {next}.",
+  "qSajdah": "Adakah ayat sajdah dalam Surah {name}?",
+  "aSajdah": "Ada, pada ayat {ayahs}.",
+  "qBig": "Bagaimana membaca Surah {name} dengan tulisan besar?",
+  "aBig": "Buka “{settings}” di atas surah dan tekan “{larger}”."
+}
