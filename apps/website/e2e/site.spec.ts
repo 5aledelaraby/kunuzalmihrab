@@ -76,6 +76,22 @@ test.describe("Quran reading", () => {
     await expect(page).toHaveURL(/\/ar\/quran\/18$/);
   });
 
+  test("the back button returns to the page before, or goes up a level when there is none", async ({
+    page,
+    context,
+  }) => {
+    await page.goto("/ar/reciters");
+    await page.locator(".site-footer a[href='/ar/asmaa']").click();
+    await expect(page).toHaveURL(/\/ar\/asmaa$/);
+    await page.locator("[data-back]").click();
+    await expect(page).toHaveURL(/\/ar\/reciters$/);
+
+    const direct = await context.newPage();
+    await direct.goto("/ar/quran/112");
+    await direct.locator("[data-back]").click();
+    await expect(direct).toHaveURL(/\/ar\/quran$/);
+  });
+
   test("mushaf page and juz navigation come from the data", async ({ page }) => {
     await page.goto("/ar/quran/page/604");
     await expect(page.locator(".surah-divider")).toHaveCount(3);

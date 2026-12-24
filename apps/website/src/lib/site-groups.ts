@@ -23,7 +23,7 @@ export const SITE_GROUPS: SiteGroup[] = [
       { href: "/khatma", label: "nav.khatma" },
       { href: "/topics", label: "nav.topics" },
       { href: "/quran/fahras", label: "nav.surahIndex" },
-      { href: "/quran/juz/1", label: "nav.juz" },
+      { href: "/quran/juz", label: "nav.juz" },
       { href: "/quran/hizb/1", label: "nav.hizb" },
       { href: "/quran/sajdah", label: "nav.sajdah" },
       { href: "/duas", label: "nav.duas" },
