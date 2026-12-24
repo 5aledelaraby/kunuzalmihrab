@@ -14,9 +14,10 @@ jobs:
       - id: p
         run: |
           echo "m=$(jq -c '
-            [ .refs[] as $r | .jobs[] as $j |
+            . as $c | [ .refs[] as $r | .jobs[] as $j | $c |
               if $j == "lh" then ({ref:$r,job:"lh",part:"1",args:"/ar /ar/quran/36"},{ref:$r,job:"lh",part:"2",args:"/ar/quran/2 /ar/reciters"},{ref:$r,job:"lh",part:"3",args:"/ar/search /ar/qibla /en"})
               elif $j == "shots" then (range(0;4) | {ref:$r,job:"shots",part:tostring,args:""})
+              elif $j == "inpab" then {ref:$r,job:"inpab",part:"1",args:(.base // "main")}
               else {ref:$r,job:$j,part:"1",args:""} end ] | {include:.}' lab/run.json)" >> "$GITHUB_OUTPUT"
   go:
     needs: plan
@@ -55,6 +56,19 @@ jobs:
           MIHRAB_PUBLISH_PENDING: "true"
           SITE_URL: https://kunuzalmihrab.com
           PUBLIC_API_URL: https://kunuzalmihrab.com
+      - name: The other version, on the same machine
+        if: matrix.job == 'inpab'
+        run: |
+          mv site/apps/website/dist /tmp/dist-b
+          cd site && git fetch -q --depth 1 origin "${{ matrix.args }}" && git checkout -qf FETCH_HEAD
+          pnpm install --frozen-lockfile > /dev/null && bash scripts/fetch-private-data.sh && pnpm db:seed:generate > /dev/null
+          pnpm --filter @mihrab/website build > /tmp/build2.log 2>&1 || { tail -50 /tmp/build2.log; exit 1; }
+        env:
+          DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
+          MIHRAB_ENV: production
+          MIHRAB_PUBLISH_PENDING: "true"
+          SITE_URL: https://kunuzalmihrab.com
+          PUBLIC_API_URL: https://kunuzalmihrab.com
       - name: Tools
         run: |
           mkdir -p /tmp/t && cp -r lab /tmp/t/lab && cd /tmp/t
@@ -70,6 +84,9 @@ jobs:
           mkdir -p "$O"
           case "${{ matrix.job }}" in
             lh) node lab/lh.mjs "$O" https://localhost:4443 5 ${{ matrix.args }} ;;
+            inpab)
+              node lab/serve.mjs /tmp/dist-b 4444 & sleep 2
+              for i in 1 2 3; do for v in "a 4443" "b 4444"; do set -- $v; mkdir -p "$O/$1$i"; node lab/inp.mjs "$O/$1$i" https://localhost:$2; done; done ;;
             inp) node lab/inp.mjs "$O" https://localhost:4443 ;;
             shots) jq '[to_entries[] | select(.key % 4 == ${{ matrix.part }}) | .value]' lab/pages.json > /tmp/p.json; node lab/shots.mjs "$O" https://localhost:4443 /tmp/p.json ;;
           esac

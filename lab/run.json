@@ -1,1 +1,1 @@
-{"refs":["perf/first-load"],"jobs":["lh","inp","shots"]}
+{"refs":["perf/first-load"],"base":"main","jobs":["inpab"]}
