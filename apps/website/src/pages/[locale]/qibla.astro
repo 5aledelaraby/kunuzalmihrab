@@ -166,7 +166,10 @@ const cards = [
 
   function init() {
     const found = document.querySelector<HTMLElement>("[data-qibla]");
-    if (!found) return;
+    // astro:page-load can fire before this module runs on a direct visit, so the page also starts
+    // itself here; the ready flag keeps a second run off the same markup.
+    if (!found || found.dataset.ready === "1") return;
+    found.dataset.ready = "1";
     const root: HTMLElement = found;
     const T = JSON.parse(root.dataset.t ?? "{}") as Record<string, string>;
     const ar = root.dataset.locale === "ar";
@@ -370,6 +373,7 @@ const cards = [
     };
   }
   document.addEventListener("astro:page-load", init);
+  if (document.readyState !== "loading") init();
 </script>
 
 <style>
