@@ -7,8 +7,8 @@
  * mistake and follow a live recitation sent in short parts. Nothing is stored. Only the site's own
  * pages may call it (Origin check), recordings are capped in size, and each Worker instance spaces
  * calls from one address (generous enough for a class reciting on one network). Workers AI's free
- * daily allowance is the hard ceiling: past it the page says the service is busy instead of
- * costing anything.
+ * daily allowance is the hard ceiling: past it the answer is "quota" (the page says so and keeps
+ * the recitation) instead of costing anything.
  */
 export interface ReciteEnv {
   AI?: { run(model: string, input: Record<string, unknown>): Promise<unknown> };
@@ -65,6 +65,9 @@ function limited(ip: string, now: number): boolean {
   return false;
 }
 
+/** Workers AI refuses for the rest of the day (UTC): its free daily allocation is used up. */
+const outOfAllowance = (err: unknown) => /\b3036\b|daily free allocation/i.test(String(err));
+
 export async function handleRecite(request: Request, env: ReciteEnv, now = Date.now()): Promise<Response> {
   if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
   const origin = request.headers.get("origin");
@@ -91,7 +94,8 @@ export async function handleRecite(request: Request, env: ReciteEnv, now = Date.
         task: "transcribe",
         vad_filter: true,
       });
-    } catch {
+    } catch (err) {
+      if (outOfAllowance(err)) throw err;
       out = await env.AI.run(RECITE_MODEL, {
         audio: { body: b64, contentType: "audio/wav" },
         language: "ar",
@@ -139,6 +143,6 @@ export async function handleRecite(request: Request, env: ReciteEnv, now = Date.
     return json({ text, speech: Math.max(0, end - start), words });
   } catch (err) {
     console.error(JSON.stringify({ level: "error", route: "recite", error: String(err).slice(0, 300) }));
-    return json({ error: "busy" }, 503);
+    return json({ error: outOfAllowance(err) ? "quota" : "busy" }, 503);
   }
 }

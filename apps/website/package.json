@@ -9,6 +9,7 @@
     "build": "tsx scripts/og-surahs.ts && astro build && node scripts/offline-manifest.mjs",
     "preview": "wrangler dev --port 4321",
     "typecheck": "astro check",
+    "test": "vitest run",
     "test:e2e": "playwright test",
     "social:build": "tsx scripts/social-posts.ts",
     "social:videos": "tsx scripts/social-videos.ts",

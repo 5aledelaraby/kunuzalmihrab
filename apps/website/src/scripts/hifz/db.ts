@@ -67,19 +67,3 @@ export async function prune(sessionIds: string[], clipKeys: string[], maxSession
 export async function clearAll() {
   for (const store of STORES) for (const k of await allKeys(store)) await deleteBlob(store, k);
 }
-
-/** Plays a kept recording; resolves false when it is not there. */
-export async function playKept(store: Store, key: string, audio: HTMLAudioElement): Promise<boolean> {
-  const blob = await getBlob(store, key);
-  if (!blob) return false;
-  const url = URL.createObjectURL(blob);
-  audio.src = url;
-  audio.onended = () => URL.revokeObjectURL(url);
-  try {
-    await audio.play();
-    return true;
-  } catch {
-    URL.revokeObjectURL(url);
-    return false;
-  }
-}

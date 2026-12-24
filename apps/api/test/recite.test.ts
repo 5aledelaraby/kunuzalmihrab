@@ -103,6 +103,31 @@ describe("recite (speech to text)", () => {
         .status;
     expect(last).toBe(429);
   });
+  it("tells a used-up daily allowance from a busy service", async () => {
+    let calls = 0;
+    const failing = (message: string) => ({
+      AI: {
+        run: async () => {
+          calls++;
+          throw new Error(message);
+        },
+      },
+    });
+    const ask = async (message: string) => {
+      calls = 0;
+      const res = await handleRecite(post(wav(20_000), { "cf-connecting-ip": "8.8.4.4" }), failing(message));
+      return { status: res.status, ...((await res.json()) as { error: string }), calls };
+    };
+    // Nothing is tried again today: the second audio format would be refused as well.
+    expect(
+      await ask("3036: you have used up your daily free allocation of 10,000 neurons, please upgrade"),
+    ).toEqual({ status: 503, error: "quota", calls: 1 });
+    expect(await ask("3040: Capacity temporarily exceeded, please try again.")).toEqual({
+      status: 503,
+      error: "busy",
+      calls: 2,
+    });
+  });
   it("obeys the shared rate-limiting binding when there is one", async () => {
     const keys: string[] = [];
     const env = {

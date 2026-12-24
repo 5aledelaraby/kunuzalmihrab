@@ -45,15 +45,19 @@ export function initProgress(c: Ctx) {
     const out: HTMLButtonElement[] = [];
     if (m.s && m.c !== undefined) {
       const b = button(`▶ ${T.myVoice}`, "btn hz-play-mini");
-      b.onclick = async () => {
-        if (!(await c.playKeptClip(m.s!, m.c!))) {
+      c.player(b, async () => {
+        const ok = await c.playKeptClip(m.s!, m.c!);
+        if (!ok) {
           b.disabled = true;
           c.say(ar ? "لم يعد هذا التسجيل محفوظًا." : tx("This recording is no longer kept."));
         }
-      };
+        return ok;
+      });
       out.push(b);
     }
-    out.push(button(`▶ ${T.sheikh}`, "btn hz-play-mini", () => void c.playWord(m.k, m.w)));
+    const sheikh = button(`▶ ${T.sheikh}`, "btn hz-play-mini");
+    c.player(sheikh, () => c.playWord(m.k, m.w));
+    out.push(sheikh);
     return out;
   }
 
@@ -232,14 +236,13 @@ export function initProgress(c: Ctx) {
         const actions = c.el("div", "hz-actions");
         if (e.audio && e.id) {
           const b = button(`▶ ${T.playSession}`, "btn hz-play-mini");
-          b.onclick = async () => {
+          c.player(b, async () => {
             const blob = await getBlob("audio", e.id!);
-            if (blob) c.playBlob(blob);
-            else {
-              b.disabled = true;
-              c.say(ar ? "لم يعد هذا التسجيل محفوظًا." : tx("This recording is no longer kept."));
-            }
-          };
+            if (blob) return c.playBlob(blob);
+            b.disabled = true;
+            c.say(ar ? "لم يعد هذا التسجيل محفوظًا." : tx("This recording is no longer kept."));
+            return false;
+          });
           actions.append(b);
         }
         const ms = e.id ? (P.me.mistakes ?? []).filter((m) => m.s === e.id && m.t !== "peek") : [];
@@ -314,7 +317,11 @@ export function initProgress(c: Ctx) {
   });
   extSurah.value = "1";
   fillExt();
-  c.$<HTMLButtonElement>("[data-ext-save]").onclick = async () => {
+  const extSave = c.$<HTMLButtonElement>("[data-ext-save]");
+  extSave.onclick = async () => {
+    // One press, one entry.
+    extSave.disabled = true;
+    setTimeout(() => (extSave.disabled = false), 1000);
     const s = Number(extSurah.value);
     const a = Math.min(Number(extFrom.value), Number(extTo.value));
     const b = Math.max(Number(extFrom.value), Number(extTo.value));
@@ -337,8 +344,12 @@ export function initProgress(c: Ctx) {
     sessions();
   };
   let armed = 0;
+  let since = 0;
   const clearBtn = c.$<HTMLButtonElement>("[data-clear-audio]");
   clearBtn.onclick = async () => {
+    // A fast double press is one press, not a confirmation.
+    if (armed && Date.now() - since < 600) return;
+    since = Date.now();
     if (!armed) {
       clearBtn.textContent = T.resetConfirm ?? "";
       armed = window.setTimeout(() => {

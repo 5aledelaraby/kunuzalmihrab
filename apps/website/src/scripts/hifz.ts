@@ -1,18 +1,20 @@
 /**
  * The memorization section (pages/[locale]/hifz.astro): احفظ، سمّع، راجع، تقدّمي، خطتي، للمعلّم.
  * Helpers: hifz/store.ts (students, spaced repetition, sessions, mistakes, goals, badges),
- * hifz/align.ts (comparing words), hifz/voice.ts (recording, speech to text), hifz/live.ts and
- * hifz/live-ui.ts (live recitation), hifz/tajweed.ts (an ayah's tajweed rules), hifz/db.ts
- * (recordings kept on the device), hifz/progress-ui.ts, hifz/plan-ui.ts, hifz/identify-ui.ts.
+ * hifz/align.ts (comparing words), hifz/voice.ts (recording, speech to text), hifz/live-ui.ts and
+ * hifz/session.ts (live recitation), hifz/card-ui.ts (one ayah at a time), hifz/tajweed.ts (an
+ * ayah's tajweed rules), hifz/sound.ts (one sound at a time), hifz/db.ts (recordings kept on the
+ * device), hifz/progress-ui.ts, hifz/plan-ui.ts, hifz/identify-ui.ts.
  * Audio is the chosen reciter's surah recording with ayah and word timings
  * (/audio-timing/{recitation}/{surah}.json); ayah texts are /data/surah/{n}.json (Uthmani).
  */
 import { loadCatalog, type CatalogRecitation } from "../lib/catalog";
-import { tajweedNodes } from "../lib/qcom";
-import { align, plainWord, toWords, type WordState } from "./hifz/align";
+import { plainWord } from "./hifz/align";
 import { earnedBadges, BADGES, type BadgeStats } from "./hifz/badges";
-import { playKept, prune, putBlob } from "./hifz/db";
+import { initCard } from "./hifz/card-ui";
+import { getBlob, prune, putBlob } from "./hifz/db";
 import { initIdentify } from "./hifz/identify-ui";
+import { defaultEngine } from "./hifz/session";
 import { initLive } from "./hifz/live-ui";
 import { mushafWords, useGlyph } from "./hifz/mushaf-layout";
 import { initQuiz } from "./hifz/quiz-ui";
@@ -21,21 +23,22 @@ import { differentWords, keyIndex, similarTo } from "./hifz/similar";
 import { speechSupported } from "./hifz/speech";
 import { initPlan } from "./hifz/plan-ui";
 import { initProgress } from "./hifz/progress-ui";
+import { Awake, Turn } from "./hifz/sound";
 import { Progress, byKey, dayNumber, type Mistake, type Range } from "./hifz/store";
-import { RULES, rulesOf, tajweedHtml, tajweedWords } from "./hifz/tajweed";
 import {
   button,
   el,
   arCount,
-  quietSite,
   selfRated,
   type Ctx,
   type Data,
+  type Mode,
+  type Panel,
   type Problem,
   type Saved,
   type SessionData,
 } from "./hifz/ui";
-import { Recorder, ReciteError, prepare, transcribe, voiceSupported } from "./hifz/voice";
+import { voiceSupported } from "./hifz/voice";
 import { tx } from "./hifz/tx";
 
 type Timed = { ayah: number; start: number; end: number; words?: [number, number, number][] };
@@ -64,7 +67,11 @@ const timingOf = (rid: string, s: number) => {
       fetch(`/audio-timing/${rid}/${s}.json`)
         .then((r) => (r.ok ? (r.json() as Promise<{ ayahs: Timed[] }>) : null))
         .then((b) => b?.ayahs ?? null)
-        .catch(() => null),
+        .catch(() => {
+          // The connection: asked for again at the next press.
+          timings.delete(k);
+          return null;
+        }),
     );
   return timings.get(k)!;
 };
@@ -92,6 +99,9 @@ const wordsOf = async (key: string) => {
 };
 
 function init(D: Data) {
+  /** Aborted when the reader leaves the page: everything on the document or window ends with it. */
+  const leaving = new AbortController();
+  const bye = leaving.signal;
   const ar = D.locale === "ar";
   const T = D.t;
   const num = (n: number) => (ar ? n.toLocaleString("ar-EG") : String(n));
@@ -200,7 +210,9 @@ function init(D: Data) {
         });
 
   let tab = "learn";
+  /** Going to another tab never loses anything: a recitation waits, paused, for the way back. */
   const showTab = (name: string) => {
+    const from = tab;
     tab = name;
     document
       .querySelectorAll("[data-tab]")
@@ -209,10 +221,12 @@ function init(D: Data) {
       .querySelectorAll<HTMLElement>("[data-pane]")
       .forEach((p) => (p.hidden = p.dataset.pane !== name));
     $("[data-range]").hidden = name === "review" || name === "plan" || name === "progress";
-    if (name !== "learn") stopLearn();
-    if (name !== "test") {
-      stopAudio();
-      live?.cancel();
+    if (name !== from) {
+      if (name !== "learn") stopLearn();
+      turn.stop();
+      identify?.cancel();
+      if (from === "test" && shown) panels?.[shown].leave();
+      if (name === "test" && shown) panels?.[shown].show();
     }
     if (name === "review") renderReview();
     if (name === "progress") progress?.render();
@@ -223,8 +237,11 @@ function init(D: Data) {
     .forEach((b) => (b.onclick = () => showTab(b.dataset.tab!)));
   // The modules are made once the page's own parts are ready (see the end of init).
   let live: ReturnType<typeof initLive> | null = null;
-  let reveal: ReturnType<typeof initReveal> | null = null;
-  let quiz: ReturnType<typeof initQuiz> | null = null;
+  let card: ReturnType<typeof initCard> | null = null;
+  let identify: ReturnType<typeof initIdentify> | null = null;
+  /** The ways of reciting, and the one whose panel is on the page. */
+  let panels: Record<Mode, Panel> | null = null;
+  let shown: Mode | null = null;
   let progress: ReturnType<typeof initProgress> | null = null;
   let plan: ReturnType<typeof initPlan> | null = null;
 
@@ -314,23 +331,26 @@ function init(D: Data) {
 
   // ---------- reciters (those with ayah timings) ----------
   let recs: CatalogRecitation[] = [];
-  const ready = Promise.all([
-    loadCatalog(),
-    fetch("/audio-timing/reads.json").then((r) => r.json() as Promise<{ recitations: number[] }>),
-  ])
-    .then(([cat, reads]) => {
-      const ok = new Set(reads.recitations);
-      recs = cat.recitations.filter((r) => ok.has(r.id));
-      recs.sort((a, b) => Number(b.id >= 900000) - Number(a.id >= 900000));
-      for (const r of recs) {
-        const name = ar ? r.reciterAr : (r.reciterEn ?? r.reciterAr);
-        const style = ar ? r.nameAr : (r.nameEn ?? r.nameAr);
-        sel.reciter.add(new Option(style ? `${name} — ${style}` : name, String(r.id)));
-      }
-      const want = P.me.reciter && recs.some((r) => String(r.id) === P.me.reciter) ? P.me.reciter : "900007";
-      sel.reciter.value = recs.some((r) => String(r.id) === want) ? want : String(recs[0]?.id ?? "");
-    })
-    .catch((e) => console.warn("[kunuz-al-mihrab] reciters unavailable", e));
+  const loadReciters = () =>
+    Promise.all([
+      loadCatalog(),
+      fetch("/audio-timing/reads.json").then((r) => r.json() as Promise<{ recitations: number[] }>),
+    ])
+      .then(([cat, reads]) => {
+        const ok = new Set(reads.recitations);
+        recs = cat.recitations.filter((r) => ok.has(r.id));
+        recs.sort((a, b) => Number(b.id >= 900000) - Number(a.id >= 900000));
+        for (const r of recs) {
+          const name = ar ? r.reciterAr : (r.reciterEn ?? r.reciterAr);
+          const style = ar ? r.nameAr : (r.nameEn ?? r.nameAr);
+          sel.reciter.add(new Option(style ? `${name} — ${style}` : name, String(r.id)));
+        }
+        const want =
+          P.me.reciter && recs.some((r) => String(r.id) === P.me.reciter) ? P.me.reciter : "900007";
+        sel.reciter.value = recs.some((r) => String(r.id) === want) ? want : String(recs[0]?.id ?? "");
+      })
+      .catch((e) => console.warn("[kunuz-al-mihrab] reciters unavailable", e));
+  let ready = loadReciters();
   const audioUrl = (s: number) => {
     const r = recs.find((x) => String(x.id) === sel.reciter.value);
     if (!r) return null;
@@ -340,27 +360,88 @@ function init(D: Data) {
 
   // One audio element for the reciter (iPhone allows later plays once a tap has started it), and
   // one for the reader's own recordings: a single sound at a time, never one over another.
+  const turn = new Turn();
+  const awake = new Awake();
   const audio = new Audio();
   audio.preload = "auto";
   const voicePlayer = new Audio();
+  window.addEventListener(
+    "kunuz:audio-time",
+    (e) => turn.siteAt((e as CustomEvent<{ ms?: number } | null>).detail?.ms ?? null),
+    { signal: bye },
+  );
+  document.addEventListener("visibilitychange", () => void awake.apply(), { signal: bye });
 
-  let segEnd = 0;
-  let onSegEnd: (() => void) | null = null;
-  let onTick: ((ms: number) => void) | null = null;
+  // iPhone lets a page play sound only from a tap, and forgets the tap while something loads: the
+  // first tap anywhere on the page opens both players for later.
+  document.addEventListener(
+    "click",
+    () => {
+      for (const x of [audio, voicePlayer]) if (!x.src) x.load();
+    },
+    { once: true, capture: true, signal: bye },
+  );
+
+  type Played = "playing" | "failed" | "replaced";
+  /** The piece of a surah's recording that plays now. */
+  let piece: { end: number; done(): void; cut(): void; tick?: (ms: number) => void } | null = null;
+  /** Changes with every sound: a late start or end of the one before is dropped. */
+  let soundId = 0;
   let raf = 0;
-  const tick = () => {
+  const checkPiece = () => {
+    if (!piece || audio.paused) return;
     const ms = audio.currentTime * 1000;
-    onTick?.(ms);
-    if (!audio.paused && ms >= segEnd - 25) {
-      audio.pause();
-      const f = onSegEnd;
-      onSegEnd = null;
-      onTick = null;
-      f?.();
-      return;
-    }
-    if (!audio.paused) raf = requestAnimationFrame(tick);
+    piece.tick?.(ms);
+    if (ms >= piece.end - 25) endPiece();
   };
+  const endPiece = () => {
+    const p = piece;
+    piece = null;
+    cancelAnimationFrame(raf);
+    audio.pause();
+    p?.done();
+  };
+  const tick = () => {
+    checkPiece();
+    if (piece && !audio.paused) raf = requestAnimationFrame(tick);
+  };
+  // With the screen off there are no animation frames: the recording's own clock stops it in time.
+  audio.addEventListener("timeupdate", checkPiece);
+  audio.addEventListener("pause", () => {
+    if (!piece || !audio.paused) return;
+    // The end of the file, or the phone paused it (a call, headphones unplugged).
+    if (audio.ended) endPiece();
+    else {
+      const p = piece;
+      piece = null;
+      p.cut();
+    }
+  });
+
+  // The connection was lost in the middle of a recording.
+  audio.addEventListener("error", () => {
+    const p = piece;
+    piece = null;
+    p?.cut();
+  });
+
+  /** Stops the sound that plays, whichever it is, and its button goes back to «play». */
+  let onSoundEnd: (() => void) | null = null;
+  const soundOver = () => {
+    turn.free("sound");
+    const f = onSoundEnd;
+    onSoundEnd = null;
+    f?.();
+  };
+  const stopSound = () => {
+    soundId++;
+    piece = null;
+    cancelAnimationFrame(raf);
+    audio.pause();
+    voicePlayer.pause();
+    soundOver();
+  };
+
   /** Plays a piece of surah s's recording (an ayah, or one word of it). */
   async function playPiece(
     s: number,
@@ -368,82 +449,96 @@ function init(D: Data) {
     end: number,
     rate: number,
     done: () => void,
+    cut: () => void,
     wordTick?: (ms: number) => void,
-  ) {
+  ): Promise<Played> {
     const url = audioUrl(s);
-    if (!url) return false;
+    if (!url) return "failed";
+    const id = ++soundId;
+    piece = null;
+    cancelAnimationFrame(raf);
+    voicePlayer.pause();
     if (!audio.src.endsWith(url)) audio.src = url;
     audio.playbackRate = rate;
-    cancelAnimationFrame(raf);
-    segEnd = end;
-    onSegEnd = done;
-    onTick = wordTick ?? null;
     const seek = () => {
-      audio.currentTime = start / 1000;
+      if (id === soundId) audio.currentTime = start / 1000;
     };
     if (audio.readyState >= 1) seek();
     else audio.addEventListener("loadedmetadata", seek, { once: true });
-    voicePlayer.pause();
-    quietSite();
     try {
       await audio.play();
     } catch {
-      return false;
+      // Another sound took its place, or it could not play.
+      return id === soundId ? "failed" : "replaced";
     }
+    if (id !== soundId) return "replaced";
+    piece = { end, done, cut, ...(wordTick ? { tick: wordTick } : {}) };
     raf = requestAnimationFrame(tick);
-    return true;
+    return "playing";
   }
   async function timed(key: string) {
     await ready;
+    if (!recs.length) await (ready = loadReciters());
     const [s, a] = split(key);
     return (await timingOf(sel.reciter.value, s))?.find((x) => x.ayah === a) ?? null;
   }
-  async function playAyah(
-    key: string,
-    rate: number,
-    done: () => void,
-    wordTick?: (ms: number, t: Timed) => void,
-  ) {
-    const t = await timed(key);
-    if (!t) return false;
-    return playPiece(
-      split(key)[0],
-      t.start,
-      t.end,
-      rate,
-      done,
-      wordTick ? (ms) => wordTick(ms, t) : undefined,
-    );
+  /** One sound asked for by a press (a word, an ayah, a recording): it takes the turn from any other. */
+  async function sound(start: (id: number) => Promise<Played>): Promise<boolean> {
+    const mine = onSoundEnd;
+    turn.take("sound", stopSound);
+    const id = ++soundId;
+    const r = await start(id).catch((): Played => "failed");
+    if (r === "failed" && onSoundEnd === mine) stopSound();
+    return r !== "failed";
   }
-  async function playWord(key: string, pos: number) {
-    const t = await timed(key);
-    const w = t?.words?.find((x) => x[0] === pos);
-    if (!t || !w) return;
-    stopAudio();
-    void playPiece(split(key)[0], w[1], w[2] + 60, 1, () => undefined);
-  }
-  const stopAudio = () => {
-    onSegEnd = null;
-    onTick = null;
-    cancelAnimationFrame(raf);
-    audio.pause();
-    voicePlayer.pause();
-  };
-
-  // Keeps the screen on while listening.
-  type Lock = { release(): Promise<void> };
-  let wake: Lock | null = null;
-  const keepAwake = async (on: boolean) => {
-    try {
-      const wl = (navigator as Navigator & { wakeLock?: { request(t: "screen"): Promise<Lock> } }).wakeLock;
-      if (on && !wake && wl) wake = await wl.request("screen");
-      if (!on && wake) {
-        await wake.release();
-        wake = null;
+  /** Plays part of an ayah, unless something else was asked for while its timing was loading. */
+  const playPart = (key: string, part: (t: Timed) => [number, number] | null) =>
+    sound(async (id) => {
+      const t = await timed(key);
+      if (id !== soundId) return "replaced";
+      const p = t && part(t);
+      return p ? playPiece(split(key)[0], p[0], p[1], 1, soundOver, soundOver) : "failed";
+    });
+  const playWord = (key: string, pos: number) =>
+    playPart(key, (t) => {
+      const w = t.words?.find((x) => x[0] === pos);
+      return w ? [w[1], w[2] + 60] : null;
+    });
+  const playAyah = (key: string) => playPart(key, (t) => [t.start, t.end]);
+  const playBlob = (blob: Blob) =>
+    sound(async (id) => {
+      audio.pause();
+      const url = URL.createObjectURL(blob);
+      const over = () => {
+        URL.revokeObjectURL(url);
+        if (id === soundId) soundOver();
+      };
+      voicePlayer.src = url;
+      voicePlayer.onended = over;
+      voicePlayer.onpause = over;
+      try {
+        await voicePlayer.play();
+        return id === soundId ? "playing" : "replaced";
+      } catch {
+        URL.revokeObjectURL(url);
+        return id === soundId ? "failed" : "replaced";
       }
-    } catch {
-      wake = null;
-    }
+    });
+  /** A play button: pressed again it stops, and its sign says which of the two it will do. */
+  const player = (b: HTMLButtonElement, play: () => Promise<boolean>) => {
+    const text = b.textContent ?? "";
+    const show = (on: boolean) => {
+      b.setAttribute("aria-pressed", String(on));
+      b.textContent = on ? text.replace(/^\S+/, "⏹") : text;
+    };
+    b.onclick = async () => {
+      const on = b.getAttribute("aria-pressed") === "true";
+      stopSound();
+      if (on) return;
+      show(true);
+      onSoundEnd = () => show(false);
+      if (!(await play())) show(false);
+    };
   };
 
   // ---------- rendering words ----------
@@ -462,36 +557,6 @@ function init(D: Data) {
     end.textContent = `﴿${ayah.toLocaleString("ar-EG")}﴾`;
     el.append(end);
   };
-  const paint = (el: HTMLElement, states: WordState[]) =>
-    el.querySelectorAll<HTMLElement>(".hz-w").forEach((x, i) => {
-      x.classList.remove("is-masked", "hz-ok", "hz-bad", "hz-miss");
-      const st = states[i];
-      x.classList.add(st === "ok" ? "hz-ok" : st === "wrong" ? "hz-bad" : "hz-miss");
-    });
-  const describe = (states: WordState[]) => {
-    const ok = states.filter((s) => s === "ok").length;
-    const pct = Math.round((ok / Math.max(1, states.length)) * 100);
-    const bad = states.filter((s) => s === "wrong").length;
-    const miss = states.filter((s) => s === "missing").length;
-    const verdict =
-      pct === 100
-        ? ar
-          ? "ممتاز، تلاوة صحيحة"
-          : tx("Excellent, all correct")
-        : pct >= 85
-          ? ar
-            ? "جيد جدًا"
-            : tx("Very good")
-          : ar
-            ? "تحتاج مراجعة"
-            : tx("Needs more practice");
-    const details = [
-      bad ? (ar ? `${num(bad)} خطأ` : tx("{0} wrong", bad)) : "",
-      miss ? (ar ? `${num(miss)} ناقصة` : tx("{0} missing", miss)) : "",
-    ].filter(Boolean);
-    return `${ar ? `${num(pct)}٪` : `${pct}%`} — ${verdict}${details.length ? ` (${details.join(ar ? "، " : ", ")})` : ""}`;
-  };
-
   // ---------- احفظ: listen and repeat ----------
   const list = $<HTMLOListElement>("[data-learn-list]");
   const count = $("[data-count]");
@@ -513,14 +578,25 @@ function init(D: Data) {
     else learnKeys.forEach((_, i) => units.push([i]));
   };
   let prepared = 0;
+  /** Some of the text did not come (no connection): asked for again when it is back, or at a press. */
+  let learnMissing = false;
+  window.addEventListener("online", () => learnMissing && void prepareLearn(), { signal: bye });
   async function prepareLearn() {
     stopLearn();
     const token = ++prepared;
     const keys = currentKeys();
     const bySurah = new Map<number, string[]>();
+    let missing = false;
     for (const s of new Set(keys.map((k) => split(k)[0])))
-      bySurah.set(s, await textsOf(s).catch(() => [] as string[]));
+      bySurah.set(
+        s,
+        await textsOf(s).catch(() => {
+          missing = true;
+          return [] as string[];
+        }),
+      );
     if (token !== prepared) return;
+    learnMissing = missing;
     learnKeys = keys;
     learnWords = learnKeys.map((k) => {
       const [s, a] = split(k);
@@ -530,6 +606,7 @@ function init(D: Data) {
     pos = { u: 0, k: 0, rep: 1, loop: 1 };
     renderLearn();
     showCount();
+    sync();
   }
   const ayahIndex = () => units[pos.u]?.[pos.k] ?? 0;
   function renderLearn() {
@@ -675,46 +752,69 @@ function init(D: Data) {
       x.classList.toggle("is-word", Number(x.dataset.i) === w),
     );
   };
+  /** Changes with every step and stop: what an earlier step was waiting for is dropped. */
+  let stepId = 0;
   async function step() {
-    if (!learnKeys.length) return;
+    if (!learnKeys.length) {
+      stopLearn();
+      return;
+    }
     clearTimeout(gapTimer);
+    const id = ++stepId;
     if (pos.k === 0) unitStarted = Date.now();
     mark();
     showCount();
     const i = ayahIndex();
     const li = list.querySelector<HTMLElement>(`li[data-i="${i}"]`);
     li?.scrollIntoView({ block: "center", behavior: "smooth" });
-    const rate = Number(chip("speed")) || 1;
-    const ok = await playAyah(
-      learnKeys[i]!,
-      rate,
-      () => {
-        li?.querySelectorAll(".is-word").forEach((x) => x.classList.remove("is-word"));
-        if (!playing) return;
-        const unit = units[pos.u] ?? [];
-        if (pos.k + 1 < unit.length) {
-          pos.k++;
-          gapTimer = window.setTimeout(() => void step(), 250);
-          return;
-        }
-        const gap = Number(chip("gap"));
-        if (gap) count.textContent = `${count.textContent} — ${ar ? "ردّد الآن" : tx("your turn: repeat it")}`;
-        gapTimer = window.setTimeout(advance, gap ? (Date.now() - unitStarted) * gap : 300);
-      },
-      wordTick,
-    );
-    if (!playing) {
-      stopAudio();
-      return;
-    }
-    if (!ok) {
-      stopLearn();
-      count.textContent = ar
-        ? "تعذّر تشغيل التلاوة؛ تحقّق من الاتصال أو جرّب قارئًا آخر."
-        : tx("Could not play the recitation; check the connection or try another reciter.");
-    }
+    const key = learnKeys[i]!;
+    const t = await timed(key);
+    if (id !== stepId || !playing) return;
+    const played = !t
+      ? "failed"
+      : await playPiece(
+          split(key)[0],
+          t.start,
+          t.end,
+          Number(chip("speed")) || 1,
+          () => {
+            li?.querySelectorAll(".is-word").forEach((x) => x.classList.remove("is-word"));
+            if (!playing || id !== stepId) return;
+            const unit = units[pos.u] ?? [];
+            if (pos.k + 1 < unit.length) {
+              pos.k++;
+              gapTimer = window.setTimeout(() => {
+                gapTimer = 0;
+                void step();
+              }, 250);
+              return;
+            }
+            const gap = Number(chip("gap"));
+            if (gap)
+              count.textContent = `${count.textContent} — ${ar ? "ردّد الآن" : tx("your turn: repeat it")}`;
+            gapTimer = window.setTimeout(advance, gap ? (Date.now() - unitStarted) * gap : 300);
+          },
+          // The phone paused it: the button says so, and a press goes on from this ayah.
+          stopLearn,
+          (ms) => wordTick(ms, t),
+        );
+    if (played !== "failed" || id !== stepId || !playing) return;
+    // Refused only because the screen is off: it goes on when the page is back.
+    if (document.visibilityState === "hidden") return;
+    stopLearn();
+    count.textContent = ar
+      ? "تعذّر تشغيل التلاوة؛ تحقّق من الاتصال أو جرّب قارئًا آخر."
+      : tx("Could not play the recitation; check the connection or try another reciter.");
   }
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+      if (document.visibilityState === "visible" && playing && audio.paused && !gapTimer) void step();
+    },
+    { signal: bye },
+  );
   function advance() {
+    gapTimer = 0;
     if (!playing) return;
     const R = Number(chip("rep"));
     const Lp = Number(chip("loops"));
@@ -746,10 +846,18 @@ function init(D: Data) {
     $("[data-test-now]").scrollIntoView({ block: "center", behavior: "smooth" });
   }
   function stopLearn() {
-    playing = false;
     clearTimeout(gapTimer);
-    stopAudio();
-    void keepAwake(false);
+    gapTimer = 0;
+    stepId++;
+    if (playing) {
+      playing = false;
+      soundId++;
+      piece = null;
+      cancelAnimationFrame(raf);
+      audio.pause();
+    }
+    turn.free("learn");
+    awake.set("learn", false);
     playBtn.textContent = "▶";
     playBtn.setAttribute("aria-label", T.play ?? "");
     mark();
@@ -759,8 +867,10 @@ function init(D: Data) {
       stopLearn();
       return;
     }
+    if (learnMissing) void prepareLearn();
+    turn.take("learn", stopLearn);
     playing = true;
-    void keepAwake(true);
+    awake.set("learn", true);
     playBtn.textContent = "⏸";
     playBtn.setAttribute("aria-label", T.pause ?? "");
     void step();
@@ -787,7 +897,7 @@ function init(D: Data) {
     showCount();
   });
   for (const g of ["rep", "loops"]) onChip(g, showCount);
-  document.addEventListener("keydown", (e) => {
+  const onKey = (e: KeyboardEvent) => {
     if (tab !== "learn" || e.altKey || e.ctrlKey || e.metaKey) return;
     const t = e.target as HTMLElement;
     if (t.closest("input,textarea,select,button,[contenteditable]")) return;
@@ -797,27 +907,13 @@ function init(D: Data) {
       togglePlay();
     } else if (e.key === "ArrowLeft") move(rtl ? 1 : -1);
     else if (e.key === "ArrowRight") move(rtl ? -1 : 1);
-  });
-  $<HTMLButtonElement>("[data-test-now]").onclick = () => {
-    showTab("test");
-    void startTest(currentKeys());
   };
+  document.addEventListener("keydown", onKey, { signal: bye });
+  $<HTMLButtonElement>("[data-test-now]").onclick = () => void startTest(currentKeys());
 
   // ---------- سمّع: test ----------
-  const testBox = $("[data-test]");
   const resultBox = $("[data-result]");
-  const wordsBox = $("[data-test-words]");
-  const voiceBox = $("[data-voice-box]");
-  const typeBox = $("[data-type-box]");
-  const typeArea = $<HTMLTextAreaElement>("[data-type]");
-  const scoreEl = $("[data-score]");
-  const mic = $<HTMLButtonElement>("[data-mic]");
-  const micLabel = $("[data-mic-label]");
-  const vStatus = $("[data-voice-status]");
-  const heardEl = $("[data-heard]");
-  const compareBox = $("[data-compare]");
-  const tjBox = $<HTMLDetailsElement>("[data-tajweed]");
-  const gradeBtns = [...document.querySelectorAll<HTMLButtonElement>("[data-grade]")];
+  const startBtn = $<HTMLButtonElement>("[data-start-test]");
   const canVoice = voiceSupported();
   const modeHelp: Record<string, string> = {
     live: T.helpLive ?? "",
@@ -843,6 +939,13 @@ function init(D: Data) {
     show("[data-engine-unsupported]", m === "live" && browser && !speechSupported());
   };
   for (const g of ["tmode", "hpat", "engine"]) onChip(g, showModeOptions);
+  // Another way of reciting, chosen in the middle: the same passage goes on in it, and the one left
+  // waits as it was.
+  onChip("tmode", () => {
+    const m = chip("tmode") as Mode;
+    if (usable(m) === m && passage.length && MODES.some((x) => panels![x].holds)) void showMode(m);
+    sync();
+  });
 
   // «From a random place»: three ayahs from somewhere already memorized (or in the passage), as a
   // teacher asks a student to go on from wherever they say.
@@ -860,10 +963,17 @@ function init(D: Data) {
   const OPTS_KEY = "kunuz-hifz-options-2";
   const optGroups = ["tmode", "hpat", "hpct", "hstyle", "hunit", "engine", "look"];
   const optChecks = ["hide-numbers", "strict", "hint-first"];
+  /** The way of listening the reader chose; empty: the one that suits this device. */
+  let engineChosen = "";
+  setChip("engine", defaultEngine());
   try {
     const saved = JSON.parse(localStorage.getItem(OPTS_KEY) ?? "{}") as Record<string, string | boolean>;
+    // The way of listening follows the device until the reader chooses one: iPhone's own recognition
+    // hears only the first phrase (hifz/speech.ts), and it was the default for everyone before.
+    engineChosen = saved.engineChosen === true || saved.engine === "ai" ? String(saved.engine) : "";
     for (const g of optGroups) {
       const v = saved[g];
+      if (g === "engine" && !engineChosen) continue;
       if (typeof v === "string" && document.querySelector(`[data-group="${g}"] [data-v="${v}"]`))
         setChip(g, v);
     }
@@ -880,343 +990,117 @@ function init(D: Data) {
     const o: Record<string, string | boolean> = {};
     for (const g of optGroups) o[g] = chip(g);
     for (const k of optChecks) o[k] = $<HTMLInputElement>(`[data-${k}]`).checked;
+    // The page may have gone over to the other way by itself: only the reader's own choice is kept.
+    o.engine = engineChosen;
+    o.engineChosen = !!engineChosen;
     try {
       localStorage.setItem(OPTS_KEY, JSON.stringify(o));
     } catch {
       // Not kept; the page works the same.
     }
   };
+  onChip("engine", () => (engineChosen = chip("engine")));
   for (const g of optGroups) onChip(g, keepOptions);
   for (const k of optChecks) $(`[data-${k}]`).addEventListener("change", keepOptions);
-  interface Result {
-    key: string;
-    ok: boolean;
-    problems: Problem[];
-  }
-  let queue: string[] = [];
-  let qi = 0;
-  let results: Result[] = [];
-  let testMode = "live";
-  let current: { key: string; words: string[] } | null = null;
-  let lastStates: WordState[] | null = null;
-  let lastHeard: string[] = [];
-  const recordings = new Map<string, Blob>();
-  const recorder = new Recorder();
-  let recTimer = 0;
   /** The last result shown (for the report, the recordings and «again»). */
-  let shown: { data: SessionData; saved: Saved | null } | null = null;
+  let last: { data: SessionData; saved: Saved | null } | null = null;
 
-  const setGradeSuggestion = (ok: boolean | null) =>
-    gradeBtns.forEach((b) =>
-      b.classList.toggle("is-suggested", ok !== null && (b.dataset.grade === "1") === ok),
+  // The passage being recited, shared by all the ways of reciting: each panel (hifz/ui.ts) holds it
+  // as it was left, so any button can be pressed again or gone back to without losing anything.
+  const MODES: Mode[] = ["live", "reveal", "voice", "type", "quiz"];
+  let passage: string[] = [];
+  const same = (a: string[], b: string[]) => a.length === b.length && a.every((k, i) => k === b[i]);
+  const usable = (m: string): Mode => {
+    if (m === "live" && !live?.supported) return canVoice ? "voice" : "reveal";
+    if (m === "voice" && !canVoice) return "reveal";
+    return (MODES as string[]).includes(m) ? (m as Mode) : "reveal";
+  };
+
+  const noConnection = () =>
+    say(ar ? "تحقّق من اتصال الإنترنت ثم أعد المحاولة." : tx("Check your connection and try again."));
+  /** The texts of these ayahs have come; after a lost connection they are asked for again. */
+  const textsHere = (keys: string[]) =>
+    Promise.all([...new Set(keys.map((k) => split(k)[0]))].map(textsOf)).then(
+      () => true,
+      () => false,
     );
-  /** Starts reciting these ayahs: live (the whole passage), or one ayah at a time. */
+
+  /** Shows one way of reciting this passage: as it was left, or from the beginning. */
+  async function showMode(m: Mode) {
+    if (!panels) return;
+    for (const x of MODES) if (x !== m) panels[x].leave();
+    shown = m;
+    const p = panels[m];
+    if (p.holds) p.show();
+    else {
+      resultBox.hidden = true;
+      const keys = passage;
+      const here = await textsHere(keys);
+      // Another way, tab or passage was chosen while they came.
+      if (shown !== m || passage !== keys || p.holds) return;
+      if (here) await p.open(keys);
+      else {
+        shown = null;
+        noConnection();
+      }
+    }
+    sync();
+  }
+
+  /** Closes every way of reciting; what was recited goes to the history. */
+  async function closeAll() {
+    if (!panels) return;
+    shown = null;
+    passage = [];
+    const done = MODES.map((m) => panels![m].take()).filter((d): d is SessionData => !!d);
+    for (const d of done) await saveSession(d);
+    if (done.length) say(T.savedBefore ?? "");
+  }
+
+  /** The start button and every «recite this»: opens the passage, or goes back to it as it was left. */
   async function startTest(keys: string[], mode?: string) {
-    if (!keys.length) return;
-    if (tab !== "test") showTab("test");
-    stopLearn();
-    stopAudio();
-    recorder.cancel();
-    live?.cancel();
-    clearInterval(recTimer);
-    if (mode) setChip("tmode", mode);
-    testMode = chip("tmode") || "reveal";
-    if (testMode === "self") testMode = "reveal";
-    const liveOk = live?.supported || (chip("engine") === "browser" && speechSupported());
-    if (testMode === "live" && !liveOk) testMode = canVoice ? "voice" : "reveal";
-    if (testMode === "voice" && !canVoice) testMode = "reveal";
-    setChip("tmode", testMode);
+    if (!keys.length || !panels) return;
+    const m = usable(mode ?? chip("tmode"));
+    setChip("tmode", m);
     showModeOptions();
-    reveal?.close();
-    quiz?.close();
-    queue = keys;
-    qi = 0;
-    results = [];
-    recordings.clear();
+    const back = same(keys, passage) && panels[m].holds;
+    if (!same(keys, passage)) void closeAll();
+    passage = keys;
+    if (tab !== "test") showTab("test");
+    identify?.cancel();
     resultBox.hidden = true;
-    if (testMode === "live") {
-      testBox.hidden = true;
-      await live!.open(keys);
-      return;
-    }
-    $("[data-live]").hidden = true;
-    if (testMode === "reveal") {
-      testBox.hidden = true;
-      await reveal!.open(keys);
-      return;
-    }
-    if (testMode === "quiz") {
-      testBox.hidden = true;
-      await quiz!.open(keys);
-      return;
-    }
-    testBox.hidden = false;
-    await showCard();
-    testBox.scrollIntoView({ block: "start", behavior: "smooth" });
+    if (back) panels[m].go();
+    await showMode(m);
+    const box = document.querySelector<HTMLElement>(BOX[m]);
+    if (shown === m && box && !box.hidden) box.scrollIntoView({ block: "start", behavior: "smooth" });
   }
-  async function showCard() {
-    const key = queue[qi];
-    if (!key) {
-      await finishTest();
-      return;
-    }
-    const words = await wordsOf(key);
-    current = { key, words };
-    lastStates = null;
-    lastHeard = [];
-    const hint = $<HTMLInputElement>("[data-hint-first]").checked;
-    renderWords(wordsBox, words, split(key)[1], (w) => !(hint && w === 0));
-    $("[data-test-ref]").textContent = label([key]);
-    $("[data-test-count]").textContent = ar
-      ? `${num(qi + 1)} من ${num(queue.length)}`
-      : tx("{0} of {1}", qi + 1, queue.length);
-    $("[data-test-bar]").style.inlineSize = `${(qi / Math.max(1, queue.length)) * 100}%`;
-    voiceBox.hidden = testMode !== "voice";
-    typeBox.hidden = testMode !== "type";
-    document
-      .querySelectorAll<HTMLElement>("[data-reveal-word],[data-reveal-ayah]")
-      .forEach((b) => (b.hidden = testMode !== "self"));
-    mic.disabled = false;
-    mic.setAttribute("aria-pressed", "false");
-    micLabel.textContent = T.micStart ?? "";
-    vStatus.textContent = "";
-    heardEl.hidden = true;
-    compareBox.hidden = true;
-    typeArea.value = "";
-    scoreEl.textContent = "";
-    setGradeSuggestion(null);
-    // The tajweed panel shows the whole ayah, so it opens only once the ayah has been recited.
-    tjBox.hidden = true;
-    tjBox.open = false;
-    void renderTajweed(key, words.length);
+  const BOX: Record<Mode, string> = {
+    live: "[data-live]",
+    reveal: "[data-reveal]",
+    voice: "[data-test]",
+    type: "[data-test]",
+    quiz: "[data-quiz]",
+  };
+
+  /** The start button says whether it starts this passage or goes back to it. */
+  function sync() {
+    const here = !!panels?.[usable(chip("tmode"))].holds && same(passage, currentKeys());
+    startBtn.textContent = (here ? T.backToIt : T.startTest) ?? "";
   }
 
-  async function renderTajweed(key: string, wordCount: number) {
-    const textBox = $("[data-tj-text]");
-    const rulesBox = $("[data-tj-rules]");
-    textBox.replaceChildren();
-    rulesBox.replaceChildren();
-    const html = await tajweedHtml(key);
-    if (!html || current?.key !== key) return;
-    const tw = tajweedWords(html, wordCount);
-    if (!tw) {
-      textBox.append(...tajweedNodes(html));
-      return;
+  /** A recitation is over: saved, and its result shown. */
+  async function finished(d: SessionData) {
+    const saved = await saveSession(d);
+    if (shown && shown !== d.mode && panels?.[shown].holds) {
+      // The reader went on in another way of reciting while the last words were being checked.
+      say(T.savedBefore ?? "");
+    } else {
+      shown = null;
+      showResult(d, saved);
     }
-    tw.forEach((w, i) => {
-      const span = el("span", "hz-tw");
-      span.append(...w.nodes);
-      span.onclick = () => void playWord(key, i + 1);
-      textBox.append(span, " ");
-    });
-    for (const r of rulesOf(tw)) {
-      const info = RULES[r.rule]!;
-      const li = el("li");
-      const head = el("strong");
-      head.append(el("span", `hz-tj-dot tj-${r.rule}`), ar ? info.ar : tx(info.en));
-      const ws = el("span", "hz-tj-words");
-      for (const i of r.words) {
-        const b = button(tw[i]!.text, "", () => void playWord(key, i + 1));
-        b.lang = "ar";
-        ws.append(b);
-      }
-      li.append(head, el("span", "muted small", ar ? info.dAr : tx(info.dEn)), ws);
-      rulesBox.append(li);
-    }
+    sync();
   }
 
-  const showTajweed = () => {
-    if (!current || !tjBox.hidden) return;
-    tjBox.hidden = false;
-    tjBox.open = $<HTMLInputElement>("[data-show-tajweed]").checked;
-  };
-  // Self check.
-  $<HTMLButtonElement>("[data-reveal-word]").onclick = () => {
-    wordsBox.querySelector(".is-masked")?.classList.remove("is-masked");
-    if (!wordsBox.querySelector(".is-masked")) showTajweed();
-  };
-  $<HTMLButtonElement>("[data-reveal-ayah]").onclick = () => {
-    wordsBox.querySelectorAll(".is-masked").forEach((x) => x.classList.remove("is-masked"));
-    showTajweed();
-  };
-  $<HTMLButtonElement>("[data-listen]").onclick = () => {
-    if (!current) return;
-    stopAudio();
-    void playAyah(current.key, 1, () => undefined);
-  };
-  // Typing.
-  $<HTMLButtonElement>("[data-type-check]").onclick = () => {
-    if (!current) return;
-    const heard = toWords(typeArea.value);
-    const r = align(heard, current.words);
-    lastStates = r.states;
-    lastHeard = r.heardOf.map((h) => (h >= 0 ? (heard[h] ?? "") : ""));
-    paint(wordsBox, r.states);
-    scoreEl.textContent = describe(r.states);
-    setGradeSuggestion(r.states.every((s) => s === "ok"));
-    showTajweed();
-  };
-  // Voice, one ayah.
-  const voiceError = (e: unknown) => {
-    const code = e instanceof ReciteError ? e.code : (e as { name?: string })?.name;
-    const msg: Record<string, [string, string]> = {
-      NotAllowedError: [
-        "اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح ثم أعد المحاولة.",
-        "Allow this site to use the microphone in your browser settings, then try again.",
-      ],
-      NotFoundError: ["لم نجد ميكروفونًا في هذا الجهاز.", "No microphone was found on this device."],
-      silent: [
-        "لم نسمع صوتًا واضحًا. اقترب من الميكروفون وأعد المحاولة.",
-        "We could not hear you clearly. Move closer to the microphone and try again.",
-      ],
-      slow: ["انتظر دقيقة ثم أعد المحاولة.", "Please wait a minute and try again."],
-      network: ["تحقّق من اتصال الإنترنت ثم أعد المحاولة.", "Check your connection and try again."],
-      unavailable: [
-        "التسميع بالصوت غير متاح الآن؛ اختر «أكشف بنفسي».",
-        "Reciting aloud is unavailable now; choose «I reveal it myself».",
-      ],
-      long: [
-        "التسجيل أطول من ربع ساعة؛ قسّمه إلى مقاطع أقصر.",
-        "The recording is longer than 15 minutes; split it into shorter parts.",
-      ],
-    };
-    const m = msg[code === "SecurityError" ? "NotAllowedError" : (code ?? "")] ?? [
-      "تعذّر التصحيح الآن، جرّب بعد قليل أو اختر «أكشف بنفسي».",
-      "Could not check it now; try again shortly or choose «I reveal it myself».",
-    ];
-    vStatus.textContent = ar ? m[0] : tx(m[1]);
-  };
-  mic.onclick = async () => {
-    if (!current) return;
-    quietSite();
-    if (recorder.active) {
-      clearInterval(recTimer);
-      mic.disabled = true;
-      mic.setAttribute("aria-pressed", "false");
-      micLabel.textContent = T.micStart ?? "";
-      vStatus.textContent = T.listening ?? "";
-      const card = current;
-      try {
-        const blob = await recorder.stop();
-        recordings.set(card.key, blob);
-        const { text, speech } = await transcribe(await prepare(blob));
-        if (!text) throw new ReciteError("silent");
-        if (current !== card) return;
-        const heard = toWords(text);
-        const r = align(heard, card.words);
-        lastStates = r.states;
-        lastHeard = r.heardOf.map((h) => (h >= 0 ? (heard[h] ?? "") : ""));
-        paint(wordsBox, r.states);
-        heardEl.hidden = false;
-        heardEl.textContent = `${T.heard}: «${text}»`;
-        scoreEl.textContent = describe(r.states);
-        // How long the recitation took beside the reciter's: a hint for the prolongations, not a verdict.
-        const t = await timed(card.key);
-        if (t && speech > 0) {
-          const sheikh = (t.end - t.start) / 1000;
-          const fast = speech < sheikh * 0.5;
-          scoreEl.append(
-            el(
-              "span",
-              "hz-tempo",
-              ar
-                ? `مدة تلاوتك ${secs(speech)}، ومدة تلاوة الشيخ ${secs(sheikh)}.${fast ? " تلاوتك أسرع بكثير؛ تأكّد من إعطاء المدود والغنن حقّها." : ""}`
-                : tx(
-                    "You took {0}; the reciter took {1}.{2}",
-                    secs(speech),
-                    secs(sheikh),
-                    fast
-                      ? tx(
-                          " You were much faster; make sure the prolongations and ghunnah get their full length.",
-                        )
-                      : "",
-                  ),
-            ),
-          );
-        }
-        vStatus.textContent = "";
-        compareBox.hidden = false;
-        setGradeSuggestion(r.states.every((s) => s === "ok"));
-        showTajweed();
-      } catch (e) {
-        voiceError(e);
-      } finally {
-        mic.disabled = false;
-      }
-      return;
-    }
-    stopAudio();
-    try {
-      await recorder.start();
-    } catch (e) {
-      voiceError(e);
-      return;
-    }
-    mic.setAttribute("aria-pressed", "true");
-    micLabel.textContent = T.micStop ?? "";
-    heardEl.hidden = true;
-    compareBox.hidden = true;
-    scoreEl.textContent = "";
-    const meter = () => {
-      if (!recorder.active) {
-        mic.style.removeProperty("--lvl");
-        return;
-      }
-      mic.style.setProperty("--lvl", Math.min(1, recorder.level() * 2.5).toFixed(2));
-      requestAnimationFrame(meter);
-    };
-    requestAnimationFrame(meter);
-    recTimer = window.setInterval(() => {
-      const s = Math.floor((Date.now() - recorder.started) / 1000);
-      vStatus.textContent = `⏺ ⁦${num(Math.floor(s / 60))}:${num(s % 60).padStart(2, num(0))}⁩`;
-      if (s >= 180) mic.click();
-    }, 500);
-  };
-  $<HTMLButtonElement>("[data-voice-retry]").onclick = () => {
-    if (!current) return;
-    stopAudio();
-    void showCard();
-  };
-  const playBlob = (blob: Blob) => {
-    stopAudio();
-    quietSite();
-    const url = URL.createObjectURL(blob);
-    voicePlayer.src = url;
-    voicePlayer.onended = () => URL.revokeObjectURL(url);
-    void voicePlayer.play().catch(() => URL.revokeObjectURL(url));
-  };
-  $<HTMLButtonElement>("[data-play-mine]").onclick = () => {
-    const blob = recordings.get(current?.key ?? "");
-    if (blob) playBlob(blob);
-  };
-  $<HTMLButtonElement>("[data-play-sheikh]").onclick = () => {
-    if (!current) return;
-    stopAudio();
-    void playAyah(current.key, 1, () => undefined);
-  };
-  gradeBtns.forEach(
-    (b) =>
-      (b.onclick = () => {
-        if (!current) return;
-        const ok = b.dataset.grade === "1";
-        const problems: Problem[] = [];
-        if (lastStates)
-          lastStates.forEach((s, i) => {
-            if (s === "wrong" || s === "missing")
-              problems.push({
-                w: i + 1,
-                t: s,
-                h: s === "wrong" ? lastHeard[i] || undefined : undefined,
-                word: current!.words[i] ?? "",
-                clip: recordings.get(current!.key),
-              });
-          });
-        results.push({ key: current.key, ok, problems });
-        stopAudio();
-        qi++;
-        void showCard();
-      }),
-  );
   const modeName = (m: string) =>
     ({
       live: ar ? "تسميع مباشر" : tx("live"),
@@ -1227,14 +1111,6 @@ function init(D: Data) {
       quiz: ar ? "تمرين" : tx("exercise"),
       random: ar ? "اختبار عشوائي" : tx("random test"),
     })[m] ?? (ar ? "كشف ذاتي" : tx("self check"));
-  async function finishTest() {
-    current = null;
-    testBox.hidden = true;
-    if (!results.length) return;
-    const data: SessionData = { mode: testMode, items: results };
-    const saved = await saveSession(data);
-    showResult(data, saved);
-  }
 
   // ---------- sessions: saving and the result ----------
   const newId = () => `s${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
@@ -1345,9 +1221,7 @@ function init(D: Data) {
       : `«${p.word}» ${p.t === "wrong" ? (ar ? "(خطأ)" : tx("(wrong)")) : ar ? "(ناقصة)" : tx("(missing)")}${p.h ? ` ← «${p.h}»` : ""}${p.fixed ? (ar ? " (صحّحتها)" : tx(" (put right)")) : ""}`;
   /** Shows a session's result: score, new badges, and each mistake with the reader's voice and the reciter's. */
   function showResult(d: SessionData, saved: Saved | null) {
-    shown = { data: d, saved };
-    current = null;
-    testBox.hidden = true;
+    last = { data: d, saved };
     resultBox.hidden = false;
     const right = d.items.filter((x) => x.ok).length;
     $("[data-result-score]").textContent = d.items.length
@@ -1388,8 +1262,14 @@ function init(D: Data) {
           for (const p of x.problems) {
             const row = el("div", "hz-mistake");
             row.append(el("span", "", problemText(p)));
-            if (p.clip) row.append(button(`▶ ${T.myVoice}`, "btn hz-play-mini", () => playBlob(p.clip!)));
-            row.append(button(`▶ ${T.sheikh}`, "btn hz-play-mini", () => void playWord(x.key, p.w)));
+            if (p.clip) {
+              const mine = button(`▶ ${T.myVoice}`, "btn hz-play-mini");
+              player(mine, () => playBlob(p.clip!));
+              row.append(mine);
+            }
+            const sheikh = button(`▶ ${T.sheikh}`, "btn hz-play-mini");
+            player(sheikh, () => playWord(x.key, p.w));
+            row.append(sheikh);
             li.append(row);
           }
           if (x.note) li.append(el("span", "muted small", ` — ${x.note}`));
@@ -1412,13 +1292,14 @@ function init(D: Data) {
     );
     $<HTMLButtonElement>("[data-retry-wrong]").hidden = right === d.items.length;
     $<HTMLButtonElement>("[data-play-session]").hidden = !d.audio;
-    $<HTMLButtonElement>("[data-share-recordings]").hidden = !d.audio && recordings.size === 0;
+    $<HTMLButtonElement>("[data-share-recordings]").hidden =
+      !d.audio && !(d.mode === "voice" && card?.recordings.size);
     $<HTMLButtonElement>("[data-again]").hidden = !d.items.length;
     $<HTMLButtonElement>("[data-send-report]").hidden = !d.items.length;
     resultBox.scrollIntoView({ block: "center", behavior: "smooth" });
   }
   const reportText = () => {
-    const d = shown?.data;
+    const d = last?.data;
     if (!d) return "";
     const right = d.items.filter((x) => x.ok).length;
     const keys = d.items.map((x) => x.key).sort(byKey);
@@ -1471,19 +1352,25 @@ function init(D: Data) {
     }
   };
   $<HTMLButtonElement>("[data-send-report]").onclick = () => void shareText(reportText());
-  $<HTMLButtonElement>("[data-play-session]").onclick = () => {
-    if (shown?.data.audio) playBlob(shown.data.audio);
-  };
+  player($("[data-play-session]"), async () => !!last?.data.audio && playBlob(last.data.audio));
   $<HTMLButtonElement>("[data-share-recordings]").onclick = async () => {
-    const ext = (b: Blob) => (b.type.includes("mp4") ? "m4a" : b.type.includes("ogg") ? "ogg" : "webm");
+    const ext = (b: Blob) =>
+      b.type.includes("mp4")
+        ? "m4a"
+        : b.type.includes("ogg")
+          ? "ogg"
+          : b.type.includes("wav")
+            ? "wav"
+            : "webm";
     const safe = (n: string) => n.replace(/[\\/:*?"<>|]/g, "-");
-    const files = shown?.data.audio
+    const d = last?.data;
+    const files = d?.audio
       ? [
-          new File([shown.data.audio], safe(`${P.name}-${label(queue)}.${ext(shown.data.audio)}`), {
-            type: shown.data.audio.type,
+          new File([d.audio], safe(`${P.name}-${label(d.items.map((x) => x.key))}.${ext(d.audio)}`), {
+            type: d.audio.type,
           }),
         ]
-      : [...recordings].map(
+      : [...(card?.recordings ?? [])].map(
           ([k, b]) =>
             new File([b], safe(`${P.name}-${surahName(split(k)[0])}-${split(k)[1]}.${ext(b)}`), {
               type: b.type,
@@ -1509,17 +1396,19 @@ function init(D: Data) {
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     }
   };
-  $<HTMLButtonElement>("[data-start-test]").onclick = () => void startTest(currentKeys());
+  startBtn.onclick = () => void startTest(currentKeys());
   $<HTMLButtonElement>("[data-again]").onclick = () => {
-    const keys = shown?.data.items.map((x) => x.key).sort(byKey) ?? [];
-    void startTest(keys.length ? keys : queue.length ? queue : currentKeys());
+    const keys = last?.data.items.map((x) => x.key).sort(byKey) ?? [];
+    void startTest(keys.length ? keys : currentKeys());
   };
   $<HTMLButtonElement>("[data-retry-wrong]").onclick = () => {
-    const keys = (shown?.data.items ?? [])
+    const keys = (last?.data.items ?? [])
       .filter((r) => !r.ok)
       .map((r) => r.key)
       .sort(byKey);
     if (!keys.length) return;
+    // The passage just recited is done with: the next recitation starts afresh.
+    void closeAll();
     showTab("learn");
     setOverride({ keys, label: `${ar ? "ما أخطأت فيه" : tx("Your mistakes")}: ${label(keys)}` });
   };
@@ -1616,7 +1505,11 @@ function init(D: Data) {
   });
   const twoStep = (btn: HTMLButtonElement, normal: string, action: () => void) => {
     let armed = 0;
+    let since = 0;
     btn.onclick = () => {
+      // A fast double press is one press, not a confirmation.
+      if (armed && Date.now() - since < 600) return;
+      since = Date.now();
       if (!armed) {
         btn.textContent = T.resetConfirm ?? "";
         armed = window.setTimeout(() => {
@@ -1643,7 +1536,10 @@ function init(D: Data) {
     studentSel.replaceChildren(...P.students().map((n) => new Option(n, n)));
     studentSel.value = P.name;
   }
-  const switchStudent = (name: string) => {
+  const switchStudent = async (name: string) => {
+    // What was being recited belongs to the one who recited it.
+    await closeAll();
+    resultBox.hidden = true;
     P.switchTo(name);
     if (P.me.range) applyRange(P.me.range);
     override = null;
@@ -1651,20 +1547,24 @@ function init(D: Data) {
     refreshAll();
     void prepareLearn();
   };
-  studentSel.addEventListener("change", () => switchStudent(studentSel.value));
-  const addStudent = () => {
+  studentSel.addEventListener("change", () => void switchStudent(studentSel.value));
+  const addStudent = async () => {
     const name = window.prompt(T.studentName ?? "")?.trim();
     if (!name) return;
+    await closeAll();
     if (!P.addStudent(name)) {
       say(ar ? "هذا الاسم موجود بالفعل." : tx("That name is already there."));
       return;
     }
-    switchStudent(P.name);
+    void switchStudent(P.name);
   };
-  $<HTMLButtonElement>("[data-add-student]").onclick = addStudent;
+  $<HTMLButtonElement>("[data-add-student]").onclick = () => void addStudent();
   twoStep($<HTMLButtonElement>("[data-remove-student]"), T.removeStudent ?? "", () => {
+    if (panels) for (const m of MODES) panels[m].take();
+    shown = null;
+    passage = [];
     P.removeStudent(P.name);
-    switchStudent(P.name);
+    void switchStudent(P.name);
   });
   function refreshAll() {
     P.reload();
@@ -1709,28 +1609,37 @@ function init(D: Data) {
     applyRange,
     startTest: (keys, mode) => void startTest(keys, mode),
     playWord,
-    stopAudio,
+    turn,
+    awake,
+    player,
     playBlob,
+    playAyah,
+    ayahSeconds: async (key) => {
+      const t = await timed(key);
+      return t ? (t.end - t.start) / 1000 : 0;
+    },
     playKeptClip: async (sid, n) => {
-      stopAudio();
-      quietSite();
-      return playKept("clips", `${sid}:${n}`, voicePlayer);
+      const blob = await getBlob("clips", `${sid}:${n}`);
+      return !!blob && playBlob(blob);
     },
     renderStats,
     saveSession,
+    finished,
+    sync,
     showResult,
     modeName,
     refreshAll,
     canVoice,
     canLive: false,
+    bye,
   };
   live = initLive(ctx);
-  reveal = initReveal(ctx);
-  quiz = initQuiz(ctx);
+  card = initCard(ctx);
+  panels = { live, reveal: initReveal(ctx), voice: card.voice, type: card.type, quiz: initQuiz(ctx) };
   ctx.canLive = live.supported;
   progress = initProgress(ctx);
   plan = initPlan(ctx, targetKeys);
-  initIdentify(ctx);
+  identify = initIdentify(ctx);
   if (!live.supported && chip("tmode") === "live") setChip("tmode", canVoice ? "voice" : "reveal");
   $("[data-voice-unsupported]").hidden = canVoice || live.supported;
   showModeOptions();
@@ -1745,15 +1654,15 @@ function init(D: Data) {
     P.save();
   }
 
-  // Leaving the page stops sound and recording.
+  // Leaving the page stops sound and microphones; a recitation under way is kept (hifz/live-ui.ts).
   document.addEventListener(
     "astro:before-swap",
     () => {
       stopLearn();
-      recorder.cancel();
-      clearInterval(recTimer);
+      stopSound();
+      leaving.abort();
     },
-    { once: true },
+    { once: true, signal: bye },
   );
 
   renderStudents();
@@ -1761,6 +1670,21 @@ function init(D: Data) {
   void prepareLearn();
   const hash = location.hash.slice(1);
   if (["review", "progress", "plan", "test"].includes(hash)) showTab(hash);
+  // A recitation left unfinished (another page, the tab closed by the phone) waits where it stopped.
+  void live.resumeKept().then((keys) => {
+    if (!keys || passage.length) return;
+    passage = keys;
+    if (asked || (hash && hash !== "test")) {
+      live!.leave();
+      return;
+    }
+    setChip("tmode", "live");
+    showModeOptions();
+    if (!same(keys, currentKeys())) setOverride({ keys, label: label(keys) });
+    shown = "live";
+    showTab("test");
+    sync();
+  });
 }
 
 // Started last, once every constant above is defined; also on visits reached without a reload.
