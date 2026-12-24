@@ -20,6 +20,6 @@ test.describe("hadith collections", () => {
     await page.goto("/ar/hadith/nawawi");
     await expect(page.locator(".hl-item")).toHaveCount(42);
     await page.goto("/ar/hadith");
-    await expect(page.locator(".hb-col")).toHaveCount(3);
+    await expect(page.locator(".hb-col")).toHaveCount(10);
   });
 });
