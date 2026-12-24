@@ -1,5 +1,8 @@
 /** Adhkar counters and the digital tasbih; counts are kept per day on this device. */
-const today = () => new Date().toISOString().slice(0, 10);
+import { uiNumber } from "../../lib/ui-text";
+
+/** The day where the visitor is (the clock of their phone), so the counts start again at their midnight. */
+const today = () => new Date().toLocaleDateString("en-CA");
 const readJson = <T>(key: string, fallback: T): T => {
   try {
     return (JSON.parse(localStorage.getItem(key) ?? "null") as T | null) ?? fallback;
@@ -24,7 +27,7 @@ function adhkar() {
     const n = btn.querySelector<HTMLElement>("[data-n]");
     const paint = () => {
       const v = counts[id] ?? 0;
-      if (n) n.textContent = v.toLocaleString(document.documentElement.lang === "ar" ? "ar-EG" : "en");
+      if (n) n.textContent = uiNumber(v);
       btn.toggleAttribute("data-done", v >= max);
     };
     paint();
@@ -53,8 +56,8 @@ function tasbih() {
   target.value = String(state.target);
   const render = () => {
     current.textContent = state.phrase;
-    count.textContent = String(state.cycle);
-    stats.textContent = `${state.target ? `${state.cycle} / ${state.target} · ` : ""}${stats.dataset.today}: ${state.total}`;
+    count.textContent = uiNumber(state.cycle);
+    stats.textContent = `${state.target ? `${uiNumber(state.cycle)} / ${uiNumber(state.target)} · ` : ""}${stats.dataset.today}: ${uiNumber(state.total)}`;
     writeJson(key, state);
   };
   box.querySelector<HTMLButtonElement>("[data-tap]")!.onclick = () => {

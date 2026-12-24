@@ -9,7 +9,7 @@ import { surahName } from "../../lib/names";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
-const labels = Object.fromEntries(Object.entries(messagesFor(locale)).filter(([k]) => k.startsWith("search.")));
+const labels = Object.fromEntries(Object.entries(messagesFor(locale)).filter(([k]) => k.startsWith("search.") || k === "player.loading"));
 const surahNames = surahs.map((s) => surahName(s, locale));
 ---
 

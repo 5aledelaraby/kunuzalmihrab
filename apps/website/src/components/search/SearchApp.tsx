@@ -384,6 +384,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
           onChange={(e) => setQ(e.currentTarget.value)}
           placeholder={L("search.placeholder")}
           autoComplete="off"
+          enterKeyHint="search"
         />
         <button className="btn btn-primary" type="submit">
           {L("search.submit")}
@@ -442,7 +443,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
         </div>
       )}
       <div aria-live="polite" className="status">
-        {status === "loading" && <p className="muted">…</p>}
+        {status === "loading" && <p className="muted">{L("player.loading")}</p>}
         {status === "error" && qf.state !== "loading" && qf.verses.length === 0 && (
           <p className="notice">{L("search.error")}</p>
         )}
@@ -456,13 +457,17 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
         )}
       </div>
       {/^[\u0621-\u0652\u0671]{2,15}$/u.test(searched) && (
-        <section className="root-results" aria-labelledby="root-h">
+        <section className="root-results" aria-labelledby={rt.root ? "root-h" : undefined}>
           {rt.state === "idle" && (
             <button type="button" className="btn" onClick={() => void searchRoot(searched)}>
               {L("search.allOfRoot").replace("{w}", searched)}
             </button>
           )}
-          {rt.state === "loading" && !rt.root && <p className="muted">…</p>}
+          {rt.state === "loading" && !rt.root && (
+            <p className="muted" role="status">
+              {L("player.loading")}
+            </p>
+          )}
           {rt.state === "none" && <p className="muted">{L("search.noRoot")}</p>}
           {rt.state === "error" && <p className="notice">{L("search.rootUnavailable")}</p>}
           {rt.root && (

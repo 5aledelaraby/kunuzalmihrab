@@ -34,7 +34,7 @@ document.addEventListener(
 
 /** A choice in the menu closes it (after its own action has run). */
 document.addEventListener("click", (e) => {
-  const item = (e.target as Element | null)?.closest<HTMLElement>("details.ab-more [role='menuitem']");
+  const item = (e.target as Element | null)?.closest<HTMLElement>("details.ab-more .ab-menu :is(button, a)");
   const d = item?.closest<HTMLDetailsElement>("details.ab-more");
   if (d) window.setTimeout(() => d.removeAttribute("open"));
 });

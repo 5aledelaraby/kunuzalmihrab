@@ -243,7 +243,7 @@ import { sectionStyle } from "../lib/section-style";
         />
       )
     }
-    <UiText locale={locale} keys={["tafsir.failed", "tafsir.none", "tafsir.choose", "word.listen", "player.backToAyah", "memo.progress", "quran.ayah", "offline.browsing"]} />
+    <UiText locale={locale} keys={["tafsir.failed", "tafsir.none", "tafsir.choose", "word.listen", "player.backToAyah", "memo.progress", "quran.ayah", "offline.browsing", "common.close"]} />
     <script>
       import { KEYS, write } from "../lib/storage";
       /** Theme buttons anywhere (settings sheets): light, sepia (reading, the default) or dark. */
@@ -306,6 +306,7 @@ import { sectionStyle } from "../lib/section-style";
     <script>
       import "../scripts/offline-warm";
       import "../scripts/panels";
+      import "../scripts/aria-keys";
       import "../scripts/qid-sync";
       import "../scripts/qid-prefs";
       import { notifyVisit } from "../lib/notify";

@@ -167,6 +167,13 @@ test.describe("accessibility and mobile", () => {
     "/en/encyclopedia",
     "/ar/sources",
     "/ar/hifz",
+    "/en/reciters",
+    "/en/search",
+    "/ar/qibla",
+    "/ar/prayer",
+    "/ar/media",
+    "/ur/adhkar",
+    "/ar/topics",
   ]) {
     test(`no serious axe violations on ${path}`, async ({ page }) => {
       await page.goto(path);
@@ -307,11 +314,11 @@ test.describe("daily tools", () => {
     await first.click();
     await expect(first).toHaveAttribute("data-done", "");
     for (let i = 0; i < 3; i++) await page.locator("[data-tap]").click();
-    await expect(page.locator("[data-count]")).toHaveText("3");
+    await expect(page.locator("[data-count]")).toHaveText("٣");
     await page.reload();
-    await expect(page.locator("[data-count]")).toHaveText("3");
+    await expect(page.locator("[data-count]")).toHaveText("٣");
     await page.locator("[data-reset]").click();
-    await expect(page.locator("[data-count]")).toHaveText("0");
+    await expect(page.locator("[data-count]")).toHaveText("٠");
   });
 });
 
