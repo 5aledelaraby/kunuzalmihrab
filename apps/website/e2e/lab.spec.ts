@@ -106,6 +106,13 @@ test("encyclopedia", async ({ page }) => {
   await shot(page, "40-enc", true);
   await page.locator("[data-en-find]").fill("الصيام");
   await shot(page, "41-enc-find");
+  await page.goto("/ar/encyclopedia");
+  await page.locator("details.en-group summary").nth(1).scrollIntoViewIfNeeded();
+  await page.locator("details.en-group summary").nth(1).click();
+  await shot(page, "50-enc-group");
+  await page.goto("/ar/quran/112");
+  await page.locator("#surah-tafsir").scrollIntoViewIfNeeded();
+  await shot(page, "51-surah-books");
   await page.goto("/en/encyclopedia");
   await shot(page, "42-enc-en");
   for (const [i, s] of ["zakah", "tawhid", "badr", "sabr", "musa", "naskh"].entries()) {
