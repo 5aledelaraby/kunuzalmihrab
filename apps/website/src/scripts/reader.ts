@@ -85,6 +85,8 @@ async function copyVerse(btn: HTMLButtonElement) {
 function done(from: HTMLElement) {
   // From the «⋯» menu (which closes), the mark is shown on the «⋯» button instead.
   const btn = from.closest(".ab-more")?.querySelector<HTMLElement>("summary") ?? from;
+  // Pressed again while the mark still shows: the button's own title must not be lost.
+  if (btn.classList.contains("is-done")) return;
   if (btn !== from) btn.dataset.done = from.dataset.done ?? "✓";
   btn.classList.add("is-done");
   const title = btn.title;
@@ -246,11 +248,6 @@ document.addEventListener("click", (e) => {
     void navigator.share({ title: text, text, url }).catch(() => undefined);
     return;
   }
-  void navigator.clipboard?.writeText(url).then(() => {
-    const old = b.lastChild?.textContent ?? "";
-    if (b.lastChild) b.lastChild.textContent = b.dataset.done ?? old;
-    setTimeout(() => {
-      if (b.lastChild) b.lastChild.textContent = old;
-    }, 2000);
-  });
+  // The button is an icon: the mark goes beside it, never in its place.
+  void navigator.clipboard?.writeText(url).then(() => done(b));
 });

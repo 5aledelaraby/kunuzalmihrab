@@ -91,6 +91,9 @@ async function ayahView(key: string, index: number, rule?: string): Promise<HTML
   return p;
 }
 
+const loadFailed = () =>
+  ar() ? "تعذّر تحميل الآيات الآن. حاول بعد قليل." : "The ayahs could not be loaded now. Try again shortly.";
+
 function refLink(key: string, names: Record<string, string>): HTMLAnchorElement {
   const [s, a] = key.split(":").map(Number) as [number, number];
   const l = document.createElement("a");
@@ -108,7 +111,9 @@ async function fillExamples(box: HTMLElement) {
   const list = box.querySelector<HTMLElement>("[data-list]")!;
   const more = box.querySelector<HTMLButtonElement>("[data-more]");
   let shown = 0;
+  const wait = box.querySelector<HTMLElement>("[data-wait]");
   const add = async (n: number) => {
+    if (more) more.disabled = true;
     const next = items.slice(shown, shown + n);
     shown += next.length;
     for (const [key, i] of next) {
@@ -125,8 +130,14 @@ async function fillExamples(box: HTMLElement) {
       li.append(v, refLink(key, names), play);
       list.append(li);
     }
-    if (more) more.hidden = shown >= items.length;
-    box.querySelector("[data-wait]")?.remove();
+    if (more) {
+      more.disabled = false;
+      more.hidden = shown >= items.length;
+    }
+    if (!wait) return;
+    // Nothing came (no connection): say so, and leave the button to try the next ones.
+    wait.hidden = list.childElementCount > 0;
+    wait.textContent = loadFailed();
   };
   more?.addEventListener("click", () => void add(4));
   await add(4);
@@ -157,7 +168,8 @@ function practice(root: HTMLElement) {
       .sort((x, y) => x[0] - y[0])
       .map((x) => x[1]);
 
-  async function ask(tries = 0): Promise<void> {
+  let asked = 0; // another lesson chosen while an ayah is on its way: only the last one is shown
+  async function ask(tries = 0, mine = ++asked): Promise<void> {
     const rules = (groups[pick.value] ?? Object.keys(pool)).filter((r) => pool[r]?.length);
     const all = Object.keys(pool).filter((r) => pool[r]?.length);
     const rule = rules[Math.floor(Math.random() * rules.length)]!;
@@ -165,14 +177,13 @@ function practice(root: HTMLElement) {
     const [key, i] = list[Math.floor(Math.random() * list.length)]!;
     q.replaceChildren(Object.assign(document.createElement("p"), { className: "muted", textContent: "…" }));
     const view = await ayahView(key, i, rule);
+    if (mine !== asked) return;
     if (!view) {
-      if (tries < 5) return ask(tries + 1);
+      if (tries < 5) return ask(tries + 1, mine);
       q.replaceChildren(
         Object.assign(document.createElement("p"), {
           className: "muted",
-          textContent: ar()
-            ? "تعذّر تحميل الآيات الآن. حاول بعد قليل."
-            : "The ayahs could not be loaded now. Try again shortly.",
+          textContent: loadFailed(),
         }),
       );
       return;

@@ -89,7 +89,7 @@ async function init(D: Data) {
     translation: $<HTMLSelectElement>("[data-translation]"),
   };
   const opt = { ...DEFAULTS };
-  const num = new Intl.NumberFormat(ar ? "ar-EG" : "en");
+  const num = new Intl.NumberFormat(ar ? "ar-EG" : D.locale);
   const mark = new Image();
   mark.src = "/brand/mark.svg";
   const ui = getComputedStyle(document.body).fontFamily;
@@ -109,12 +109,15 @@ async function init(D: Data) {
   };
   // Start from the ayah in the address (?s=2&a=255), else Al-Fatihah.
   const q = new URLSearchParams(location.search);
-  sel.surah.value = q.get("s") ?? "1";
+  const inRange = (v: string | null, max: number) => {
+    const n = Number(v);
+    return Number.isInteger(n) && n >= 1 && n <= max ? n : null;
+  };
+  const askedSurah = inRange(q.get("s"), D.surahs.length);
+  sel.surah.value = String(askedSurah ?? 1);
   fillAyahs();
-  if (q.get("a")) {
-    sel.from.value = q.get("a")!;
-    sel.to.value = q.get("a")!;
-  }
+  const askedAyah = askedSurah && inRange(q.get("a"), D.surahs[askedSurah - 1]!.count);
+  if (askedAyah) sel.from.value = sel.to.value = String(askedAyah);
   sel.surah.addEventListener("change", () => {
     fillAyahs();
     void prepare();
@@ -226,9 +229,11 @@ async function init(D: Data) {
   let ayahs: Ayah[] = [];
   let timing: Timed[] = [];
   let ready: Promise<void> = Promise.resolve();
+  let asked = 0; // only the last choice counts, whichever answer comes last
   const surahNo = () => Number(sel.surah.value);
 
   function prepare() {
+    const mine = ++asked;
     ready = (async () => {
       status.textContent = D.t.loading ?? "";
       const s = surahNo();
@@ -250,6 +255,7 @@ async function init(D: Data) {
       };
       const chosen = verses.filter(pick);
       await Promise.all([...new Set(chosen.flatMap((v) => v.words.map((w) => w.page_number)))].map(pageFont));
+      if (mine !== asked) return;
       const tmap = new Map(trans.map((v) => [v.verse_key, v.translations?.[0]?.text ?? ""]));
       ayahs = chosen.map((v) => ({
         n: Number(v.verse_key.split(":")[1]),
@@ -259,7 +265,7 @@ async function init(D: Data) {
       timing = tm.filter((x) => x.ayah >= from && x.ayah <= to);
       status.textContent = "";
     })().catch(() => {
-      status.textContent = D.t.failed ?? "";
+      if (mine === asked) status.textContent = D.t.failed ?? "";
     });
     return ready;
   }
@@ -425,12 +431,16 @@ async function init(D: Data) {
 
   // ---- playing and recording ------------------------------------------------------------------
   let run = 0;
+  /** The tap being served. Another tap, a stop or leaving the page ends it: what it started must not go on. */
+  let session = 0;
+  let gone = false;
   let audio: HTMLAudioElement | null = null;
   let audioCtx: AudioContext | null = null;
   const idle = () => {
+    if (gone) return;
     const id = ++run;
     const tick = (now: number) => {
-      if (id !== run) return;
+      if (id !== run || !canvas.isConnected) return;
       draw(now, null);
       requestAnimationFrame(tick);
     };
@@ -448,9 +458,9 @@ async function init(D: Data) {
   /**
    * Called at the very start of a tap (before anything is awaited): iPhone lets a page start sound
    * only from a tap, so the audio element and the audio context are created and started here, and
-   * played for real once the ayahs and timings are ready.
+   * played for real once the ayahs and timings are ready. Returns the session it began.
    */
-  function unlock(record: boolean) {
+  function unlock(record: boolean): number {
     stop();
     const a = new Audio();
     a.crossOrigin = "anonymous";
@@ -471,25 +481,29 @@ async function init(D: Data) {
       audioCtx = new AudioContext();
       void audioCtx.resume().catch(() => undefined);
     }
+    return session;
   }
 
   /** Plays the chosen ayahs; with record=true also records them. Resolves with the video, if any. */
-  async function play(record: boolean): Promise<Blob | null> {
+  async function play(record: boolean, mine: number): Promise<Blob | null> {
+    const over = () => mine !== session;
     await ready;
+    if (over()) return null;
     const url = audioUrl();
-    if (!url || !timing.length || !ayahs.length || !audio) {
+    const sound = audio;
+    if (!url || !timing.length || !ayahs.length || !sound) {
       status.textContent = D.t.failed ?? "";
       return null;
     }
     const id = ++run;
     const start = timing[0]!.start / 1000;
     const end = timing[timing.length - 1]!.end / 1000;
-    if (!audio.src.endsWith(url.replace(/^\//, ""))) audio.src = url;
+    if (!sound.src.endsWith(url.replace(/^\//, ""))) sound.src = url;
     let recorder: MediaRecorder | null = null;
     const parts: Blob[] = [];
     if (record) {
       audioCtx ??= new AudioContext();
-      const src = audioCtx.createMediaElementSource(audio);
+      const src = audioCtx.createMediaElementSource(sound);
       const dest = audioCtx.createMediaStreamDestination();
       src.connect(dest);
       src.connect(audioCtx.destination);
@@ -507,22 +521,25 @@ async function init(D: Data) {
       });
       recorder.ondataavailable = (e) => e.data.size && parts.push(e.data);
     }
-    if (audio.readyState < 1)
+    if (sound.readyState < 1)
       await new Promise<void>((ok, fail) => {
-        audio!.addEventListener("loadedmetadata", () => ok(), { once: true });
-        audio!.addEventListener("error", () => fail(new Error("audio")), { once: true });
+        sound.addEventListener("loadedmetadata", () => ok(), { once: true });
+        sound.addEventListener("error", () => fail(new Error("audio")), { once: true });
       });
-    audio.pause();
-    audio.currentTime = start;
-    await new Promise((ok) => audio!.addEventListener("seeked", ok, { once: true }));
-    audio.dataset.live = "1";
+    if (over()) return null;
+    sound.pause();
+    sound.currentTime = start;
+    await new Promise((ok) => sound.addEventListener("seeked", ok, { once: true }));
+    if (over()) return null;
+    sound.dataset.live = "1";
     await audioCtx?.resume();
+    if (over()) return null;
     recorder?.start(1000);
-    await audio.play();
+    await sound.play();
     if (record) status.textContent = D.t.recording ?? "";
     return new Promise((done) => {
       const finish = () => {
-        audio?.pause();
+        sound.pause();
         if (!recorder) {
           done(null);
           return;
@@ -531,9 +548,9 @@ async function init(D: Data) {
         recorder.stop();
       };
       const tick = (now: number) => {
-        if (id !== run || !audio) return finish();
-        const ms = audio.currentTime * 1000;
-        if (audio.currentTime >= end || audio.ended) {
+        if (id !== run || over()) return finish();
+        const ms = sound.currentTime * 1000;
+        if (sound.currentTime >= end || sound.ended) {
           draw(now, null);
           return finish();
         }
@@ -547,6 +564,7 @@ async function init(D: Data) {
   }
 
   function stop() {
+    session++;
     run++;
     audio?.pause();
     audio = null;
@@ -563,9 +581,12 @@ async function init(D: Data) {
       idle();
       return;
     }
-    unlock(false);
+    const mine = unlock(false);
     previewBtn.textContent = `■ ${D.t.stop}`;
-    await play(false).catch(() => (status.textContent = D.t.failed ?? ""));
+    await play(false, mine).catch(() => {
+      if (mine === session) status.textContent = D.t.failed ?? "";
+    });
+    if (mine !== session) return; // stopped, or started again, since
     previewBtn.textContent = previewLabel;
     stop();
     idle();
@@ -579,11 +600,12 @@ async function init(D: Data) {
   }
   const name = () => `kunuzalmihrab-${surahNo()}-${sel.from.value}-${sel.to.value}`;
   videoBtn.onclick = async () => {
-    unlock(true);
+    const mine = unlock(true);
     videoBtn.disabled = true;
     previewBtn.disabled = true;
     $<HTMLElement>("[data-result]").hidden = true;
-    const blob = await play(true).catch(() => null);
+    const blob = await play(true, mine).catch(() => null);
+    if (gone) return;
     stop();
     idle();
     videoBtn.disabled = false;
@@ -624,6 +646,16 @@ async function init(D: Data) {
     a.download = `${name()}.png`;
     a.click();
   };
+
+  // Turning to another page: the preview falls silent, and nothing is drawn on a page that is gone.
+  document.addEventListener(
+    "astro:before-swap",
+    () => {
+      gone = true;
+      stop();
+    },
+    { once: true },
+  );
 
   resize();
   await prepare();

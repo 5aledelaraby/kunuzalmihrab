@@ -1326,6 +1326,7 @@ html:has(.reader-bar) {
   display: grid;
   gap: var(--space-2);
   padding: 0;
+  margin-block-end: 0;
   justify-content: stretch;
 }
 .tb-main,
@@ -2619,6 +2620,7 @@ body:has(.reader-bar) .surah-intro .settings-panel {
   font-size: var(--text-sm);
 }
 .surah-intro .tb-main > .tb-share {
+  position: relative;
   display: grid;
   place-items: center;
   inline-size: 2.4rem;

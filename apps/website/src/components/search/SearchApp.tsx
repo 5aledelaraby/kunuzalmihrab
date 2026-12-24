@@ -1,6 +1,7 @@
 import type { Locale } from "@mihrab/i18n";
 import { SearchResponse, SuggestResponse } from "@mihrab/contracts";
 import { useEffect, useRef, useState, type SyntheticEvent } from "react";
+import { fullLocale } from "../../lib/ayah-link";
 import { LOCALE_TRANSLATION } from "../../lib/qf-translations";
 import { KEYS, pushCapped, read } from "../../lib/storage";
 import { textOfHtml, withoutElements } from "../../lib/html-text";
@@ -10,6 +11,8 @@ interface Props {
   apiUrl: string;
   labels: Record<string, string>;
   surahNames: string[];
+  /** Ayahs in each surah, so that a reference such as 2:999 is not offered as a link. */
+  ayahCounts: number[];
 }
 
 type Hit = ReturnType<typeof SearchResponse.parse>["data"]["hits"][number];
@@ -83,7 +86,15 @@ const textOf = (s: number) => {
   if (!surahText.has(s))
     surahText.set(
       s,
-      fetch(`/data/surah/${s}.json`).then((r) => r.json() as Promise<{ a: number; t: string }[]>),
+      fetch(`/data/surah/${s}.json`)
+        .then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json() as Promise<{ a: number; t: string }[]>;
+        })
+        .catch((e) => {
+          surahText.delete(s); // try again next time
+          throw e;
+        }),
     );
   return surahText.get(s)!;
 };
@@ -128,7 +139,7 @@ const Marked = ({ parts }: { parts: Piece[] }) => (
   <>{parts.map((p, i) => (p.hl ? <mark key={i}>{p.t}</mark> : <span key={i}>{p.t}</span>))}</>
 );
 
-export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props) {
+export default function SearchApp({ locale, apiUrl, labels, surahNames, ayahCounts }: Props) {
   const L = (k: string) => labels[k] ?? k;
   const [q, setQ] = useState("");
   const [exact, setExact] = useState(false);
@@ -171,11 +182,15 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
     const [ar, en] = name.split(" — ");
     return (locale === "ar" ? ar : en || ar)?.trim() || name;
   };
+  const suggestionName = (entityId: string, name: string) => {
+    const surah = /^surah:(\d{1,3})$/.exec(entityId);
+    return (surah && surahNames[Number(surah[1]) - 1]) || localName(name);
+  };
   const suggestionHref = (entityId: string) => {
     const [kind, key = ""] = entityId.split(":");
     return kind === "surah"
       ? `/${locale}/quran/${key}`
-      : `/${locale}/reciters/${key.replace(/^mp3quran-/, "")}`;
+      : `/${fullLocale(locale)}/reciters/${key.replace(/^mp3quran-/, "")}`;
   };
   const abort = useRef<AbortController | null>(null);
   const fmt = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : locale, { useGrouping: false });
@@ -201,7 +216,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
       case "hizb":
         return n <= 60
           ? {
-              href: `/${locale}/quran/hizb/${n}`,
+              href: `/${fullLocale(locale)}/quran/hizb/${n}`,
               label: ar ? `الحزب ${fmt.format(n)}` : plain(it.name),
               id: `hizb:${n}`,
             }
@@ -209,7 +224,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
       case "page":
         return n <= 604
           ? {
-              href: `/${locale}/quran/page/${n}`,
+              href: `/${fullLocale(locale)}/quran/page/${n}`,
               label: ar ? `الصفحة ${fmt.format(n)}` : plain(it.name),
               id: `page:${n}`,
             }
@@ -262,7 +277,9 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
     }
   }
 
-  async function showMore(keys: string[], from: number) {
+  /** The next ayahs of the root; `search` is the search they belong to, dropped when a new one started. */
+  async function showMore(keys: string[], from: number, search = abort.current) {
+    setRt((o) => ({ ...o, state: "loading" }));
     const page = keys.slice(from, from + ROOT_PAGE);
     const rows = await Promise.all(
       page.map(async (id) => {
@@ -271,19 +288,22 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
         return { id, text: t.trim() };
       }),
     );
-    setRt((o) => ({ ...o, state: "done", shown: [...o.shown, ...rows] }));
+    if (search === abort.current) setRt((o) => ({ ...o, state: "done", shown: [...o.shown, ...rows] }));
   }
 
   async function searchRoot(word: string) {
+    const search = abort.current;
     setRt({ ...ROOT_EMPTY, state: "loading" });
     try {
       const idx = await loadRoots();
+      if (search !== abort.current) return;
       const root = rootOf(idx, word);
       if (!root) return setRt({ ...ROOT_EMPTY, state: "none" });
       const keys = (idx.r[root] ?? []).map((n) => idx.ayahs[n]!).filter(Boolean);
       setRt({ state: "loading", root, keys, shown: [] });
-      await showMore(keys, 0);
+      await showMore(keys, 0, search);
     } catch (err) {
+      if (search !== abort.current) return;
       console.warn("[kunuz-al-mihrab] root search unavailable", err);
       setRt({ ...ROOT_EMPTY, state: "error" });
     }
@@ -310,7 +330,12 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
     setQf({ ...QF_EMPTY, state: "loading" });
     void loadQf(term, 1, ctrl.signal);
     const params = new URLSearchParams({ q: term, mode: phrase ? "phrase" : "prefix", limit: "50" });
-    history.replaceState(null, "", `?${new URLSearchParams({ q: term, ...(phrase ? { exact: "1" } : {}) })}`);
+    // The page switcher keeps its place in the state: without it, «back» from a result shows nothing.
+    history.replaceState(
+      history.state,
+      "",
+      `?${new URLSearchParams({ q: term, ...(phrase ? { exact: "1" } : {}) })}`,
+    );
     try {
       const res = await searchOnce(`${apiUrl}/v1/search?${params}`, {
         signal: ctrl.signal,
@@ -349,7 +374,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
     );
     const s = m ? Number(m[1]) : 0;
     const a = m ? Number(m[2]) : 0;
-    if (s < 1 || s > 114 || a < 1) return null;
+    if (a < 1 || a > (ayahCounts[s - 1] ?? 0)) return null;
     return {
       label: `${surahNames[s - 1] ?? s} ${fmt.format(s)}:${fmt.format(a)}`,
       href: locale === "ar" ? `/ar/quran/${s}/${a}` : `/${locale}/quran/${s}#v${s}-${a}`,
@@ -406,7 +431,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
           {suggestions.map((x) => (
             <li key={x.entityId}>
               <a className="btn" href={suggestionHref(x.entityId)} data-kind={x.kind}>
-                {localName(x.name)}
+                {suggestionName(x.entityId, x.name)}
               </a>
             </li>
           ))}
@@ -494,7 +519,16 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
                 })}
               </ol>
               {rt.shown.length < rt.keys.length && rt.state === "done" && (
-                <button type="button" className="btn" onClick={() => void showMore(rt.keys, rt.shown.length)}>
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() =>
+                    void showMore(rt.keys, rt.shown.length).catch((err: unknown) => {
+                      console.warn("[kunuz-al-mihrab] more ayahs of the root unavailable", err);
+                      setRt((o) => ({ ...o, state: "done" }));
+                    })
+                  }
+                >
                   {L("search.more")}
                 </button>
               )}
@@ -561,7 +595,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
               className="btn"
               onClick={() => {
                 const ctrl = abort.current;
-                if (ctrl && qf.next) void loadQf(q.trim(), qf.next, ctrl.signal);
+                if (ctrl && qf.next) void loadQf(searched, qf.next, ctrl.signal);
               }}
             >
               {L("search.moreResults")}

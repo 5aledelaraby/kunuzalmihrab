@@ -7,7 +7,8 @@
  * Licence: the fonts are loaded from Quran Foundation's CDN and Quran Foundation is credited.
  */
 import { formatNumber, t, type Locale } from "@mihrab/i18n";
-import { ayahs, surahs } from "../lib/data";
+import { ayahs, surah as surahOf } from "../lib/data";
+import { surahName } from "../lib/names";
 
 interface Props {
   locale: Locale;
@@ -31,7 +32,7 @@ for (const a of ayahs) {
 const nums = new Set<number>();
 for (const a of ayahs) if (pages.includes(a.page)) nums.add(a.surah);
 for (const n of [...nums]) if (n < 114) nums.add(n + 1);
-const names = Object.fromEntries([...nums].map((s) => [s, surahs.find((x) => x.number === s)?.nameArabic ?? ""]));
+const names = Object.fromEntries([...nums].map((s) => [s, surahName(surahOf(s), locale)]));
 ---
 
 <div class="mushaf-wrap" data-mushaf-wrap data-default-view={defaultView} data-names={JSON.stringify(names)} hidden>

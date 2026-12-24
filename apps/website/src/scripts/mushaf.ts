@@ -33,7 +33,8 @@ function heading(kind: "name" | "bismillah", surah: number, names: Record<string
     // The surah's name in Quran Foundation's calligraphic surah-name font, in its frame.
     const sn = document.createElement("span");
     sn.className = "sn";
-    sn.setAttribute("aria-label", `سورة ${names[surah] ?? ""}`);
+    sn.setAttribute("role", "img");
+    sn.setAttribute("aria-label", `${ui("quran.surah")} ${names[surah] ?? ""}`);
     // The font draws «سورة» from "surah" and the name from its number; written in this order
     // (left to right) the line reads «سورة الكهف» from the right, as in the printed mushaf.
     sn.textContent = `${String(surah).padStart(3, "0")} surah`;
@@ -180,7 +181,7 @@ function select(word: HTMLElement) {
   bar.querySelector<HTMLElement>("[data-bar-play]")!.dataset.playAyah = key;
   bar.querySelector<HTMLElement>("[data-bar-share]")!.dataset.key = key;
   bar.querySelector<HTMLAnchorElement>("[data-bar-tafsir]")!.href =
-    `/${ar ? "ar" : "en"}/quran/${s}#v${s}-${a}`;
+    `/${document.documentElement.lang || "ar"}/quran/${s}#v${s}-${a}`;
   bar.hidden = false;
 }
 
@@ -204,11 +205,32 @@ document.addEventListener("click", (e) => {
   }
   const w = el?.closest<HTMLElement>(".mushaf .mw");
   if (w) return select(w);
-  if (el?.closest("[data-bar-close]")) {
-    document.querySelector<HTMLElement>("[data-mushaf-bar]")!.hidden = true;
-    document.querySelectorAll(".mw.is-selected").forEach((x) => x.classList.remove("is-selected"));
-  }
+  if (el?.closest("[data-bar-close]")) closeBar();
 });
+
+function closeBar() {
+  document.querySelector<HTMLElement>("[data-mushaf-bar]")!.hidden = true;
+  document.querySelectorAll(".mw.is-selected").forEach((x) => x.classList.remove("is-selected"));
+}
+
+/**
+ * «Tafsir» of the selected ayah: the ayah list is on this same page, hidden behind the mushaf, so it is
+ * shown at that ayah (for this visit; the chosen view stays as it is). Listens before the page switcher,
+ * which would otherwise follow the link to a page that opens on the mushaf again.
+ */
+document.addEventListener(
+  "click",
+  (e) => {
+    const link = (e.target as Element | null)?.closest<HTMLAnchorElement>("[data-bar-tafsir]");
+    const ayah = link && document.getElementById(link.hash.slice(1));
+    if (!ayah) return;
+    e.preventDefault();
+    closeBar();
+    show("ayahs");
+    ayah.scrollIntoView({ block: "start" });
+  },
+  true,
+);
 
 /**
  * Shows the mushaf view (for this visit; the chosen view stays as it is) at the page of an ayah,

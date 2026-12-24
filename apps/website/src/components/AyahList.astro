@@ -3,7 +3,7 @@ import AyahToolWords from "./AyahToolWords.astro";
 import { formatNumber, t, type Locale } from "@mihrab/i18n";
 import { divisionMarkers, groupBySurah, verseAnchor, type Ayah } from "@mihrab/quran";
 import { ayahs as allAyahs, bismillah, muyassar, surah as surahOf, translation } from "../lib/data";
-import { PUBLIC_SITE, policy } from "../lib/site";
+import { PUBLIC_SITE, policy, sectionHref } from "../lib/site";
 import { stripTashkeel } from "../lib/text";
 import { surahName } from "../lib/names";
 
@@ -166,7 +166,7 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
     <button type="button" data-copy-link="__KEY__" data-done={t(locale, "quran.linkCopied")}>
       {t(locale, "quran.copyLink")}
     </button>
-    <a data-to={`/${locale}/quran/page/__PAGE__#v__S__-__A__`}>
+    <a data-to={sectionHref(locale, "/quran/page/__PAGE__") + "#v__S__-__A__"}>
       {t(locale, "quran.openInMushaf")} (__PAGEN__)
     </a>
     <a data-to={`/${locale}/quran/juz/__JUZ__`}>

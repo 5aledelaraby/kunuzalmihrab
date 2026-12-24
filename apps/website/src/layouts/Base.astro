@@ -102,6 +102,33 @@ import { sectionStyle } from "../lib/section-style";
       if (location.hostname.indexOf("www.") === 0)
         location.replace("https://" + location.hostname.slice(4) + location.pathname + location.search + location.hash);
     </script>
+    <script is:inline>
+      // Back out of an open panel only closes it. The site's panels (scripts/panels.ts, the player, a book's
+      // sheets) add a history entry of their own, with the page's own index, and answer popstate before the
+      // page switcher does. But Chrome calls the window's listeners in the order they were added, whichever
+      // asked to go first, so the switcher loaded the page anew each time a panel closed: words typed in
+      // a form were lost. This one is added before all of them, and leaves the switcher out: it passes
+      // over an event that carries no state.
+      (function () {
+        var left = null;
+        if (!window.navigation) return;
+        navigation.addEventListener("navigate", function (e) {
+          left = e.navigationType === "traverse" ? { state: history.state, path: location.pathname } : null;
+        });
+        addEventListener(
+          "popstate",
+          function (e) {
+            var was = left;
+            left = null;
+            if (!e.state || !was || !was.state || was.path !== location.pathname) return;
+            if (e.state.index !== was.state.index) return;
+            e.stopImmediatePropagation();
+            dispatchEvent(new PopStateEvent("popstate"));
+          },
+          true,
+        );
+      })();
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
