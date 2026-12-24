@@ -1,0 +1,303 @@
+{
+ "/ar/quran/2": {
+  "median": {
+   "score": 99,
+   "fcp": 1509,
+   "lcp": 1509,
+   "tbt": 39,
+   "cls": 0.063,
+   "si": 1673,
+   "kb": 610
+  },
+  "runs": [
+   {
+    "score": 99,
+    "fcp": 1509,
+    "lcp": 1509,
+    "tbt": 25,
+    "cls": 0.063,
+    "si": 1745,
+    "kb": 610
+   },
+   {
+    "score": 99,
+    "fcp": 1509,
+    "lcp": 1509,
+    "tbt": 42,
+    "cls": 0.063,
+    "si": 1673,
+    "kb": 610
+   },
+   {
+    "score": 99,
+    "fcp": 1509,
+    "lcp": 1509,
+    "tbt": 78,
+    "cls": 0.059,
+    "si": 1792,
+    "kb": 608
+   },
+   {
+    "score": 99,
+    "fcp": 1509,
+    "lcp": 1509,
+    "tbt": 35,
+    "cls": 0.063,
+    "si": 1664,
+    "kb": 610
+   },
+   {
+    "score": 99,
+    "fcp": 1509,
+    "lcp": 1509,
+    "tbt": 39,
+    "cls": 0.059,
+    "si": 1598,
+    "kb": 608
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "kb": 119
+   },
+   "Script": {
+    "n": 37,
+    "kb": 125
+   },
+   "Stylesheet": {
+    "n": 4,
+    "kb": 16
+   },
+   "Font": {
+    "n": 9,
+    "kb": 332
+   },
+   "Image": {
+    "n": 3,
+    "kb": 0
+   },
+   "Manifest": {
+    "n": 1,
+    "kb": 1
+   },
+   "Fetch": {
+    "n": 302,
+    "kb": 16
+   },
+   "Other": {
+    "n": 2,
+    "kb": 0
+   }
+  },
+  "lcpEl": "اقرأ واستمع إلى سورة البقرة كاملة (السورة ٢)، وعدد آياتها ٢٨٦. نزلت في المدينة …",
+  "lcpSel": "main#content > div.reading > section.surah-intro > p.intro-desc",
+  "shifts": "[{\"type\":\"table\",\"headings\":[{\"key\":\"node\",\"valueType\":\"node\",\"subItemsHeading\":{\"key\":\"extra\"},\"label\":\"Element\"},{\"key\":\"score\",\"valueType\":\"numeric\",\"subItemsHeading\":{\"key\":\"cause\",\"valueType\":\"text\"},\"granularity\":0.001,\"label\":\"Layout shift score\"}],\"items\":[{\"node\":{\"type\":\"text\",\"value\":\"Total\"},\"score\":0.05915516025006246},{\"node\":{\"type\":\"node\",\"lhId\":\"page-6-DIV\",\"path\":\"1,HTML,1,BODY,5,MAIN,4,DIV\",\"selector\":\"body > main#content > div.reading\",\"boundingRect\":{\"top\":208,\"bottom\":106359,\"left\":15,\"right\":397,\"width\":382,\"height\":106151},\"snippet\":\"<div class=\\\"reading\\\" data-astro-cid-ayddi54y=\\\"\\\">\",\"nodeLabel\":\"الرئيسية\\nالقرآن الكريم\\nسورة البقرة\\n002 surah\\n٢. سورة البقرة\\n\\nمدنية · ٢٨٦ آية\\n\\nا…\"},\"score\":0.04528939285746997},{\"node\":{\"type\":\"node\",\"lhId\":\"page-2-P\",\"path\":\"1,HTML,1,BODY,5,MAIN,4,DIV,8,DIV,0,SECTION,0,P\",\"selector\":\"div.reading > div.verses > section > p.bismillah\",\"boundingRect\":{\"top\":827,\"bottom\":870,\"left\":15,\"right\":397,\"width\":382,\"height\":43},\"snippet\":\"<p class=\\\"bismillah\\\" lang=\\\"ar\\\" dir=\\\"rtl\\\" data-astro-cid-6ndeirva=\\\"\\\">\",\"nodeLabel\":\"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ\"},\"score\":0.0138384506422622,\"subItems\":{\"type\":\"subitems\",\"items\":[{\"extra\":{\"type\":\"url\",\"value\":\"https://localhost:4443/_astro/ibm-plex-sans-arabic-arabic-400-normal.CyU-ddYS.woff2\"},\"cause\":\"Web font\"},{\"extra\":{\"type\":\"url\",\"value\":\"https://localhost:4443/_astro/ibm-plex-sans-arabic-arabic-700-normal.DrtBj6UE.woff2\"},\"cause\":\"Web font\"},{\"extra\":{\"type\":\"",
+  "longTasks": [
+   {
+    "url": "https://localhost:4443/ar/quran/2",
+    "duration": 76,
+    "startTime": 1558.521
+   },
+   {
+    "url": "Unattributable",
+    "duration": 71,
+    "startTime": 1404.521
+   },
+   {
+    "url": "https://localhost:4443/ar/quran/2",
+    "duration": 59,
+    "startTime": 1634.521
+   },
+   {
+    "url": "https://localhost:4443/_astro/client.G4Vu_VDf.js",
+    "duration": 57,
+    "startTime": 3973.5209999999997
+   }
+  ],
+  "fonts": [
+   [
+    "ibm-plex-sans-arabic-latin-600-normal.KrqB56Mw.woff2",
+    20,
+    115
+   ],
+   [
+    "ibm-plex-sans-arabic-arabic-400-normal.CyU-ddYS.woff2",
+    42,
+    116
+   ],
+   [
+    "ibm-plex-sans-arabic-arabic-700-normal.DrtBj6UE.woff2",
+    43,
+    116
+   ],
+   [
+    "ibm-plex-sans-arabic-latin-400-normal.Bo5KPYvw.woff2",
+    19,
+    116
+   ],
+   [
+    "sura_names.woff2",
+    88,
+    116
+   ],
+   [
+    "amiri-quran-arabic-400-normal.wRcqfVJx.woff2",
+    45,
+    116
+   ],
+   [
+    "ibm-plex-sans-arabic-latin-700-normal.BzSf6GNr.woff2",
+    19,
+    116
+   ],
+   [
+    "ibm-plex-sans-arabic-arabic-600-normal.0pRdybE_.woff2",
+    45,
+    117
+   ],
+   [
+    "amiri-quran-latin-400-normal.w9exIk9i.woff2",
+    12,
+    117
+   ]
+  ],
+  "imgs": 3
+ },
+ "/ar/reciters": {
+  "median": {
+   "score": 95,
+   "fcp": 1059,
+   "lcp": 2859,
+   "tbt": 4,
+   "cls": 0.049,
+   "si": 1059,
+   "kb": 331
+  },
+  "runs": [
+   {
+    "score": 95,
+    "fcp": 1059,
+    "lcp": 2859,
+    "tbt": 2,
+    "cls": 0.049,
+    "si": 1059,
+    "kb": 331
+   },
+   {
+    "score": 96,
+    "fcp": 1059,
+    "lcp": 2717,
+    "tbt": 39,
+    "cls": 0.049,
+    "si": 1059,
+    "kb": 331
+   },
+   {
+    "score": 95,
+    "fcp": 1059,
+    "lcp": 2859,
+    "tbt": 7,
+    "cls": 0.049,
+    "si": 1059,
+    "kb": 331
+   },
+   {
+    "score": 95,
+    "fcp": 1058,
+    "lcp": 2858,
+    "tbt": 0,
+    "cls": 0.049,
+    "si": 1058,
+    "kb": 331
+   },
+   {
+    "score": 95,
+    "fcp": 1059,
+    "lcp": 2859,
+    "tbt": 4,
+    "cls": 0.049,
+    "si": 1059,
+    "kb": 331
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "kb": 27
+   },
+   "Script": {
+    "n": 27,
+    "kb": 97
+   },
+   "Stylesheet": {
+    "n": 2,
+    "kb": 15
+   },
+   "Manifest": {
+    "n": 1,
+    "kb": 1
+   },
+   "Font": {
+    "n": 6,
+    "kb": 188
+   },
+   "Other": {
+    "n": 2,
+    "kb": 1
+   },
+   "Fetch": {
+    "n": 295,
+    "kb": 2
+   }
+  },
+  "lcpEl": "القرآن الكريم وصفحات الموقع الرئيسية متاحة الآن دون إنترنت.",
+  "lcpSel": "body > div.site-toast",
+  "shifts": "[{\"type\":\"table\",\"headings\":[{\"key\":\"node\",\"valueType\":\"node\",\"subItemsHeading\":{\"key\":\"extra\"},\"label\":\"Element\"},{\"key\":\"score\",\"valueType\":\"numeric\",\"subItemsHeading\":{\"key\":\"cause\",\"valueType\":\"text\"},\"granularity\":0.001,\"label\":\"Layout shift score\"}],\"items\":[{\"node\":{\"type\":\"text\",\"value\":\"Total\"},\"score\":0.04924204038075057},{\"node\":{\"type\":\"node\",\"lhId\":\"page-6-DIV\",\"path\":\"1,HTML,1,BODY,5,MAIN,2,DIV\",\"selector\":\"body > main#content > div.container\",\"boundingRect\":{\"top\":131,\"bottom\":22646,\"left\":15,\"right\":397,\"width\":382,\"height\":22514},\"snippet\":\"<div class=\\\"container\\\" data-astro-cid-dx6uydvd=\\\"\\\">\",\"nodeLabel\":\"الرئيسية\\nدليل القرّاء\\nدليل القرّاء\\nابحث عن قارئ\\nالرواية\\nكل الروايات\\nحفص عن عاصم\\nو…\"},\"score\":0.04896650902265491},{\"node\":{\"type\":\"node\",\"lhId\":\"page-1-DIV\",\"path\":\"1,HTML,1,BODY,5,MAIN,2,DIV,3,DIV,3,SELECT,a,#document-fragment,0,DIV\",\"selector\":\"div\",\"boundingRect\":{\"top\":285,\"bottom\":311,\"left\":47,\"right\":377,\"width\":330,\"height\":26},\"snippet\":\"<div aria-hidden=\\\"true\\\" pseudo=\\\"-internal-select-inner-element\\\">\",\"nodeLabel\":\"كل الروايات\"},\"score\":0.00009223837773864666,\"subItems\":{\"type\":\"subitems\",\"items\":[{\"extra\":{\"type\":\"url\",\"value\":\"https://localhost:4443/_astro/ibm-plex-sans-arabic-latin-400-normal.Bo5KPYvw.woff2\"},\"cause\":\"Web font\"}]}},{\"node\":{\"type\":\"node\",\"lhId\":\"page-1-DIV\",\"path\":\"1,HTML,1,BODY,5,MAIN,2,DIV,3,DIV,3,SELECT,a,#document-fragment,0,DIV\",\"selector\":\"div\",\"boundingRect\":{\"top\":285,\"bottom\":311,\"left\":47,\"right\":377,\"widt",
+  "longTasks": [
+   {
+    "url": "https://localhost:4443/ar/reciters",
+    "duration": 104.00000000000011,
+    "startTime": 993.5495
+   },
+   {
+    "url": "https://localhost:4443/ar/reciters",
+    "duration": 54,
+    "startTime": 1137.5495
+   }
+  ],
+  "fonts": [
+   [
+    "ibm-plex-sans-arabic-latin-400-normal.Bo5KPYvw.woff2",
+    19,
+    94
+   ],
+   [
+    "ibm-plex-sans-arabic-arabic-700-normal.DrtBj6UE.woff2",
+    43,
+    95
+   ],
+   [
+    "ibm-plex-sans-arabic-arabic-600-normal.0pRdybE_.woff2",
+    45,
+    96
+   ],
+   [
+    "ibm-plex-sans-arabic-arabic-400-normal.CyU-ddYS.woff2",
+    42,
+    96
+   ],
+   [
+    "ibm-plex-sans-arabic-latin-700-normal.BzSf6GNr.woff2",
+    19,
+    97
+   ],
+   [
+    "ibm-plex-sans-arabic-latin-600-normal.KrqB56Mw.woff2",
+    20,
+    97
+   ]
+  ],
+  "imgs": 0
+ }
+}
