@@ -182,6 +182,36 @@ describe("visit notifications", () => {
     expect(empty.upstream).not.toHaveBeenCalled();
   });
 
+  it("answers the contact form only after Telegram took the message", async () => {
+    const post = (ok: boolean) =>
+      handleNotify(
+        new Request("https://kunuzalmihrab.com/t?form", {
+          method: "POST",
+          body: JSON.stringify({ e: "message", m: "اقتراح" }),
+          headers: { "user-agent": IPHONE, "cf-connecting-ip": "198.51.100.251" },
+        }),
+        env,
+        { waitUntil: () => undefined },
+        async () => new Response("{}", { status: ok ? 200 : 500 }),
+      );
+    expect((await post(true)).status).toBe(204);
+    expect((await post(false)).status).toBe(502);
+  });
+
+  it("names the pages in every language of the site", async () => {
+    const text = async (p: string) => {
+      const { res, upstream, waits } = send({ e: "visit", p });
+      await res;
+      await Promise.all(waits);
+      return textOf(upstream).text;
+    };
+    expect(await text("/ar/prayer")).toContain("فتح: مواقيت الصلاة\n");
+    expect(await text("/fr/quran/36")).toContain("فتح: سورة يس (FR)");
+    expect(await text("/ar/quran/36/9")).toContain("فتح: سورة يس، الآية ٩");
+    expect(await text("/en/stories/nuh")).toContain("فتح: قصص القرآن: nuh (EN)");
+    expect(await text("/ar/none")).toContain("فتح: /ar/none");
+  });
+
   it("tells the contact form when messages cannot be delivered", async () => {
     const req = new Request("https://kunuzalmihrab.com/t?form", { method: "POST", body: "{}" });
     expect((await handleNotify(req, { ASSETS: env.ASSETS }, { waitUntil: () => undefined })).status).toBe(

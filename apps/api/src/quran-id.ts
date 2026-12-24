@@ -184,8 +184,11 @@ const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =
 
 /** Only a path on this site: no other host, no protocol-relative address. */
 function safeNext(next: string | null): string {
-  if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\")) return "/ar";
-  return next.length > 512 ? "/ar" : next;
+  if (!next || !next.startsWith("/") || next.length > 512) return "/ar";
+  // Read it the way a browser will: "//host", "/\\host" and "/<tab>/host" all lead to another site.
+  const here = "https://site.invalid";
+  const u = URL.canParse(next, here) ? new URL(next, here) : null;
+  return u?.origin === here ? u.pathname + u.search + u.hash : "/ar";
 }
 function redirect(location: string, setCookies: string[] = []): Response {
   const headers = new Headers({ location, "cache-control": "no-store" });
