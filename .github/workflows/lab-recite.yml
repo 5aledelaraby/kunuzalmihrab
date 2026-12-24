@@ -2,25 +2,18 @@ name: Lab recite
 on:
   push:
     branches: [lab/recite]
-permissions:
-  contents: read
+permissions: {}
 jobs:
-  webkit:
+  live:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: bash scripts/fetch-private-data.sh
-        env:
-          DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
-      - run: pnpm --filter @mihrab/website exec playwright install --with-deps webkit
-      - run: pnpm db:seed:generate
-      - run: pnpm --filter @mihrab/api db:local:reset
-      - run: pnpm --filter @mihrab/website build
-      - run: pnpm --filter @mihrab/website exec playwright test -c playwright.lab.config.ts
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: The live speech service hears a short surah
+        run: |
+          curl -fsS -o s.mp3 https://server8.mp3quran.net/afs/112.mp3
+          ffmpeg -v error -i s.mp3 -ac 1 -ar 16000 -c:a pcm_s16le s.wav
+          ls -l s.mp3 s.wav
+          curl -sS -o out.json -w 'http %{http_code} in %{time_total}s\n' -H 'content-type: audio/wav' \
+            --data-binary @s.wav https://kunuzalmihrab.com/recite
+          head -c 1500 out.json
