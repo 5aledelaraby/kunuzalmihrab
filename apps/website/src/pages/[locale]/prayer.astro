@@ -46,6 +46,18 @@ const T = {
     "Hold the phone flat, then turn until the arrow points up.",
   ),
   noCompass: L("البوصلة غير متاحة على هذا الجهاز. استخدم الزاوية من الشمال.", "No compass on this device. Use the angle from north."),
+  deniedCompass: L(
+    "لم يُسمَح باستخدام البوصلة. استخدم الزاوية من الشمال، أو اسمح بالوصول إلى حركة الجهاز من إعدادات المتصفح.",
+    "Compass permission was not given. Use the angle from north, or allow motion access in your browser settings.",
+  ),
+  distance: L("المسافة إلى مكة", "Distance to Makkah"),
+  km: L("كم", "km"),
+  fullscreen: L("شاشة كاملة", "Full screen"),
+  close: L("إغلاق", "Close"),
+  turn: L("لف", "Turn"),
+  right: L("يمين", "right"),
+  left: L("يسار", "left"),
+  aligned: L("أنت في اتجاه القبلة", "You are facing the qibla"),
   // What the number means, said plainly: useful to a visitor and true of every calculation.
   qiblaNote: L(
     "الزاوية محسوبة من موقعك إلى الكعبة في مكة (٢١٫٤٢° شمالًا، ٣٩٫٨٣° شرقًا) على أقصر مسافة على سطح الأرض، وتُقاس من الشمال الحقيقي لا المغناطيسي. لو التطبيق مش مسموح له بالموقع، حدّده فوق أولًا.",
@@ -155,7 +167,13 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
         </div>
       </div>
       <p class="pr-deg"><strong data-qibla-deg>–</strong> <span>{T.fromNorth}</span></p>
-      <button type="button" class="btn btn-primary" data-compass>{T.compass}</button>
+      <p class="pr-turn" data-turn hidden></p>
+      <p class="pr-dist"><span>{T.distance}</span> <strong data-distance>–</strong></p>
+      <div class="pr-actions">
+        <button type="button" class="btn btn-primary" data-compass>{T.compass}</button>
+        <button type="button" class="btn" data-expand aria-expanded="false">{T.fullscreen}</button>
+        <button type="button" class="btn pr-close" data-close hidden>{T.close}</button>
+      </div>
       <p class="muted small" data-compass-note hidden>{T.compassHelp}</p>
       <p class="muted small pr-qibla-note">{T.qiblaNote}</p>
     </section>
@@ -199,9 +217,14 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     GB: "MoonsightingCommittee",
   };
   const ORDER = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
+  /** The Kaaba, for the distance shown under the dial (the same coordinates the qibla note gives). */
+  const KAABA = { lat: 21.4225, lon: 39.8262 };
 
   let timer = 0;
   let compassOn = false;
+  /** Where the phone points, in degrees from north; null until the compass is running. */
+  let heading: number | null = null;
+  let fullBound = false;
 
   function init() {
     const found = document.querySelector<HTMLElement>("[data-prayer]");
@@ -217,6 +240,12 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       approxAsk: string;
       useApprox: string;
       noCompass: string;
+      deniedCompass: string;
+      km: string;
+      turn: string;
+      right: string;
+      left: string;
+      aligned: string;
       prayers: Record<string, string>;
     };
     const locale = root.dataset.locale ?? "ar";
@@ -285,6 +314,9 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       root.dataset.qibla = String(deg);
       $("[data-qibla-deg]").textContent = `${Math.round(deg).toLocaleString(lang)}°`;
       if (!compassOn) $("[data-needle]").style.transform = `rotate(${deg}deg)`;
+      // How far Makkah is, and, once the compass runs, how far left or right to turn.
+      $("[data-distance]").textContent = `${Math.round(distanceKm(lat, lon)).toLocaleString(lang)} ${T.km}`;
+      showTurn();
       // Next prayer and the countdown
       const tick = () => {
         const now = new Date();
@@ -366,34 +398,108 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       );
     };
 
-    // Compass: the needle shows the qibla relative to where the phone points.
-    $<HTMLButtonElement>("[data-compass]").onclick = async () => {
-      const D = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> };
-      try {
-        if (typeof D.requestPermission === "function" && (await D.requestPermission()) !== "granted") throw new Error();
-      } catch {
-        $("[data-compass-note]").hidden = false;
-        $("[data-compass-note]").textContent = T.noCompass;
+    // How far Makkah is from a place, along the shortest path on the earth (km).
+    function distanceKm(lat: number, lon: number) {
+      const R = 6371;
+      const rad = (d: number) => (d * Math.PI) / 180;
+      const dLat = rad(KAABA.lat - lat);
+      const dLon = rad(KAABA.lon - lon);
+      const a =
+        Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat)) * Math.cos(rad(KAABA.lat)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+    }
+
+    function note(text: string) {
+      const el = $("[data-compass-note]");
+      el.hidden = false;
+      el.textContent = text;
+    }
+
+    // «لف ٩° يمين»: the shortest turn from where the phone points to the qibla, and nothing at all
+    // until the compass is running (without it there is no heading to compare against).
+    function showTurn() {
+      const el = $("[data-turn]");
+      if (heading === null) {
+        el.hidden = true;
         return;
       }
-      let got = false;
-      const onTurn = (e: DeviceOrientationEvent) => {
-        const ios = (e as unknown as { webkitCompassHeading?: number }).webkitCompassHeading;
-        const heading = typeof ios === "number" ? ios : e.absolute && e.alpha !== null ? 360 - e.alpha : null;
-        if (heading === null) return;
-        got = true;
-        compassOn = true;
-        const q = Number(root.dataset.qibla ?? 0);
-        $("[data-needle]").style.transform = `rotate(${q - heading}deg)`;
-        $("[data-dial]").style.setProperty("--north", `${-heading}deg`);
-      };
+      const q = Number(root.dataset.qibla ?? 0);
+      const off = ((q - heading + 540) % 360) - 180;
+      el.hidden = false;
+      el.textContent =
+        Math.abs(off) <= 3
+          ? T.aligned
+          : `${T.turn} ${Math.round(Math.abs(off)).toLocaleString(lang)}° ${off > 0 ? T.right : T.left}`;
+    }
+
+    // Compass: the needle shows the qibla relative to where the phone points.
+    const onTurn = (e: DeviceOrientationEvent) => {
+      const ios = (e as unknown as { webkitCompassHeading?: number }).webkitCompassHeading;
+      const h = typeof ios === "number" ? ios : e.absolute && e.alpha !== null ? 360 - e.alpha : null;
+      if (h === null) return;
+      heading = h;
+      compassOn = true;
+      const q = Number(root.dataset.qibla ?? 0);
+      $("[data-needle]").style.transform = `rotate(${q - h}deg)`;
+      $("[data-dial]").style.setProperty("--north", `${-h}deg`);
+      showTurn();
+    };
+
+    async function startCompass() {
+      const D = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> };
+      if (typeof D.requestPermission === "function") {
+        let state = "denied";
+        try {
+          state = await D.requestPermission();
+        } catch {
+          state = "denied";
+        }
+        // Said as it is: the visitor said no, which is not the same as a phone without a compass.
+        if (state !== "granted") {
+          note(T.deniedCompass);
+          return;
+        }
+      }
       window.addEventListener("deviceorientationabsolute", onTurn as EventListener);
       window.addEventListener("deviceorientation", onTurn);
-      $("[data-compass-note]").hidden = false;
+      note(T.compassHelp);
       window.setTimeout(() => {
-        if (!got) $("[data-compass-note]").textContent = T.noCompass;
+        if (!compassOn) note(T.noCompass);
       }, 3000);
-    };
+    }
+    $<HTMLButtonElement>("[data-compass]").onclick = () => void startCompass();
+
+    // The dial fills the screen on a phone: the same elements, made larger, so the arrow is
+    // readable at arm's length while turning.
+    const qiblaCard = root.querySelector<HTMLElement>(".pr-qibla")!;
+    const expandBtn = $<HTMLButtonElement>("[data-expand]");
+    const closeBtn = $<HTMLButtonElement>("[data-close]");
+    function setFull(on: boolean) {
+      qiblaCard.classList.toggle("is-full", on);
+      document.body.style.overflow = on ? "hidden" : "";
+      expandBtn.hidden = on;
+      closeBtn.hidden = !on;
+      expandBtn.setAttribute("aria-expanded", String(on));
+      if (on) {
+        closeBtn.focus();
+        void startCompass();
+      } else {
+        expandBtn.focus();
+      }
+    }
+    expandBtn.onclick = () => setFull(true);
+    closeBtn.onclick = () => setFull(false);
+    if (!fullBound) {
+      fullBound = true;
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") (document.querySelector("[data-close]:not([hidden])") as HTMLButtonElement | null)?.click();
+      });
+      // Leaving the page while the dial fills the screen must not leave the page unscrollable.
+      document.addEventListener("astro:before-swap", () => {
+        document.querySelector(".pr-qibla.is-full")?.classList.remove("is-full");
+        document.body.style.overflow = "";
+      });
+    }
 
     showDate();
     render();
@@ -530,11 +636,51 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     margin-block: var(--space-4);
     text-align: center;
   }
+  .pr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: center;
+  }
+  .pr-turn {
+    margin: 0;
+    font-weight: 700;
+    color: #1f7a5a;
+  }
+  .pr-dist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: center;
+    margin: 0;
+  }
+  /* The whole screen for the dial while the visitor turns on the spot. */
+  .pr-qibla.is-full {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    align-content: center;
+    margin: 0;
+    padding: var(--space-4);
+    border-radius: 0;
+    overflow: auto;
+    background: var(--color-bg);
+  }
+  .pr-qibla.is-full .pr-dial {
+    --dial: min(78vw, 52vh);
+  }
+  .pr-qibla.is-full .pr-deg strong {
+    font-size: 2.6rem;
+  }
+  .pr-qibla.is-full .pr-turn {
+    font-size: 1.15rem;
+  }
   .pr-dial {
     --north: 0deg;
+    --dial: 12rem;
     position: relative;
-    inline-size: 12rem;
-    block-size: 12rem;
+    inline-size: var(--dial);
+    block-size: var(--dial);
     border-radius: 50%;
     background:
       radial-gradient(circle, var(--color-bg) 55%, transparent 56%),
@@ -547,7 +693,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     inset-inline: 0;
     font-weight: 700;
     color: #a8473f;
-    transform-origin: 50% 5.6rem;
+    transform-origin: 50% calc(var(--dial) / 2 - 0.4rem);
     transform: rotate(var(--north));
   }
   .pr-needle {
