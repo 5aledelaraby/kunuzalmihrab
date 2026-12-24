@@ -495,6 +495,7 @@ export const sq: Translated = {
   "explore.all": "Të gjitha rubrikat",
   "explore.lastTwo": "Dy ajetet e fundit të El-Bekares",
   "offline.browsing": "Jeni pa lidhje: po shfaqet kopja e ruajtur në këtë pajisje.",
+  "offline.ready": "Kurani i Shenjtë dhe faqet kryesore tani janë të disponueshme pa internet.",
   "installPage.art": "Një ikonë në ekranin tuaj, që hapet në ekran të plotë.",
   "hadith.intro": "Hadithe të Profetit me shpjegim, shkallë dhe burime, të renditura sipas temës.",
   "hadith.more": "Më shumë",

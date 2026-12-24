@@ -477,6 +477,7 @@ export const zh: Translated = {
   "explore.all": "所有栏目",
   "explore.lastTwo": "黄牛章最后两节",
   "offline.browsing": "您已离线：正在显示保存在此设备上的副本。",
+  "offline.ready": "《古兰经》和主要页面现在可以离线使用。",
   "installPage.art": "屏幕上的一个图标，点开即全屏。",
   "hadith.intro": "先知圣训，附解释、等级与出处，按主题编排。",
   "hadith.more": "更多",

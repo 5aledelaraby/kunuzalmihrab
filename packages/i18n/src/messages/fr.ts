@@ -503,6 +503,7 @@ export const fr: Translated = {
   "explore.all": "Toutes les rubriques",
   "explore.lastTwo": "Les deux derniers versets d'Al-Baqarah",
   "offline.browsing": "Vous êtes hors ligne : voici la copie enregistrée sur cet appareil.",
+  "offline.ready": "Le Saint Coran et les pages principales sont maintenant disponibles hors ligne.",
   "installPage.art": "Une icône sur votre écran, qui s'ouvre en plein écran.",
   "hadith.intro": "Hadiths du Prophète avec explication, degré et sources, classés par thème.",
   "hadith.more": "Plus",

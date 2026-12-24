@@ -476,6 +476,47 @@ test.describe("without internet", () => {
     await expect.poll(shown).toBe(true);
     await page.goto("/ar/games");
     await expect(page.locator("main")).toContainText("غير محفوظة على جهازك");
+    await page.goto("/fr/games");
+    await expect(page.locator("main")).toContainText("Cette page n’est pas encore enregistrée");
+    await expect(page.locator("html")).toHaveAttribute("lang", "fr");
     await context.setOffline(false);
+  });
+
+  test("only pages are saved: never who is signed in, their notes, or the visitor's place", async ({
+    page,
+  }) => {
+    await page.goto("/ar");
+    await page.evaluate(async () => {
+      // Left behind by an earlier version of the service worker.
+      const pages = await caches.open("kunuz-v2-pages");
+      await pages.put("/qf-user/v1/notes", new Response("[]"));
+      await navigator.serviceWorker.register("/sw.js");
+      if (!navigator.serviceWorker.controller)
+        await new Promise((done) =>
+          navigator.serviceWorker.addEventListener("controllerchange", done, { once: true }),
+        );
+      for (const path of ["/geo", "/auth/quran/me", "/qf-user/v1/sync?page=1", "/ar/games"])
+        await fetch(path).catch(() => undefined);
+    });
+    const saved = () =>
+      page.evaluate(async () => {
+        const out: string[] = [];
+        for (const name of await caches.keys())
+          for (const req of await (await caches.open(name)).keys()) out.push(new URL(req.url).pathname);
+        return out;
+      });
+    await expect.poll(saved).toContain("/ar/games");
+    expect((await saved()).filter((p) => /^\/(geo|auth|qf-user)/.test(p))).toEqual([]);
+  });
+
+  test("the list of pages to save covers every language of the site", async ({ request }) => {
+    const { pages } = (await (await request.get("/offline-manifest.json")).json()) as {
+      pages: Record<string, string[]>;
+    };
+    expect(Object.keys(pages)).toHaveLength(19);
+    for (const [lang, list] of Object.entries(pages)) {
+      expect(list).toContain(`/${lang}/quran/114`);
+      expect(list.length).toBeGreaterThan(120);
+    }
   });
 });

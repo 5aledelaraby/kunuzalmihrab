@@ -497,6 +497,7 @@ export const pt: Translated = {
   "explore.all": "Todas as seções",
   "explore.lastTwo": "Os dois últimos versículos de Al-Baqarah",
   "offline.browsing": "Você está sem conexão: esta é a cópia salva neste aparelho.",
+  "offline.ready": "O Alcorão Sagrado e as páginas principais já estão disponíveis sem internet.",
   "installPage.art": "Um ícone na sua tela, que abre em tela cheia.",
   "hadith.intro": "Hadiths do Profeta com explicação, grau e fontes, organizados por tema.",
   "hadith.more": "Mais",
