@@ -13,7 +13,8 @@ import { appleTouch, type Engine, type FailCode } from "./listener";
 import { liveSupported } from "./live";
 import { buildPassage, hiddenClass, hideOptions, type PWord } from "./passage";
 import { LiveSession, type LiveSnapshot } from "./session";
-import { speechSupported } from "./speech";
+import { carryOn, letGo, setCue } from "./phone";
+import { speechSupported } from "./recognition";
 import { tx } from "./tx";
 import type { Ctx, Panel, Problem, SessionData, SessionItem } from "./ui";
 
@@ -24,6 +25,8 @@ const DRAFT_MS = 12 * 60 * 60_000;
 const DRAFT_KEY = "kunuz-hifz-draft-1";
 /** A second press on «finish» this long after the first shows the result without the last check. */
 const SKIP_MS = 1500;
+/** The next surah, begun by itself, stops listening when nothing of it is recited for this long. */
+const NEXT_IDLE_MS = 45_000;
 
 interface Draft {
   at: number;
@@ -69,21 +72,26 @@ export function initLive(c: Ctx) {
   /** A line shown under the buttons for a few seconds. */
   let note = "";
   let noteTimer = 0;
+  let nextTimer = 0;
   /** Changes whenever another passage (or the same one afresh) is opened. */
   let turn = 0;
 
   const strict = () => strictBox.checked;
-  const engine = (): Engine => (c.chip("engine") === "browser" && speechSupported() ? "browser" : "ai");
+  const engine = (): Engine => (c.chip("engine") === "ai" ? "ai" : "browser");
+  setCue(T.cue ?? "", c.locale);
+  // On iPhone the microphone stays ready between recitations (phone.ts): not under other sounds.
+  c.turn.onOther = letGo;
   const listening = () => session?.phase === "listening" || session?.phase === "opening";
 
   const errorText = (code: FailCode): string => {
     // Inside another app's browser (Facebook, Instagram) the question is never asked.
     if (code === "denied" && /FBAN|FBAV|Instagram|Line\//.test(navigator.userAgent)) return T.eInApp ?? "";
+    const instant = session?.engine === "browser";
     const m: Record<FailCode, string | undefined> = {
       denied: T.eDenied,
       nomic: T.eNoMic,
-      deaf: T.eDeaf,
-      unavailable: T.eUnavailable,
+      deaf: instant && appleTouch() ? T.eDeafPhone : T.eDeaf,
+      unavailable: instant ? T.eNoInstant : T.eUnavailable,
       quota: T.eQuota,
       busy: T.eBusy,
       network: T.eNetwork,
@@ -116,7 +124,7 @@ export function initLive(c: Ctx) {
     // Paused before anything was recited is no different from not started.
     const started = on || (p === "paused" && (s!.aligner.begun || s!.seconds >= 1));
     mic.setAttribute("aria-pressed", String(on));
-    mic.setAttribute("aria-busy", String(p === "opening" || !!s?.trouble));
+    mic.setAttribute("aria-busy", String(p === "opening" || (!!s?.trouble && s.trouble !== "quiet")));
     mic.disabled = p === "finishing";
     if (!on) mic.style.removeProperty("--lvl");
     micLabel.textContent =
@@ -125,7 +133,9 @@ export function initLive(c: Ctx) {
         : p === "opening"
           ? T.liveOpening
           : p === "listening"
-            ? T.liveListening
+            ? s!.trouble === "quiet"
+              ? T.liveAgain
+              : T.liveListening
             : started
               ? T.livePaused
               : p === "finishing"
@@ -147,7 +157,9 @@ export function initLive(c: Ctx) {
     else if (p === "opening") text = Date.now() - openingSince > 2500 ? (T.liveAsk ?? "") : "";
     else if (s?.trouble)
       text =
-        (s.trouble === "offline" ? T.tOffline : s.trouble === "interrupted" ? T.tInterrupted : T.tBack) ?? "";
+        { offline: T.tOffline, interrupted: T.tInterrupted, quiet: T.tQuiet, reconnecting: T.tBack }[
+          s.trouble
+        ] ?? "";
     else if (note) text = note;
     else if (stop >= 0 && started && words[stop])
       text = ar ? `صحّح «${words[stop].text}» ثم تابع.` : tx("Put «{0}» right, then go on.", words[stop].text);
@@ -274,12 +286,12 @@ export function initLive(c: Ctx) {
         },
         complete: (timeUp) => {
           // In strict mode the recitation is not over while a mistake waits to be put right.
-          if (s === session && s.phase !== "finishing" && (timeUp || openMistake() < 0)) void finish();
+          if (s === session && s.phase !== "finishing" && (timeUp || openMistake() < 0)) void finish(!timeUp);
         },
         switched: (to) => {
           if (s !== session) return;
           c.setChip("engine", to);
-          tell((to === "ai" ? T.toAi : T.toBrowser) ?? "");
+          tell(T.toBrowser ?? "");
         },
       },
       engine(),
@@ -317,7 +329,8 @@ export function initLive(c: Ctx) {
       return;
     }
     if (!session || !words.length) return;
-    if (listening()) session.pause();
+    if (session.phase === "listening" && session.trouble === "quiet") session.renew();
+    else if (listening()) session.pause();
     else listen();
   }
 
@@ -326,6 +339,23 @@ export function initLive(c: Ctx) {
     note = "";
     c.turn.take("live", () => session?.pause("elsewhere"));
     session.start();
+  }
+
+  /**
+   * The surah after the one just recited: opened and listened to at once, so the reader goes on
+   * without a press. `said`: its first words, when they came before the last surah was over.
+   */
+  async function next(ks: string[], said: string[]) {
+    const t = turn + 1;
+    await open(ks);
+    if (t !== turn || !session) return;
+    const s = session;
+    s.begin(said);
+    carryOn();
+    listen();
+    nextTimer = window.setTimeout(() => {
+      if (s === session && !s.aligner.begun) s.pause();
+    }, NEXT_IDLE_MS);
   }
 
   /** The same passage from its beginning. */
@@ -393,7 +423,8 @@ export function initLive(c: Ctx) {
     };
   }
 
-  async function finish() {
+  /** `through`: every word was recited, and it ended by itself. */
+  async function finish(through = false) {
     const s = session;
     if (!s) return;
     if (s.phase === "finishing") {
@@ -415,6 +446,7 @@ export function initLive(c: Ctx) {
       c.sync();
       return;
     }
+    if (through) data.through = { after: s.aligner.beyond() };
     over = true;
     paint();
     render();
@@ -428,6 +460,7 @@ export function initLive(c: Ctx) {
     turn++;
     clearTimeout(noteTimer);
     clearTimeout(keepTimer);
+    clearTimeout(nextTimer);
     note = "";
     session?.cancel();
     session = null;
@@ -511,7 +544,7 @@ export function initLive(c: Ctx) {
   // ---------- the page around it ----------
 
   mic.onclick = press;
-  pauseBtn.onclick = press;
+  pauseBtn.onclick = () => (listening() ? session!.pause() : press());
   peekBtn.onclick = peek;
   finishBtn.onclick = () => void finish();
   restartBtn.onclick = () => void open(keys);
@@ -563,6 +596,7 @@ export function initLive(c: Ctx) {
     () => {
       if (document.visibilityState === "hidden") {
         if (listening()) session!.pause("away");
+        letGo();
         keep();
       } else {
         void c.awake.apply();
@@ -574,7 +608,14 @@ export function initLive(c: Ctx) {
     },
     { signal: c.bye },
   );
-  window.addEventListener("pagehide", keep, { signal: c.bye });
+  window.addEventListener(
+    "pagehide",
+    () => {
+      keep();
+      if (!listening()) letGo();
+    },
+    { signal: c.bye },
+  );
   const clockTimer = window.setInterval(() => {
     if (!session || !listening()) return;
     timeEl.textContent = c.clock(session.seconds);
@@ -583,6 +624,7 @@ export function initLive(c: Ctx) {
   c.bye.addEventListener("abort", () => {
     clearInterval(clockTimer);
     cancel(true);
+    letGo();
   });
 
   const panel: Panel = {
@@ -618,8 +660,8 @@ export function initLive(c: Ctx) {
   };
   return Object.assign(panel, {
     resumeKept,
-    /** iPhone's browsers can always use the AI; elsewhere either way will do. */
-    supported: liveSupported() || (speechSupported() && !appleTouch()),
+    next,
+    supported: liveSupported() || speechSupported(),
     /** For tests and the result: the plain words of the passage. */
     plain: () => words.map((w) => plainWord(w.text)),
   });

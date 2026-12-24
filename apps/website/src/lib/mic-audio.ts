@@ -86,6 +86,10 @@ export function holdMic(until: Promise<unknown>) {
 /** Null when the microphone is free now, else a promise that it will be. */
 export const micFree = () => held;
 
+/** On iPhone a recognition round may be kept waiting (hifz/phone.ts): it makes room when asked. */
+let makeRoom: () => void = () => undefined;
+export const lendMic = (f: () => void) => void (makeRoom = f);
+
 /**
  * getUserMedia that gives up after `ms` (it can hang on some phones), so the page can say so. A
  * microphone that opens after that is closed at once.
@@ -102,6 +106,7 @@ export function openMic(ms = 10000): Promise<MediaStream> {
         // Recitation is melodic: noise suppression and echo cancellation (made for calls) can blur it.
         audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true, channelCount: 1 },
       });
+    makeRoom();
     const free = micFree();
     (free ? free.then(ask) : ask()).then(
       (stream) => {
