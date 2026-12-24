@@ -17,14 +17,6 @@ const variants = (path: string, lastmod?: string): SitemapUrl[] =>
     alternates: alternates(SITE_URL, localesFor(path), path, "ar"),
   }));
 
-/** Stories are published in Arabic and English only, so they get their own hreflang pair. */
-const STORY_LOCALES = ["ar", "en"] as const;
-const storyVariants = (path: string): SitemapUrl[] =>
-  STORY_LOCALES.map((l) => ({
-    loc: localizedUrl(SITE_URL, l, path),
-    alternates: alternates(SITE_URL, STORY_LOCALES, path, "ar"),
-  }));
-
 export const SITEMAPS = {
   core: () =>
     [
@@ -84,8 +76,8 @@ export const SITEMAPS = {
           ...MORE_TOPICS.filter((tp) => tp.slug !== "musa-alkhidr").flatMap((tp) =>
             variants(`/topics/${tp.slug}`),
           ),
-          ...storyVariants("/stories"),
-          ...STORIES.filter((st) => st.published).flatMap((st) => storyVariants(`/stories/${st.id}`)),
+          ...variants("/stories"),
+          ...STORIES.filter((st) => st.published).flatMap((st) => variants(`/stories/${st.id}`)),
         ]
       : [],
   ayahs: () => (policy.quranText ? ayahs.flatMap((a) => variants(`/quran/${a.surah}/${a.ayah}`)) : []),

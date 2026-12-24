@@ -25,7 +25,9 @@ document.addEventListener(
       __REF__: (art.dataset.ref ?? "").replace(/[<>"&]/g, ""),
     };
     // The template is the site's own markup; the values are numbers from the page.
-    menu.innerHTML = tpl.innerHTML.replace(/__[A-Z]+__/g, (m) => values[m] ?? m);
+    menu.innerHTML = tpl.innerHTML
+      .replace(/__[A-Z]+__/g, (m) => values[m] ?? m)
+      .replace(/ data-to="/g, ' href="');
   },
   true,
 );

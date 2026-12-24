@@ -135,7 +135,8 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
       );
     })
   }
-  {/* The «⋯» menu of every ayah, filled in only when opened (scripts/ayah-menu.ts). */}
+  {/* The «⋯» menu of every ayah, filled in only when opened (scripts/ayah-menu.ts). Its links are
+      data-to until then: crawlers read an href in a template as a link, to a page that is not there. */}
   <template id="ab-menu-tpl">
     {policy.quranText && (
       <button type="button" role="menuitem" data-tafsir="__KEY__" aria-expanded="false">
@@ -154,17 +155,17 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
       </button>
     )}
     {policy.quranText && (
-      <a role="menuitem" href={`/${locale}/media?s=__S__&a=__A__`}>
+      <a role="menuitem" data-to={`/${locale}/media?s=__S__&a=__A__`}>
         {t(locale, "nav.media")}
       </a>
     )}
     <button type="button" role="menuitem" data-copy-link="__KEY__" data-done={t(locale, "quran.linkCopied")}>
       {t(locale, "quran.copyLink")}
     </button>
-    <a role="menuitem" href={`/${locale}/quran/page/__PAGE__#v__S__-__A__`}>
+    <a role="menuitem" data-to={`/${locale}/quran/page/__PAGE__#v__S__-__A__`}>
       {t(locale, "quran.openInMushaf")} (__PAGEN__)
     </a>
-    <a role="menuitem" href={`/${locale}/quran/juz/__JUZ__`}>
+    <a role="menuitem" data-to={`/${locale}/quran/juz/__JUZ__`}>
       {t(locale, "quran.juz")} __JUZN__
     </a>
   </template>
