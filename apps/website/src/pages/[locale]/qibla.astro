@@ -105,6 +105,11 @@ const cards = [
       <button type="button" class="btn qb-locate" data-locate>{T.locate}</button>
     </div>
 
+    <div class="qb-cta" data-cta hidden>
+      <button type="button" class="btn btn-primary qb-start" data-start>{T.start}</button>
+      <p class="qb-why muted small" data-why hidden></p>
+    </div>
+
     <div class="qb-dial">
       <svg viewBox="0 0 220 220" role="img" aria-label={T.title}>
         <circle class="qb-ring" cx="110" cy="110" r="97" />
@@ -152,9 +157,7 @@ const cards = [
     <p class="qb-dist"><span>{T.distance}</span> <strong data-distance>–</strong></p>
     <p class="qb-state muted small" data-state-text></p>
 
-    <p class="qb-why muted small" data-why hidden></p>
     <div class="qb-actions">
-      <button type="button" class="btn btn-primary qb-start" data-start hidden>{T.start}</button>
       <a class="btn" href={`/${locale}/prayer`}>{T.prayers}</a>
     </div>
   </div>
@@ -194,6 +197,11 @@ const cards = [
     const stateEl = $("[data-state-text]");
     const startBtn = $<HTMLButtonElement>("[data-start]");
     const whyEl = $("[data-why]");
+    const ctaEl = $("[data-cta]");
+    const showStart = (show: boolean) => {
+      startBtn.hidden = !show;
+      ctaEl.hidden = !show;
+    };
 
     let bearing: number | null = null;
     let target: number | null = null; // newest absolute heading
@@ -291,7 +299,7 @@ const cards = [
       window.clearTimeout(compassTimer);
       root.dataset.state = "live";
       stateEl.textContent = T.hold!;
-      startBtn.hidden = true;
+      showStart(false);
       ease();
     }
 
@@ -306,7 +314,7 @@ const cards = [
         }
         if (state !== "granted") {
           stateEl.textContent = T.deniedCompass!;
-          startBtn.hidden = false;
+          showStart(true);
           startBtn.textContent = T.restart!;
           return;
         }
@@ -322,7 +330,7 @@ const cards = [
         if (compassOn) return;
         root.dataset.state = "idle";
         stateEl.textContent = (sawRelative ? T.noAbsolute : T.noCompass)!;
-        startBtn.hidden = false;
+        showStart(true);
         startBtn.textContent = T.restart!;
       }, 3000);
     }
@@ -340,7 +348,7 @@ const cards = [
       }
       whyEl.textContent = T.needTap!;
       whyEl.hidden = false;
-      startBtn.hidden = false;
+      showStart(true);
     });
 
     // The place: the one /prayer saved, else the network's approximate city, else ask.
@@ -523,6 +531,12 @@ const cards = [
   .qb-state {
     margin: 0;
     min-block-size: 1.2em;
+  }
+  .qb-cta {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    margin-block: var(--space-2);
   }
   .qb-start {
     font-size: 1.05rem;
