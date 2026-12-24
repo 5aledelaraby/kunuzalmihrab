@@ -775,6 +775,8 @@ button.card:hover {
 :root[data-theme="dark"] {
   --logo-ink: #efe7da;
   --logo-paper: #2b2219;
+  /* How much of a card's own colour its words keep: less in the dark, so they stay readable. */
+  --tint: 55%;
 }
 .toolbar [role="group"] {
   flex-wrap: wrap;

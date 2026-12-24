@@ -3,12 +3,13 @@
  * «Name the rule»: a word from the Quran in its tajweed colours, with the coloured part to name
  * (scripts/tajweed-learn.ts). By lesson or all lessons; the score stays on the device.
  */
-import "../../../styles/tajweed.css";
 import { type Locale } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Base from "../../../layouts/Base.astro";
 import { surahs } from "../../../lib/data";
 import { EXAMPLES, LESSONS, PRACTICE_RULES, RULE_INFO } from "../../../lib/tajweed-lessons";
+// After Base: these rules come last, so they win over the shared .card and .btn.
+import "../../../styles/tajweed.css";
 
 export function getStaticPaths() {
   return (["ar", "en"] as const).map((locale) => ({ params: { locale }, props: { locale } }));

@@ -210,8 +210,9 @@ const jsonLd = [{
     border-color: var(--c, var(--color-accent));
   }
   .ex-pass .sn-c {
+    flex: none;
     font-size: 2rem;
-    min-inline-size: 3.5rem;
+    inline-size: 4.5rem;
     text-align: center;
   }
   .d {
@@ -226,7 +227,7 @@ const jsonLd = [{
     flex: none;
     border-radius: var(--radius-md);
     background: none;
-    color: color-mix(in srgb, var(--c) 78%, var(--color-text));
+    color: color-mix(in srgb, var(--c) var(--tint, 78%), var(--color-text));
   }
   .ex-icon :global(.cicon) {
     inline-size: 2.2rem;
@@ -245,7 +246,7 @@ const jsonLd = [{
     border-radius: var(--radius-pill);
     background: color-mix(in srgb, var(--c) 11%, var(--color-bg));
     border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
-    color: color-mix(in srgb, var(--c) 85%, var(--color-text));
+    color: color-mix(in srgb, var(--c) var(--tint, 85%), var(--color-text));
     font-weight: 700;
     text-decoration: none;
   }

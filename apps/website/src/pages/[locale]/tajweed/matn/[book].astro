@@ -3,11 +3,12 @@
  * A classic tajweed poem in full (public domain): Tuhfat al-Atfal (Arabic Wikisource) or
  * al-Muqaddimah al-Jazariyyah (al-Maktaba al-Shamela), chapter by chapter, each line numbered.
  */
-import "../../../../styles/tajweed.css";
 import { type Locale } from "@mihrab/i18n";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
 import Base from "../../../../layouts/Base.astro";
 import { MATN, MATN_INFO, type MatnBook } from "../../../../lib/tajweed-lessons";
+// After Base: these rules come last, so they win over the shared .card and .btn.
+import "../../../../styles/tajweed.css";
 
 export function getStaticPaths() {
   return (["ar", "en"] as const).flatMap((locale) => (["tuhfa", "jazariyya"] as const).map((book) => ({ params: { locale, book }, props: { locale, book } })));

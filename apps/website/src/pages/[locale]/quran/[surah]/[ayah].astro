@@ -124,8 +124,8 @@ const jsonLd = [{
     <section class="surah-intro ayah-intro">
       <h1>{known ? `${known} — ` : ""}سورة {s.nameArabic}{known ? "، " : " — "}الآية {num(a.ayah)}</h1>
       <p class="intro-sub">
-        {s.revelationPlace === "makkah" ? t(locale, "quran.makkah") : t(locale, "quran.madinah")} · {t(locale, "quran.juz")}
-        {num(a.juz)} · {t(locale, "quran.hizb")}
+        {s.revelationPlace === "makkah" ? t(locale, "quran.makkah") : t(locale, "quran.madinah")} · {t(locale, "quran.juz")}{" "}
+        {num(a.juz)} · {t(locale, "quran.hizb")}{" "}
         {num(a.hizb)} · الصفحة {num(a.page)}
       </p>
       <ReaderToolbar locale={locale} playSurah={a.surah} ayahCount={s.versesCount} />
