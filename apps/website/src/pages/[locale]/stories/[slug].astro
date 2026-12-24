@@ -4,7 +4,6 @@
  * whose every clause comes from that tafsir or the verse text, and the source named at the end.
  * See lib/stories.ts. Arabic and English only for now.
  */
-import { formatNumber } from "@mihrab/i18n";
 import AyahList from "../../../components/AyahList.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import TajweedLegend from "../../../components/TajweedLegend.astro";
@@ -12,6 +11,7 @@ import Base from "../../../layouts/Base.astro";
 import { ayahs, surah as surahOf } from "../../../lib/data";
 import { SITE_URL, assertLocale, policy } from "../../../lib/site";
 import { STORIES, STORY_CATEGORIES } from "../../../lib/stories";
+import { otherStories, storyCopy, storyTitle, topicOfStory } from "../../../lib/story-copy";
 
 export function getStaticPaths() {
   const storyLocales = ["ar", "en"] as const;
@@ -43,26 +43,18 @@ if (story.sections?.length) {
 } else {
   segments.push({ title: null, ayahs: list });
 }
-const surahNumbers = [...new Set(list.map((a) => a.surah))];
-const surahs = surahNumbers.map((n) => (ar ? surahOf(n).nameArabic : surahOf(n).nameSimple));
 const name = ar ? story.ar : story.en;
-const n = (v: number) => formatNumber(locale, v);
 const cat = STORY_CATEGORIES.find((c) => c.id === story.cat);
-// "The story of The people of the elephant" reads wrong; a lower-case first letter after "of" is
-// the English rule here.
-const enName = story.en.startsWith("The ") ? `the ${story.en.slice(4)}` : story.en;
-const title = ar ? (story.titleAr ?? `قصة ${story.ar}`) : (story.titleEn ?? `The story of ${enName}`);
-const where = surahs.join(ar ? "، " : ", ");
-const description = ar
-  ? `${name} كما وردت في القرآن الكريم: ${n(list.length)} آية من سورة ${where}، مع التفسير الميسّر لكل آية والاستماع إليها.`
-  : `${enName} as it comes in the Quran: ${list.length} verses from Surah ${where}, each with its tafsir and listening.`;
+const { title, heading, description, answers } = storyCopy(story, ar ? "ar" : "en");
+const topic = ar ? topicOfStory(story) : undefined;
+const others = otherStories(story);
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = policy.quranText
   ? [
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        headline: title,
+        headline: heading,
         description,
         inLanguage: locale,
         url: `${siteRoot}/${locale}/stories/${story.id}`,
@@ -93,7 +85,7 @@ const jsonLd = policy.quranText
       ]}
     />
     <header class="surah-head">
-      <h1>{title}</h1>
+      <h1>{heading}</h1>
       <p class="muted">{description}</p>
     </header>
     {
@@ -121,13 +113,68 @@ const jsonLd = policy.quranText
           </>
         ))
     }
-    <p class="muted small">
-      <a href={`/${locale}/stories`}>{ar ? "كل قصص القرآن" : "All Quran stories"}</a>
-    </p>
+    <section class="story-more">
+      {
+        answers.map((x) => (
+          <>
+            <h2>{x.q}</h2>
+            <p>{x.a}</p>
+          </>
+        ))
+      }
+      {
+        topic && (
+          <p>
+            <a href={`/ar/topics/${topic.slug}`}>
+              كل الآيات في موضوع «{topic.name}»: {topic.count}
+            </a>
+          </p>
+        )
+      }
+    </section>
+    <nav class="story-more" aria-labelledby="story-others">
+      <h2 id="story-others">{ar ? "قصص أخرى من القرآن" : "More stories from the Quran"}</h2>
+      <ul>
+        {
+          others.map((x) => (
+            <li>
+              <a href={`/${locale}/stories/${x.id}`}>{storyTitle(x, ar ? "ar" : "en")}</a>
+            </li>
+          ))
+        }
+        <li>
+          <a href={`/${locale}/stories`}>{ar ? "كل قصص القرآن" : "All Quran stories"}</a>
+        </li>
+      </ul>
+    </nav>
   </div>
 </Base>
 
 <style>
+  .story-more {
+    margin-block: var(--space-5);
+  }
+  .story-more h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-md);
+  }
+  .story-more ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .story-more li a {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
   /* Our own summary must never look like the Quran: the UI font, smaller, on its own tinted panel,
      under a heading that says what it is. The verses below keep the Quran font. */
   .story-note {

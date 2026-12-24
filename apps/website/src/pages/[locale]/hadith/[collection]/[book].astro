@@ -5,6 +5,7 @@ import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
 import HadithList from "../../../../components/HadithList.astro";
 import Base from "../../../../layouts/Base.astro";
 import { COLLECTIONS, bookTitle, hadithCountAr, type HadithBook, type HadithCollection } from "../../../../lib/hadith-books";
+import { bookSeo } from "../../../../lib/hadith-seo";
 import { SITE_URL } from "../../../../lib/site";
 
 export function getStaticPaths() {
@@ -30,7 +31,8 @@ const cname = ar ? c.ar : c.en;
 const title = bookTitle(b, ar);
 const first = Number(b.h[0]![0]);
 const last = Number(b.h[b.h.length - 1]![0]);
-const description = ar
+const seo = bookSeo(c, b, prev, next, ar);
+const lead = ar
   ? `${title} من ${cname}: ${hadithCountAr(b.h.length, num)} (${num(first)}–${num(last)}) بنصّها العربي المشكول.`
   : `${title} from ${cname}: ${b.h.length} hadith (${first}–${last}) in their fully vocalized Arabic text.`;
 const path = `/hadith/${c.id}/${b.n}`;
@@ -57,7 +59,7 @@ const jsonLd = [
 ];
 ---
 
-<Base locale={locale} title={`${title} — ${cname}`} description={description} path={path} jsonLd={jsonLd}>
+<Base locale={locale} title={seo.title} description={seo.description} path={path} jsonLd={jsonLd}>
   <div class="reading">
     <Breadcrumbs
       locale={locale}
@@ -68,7 +70,7 @@ const jsonLd = [
       ]}
     />
     <h1>{title}</h1>
-    <p class="lead">{description}</p>
+    <p class="lead">{lead}</p>
     <HadithList locale={locale} hadith={b.h} source={`${cname} — ${title}`} />
     <nav class="pager" aria-label={cname}>
       {prev ? <a class="btn" rel="prev" href={`/${locale}/hadith/${c.id}/${prev.n}`}>{bookTitle(prev, ar)}</a> : <span />}

@@ -17,6 +17,7 @@ import { join } from "node:path";
 import { surahName } from "../../../lib/names";
 import { surahCopy } from "../../../lib/surah-copy";
 import { STORIES } from "../../../lib/stories";
+import { storyTitle } from "../../../lib/story-copy";
 
 export function getStaticPaths() {
   return LOCALES.flatMap((locale) => surahs.map((s) => ({ params: { locale, surah: String(s.number) } })));
@@ -85,10 +86,7 @@ const next = n < 114 ? surahOf(n + 1) : null;
             {surahStories.map((st) => (
               <li>
                 <a href={`/${locale}/stories/${st.id}`}>
-                  {locale === "ar"
-                    ? (st.titleAr ?? `قصة ${st.ar}`)
-                    : (st.titleEn ??
-                      `The story of ${st.en.startsWith("The ") ? `the ${st.en.slice(4)}` : st.en}`)}
+                  {storyTitle(st, locale === "ar" ? "ar" : "en")}
                 </a>
               </li>
             ))}
