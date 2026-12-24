@@ -1,4 +1,5 @@
 ---
+import { t, type Locale } from "@mihrab/i18n";
 import InstallSteps from "./InstallSteps.astro";
 /**
  * «ثبّت كنوز المحراب»: a short, always-there card at the top of the home page that says how to put
@@ -12,7 +13,7 @@ import InstallSteps from "./InstallSteps.astro";
  * Google, from a link or from the address bar.
  */
 interface Props {
-  locale: string;
+  locale: Locale;
   /**
    * "card": the full explanation, for the home page.
    * "line": one collapsed line that opens the same steps, for every other page. The owner asked for
@@ -22,26 +23,21 @@ interface Props {
   variant?: "card" | "line";
 }
 const { locale, variant = "card" } = Astro.props;
-const ar = locale === "ar";
 
-const title = ar ? "ثبّت كنوز المحراب على شاشتك" : "Put Kunuz Al Mihrab on your home screen";
-const intro = ar
-  ? "زي أي تطبيق: أيقونة على الشاشة، وتفتح على القرآن مباشرة."
-  : "Like any app: an icon on your screen that opens straight on the Quran.";
-const lineTitle = ar ? "ثبّت كنوز المحراب" : "Put Kunuz Al Mihrab on your screen";
-const lineAsk = ar ? "إزاي؟" : "How?";
+const title = t(locale, "install.cardTitle");
+const intro = t(locale, "install.cardIntro");
+const lineTitle = t(locale, "install.lineTitle");
+const lineAsk = t(locale, "install.how");
 // Inside the installed app nothing about installing may appear at all (owner's voice note,
 // 2026-12-23). In its place: a quiet line asking the visitor to pass the site on, with a share
 // button that falls back to copying the link, closable for a week.
-const shareAsk = ar ? "عجبك كنوز المحراب؟ ابعته لحد تحبه" : "Enjoying Kunuz Al Mihrab? Send it to someone you love";
-const shareBtn = ar ? "مشاركة" : "Share";
-const copyBtn = ar ? "انسخ الرابط" : "Copy link";
-const copiedNote = ar ? "اتنسخ" : "Copied";
-const closeLabel = ar ? "إغلاق" : "Close";
-const shareTitle = ar ? "كنوز المحراب" : "Kunuz Al Mihrab";
-const shareText = ar
-  ? "جرّب كنوز المحراب — قرآن وسماع وحفظ. تقدر تثبته على شاشتك من المتصفح."
-  : "Try Kunuz Al Mihrab - Quran, listening and memorisation. You can install it on your screen from the browser.";
+const shareAsk = t(locale, "install.shareAsk");
+const shareBtn = t(locale, "common.share");
+const copyBtn = t(locale, "common.copyLink");
+const copiedNote = t(locale, "common.copied");
+const closeLabel = t(locale, "common.close");
+const shareTitle = t(locale, "brand.name");
+const shareText = t(locale, "install.shareText");
 ---
 
 {/* What shows is decided by html[data-install], set in the page head before the first paint

@@ -4,6 +4,7 @@
  * text (/data/surah/N.json); the other choices are nearby surahs, so it stays a real review.
  * Scores are kept on this device.
  */
+import { t, type MessageKey } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Base from "../../../layouts/Base.astro";
 import { surahs } from "../../../lib/data";
@@ -14,37 +15,22 @@ import { pageSeo } from "../../../lib/page-seo";
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
-const T = ar
-  ? {
-      title: "من أي سورة؟",
-      intro: "تُعرض آية من القرآن الكريم: اختر السورة التي هي منها. لمعرفة السور ومراجعة الحفظ.",
-      scope: "من أين الأسئلة؟",
-      juz30: "جزء عمّ",
-      juz29: "جزء تبارك",
-      all: "القرآن كله",
-      correct: "صحيح",
-      wrong: "خطأ",
-      next: "السؤال التالي",
-      listen: "استمع للآية",
-      open: "اقرأ الآية في سورتها",
-      right: "أحسنت! ",
-      answer: "الإجابة: سورة ",
-    }
-  : {
-      title: "Which surah?",
-      intro: "An ayah of the Quran is shown: pick the surah it is from. To get to know the surahs and review what you memorized.",
-      scope: "Questions from",
-      juz30: "Juz ʿAmma",
-      juz29: "Juz Tabarak",
-      all: "The whole Quran",
-      correct: "Correct",
-      wrong: "Wrong",
-      next: "Next question",
-      listen: "Listen",
-      open: "Read it in its surah",
-      right: "Well done! ",
-      answer: "Answer: ",
-    };
+const w = (key: MessageKey) => t(locale, key);
+const T = {
+  title: w("games.whichSurah"),
+  intro: w("games.whichSurahIntro"),
+  correct: w("games.correct"),
+  wrong: w("games.wrong"),
+  next: w("games.next"),
+  scope: w("games.scope"),
+  juz30: w("games.juz30"),
+  juz29: w("games.juz29"),
+  all: w("games.wholeQuran"),
+  listen: ar ? "استمع للآية" : w("word.listen"),
+  open: w("games.readIn"),
+  right: w("games.right"),
+  answer: ar ? `${w("games.answer")} سورة` : w("games.answer"),
+};
 const names = surahs.map((s) => surahName(s, locale));
 const site = SITE_URL.replace(/\/$/, "");
 const jsonLd = [
@@ -63,7 +49,7 @@ const jsonLd = [
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": ar ? "اختبر حفظك" : "Test your memorization", "item": `${site}/${locale}/games` },
+      { "@type": "ListItem", "position": 1, "name": t(locale, "nav.game"), "item": `${site}/${locale}/games` },
       { "@type": "ListItem", "position": 2, "name": T.title, "item": `${site}/${locale}/games/which-surah` },
     ],
   },
@@ -75,7 +61,7 @@ const jsonLd = [
     <Breadcrumbs
       locale={locale}
       items={[
-        { name: ar ? "اختبر حفظك" : "Test your memorization", href: `/${locale}/games` },
+        { name: t(locale, "nav.game"), href: `/${locale}/games` },
         { name: T.title, href: `/${locale}/games/which-surah` },
       ]}
     />
@@ -126,6 +112,7 @@ const jsonLd = [
 
 <script>
   import { KEYS, read, write } from "../../../lib/storage";
+  import { uiNumber } from "../../../lib/ui-text";
 
   interface A {
     a: number;
@@ -201,7 +188,7 @@ const jsonLd = [
           write(KEYS.gameSurah, sc);
           showScore(root);
           const where = ar ? `${names[s - 1]} — الآية ${ayah.a.toLocaleString("ar-EG")}` : `${names[s - 1]} ${s}:${ayah.a}`;
-          result.textContent = ok ? `${L.right ?? ""}${where}` : `${L.answer ?? ""}${where}`;
+          result.textContent = ok ? `${L.right ?? ""} ${where}` : `${L.answer ?? ""} ${where}`;
           next.hidden = false;
           listen.hidden = false;
           open.hidden = false;
@@ -214,7 +201,7 @@ const jsonLd = [
 
   function showScore(root: HTMLElement) {
     const sc = read<{ ok: number; no: number }>(KEYS.gameSurah, { ok: 0, no: 0 });
-    const f = (n: number) => (document.documentElement.lang === "ar" ? n.toLocaleString("ar-EG") : String(n));
+    const f = (n: number) => uiNumber(n);
     root.querySelector<HTMLElement>("[data-ok]")!.textContent = f(sc.ok);
     root.querySelector<HTMLElement>("[data-no]")!.textContent = f(sc.no);
   }

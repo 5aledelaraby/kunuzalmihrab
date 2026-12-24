@@ -3,7 +3,7 @@
  * Quran radio (as on quran.com): stations that play on their own, shuffled, without end.
  * The player builds each station from the audio catalogue (components/player/AudioPlayer.tsx).
  */
-import { formatNumber } from "@mihrab/i18n";
+import { formatNumber, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Icon from "../../components/Icon.astro";
 import Base from "../../layouts/Base.astro";
@@ -29,29 +29,16 @@ const SURAHS = [
   { n: 56, ar: "الواقعة", en: "Al-Waqi'ah" },
   { n: 2, ar: "البقرة", en: "Al-Baqarah" },
 ];
-const T = ar
-  ? {
-      title: "إذاعة القرآن الكريم",
-      intro: "اختر محطة وتُشغَّل التلاوات وحدها بلا توقف، بترتيب عشوائي.",
-      mixTitle: "تلاوات منوّعة",
-      mixText: "قرّاء وسور مختلفة، واحدة تلو الأخرى.",
-      play: "تشغيل",
-      surahs: "سورة بأصوات القرّاء",
-      surahText: (s: string) => `سورة ${s} بأصوات قرّاء مختلفين`,
-      reciters: "محطات القرّاء",
-      reciterText: (n: number) => `${num(n)} سورة بترتيب عشوائي`,
-    }
-  : {
-      title: "Quran radio",
-      intro: "Pick a station and the recitations play on their own, without end, in random order.",
-      mixTitle: "Mixed recitations",
-      mixText: "Different reciters and surahs, one after another.",
-      play: "Play",
-      surahs: "One surah, many reciters",
-      surahText: (s: string) => `Surah ${s} by different reciters`,
-      reciters: "Reciter stations",
-      reciterText: (n: number) => `${num(n)} surahs in random order`,
-    };
+const T = {
+  title: ar ? "إذاعة القرآن الكريم" : t(locale, "nav.radio"),
+  intro: t(locale, "radio.intro"),
+  mixTitle: t(locale, "radio.mixTitle"),
+  mixText: t(locale, "radio.mixText"),
+  surahs: t(locale, "radio.surahs"),
+  surahText: (s: string) => t(locale, "radio.surahText", { s }),
+  reciters: t(locale, "radio.reciters"),
+  reciterText: (n: number) => t(locale, "radio.reciterText", { n: num(n) }),
+};
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
   "@context": "https://schema.org",
@@ -98,7 +85,7 @@ const jsonLd = [{
                   {String(s.n).padStart(3, "0")}
                 </span>
                 <span>
-                  <strong>{ar ? `سورة ${s.ar}` : `Surah ${s.en}`}</strong>
+                  <strong>{ar ? `سورة ${s.ar}` : `${t(locale, "quran.surah")} ${s.en}`}</strong>
                   <span class="st-sub">{T.surahText(ar ? s.ar : s.en)}</span>
                 </span>
               </button>

@@ -4,7 +4,7 @@
  * the 604 mushaf pages are split evenly into a daily portion. Progress stays on this device.
  */
 import { jsonLdScript } from "@mihrab/seo";
-import { formatNumber } from "@mihrab/i18n";
+import { formatNumber, LOCALE_INFO, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { ayahs, surahs } from "../../lib/data";
@@ -14,7 +14,6 @@ import { pageSeo } from "../../lib/page-seo";
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
-const L = (a: string, e: string) => (ar ? a : e);
 const num = (v: number) => formatNumber(locale, v);
 
 // Where each mushaf page starts: [surah, ayah] (index 0 = page 1).
@@ -24,31 +23,25 @@ const names = surahs.map((s) => (ar ? s.nameArabic : s.nameSimple));
 const PRESETS = [3, 7, 10, 15, 20, 30, 60, 90];
 
 const T = {
-  title: L("ختمة القرآن", "Finish the Quran (khatma)"),
-  intro: L(
-    "اختر عدد الأيام التي تريد أن تختم فيها القرآن، ونقسّم لك صفحات المصحف (٦٠٤ صفحة) على الأيام بالتساوي، ونتابع معك وِردك كل يوم.",
-    "Pick how many days you want to finish the Quran in. We split the 604 mushaf pages evenly across the days and keep track of each day's portion with you.",
-  ),
-  days: L("عدد الأيام", "Number of days"),
-  custom: L("عدد آخر", "Other"),
-  start: L("ابدأ الختمة", "Start"),
-  today: L("وِرد اليوم", "Today's portion"),
-  read: L("اقرأ الآن", "Read now"),
-  markDone: L("قرأته ✓", "Done ✓"),
-  progress: L("التقدّم", "Progress"),
-  all: L("كل الأيام", "All days"),
-  reset: L("ختمة جديدة", "New khatma"),
-  resetAsk: L("هل تريد بدء ختمة جديدة؟ سيُمسح تقدّمك الحالي.", "Start a new khatma? Your current progress will be cleared."),
-  finished: L("ما شاء الله، أتممت الختمة.", "Masha'Allah, you have finished the Quran."),
-  day: L("اليوم", "Day"),
-  pages: L("الصفحات", "Pages"),
-  perDay: L("صفحة في اليوم تقريبًا", "pages a day, about"),
-  local: L(
-    "يُحفظ تقدّمك على هذا الجهاز، وتُضاف ختمتك إلى حسابك على Quran.com إذا سجّلت الدخول.",
-    "Your progress is kept on this device, and your khatma is added to your Quran.com account when you sign in.",
-  ),
+  title: ar ? "ختمة القرآن" : locale === "en" ? "Finish the Quran (khatma)" : t(locale, "nav.khatma"),
+  intro: t(locale, "khatma.intro"),
+  days: t(locale, "khatma.days"),
+  custom: t(locale, "khatma.custom"),
+  start: t(locale, "khatma.start"),
+  today: t(locale, "khatma.today"),
+  read: t(locale, "khatma.read"),
+  markDone: t(locale, "khatma.markDone"),
+  progress: t(locale, "khatma.progress"),
+  all: t(locale, "khatma.all"),
+  reset: t(locale, "khatma.reset"),
+  resetAsk: t(locale, "khatma.resetAsk"),
+  finished: t(locale, "khatma.finished"),
+  day: t(locale, "khatma.day"),
+  pages: t(locale, "khatma.pages"),
+  perDay: t(locale, "khatma.perDay"),
+  local: t(locale, "khatma.local"),
 };
-const data = { pageStart, names, locale, digits: ar ? "ar" : "en", t: T };
+const data = { pageStart, names, locale, digits: LOCALE_INFO[locale].intl, t: T };
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
   "@context": "https://schema.org",
@@ -143,9 +136,9 @@ const jsonLd = [{
   document.addEventListener("astro:page-load", start);
 
   function init(D: Data) {
-    const fmt = new Intl.NumberFormat(D.digits === "ar" ? "ar-EG" : "en");
+    const fmt = new Intl.NumberFormat(D.digits);
     const n = (v: number) => fmt.format(v);
-    const pc = new Intl.NumberFormat(D.digits === "ar" ? "ar-EG" : "en", { style: "percent" });
+    const pc = new Intl.NumberFormat(D.digits, { style: "percent" });
     const $ = <T extends Element>(s: string) => document.querySelector<T>(s);
     const setup = $<HTMLElement>("[data-kh-setup]")!;
     const plan = $<HTMLElement>("[data-kh-plan]")!;

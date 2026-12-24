@@ -80,8 +80,8 @@ const names = surahs.map((s) => surahName(s, locale));
   </section>
 
   <div class="container">
-    <nav aria-label={locale === "ar" ? "أقسام الموقع" : "Sections"}>
-    <h2 class="section-title sections-title">{locale === "ar" ? "أقسام الموقع" : "Sections"}</h2>
+    <nav aria-label={t(locale, "home.sections")}>
+    <h2 class="section-title sections-title">{t(locale, "home.sections")}</h2>
     {
       SITE_GROUPS.map((g) => (
         <section class="tile-group" aria-label={t(locale, g.title)}>

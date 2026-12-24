@@ -5,6 +5,7 @@
  * the video is recorded in the visitor's browser while the recitation plays, so nothing is uploaded.
  */
 import { jsonLdScript } from "@mihrab/seo";
+import { t, type MessageKey } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { surahs } from "../../lib/data";
@@ -15,67 +16,64 @@ import { pageSeo } from "../../lib/page-seo";
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
-const L = (a: string, e: string) => (ar ? a : e);
+const w = (key: MessageKey) => t(locale, key);
 
 const T = {
-  title: L("صانع فيديو وصور الآيات", "Ayah video & image maker"),
-  intro: L(
-    "اختر الآيات والقارئ والخلفية، ثم نزّل فيديو بالتلاوة أو صورة لمشاركتها.",
-    "Choose ayahs, a reciter and a background, then download a video with the recitation or an image to share.",
-  ),
-  tabAyahs: L("الآيات والقارئ", "Ayahs & reciter"),
-  tabBg: L("الخلفية", "Background"),
-  tabText: L("النص", "Text"),
-  tabStyle: L("الشكل", "Style"),
-  surah: L("السورة", "Surah"),
-  from: L("من الآية", "From ayah"),
-  to: L("إلى الآية", "To ayah"),
-  max: L("حتى ٢٠ آية في الفيديو الواحد", "Up to 20 ayahs per video"),
-  reciter: L("القارئ", "Reciter"),
-  orientation: L("الاتجاه", "Orientation"),
-  portrait: L("طولي (ستوري)", "Portrait (story)"),
-  square: L("مربع", "Square"),
-  landscape: L("عرضي", "Landscape"),
-  quranSize: L("حجم خط القرآن", "Quran text size"),
-  transSize: L("حجم خط الترجمة", "Translation size"),
-  translation: L("الترجمة تحت الآية", "Translation under the ayah"),
-  none: L("بدون", "None"),
-  textColor: L("لون النص", "Text colour"),
-  boxOpacity: L("خلفية النص وشفافيتها", "Text background opacity"),
-  border: L("الإطار", "Border"),
-  showRef: L("اسم السورة ورقم الآية", "Surah name and ayah number"),
-  highlight: L("تلوين الكلمة أثناء التلاوة", "Highlight the word being recited"),
-  preview: L("معاينة بالصوت", "Preview with sound"),
-  stop: L("إيقاف", "Stop"),
-  video: L("تنزيل فيديو", "Download video"),
-  image: L("تنزيل صورة", "Download image"),
-  reset: L("إعادة الضبط", "Reset"),
-  recording: L("جارٍ تسجيل الفيديو… اترك الصفحة مفتوحة حتى ينتهي.", "Recording the video… keep this page open until it ends."),
-  ready: L("الفيديو جاهز", "Your video is ready"),
-  save: L("حفظ الفيديو", "Save video"),
-  share: L("مشاركة", "Share"),
-  loading: L("جارٍ تجهيز الآيات…", "Preparing the ayahs…"),
-  failed: L("تعذّر التجهيز، حاول مرة أخرى.", "Could not prepare it, please try again."),
-  noVideo: L("متصفحك لا يدعم صنع الفيديو، يمكنك تنزيل صورة.", "Your browser cannot make videos here; you can download an image."),
-  on: L("نعم", "On"),
-  off: L("لا", "Off"),
+  title: ar ? "صانع فيديو وصور الآيات" : locale === "en" ? "Ayah video & image maker" : w("nav.media"),
+  intro: w("media.intro"),
+  tabAyahs: w("media.tabAyahs"),
+  tabBg: w("media.tabBg"),
+  tabText: w("media.tabText"),
+  tabStyle: w("media.tabStyle"),
+  surah: ar ? "السورة" : w("quran.surah"),
+  from: w("memo.from"),
+  to: w("memo.to"),
+  max: w("media.max"),
+  reciter: w("audio.reciter"),
+  orientation: w("media.orientation"),
+  portrait: w("media.portrait"),
+  square: w("media.square"),
+  landscape: w("media.landscape"),
+  quranSize: w("media.quranSize"),
+  transSize: w("media.transSize"),
+  translation: w("media.translation"),
+  none: w("media.none"),
+  textColor: w("media.textColor"),
+  boxOpacity: w("media.boxOpacity"),
+  border: w("media.border"),
+  showRef: w("media.showRef"),
+  highlight: w("media.highlight"),
+  preview: w("media.preview"),
+  stop: w("audio.stop"),
+  video: w("media.video"),
+  image: w("media.image"),
+  reset: w("media.reset"),
+  recording: w("media.recording"),
+  ready: w("media.ready"),
+  save: w("media.save"),
+  share: w("common.share"),
+  loading: w("media.loading"),
+  failed: w("media.failed"),
+  noVideo: w("media.noVideo"),
+  on: w("media.on"),
+  off: w("media.off"),
 };
 const BGS: [string, string][] = [
-  ["mihrab", L("محراب كنوز المحراب", "The Mihrab")],
-  ["night", L("ليل ونجوم", "Starry night")],
-  ["sunset", L("غروب", "Sunset")],
-  ["emerald", L("زمرّدي", "Emerald")],
-  ["dawn", L("فجر وسحاب", "Dawn clouds")],
-  ["sea", L("بحر", "Sea")],
-  ["aurora", L("شفق", "Aurora")],
-  ["sand", L("رملي هادئ", "Soft sand")],
-  ["black", L("أسود", "Black")],
+  ["mihrab", w("media.bgMihrab")],
+  ["night", w("media.bgNight")],
+  ["sunset", w("media.bgSunset")],
+  ["emerald", w("media.bgEmerald")],
+  ["dawn", w("media.bgDawn")],
+  ["sea", w("media.bgSea")],
+  ["aurora", w("media.bgAurora")],
+  ["sand", w("media.bgSand")],
+  ["black", w("media.black")],
 ];
 const COLORS: [string, string][] = [
-  ["#FFFFFF", L("أبيض", "White")],
-  ["#F6ECD5", L("كريمي", "Cream")],
-  ["#E6C77D", L("ذهبي", "Gold")],
-  ["#1A1612", L("داكن", "Dark")],
+  ["#FFFFFF", w("media.white")],
+  ["#F6ECD5", w("media.cream")],
+  ["#E6C77D", w("media.gold")],
+  ["#1A1612", w("theme.dark")],
 ];
 const surahList = surahs.map((s) => ({ n: s.number, name: surahName(s, locale), count: s.versesCount, ar: s.nameArabic }));
 const data = { locale, t: T, surahs: surahList };
@@ -93,7 +91,7 @@ const jsonLd = [{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: L("الرئيسية", "Home"), item: `${siteRoot}/${locale}` },
+    { "@type": "ListItem", position: 1, name: w("nav.home"), item: `${siteRoot}/${locale}` },
     { "@type": "ListItem", position: 2, name: T.title, item: `${siteRoot}/${locale}/media` },
   ],
 }];

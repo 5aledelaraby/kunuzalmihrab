@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { LOCALES, dirOf, formatDuration, formatNumber, isLocale, messagesFor, t } from "../src";
+import {
+  LOCALES,
+  dirOf,
+  formatDuration,
+  formatNumber,
+  isLocale,
+  messagesFor,
+  t,
+  type MessageKey,
+} from "../src";
 
 describe("locales", () => {
   it("is Arabic-first and RTL for Arabic", () => {
@@ -25,6 +34,13 @@ describe("messages", () => {
       for (const k of keys)
         expect((m as Record<string, string>)[k]?.trim().length, `${locale}:${k}`).toBeGreaterThan(0);
     }
+  });
+
+  it("keeps the same placeholders in every language", () => {
+    const holes = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort();
+    for (const locale of LOCALES)
+      for (const [key, text] of Object.entries(messagesFor(locale)))
+        expect(holes(text), `${locale}:${key}`).toEqual(holes(t("en", key as MessageKey)));
   });
 
   it("interpolates variables", () => {

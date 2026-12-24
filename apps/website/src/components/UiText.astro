@@ -1,0 +1,14 @@
+---
+/** The words this page's scripts need, in its language (read by lib/ui-text.ts). */
+import { messagesFor, type Locale, type MessageKey } from "@mihrab/i18n";
+import { jsonLdScript } from "@mihrab/seo";
+
+interface Props {
+  locale: Locale;
+  keys: readonly MessageKey[];
+}
+const { locale, keys } = Astro.props;
+const messages = messagesFor(locale);
+---
+
+<script is:inline type="application/json" data-ui-text set:html={jsonLdScript(Object.fromEntries(keys.map((k) => [k, messages[k]])))} />

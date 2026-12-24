@@ -8,7 +8,7 @@
  * Latin spelling and the English meaning are MIHRAB's own and await the owner's review: see
  * lib/asmaa.ts, which says the same at the data.
  */
-import { formatNumber } from "@mihrab/i18n";
+import { formatNumber, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { NAMES } from "../../lib/asmaa";
@@ -18,24 +18,20 @@ import { pageSeo } from "../../lib/page-seo";
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
-const L = (a: string, e: string) => (ar ? a : e);
 const num = (v: number) => formatNumber(locale, v);
 
 const T = {
-  title: L("أسماء الله الحسنى", "The 99 Names of Allah"),
-  intro: L(
-    "التسعة والتسعون اسمًا كما جاءت في حديث الترمذي، مع معنى كل اسم ونطقه بالحروف اللاتينية، واسم اليوم، وتبويبات لتتبّع ما تعلّمته.",
-    "The ninety-nine names as at-Tirmidhi narrates them, with each name's meaning and Latin spelling, a name for each day, and tabs to track what you have learned.",
-  ),
-  ofDay: L("اسم اليوم", "Name of the day"),
-  all: L("الكل", "All"),
-  learning: L("أتعلّم", "Learning"),
-  learned: L("تعلّمت", "Learned"),
-  learn: L("تعلّمت هذا الاسم", "Mark as learned"),
-  unlearn: L("إلغاء التعلّم", "Unmark"),
-  emptyLearning: L("تعلّمت كل الأسماء. ما شاء الله.", "You have marked every name as learned."),
-  emptyLearned: L("لم تعلّم اسمًا بعد. اضغط «تعلّمت هذا الاسم» تحت أي اسم.", "No names marked yet. Press «Mark as learned» under any name."),
-  progress: L("تعلّمت", "Learned"),
+  title: ar ? "أسماء الله الحسنى" : locale === "en" ? "The 99 Names of Allah" : t(locale, "nav.asmaa"),
+  intro: t(locale, "asmaa.intro"),
+  ofDay: t(locale, "asmaa.ofDay"),
+  all: t(locale, "common.all"),
+  learning: t(locale, "asmaa.learning"),
+  learned: t(locale, "asmaa.learned"),
+  learn: t(locale, "asmaa.learn"),
+  unlearn: t(locale, "asmaa.unlearn"),
+  emptyLearning: t(locale, "asmaa.emptyLearning"),
+  emptyLearned: t(locale, "asmaa.emptyLearned"),
+  progress: t(locale, "asmaa.learned"),
 };
 
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;

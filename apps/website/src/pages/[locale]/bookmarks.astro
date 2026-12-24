@@ -3,6 +3,7 @@
  * Saved ayahs (the bookmark button under each ayah). Kept in this browser only; listed newest first
  * with their text from Quran Foundation, a link to read them in place, and a remove button.
  */
+import { t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { surahs } from "../../lib/data";
@@ -11,7 +12,7 @@ import { assertLocale, localePaths } from "../../lib/site";
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
-const title = ar ? "الآيات المحفوظة" : "Saved ayahs";
+const title = t(locale, "nav.bookmarks");
 const names = surahs.map((s) => (ar ? s.nameArabic : s.nameSimple));
 ---
 
@@ -19,14 +20,14 @@ const names = surahs.map((s) => (ar ? s.nameArabic : s.nameSimple));
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/bookmarks` }]} />
     <h1>{title}</h1>
-    <p class="muted">{ar ? "الآيات التي حفظتها بزر الحفظ بجانب كل آية. تُحفظ على هذا الجهاز، وتتزامن مع حسابك على Quran.com إذا سجّلت الدخول." : "Ayahs you saved with the bookmark button. Kept on this device, and synced with your Quran.com account when you sign in."}</p>
-    <ol class="bm-list" data-bookmarks data-locale={locale} data-names={JSON.stringify(names)}></ol>
+    <p class="muted">{t(locale, "bookmarks.intro")}</p>
+    <ol class="bm-list" data-bookmarks data-locale={locale} data-remove={t(locale, "common.remove")} data-names={JSON.stringify(names)}></ol>
     <p class="notice" data-bm-empty hidden>
-      {ar ? "لم تحفظ أي آية بعد. اضغط زر الحفظ بجانب أي آية لتظهر هنا." : "No saved ayahs yet. Tap the bookmark button next to any ayah."}
+      {t(locale, "bookmarks.empty")}
     </p>
     {/* Shown only to visitors signed in with Quran ID (scripts/qid-collections.ts). */}
     <section data-qid-collections data-locale={locale} data-names={JSON.stringify(names)} hidden>
-      <h2>{ar ? "مجموعاتي على Quran.com" : "My collections on Quran.com"}</h2>
+      <h2>{t(locale, "bookmarks.collections")}</h2>
       <div class="coll-holder" data-coll-list></div>
     </section>
   </div>
@@ -58,7 +59,7 @@ const names = surahs.map((s) => (ar ? s.nameArabic : s.nameSimple));
       const rm = document.createElement("button");
       rm.type = "button";
       rm.className = "btn";
-      rm.textContent = ar ? "إزالة" : "Remove";
+      rm.textContent = list.dataset.remove ?? "";
       rm.addEventListener("click", () => {
         write(
           KEYS.bookmarks,

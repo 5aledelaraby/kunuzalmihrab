@@ -4,6 +4,7 @@
  */
 import { htmlToBlocks, qget, renderBlocks } from "../lib/qcom";
 import { stripTashkeel } from "../lib/text";
+import { ui } from "../lib/ui-text";
 
 // lang: the tafsir's own language; tafsirs in the visitor's language come first in the list.
 const TAFSIRS = [
@@ -41,7 +42,6 @@ const chosen = (): number => {
 
 async function load(box: HTMLElement, key: string, id: number) {
   const body = box.querySelector<HTMLElement>(".tafsir-body")!;
-  const ar = document.documentElement.lang === "ar";
   const lang = langOf(id);
   body.dir = lang === "ar" || lang === "ur" ? "rtl" : "ltr";
   body.lang = lang;
@@ -49,15 +49,12 @@ async function load(box: HTMLElement, key: string, id: number) {
   try {
     const r = await qget<{ tafsir: { text: string } }>(`/tafsirs/${id}/by_ayah/${key}`);
     const blocks = htmlToBlocks(r.tafsir.text);
-    if (blocks.length === 0)
-      body.textContent = ar
-        ? "لا يوجد تفسير لهذه الآية في هذا الكتاب."
-        : "No tafsir for this ayah in this book.";
+    if (blocks.length === 0) body.textContent = ui("tafsir.none");
     else
       renderBlocks(body, lang === "ar" ? blocks.map((b) => ({ ...b, text: stripTashkeel(b.text) })) : blocks);
   } catch (err) {
     console.warn("[kunuz-al-mihrab] tafsir unavailable", err);
-    body.textContent = ar ? "تعذّر تحميل التفسير الآن." : "Tafsir could not be loaded.";
+    body.textContent = ui("tafsir.failed");
   }
 }
 
@@ -78,7 +75,7 @@ document.addEventListener("click", (e) => {
   box.className = "tafsir";
   const select = document.createElement("select");
   select.className = "input tafsir-pick";
-  select.setAttribute("aria-label", ar ? "اختر التفسير" : "Choose a tafsir");
+  select.setAttribute("aria-label", ui("tafsir.choose"));
   const current = chosen();
   const page = document.documentElement.lang;
   const own = TAFSIRS.filter((t) => t.lang === page && page !== "ar");

@@ -9,7 +9,7 @@
  *
  * Also shows a short notice while the visitor is offline.
  */
-export {};
+import { ui } from "../lib/ui-text";
 
 const PAGES = "kunuz-v2-pages"; // keep in step with public/sw.js
 const STATIC = "kunuz-v2-static";
@@ -162,9 +162,7 @@ function connectionNotice() {
   const bar = document.createElement("div");
   bar.className = "offline-bar";
   bar.setAttribute("role", "status");
-  bar.textContent = ar()
-    ? "أنت تتصفّح دون اتصال — تُعرض النسخة المحفوظة على جهازك."
-    : "You're offline — showing the copy saved on this device.";
+  bar.textContent = ui("offline.browsing");
   document.body.prepend(bar);
 }
 addEventListener("online", connectionNotice);

@@ -4,10 +4,13 @@
  * well-known surahs and passages, topics that open a search of the Quran for that word, and every
  * section of the site in one place.
  */
+import { t, type MessageKey } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ColorIcon from "../../components/ColorIcon.astro";
 import Icon from "../../components/Icon.astro";
 import Base from "../../layouts/Base.astro";
+import { surahs } from "../../lib/data";
+import { surahName } from "../../lib/names";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 import { TOPICS } from "../../lib/topics";
 import { pageSeo } from "../../lib/page-seo";
@@ -16,6 +19,7 @@ export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
 const L = (a: string, e: string) => (ar ? a : e);
+const w = (key: MessageKey) => t(locale, key);
 
 const passages = [
   { n: 2, at: 255, ar: "آية الكرسي", en: "Ayat al-Kursi", sub: L("البقرة ٢٥٥", "Al-Baqarah 255") },
@@ -50,27 +54,35 @@ const topics = [
   ["الذكر", "Remembrance", "#45559e", "الذكر"],
   ["العدل", "Justice", "#8a6a1f", "عدل"],
 ];
-const sections: { href: string; icon: Parameters<typeof Icon>[0]["name"]; ar: string; en: string; c: string }[] = [
-  { href: "/hifz", icon: "brain", ar: "حفظ القرآن وتسميعه", en: "Memorize the Quran", c: "#14808a" },
-  { href: "/topics", icon: "tags", ar: "مواضيع القرآن", en: "Quran topics", c: "#1f7a5a" },
-  { href: "/khatma", icon: "khatma", ar: "ختمة القرآن", en: "Khatma planner", c: "#a8473f" },
-  { href: "/media", icon: "film", ar: "صانع فيديو الآيات", en: "Ayah video maker", c: "#9a3f6d" },
-  { href: "/radio", icon: "radio", ar: "إذاعة القرآن", en: "Quran radio", c: "#8a6a1f" },
-  { href: "/reciters", icon: "micVintage", ar: "القرّاء", en: "Reciters", c: "#2f6aa8" },
-  { href: "/duas", icon: "handHeart", ar: "«ربّنا» في القرآن", en: "“Our Lord” in the Quran", c: "#7a4fb0" },
-  { href: "/tajweed", icon: "school", ar: "تعليم القرآن بالتجويد", en: "Learn the Quran with tajweed", c: "#b0476b" },
-  { href: "/games", icon: "quiz", ar: "اختبر حفظك", en: "Test your memorization", c: "#1f7a5a" },
-  { href: "/bookmarks", icon: "bookmark", ar: "الآيات المحفوظة", en: "Saved ayahs", c: "#a8473f" },
-  { href: "/quran/page/1", icon: "mushaf", ar: "المصحف بالصفحات", en: "Mushaf pages", c: "#14808a" },
-  { href: "/quran/juz", icon: "grid", ar: "الأجزاء والأحزاب", en: "Juz and hizb", c: "#45559e" },
-  { href: "/quran/fahras", icon: "listView", ar: "فهرس السور", en: "Surah index", c: "#2b7d6e" },
-  { href: "/quran/sajdah", icon: "quran", ar: "آيات السجدة", en: "Sajdah ayahs", c: "#9a3f6d" },
-  { href: "/hadith", icon: "scrollText", ar: "الأحاديث", en: "Hadith", c: "#b26a12" },
-  { href: "/adhkar", icon: "beads", ar: "الأذكار", en: "Adhkar", c: "#7a4fb0" },
-  { href: "/library", icon: "libraryBooks", ar: "مكتبتي", en: "My library", c: "#45559e" },
+const sections: { href: string; icon: Parameters<typeof Icon>[0]["name"]; key: MessageKey; ar: string; en: string; c: string }[] = [
+  { href: "/hifz", icon: "brain", key: "nav.hifz", ar: "حفظ القرآن وتسميعه", en: "Memorize the Quran", c: "#14808a" },
+  { href: "/topics", icon: "tags", key: "nav.topics", ar: "مواضيع القرآن", en: "Quran topics", c: "#1f7a5a" },
+  { href: "/khatma", icon: "khatma", key: "nav.khatma", ar: "ختمة القرآن", en: "Khatma planner", c: "#a8473f" },
+  { href: "/media", icon: "film", key: "nav.media", ar: "صانع فيديو الآيات", en: "Ayah video maker", c: "#9a3f6d" },
+  { href: "/radio", icon: "radio", key: "nav.radio", ar: "إذاعة القرآن", en: "Quran radio", c: "#8a6a1f" },
+  { href: "/reciters", icon: "micVintage", key: "nav.reciters", ar: "القرّاء", en: "Reciters", c: "#2f6aa8" },
+  { href: "/duas", icon: "handHeart", key: "nav.duas", ar: "«ربّنا» في القرآن", en: "“Our Lord” in the Quran", c: "#7a4fb0" },
+  { href: "/tajweed", icon: "school", key: "nav.tajweed", ar: "تعليم القرآن بالتجويد", en: "Learn the Quran with tajweed", c: "#b0476b" },
+  { href: "/games", icon: "quiz", key: "nav.game", ar: "اختبر حفظك", en: "Test your memorization", c: "#1f7a5a" },
+  { href: "/bookmarks", icon: "bookmark", key: "nav.bookmarks", ar: "الآيات المحفوظة", en: "Saved ayahs", c: "#a8473f" },
+  { href: "/quran/page/1", icon: "mushaf", key: "mushaf.mushaf", ar: "المصحف بالصفحات", en: "Mushaf pages", c: "#14808a" },
+  { href: "/quran/juz", icon: "grid", key: "nav.juz", ar: "الأجزاء والأحزاب", en: "Juz and hizb", c: "#45559e" },
+  { href: "/quran/fahras", icon: "listView", key: "nav.surahIndex", ar: "فهرس السور", en: "Surah index", c: "#2b7d6e" },
+  { href: "/quran/sajdah", icon: "quran", key: "nav.sajdah", ar: "آيات السجدة", en: "Sajdah ayahs", c: "#9a3f6d" },
+  { href: "/hadith", icon: "scrollText", key: "nav.hadith", ar: "الأحاديث", en: "Hadith", c: "#b26a12" },
+  { href: "/adhkar", icon: "beads", key: "nav.adhkar", ar: "الأذكار", en: "Adhkar", c: "#7a4fb0" },
+  { href: "/library", icon: "libraryBooks", key: "nav.library", ar: "مكتبتي", en: "My library", c: "#45559e" },
 ];
-const title = L("استكشف", "Explore");
-const intro = L("سور وآيات يكثر الناس قراءتها، ومواضيع تبحث عنها في القرآن، وكل أقسام الموقع في مكان واحد.", "Surahs and passages people read often, topics to look up in the Quran, and every section of the site in one place.");
+// Arabic and English have their own longer names here; the other languages use the site's shared names.
+const sectionName = (s: (typeof sections)[number]) => (ar ? s.ar : locale === "en" ? s.en : w(s.key));
+const passageName = (p: (typeof passages)[number]) => {
+  if (ar || locale === "en") return ar ? p.ar : p.en;
+  if (p.at === 255) return locale === "ur" ? "آیت الکرسی" : locale === "fa" ? "آیة‌الکرسی" : p.en;
+  if (p.at === 285) return w("explore.lastTwo");
+  return `${w("quran.surah")} ${surahName(surahs[p.n - 1]!, locale)}`;
+};
+const title = w("nav.explore");
+const intro = w("explore.intro");
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
   "@context": "https://schema.org",
@@ -85,7 +97,7 @@ const jsonLd = [{
     itemListElement: sections.map((section, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: ar ? section.ar : section.en,
+      name: sectionName(section),
       url: `${siteRoot}/${locale}${section.href}`,
     })),
   },
@@ -93,7 +105,7 @@ const jsonLd = [{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+    { "@type": "ListItem", position: 1, name: w("nav.home"), item: `${siteRoot}/${locale}` },
     { "@type": "ListItem", position: 2, name: title, item: `${siteRoot}/${locale}/explore` },
   ],
 }];
@@ -105,7 +117,7 @@ const jsonLd = [{
     <h1>{title}</h1>
     <p class="lead">{intro}</p>
 
-    <h2 class="section-title">{L("سور وآيات يكثر قراءتها", "Often read")}</h2>
+    <h2 class="section-title">{w("explore.often")}</h2>
     <ul class="ex-grid plain">
       {
         passages.map((p) => (
@@ -115,7 +127,7 @@ const jsonLd = [{
                 {String(p.n).padStart(3, "0")}
               </span>
               <span>
-                <strong>{ar ? p.ar : p.en}</strong>
+                <strong>{passageName(p)}</strong>
                 {p.sub && <span class="muted d">{p.sub}</span>}
               </span>
             </a>
@@ -124,8 +136,8 @@ const jsonLd = [{
       }
     </ul>
 
-    <h2 class="section-title">{L("مواضيع القرآن الكريم", "Topics in the Quran")}</h2>
-    <p class="muted">{L("آيات كل موضوع مع تفسيرها.", "Each topic's ayahs with their meaning.")}</p>
+    <h2 class="section-title">{w("explore.topics")}</h2>
+    <p class="muted">{w("explore.topicsNote")}</p>
     <ul class="ex-topics plain">
       {
         TOPICS.map((tp, i) => (
@@ -137,7 +149,7 @@ const jsonLd = [{
         ))
       }
     </ul>
-    <h3>{L("ابحث عن كلمة في القرآن", "Look up a word in the Quran")}</h3>
+    <h3>{w("explore.word")}</h3>
     <ul class="ex-topics plain">
       {
         topics.map(([a, e, c, q]) => (
@@ -150,7 +162,7 @@ const jsonLd = [{
       }
     </ul>
 
-    <h2 class="section-title">{L("كل الأقسام", "All sections")}</h2>
+    <h2 class="section-title">{w("explore.all")}</h2>
     <ul class="ex-grid plain">
       {
         sections.map((s) => (
@@ -159,7 +171,7 @@ const jsonLd = [{
               <span class="ex-icon" aria-hidden="true">
                 <ColorIcon href={s.href} size={28} />
               </span>
-              <strong>{ar ? s.ar : s.en}</strong>
+              <strong>{sectionName(s)}</strong>
             </a>
           </li>
         ))
