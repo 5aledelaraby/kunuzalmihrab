@@ -1,0 +1,309 @@
+---
+/**
+ * The Hijri date: today's, a converter both ways, and when the next Ramadan and the two Eids fall.
+ * Everything is worked out by lib/hijri.ts, at build time for the texts and the table, and again in
+ * the browser with the visitor's own day.
+ */
+import { formatNumber, t } from "@mihrab/i18n";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Base from "../../layouts/Base.astro";
+import { FIRST_YEAR, LAST_YEAR } from "../../lib/hijri";
+import { hijriPage } from "../../lib/hijri-copy";
+import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
+import { topicName } from "../../lib/topic-copy";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const { text: T, words, title, description, questions, events } = hijriPage(locale, new Date());
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: T.h1,
+    description,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Web browser",
+    inLanguage: locale,
+    url: `${siteRoot}/${locale}/hijri`,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: t(locale, "nav.home"), item: `${siteRoot}/${locale}` },
+      { "@type": "ListItem", position: 2, name: t(locale, "nav.hijri"), item: `${siteRoot}/${locale}/hijri` },
+    ],
+  },
+];
+---
+
+<Base locale={locale} title={title} description={description} path="/hijri" jsonLd={jsonLd}>
+  <div class="container narrow hj" data-hijri-page data-words={JSON.stringify(words)}>
+    <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.hijri"), href: `/${locale}/hijri` }]} />
+    <h1>{T.h1}</h1>
+    <p class="card hj-today">
+      <strong data-today-hijri></strong>
+      <span class="muted" data-today-greg></span>
+    </p>
+
+    <section aria-labelledby="hj-convert">
+      <h2 id="hj-convert">{T.convert}</h2>
+      <div class="hj-tools">
+        <div class="card">
+          <label class="hj-label" for="hj-greg">{T.greg}</label>
+          <input class="input" id="hj-greg" type="date" data-greg />
+          <p class="hj-out" role="status"><span class="muted small">{T.hijri}</span> <strong data-out-hijri></strong></p>
+        </div>
+        <fieldset class="card">
+          <legend class="hj-label">{T.hijri}</legend>
+          <div class="hj-parts">
+            <select class="input" data-day aria-label={T.day}>
+              {Array.from({ length: 30 }, (_, i) => <option value={i + 1}>{formatNumber(locale, i + 1)}</option>)}
+            </select>
+            <select class="input" data-month aria-label={T.month}>
+              {T.monthNames.map((m, i) => <option value={i + 1}>{m}</option>)}
+            </select>
+            <input
+              class="input"
+              type="number"
+              inputmode="numeric"
+              min={FIRST_YEAR}
+              max={LAST_YEAR}
+              data-year
+              aria-label={T.year}
+            />
+          </div>
+          <p class="hj-out" role="status"><span class="muted small">{T.greg}</span> <strong data-out-greg></strong></p>
+        </fieldset>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="hj-events">{T.events}</h2>
+      <table aria-labelledby="hj-events">
+        <thead>
+          <tr>
+            <th scope="col">{T.hijri}</th>
+            <th scope="col">{T.when}</th>
+            <th scope="col">{T.left}</th>
+          </tr>
+        </thead>
+        <tbody data-events>
+          {
+            events.map((e) => (
+              <tr data-event={e.key}>
+                <th scope="row">
+                  {e.name}
+                  <span class="muted small" data-event-hijri>{e.hijri}</span>
+                </th>
+                <td>
+                  <time datetime={e.iso} data-event-date>{e.date}</time>
+                </td>
+                <td data-event-left></td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+
+    {
+      questions.map((x) => (
+        <section>
+          <h2>{x.q}</h2>
+          <p>{x.a}</p>
+        </section>
+      ))
+    }
+
+    <section>
+      <h2>{T.months}</h2>
+      <ol class="hj-months">
+        {T.monthNames.map((m) => <li>{m}</li>)}
+      </ol>
+    </section>
+
+    <p class="hj-links">
+      <a class="btn" href={`/${locale}/prayer`}>{t(locale, "nav.prayer")}</a>
+      {locale === "ar" && <a class="btn" href="/ar/prayer/ramadan">إمساكية رمضان</a>}
+      <a class="btn" href={`/${locale}/topics/siyam`}>{topicName("siyam", locale)}</a>
+    </p>
+  </div>
+</Base>
+
+<script>
+  import {
+    FIRST_YEAR,
+    LAST_YEAR,
+    daysBetween,
+    isoDay,
+    monthLength,
+    nextEvents,
+    noon,
+    toGregorian,
+    toHijri,
+    writeGregorian,
+    writeHijri,
+    type HijriWords,
+  } from "../../lib/hijri";
+
+  function start() {
+    const root = document.querySelector<HTMLElement>("[data-hijri-page]");
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = "1";
+    const el = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
+    const words = JSON.parse(root.dataset.words!) as HijriWords;
+    const now = new Date();
+    const today = noon(now.getFullYear(), now.getMonth() + 1, now.getDate());
+
+    el("today-hijri").textContent = writeHijri(words, toHijri(today));
+    el("today-greg").textContent = writeGregorian(words, today);
+
+    // Gregorian to Hijri.
+    const greg = el<HTMLInputElement>("greg");
+    greg.min = isoDay(toGregorian({ y: FIRST_YEAR, m: 1, d: 1 }));
+    greg.max = isoDay(toGregorian({ y: LAST_YEAR, m: 12, d: 29 }));
+    greg.value = isoDay(today);
+    const showHijri = () => {
+      const [y, m, d] = greg.value.split("-").map(Number);
+      const ok = greg.value !== "" && greg.validity.valid;
+      el("out-hijri").textContent = ok ? writeHijri(words, toHijri(noon(y!, m!, d!))) : "";
+    };
+    greg.addEventListener("input", showHijri);
+    showHijri();
+
+    // Hijri to Gregorian.
+    const day = el<HTMLSelectElement>("day");
+    const month = el<HTMLSelectElement>("month");
+    const year = el<HTMLInputElement>("year");
+    const h = toHijri(today);
+    day.value = String(h.d);
+    month.value = String(h.m);
+    year.value = String(h.y);
+    const showGregorian = () => {
+      const y = year.valueAsNumber;
+      const out = el("out-greg");
+      if (!Number.isInteger(y) || y < FIRST_YEAR || y > LAST_YEAR) {
+        out.textContent = "";
+        return;
+      }
+      const m = Number(month.value);
+      // A month has 29 or 30 days; the 30th is offered only where the month has one.
+      const last = day.options[29]!;
+      last.disabled = last.hidden = monthLength(y, m) < 30;
+      if (last.disabled && day.value === "30") day.value = "29";
+      out.textContent = writeGregorian(words, toGregorian({ y, m, d: Number(day.value) }));
+    };
+    for (const field of [day, month, year]) field.addEventListener("input", showGregorian);
+    showGregorian();
+
+    // The coming dates, from the visitor's own day.
+    const left = new Intl.NumberFormat(words.intl, { style: "unit", unit: "day", unitDisplay: "long" });
+    const word = new Intl.RelativeTimeFormat(words.intl, { numeric: "auto" });
+    const rows = el("events");
+    for (const e of nextEvents(today)) {
+      const row = rows.querySelector<HTMLElement>(`[data-event="${e.key}"]`)!;
+      const time = row.querySelector<HTMLTimeElement>("[data-event-date]")!;
+      const days = daysBetween(today, e.date);
+      row.querySelector("[data-event-hijri]")!.textContent = writeHijri(words, e.hijri);
+      time.dateTime = isoDay(e.date);
+      time.textContent = writeGregorian(words, e.date);
+      row.querySelector("[data-event-left]")!.textContent = days === 0 ? word.format(0, "day") : left.format(days);
+      rows.append(row);
+    }
+  }
+  start();
+  document.addEventListener("astro:page-load", start);
+</script>
+
+<style>
+  .hj {
+    display: grid;
+    gap: var(--space-5);
+    margin-block-end: var(--space-6);
+  }
+  .hj > :global(*) {
+    margin-block: 0;
+    min-inline-size: 0;
+  }
+  h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-lg);
+  }
+  section p {
+    margin: 0;
+  }
+  .hj-today {
+    display: grid;
+    gap: var(--space-1);
+    min-block-size: 6.5rem;
+    align-content: center;
+    text-align: center;
+  }
+  .hj-today strong {
+    font-size: var(--text-2xl);
+    color: var(--color-primary);
+  }
+  .hj-tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--space-3);
+  }
+  fieldset {
+    margin: 0;
+    min-inline-size: 0;
+  }
+  .hj-label {
+    display: block;
+    padding: 0;
+    margin-block-end: var(--space-2);
+    font-weight: 600;
+  }
+  fieldset .hj-label {
+    float: inline-start;
+    inline-size: 100%;
+  }
+  .hj-parts {
+    clear: both;
+    display: grid;
+    grid-template-columns: 1fr 1.7fr 1.2fr;
+    gap: var(--space-2);
+  }
+  .hj-parts .input {
+    padding-inline: var(--space-2);
+  }
+  .hj-out {
+    display: grid;
+    margin-block-start: var(--space-3);
+    min-block-size: 3.25rem;
+  }
+  table {
+    inline-size: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    padding: var(--space-2);
+    border-block-end: 1px solid var(--color-border);
+    text-align: start;
+    vertical-align: top;
+  }
+  tbody th {
+    font-weight: 600;
+  }
+  tbody th span {
+    display: block;
+    font-weight: 400;
+  }
+  .hj-months {
+    columns: 2;
+    margin: 0;
+    padding-inline-start: var(--space-5);
+  }
+  .hj-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+</style>

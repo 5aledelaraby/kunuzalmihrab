@@ -40,6 +40,7 @@ export const SITEMAPS = {
       "/khatma",
       "/prayer",
       "/prayer/ramadan",
+      "/hijri",
       ...EGYPT_CITIES.map((c) => `/prayer/${c.slug}`),
       "/install",
       "/media",

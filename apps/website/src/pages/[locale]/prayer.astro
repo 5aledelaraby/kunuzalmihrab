@@ -129,6 +129,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     <section class="pr-about">
       <h2 class="h3">{T.calcTitle}</h2>
       <p>{T.calc}</p>
+      <a class="btn" href={`/${locale}/hijri`}>{t(locale, "nav.hijri")}</a>
     </section>
     {
       nearCities.length > 0 && (
