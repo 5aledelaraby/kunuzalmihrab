@@ -26,6 +26,9 @@ const showTranslation = policy.translation && translation !== null;
 // Owner request 2026-12-10: on the Arabic site the tafsir al-Muyassar replaces the English translation.
 const showTafsir = locale === "ar" && policy.quranText && muyassar !== null;
 const n = (v: number) => formatNumber(locale, v);
+/** «٢:٢٥٥» or "2:255": the same words are shown and read out. */
+const keyText = (a: Ayah) =>
+  locale === "ar" ? `${formatNumber("ar", a.surah)}\u200F:\u200F${formatNumber("ar", a.ayah)}` : a.key;
 const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
 ---
 
@@ -64,8 +67,8 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
                 <article class="ayah" id={verseAnchor(a)} data-verse={a.key} data-ref={ref} data-page={a.page} data-juz={a.juz} data-hizb={a.hizb} data-surah={a.surah}>
                   <div class="ayah-bar">
                     <div class="ab-group">
-                      <a class="ab-key" href={locale === "ar" && policy.quranText ? `/ar/quran/${a.surah}/${a.ayah}` : `#${verseAnchor(a)}`} aria-label={`${t(locale, "quran.ayah")} ${a.key}`}>
-                        {locale === "ar" ? `${formatNumber("ar", a.surah)}\u200F:\u200F${formatNumber("ar", a.ayah)}` : a.key}
+                      <a class="ab-key" href={locale === "ar" && policy.quranText ? `/ar/quran/${a.surah}/${a.ayah}` : `#${verseAnchor(a)}`} aria-label={`${t(locale, "quran.ayah")} ${keyText(a)}`}>
+                        {keyText(a)}
                       </a>
                       {policy.reciters && (
                         <button type="button" class="ab-btn" data-play-ayah={a.key} title={t(locale, "quran.listenFromAyah")} aria-label={t(locale, "quran.listenFromAyah")}>
@@ -92,7 +95,7 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
                         <summary class="ab-btn" title={t(locale, "quran.more")} aria-label={t(locale, "quran.more")}>
                           <i class="mi mi-dots" aria-hidden="true" />
                         </summary>
-                        <div class="ab-menu" role="menu" />
+                        <div class="ab-menu" />
                       </details>
                     </div>
                   </div>
@@ -139,33 +142,33 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
       data-to until then: crawlers read an href in a template as a link, to a page that is not there. */}
   <template id="ab-menu-tpl">
     {policy.quranText && (
-      <button type="button" role="menuitem" data-tafsir="__KEY__" aria-expanded="false">
+      <button type="button" data-tafsir="__KEY__" aria-expanded="false">
         {t(locale, "quran.tafsir")}
       </button>
     )}
-    <button type="button" role="menuitem" data-copy-ref="__REF__" data-done={t(locale, "quran.copied")}>
+    <button type="button" data-copy-ref="__REF__" data-done={t(locale, "quran.copied")}>
       {t(locale, "quran.copy")}
     </button>
-    <button type="button" role="menuitem" data-share-ayah="__KEY__" data-share-ref="__REF__" data-done={t(locale, "quran.linkCopied")}>
+    <button type="button" data-share-ayah="__KEY__" data-share-ref="__REF__" data-done={t(locale, "quran.linkCopied")}>
       {t(locale, "quran.share")}
     </button>
     {policy.quranText && (
-      <button type="button" role="menuitem" data-ayah-image>
+      <button type="button" data-ayah-image>
         {t(locale, "quran.shareImage")}
       </button>
     )}
     {policy.quranText && (
-      <a role="menuitem" data-to={`/${locale}/media?s=__S__&a=__A__`}>
+      <a data-to={`/${locale}/media?s=__S__&a=__A__`}>
         {t(locale, "nav.media")}
       </a>
     )}
-    <button type="button" role="menuitem" data-copy-link="__KEY__" data-done={t(locale, "quran.linkCopied")}>
+    <button type="button" data-copy-link="__KEY__" data-done={t(locale, "quran.linkCopied")}>
       {t(locale, "quran.copyLink")}
     </button>
-    <a role="menuitem" data-to={`/${locale}/quran/page/__PAGE__#v__S__-__A__`}>
+    <a data-to={`/${locale}/quran/page/__PAGE__#v__S__-__A__`}>
       {t(locale, "quran.openInMushaf")} (__PAGEN__)
     </a>
-    <a role="menuitem" data-to={`/${locale}/quran/juz/__JUZ__`}>
+    <a data-to={`/${locale}/quran/juz/__JUZ__`}>
       {t(locale, "quran.juz")} __JUZN__
     </a>
   </template>

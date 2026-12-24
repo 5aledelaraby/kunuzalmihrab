@@ -6,82 +6,28 @@
  * The calculation method follows the country, and can be changed. The place and the choices stay
  * on this device.
  */
+import { t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
-import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 import { pageSeo } from "../../lib/page-seo";
+import { placeText } from "../../lib/place-text";
+import { EGYPT_CITIES } from "../../lib/prayer-cities";
+import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
-const L = (a: string, e: string) => (ar ? a : e);
-
+const text = placeText(locale);
 const T = {
-  // Search Console (8-21 Dec 2026) showed the qibla queries ("qibla compass" 43 impressions at
-  // 13.7, "اتجاه القبلة للصلاة" 9 at 16.8, "اتجاه القبلة" 8 at 15.4) landing on a page whose title
-  // led with prayer times only. The title now names both, without dropping the times.
-  title: L("مواقيت الصلاة واتجاه القبلة من موقعك", "Prayer times and qibla direction from your location"),
-  intro: L(
-    "مواقيت الصلاة اليوم حسب موقعك، والوقت المتبقي على الصلاة القادمة، واتجاه القبلة بالدرجات مع بوصلة تعمل على الهاتف.",
-    "Today's prayer times for your location, the time left until the next prayer, and the qibla direction in degrees with a compass that works on your phone.",
-  ),
-  approx: L("موقع تقريبي", "Approximate location"),
-  precise: L("موقعك الحالي", "Your current location"),
-  locate: L("حدّد موقعي بدقة", "Use my precise location"),
-  locating: L("جارٍ تحديد الموقع…", "Finding your location…"),
-  denied: L("لم يُسمح بتحديد الموقع. تُعرض المواقيت حسب موقعك التقريبي.", "Location was not allowed. Times are shown for your approximate location."),
-  noPlace: L("حدّد موقعك لعرض المواقيت.", "Share your location to see the times."),
-  approxAsk: L("موقعك التقريبي من الشبكة:", "Your approximate network location:"),
-  useApprox: L("استخدم هذا الموقع", "Use this location"),
-  next: L("الصلاة القادمة", "Next prayer"),
-  in: L("بعد", "in"),
-  method: L("طريقة الحساب", "Calculation method"),
-  asr: L("وقت العصر", "Asr time"),
-  asrShafi: L("الجمهور (الشافعي والمالكي والحنبلي)", "Standard (Shafi'i, Maliki, Hanbali)"),
-  asrHanafi: L("الحنفي", "Hanafi"),
-  qibla: L("اتجاه القبلة", "Qibla direction"),
-  qiblaPage: L("صفحة القبلة", "Qibla page"),
-  fromNorth: L("درجة من الشمال", "degrees from north"),
-  compass: L("شغّل البوصلة", "Turn on the compass"),
-  compassHelp: L(
-    "امسك الهاتف أفقيًا، ثم أدِر جسمك حتى يشير السهم إلى الأعلى.",
-    "Hold the phone flat, then turn until the arrow points up.",
-  ),
-  noCompass: L("البوصلة غير متاحة على هذا الجهاز. استخدم الزاوية من الشمال.", "No compass on this device. Use the angle from north."),
-  noAbsolute: L(
-    "جهازك لا يوفّر اتجاهًا مطلقًا للبوصلة، فالسهم لا يستطيع أن يعرف أين الشمال. استخدم الزاوية من الشمال بالبوصلة العادية.",
-    "This device does not report an absolute heading, so the needle cannot know where north is. Use the angle from north with an ordinary compass.",
-  ),
-  deniedCompass: L(
-    "لم يُسمَح باستخدام البوصلة. استخدم الزاوية من الشمال، أو اسمح بالوصول إلى حركة الجهاز من إعدادات المتصفح.",
-    "Compass permission was not given. Use the angle from north, or allow motion access in your browser settings.",
-  ),
-  distance: L("المسافة إلى مكة", "Distance to Makkah"),
-  km: L("كم", "km"),
-  fullscreen: L("شاشة كاملة", "Full screen"),
-  close: L("إغلاق", "Close"),
-  turn: L("لف", "Turn"),
-  right: L("يمين", "right"),
-  left: L("يسار", "left"),
-  aligned: L("أنت في اتجاه القبلة", "You are facing the qibla"),
-  prayers: ar
-    ? { fajr: "الفجر", sunrise: "الشروق", dhuhr: "الظهر", asr: "العصر", maghrib: "المغرب", isha: "العشاء" }
-    : { fajr: "Fajr", sunrise: "Sunrise", dhuhr: "Dhuhr", asr: "Asr", maghrib: "Maghrib", isha: "Isha" },
-  methods: {
-    Egyptian: L("الهيئة المصرية العامة للمساحة", "Egyptian General Authority of Survey"),
-    UmmAlQura: L("أم القرى (مكة المكرمة)", "Umm al-Qura (Makkah)"),
-    MuslimWorldLeague: L("رابطة العالم الإسلامي", "Muslim World League"),
-    Dubai: L("دبي", "Dubai"),
-    Kuwait: L("الكويت", "Kuwait"),
-    Qatar: L("قطر", "Qatar"),
-    Karachi: L("جامعة العلوم الإسلامية بكراتشي", "University of Islamic Sciences, Karachi"),
-    Turkey: L("رئاسة الشؤون الدينية التركية", "Diyanet (Turkey)"),
-    Singapore: L("سنغافورة وماليزيا وإندونيسيا", "Singapore, Malaysia, Indonesia"),
-    NorthAmerica: L("أمريكا الشمالية (ISNA)", "North America (ISNA)"),
-    MoonsightingCommittee: L("لجنة رؤية الهلال", "Moonsighting Committee"),
-    Tehran: L("طهران", "Tehran"),
-  },
+  ...text,
+  title: text.prayerTitle,
+  intro: text.prayerIntro,
+  denied: text.prayerDenied,
+  noPlace: text.prayerNoPlace,
 };
+// What the script on this page needs; the cities and the guide stay in the HTML.
+const { cities: _cities, methods: _methods, ...scriptText } = T;
+const nearCities = ar ? EGYPT_CITIES : [];
 
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [
@@ -99,7 +45,7 @@ const jsonLd = [
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+      { "@type": "ListItem", position: 1, name: t(locale, "nav.home"), item: `${siteRoot}/${locale}` },
       { "@type": "ListItem", position: 2, name: T.title, item: `${siteRoot}/${locale}/prayer` },
     ],
   },
@@ -108,7 +54,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
 ---
 
 <Base locale={locale} {...pageSeo(locale, "prayer")} path="/prayer" jsonLd={jsonLd}>
-  <div class="container narrow" data-prayer data-locale={locale} data-t={JSON.stringify(T)}>
+  <div class="container narrow" data-prayer data-locale={locale} data-t={JSON.stringify(scriptText)}>
     <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/prayer` }]} />
     <h1>{T.title}</h1>
     <p class="lead">{T.intro}</p>
@@ -160,30 +106,53 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     </details>
 
     <section class="card pr-qibla" aria-labelledby="qibla-title">
-      <h2 id="qibla-title" class="h3">{T.qibla}</h2>
+      <h2 id="qibla-title" class="h3">{text.title}</h2>
       <div class="pr-dial" data-dial>
-        <span class="pr-n" aria-hidden="true">N</span>
+        <span class="pr-n" aria-hidden="true">{["ar", "ur", "fa"].includes(locale) ? "ش" : "N"}</span>
         <div class="pr-needle" data-needle aria-hidden="true">
           <span class="pr-kaaba">🕋</span>
         </div>
       </div>
-      <p class="pr-deg"><strong data-qibla-deg>–</strong> <span>{T.fromNorth}</span></p>
-      <p class="pr-turn" data-turn hidden></p>
+      <p class="pr-deg"><strong data-qibla-deg dir="ltr">–</strong> <span>{T.fromNorth}</span></p>
+      <p class="pr-turn" data-turn aria-hidden="true" hidden></p>
+      <p class="visually-hidden" aria-live="polite" data-turn-say></p>
       <p class="pr-dist"><span>{T.distance}</span> <strong data-distance>–</strong></p>
       <div class="pr-actions">
-        <button type="button" class="btn btn-primary" data-compass>{T.compass}</button>
+        <button type="button" class="btn btn-primary" data-compass>{T.start}</button>
         <button type="button" class="btn" data-expand aria-expanded="false">{T.fullscreen}</button>
         <button type="button" class="btn pr-close" data-close hidden>{T.close}</button>
       </div>
       <a class="btn pr-qibla-page" href={`/${locale}/qibla`}>{T.qiblaPage}</a>
-      <p class="muted small" data-compass-note hidden>{T.compassHelp}</p>
+      <p class="muted small" role="status" data-compass-note hidden>{T.compassHelp}</p>
     </section>
+
+    <section class="pr-about">
+      <h2 class="h3">{T.calcTitle}</h2>
+      <p>{T.calc}</p>
+    </section>
+    {
+      nearCities.length > 0 && (
+        <nav class="pr-cities" aria-labelledby="pr-cities-title">
+          <h2 id="pr-cities-title" class="h3">مواقيت الصلاة في مدن مصر</h2>
+          <ul>
+            <li>
+              <a href="/ar/prayer/ramadan">إمساكية رمضان</a>
+            </li>
+            {nearCities.map((c) => (
+              <li>
+                <a href={`/ar/prayer/${c.slug}`}>{c.name}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
   </div>
 </Base>
 
 <script>
   import { CalculationMethod, Coordinates, Madhab, PrayerTimes, Qibla } from "adhan";
-  import { autoStartAllowed } from "../../lib/compass";
+  import { announcer, autoStartAllowed } from "../../lib/compass";
   import { KEYS, read, write } from "../../lib/storage";
 
   type MethodName =
@@ -422,6 +391,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
 
     // «لف ٩° يمين»: the shortest turn from where the phone points to the qibla, and nothing at all
     // until the compass is running (without it there is no heading to compare against).
+    const say = announcer($("[data-turn-say]"));
     function showTurn() {
       const el = $("[data-turn]");
       if (target === null) {
@@ -431,10 +401,15 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       const q = Number(root.dataset.qibla ?? 0);
       const off = ((q - target + 540) % 360) - 180;
       el.hidden = false;
-      el.textContent =
-        Math.abs(off) <= 3
-          ? T.aligned
-          : `${T.turn} ${Math.round(Math.abs(off)).toLocaleString(lang)}° ${off > 0 ? T.right : T.left}`;
+      if (Math.abs(off) <= 3) el.textContent = T.aligned;
+      else {
+        // The number and its degree sign stay left-to-right, so «٥٤°» does not read as «°٥٤».
+        const deg = document.createElement("bdi");
+        deg.dir = "ltr";
+        deg.textContent = `${Math.round(Math.abs(off)).toLocaleString(lang)}°`;
+        el.replaceChildren(`${T.turn} `, deg, ` ${off > 0 ? T.right : T.left}`);
+      }
+      say(el.textContent ?? "");
     }
 
     // Compass: the needle shows the qibla relative to where the phone points.
@@ -623,6 +598,27 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
 </script>
 
 <style>
+  .pr-about,
+  .pr-cities {
+    margin-block-start: var(--space-6);
+  }
+  .pr-cities ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pr-cities a {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
   .pr-place {
     display: flex;
     flex-wrap: wrap;
@@ -725,7 +721,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
   .pr-turn {
     margin: 0;
     font-weight: 700;
-    color: #1f7a5a;
+    color: color-mix(in srgb, #1f7a5a 78%, var(--color-text));
   }
   .pr-dist {
     display: flex;

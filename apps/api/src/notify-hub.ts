@@ -7,6 +7,8 @@
  *  - past that, events are gathered and one summary goes out every SUMMARY_EVERY_MS;
  *  - contact-form messages always go out at once;
  *  - the daily and total visit counts live here (written at most every 30 seconds), not in KV.
+ * The platform drops an idle instance from memory after a few seconds, so whatever is not written yet
+ * is written by the alarm, at most 30 seconds later.
  * The logic (Hub) is plain TypeScript so it can be tested; NotifyHub only wires it to the platform.
  */
 export type HubKind = "visit" | "leave" | "play" | "download" | "message";
@@ -60,17 +62,31 @@ export class Hub {
   private savedAt = 0;
   private dirty = false;
   private window = { minute: -1, sent: 0 };
-  private pending: Pending | null = null;
+  /** undefined = not read from storage yet. */
+  private pending: Pending | null | undefined;
 
   constructor(
     private store: HubStorage,
-    private send: (text: string) => Promise<void>,
+    /** Sends one message; false = it did not arrive. */
+    private send: (text: string) => Promise<boolean>,
     private now: () => number = Date.now,
   ) {}
 
   private async loadStats(): Promise<Stats> {
     this.stats ??= (await this.store.get<Stats>("stats")) ?? { days: {}, visits: 0, visitors: 0 };
     return this.stats;
+  }
+
+  /** What was gathered for the next summary, kept in storage so a quiet spell does not lose it. */
+  private async loadPending(): Promise<Pending | null> {
+    if (this.pending === undefined) this.pending = (await this.store.get<Pending | null>("pending")) ?? null;
+    return this.pending;
+  }
+
+  /** Makes sure the alarm rings by `at`. */
+  private async wake(at: number) {
+    const set = await this.store.getAlarm();
+    if (set === null || set > at) await this.store.setAlarm(at);
   }
 
   private async saveStats(force = false) {
@@ -93,21 +109,25 @@ export class Hub {
     if (isNew) s.visitors += 1;
     this.dirty = true;
     await this.saveStats();
+    if (this.dirty) await this.wake(this.savedAt + SAVE_EVERY_MS);
     return `📊 اليوم: ${num(d[0])} زيارة (${num(d[1])} زائر جديد) · الإجمالي: ${num(s.visits)} زيارة من ${num(s.visitors)} زائر`;
   }
 
-  async handle(e: HubEvent): Promise<void> {
+  /** One event. False only for a contact message that did not arrive. */
+  async handle(e: HubEvent): Promise<boolean> {
     let text = e.text;
     if (e.kind === "visit") text += `\n${await this.countVisit(Boolean(e.isNew))}`;
     if (e.kind === "message") return this.send(text);
     const minute = Math.floor(this.now() / 60_000);
     if (this.window.minute !== minute) this.window = { minute, sent: 0 };
-    if (this.window.sent < LIMIT_PER_MINUTE && !this.pending) {
+    if (!(await this.loadPending()) && this.window.sent < LIMIT_PER_MINUTE) {
       this.window.sent += 1;
-      return this.send(text);
+      await this.send(text);
+      return true;
     }
     this.gather(e);
-    if ((await this.store.getAlarm()) === null) await this.store.setAlarm(this.now() + SUMMARY_EVERY_MS);
+    await this.wake(this.now() + SAVE_EVERY_MS);
+    return true;
   }
 
   private gather(e: HubEvent) {
@@ -135,12 +155,21 @@ export class Hub {
     }
   }
 
-  /** The summary (alarm). Instant messages resume afterwards while traffic allows. */
+  /**
+   * The alarm: writes what is only in memory, then sends the summary once it is due. Instant messages
+   * resume afterwards while traffic allows.
+   */
   async flush(): Promise<void> {
     await this.saveStats(true);
-    const p = this.pending;
-    this.pending = null;
+    const p = await this.loadPending();
     if (!p) return;
+    const due = p.since + SUMMARY_EVERY_MS;
+    if (this.now() < due) {
+      await this.store.put("pending", p);
+      return this.wake(due);
+    }
+    this.pending = null;
+    await this.store.put("pending", null);
     const mins = Math.max(1, Math.round((this.now() - p.since) / 60_000));
     const lines = [
       `📦 ملخص آخر ${num(mins)} دقيقة (الزيارات كثيرة، فجُمعت في رسالة واحدة)`,
@@ -154,10 +183,9 @@ export class Hub {
       Object.keys(p.listens).length ? "\n🎧 الأكثر استماعًا:" : null,
       ...top(p.listens),
     ].filter((x): x is string => x !== null);
-    if (this.stats) {
-      const d = this.stats.days[day(this.now())] ?? [0, 0];
-      lines.push(`\n📊 اليوم: ${num(d[0])} زيارة · الإجمالي: ${num(this.stats.visits)} زيارة`);
-    }
+    const s = await this.loadStats();
+    const d = s.days[day(this.now())] ?? [0, 0];
+    lines.push(`\n📊 اليوم: ${num(d[0])} زيارة · الإجمالي: ${num(s.visits)} زيارة`);
     await this.send(lines.join("\n"));
   }
 }

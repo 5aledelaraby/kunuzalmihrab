@@ -56,7 +56,7 @@ const names = surahs.map((s) => surahName(s, locale));
           {t(locale, "home.startReading")}
         </a>
       </div>
-      <div class="popular" aria-label={t(locale, "home.popular")}>
+      <div class="popular" role="group" aria-label={t(locale, "home.popular")}>
         {policy.quranText && <a class="chip-link chip-strong" href="#surahs">☰ {t(locale, "home.surahList")}</a>}
         <span class="popular-label">{t(locale, "home.popular")}</span>
         {
@@ -85,7 +85,7 @@ const names = surahs.map((s) => surahName(s, locale));
     <h2 class="section-title sections-title">{t(locale, "home.sections")}</h2>
     {
       SITE_GROUPS.map((g) => (
-        <section class="tile-group" aria-label={t(locale, g.title)}>
+        <div class="tile-group">
           <h3 class="tile-group-title">{t(locale, g.title)}</h3>
           <ul class="tiles plain">
             {g.items.map((it) => (
@@ -99,7 +99,7 @@ const names = surahs.map((s) => surahName(s, locale));
               </li>
             ))}
           </ul>
-        </section>
+        </div>
       ))
     }
     </nav>

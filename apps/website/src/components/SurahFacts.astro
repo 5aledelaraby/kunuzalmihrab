@@ -2,14 +2,17 @@
 /**
  * The end of a surah's page: short answers to what people ask about the surah, all read from the
  * Quran data (lib/surah-copy.ts), then links to its topics. Arabic and English also link to its juz,
- * hizb and pages and to its reciters: those pages exist in these two languages only.
+ * hizb and pages and to its reciters: those pages exist in these two languages only. Arabic pages
+ * also quote what Sahih al-Bukhari and Sahih Muslim have about the surah (lib/surah-hadith.ts).
  */
 import { formatNumber, t, type Locale } from "@mihrab/i18n";
+import QuotedHadith from "./QuotedHadith.astro";
 import { surah as surahOf } from "../lib/data";
 import { knownReciters } from "../lib/known-reciters";
 import { surahName } from "../lib/names";
 import { policy } from "../lib/site";
 import type { SurahCopy } from "../lib/surah-copy";
+import { hadithOfSurah } from "../lib/surah-hadith";
 import { topicsOfSurah } from "../lib/surah-topics";
 import { topicWords } from "../lib/topic-copy";
 
@@ -25,6 +28,7 @@ const num = (v: number) => formatNumber(locale, v);
 const pages = [...new Set(surahOf(n).pages)];
 const topics = topicsOfSurah(n, locale);
 const topicsTitle = topicWords(locale).ofSurah(copy.full, surahName(surahOf(n), locale));
+const hadith = ar ? hadithOfSurah(n, copy.full) : undefined;
 const voices =
   full && policy.reciters
     ? knownReciters.filter((r) => r.recitations.some((m) => m.surahs.includes(n))).slice(0, 10)
@@ -50,6 +54,7 @@ const places = full
       ))
     }
   </div>
+  {hadith && <QuotedHadith title={hadith.title} list={hadith.list} />}
   {
     places.length > 0 && (
       <nav aria-labelledby="surah-places">

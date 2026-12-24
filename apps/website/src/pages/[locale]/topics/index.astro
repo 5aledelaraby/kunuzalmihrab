@@ -139,7 +139,7 @@ const COLORS: Record<string, string> = {
     font-size: var(--text-sm);
   }
   .t-jump a span {
-    color: var(--c);
+    color: color-mix(in srgb, var(--c) 78%, var(--color-text));
   }
   .t-group {
     scroll-margin-block-start: 6rem;
@@ -179,7 +179,7 @@ const COLORS: Record<string, string> = {
   }
   .t-card strong {
     font-size: var(--text-md);
-    color: color-mix(in srgb, var(--c) 80%, var(--color-text));
+    color: color-mix(in srgb, var(--c) 78%, var(--color-text));
   }
   .t-card:hover {
     border-color: var(--c);

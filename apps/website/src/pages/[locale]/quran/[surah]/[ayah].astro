@@ -4,16 +4,39 @@
  * explanation from al-Muyassar (other tafsirs can be picked), listening, and the ayahs around it.
  * Other languages reach the ayah inside its surah page (pages/404.astro sends them there).
  */
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { formatNumber, t } from "@mihrab/i18n";
 import AyahList from "../../../../components/AyahList.astro";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import QuotedHadith from "../../../../components/QuotedHadith.astro";
 import ReaderToolbar from "../../../../components/ReaderToolbar.astro";
 import Base from "../../../../layouts/Base.astro";
 import { ayahs, muyassar, surah as surahOf } from "../../../../lib/data";
 import { SITE_URL, assertLocale, policy } from "../../../../lib/site";
+import { hadithOfAyah } from "../../../../lib/surah-hadith";
 import { stripTashkeel } from "../../../../lib/text";
 import { TOPICS } from "../../../../lib/topics";
 import { MORE_TOPICS } from "../../../../lib/topics-more";
+
+/** Ayahs that people know and search by a name of their own («آية الكرسي مكتوبة»). */
+const KNOWN_AS: Record<string, string> = {
+  "2:144": "آية تحويل القبلة",
+  "2:177": "آية البر",
+  "2:183": "آية الصيام",
+  "2:255": "آية الكرسي",
+  "2:282": "آية الدَّين",
+  "3:61": "آية المباهلة",
+  "4:11": "آية المواريث",
+  "4:176": "آية الكلالة",
+  "5:6": "آية الوضوء",
+  "9:60": "آية مصارف الزكاة",
+  "17:1": "آية الإسراء",
+  "21:87": "دعاء يونس عليه السلام",
+  "24:35": "آية النور",
+  "33:53": "آية الحجاب",
+  "33:56": "آية الصلاة على النبي ﷺ",
+};
 
 /** The topics each ayah appears in (links from every ayah page to its topics). */
 const topicsOf = new Map<string, { slug: string; name: string }[]>();
@@ -51,15 +74,31 @@ const where = `تفسير الآية ${num(a.ayah)} من سورة ${s.nameArabic
  * never cut to fit: an ayah stopped halfway can say something else. Its page is named by its number.
  * The text is the Mushaf's, untouched (the plain spelling only measures its width).
  */
-const title = a.textSimple.length <= 45 ? `﴿${a.textUthmani}﴾ ${where}` : `${where} مع الاستماع`;
+const known = KNOWN_AS[a.key];
+const title = known
+  ? `${known} ${known.startsWith("دعاء") ? "مكتوبًا كاملًا" : "مكتوبة كاملة"} مع التفسير والاستماع (سورة ${s.nameArabic} ${num(a.ayah)})`
+  : a.textSimple.length <= 45
+    ? `﴿${a.textUthmani}﴾ ${where}`
+    : `${where} مع الاستماع`;
 // The description is the ayah itself, as the owner asked: the first words of the verse, whole and
-// never cut mid-word. The explanation only fills what is left of the snippet.
+// never cut mid-word. The explanation only fills what is left of the snippet. A short ayah ends with
+// its place, since some come word for word in many places (31 times in ar-Rahman).
+const place = `سورة ${s.nameArabic}، الآية ${num(a.ayah)}، الصفحة ${num(a.page)}`;
 const description =
-  a.textUthmani.length <= 160
+  a.textUthmani.length <= 80
+    ? `﴿${a.textUthmani}﴾ (${place})${tafsir ? ` — التفسير الميسر: ${cut(tafsir, 200 - a.textUthmani.length)}` : ""}`
+    : a.textUthmani.length <= 160
     ? `﴿${a.textUthmani}﴾${tafsir ? ` — التفسير الميسر: ${cut(tafsir, 250 - a.textUthmani.length)}` : ""}`
     : `﴿${cut(a.textUthmani, 155)}﴾`;
 const label = (x: (typeof ayahs)[number]) => `${surahOf(x.surah).nameArabic} ${num(x.ayah)}`;
+// An ayah page is the most shared kind of page, so it carries the surah's own card rather than the
+// brand one (owner request, 2026-12-23). The image is generated before the build; if it is missing
+// the page falls back to the brand card instead of pointing at a 404.
+const ogImagePath = existsSync(join(process.cwd(), "public", "og", `surah-${a.surah}.png`))
+  ? `/og/surah-${a.surah}.png`
+  : undefined;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const hadith = hadithOfAyah(a.key);
 const jsonLd = [{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -67,12 +106,12 @@ const jsonLd = [{
     { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${siteRoot}/ar` },
     { "@type": "ListItem", position: 2, name: "القرآن الكريم", item: `${siteRoot}/ar/quran` },
     { "@type": "ListItem", position: 3, name: `سورة ${s.nameArabic}`, item: `${siteRoot}/ar/quran/${a.surah}` },
-    { "@type": "ListItem", position: 4, name: `الآية ${num(a.ayah)}`, item: `${siteRoot}${path}` },
+    { "@type": "ListItem", position: 4, name: known ?? `الآية ${num(a.ayah)}`, item: `${siteRoot}/ar${path}` },
   ],
 }];
 ---
 
-<Base locale={locale} quranText title={title} description={description} path={path} jsonLd={jsonLd}>
+<Base locale={locale} quranText title={title} description={description} path={path} ogImage={ogImagePath} jsonLd={jsonLd}>
   <div class="reading">
     <Breadcrumbs
       locale={locale}
@@ -83,7 +122,7 @@ const jsonLd = [{
       ]}
     />
     <section class="surah-intro ayah-intro">
-      <h1>سورة {s.nameArabic} — الآية {num(a.ayah)}</h1>
+      <h1>{known ? `${known} — ` : ""}سورة {s.nameArabic}{known ? "، " : " — "}الآية {num(a.ayah)}</h1>
       <p class="intro-sub">
         {s.revelationPlace === "makkah" ? t(locale, "quran.makkah") : t(locale, "quran.madinah")} · {t(locale, "quran.juz")}
         {num(a.juz)} · {t(locale, "quran.hizb")}
@@ -92,6 +131,7 @@ const jsonLd = [{
       <ReaderToolbar locale={locale} playSurah={a.surah} ayahCount={s.versesCount} />
     </section>
     <AyahList locale={locale} ayahs={[a]} />
+    {hadith && <QuotedHadith title={hadith.title} list={hadith.list} />}
     <p class="ayah-context">
       <a class="btn btn-primary" href={`/${locale}/quran/${a.surah}#v${a.surah}-${a.ayah}`}>اقرأ الآية في سورة {s.nameArabic}</a>
       <a class="btn" href={`/${locale}/quran/page/${a.page}`}>الصفحة {num(a.page)} في المصحف</a>

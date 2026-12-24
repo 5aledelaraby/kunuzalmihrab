@@ -1,0 +1,88 @@
+---
+/**
+ * Under the compass: how to use it, why it may point wrong, and the qibla angle of the cities this
+ * language's readers live in (worked out here from each city's place, see lib/place-text.ts).
+ */
+import { formatNumber, type Locale } from "@mihrab/i18n";
+import { placeText } from "../lib/place-text";
+import { distanceToMakkah, qiblaAngle } from "../lib/qibla";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const T = placeText(locale);
+const num = (v: number) => formatNumber(locale, Math.round(v));
+---
+
+<div class="container narrow qibla-guide">
+  <section>
+    <h2>{T.howTitle}</h2>
+    <ol>
+      <li>{T.how1}</li>
+      <li>{T.how2}</li>
+      <li>{T.how3}</li>
+    </ol>
+  </section>
+  <section>
+    <h2>{T.wrongTitle}</h2>
+    <p>{T.wrong}</p>
+  </section>
+  <section>
+    <h2 id="qibla-cities">{T.citiesTitle}</h2>
+    <p>{T.citiesIntro}</p>
+    <table aria-labelledby="qibla-cities">
+      <thead>
+        <tr>
+          <th scope="col">{T.city}</th>
+          <th scope="col">{T.angle}</th>
+          <th scope="col">{T.distance}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          T.cities.map((c) => (
+            <tr>
+              <th scope="row">{c.name}</th>
+              <td><bdi dir="ltr">{num(qiblaAngle(c.lat, c.lon))}°</bdi></td>
+              <td>{num(distanceToMakkah(c.lat, c.lon))} {T.km}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<style>
+  .qibla-guide {
+    display: grid;
+    gap: var(--space-5);
+    margin-block: var(--space-6);
+  }
+  h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-lg);
+  }
+  p,
+  ol {
+    margin: 0;
+  }
+  li + li {
+    margin-block-start: var(--space-1);
+  }
+  table {
+    inline-size: 100%;
+    margin-block-start: var(--space-3);
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    padding: var(--space-2) var(--space-3);
+    border-block-end: 1px solid var(--color-border);
+    text-align: start;
+  }
+  tbody th {
+    font-weight: 600;
+  }
+</style>

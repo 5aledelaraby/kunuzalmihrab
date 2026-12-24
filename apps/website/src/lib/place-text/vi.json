@@ -1,0 +1,151 @@
+{
+  "title": "Hướng Qibla",
+  "intro": "Xoay người cho đến khi Kaaba nằm dưới mũi tên: đó là hướng Qibla.",
+  "start": "Bật la bàn",
+  "needTap": "Trình duyệt của bạn (Safari trên iPhone) không bật la bàn nếu bạn chưa chạm. Đó là quy định của trình duyệt, không phải của trang này.",
+  "restart": "Thử lại",
+  "turn": "Xoay",
+  "right": "sang phải",
+  "left": "sang trái",
+  "aligned": "Bạn đang hướng về Qibla",
+  "distance": "Khoảng cách đến Makkah",
+  "km": "km",
+  "fromNorth": "độ tính từ hướng bắc",
+  "locating": "Đang tìm vị trí của bạn…",
+  "locate": "Dùng vị trí chính xác của tôi",
+  "precise": "Vị trí hiện tại của bạn",
+  "denied": "Chưa được phép dùng vị trí.",
+  "approx": "Vị trí gần đúng",
+  "noPlace": "Chia sẻ vị trí của bạn để xem hướng Qibla.",
+  "noAbsolute": "Thiết bị này không cho biết hướng tuyệt đối. Hãy dùng góc tính từ hướng bắc với la bàn thường.",
+  "deniedCompass": "Chưa được phép dùng la bàn. Hãy dùng góc tính từ hướng bắc, hoặc cho phép truy cập chuyển động trong cài đặt trình duyệt.",
+  "noCompass": "Thiết bị này không có la bàn.",
+  "hold": "Giữ điện thoại nằm ngang.",
+  "prayersLink": "Giờ lễ nguyện",
+  "howTitle": "Cách tìm hướng Qibla bằng điện thoại",
+  "how1": "Cho phép trang dùng vị trí của bạn để tính góc đến Kaaba từ nơi bạn đang đứng.",
+  "how2": "Bật la bàn và giữ điện thoại nằm ngang, tránh xa kim loại và nam châm.",
+  "how3": "Xoay người cho đến khi Kaaba nằm dưới mũi tên. Con số là góc tính từ hướng bắc.",
+  "wrongTitle": "Vì sao la bàn chỉ sai hướng?",
+  "wrong": "Kim loại, nam châm trong ốp lưng hoặc thiết bị ở gần có thể làm lệch la bàn. Hãy tránh xa chúng, đưa điện thoại theo hình số tám rồi xem lại.",
+  "citiesTitle": "Hướng Qibla theo thành phố",
+  "citiesIntro": "Góc được tính theo chiều kim đồng hồ từ hướng bắc thật, nên dùng được với mọi la bàn hoặc trên bản đồ.",
+  "city": "Thành phố",
+  "angle": "Góc từ hướng bắc",
+  "prayerTitle": "Giờ lễ nguyện và hướng Qibla theo vị trí của bạn",
+  "prayerIntro": "Giờ lễ nguyện hôm nay theo vị trí của bạn, thời gian còn lại đến lễ nguyện kế tiếp, và hướng Qibla tính bằng độ cùng la bàn chạy trên điện thoại.",
+  "prayerDenied": "Chưa được phép dùng vị trí. Giờ hiển thị theo vị trí gần đúng.",
+  "prayerNoPlace": "Chia sẻ vị trí của bạn để xem giờ.",
+  "approxAsk": "Vị trí gần đúng của bạn theo mạng:",
+  "useApprox": "Dùng vị trí này",
+  "next": "Lễ nguyện kế tiếp",
+  "in": "còn",
+  "method": "Cách tính",
+  "asr": "Giờ Asr",
+  "asrShafi": "Đa số (Shafi'i, Maliki, Hanbali)",
+  "asrHanafi": "Hanafi",
+  "qiblaPage": "Trang Qibla",
+  "compassHelp": "Giữ điện thoại nằm ngang rồi xoay cho đến khi mũi tên chỉ lên.",
+  "fullscreen": "Toàn màn hình",
+  "close": "Đóng",
+  "calcTitle": "Giờ lễ nguyện được tính như thế nào?",
+  "calc": "Trang tính giờ ngay trên thiết bị của bạn từ vị trí và ngày tháng, theo cách tính thông dụng ở nước bạn. Bạn có thể chọn cách tính khác, và giờ Asr theo Hanafi, trong phần cài đặt ở trên.",
+  "n": "B",
+  "e": "Đ",
+  "s": "N",
+  "w": "T",
+  "prayers": {
+    "fajr": "Fajr",
+    "sunrise": "Mặt trời mọc",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Maghrib",
+    "isha": "Isha"
+  },
+  "methods": {
+    "Egyptian": "Tổng cục Khảo sát Ai Cập",
+    "UmmAlQura": "Umm al-Qura (Makkah)",
+    "MuslimWorldLeague": "Liên đoàn Hồi giáo Thế giới",
+    "Dubai": "Dubai",
+    "Kuwait": "Kuwait",
+    "Qatar": "Qatar",
+    "Karachi": "Đại học Khoa học Hồi giáo Karachi",
+    "Turkey": "Diyanet (Thổ Nhĩ Kỳ)",
+    "Singapore": "Singapore, Malaysia, Indonesia",
+    "NorthAmerica": "Bắc Mỹ (ISNA)",
+    "MoonsightingCommittee": "Moonsighting Committee",
+    "Tehran": "Tehran"
+  },
+  "cities": [
+    {
+      "name": "Hà Nội",
+      "lat": 21.028,
+      "lon": 105.854
+    },
+    {
+      "name": "TP. Hồ Chí Minh",
+      "lat": 10.823,
+      "lon": 106.63
+    },
+    {
+      "name": "Châu Đốc",
+      "lat": 10.701,
+      "lon": 105.118
+    },
+    {
+      "name": "Long Xuyên",
+      "lat": 10.386,
+      "lon": 105.435
+    },
+    {
+      "name": "Tây Ninh",
+      "lat": 11.31,
+      "lon": 106.098
+    },
+    {
+      "name": "Biên Hòa",
+      "lat": 10.957,
+      "lon": 106.843
+    },
+    {
+      "name": "Cần Thơ",
+      "lat": 10.045,
+      "lon": 105.747
+    },
+    {
+      "name": "Vũng Tàu",
+      "lat": 10.346,
+      "lon": 107.084
+    },
+    {
+      "name": "Phan Rang",
+      "lat": 11.565,
+      "lon": 108.989
+    },
+    {
+      "name": "Nha Trang",
+      "lat": 12.238,
+      "lon": 109.197
+    },
+    {
+      "name": "Đà Lạt",
+      "lat": 11.94,
+      "lon": 108.458
+    },
+    {
+      "name": "Đà Nẵng",
+      "lat": 16.054,
+      "lon": 108.202
+    },
+    {
+      "name": "Huế",
+      "lat": 16.464,
+      "lon": 107.591
+    },
+    {
+      "name": "Hải Phòng",
+      "lat": 20.845,
+      "lon": 106.688
+    }
+  ]
+}

@@ -42,4 +42,19 @@ test.describe("prayer times", () => {
     await expect(page.locator('[data-time="fajr"]')).toHaveText(/[٠-٩]/);
     await expect(page.locator("[data-method]")).toHaveValue("MuslimWorldLeague");
   });
+
+  test("a city's page shows today's times there, its year and its Ramadan", async ({ page }) => {
+    await page.goto("/ar/prayer/dabaa");
+    await expect(page.locator('[data-time="fajr"]')).toHaveText(/[٠-٩]+:[٠-٩]+/);
+    await expect(page.locator("[data-next]")).toBeVisible();
+    await expect(page.locator("#ramadan ~ .rt-scroll tbody tr")).toHaveCount(30);
+    await page.goto("/ar/prayer/ramadan");
+    await expect(page.locator('a[href="/ar/prayer/dabaa#ramadan"]')).toBeVisible();
+  });
+
+  test("the qibla page lists the angle of the language's own cities", async ({ page }) => {
+    await page.goto("/id/qibla");
+    // Jakarta's qibla is about 295° from north.
+    await expect(page.locator(".qibla-guide tbody tr").first()).toContainText("295°");
+  });
 });

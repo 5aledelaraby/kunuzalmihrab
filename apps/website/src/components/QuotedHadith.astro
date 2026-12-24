@@ -1,0 +1,53 @@
+---
+/** Hadith quoted on another page: the whole text as the collection has it, and a link to its place. */
+import type { QuotedHadith } from "../lib/surah-hadith";
+
+interface Props {
+  title: string;
+  list: QuotedHadith[];
+}
+const { title, list } = Astro.props;
+---
+
+<section class="quoted-hadith" lang="ar" dir="rtl">
+  <h2>{title}</h2>
+  {
+    list.map((h) => (
+      <figure>
+        <blockquote cite={h.href}>
+          {h.text.split("\n").map((p) => (
+            <p>{p}</p>
+          ))}
+        </blockquote>
+        <figcaption>
+          <a href={h.href}>{h.source}</a>
+        </figcaption>
+      </figure>
+    ))
+  }
+</section>
+
+<style>
+  h2 {
+    margin: var(--space-5) 0 var(--space-3);
+    font-size: var(--text-lg);
+    color: var(--color-primary);
+  }
+  figure {
+    margin: 0 0 var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+  blockquote {
+    margin: 0;
+    line-height: 2;
+  }
+  blockquote p {
+    margin: 0 0 var(--space-2);
+  }
+  figcaption {
+    font-size: var(--text-sm);
+  }
+</style>

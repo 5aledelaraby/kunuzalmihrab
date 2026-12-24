@@ -276,6 +276,17 @@
   gap: var(--space-2);
   margin-block: var(--space-4);
 }
+/* The books a search found: one row to swipe, so the results stay in view. */
+.bk-chips[data-books] {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  margin-inline: calc(var(--space-4) * -1);
+  padding: 0 var(--space-4) var(--space-2);
+}
+.bk-chips[data-books] button {
+  flex: none;
+  max-inline-size: 16rem;
+}
 .bk-chips:empty {
   display: none;
 }
@@ -346,6 +357,9 @@
 .bk-hero p {
   margin-block-end: var(--space-1);
 }
+.bk-hero-by .muted {
+  margin-inline-start: 0.35em;
+}
 .bk-hero-ar {
   font-weight: 600;
   text-align: start;
@@ -375,6 +389,10 @@
 }
 .bk-do .btn-primary,
 .bk-do [data-keep] {
+  grid-column: 1 / -1;
+}
+/* With «continue» shown there are three buttons after it: the first takes a row, so no gap is left. */
+.bk-do:has([data-resume]:not([hidden])) [data-start] {
   grid-column: 1 / -1;
 }
 .bk-resume span {
@@ -550,7 +568,7 @@ html[data-bk="read"] {
   scroll-padding-top: 4.5rem;
 }
 html[data-bk="read"] :is(.site-header, .site-footer, .tabbar, .ib, .ig, .bk-about) {
-  display: none;
+  display: none !important;
 }
 html[data-bk="read"] main {
   padding-block: 0;
@@ -675,12 +693,13 @@ html[data-bk-bars="off"] .bk-bottom {
     background: color-mix(in srgb, #f3c64b 38%, transparent);
   }
 }
-.bk-earlier,
-.bk-more {
+.bk-page .bk-earlier,
+.bk-results .bk-more {
   display: flex;
+  inline-size: fit-content;
   margin: 0 auto var(--space-4);
 }
-.bk-earlier[hidden] {
+.bk-page .bk-earlier[hidden] {
   display: none;
 }
 .bk-status:empty {

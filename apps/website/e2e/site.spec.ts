@@ -85,6 +85,15 @@ test.describe("Quran reading", () => {
     await expect(page).toHaveURL(/\/juz\/29$/);
   });
 
+  test("the juz pages are in the reader's language", async ({ page }) => {
+    await page.goto("/id/quran/juz");
+    await expect(page.locator(".juz-list a")).toHaveCount(30);
+    await page.locator(".juz-list a").last().click();
+    await expect(page).toHaveURL(/\/id\/quran\/juz\/30$/);
+    await expect(page.locator("h1")).toHaveText("Juz 30 (Juz Amma)");
+    await expect(page.locator("[data-verse]").last()).toHaveAttribute("data-verse", "114:6");
+  });
+
   test("bookmarks persist and appear in the library", async ({ page }) => {
     await page.goto("/ar/quran/2");
     const btn = page.locator('[data-bookmark="2:255"]');
@@ -167,6 +176,13 @@ test.describe("accessibility and mobile", () => {
     "/en/encyclopedia",
     "/ar/sources",
     "/ar/hifz",
+    "/en/reciters",
+    "/en/search",
+    "/ar/qibla",
+    "/ar/prayer",
+    "/ar/media",
+    "/ur/adhkar",
+    "/ar/topics",
   ]) {
     test(`no serious axe violations on ${path}`, async ({ page }) => {
       await page.goto(path);
@@ -307,11 +323,11 @@ test.describe("daily tools", () => {
     await first.click();
     await expect(first).toHaveAttribute("data-done", "");
     for (let i = 0; i < 3; i++) await page.locator("[data-tap]").click();
-    await expect(page.locator("[data-count]")).toHaveText("3");
+    await expect(page.locator("[data-count]")).toHaveText("٣");
     await page.reload();
-    await expect(page.locator("[data-count]")).toHaveText("3");
+    await expect(page.locator("[data-count]")).toHaveText("٣");
     await page.locator("[data-reset]").click();
-    await expect(page.locator("[data-count]")).toHaveText("0");
+    await expect(page.locator("[data-count]")).toHaveText("٠");
   });
 });
 

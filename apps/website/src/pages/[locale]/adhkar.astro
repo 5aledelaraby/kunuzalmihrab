@@ -1,4 +1,5 @@
 ---
+import { formatNumber, t, type MessageKey } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { assertLocale, localePaths } from "../../lib/site";
@@ -6,34 +7,19 @@ import { pageSeo } from "../../lib/page-seo";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
-const ar = locale === "ar";
-const L = ar
-  ? {
-      title: "الأذكار والسبحة",
-      intro: "عدّاد للأذكار اليومية وسبحة إلكترونية.",
-      adhkar: "أذكار اليوم",
-      ref: "المصدر",
-      times: "العدد",
-      tasbih: "السبحة الإلكترونية",
-      tap: "اضغط للتسبيح",
-      target: "الهدف",
-      open: "مفتوح",
-      today: "اليوم",
-      reset: "تصفير",
-    }
-  : {
-      title: "Adhkar & tasbih",
-      intro: "A counter for daily adhkar and a digital tasbih.",
-      adhkar: "Today's adhkar",
-      ref: "Source",
-      times: "Times",
-      tasbih: "Digital tasbih",
-      tap: "Tap to count",
-      target: "Target",
-      open: "Open",
-      today: "Today",
-      reset: "Reset",
-    };
+const w = (key: MessageKey) => t(locale, key);
+const L = {
+  title: w("adhkar.title"),
+  intro: w("adhkar.intro"),
+  adhkar: w("adhkar.today"),
+  ref: w("adhkar.source"),
+  tasbih: w("adhkar.tasbih"),
+  tap: w("adhkar.tap"),
+  target: w("adhkar.target"),
+  open: w("adhkar.open"),
+  today: w("adhkar.day"),
+  reset: w("adhkar.reset"),
+};
 // From the owner's list (2026-12-10). The third reference states both narrations' counts.
 const adhkar = [
   {
@@ -102,7 +88,7 @@ const jsonLd = [
                     </>
                   ) : (
                     <>
-                      <span data-n>0</span> / {d.count}
+                      <span data-n>{formatNumber(locale, 0)}</span> / {formatNumber(locale, d.count)}
                     </>
                   )
                 }
@@ -120,14 +106,14 @@ const jsonLd = [
           {phrases.map((p) => <option value={p}>{p}</option>)}
         </select>
         <select class="input" data-target aria-label={L.target}>
-          <option value="33">{L.target}: 33</option>
-          <option value="100">{L.target}: 100</option>
+          <option value="33">{L.target}: {formatNumber(locale, 33)}</option>
+          <option value="100">{L.target}: {formatNumber(locale, 100)}</option>
           <option value="0">{L.open}</option>
         </select>
       </div>
       <p class="phrase" lang="ar" data-current></p>
       <button type="button" class="bead" data-tap>
-        <span class="n" data-count>0</span>
+        <span class="n" data-count>{formatNumber(locale, 0)}</span>
         <span class="small">{L.tap}</span>
       </button>
       <p class="muted small" data-stats data-today={L.today}></p>

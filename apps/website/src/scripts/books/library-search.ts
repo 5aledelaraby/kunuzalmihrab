@@ -83,7 +83,9 @@ function start() {
           ? L.none
           : found.some
             ? L.foundSome.replace("{n}", digits(found.hits.length))
-            : L.inBooks.replace("{n}", digits(found.hits.length)).replace("{b}", digits(by.size));
+            : phrase.checked
+              ? ""
+              : L.inBooks.replace("{n}", digits(found.hits.length)).replace("{b}", digits(by.size));
       const show = (hits: Hit[]) =>
         showHits(out, hits, {
           query: q,
@@ -120,7 +122,11 @@ function start() {
         chips.append(
           chip(L.allBooks, found.hits, true),
           ...top.map(({ book, hits }) =>
-            chip(`${locale === "ar" ? book.ar : book.en} (${digits(hits.length)})`, hits, false),
+            chip(
+              `${locale === "ar" ? book.ar : book.en}${phrase.checked ? "" : ` (${digits(hits.length)})`}`,
+              hits,
+              false,
+            ),
           ),
         );
       }

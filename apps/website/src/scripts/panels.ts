@@ -1,16 +1,44 @@
 /**
  * Easy closing for every panel that opens (the reading settings, memorization, translations…):
  *  - the phone's or browser's Back button closes the open panel instead of leaving the page;
- *  - each panel gets a ✕ button; tapping outside or pressing Escape closes it too.
+ *  - each panel gets a ✕ button; tapping outside or pressing Escape closes it too;
+ *  - a panel that is a dialog takes the keyboard focus while it is open (Tab stays inside it) and gives it
+ *    back to the button that opened it.
  * Panels are <details class="qc-panel"> elements with a .qc-pop child.
  */
-export {};
+import { ui } from "../lib/ui-text";
 
 const PANEL = "details.qc-panel";
 let closingByCode = false;
 
 const openPanels = () => [...document.querySelectorAll<HTMLDetailsElement>(`${PANEL}[open]`)];
-const label = () => (document.documentElement.lang === "ar" ? "إغلاق" : "Close");
+const label = () => ui("common.close");
+const FOCUSABLE =
+  "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex='0']";
+const dialogOf = (d: Element) => d.querySelector<HTMLElement>(":scope > .qc-pop[role=dialog]");
+/** What had the focus when a dialog panel opened, to give it back when the panel closes. */
+const openers = new WeakMap<Element, Element | null>();
+let lastFocus: Element | null = null;
+document.addEventListener("focusin", (e) => {
+  if (!(e.target as Element).closest(`${PANEL}[open]`)) lastFocus = e.target as Element;
+});
+
+function moveFocus(d: HTMLDetailsElement) {
+  const box = dialogOf(d);
+  if (!box) return;
+  if (d.open) {
+    openers.set(d, d.contains(document.activeElement) ? document.activeElement : lastFocus);
+    box.tabIndex = -1;
+    box.focus({ preventScroll: true });
+    return;
+  }
+  const back = openers.get(d);
+  openers.delete(d);
+  // Only when the focus was in the panel: a tap elsewhere has already moved it where it belongs.
+  const now = document.activeElement;
+  if (back instanceof HTMLElement && back.isConnected && (!now || now === document.body || d.contains(now)))
+    back.focus({ preventScroll: true });
+}
 
 function closeAll(except?: Element | null) {
   for (const d of openPanels())
@@ -50,6 +78,7 @@ document.addEventListener(
       openPanels().length > 0 && matchMedia("(max-width: 48rem)").matches,
     );
     const open = (d as HTMLDetailsElement).open;
+    moveFocus(d as HTMLDetailsElement);
     if (open && !(history.state as { kunuzPanel?: boolean } | null)?.kunuzPanel) {
       history.pushState({ ...(history.state as object | null), kunuzPanel: true }, "");
     } else if (
@@ -87,6 +116,19 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeAll();
+  if (e.key !== "Tab") return;
+  const box = openPanels().map(dialogOf).find(Boolean);
+  if (!box) return;
+  const items = [...box.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((x) => x.getClientRects().length);
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (!first || !last) return;
+  const at = document.activeElement;
+  const outside = !box.contains(at);
+  if (e.shiftKey ? at === first || at === box || outside : at === last || outside) {
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  }
 });
 document.addEventListener("astro:page-load", () => {
   document.documentElement.classList.remove("sheet-open");

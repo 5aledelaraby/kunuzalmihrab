@@ -1,0 +1,151 @@
+{
+  "title": "Richting van de qibla",
+  "intro": "Draai tot de Kaäba onder de pijl staat: dat is de qibla.",
+  "start": "Kompas aanzetten",
+  "needTap": "Je browser (Safari op de iPhone) start het kompas niet zonder een tik van jou. Dat is een regel van de browser, niet van de site.",
+  "restart": "Opnieuw proberen",
+  "turn": "Draai",
+  "right": "naar rechts",
+  "left": "naar links",
+  "aligned": "Je staat met je gezicht naar de qibla",
+  "distance": "Afstand tot Mekka",
+  "km": "km",
+  "fromNorth": "graden vanaf het noorden",
+  "locating": "Je locatie wordt gezocht…",
+  "locate": "Mijn precieze locatie gebruiken",
+  "precise": "Je huidige locatie",
+  "denied": "Locatie is niet toegestaan.",
+  "approx": "Locatie bij benadering",
+  "noPlace": "Deel je locatie om de qibla te zien.",
+  "noAbsolute": "Dit toestel geeft geen absolute richting. Gebruik de hoek vanaf het noorden met een gewoon kompas.",
+  "deniedCompass": "Het kompas is niet toegestaan. Gebruik de hoek vanaf het noorden, of sta toegang tot beweging toe in de instellingen van je browser.",
+  "noCompass": "Geen kompas op dit toestel.",
+  "hold": "Houd de telefoon plat.",
+  "prayersLink": "Gebedstijden",
+  "howTitle": "Zo vind je de qibla met je telefoon",
+  "how1": "Sta toe dat de pagina je locatie gebruikt, dan berekent ze de hoek naar de Kaäba vanaf jouw plek.",
+  "how2": "Zet het kompas aan en houd de telefoon plat, uit de buurt van metaal en magneten.",
+  "how3": "Draai tot de Kaäba onder de pijl staat. Het getal is de hoek vanaf het noorden.",
+  "wrongTitle": "Waarom wijst het kompas verkeerd?",
+  "wrong": "Metaal, een magneet in het hoesje of een apparaat in de buurt kan het kompas laten afwijken. Ga er verder vandaan staan, beweeg de telefoon in een acht en kijk opnieuw.",
+  "citiesTitle": "Richting van de qibla per stad",
+  "citiesIntro": "De hoek wordt met de klok mee geteld vanaf het ware noorden: je kunt hem met elk kompas of op een kaart gebruiken.",
+  "city": "Stad",
+  "angle": "Hoek vanaf het noorden",
+  "prayerTitle": "Gebedstijden en richting van de qibla op jouw locatie",
+  "prayerIntro": "De gebedstijden van vandaag voor jouw locatie, de tijd tot het volgende gebed, en de richting van de qibla in graden met een kompas dat op je telefoon werkt.",
+  "prayerDenied": "Locatie is niet toegestaan. Je ziet de tijden voor je locatie bij benadering.",
+  "prayerNoPlace": "Deel je locatie om de tijden te zien.",
+  "approxAsk": "Je locatie bij benadering volgens het netwerk:",
+  "useApprox": "Deze locatie gebruiken",
+  "next": "Volgend gebed",
+  "in": "over",
+  "method": "Rekenmethode",
+  "asr": "Tijd van Asr",
+  "asrShafi": "Meerderheid (shafi'i, maliki, hanbali)",
+  "asrHanafi": "Hanafi",
+  "qiblaPage": "Pagina van de qibla",
+  "compassHelp": "Houd de telefoon plat en draai tot de pijl naar boven wijst.",
+  "fullscreen": "Volledig scherm",
+  "close": "Sluiten",
+  "calcTitle": "Hoe worden de gebedstijden berekend?",
+  "calc": "De pagina berekent de tijden op je eigen toestel, uit je locatie en de datum, met de methode die in jouw land gebruikelijk is. Hierboven kun je een andere methode kiezen, en ook de hanafitische tijd voor Asr.",
+  "n": "N",
+  "e": "O",
+  "s": "Z",
+  "w": "W",
+  "prayers": {
+    "fajr": "Fajr",
+    "sunrise": "Zonsopkomst",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Maghrib",
+    "isha": "Isha"
+  },
+  "methods": {
+    "Egyptian": "Egyptische Algemene Dienst voor Landmeetkunde",
+    "UmmAlQura": "Umm al-Qura (Mekka)",
+    "MuslimWorldLeague": "Moslim Wereldliga",
+    "Dubai": "Dubai",
+    "Kuwait": "Koeweit",
+    "Qatar": "Qatar",
+    "Karachi": "Universiteit voor Islamitische Wetenschappen, Karachi",
+    "Turkey": "Diyanet (Turkije)",
+    "Singapore": "Singapore, Maleisië, Indonesië",
+    "NorthAmerica": "Noord-Amerika (ISNA)",
+    "MoonsightingCommittee": "Moonsighting Committee",
+    "Tehran": "Teheran"
+  },
+  "cities": [
+    {
+      "name": "Amsterdam",
+      "lat": 52.368,
+      "lon": 4.904
+    },
+    {
+      "name": "Rotterdam",
+      "lat": 51.924,
+      "lon": 4.478
+    },
+    {
+      "name": "Den Haag",
+      "lat": 52.071,
+      "lon": 4.301
+    },
+    {
+      "name": "Utrecht",
+      "lat": 52.091,
+      "lon": 5.122
+    },
+    {
+      "name": "Eindhoven",
+      "lat": 51.442,
+      "lon": 5.47
+    },
+    {
+      "name": "Tilburg",
+      "lat": 51.556,
+      "lon": 5.092
+    },
+    {
+      "name": "Almere",
+      "lat": 52.351,
+      "lon": 5.265
+    },
+    {
+      "name": "Groningen",
+      "lat": 53.219,
+      "lon": 6.567
+    },
+    {
+      "name": "Arnhem",
+      "lat": 51.985,
+      "lon": 5.899
+    },
+    {
+      "name": "Den Bosch",
+      "lat": 51.698,
+      "lon": 5.304
+    },
+    {
+      "name": "Antwerpen",
+      "lat": 51.22,
+      "lon": 4.402
+    },
+    {
+      "name": "Gent",
+      "lat": 51.054,
+      "lon": 3.717
+    },
+    {
+      "name": "Brussel",
+      "lat": 50.85,
+      "lon": 4.352
+    },
+    {
+      "name": "Paramaribo",
+      "lat": 5.852,
+      "lon": -55.204
+    }
+  ]
+}

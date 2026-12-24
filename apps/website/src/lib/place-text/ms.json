@@ -1,0 +1,151 @@
+{
+  "title": "Arah kiblat",
+  "intro": "Pusing badan sehingga Kaabah berada di bawah anak panah: itulah arah kiblat.",
+  "start": "Hidupkan kompas",
+  "needTap": "Pelayar anda (Safari di iPhone) tidak akan menghidupkan kompas tanpa ketikan anda. Itu peraturan pelayar, bukan peraturan laman ini.",
+  "restart": "Cuba lagi",
+  "turn": "Pusing",
+  "right": "ke kanan",
+  "left": "ke kiri",
+  "aligned": "Anda sedang menghadap kiblat",
+  "distance": "Jarak ke Makkah",
+  "km": "km",
+  "fromNorth": "darjah dari utara",
+  "locating": "Mencari lokasi anda…",
+  "locate": "Guna lokasi tepat saya",
+  "precise": "Lokasi anda sekarang",
+  "denied": "Lokasi tidak dibenarkan.",
+  "approx": "Lokasi anggaran",
+  "noPlace": "Kongsi lokasi anda untuk melihat arah kiblat.",
+  "noAbsolute": "Peranti ini tidak memberi arah mutlak. Guna sudut dari utara dengan kompas biasa.",
+  "deniedCompass": "Kompas tidak dibenarkan. Guna sudut dari utara, atau benarkan akses pergerakan dalam tetapan pelayar.",
+  "noCompass": "Tiada kompas pada peranti ini.",
+  "hold": "Pegang telefon secara mendatar.",
+  "prayersLink": "Waktu solat",
+  "howTitle": "Cara mencari arah kiblat dengan telefon",
+  "how1": "Benarkan halaman ini menggunakan lokasi anda supaya sudut ke Kaabah dikira dari tempat anda berada.",
+  "how2": "Hidupkan kompas dan pegang telefon secara mendatar, jauh dari logam dan magnet.",
+  "how3": "Pusing badan sehingga Kaabah berada di bawah anak panah. Nombornya ialah sudut dari utara.",
+  "wrongTitle": "Mengapa kompas menunjuk arah yang salah?",
+  "wrong": "Logam, magnet pada sarung telefon atau peranti berdekatan boleh memesongkan kompas. Jauhkan diri daripadanya, gerakkan telefon membentuk angka lapan, kemudian lihat semula.",
+  "citiesTitle": "Arah kiblat mengikut bandar",
+  "citiesIntro": "Sudut dikira ikut arah jam dari utara benar, jadi boleh digunakan dengan mana-mana kompas atau pada peta.",
+  "city": "Bandar",
+  "angle": "Sudut dari utara",
+  "prayerTitle": "Waktu solat dan arah kiblat dari lokasi anda",
+  "prayerIntro": "Waktu solat hari ini untuk lokasi anda, baki masa sebelum solat seterusnya, dan arah kiblat dalam darjah dengan kompas yang berfungsi pada telefon.",
+  "prayerDenied": "Lokasi tidak dibenarkan. Waktu yang dipaparkan ialah untuk lokasi anggaran anda.",
+  "prayerNoPlace": "Kongsi lokasi anda untuk melihat waktunya.",
+  "approxAsk": "Lokasi anggaran anda daripada rangkaian:",
+  "useApprox": "Guna lokasi ini",
+  "next": "Solat seterusnya",
+  "in": "dalam",
+  "method": "Kaedah pengiraan",
+  "asr": "Waktu Asar",
+  "asrShafi": "Majoriti (Syafie, Maliki, Hanbali)",
+  "asrHanafi": "Hanafi",
+  "qiblaPage": "Halaman kiblat",
+  "compassHelp": "Pegang telefon secara mendatar, kemudian pusing sehingga anak panah menunjuk ke atas.",
+  "fullscreen": "Skrin penuh",
+  "close": "Tutup",
+  "calcTitle": "Bagaimana waktu solat dikira?",
+  "calc": "Halaman ini mengira waktunya pada peranti anda berdasarkan lokasi dan tarikh, dengan kaedah yang biasa digunakan di negara anda. Kaedah lain, dan waktu Asar mengikut Hanafi, boleh dipilih dalam tetapan di atas.",
+  "n": "U",
+  "e": "T",
+  "s": "S",
+  "w": "B",
+  "prayers": {
+    "fajr": "Subuh",
+    "sunrise": "Syuruk",
+    "dhuhr": "Zohor",
+    "asr": "Asar",
+    "maghrib": "Maghrib",
+    "isha": "Isyak"
+  },
+  "methods": {
+    "Egyptian": "Pihak Berkuasa Ukur Am Mesir",
+    "UmmAlQura": "Umm al-Qura (Makkah)",
+    "MuslimWorldLeague": "Liga Dunia Islam",
+    "Dubai": "Dubai",
+    "Kuwait": "Kuwait",
+    "Qatar": "Qatar",
+    "Karachi": "Universiti Sains Islam, Karachi",
+    "Turkey": "Diyanet (Turki)",
+    "Singapore": "Singapura, Malaysia, Indonesia",
+    "NorthAmerica": "Amerika Utara (ISNA)",
+    "MoonsightingCommittee": "Moonsighting Committee",
+    "Tehran": "Tehran"
+  },
+  "cities": [
+    {
+      "name": "Kuala Lumpur",
+      "lat": 3.139,
+      "lon": 101.687
+    },
+    {
+      "name": "Shah Alam",
+      "lat": 3.073,
+      "lon": 101.518
+    },
+    {
+      "name": "Johor Bahru",
+      "lat": 1.493,
+      "lon": 103.741
+    },
+    {
+      "name": "Melaka",
+      "lat": 2.19,
+      "lon": 102.25
+    },
+    {
+      "name": "Ipoh",
+      "lat": 4.597,
+      "lon": 101.09
+    },
+    {
+      "name": "George Town",
+      "lat": 5.414,
+      "lon": 100.329
+    },
+    {
+      "name": "Alor Setar",
+      "lat": 6.124,
+      "lon": 100.367
+    },
+    {
+      "name": "Kota Bharu",
+      "lat": 6.125,
+      "lon": 102.238
+    },
+    {
+      "name": "Kuala Terengganu",
+      "lat": 5.33,
+      "lon": 103.141
+    },
+    {
+      "name": "Kuantan",
+      "lat": 3.808,
+      "lon": 103.326
+    },
+    {
+      "name": "Kuching",
+      "lat": 1.553,
+      "lon": 110.359
+    },
+    {
+      "name": "Kota Kinabalu",
+      "lat": 5.98,
+      "lon": 116.073
+    },
+    {
+      "name": "Singapura",
+      "lat": 1.352,
+      "lon": 103.82
+    },
+    {
+      "name": "Bandar Seri Begawan",
+      "lat": 4.903,
+      "lon": 114.94
+    }
+  ]
+}

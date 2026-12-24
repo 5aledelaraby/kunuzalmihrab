@@ -1,0 +1,151 @@
+{
+  "title": "Dirección de la alquibla",
+  "intro": "Gira hasta que la Kaaba quede bajo la flecha: esa es la alquibla.",
+  "start": "Activar la brújula",
+  "needTap": "Tu navegador (Safari en iPhone) no inicia la brújula si no la tocas tú. Es una regla del navegador, no del sitio.",
+  "restart": "Intentar de nuevo",
+  "turn": "Gira",
+  "right": "a la derecha",
+  "left": "a la izquierda",
+  "aligned": "Estás mirando hacia la alquibla",
+  "distance": "Distancia a La Meca",
+  "km": "km",
+  "fromNorth": "grados desde el norte",
+  "locating": "Buscando tu ubicación…",
+  "locate": "Usar mi ubicación exacta",
+  "precise": "Tu ubicación actual",
+  "denied": "No se permitió la ubicación.",
+  "approx": "Ubicación aproximada",
+  "noPlace": "Comparte tu ubicación para ver la alquibla.",
+  "noAbsolute": "Este dispositivo no da un rumbo absoluto. Usa el ángulo desde el norte con una brújula normal.",
+  "deniedCompass": "No se dio permiso para la brújula. Usa el ángulo desde el norte, o permite el acceso al movimiento en los ajustes del navegador.",
+  "noCompass": "Este dispositivo no tiene brújula.",
+  "hold": "Sostén el teléfono en horizontal.",
+  "prayersLink": "Horarios de oración",
+  "howTitle": "Cómo encontrar la alquibla con el teléfono",
+  "how1": "Permite que la página use tu ubicación, para que calcule el ángulo hacia la Kaaba desde donde estás.",
+  "how2": "Activa la brújula y sostén el teléfono en horizontal, lejos de metales e imanes.",
+  "how3": "Gira hasta que la Kaaba quede bajo la flecha. El número es el ángulo desde el norte.",
+  "wrongTitle": "¿Por qué la brújula apunta mal?",
+  "wrong": "El metal, un imán en la funda o un aparato cercano pueden desviar la brújula. Aléjate de ellos, mueve el teléfono en forma de ocho y mira de nuevo.",
+  "citiesTitle": "Dirección de la alquibla por ciudad",
+  "citiesIntro": "El ángulo se cuenta en el sentido de las agujas del reloj desde el norte geográfico: sirve con cualquier brújula o con un mapa.",
+  "city": "Ciudad",
+  "angle": "Ángulo desde el norte",
+  "prayerTitle": "Horarios de oración y dirección de la alquibla según tu ubicación",
+  "prayerIntro": "Los horarios de oración de hoy para tu ubicación, el tiempo que falta para la próxima oración y la dirección de la alquibla en grados, con una brújula que funciona en el teléfono.",
+  "prayerDenied": "No se permitió la ubicación. Se muestran los horarios de tu ubicación aproximada.",
+  "prayerNoPlace": "Comparte tu ubicación para ver los horarios.",
+  "approxAsk": "Tu ubicación aproximada según la red:",
+  "useApprox": "Usar esta ubicación",
+  "next": "Próxima oración",
+  "in": "en",
+  "method": "Método de cálculo",
+  "asr": "Hora del Asr",
+  "asrShafi": "Mayoría (shafií, malikí, hanbalí)",
+  "asrHanafi": "Hanafí",
+  "qiblaPage": "Página de la alquibla",
+  "compassHelp": "Sostén el teléfono en horizontal y gira hasta que la flecha apunte hacia arriba.",
+  "fullscreen": "Pantalla completa",
+  "close": "Cerrar",
+  "calcTitle": "¿Cómo se calculan los horarios de oración?",
+  "calc": "La página calcula los horarios en tu dispositivo, según tu ubicación y la fecha, con el método habitual de tu país. Puedes elegir otro método, y la hora hanafí del Asr, en los ajustes de arriba.",
+  "n": "N",
+  "e": "E",
+  "s": "S",
+  "w": "O",
+  "prayers": {
+    "fajr": "Fayr",
+    "sunrise": "Salida del sol",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Magrib",
+    "isha": "Isha"
+  },
+  "methods": {
+    "Egyptian": "Autoridad General Egipcia de Topografía",
+    "UmmAlQura": "Umm al-Qura (La Meca)",
+    "MuslimWorldLeague": "Liga del Mundo Islámico",
+    "Dubai": "Dubái",
+    "Kuwait": "Kuwait",
+    "Qatar": "Catar",
+    "Karachi": "Universidad de Ciencias Islámicas de Karachi",
+    "Turkey": "Diyanet (Turquía)",
+    "Singapore": "Singapur, Malasia, Indonesia",
+    "NorthAmerica": "Norteamérica (ISNA)",
+    "MoonsightingCommittee": "Moonsighting Committee",
+    "Tehran": "Teherán"
+  },
+  "cities": [
+    {
+      "name": "Madrid",
+      "lat": 40.417,
+      "lon": -3.704
+    },
+    {
+      "name": "Barcelona",
+      "lat": 41.385,
+      "lon": 2.173
+    },
+    {
+      "name": "Valencia",
+      "lat": 39.47,
+      "lon": -0.376
+    },
+    {
+      "name": "Sevilla",
+      "lat": 37.389,
+      "lon": -5.984
+    },
+    {
+      "name": "Málaga",
+      "lat": 36.721,
+      "lon": -4.421
+    },
+    {
+      "name": "Granada",
+      "lat": 37.177,
+      "lon": -3.599
+    },
+    {
+      "name": "Ceuta",
+      "lat": 35.889,
+      "lon": -5.321
+    },
+    {
+      "name": "Melilla",
+      "lat": 35.292,
+      "lon": -2.938
+    },
+    {
+      "name": "Ciudad de México",
+      "lat": 19.433,
+      "lon": -99.133
+    },
+    {
+      "name": "Bogotá",
+      "lat": 4.711,
+      "lon": -74.072
+    },
+    {
+      "name": "Lima",
+      "lat": -12.046,
+      "lon": -77.043
+    },
+    {
+      "name": "Santiago de Chile",
+      "lat": -33.449,
+      "lon": -70.669
+    },
+    {
+      "name": "Buenos Aires",
+      "lat": -34.604,
+      "lon": -58.382
+    },
+    {
+      "name": "Caracas",
+      "lat": 10.48,
+      "lon": -66.904
+    }
+  ]
+}

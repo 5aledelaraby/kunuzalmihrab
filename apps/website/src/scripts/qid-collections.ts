@@ -254,7 +254,6 @@ document.addEventListener(
     if (!menu || !/^\d+:\d+$/.test(key) || menu.querySelector("[data-ayah-collections]")) return;
     const b = el("button", "", tr("المجموعات", "Collections"));
     b.type = "button";
-    b.setAttribute("role", "menuitem");
     b.dataset.ayahCollections = key;
     const notes = menu.querySelector("[data-ayah-notes]");
     if (notes) notes.after(b);

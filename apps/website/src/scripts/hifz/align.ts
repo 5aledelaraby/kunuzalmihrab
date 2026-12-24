@@ -54,16 +54,39 @@ const SOUND: Record<string, string> = {
 const sound = (f: string) =>
   f.replace(/[\u0642\u0635\u062B\u0636\u0638\u0630\u0637\u062D\u0639\u063A]/g, (c) => SOUND[c]!);
 
+/**
+ * Spellings that differ between the Uthmani script and modern writing, for the same word:
+ * ٱلَّيْلِ / الليل، شَيْـًٔا / شيئا، رَءَا / رأى، جَآءُو / جاءوا.
+ */
+const spelling = (p: string) =>
+  p
+    .replace(
+      /^([\u0648\u0641\u0628]*\u0627)\u0644\u0644(\u064A\u0644|\u0627\u062A\u064A|\u0627\u064A|\u0630\u0627\u0646|\u0630\u064A\u0646)/,
+      "$1\u0644$2",
+    )
+    .replace(/\u064A\u064A/g, "\u064A")
+    .replace(/\u0648\u0648/g, "\u0648")
+    .replace(/(..)\u0648\u0627$/, "$1\u0648")
+    .replace(/(.)\u0627\u064A$/, "$1\u0627");
+
 interface Norm {
   p: string;
   f: string;
   s: string;
+  /** One spelling for both scripts. */
+  o: string;
 }
 /** The word's skeleton as heard: its frame with letters often confused taken as one sound. */
 export const skeleton = (p: string) => frame(sound(p));
-const norm = (p: string): Norm => ({ p, f: frame(p), s: skeleton(p) });
+const norm = (p: string): Norm => ({ p, f: frame(p), s: skeleton(p), o: spelling(p) });
 const same = (a: Norm, b: Norm) =>
-  !!a.p && !!b.p && (a.p === b.p || (b.f.length >= 2 && (a.f === b.f || a.s === b.s)));
+  !!a.p && !!b.p && (a.p === b.p || a.o === b.o || (b.f.length >= 2 && (a.f === b.f || a.s === b.s)));
+
+/** The word's beginning has been said («يا» of «يَـٰٓأَيُّهَا»): the rest may be on its way. */
+export function startsWord(heard: string, word: string): boolean {
+  const h = skeleton(plainWord(heard));
+  return !!h && skeleton(plainWord(word)).startsWith(h);
+}
 
 export function sameWord(heard: string, word: string): boolean {
   return same(norm(plainWord(heard)), norm(plainWord(word)));
@@ -82,9 +105,11 @@ export interface Alignment {
   heardEnd: number[];
   /** Heard words that matched nothing. */
   extra: string[];
+  /** How well the whole fits: compared between two readings of the same words. */
+  score: number;
 }
 
-const MATCH = 10;
+export const MATCH = 10;
 /** Each run of skipped ayah words costs GAP; in live mode each skipped word also costs SKIP. */
 const SKIP = 3;
 const GAP = 4;
@@ -93,8 +118,14 @@ const GAP = 4;
  * Aligns heard words with ayah words. `open`: the recitation may not have reached the end yet,
  * so ayah words after the last one reached are "pending" (live recitation). Skipped words then
  * cost a little, a run of them a little more, so one skipped ayah is preferred to scattered gaps.
+ * `tail`: how many of those pending words may be marked "wrong" for now by words heard after the
+ * last match (all of them by default).
  */
-export function align(heard: string[], words: string[], opts: { open?: boolean } = {}): Alignment {
+export function align(
+  heard: string[],
+  words: string[],
+  opts: { open?: boolean; tail?: number } = {},
+): Alignment {
   const open = !!opts.open;
   const n = heard.length;
   const m = words.length;
@@ -193,11 +224,11 @@ export function align(heard: string[], words: string[], opts: { open?: boolean }
     const from = k > 0 ? heardEnd[k - 1]! : 0;
     const to = e < m ? heardOf[e]! : n;
     const unused: number[] = [];
-    for (let h = Math.max(0, from); h < Math.min(to, n); h++) if (!usedHeard[h]) unused.push(h);
+    for (let h = Math.max(0, from); h < Math.min(to, n); h++) if (!usedHeard[h] && hp[h]) unused.push(h);
     if (open && e === m && k > last) {
       for (let x = k; x < e; x++) {
         const u = x - k;
-        if (u < unused.length) {
+        if (u < Math.min(unused.length, opts.tail ?? Infinity)) {
           states[x] = "wrong";
           heardOf[x] = unused[u]!;
         } else states[x] = "pending";
@@ -209,7 +240,7 @@ export function align(heard: string[], words: string[], opts: { open?: boolean }
       }
     k = e;
   }
-  return { states, heardOf, heardEnd, extra: heard.filter((_, h) => !usedHeard[h]) };
+  return { states, heardOf, heardEnd, extra: heard.filter((_, h) => !usedHeard[h]), score: best0[0]![0]! };
 }
 
 /** Splits recognized or typed text into words (punctuation dropped). */
