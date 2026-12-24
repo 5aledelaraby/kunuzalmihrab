@@ -1783,6 +1783,10 @@ const learnChips = [
       inset-block-end: var(--space-3);
     }
   }
+  /* While reciting, the «add to the home screen» line does not cover the buttons under the text. */
+  :root:has(.hz-live:not([hidden])) [data-install-bar] {
+    display: none;
+  }
   .hz-live-buttons {
     display: flex;
     flex-wrap: wrap;
