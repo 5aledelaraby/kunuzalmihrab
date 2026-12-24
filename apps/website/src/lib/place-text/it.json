@@ -1,0 +1,151 @@
+{
+  "title": "Direzione della qibla",
+  "intro": "Girati finché la Kaaba non è sotto la freccia: quella è la qibla.",
+  "start": "Attiva la bussola",
+  "needTap": "Il tuo browser (Safari su iPhone) non avvia la bussola senza un tuo tocco. È una regola del browser, non del sito.",
+  "restart": "Riprova",
+  "turn": "Gira di",
+  "right": "a destra",
+  "left": "a sinistra",
+  "aligned": "Sei rivolto verso la qibla",
+  "distance": "Distanza dalla Mecca",
+  "km": "km",
+  "fromNorth": "gradi dal nord",
+  "locating": "Ricerca della tua posizione…",
+  "locate": "Usa la mia posizione precisa",
+  "precise": "La tua posizione attuale",
+  "denied": "La posizione non è stata consentita.",
+  "approx": "Posizione approssimativa",
+  "noPlace": "Condividi la tua posizione per vedere la qibla.",
+  "noAbsolute": "Questo dispositivo non indica una direzione assoluta. Usa l'angolo dal nord con una bussola normale.",
+  "deniedCompass": "La bussola non è stata consentita. Usa l'angolo dal nord, oppure consenti l'accesso al movimento nelle impostazioni del browser.",
+  "noCompass": "Nessuna bussola su questo dispositivo.",
+  "hold": "Tieni il telefono in orizzontale.",
+  "prayersLink": "Orari di preghiera",
+  "howTitle": "Come trovare la qibla con il telefono",
+  "how1": "Consenti alla pagina di usare la tua posizione, così calcola l'angolo verso la Kaaba da dove ti trovi.",
+  "how2": "Attiva la bussola e tieni il telefono in orizzontale, lontano da metalli e magneti.",
+  "how3": "Girati finché la Kaaba non è sotto la freccia. Il numero indica l'angolo dal nord.",
+  "wrongTitle": "Perché la bussola indica una direzione sbagliata?",
+  "wrong": "Il metallo, un magnete nella custodia o un apparecchio vicino possono deviare la bussola. Allontanati, muovi il telefono a forma di otto e guarda di nuovo.",
+  "citiesTitle": "Direzione della qibla per città",
+  "citiesIntro": "L'angolo si conta in senso orario dal nord geografico: serve con qualsiasi bussola o con una mappa.",
+  "city": "Città",
+  "angle": "Angolo dal nord",
+  "prayerTitle": "Orari di preghiera e direzione della qibla dalla tua posizione",
+  "prayerIntro": "Gli orari di preghiera di oggi per la tua posizione, il tempo che manca alla prossima preghiera e la direzione della qibla in gradi, con una bussola che funziona sul telefono.",
+  "prayerDenied": "La posizione non è stata consentita. Gli orari sono quelli della tua posizione approssimativa.",
+  "prayerNoPlace": "Condividi la tua posizione per vedere gli orari.",
+  "approxAsk": "La tua posizione approssimativa secondo la rete:",
+  "useApprox": "Usa questa posizione",
+  "next": "Prossima preghiera",
+  "in": "tra",
+  "method": "Metodo di calcolo",
+  "asr": "Ora dell'Asr",
+  "asrShafi": "Maggioranza (sciafeita, malikita, hanbalita)",
+  "asrHanafi": "Hanafita",
+  "qiblaPage": "Pagina della qibla",
+  "compassHelp": "Tieni il telefono in orizzontale, poi girati finché la freccia non punta in alto.",
+  "fullscreen": "Schermo intero",
+  "close": "Chiudi",
+  "calcTitle": "Come si calcolano gli orari di preghiera?",
+  "calc": "La pagina calcola gli orari sul tuo dispositivo, in base alla tua posizione e alla data, con il metodo usato di solito nel tuo paese. Puoi scegliere un altro metodo, e l'ora hanafita dell'Asr, nelle opzioni qui sopra.",
+  "n": "N",
+  "e": "E",
+  "s": "S",
+  "w": "O",
+  "prayers": {
+    "fajr": "Fajr",
+    "sunrise": "Alba",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Maghrib",
+    "isha": "Isha"
+  },
+  "methods": {
+    "Egyptian": "Autorità generale egiziana di topografia",
+    "UmmAlQura": "Umm al-Qura (La Mecca)",
+    "MuslimWorldLeague": "Lega musulmana mondiale",
+    "Dubai": "Dubai",
+    "Kuwait": "Kuwait",
+    "Qatar": "Qatar",
+    "Karachi": "Università di scienze islamiche di Karachi",
+    "Turkey": "Diyanet (Turchia)",
+    "Singapore": "Singapore, Malaysia, Indonesia",
+    "NorthAmerica": "Nord America (ISNA)",
+    "MoonsightingCommittee": "Moonsighting Committee",
+    "Tehran": "Teheran"
+  },
+  "cities": [
+    {
+      "name": "Roma",
+      "lat": 41.903,
+      "lon": 12.496
+    },
+    {
+      "name": "Milano",
+      "lat": 45.464,
+      "lon": 9.19
+    },
+    {
+      "name": "Torino",
+      "lat": 45.07,
+      "lon": 7.687
+    },
+    {
+      "name": "Napoli",
+      "lat": 40.852,
+      "lon": 14.268
+    },
+    {
+      "name": "Bologna",
+      "lat": 44.494,
+      "lon": 11.343
+    },
+    {
+      "name": "Firenze",
+      "lat": 43.77,
+      "lon": 11.256
+    },
+    {
+      "name": "Palermo",
+      "lat": 38.116,
+      "lon": 13.361
+    },
+    {
+      "name": "Genova",
+      "lat": 44.405,
+      "lon": 8.946
+    },
+    {
+      "name": "Verona",
+      "lat": 45.438,
+      "lon": 10.992
+    },
+    {
+      "name": "Brescia",
+      "lat": 45.542,
+      "lon": 10.212
+    },
+    {
+      "name": "Venezia",
+      "lat": 45.44,
+      "lon": 12.316
+    },
+    {
+      "name": "Bari",
+      "lat": 41.117,
+      "lon": 16.872
+    },
+    {
+      "name": "Catania",
+      "lat": 37.508,
+      "lon": 15.083
+    },
+    {
+      "name": "Lugano",
+      "lat": 46.004,
+      "lon": 8.951
+    }
+  ]
+}

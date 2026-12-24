@@ -4,6 +4,7 @@ import { alternates, localizedUrl, type SitemapUrl } from "@mihrab/seo";
 import { ayahs, pageIndex, reciters, riwayat, surahs } from "./data";
 import { GUIDES } from "./guides";
 import { HIFZ_ARTICLES } from "./hifz-articles";
+import { EGYPT_CITIES } from "./prayer-cities";
 import { SITE_URL, localesFor, policy } from "./site";
 import { STORIES } from "./stories";
 import { TOPICS } from "./topics";
@@ -36,6 +37,9 @@ export const SITEMAPS = {
       "/radio",
       "/khatma",
       "/prayer",
+      "/prayer/ramadan",
+      ...EGYPT_CITIES.map((c) => `/prayer/${c.slug}`),
+      "/install",
       "/media",
       "/hifz",
       "/explore",

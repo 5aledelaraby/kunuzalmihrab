@@ -1,0 +1,156 @@
+{
+  "title": "Drejtimi i kibles",
+  "intro": "Rrotullohuni derisa Qabeja të jetë nën shigjetë: ajo është kibla.",
+  "start": "Ndize busullën",
+  "needTap": "Shfletuesi juaj (Safari në iPhone) nuk e ndez busullën pa një prekje tuajën. Ky është rregull i shfletuesit, jo i faqes.",
+  "restart": "Provo përsëri",
+  "turn": "Rrotullohuni",
+  "right": "djathtas",
+  "left": "majtas",
+  "aligned": "Jeni drejt kibles",
+  "distance": "Largësia deri në Mekë",
+  "km": "km",
+  "fromNorth": "gradë nga veriu",
+  "locating": "Po gjendet vendndodhja juaj…",
+  "locate": "Përdor vendndodhjen time të saktë",
+  "precise": "Vendndodhja juaj tani",
+  "denied": "Vendndodhja nuk u lejua.",
+  "approx": "Vendndodhje e përafërt",
+  "noPlace": "Tregoni vendndodhjen për të parë kiblen.",
+  "noAbsolute": "Kjo pajisje nuk jep drejtim të plotë. Përdorni këndin nga veriu me një busull të zakonshme.",
+  "deniedCompass": "Busulla nuk u lejua. Përdorni këndin nga veriu, ose lejoni qasjen te lëvizja në cilësimet e shfletuesit.",
+  "noCompass": "Kjo pajisje nuk ka busull.",
+  "hold": "Mbajeni telefonin rrafsh.",
+  "prayersLink": "Kohët e namazit",
+  "howTitle": "Si ta gjeni kiblen me telefon",
+  "how1": "Lejojeni faqen të përdorë vendndodhjen tuaj, që të llogarisë këndin drejt Qabesë nga vendi ku jeni.",
+  "how2": "Ndizeni busullën dhe mbajeni telefonin rrafsh, larg metalit dhe magneteve.",
+  "how3": "Rrotullohuni derisa Qabeja të jetë nën shigjetë. Numri tregon këndin nga veriu.",
+  "wrongTitle": "Pse busulla tregon gabim?",
+  "wrong": "Metali, një magnet në kutinë e telefonit ose një pajisje afër mund ta shmangë busullën. Largohuni prej tyre, lëvizeni telefonin në formë teteje dhe shikoni përsëri.",
+  "citiesTitle": "Drejtimi i kibles sipas qyteteve",
+  "citiesIntro": "Këndi numërohet në drejtim të akrepave të orës nga veriu i vërtetë: mund ta përdorni me çdo busull ose në hartë.",
+  "city": "Qyteti",
+  "angle": "Këndi nga veriu",
+  "prayerTitle": "Kohët e namazit dhe drejtimi i kibles sipas vendndodhjes suaj",
+  "prayerIntro": "Kohët e namazit për sot sipas vendndodhjes suaj, koha që ka mbetur deri te namazi tjetër, dhe drejtimi i kibles në gradë me një busull që punon në telefon.",
+  "prayerDenied": "Vendndodhja nuk u lejua. Kohët tregohen sipas vendndodhjes së përafërt.",
+  "prayerNoPlace": "Tregoni vendndodhjen për të parë kohët.",
+  "approxAsk": "Vendndodhja juaj e përafërt sipas rrjetit:",
+  "useApprox": "Përdore këtë vendndodhje",
+  "next": "Namazi tjetër",
+  "in": "pas",
+  "method": "Mënyra e llogaritjes",
+  "asr": "Koha e ikindisë",
+  "asrShafi": "Shumica (shafi, maliki, hanbeli)",
+  "asrHanafi": "Hanefi",
+  "qiblaPage": "Faqja e kibles",
+  "compassHelp": "Mbajeni telefonin rrafsh, pastaj rrotullohuni derisa shigjeta të tregojë lart.",
+  "fullscreen": "Ekran i plotë",
+  "close": "Mbylle",
+  "calcTitle": "Si llogariten kohët e namazit?",
+  "calc": "Faqja i llogarit kohët në pajisjen tuaj sipas vendndodhjes dhe datës, me mënyrën që përdoret zakonisht në vendin tuaj. Te cilësimet më sipër mund të zgjidhni një mënyrë tjetër dhe kohën hanefi të ikindisë.",
+  "n": "V",
+  "e": "L",
+  "s": "J",
+  "w": "P",
+  "prayers": {
+    "fajr": "Sabahu",
+    "sunrise": "Lindja e diellit",
+    "dhuhr": "Dreka",
+    "asr": "Ikindia",
+    "maghrib": "Akshami",
+    "isha": "Jacia"
+  },
+  "methods": {
+    "Egyptian": "Autoriteti i Përgjithshëm Egjiptian i Matjeve",
+    "UmmAlQura": "Umm al-Kura (Mekë)",
+    "MuslimWorldLeague": "Lidhja Botërore Myslimane",
+    "Dubai": "Dubai",
+    "Kuwait": "Kuvajt",
+    "Qatar": "Katar",
+    "Karachi": "Universiteti i Shkencave Islame, Karaçi",
+    "Turkey": "Diyanet (Turqi)",
+    "Singapore": "Singapor, Malajzi, Indonezi",
+    "NorthAmerica": "Amerika e Veriut (ISNA)",
+    "MoonsightingCommittee": "Moonsighting Committee",
+    "Tehran": "Teheran"
+  },
+  "cities": [
+    {
+      "name": "Tiranë",
+      "lat": 41.328,
+      "lon": 19.819
+    },
+    {
+      "name": "Prishtinë",
+      "lat": 42.663,
+      "lon": 21.165
+    },
+    {
+      "name": "Shkup",
+      "lat": 41.998,
+      "lon": 21.425
+    },
+    {
+      "name": "Durrës",
+      "lat": 41.323,
+      "lon": 19.441
+    },
+    {
+      "name": "Shkodër",
+      "lat": 42.068,
+      "lon": 19.513
+    },
+    {
+      "name": "Elbasan",
+      "lat": 41.112,
+      "lon": 20.082
+    },
+    {
+      "name": "Vlorë",
+      "lat": 40.466,
+      "lon": 19.491
+    },
+    {
+      "name": "Prizren",
+      "lat": 42.214,
+      "lon": 20.74
+    },
+    {
+      "name": "Pejë",
+      "lat": 42.659,
+      "lon": 20.288
+    },
+    {
+      "name": "Gjakovë",
+      "lat": 42.381,
+      "lon": 20.431
+    },
+    {
+      "name": "Gjilan",
+      "lat": 42.463,
+      "lon": 21.469
+    },
+    {
+      "name": "Mitrovicë",
+      "lat": 42.891,
+      "lon": 20.866
+    },
+    {
+      "name": "Tetovë",
+      "lat": 42.01,
+      "lon": 20.971
+    },
+    {
+      "name": "Preshevë",
+      "lat": 42.309,
+      "lon": 21.65
+    },
+    {
+      "name": "Ulqin",
+      "lat": 41.929,
+      "lon": 19.224
+    }
+  ]
+}

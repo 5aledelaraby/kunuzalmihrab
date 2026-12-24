@@ -1,0 +1,166 @@
+{
+  "title": "Direction de la qibla",
+  "intro": "Tournez-vous jusqu'à ce que la Kaaba soit sous la flèche : c'est la qibla.",
+  "start": "Activer la boussole",
+  "needTap": "Votre navigateur (Safari sur iPhone) n'active pas la boussole sans une pression de votre part. C'est une règle du navigateur, pas du site.",
+  "restart": "Réessayer",
+  "turn": "Tournez de",
+  "right": "à droite",
+  "left": "à gauche",
+  "aligned": "Vous êtes face à la qibla",
+  "distance": "Distance jusqu'à La Mecque",
+  "km": "km",
+  "fromNorth": "degrés depuis le nord",
+  "locating": "Recherche de votre position…",
+  "locate": "Utiliser ma position exacte",
+  "precise": "Votre position actuelle",
+  "denied": "La localisation n'a pas été autorisée.",
+  "approx": "Position approximative",
+  "noPlace": "Partagez votre position pour voir la qibla.",
+  "noAbsolute": "Cet appareil ne donne pas de cap absolu. Utilisez l'angle depuis le nord avec une boussole ordinaire.",
+  "deniedCompass": "La boussole n'a pas été autorisée. Utilisez l'angle depuis le nord, ou autorisez l'accès aux mouvements dans les réglages du navigateur.",
+  "noCompass": "Pas de boussole sur cet appareil.",
+  "hold": "Tenez le téléphone à plat.",
+  "prayersLink": "Horaires de prière",
+  "howTitle": "Comment trouver la qibla avec son téléphone",
+  "how1": "Autorisez la page à utiliser votre position, pour qu'elle calcule l'angle vers la Kaaba depuis l'endroit où vous êtes.",
+  "how2": "Activez la boussole et tenez le téléphone à plat, loin du métal et des aimants.",
+  "how3": "Tournez-vous jusqu'à ce que la Kaaba soit sous la flèche. Le nombre affiché est l'angle depuis le nord.",
+  "wrongTitle": "Pourquoi la boussole indique-t-elle une mauvaise direction ?",
+  "wrong": "Le métal, un aimant dans la coque ou un appareil proche peuvent dévier la boussole. Éloignez-vous-en, faites un huit avec le téléphone, puis regardez à nouveau.",
+  "citiesTitle": "Direction de la qibla par ville",
+  "citiesIntro": "L'angle se compte dans le sens des aiguilles d'une montre depuis le nord géographique : il sert avec n'importe quelle boussole ou sur une carte.",
+  "city": "Ville",
+  "angle": "Angle depuis le nord",
+  "prayerTitle": "Horaires de prière et direction de la qibla selon votre position",
+  "prayerIntro": "Les horaires de prière du jour pour votre position, le temps restant avant la prochaine prière, et la direction de la qibla en degrés avec une boussole qui fonctionne sur le téléphone.",
+  "prayerDenied": "La localisation n'a pas été autorisée. Les horaires sont ceux de votre position approximative.",
+  "prayerNoPlace": "Partagez votre position pour voir les horaires.",
+  "approxAsk": "Votre position approximative d'après le réseau :",
+  "useApprox": "Utiliser cette position",
+  "next": "Prochaine prière",
+  "in": "dans",
+  "method": "Méthode de calcul",
+  "asr": "Heure de l'Asr",
+  "asrShafi": "Majorité (chaféite, malikite, hanbalite)",
+  "asrHanafi": "Hanafite",
+  "qiblaPage": "Page de la qibla",
+  "compassHelp": "Tenez le téléphone à plat, puis tournez-vous jusqu'à ce que la flèche pointe vers le haut.",
+  "fullscreen": "Plein écran",
+  "close": "Fermer",
+  "calcTitle": "Comment les horaires de prière sont-ils calculés ?",
+  "calc": "La page calcule les horaires sur votre appareil, d'après votre position et la date, avec la méthode habituelle de votre pays. Vous pouvez choisir une autre méthode, et l'heure hanafite de l'Asr, dans les réglages ci-dessus.",
+  "n": "N",
+  "e": "E",
+  "s": "S",
+  "w": "O",
+  "prayers": {
+    "fajr": "Fajr",
+    "sunrise": "Lever du soleil",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Maghrib",
+    "isha": "Isha"
+  },
+  "methods": {
+    "Egyptian": "Autorité égyptienne de topographie",
+    "UmmAlQura": "Umm al-Qura (La Mecque)",
+    "MuslimWorldLeague": "Ligue islamique mondiale",
+    "Dubai": "Dubaï",
+    "Kuwait": "Koweït",
+    "Qatar": "Qatar",
+    "Karachi": "Université des sciences islamiques de Karachi",
+    "Turkey": "Diyanet (Turquie)",
+    "Singapore": "Singapour, Malaisie, Indonésie",
+    "NorthAmerica": "Amérique du Nord (ISNA)",
+    "MoonsightingCommittee": "Moonsighting Committee",
+    "Tehran": "Téhéran"
+  },
+  "cities": [
+    {
+      "name": "Paris",
+      "lat": 48.857,
+      "lon": 2.352
+    },
+    {
+      "name": "Marseille",
+      "lat": 43.296,
+      "lon": 5.37
+    },
+    {
+      "name": "Lyon",
+      "lat": 45.764,
+      "lon": 4.836
+    },
+    {
+      "name": "Toulouse",
+      "lat": 43.605,
+      "lon": 1.444
+    },
+    {
+      "name": "Lille",
+      "lat": 50.629,
+      "lon": 3.057
+    },
+    {
+      "name": "Strasbourg",
+      "lat": 48.573,
+      "lon": 7.752
+    },
+    {
+      "name": "Bruxelles",
+      "lat": 50.85,
+      "lon": 4.352
+    },
+    {
+      "name": "Genève",
+      "lat": 46.204,
+      "lon": 6.143
+    },
+    {
+      "name": "Montréal",
+      "lat": 45.502,
+      "lon": -73.567
+    },
+    {
+      "name": "Casablanca",
+      "lat": 33.573,
+      "lon": -7.59
+    },
+    {
+      "name": "Rabat",
+      "lat": 34.021,
+      "lon": -6.842
+    },
+    {
+      "name": "Alger",
+      "lat": 36.754,
+      "lon": 3.059
+    },
+    {
+      "name": "Oran",
+      "lat": 35.697,
+      "lon": -0.633
+    },
+    {
+      "name": "Tunis",
+      "lat": 36.806,
+      "lon": 10.181
+    },
+    {
+      "name": "Dakar",
+      "lat": 14.716,
+      "lon": -17.467
+    },
+    {
+      "name": "Abidjan",
+      "lat": 5.36,
+      "lon": -4.008
+    },
+    {
+      "name": "Bamako",
+      "lat": 12.639,
+      "lon": -8.003
+    }
+  ]
+}

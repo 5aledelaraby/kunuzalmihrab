@@ -1,0 +1,156 @@
+{
+  "title": "Mwelekeo wa kibla",
+  "intro": "Geuka hadi Kaaba iwe chini ya mshale: hiyo ndiyo kibla.",
+  "start": "Washa dira",
+  "needTap": "Kivinjari chako (Safari kwenye iPhone) hakiwashi dira bila wewe kugusa. Hiyo ni kanuni ya kivinjari, si ya tovuti.",
+  "restart": "Jaribu tena",
+  "turn": "Geuka",
+  "right": "kulia",
+  "left": "kushoto",
+  "aligned": "Umeelekea kibla",
+  "distance": "Umbali hadi Makka",
+  "km": "km",
+  "fromNorth": "digrii kutoka kaskazini",
+  "locating": "Tunatafuta mahali ulipo…",
+  "locate": "Tumia mahali pangu halisi",
+  "precise": "Mahali ulipo sasa",
+  "denied": "Mahali hapajaruhusiwa.",
+  "approx": "Mahali pa kukadiria",
+  "noPlace": "Shiriki mahali ulipo ili uone kibla.",
+  "noAbsolute": "Kifaa hiki hakitoi mwelekeo kamili. Tumia pembe kutoka kaskazini kwa dira ya kawaida.",
+  "deniedCompass": "Dira haijaruhusiwa. Tumia pembe kutoka kaskazini, au ruhusu mwendo katika mipangilio ya kivinjari.",
+  "noCompass": "Kifaa hiki hakina dira.",
+  "hold": "Shika simu ikiwa bapa.",
+  "prayersLink": "Nyakati za sala",
+  "howTitle": "Jinsi ya kupata kibla kwa simu",
+  "how1": "Ruhusu ukurasa utumie mahali ulipo, ili uhesabu pembe ya kuelekea Kaaba kutoka hapo.",
+  "how2": "Washa dira na ushike simu ikiwa bapa, mbali na chuma na sumaku.",
+  "how3": "Geuka hadi Kaaba iwe chini ya mshale. Nambari inaonyesha pembe kutoka kaskazini.",
+  "wrongTitle": "Kwa nini dira inaonyesha vibaya?",
+  "wrong": "Chuma, sumaku kwenye kasha la simu au kifaa kilicho karibu kinaweza kupotosha dira. Sogea mbali navyo, zungusha simu kwa umbo la nane, kisha uangalie tena.",
+  "citiesTitle": "Mwelekeo wa kibla kwa miji",
+  "citiesIntro": "Pembe huhesabiwa kwa mwelekeo wa saa kutoka kaskazini halisi, hivyo unaweza kuitumia kwa dira yoyote au kwenye ramani.",
+  "city": "Mji",
+  "angle": "Pembe kutoka kaskazini",
+  "prayerTitle": "Nyakati za sala na mwelekeo wa kibla kwa mahali ulipo",
+  "prayerIntro": "Nyakati za sala za leo kwa mahali ulipo, muda uliobaki hadi sala inayofuata, na mwelekeo wa kibla kwa digrii pamoja na dira inayofanya kazi kwenye simu.",
+  "prayerDenied": "Mahali hapajaruhusiwa. Nyakati ni za mahali pa kukadiria.",
+  "prayerNoPlace": "Shiriki mahali ulipo ili uone nyakati.",
+  "approxAsk": "Mahali pako pa kukadiria kwa mujibu wa mtandao:",
+  "useApprox": "Tumia mahali hapa",
+  "next": "Sala inayofuata",
+  "in": "baada ya",
+  "method": "Njia ya kuhesabu",
+  "asr": "Wakati wa Alasiri",
+  "asrShafi": "Wengi (Shafi'i, Maliki, Hanbali)",
+  "asrHanafi": "Hanafi",
+  "qiblaPage": "Ukurasa wa kibla",
+  "compassHelp": "Shika simu ikiwa bapa, kisha geuka hadi mshale uelekee juu.",
+  "fullscreen": "Skrini nzima",
+  "close": "Funga",
+  "calcTitle": "Nyakati za sala huhesabiwaje?",
+  "calc": "Ukurasa huhesabu nyakati kwenye kifaa chako kutokana na mahali ulipo na tarehe, kwa njia inayotumika sana nchini kwako. Unaweza kuchagua njia nyingine, na wakati wa Alasiri wa Kihanafi, katika mipangilio hapo juu.",
+  "n": "K",
+  "e": "Ms",
+  "s": "K",
+  "w": "Mg",
+  "prayers": {
+    "fajr": "Alfajiri",
+    "sunrise": "Kuchomoza kwa jua",
+    "dhuhr": "Adhuhuri",
+    "asr": "Alasiri",
+    "maghrib": "Magharibi",
+    "isha": "Isha"
+  },
+  "methods": {
+    "Egyptian": "Mamlaka Kuu ya Upimaji ya Misri",
+    "UmmAlQura": "Umm al-Qura (Makka)",
+    "MuslimWorldLeague": "Jumuiya ya Waislamu Duniani",
+    "Dubai": "Dubai",
+    "Kuwait": "Kuwait",
+    "Qatar": "Qatar",
+    "Karachi": "Chuo Kikuu cha Sayansi za Kiislamu, Karachi",
+    "Turkey": "Diyanet (Uturuki)",
+    "Singapore": "Singapore, Malaysia, Indonesia",
+    "NorthAmerica": "Amerika Kaskazini (ISNA)",
+    "MoonsightingCommittee": "Moonsighting Committee",
+    "Tehran": "Tehran"
+  },
+  "cities": [
+    {
+      "name": "Dar es Salaam",
+      "lat": -6.792,
+      "lon": 39.208
+    },
+    {
+      "name": "Zanzibar",
+      "lat": -6.165,
+      "lon": 39.202
+    },
+    {
+      "name": "Dodoma",
+      "lat": -6.163,
+      "lon": 35.752
+    },
+    {
+      "name": "Arusha",
+      "lat": -3.387,
+      "lon": 36.683
+    },
+    {
+      "name": "Mwanza",
+      "lat": -2.516,
+      "lon": 32.917
+    },
+    {
+      "name": "Tanga",
+      "lat": -5.069,
+      "lon": 39.099
+    },
+    {
+      "name": "Nairobi",
+      "lat": -1.292,
+      "lon": 36.822
+    },
+    {
+      "name": "Mombasa",
+      "lat": -4.044,
+      "lon": 39.668
+    },
+    {
+      "name": "Malindi",
+      "lat": -3.219,
+      "lon": 40.117
+    },
+    {
+      "name": "Lamu",
+      "lat": -2.269,
+      "lon": 40.902
+    },
+    {
+      "name": "Garissa",
+      "lat": -0.453,
+      "lon": 39.646
+    },
+    {
+      "name": "Kampala",
+      "lat": 0.348,
+      "lon": 32.583
+    },
+    {
+      "name": "Kigali",
+      "lat": -1.944,
+      "lon": 30.062
+    },
+    {
+      "name": "Bujumbura",
+      "lat": -3.361,
+      "lon": 29.36
+    },
+    {
+      "name": "Moroni",
+      "lat": -11.702,
+      "lon": 43.255
+    }
+  ]
+}
