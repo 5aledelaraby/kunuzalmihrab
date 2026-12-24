@@ -1,0 +1,1786 @@
+{
+ "files": 13777,
+ "html": 12724,
+ "byTop": {
+  "(root)": 42,
+  "_astro": 152,
+  "ar": 8009,
+  "bn": 182,
+  "brand": 10,
+  "data": 600,
+  "en": 1600,
+  "es": 182,
+  "fa": 182,
+  "fr": 182,
+  "icons": 72,
+  "id": 182,
+  "it": 182,
+  "models": 2,
+  "ms": 182,
+  "nl": 182,
+  "og": 114,
+  "pt": 182,
+  "ru": 182,
+  "social": 82,
+  "sq": 182,
+  "sw": 182,
+  "th": 182,
+  "tr": 182,
+  "ur": 182,
+  "vi": 182,
+  "zh": 182
+ },
+ "sections": {
+  "adhkar": {
+   "pages": 19,
+   "words": 363,
+   "min": 317,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 75
+  },
+  "asmaa": {
+   "pages": 19,
+   "words": 1271,
+   "min": 1268,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 146
+  },
+  "bookmarks": {
+   "pages": 19,
+   "words": 307,
+   "min": 267,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 76
+  },
+  "contact": {
+   "pages": 19,
+   "words": 311,
+   "min": 265,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 73
+  },
+  "duas": {
+   "pages": 19,
+   "words": 3161,
+   "min": 2900,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 200
+  },
+  "encyclopedia": {
+   "pages": 2,
+   "words": 305,
+   "min": 276,
+   "inbound": 4806,
+   "minIn": 1601,
+   "size": 72
+  },
+  "explore": {
+   "pages": 19,
+   "words": 457,
+   "min": 394,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 89
+  },
+  "games/*": {
+   "pages": 57,
+   "words": 394,
+   "min": 269,
+   "inbound": 19,
+   "minIn": 19,
+   "size": 80
+  },
+  "games": {
+   "pages": 19,
+   "words": 328,
+   "min": 272,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 74
+  },
+  "guides/*": {
+   "pages": 114,
+   "words": 423,
+   "min": 293,
+   "inbound": 24,
+   "minIn": 24,
+   "size": 76
+  },
+  "guides": {
+   "pages": 19,
+   "words": 760,
+   "min": 320,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 81
+  },
+  "hadith/*/*": {
+   "pages": 790,
+   "words": 7087,
+   "min": 294,
+   "inbound": 4,
+   "minIn": 3,
+   "size": 154
+  },
+  "hadith/*": {
+   "pages": 20,
+   "words": 1299,
+   "min": 529,
+   "inbound": 50,
+   "minIn": 2,
+   "size": 95
+  },
+  "hadith": {
+   "pages": 19,
+   "words": 327,
+   "min": 286,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 74
+  },
+  "hifz/*": {
+   "pages": 190,
+   "words": 611,
+   "min": 303,
+   "inbound": 29,
+   "minIn": 28,
+   "size": 78
+  },
+  "hifz": {
+   "pages": 19,
+   "words": 1962,
+   "min": 1763,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 144
+  },
+  "install": {
+   "pages": 19,
+   "words": 437,
+   "min": 365,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 75
+  },
+  "khatma": {
+   "pages": 19,
+   "words": 353,
+   "min": 298,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 81
+  },
+  "library": {
+   "pages": 2,
+   "words": 273,
+   "min": 254,
+   "inbound": 4806,
+   "minIn": 1601,
+   "size": 73
+  },
+  "media": {
+   "pages": 19,
+   "words": 621,
+   "min": 569,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 94
+  },
+  "prayer": {
+   "pages": 19,
+   "words": 405,
+   "min": 353,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 80
+  },
+  "privacy": {
+   "pages": 19,
+   "words": 445,
+   "min": 364,
+   "inbound": 18,
+   "minIn": 18,
+   "size": 72
+  },
+  "qibla": {
+   "pages": 19,
+   "words": 308,
+   "min": 262,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 80
+  },
+  "quran/*/*": {
+   "pages": 7624,
+   "words": 849,
+   "min": 429,
+   "inbound": 17,
+   "minIn": 2,
+   "size": 99
+  },
+  "quran/*": {
+   "pages": 2206,
+   "words": 2639,
+   "min": 843,
+   "inbound": 218,
+   "minIn": 95,
+   "size": 210
+  },
+  "quran": {
+   "pages": 19,
+   "words": 1646,
+   "min": 1432,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 132
+  },
+  "radio": {
+   "pages": 19,
+   "words": 430,
+   "min": 375,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 81
+  },
+  "reciters/*": {
+   "pages": 492,
+   "words": 535,
+   "min": 272,
+   "inbound": 3,
+   "minIn": 3,
+   "size": 96
+  },
+  "reciters/*/*": {
+   "pages": 36,
+   "words": 424,
+   "min": 340,
+   "inbound": 19,
+   "minIn": 19,
+   "size": 78
+  },
+  "reciters": {
+   "pages": 19,
+   "words": 2449,
+   "min": 2094,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 228
+  },
+  "search": {
+   "pages": 19,
+   "words": 294,
+   "min": 251,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 76
+  },
+  "sources": {
+   "pages": 2,
+   "words": 442,
+   "min": 414,
+   "inbound": 4806,
+   "minIn": 1601,
+   "size": 74
+  },
+  "stories/*": {
+   "pages": 68,
+   "words": 2087,
+   "min": 472,
+   "inbound": 4,
+   "minIn": 3,
+   "size": 139
+  },
+  "stories": {
+   "pages": 2,
+   "words": 495,
+   "min": 443,
+   "inbound": 4806,
+   "minIn": 1601,
+   "size": 78
+  },
+  "tajweed/*": {
+   "pages": 28,
+   "words": 558,
+   "min": 292,
+   "inbound": 690,
+   "minIn": 3,
+   "size": 78
+  },
+  "tajweed/*/*": {
+   "pages": 4,
+   "words": 1185,
+   "min": 904,
+   "inbound": 11,
+   "minIn": 8,
+   "size": 85
+  },
+  "tajweed": {
+   "pages": 2,
+   "words": 559,
+   "min": 489,
+   "inbound": 4806,
+   "minIn": 1601,
+   "size": 77
+  },
+  "terms": {
+   "pages": 19,
+   "words": 358,
+   "min": 293,
+   "inbound": 18,
+   "minIn": 18,
+   "size": 72
+  },
+  "topics/*": {
+   "pages": 646,
+   "words": 1343,
+   "min": 543,
+   "inbound": 29,
+   "minIn": 2,
+   "size": 115
+  },
+  "topics": {
+   "pages": 19,
+   "words": 571,
+   "min": 515,
+   "inbound": 687,
+   "minIn": 200,
+   "size": 86
+  },
+  "home": {
+   "pages": 19,
+   "words": 1777,
+   "min": 1535,
+   "inbound": 9236,
+   "minIn": 8028,
+   "size": 144
+  }
+ },
+ "sitemaps": {
+  "/sitemap-ayahs.xml": {
+   "urls": 6236,
+   "bytes": 1567800,
+   "lastmod": 0
+  },
+  "/sitemap-core.xml": {
+   "urls": 1610,
+   "bytes": 1773209,
+   "lastmod": 304
+  },
+  "/sitemap-index.xml": {
+   "urls": 4,
+   "bytes": 420,
+   "lastmod": 0
+  },
+  "/sitemap-quran.xml": {
+   "urls": 4272,
+   "bytes": 5437773,
+   "lastmod": 0
+  },
+  "/sitemap-reciters.xml": {
+   "urls": 528,
+   "bytes": 183825,
+   "lastmod": 0
+  }
+ },
+ "problems": {
+  "description under 70 characters": {
+   "n": 249,
+   "ex": [
+    "/ar/adhkar (38)",
+    "/ar/games/complete-ayah (63)",
+    "/ar/hadith/bukhari/1 (69)",
+    "/ar/hadith/bukhari/2 (69)",
+    "/ar/hadith/bukhari/3 (69)",
+    "/ar/hadith/ibnmajah/0 (69)",
+    "/ar/hadith/malik/10 (69)",
+    "/ar/hadith/malik/14 (68)",
+    "/ar/hadith/malik/15 (68)",
+    "/ar/hadith/malik/16 (69)",
+    "/ar/hadith/malik/17 (68)",
+    "/ar/hadith/malik/18 (68)",
+    "/ar/hadith/malik/2 (69)",
+    "/ar/hadith/malik/20 (67)",
+    "/ar/hadith/malik/21 (69)",
+    "/ar/hadith/malik/25 (69)",
+    "/ar/hadith/malik/3 (68)",
+    "/ar/hadith/malik/32 (67)",
+    "/ar/hadith/malik/35 (69)",
+    "/ar/hadith/malik/37 (69)",
+    "/ar/hadith/malik/40 (69)",
+    "/ar/hadith/malik/46 (69)",
+    "/ar/hadith/malik/5 (68)",
+    "/ar/hadith/malik/50 (69)",
+    "/ar/hadith/malik/51 (69)"
+   ]
+  },
+  "noindex": {
+   "n": 40,
+   "ex": [
+    "/ar/bookmarks",
+    "/ar/library",
+    "/ar/search",
+    "/bn/bookmarks",
+    "/bn/search",
+    "/en/bookmarks",
+    "/en/library",
+    "/en/search",
+    "/es/bookmarks",
+    "/es/search",
+    "/fa/bookmarks",
+    "/fa/search",
+    "/fr/bookmarks",
+    "/fr/search",
+    "/id/bookmarks",
+    "/id/search",
+    "/it/bookmarks",
+    "/it/search",
+    "/ms/bookmarks",
+    "/ms/search",
+    "/nl/bookmarks",
+    "/nl/search",
+    "/pt/bookmarks",
+    "/pt/search",
+    "/ru/bookmarks"
+   ]
+  },
+  "title over 70 characters": {
+   "n": 893,
+   "ex": [
+    "/ar/hadith/bukhari/43 (76) كتاب في الاستقراض وأداء الديون والحجر والتفليس — صحيح البخاري · كنوز المحراب",
+    "/ar/hifz (76) حفظ القرآن وتسميعه أونلاين مجانًا — تسميع بالصوت وتصحيح الحفظ · كنوز المحراب",
+    "/ar/reciters/riwayah/10 (78) قراء القرآن الكريم برواية ورش عن نافع من طريق أبي بكر الأصبهاني · كنوز المحراب",
+    "/ar/reciters/riwayah/8 (71) قراء القرآن الكريم برواية قالون عن نافع من طريق أبي نشيط · كنوز المحراب",
+    "/ar/reciters/riwayah/9 (78) قراء القرآن الكريم برواية قراءة يعقوب الحضرمي بروايتي رويس وروح · كنوز المحراب",
+    "/ar/topics/alkutub (72) الكتب السماوية: التوراة والإنجيل والزبور في القرآن الكريم · كنوز المحراب",
+    "/ar/topics/qissat-aldhabih (74) قصة الذبيح: رؤيا إبراهيم وفداء ابنه — آيات من القرآن الكريم · كنوز المحراب",
+    "/ar/topics/wiladat-isa (73) قصة مريم وولادة عيسى عليهما السلام — آيات من القرآن الكريم · كنوز المحراب",
+    "/bn/guides/ayah-video-maker (72) তিলাওয়াতসহ আয়াতের ভিডিও ও ছবি তৈরি করুন, শেয়ার করতে · কুনুজ আল মিহরাব",
+    "/bn/guides/quran-search (71) শব্দ বা বাক্যাংশ দিয়ে কুরআনে খুঁজুন, হরকতসহ বা ছাড়া · কুনুজ আল মিহরাব",
+    "/bn/guides/read-quran-online (82) মদিনার মুসহাফের লিপিতে অনলাইনে কুরআন পড়ুন, তাফসির ও তিলাওয়াতসহ · কুনুজ আল মিহরাব",
+    "/bn/hifz/ai-recitation (74) এআই দিয়ে কুরআন শোনানো: কীভাবে কাজ করে এবং এর সীমাবদ্ধতা · কুনুজ আল মিহরাব",
+    "/bn/hifz/guide (84) বিনামূল্যে অনলাইনে কুরআন হিফজ ও তিলাওয়াত: হিফজ পৃষ্ঠার নির্দেশিকা · কুনুজ আল মিহরাব",
+    "/bn/hifz/listen-and-repeat (79) শুনে, পুনরাবৃত্তি করে ও জুড়ে জুড়ে কীভাবে কুরআন মুখস্থ করবেন · কুনুজ আল মিহরাব",
+    "/bn/hifz/mushaf-page-a-day (73) মদিনার মুসহাফের চেহারায় দিনে মুসহাফের এক পৃষ্ঠা মুখস্থ · কুনুজ আল মিহরাব",
+    "/bn/hifz/recite-aloud (79) অনলাইনে জোরে কুরআন শোনান: শব্দে শব্দে আপনার মুখস্থ যাচাই করুন · কুনুজ আল মিহরাব",
+    "/bn/hifz/similar-ayahs (72) সদৃশ আয়াত (মুতাশাবিহাত) চিনুন ও পার্থক্য অনুশীলন করুন · কুনুজ আল মিহরাব",
+    "/bn/hifz (87) বিনামূল্যে অনলাইনে কুরআন মুখস্থ ও শোনান — জোরে পড়ে মুখস্থ যাচাই করুন · কুনুজ আল মিহরাব",
+    "/bn/quran/51 (71) সূরা Adh-Dhariyat: আরবি কুরআন পড়ুন ও তিলাওয়াত শুনুন · কুনুজ আল মিহরাব",
+    "/bn/quran/60 (72) সূরা Al-Mumtahanah: আরবি কুরআন পড়ুন ও তিলাওয়াত শুনুন · কুনুজ আল মিহরাব",
+    "/bn/quran/63 (71) সূরা Al-Munafiqun: আরবি কুরআন পড়ুন ও তিলাওয়াত শুনুন · কুনুজ আল মিহরাব",
+    "/bn/quran/73 (71) সূরা Al-Muzzammil: আরবি কুরআন পড়ুন ও তিলাওয়াত শুনুন · কুনুজ আল মিহরাব",
+    "/bn/quran/74 (73) সূরা Al-Muddaththir: আরবি কুরআন পড়ুন ও তিলাওয়াত শুনুন · কুনুজ আল মিহরাব",
+    "/bn/quran/83 (72) সূরা Al-Mutaffifin: আরবি কুরআন পড়ুন ও তিলাওয়াত শুনুন · কুনুজ আল মিহরাব",
+    "/bn/quran/88 (71) সূরা Al-Ghashiyah: আরবি কুরআন পড়ুন ও তিলাওয়াত শুনুন · কুনুজ আল মিহরাব"
+   ]
+  },
+  "under 3 internal links to it": {
+   "n": 6,
+   "ex": [
+    "/ar/hadith/dehlawi",
+    "/ar/hadith/nawawi",
+    "/ar/hadith/qudsi",
+    "/ar/topics/alsalah-ala-alnabi",
+    "/ar/topics/harut-marut",
+    "/en/quran/page/604"
+   ]
+  },
+  "hreflang to a page that does not exist": {
+   "n": 1241,
+   "ex": [
+    "/ar/stories/adam -> fr https://kunuzalmihrab.com/fr/stories/adam",
+    "/ar/stories/adam -> es https://kunuzalmihrab.com/es/stories/adam",
+    "/ar/stories/adam -> id https://kunuzalmihrab.com/id/stories/adam",
+    "/ar/stories/adam -> tr https://kunuzalmihrab.com/tr/stories/adam",
+    "/ar/stories/adam -> ur https://kunuzalmihrab.com/ur/stories/adam",
+    "/ar/stories/adam -> bn https://kunuzalmihrab.com/bn/stories/adam",
+    "/ar/stories/adam -> fa https://kunuzalmihrab.com/fa/stories/adam",
+    "/ar/stories/adam -> ms https://kunuzalmihrab.com/ms/stories/adam",
+    "/ar/stories/adam -> ru https://kunuzalmihrab.com/ru/stories/adam",
+    "/ar/stories/adam -> zh https://kunuzalmihrab.com/zh/stories/adam",
+    "/ar/stories/adam -> pt https://kunuzalmihrab.com/pt/stories/adam",
+    "/ar/stories/adam -> it https://kunuzalmihrab.com/it/stories/adam",
+    "/ar/stories/adam -> nl https://kunuzalmihrab.com/nl/stories/adam",
+    "/ar/stories/adam -> sq https://kunuzalmihrab.com/sq/stories/adam",
+    "/ar/stories/adam -> th https://kunuzalmihrab.com/th/stories/adam",
+    "/ar/stories/adam -> sw https://kunuzalmihrab.com/sw/stories/adam",
+    "/ar/stories/adam -> vi https://kunuzalmihrab.com/vi/stories/adam",
+    "/ar/stories/ayyub -> fr https://kunuzalmihrab.com/fr/stories/ayyub",
+    "/ar/stories/ayyub -> es https://kunuzalmihrab.com/es/stories/ayyub",
+    "/ar/stories/ayyub -> id https://kunuzalmihrab.com/id/stories/ayyub",
+    "/ar/stories/ayyub -> tr https://kunuzalmihrab.com/tr/stories/ayyub",
+    "/ar/stories/ayyub -> ur https://kunuzalmihrab.com/ur/stories/ayyub",
+    "/ar/stories/ayyub -> bn https://kunuzalmihrab.com/bn/stories/ayyub",
+    "/ar/stories/ayyub -> fa https://kunuzalmihrab.com/fa/stories/ayyub",
+    "/ar/stories/ayyub -> ms https://kunuzalmihrab.com/ms/stories/ayyub"
+   ]
+  },
+  "indexable but not in a sitemap": {
+   "n": 36,
+   "ex": [
+    "/ar/install",
+    "/bn/install",
+    "/bn/topics/musa-alkhidr",
+    "/en/install",
+    "/es/install",
+    "/es/topics/musa-alkhidr",
+    "/fa/install",
+    "/fa/topics/musa-alkhidr",
+    "/fr/install",
+    "/fr/topics/musa-alkhidr",
+    "/id/install",
+    "/id/topics/musa-alkhidr",
+    "/it/install",
+    "/it/topics/musa-alkhidr",
+    "/ms/install",
+    "/ms/topics/musa-alkhidr",
+    "/nl/install",
+    "/nl/topics/musa-alkhidr",
+    "/pt/install",
+    "/pt/topics/musa-alkhidr",
+    "/ru/install",
+    "/ru/topics/musa-alkhidr",
+    "/sq/install",
+    "/sq/topics/musa-alkhidr",
+    "/sw/install"
+   ]
+  }
+ },
+ "linkErrors": [
+  "link to a page redirected by the worker (302)|/ar/quran/page/__PAGE__ x7277 e.g. /ar/duas",
+  "link to a page redirected by the worker (302)|/ar/quran/juz/__JUZ__ x7277 e.g. /ar/duas",
+  "link to a page redirected by the worker (302)|/en/quran/page/__PAGE__ x868 e.g. /en/duas",
+  "link to a page redirected by the worker (302)|/en/quran/juz/__JUZ__ x868 e.g. /en/duas",
+  "link to a page redirected by the worker (302)|/ar/quran/page x604 e.g. /ar/quran/page/1",
+  "link to a page redirected by the worker (302)|/en/quran/page x604 e.g. /en/quran/page/1",
+  "broken link|/fr/stories x185 e.g. /ar/stories",
+  "broken link|/es/stories x185 e.g. /ar/stories",
+  "broken link|/id/stories x185 e.g. /ar/stories",
+  "broken link|/tr/stories x185 e.g. /ar/stories",
+  "broken link|/ur/stories x185 e.g. /ar/stories",
+  "broken link|/bn/stories x185 e.g. /ar/stories",
+  "broken link|/fa/stories x185 e.g. /ar/stories",
+  "broken link|/ms/stories x185 e.g. /ar/stories",
+  "broken link|/ru/stories x185 e.g. /ar/stories",
+  "broken link|/zh/stories x185 e.g. /ar/stories",
+  "broken link|/pt/stories x185 e.g. /ar/stories",
+  "broken link|/it/stories x185 e.g. /ar/stories",
+  "broken link|/nl/stories x185 e.g. /ar/stories",
+  "broken link|/sq/stories x185 e.g. /ar/stories",
+  "broken link|/th/stories x185 e.g. /ar/stories",
+  "broken link|/sw/stories x185 e.g. /ar/stories",
+  "broken link|/vi/stories x185 e.g. /ar/stories",
+  "link to a page redirected by the worker (302)|/bn/quran/page/1 x183 e.g. /bn/adhkar",
+  "link to a page redirected by the worker (302)|/bn/quran/juz/1 x183 e.g. /bn/adhkar",
+  "link to a page redirected by the worker (302)|/bn/quran/hizb/1 x183 e.g. /bn/adhkar",
+  "link to a page redirected by the worker (302)|/bn/tajweed x183 e.g. /bn/adhkar",
+  "link to a page redirected by the worker (302)|/bn/tajweed/practice x183 e.g. /bn/adhkar",
+  "link to a page redirected by the worker (302)|/bn/tajweed/check x183 e.g. /bn/adhkar",
+  "link to a page redirected by the worker (302)|/bn/encyclopedia x183 e.g. /bn/adhkar",
+  "link to a page redirected by the worker (302)|/bn/library x183 e.g. /bn/adhkar",
+  "link to a page redirected by the worker (302)|/bn/sources x183 e.g. /bn/adhkar",
+  "link to a page redirected by the worker (302)|/es/quran/page/1 x183 e.g. /es/adhkar",
+  "link to a page redirected by the worker (302)|/es/quran/juz/1 x183 e.g. /es/adhkar",
+  "link to a page redirected by the worker (302)|/es/quran/hizb/1 x183 e.g. /es/adhkar",
+  "link to a page redirected by the worker (302)|/es/tajweed x183 e.g. /es/adhkar",
+  "link to a page redirected by the worker (302)|/es/tajweed/practice x183 e.g. /es/adhkar",
+  "link to a page redirected by the worker (302)|/es/tajweed/check x183 e.g. /es/adhkar",
+  "link to a page redirected by the worker (302)|/es/encyclopedia x183 e.g. /es/adhkar",
+  "link to a page redirected by the worker (302)|/es/library x183 e.g. /es/adhkar",
+  "link to a page redirected by the worker (302)|/es/sources x183 e.g. /es/adhkar",
+  "link to a page redirected by the worker (302)|/fa/quran/page/1 x183 e.g. /fa/adhkar",
+  "link to a page redirected by the worker (302)|/fa/quran/juz/1 x183 e.g. /fa/adhkar",
+  "link to a page redirected by the worker (302)|/fa/quran/hizb/1 x183 e.g. /fa/adhkar",
+  "link to a page redirected by the worker (302)|/fa/tajweed x183 e.g. /fa/adhkar",
+  "link to a page redirected by the worker (302)|/fa/tajweed/practice x183 e.g. /fa/adhkar",
+  "link to a page redirected by the worker (302)|/fa/tajweed/check x183 e.g. /fa/adhkar",
+  "link to a page redirected by the worker (302)|/fa/encyclopedia x183 e.g. /fa/adhkar",
+  "link to a page redirected by the worker (302)|/fa/library x183 e.g. /fa/adhkar",
+  "link to a page redirected by the worker (302)|/fa/sources x183 e.g. /fa/adhkar",
+  "link to a page redirected by the worker (302)|/fr/quran/page/1 x183 e.g. /fr/adhkar",
+  "link to a page redirected by the worker (302)|/fr/quran/juz/1 x183 e.g. /fr/adhkar",
+  "link to a page redirected by the worker (302)|/fr/quran/hizb/1 x183 e.g. /fr/adhkar",
+  "link to a page redirected by the worker (302)|/fr/tajweed x183 e.g. /fr/adhkar",
+  "link to a page redirected by the worker (302)|/fr/tajweed/practice x183 e.g. /fr/adhkar",
+  "link to a page redirected by the worker (302)|/fr/tajweed/check x183 e.g. /fr/adhkar",
+  "link to a page redirected by the worker (302)|/fr/encyclopedia x183 e.g. /fr/adhkar",
+  "link to a page redirected by the worker (302)|/fr/library x183 e.g. /fr/adhkar",
+  "link to a page redirected by the worker (302)|/fr/sources x183 e.g. /fr/adhkar",
+  "link to a page redirected by the worker (302)|/id/quran/page/1 x183 e.g. /id/adhkar",
+  "link to a page redirected by the worker (302)|/id/quran/juz/1 x183 e.g. /id/adhkar",
+  "link to a page redirected by the worker (302)|/id/quran/hizb/1 x183 e.g. /id/adhkar",
+  "link to a page redirected by the worker (302)|/id/tajweed x183 e.g. /id/adhkar",
+  "link to a page redirected by the worker (302)|/id/tajweed/practice x183 e.g. /id/adhkar",
+  "link to a page redirected by the worker (302)|/id/tajweed/check x183 e.g. /id/adhkar",
+  "link to a page redirected by the worker (302)|/id/encyclopedia x183 e.g. /id/adhkar",
+  "link to a page redirected by the worker (302)|/id/library x183 e.g. /id/adhkar",
+  "link to a page redirected by the worker (302)|/id/sources x183 e.g. /id/adhkar",
+  "link to a page redirected by the worker (302)|/it/quran/page/1 x183 e.g. /it/adhkar",
+  "link to a page redirected by the worker (302)|/it/quran/juz/1 x183 e.g. /it/adhkar",
+  "link to a page redirected by the worker (302)|/it/quran/hizb/1 x183 e.g. /it/adhkar",
+  "link to a page redirected by the worker (302)|/it/tajweed x183 e.g. /it/adhkar",
+  "link to a page redirected by the worker (302)|/it/tajweed/practice x183 e.g. /it/adhkar",
+  "link to a page redirected by the worker (302)|/it/tajweed/check x183 e.g. /it/adhkar",
+  "link to a page redirected by the worker (302)|/it/encyclopedia x183 e.g. /it/adhkar",
+  "link to a page redirected by the worker (302)|/it/library x183 e.g. /it/adhkar",
+  "link to a page redirected by the worker (302)|/it/sources x183 e.g. /it/adhkar",
+  "link to a page redirected by the worker (302)|/ms/quran/page/1 x183 e.g. /ms/adhkar",
+  "link to a page redirected by the worker (302)|/ms/quran/juz/1 x183 e.g. /ms/adhkar",
+  "link to a page redirected by the worker (302)|/ms/quran/hizb/1 x183 e.g. /ms/adhkar"
+ ],
+ "linkErrorCount": 5794,
+ "duplicateTitles": 93,
+ "duplicateTitleExamples": [
+  [
+   "Adhkar & tasbih · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/adhkar",
+    "/es/adhkar",
+    "/fr/adhkar",
+    "/id/adhkar"
+   ]
+  ],
+  [
+   "The 99 Names of Allah · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/asmaa",
+    "/es/asmaa",
+    "/fr/asmaa",
+    "/id/asmaa"
+   ]
+  ],
+  [
+   "“Our Lord” in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/duas",
+    "/es/duas",
+    "/fr/duas",
+    "/id/duas"
+   ]
+  ],
+  [
+   "Explore · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/explore",
+    "/es/explore",
+    "/fr/explore",
+    "/id/explore"
+   ]
+  ],
+  [
+   "How many ayahs? · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/games/ayah-count",
+    "/es/games/ayah-count",
+    "/fr/games/ayah-count",
+    "/id/games/ayah-count"
+   ]
+  ],
+  [
+   "Complete the ayah · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/games/complete-ayah",
+    "/es/games/complete-ayah",
+    "/fr/games/complete-ayah",
+    "/id/games/complete-ayah"
+   ]
+  ],
+  [
+   "Which surah? · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/games/which-surah",
+    "/es/games/which-surah",
+    "/fr/games/which-surah",
+    "/id/games/which-surah"
+   ]
+  ],
+  [
+   "Test your memorization · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/games",
+    "/es/games",
+    "/fr/games",
+    "/id/games"
+   ]
+  ],
+  [
+   "Hadith · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/hadith",
+    "/es/hadith",
+    "/fr/hadith",
+    "/id/hadith"
+   ]
+  ],
+  [
+   "Install Kunuz Al Mihrab on your screen · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/install",
+    "/es/install",
+    "/fr/install",
+    "/id/install"
+   ]
+  ],
+  [
+   "Finish the Quran (khatma) · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/khatma",
+    "/es/khatma",
+    "/fr/khatma",
+    "/id/khatma"
+   ]
+  ],
+  [
+   "Ayah video & image maker · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/media",
+    "/es/media",
+    "/fr/media",
+    "/id/media"
+   ]
+  ],
+  [
+   "Prayer times and qibla direction from your location · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/prayer",
+    "/es/prayer",
+    "/fr/prayer",
+    "/id/prayer"
+   ]
+  ],
+  [
+   "Qibla direction · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/qibla",
+    "/es/qibla",
+    "/fr/qibla",
+    "/id/qibla"
+   ]
+  ],
+  [
+   "Index of the surahs of the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/quran/fahras",
+    "/es/quran/fahras",
+    "/fr/quran/fahras",
+    "/id/quran/fahras"
+   ]
+  ],
+  [
+   "The 14 ayahs of prostration (sajdah) in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/quran/sajdah",
+    "/es/quran/sajdah",
+    "/fr/quran/sajdah",
+    "/id/quran/sajdah"
+   ]
+  ],
+  [
+   "Quran radio · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/radio",
+    "/es/radio",
+    "/fr/radio",
+    "/id/radio"
+   ]
+  ],
+  [
+   "Terms of use · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/terms",
+    "/es/terms",
+    "/fr/terms",
+    "/id/terms"
+   ]
+  ],
+  [
+   "Justice in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/adl",
+    "/es/topics/adl",
+    "/fr/topics/adl",
+    "/id/topics/adl"
+   ]
+  ],
+  [
+   "Signs in creation in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/creation",
+    "/es/topics/creation",
+    "/fr/topics/creation",
+    "/id/topics/creation"
+   ]
+  ],
+  [
+   "Death and the hereafter in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/death",
+    "/es/topics/death",
+    "/fr/topics/death",
+    "/id/topics/death"
+   ]
+  ],
+  [
+   "Remembrance of Allah in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/dhikr",
+    "/es/topics/dhikr",
+    "/fr/topics/dhikr",
+    "/id/topics/dhikr"
+   ]
+  ],
+  [
+   "Supplication in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/dua",
+    "/es/topics/dua",
+    "/fr/topics/dua",
+    "/id/topics/dua"
+   ]
+  ],
+  [
+   "Family and marriage in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/family",
+    "/es/topics/family",
+    "/fr/topics/family",
+    "/id/topics/family"
+   ]
+  ],
+  [
+   "Forgiveness in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/forgiveness",
+    "/es/topics/forgiveness",
+    "/fr/topics/forgiveness",
+    "/id/topics/forgiveness"
+   ]
+  ],
+  [
+   "Hajj in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/hajj",
+    "/es/topics/hajj",
+    "/fr/topics/hajj",
+    "/id/topics/hajj"
+   ]
+  ],
+  [
+   "Truthfulness in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/honesty",
+    "/es/topics/honesty",
+    "/fr/topics/honesty",
+    "/id/topics/honesty"
+   ]
+  ],
+  [
+   "Knowledge in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/ilm",
+    "/es/topics/ilm",
+    "/fr/topics/ilm",
+    "/id/topics/ilm"
+   ]
+  ],
+  [
+   "Paradise in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/jannah",
+    "/es/topics/jannah",
+    "/fr/topics/jannah",
+    "/id/topics/jannah"
+   ]
+  ],
+  [
+   "The Prophet's character in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/mercy_prophet",
+    "/es/topics/mercy_prophet",
+    "/fr/topics/mercy_prophet",
+    "/id/topics/mercy_prophet"
+   ]
+  ],
+  [
+   "The orphan in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/orphans",
+    "/es/topics/orphans",
+    "/fr/topics/orphans",
+    "/id/topics/orphans"
+   ]
+  ],
+  [
+   "Kindness to parents in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/parents",
+    "/es/topics/parents",
+    "/fr/topics/parents",
+    "/id/topics/parents"
+   ]
+  ],
+  [
+   "The prophets in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/prophets",
+    "/es/topics/prophets",
+    "/fr/topics/prophets",
+    "/id/topics/prophets"
+   ]
+  ],
+  [
+   "Allah's mercy in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/rahmah",
+    "/es/topics/rahmah",
+    "/fr/topics/rahmah",
+    "/id/topics/rahmah"
+   ]
+  ],
+  [
+   "Patience in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/sabr",
+    "/es/topics/sabr",
+    "/fr/topics/sabr",
+    "/id/topics/sabr"
+   ]
+  ],
+  [
+   "Prayer in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/salah",
+    "/es/topics/salah",
+    "/fr/topics/salah",
+    "/id/topics/salah"
+   ]
+  ],
+  [
+   "Gratitude in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/shukr",
+    "/es/topics/shukr",
+    "/fr/topics/shukr",
+    "/id/topics/shukr"
+   ]
+  ],
+  [
+   "Fasting in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/siyam",
+    "/es/topics/siyam",
+    "/fr/topics/siyam",
+    "/id/topics/siyam"
+   ]
+  ],
+  [
+   "Taqwa (God-consciousness) in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/taqwa",
+    "/es/topics/taqwa",
+    "/fr/topics/taqwa",
+    "/id/topics/taqwa"
+   ]
+  ],
+  [
+   "Trust in Allah in the Quran · Kunuz Al Mihrab",
+   14,
+   [
+    "/en/topics/tawakkul",
+    "/es/topics/tawakkul",
+    "/fr/topics/tawakkul",
+    "/id/topics/tawakkul"
+   ]
+  ]
+ ],
+ "duplicateDescriptions": 65,
+ "duplicateDescriptionExamples": [
+  [
+   "A counter for daily adhkar and a digital tasbih.",
+   18,
+   [
+    "/bn/adhkar",
+    "/en/adhkar",
+    "/es/adhkar",
+    "/fa/adhkar"
+   ]
+  ],
+  [
+   "The ninety-nine names as at-Tirmidhi narrates them, with each name's meaning and",
+   18,
+   [
+    "/bn/asmaa",
+    "/en/asmaa",
+    "/es/asmaa",
+    "/fa/asmaa"
+   ]
+  ],
+  [
+   "Every place where people call on their Lord with “Rabbana” (our Lord) — 61 ayahs",
+   18,
+   [
+    "/bn/duas",
+    "/en/duas",
+    "/es/duas",
+    "/fa/duas"
+   ]
+  ],
+  [
+   "Surahs and passages people read often, topics to look up in the Quran, and every",
+   18,
+   [
+    "/bn/explore",
+    "/en/explore",
+    "/es/explore",
+    "/fa/explore"
+   ]
+  ],
+  [
+   "A surah of the Quran is named: pick how many ayahs it has. To get to know the su",
+   18,
+   [
+    "/bn/games/ayah-count",
+    "/en/games/ayah-count",
+    "/es/games/ayah-count",
+    "/fa/games/ayah-count"
+   ]
+  ],
+  [
+   "An ayah is shown with one word missing: pick the right word. For reviewing what ",
+   18,
+   [
+    "/bn/games/complete-ayah",
+    "/en/games/complete-ayah",
+    "/es/games/complete-ayah",
+    "/fa/games/complete-ayah"
+   ]
+  ],
+  [
+   "An ayah of the Quran is shown: pick the surah it is from. To get to know the sur",
+   18,
+   [
+    "/bn/games/which-surah",
+    "/en/games/which-surah",
+    "/es/games/which-surah",
+    "/fa/games/which-surah"
+   ]
+  ],
+  [
+   "Short exercises to review what you memorized and get to know the surahs, built o",
+   18,
+   [
+    "/bn/games",
+    "/en/games",
+    "/es/games",
+    "/fa/games"
+   ]
+  ],
+  [
+   "Prophetic hadith with explanation, grading and sources, arranged by topic.",
+   18,
+   [
+    "/bn/hadith",
+    "/en/hadith",
+    "/es/hadith",
+    "/fa/hadith"
+   ]
+  ],
+  [
+   "The site works as an app without a store: an icon on your screen, full screen wi",
+   18,
+   [
+    "/bn/install",
+    "/en/install",
+    "/es/install",
+    "/fa/install"
+   ]
+  ],
+  [
+   "Pick how many days you want to finish the Quran in. We split the 604 mushaf page",
+   18,
+   [
+    "/bn/khatma",
+    "/en/khatma",
+    "/es/khatma",
+    "/fa/khatma"
+   ]
+  ],
+  [
+   "Choose ayahs, a reciter and a background, then download a video with the recitat",
+   18,
+   [
+    "/bn/media",
+    "/en/media",
+    "/es/media",
+    "/fa/media"
+   ]
+  ],
+  [
+   "Today's prayer times for your location, the time left until the next prayer, and",
+   18,
+   [
+    "/bn/prayer",
+    "/en/prayer",
+    "/es/prayer",
+    "/fa/prayer"
+   ]
+  ],
+  [
+   "Privacy at Kunuz Al Mihrab: The site needs no account and has no advertising.",
+   18,
+   [
+    "/bn/privacy",
+    "/en/privacy",
+    "/es/privacy",
+    "/fa/privacy"
+   ]
+  ],
+  [
+   "Turn until the Kaaba stands under the arrow: that is the qibla.",
+   18,
+   [
+    "/bn/qibla",
+    "/en/qibla",
+    "/es/qibla",
+    "/fa/qibla"
+   ]
+  ],
+  [
+   "All 114 surahs of the Quran: number of ayahs, Makki or Madani (86 Makki, 28 Mada",
+   18,
+   [
+    "/bn/quran/fahras",
+    "/en/quran/fahras",
+    "/es/quran/fahras",
+    "/fa/quran/fahras"
+   ]
+  ],
+  [
+   "Index of the 114 surahs of the Holy Quran with verse counts and place of revelat",
+   18,
+   [
+    "/bn/quran",
+    "/en/quran",
+    "/es/quran",
+    "/fa/quran"
+   ]
+  ],
+  [
+   "Pick a station and the recitations play on their own, without end, in random ord",
+   18,
+   [
+    "/bn/radio",
+    "/en/radio",
+    "/es/radio",
+    "/fa/radio"
+   ]
+  ],
+  [
+   "Terms of use of Kunuz Al Mihrab: Kunuz Al Mihrab is entirely free, built as an o",
+   18,
+   [
+    "/bn/terms",
+    "/en/terms",
+    "/es/terms",
+    "/fa/terms"
+   ]
+  ],
+  [
+   "8 ayahs of the Quran about Justice, from Surahs An-Nisa, Al-Ma'idah, Al-An'am, A",
+   18,
+   [
+    "/bn/topics/adl",
+    "/en/topics/adl",
+    "/es/topics/adl",
+    "/fa/topics/adl"
+   ]
+  ],
+  [
+   "19 ayahs of the Quran about Signs in creation, from Surahs Al-Baqarah, Ali 'Imra",
+   18,
+   [
+    "/bn/topics/creation",
+    "/en/topics/creation",
+    "/es/topics/creation",
+    "/fa/topics/creation"
+   ]
+  ],
+  [
+   "14 ayahs of the Quran about Death and the hereafter, from Surahs Ali 'Imran, An-",
+   18,
+   [
+    "/bn/topics/death",
+    "/en/topics/death",
+    "/es/topics/death",
+    "/fa/topics/death"
+   ]
+  ],
+  [
+   "11 ayahs of the Quran about Remembrance of Allah, from Surahs Al-Baqarah, Ali 'I",
+   18,
+   [
+    "/bn/topics/dhikr",
+    "/en/topics/dhikr",
+    "/es/topics/dhikr",
+    "/fa/topics/dhikr"
+   ]
+  ],
+  [
+   "19 ayahs of the Quran about Supplication, from Surahs Al-Baqarah, Ali 'Imran, Al",
+   18,
+   [
+    "/bn/topics/dua",
+    "/en/topics/dua",
+    "/es/topics/dua",
+    "/fa/topics/dua"
+   ]
+  ],
+  [
+   "8 ayahs of the Quran about Family and marriage, from Surahs Al-Baqarah, An-Nisa,",
+   18,
+   [
+    "/bn/topics/family",
+    "/en/topics/family",
+    "/es/topics/family",
+    "/fa/topics/family"
+   ]
+  ],
+  [
+   "10 ayahs of the Quran about Forgiveness, from Surahs Ali 'Imran, Al-A'raf, An-Nu",
+   18,
+   [
+    "/bn/topics/forgiveness",
+    "/en/topics/forgiveness",
+    "/es/topics/forgiveness",
+    "/fa/topics/forgiveness"
+   ]
+  ],
+  [
+   "11 ayahs of the Quran about Hajj, from Surahs Al-Baqarah, Ali 'Imran, Al-Ma'idah",
+   18,
+   [
+    "/bn/topics/hajj",
+    "/en/topics/hajj",
+    "/es/topics/hajj",
+    "/fa/topics/hajj"
+   ]
+  ],
+  [
+   "7 ayahs of the Quran about Truthfulness, from Surahs Al-Ma'idah, At-Tawbah, Al-A",
+   18,
+   [
+    "/bn/topics/honesty",
+    "/en/topics/honesty",
+    "/es/topics/honesty",
+    "/fa/topics/honesty"
+   ]
+  ],
+  [
+   "13 ayahs of the Quran about Knowledge, from Surahs Al-Baqarah, Ali 'Imran, Al-Is",
+   18,
+   [
+    "/bn/topics/ilm",
+    "/en/topics/ilm",
+    "/es/topics/ilm",
+    "/fa/topics/ilm"
+   ]
+  ],
+  [
+   "14 ayahs of the Quran about Paradise, from Surahs Al-Baqarah, Ali 'Imran, At-Taw",
+   18,
+   [
+    "/bn/topics/jannah",
+    "/en/topics/jannah",
+    "/es/topics/jannah",
+    "/fa/topics/jannah"
+   ]
+  ],
+  [
+   "8 ayahs of the Quran about The Prophet's character, from Surahs Ali 'Imran, At-T",
+   18,
+   [
+    "/bn/topics/mercy_prophet",
+    "/en/topics/mercy_prophet",
+    "/es/topics/mercy_prophet",
+    "/fa/topics/mercy_prophet"
+   ]
+  ],
+  [
+   "13 ayahs of the Quran about The orphan, from Surahs Al-Baqarah, An-Nisa, Al-An'a",
+   18,
+   [
+    "/bn/topics/orphans",
+    "/en/topics/orphans",
+    "/es/topics/orphans",
+    "/fa/topics/orphans"
+   ]
+  ],
+  [
+   "11 ayahs of the Quran about Kindness to parents, from Surahs Al-Baqarah, An-Nisa",
+   18,
+   [
+    "/bn/topics/parents",
+    "/en/topics/parents",
+    "/es/topics/parents",
+    "/fa/topics/parents"
+   ]
+  ],
+  [
+   "13 ayahs of the Quran about The prophets, from Surahs Al-Baqarah, Ali 'Imran, An",
+   18,
+   [
+    "/bn/topics/prophets",
+    "/en/topics/prophets",
+    "/es/topics/prophets",
+    "/fa/topics/prophets"
+   ]
+  ],
+  [
+   "14 ayahs of the Quran about Allah's mercy, from Surahs Al-Fatihah, Ali 'Imran, A",
+   18,
+   [
+    "/bn/topics/rahmah",
+    "/en/topics/rahmah",
+    "/es/topics/rahmah",
+    "/fa/topics/rahmah"
+   ]
+  ],
+  [
+   "22 ayahs of the Quran about Patience, from Surahs Al-Baqarah, Ali 'Imran, Al-Anf",
+   18,
+   [
+    "/bn/topics/sabr",
+    "/en/topics/sabr",
+    "/es/topics/sabr",
+    "/fa/topics/sabr"
+   ]
+  ],
+  [
+   "19 ayahs of the Quran about Prayer, from Surahs Al-Baqarah, An-Nisa, Hud, Ibrahi",
+   18,
+   [
+    "/bn/topics/salah",
+    "/en/topics/salah",
+    "/es/topics/salah",
+    "/fa/topics/salah"
+   ]
+  ],
+  [
+   "11 ayahs of the Quran about Gratitude, from Surahs Al-Baqarah, Ibrahim, An-Nahl,",
+   18,
+   [
+    "/bn/topics/shukr",
+    "/en/topics/shukr",
+    "/es/topics/shukr",
+    "/fa/topics/shukr"
+   ]
+  ],
+  [
+   "5 ayahs of the Quran about Fasting, from Surahs Al-Baqarah, Al-Ahzab, each with ",
+   18,
+   [
+    "/bn/topics/siyam",
+    "/en/topics/siyam",
+    "/es/topics/siyam",
+    "/fa/topics/siyam"
+   ]
+  ],
+  [
+   "15 ayahs of the Quran about Taqwa (God-consciousness), from Surahs Al-Baqarah, A",
+   18,
+   [
+    "/bn/topics/taqwa",
+    "/en/topics/taqwa",
+    "/es/topics/taqwa",
+    "/fa/topics/taqwa"
+   ]
+  ]
+ ],
+ "duplicateBodies": 18,
+ "duplicateBodyExamples": [
+  [
+   3,
+   [
+    "/en/adhkar",
+    "/it/adhkar",
+    "/nl/adhkar"
+   ]
+  ],
+  [
+   3,
+   [
+    "/en/asmaa",
+    "/it/asmaa",
+    "/nl/asmaa"
+   ]
+  ],
+  [
+   3,
+   [
+    "/en/explore",
+    "/it/explore",
+    "/nl/explore"
+   ]
+  ],
+  [
+   3,
+   [
+    "/en/games/ayah-count",
+    "/it/games/ayah-count",
+    "/nl/games/ayah-count"
+   ]
+  ],
+  [
+   3,
+   [
+    "/en/games/complete-ayah",
+    "/it/games/complete-ayah",
+    "/nl/games/complete-ayah"
+   ]
+  ],
+  [
+   3,
+   [
+    "/en/games/which-surah",
+    "/it/games/which-surah",
+    "/nl/games/which-surah"
+   ]
+  ],
+  [
+   3,
+   [
+    "/en/games",
+    "/it/games",
+    "/nl/games"
+   ]
+  ],
+  [
+   3,
+   [
+    "/en/hadith",
+    "/it/hadith",
+    "/nl/hadith"
+   ]
+  ],
+  [
+   3,
+   [
+    "/en/install",
+    "/it/install",
+    "/nl/install"
+   ]
+  ],
+  [
+   3,
+   [
+    "/en/khatma",
+    "/it/khatma",
+    "/nl/khatma"
+   ]
+  ],
+  [
+   3,
+   [
+    "/en/media",
+    "/it/media",
+    "/nl/media"
+   ]
+  ],
+  [
+   3,
+   [
+    "/en/prayer",
+    "/it/prayer",
+    "/nl/prayer"
+   ]
+  ],
+  [
+   3,
+   [
+    "/en/privacy",
+    "/it/privacy",
+    "/nl/privacy"
+   ]
+  ],
+  [
+   3,
+   [
+    "/en/qibla",
+    "/it/qibla",
+    "/nl/qibla"
+   ]
+  ],
+  [
+   3,
+   [
+    "/en/radio",
+    "/it/radio",
+    "/nl/radio"
+   ]
+  ],
+  [
+   3,
+   [
+    "/en/terms",
+    "/it/terms",
+    "/nl/terms"
+   ]
+  ],
+  [
+   3,
+   [
+    "/en/topics",
+    "/it/topics",
+    "/nl/topics"
+   ]
+  ],
+  [
+   2,
+   [
+    "/it/duas",
+    "/nl/duas"
+   ]
+  ]
+ ],
+ "englishInOtherLanguages": {
+  "adhkar": {
+   "pages": 17,
+   "enWords": 868,
+   "words": 6207,
+   "titleEn": 17,
+   "exTitle": "/bn/adhkar: Adhkar & tasbih · কুনুজ আল মিহরাব"
+  },
+  "asmaa": {
+   "pages": 17,
+   "enWords": 3027,
+   "words": 21558,
+   "titleEn": 17,
+   "exTitle": "/bn/asmaa: The 99 Names of Allah · কুনুজ আল মিহরাব"
+  },
+  "bookmarks": {
+   "pages": 17,
+   "enWords": 987,
+   "words": 5255,
+   "titleEn": 17,
+   "exTitle": "/bn/bookmarks: Saved ayahs · কুনুজ আল মিহরাব"
+  },
+  "contact": {
+   "pages": 17,
+   "enWords": 821,
+   "words": 5329,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "duas": {
+   "pages": 17,
+   "enWords": 987,
+   "words": 49302,
+   "titleEn": 17,
+   "exTitle": "/bn/duas: “Our Lord” in the Quran · কুনুজ আল মিহরাব"
+  },
+  "explore": {
+   "pages": 17,
+   "enWords": 1395,
+   "words": 7822,
+   "titleEn": 17,
+   "exTitle": "/bn/explore: Explore · কুনুজ আল মিহরাব"
+  },
+  "games/*": {
+   "pages": 51,
+   "enWords": 3080,
+   "words": 20219,
+   "titleEn": 51,
+   "exTitle": "/bn/games/ayah-count: How many ayahs? · কুনুজ আল মিহরাব"
+  },
+  "games": {
+   "pages": 17,
+   "enWords": 1106,
+   "words": 5629,
+   "titleEn": 17,
+   "exTitle": "/bn/games: Test your memorization · কুনুজ আল মিহরাব"
+  },
+  "guides/*": {
+   "pages": 102,
+   "enWords": 5064,
+   "words": 43361,
+   "titleEn": 1,
+   "exTitle": "/nl/guides/quran-search: Zoeken in de Koran op woord of zin, met of zonder klinkertekens · Kunuz Al Mihrab"
+  },
+  "guides": {
+   "pages": 17,
+   "enWords": 842,
+   "words": 12897,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "hadith": {
+   "pages": 17,
+   "enWords": 868,
+   "words": 5595,
+   "titleEn": 17,
+   "exTitle": "/bn/hadith: Hadith · কুনুজ আল মিহরাব"
+  },
+  "hifz/*": {
+   "pages": 170,
+   "enWords": 8360,
+   "words": 104103,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "hifz": {
+   "pages": 17,
+   "enWords": 2377,
+   "words": 33525,
+   "titleEn": 9,
+   "exTitle": "/fa/hifz: Memorize and recite the Quran online for free — check your memorization aloud · کنوز المحراب"
+  },
+  "install": {
+   "pages": 17,
+   "enWords": 1514,
+   "words": 7499,
+   "titleEn": 17,
+   "exTitle": "/bn/install: Install Kunuz Al Mihrab on your screen · কুনুজ আল মিহরাব"
+  },
+  "khatma": {
+   "pages": 17,
+   "enWords": 1242,
+   "words": 6054,
+   "titleEn": 17,
+   "exTitle": "/bn/khatma: Finish the Quran (khatma) · কুনুজ আল মিহরাব"
+  },
+  "media": {
+   "pages": 17,
+   "enWords": 1055,
+   "words": 10610,
+   "titleEn": 17,
+   "exTitle": "/bn/media: Ayah video & image maker · কুনুজ আল মিহরাব"
+  },
+  "prayer": {
+   "pages": 17,
+   "enWords": 1208,
+   "words": 6938,
+   "titleEn": 17,
+   "exTitle": "/bn/prayer: Prayer times and qibla direction from your location · কুনুজ আল মিহরাব"
+  },
+  "privacy": {
+   "pages": 17,
+   "enWords": 1769,
+   "words": 7641,
+   "titleEn": 2,
+   "exTitle": "/it/privacy: Privacy · Kunuz Al Mihrab"
+  },
+  "qibla": {
+   "pages": 17,
+   "enWords": 987,
+   "words": 5272,
+   "titleEn": 17,
+   "exTitle": "/bn/qibla: Qibla direction · কুনুজ আল মিহরাব"
+  },
+  "quran/*": {
+   "pages": 1972,
+   "enWords": 105914,
+   "words": 4832392,
+   "titleEn": 262,
+   "exTitle": "/bn/quran/fahras: Index of the surahs of the Quran · কুনুজ আল মিহরাব"
+  },
+  "quran": {
+   "pages": 17,
+   "enWords": 969,
+   "words": 28067,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "radio": {
+   "pages": 17,
+   "enWords": 1072,
+   "words": 7363,
+   "titleEn": 17,
+   "exTitle": "/bn/radio: Quran radio · কুনুজ আল মিহরাব"
+  },
+  "reciters": {
+   "pages": 17,
+   "enWords": 953,
+   "words": 41453,
+   "titleEn": 0,
+   "exTitle": ""
+  },
+  "search": {
+   "pages": 17,
+   "enWords": 820,
+   "words": 5036,
+   "titleEn": 1,
+   "exTitle": "/nl/search: Zoeken in de Heilige Koran · Kunuz Al Mihrab"
+  },
+  "terms": {
+   "pages": 17,
+   "enWords": 1225,
+   "words": 6139,
+   "titleEn": 17,
+   "exTitle": "/bn/terms: Terms of use · কুনুজ আল মিহরাব"
+  },
+  "topics/*": {
+   "pages": 425,
+   "enWords": 25082,
+   "words": 403138,
+   "titleEn": 425,
+   "exTitle": "/bn/topics/adl: Justice in the Quran · কুনুজ আল মিহরাব"
+  },
+  "topics": {
+   "pages": 17,
+   "enWords": 1786,
+   "words": 8757,
+   "titleEn": 17,
+   "exTitle": "/bn/topics: Topics in the Quran · কুনুজ আল মিহরাব"
+  },
+  "": {
+   "pages": 17,
+   "enWords": 1089,
+   "words": 30299,
+   "titleEn": 2,
+   "exTitle": "/it: Il tuo Corano e il tuo sapere, in tasca · Kunuz Al Mihrab"
+  }
+ }
+}
