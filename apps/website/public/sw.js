@@ -13,8 +13,9 @@ const VERSION = "kunuz-v2"; // cache names; keep in step with src/scripts/offlin
 const PAGES = `${VERSION}-pages`;
 const STATIC = `${VERSION}-static`;
 const AUDIO = "kunuz-audio"; // survives VERSION changes: downloads are the listener's
+const BOOKS = "kunuz-books"; // the same for books the reader saved
 const START = ["/ar", "/en", "/manifest.webmanifest", "/favicon.svg", "/icon-192.png"];
-const SLOW_MS = 3500; // how long to wait for the network before showing a saved page
+const SLOW_MS = 2000; // how long to wait for the network before showing a saved page
 const MATCH = { ignoreSearch: true, ignoreVary: true };
 
 /** Pages are addresses without a file extension, outside the API and audio routes. */
@@ -52,21 +53,28 @@ function offlinePage(path) {
 }
 
 /** Network first with a time limit when a saved copy exists; saved copy or offline page otherwise. */
-async function page(req, url) {
+async function page(event, url) {
+  const req = event.request;
   const key = new Request(url.origin + (url.pathname === "/" ? "/ar" : url.pathname.replace(/\/$/, "")));
   const saved = await caches.match(key, MATCH);
-  const network = fetch(req).then((res) => {
-    if (res.ok && !res.redirected) {
-      const copy = res.clone();
-      caches.open(PAGES).then((c) => c.put(key, copy));
-    }
-    return res;
-  });
+  // The browser asks for the page while this file is still starting (see "activate"); on a slow phone
+  // that start alone can take a few hundred milliseconds.
+  const early = Promise.resolve(event.preloadResponse).catch(() => undefined);
+  const network = early
+    .then((res) => res ?? fetch(req))
+    .then((res) => {
+      if (res.ok && !res.redirected) {
+        const copy = res.clone();
+        caches.open(PAGES).then((c) => c.put(key, copy));
+      }
+      return res;
+    });
+  event.waitUntil(network.catch(() => {})); // keeps updating the saved copy after the answer
   if (saved) {
     const slow = new Promise((resolve) => setTimeout(() => resolve(null), SLOW_MS));
     const fresh = await Promise.race([network.catch(() => null), slow]);
-    if (fresh && (fresh.ok || fresh.status === 404 || fresh.redirected)) return fresh;
-    network.catch(() => {}); // keeps updating the saved copy in the background
+    const moved = fresh?.redirected || fresh?.type === "opaqueredirect";
+    if (fresh && (fresh.ok || fresh.status === 404 || moved)) return fresh;
     return saved;
   }
   try {
@@ -90,8 +98,13 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((k) => k !== AUDIO && !k.startsWith(VERSION)).map((k) => caches.delete(k))),
+        Promise.all(
+          keys
+            .filter((k) => k !== AUDIO && k !== BOOKS && !k.startsWith(VERSION))
+            .map((k) => caches.delete(k)),
+        ),
       )
+      .then(() => self.registration.navigationPreload?.enable())
       .then(() => self.clients.claim()),
   );
 });
@@ -126,7 +139,7 @@ async function partial(saved, range) {
 const isStatic = (path) =>
   path.startsWith("/_astro/") ||
   path.startsWith("/brand/") ||
-  /\.(?:woff2?|png|svg|ico|webmanifest)$/.test(path);
+  /\.(?:woff2?|png|webp|svg|ico|webmanifest)$/.test(path);
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
@@ -160,12 +173,13 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Small data files (the audio catalogue): fresh when online, the saved copy when offline.
+  // Small data files (the audio catalogue): fresh when online, the saved copy when offline. Book files
+  // are saved only when the reader asks for the book.
   if (url.pathname.startsWith("/data/")) {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res.ok) {
+          if (res.ok && !url.pathname.startsWith("/data/books/")) {
             const copy = res.clone();
             caches.open(PAGES).then((c) => c.put(req, copy));
           }
@@ -193,23 +207,27 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (req.mode === "navigate" || isPage(url.pathname)) {
-    event.respondWith(page(req, url));
+    event.respondWith(page(event, url));
     return;
   }
 
   if (isStatic(url.pathname)) {
+    const load = () =>
+      fetch(req).then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          event.waitUntil(caches.open(STATIC).then((c) => c.put(req, copy)));
+        }
+        return res;
+      });
     event.respondWith(
-      caches.match(req, MATCH).then(
-        (saved) =>
-          saved ??
-          fetch(req).then((res) => {
-            if (res.ok) {
-              const copy = res.clone();
-              caches.open(STATIC).then((c) => c.put(req, copy));
-            }
-            return res;
-          }),
-      ),
+      caches.match(req, MATCH).then((saved) => {
+        if (!saved) return load();
+        // Built files never change under the same name. Pictures can: show the saved one now and
+        // have the new one ready for the next page.
+        if (!url.pathname.startsWith("/_astro/")) event.waitUntil(load().catch(() => {}));
+        return saved;
+      }),
     );
   }
 });
