@@ -157,6 +157,12 @@ export class LiveAligner {
     return n > 0 && this.states[n - 1] === "ok" && (n === 1 || this.states[n - 2] === "ok");
   }
 
+  /** What was heard after the passage's last word: the beginning of what the reader went on to. */
+  beyond(): string[] {
+    const h = this.heardOf[this.words.length - 1] ?? -1;
+    return h < 0 ? [] : this.heard.slice(h + 1).map((x) => x.w);
+  }
+
   /** Something of the passage has been recited. */
   get begun(): boolean {
     return this.states.some((x) => x !== "pending");

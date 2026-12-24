@@ -14,13 +14,13 @@ import { earnedBadges, BADGES, type BadgeStats } from "./hifz/badges";
 import { initCard } from "./hifz/card-ui";
 import { getBlob, prune, putBlob } from "./hifz/db";
 import { initIdentify } from "./hifz/identify-ui";
-import { defaultEngine } from "./hifz/session";
+import { DEFAULT_ENGINE } from "./hifz/session";
 import { initLive } from "./hifz/live-ui";
 import { mushafWords, useGlyph } from "./hifz/mushaf-layout";
 import { initQuiz } from "./hifz/quiz-ui";
 import { initReveal } from "./hifz/reveal-ui";
 import { differentWords, keyIndex, similarTo } from "./hifz/similar";
-import { speechSupported } from "./hifz/speech";
+import { speechSupported } from "./hifz/recognition";
 import { initPlan } from "./hifz/plan-ui";
 import { initProgress } from "./hifz/progress-ui";
 import { Awake, Turn } from "./hifz/sound";
@@ -962,14 +962,13 @@ function init(D: Data) {
   // v2: the instant engine became the default (2026-12-12).
   const OPTS_KEY = "kunuz-hifz-options-2";
   const optGroups = ["tmode", "hpat", "hpct", "hstyle", "hunit", "engine", "look"];
-  const optChecks = ["hide-numbers", "strict", "hint-first"];
-  /** The way of listening the reader chose; empty: the one that suits this device. */
+  const optChecks = ["hide-numbers", "strict", "hint-first", "auto-next"];
+  /** The way of listening the reader chose; empty: the page's own (hifz/session.ts). */
   let engineChosen = "";
-  setChip("engine", defaultEngine());
+  setChip("engine", DEFAULT_ENGINE);
   try {
     const saved = JSON.parse(localStorage.getItem(OPTS_KEY) ?? "{}") as Record<string, string | boolean>;
-    // The way of listening follows the device until the reader chooses one: iPhone's own recognition
-    // hears only the first phrase (hifz/speech.ts), and it was the default for everyone before.
+    // «ai» was only ever kept after the reader pressed it.
     engineChosen = saved.engineChosen === true || saved.engine === "ai" ? String(saved.engine) : "";
     for (const g of optGroups) {
       const v = saved[g];
@@ -1003,7 +1002,7 @@ function init(D: Data) {
   for (const g of optGroups) onChip(g, keepOptions);
   for (const k of optChecks) $(`[data-${k}]`).addEventListener("change", keepOptions);
   /** The last result shown (for the report, the recordings and «again»). */
-  let last: { data: SessionData; saved: Saved | null } | null = null;
+  let last: { data: SessionData; saved: Saved | null; from: Range | null } | null = null;
 
   // The passage being recited, shared by all the ways of reciting: each panel (hifz/ui.ts) holds it
   // as it was left, so any button can be pressed again or gone back to without losing anything.
@@ -1095,10 +1094,62 @@ function init(D: Data) {
       // The reader went on in another way of reciting while the last words were being checked.
       say(T.savedBefore ?? "");
     } else {
+      const next = d.mode === "live" ? following(passage) : null;
+      // Not when the reader has already gone elsewhere, or started again.
+      const goes =
+        !!next?.surah &&
+        !!d.through &&
+        tab === "test" &&
+        !panels!.live.holds &&
+        $<HTMLInputElement>("[data-auto-next]").checked;
       shown = null;
-      showResult(d, saved);
+      showResult(d, saved, next?.r, goes);
+      if (goes) await goOn(next!.r, d.through!.after);
     }
     sync();
+  }
+
+  /**
+   * What comes after the passage chosen: the rest of its surah, as many ayahs at a time, then the
+   * next surah. `surah`: a whole surah follows a whole surah.
+   */
+  function following(keys: string[]): { r: Range; surah: boolean } | null {
+    const r = range();
+    if (override || r.kind !== "ayahs" || !same(keys, currentKeys())) return null;
+    const n = countOf(r.s);
+    if (r.to < n)
+      return { r: { ...r, from: r.to + 1, to: Math.min(n, r.to + 1 + r.to - r.from) }, surah: false };
+    if (r.s >= D.surahs.length) return null;
+    const count = countOf(r.s + 1);
+    const whole = count <= WHOLE;
+    return { r: { ...r, s: r.s + 1, from: 1, to: whole ? count : 7 }, surah: r.from === 1 && whole };
+  }
+  /** Longer surahs are not begun whole by themselves. */
+  const WHOLE = 60;
+
+  /** Goes on to these ayahs and listens at once; the last result stays under them. */
+  async function goOn(r: Range, said: string[] = []) {
+    void closeAll();
+    $("[data-next-passage]").hidden = true;
+    applyRange(r);
+    setOverride(null);
+    remember();
+    setChip("tmode", "live");
+    showModeOptions();
+    const keys = (passage = currentKeys());
+    shown = "live";
+    const here = await textsHere(keys);
+    if (shown !== "live" || passage !== keys || panels!.live.holds) return;
+    if (!here) {
+      shown = null;
+      noConnection();
+      return;
+    }
+    if (tab !== "test") showTab("test");
+    identify?.cancel();
+    await live!.next(keys, said);
+    sync();
+    if (shown === "live") $("[data-live]").scrollIntoView({ block: "start", behavior: "smooth" });
   }
 
   const modeName = (m: string) =>
@@ -1220,15 +1271,28 @@ function init(D: Data) {
       ? `«${p.word}» ${ar ? "(لمحة)" : tx("(peek)")}`
       : `«${p.word}» ${p.t === "wrong" ? (ar ? "(خطأ)" : tx("(wrong)")) : ar ? "(ناقصة)" : tx("(missing)")}${p.h ? ` ← «${p.h}»` : ""}${p.fixed ? (ar ? " (صحّحتها)" : tx(" (put right)")) : ""}`;
   /** Shows a session's result: score, new badges, and each mistake with the reader's voice and the reciter's. */
-  function showResult(d: SessionData, saved: Saved | null) {
-    last = { data: d, saved };
+  function showResult(d: SessionData, saved: Saved | null, next?: Range, goesOn = false) {
+    last = { data: d, saved, from: !override && same(passage, currentKeys()) ? range() : null };
     resultBox.hidden = false;
     const right = d.items.filter((x) => x.ok).length;
-    $("[data-result-score]").textContent = d.items.length
+    const score = d.items.length
       ? ar
         ? `الصحيح ${num(right)} من ${num(d.items.length)}`
         : tx("{0} of {1} right", right, d.items.length)
       : "";
+    // The next surah is already on the page: the result says which one it is of.
+    const of = goesOn ? `${surahName(split(d.items[0]!.key)[0])}: ` : "";
+    $("[data-result-score]").textContent = of + score;
+    if (goesOn) say(of + score);
+    const nextBtn = $<HTMLButtonElement>("[data-next-passage]");
+    nextBtn.hidden = !next || goesOn;
+    if (next) {
+      const keys = keysOfRange(next);
+      nextBtn.textContent = `${T.nextUp} ${label(keys)}`;
+      nextBtn.onclick = () => void goOn(next);
+      // At hand when it is pressed.
+      void textsHere(keys);
+    }
     const meta: string[] = [];
     if (d.words)
       meta.push(
@@ -1296,7 +1360,7 @@ function init(D: Data) {
       !d.audio && !(d.mode === "voice" && card?.recordings.size);
     $<HTMLButtonElement>("[data-again]").hidden = !d.items.length;
     $<HTMLButtonElement>("[data-send-report]").hidden = !d.items.length;
-    resultBox.scrollIntoView({ block: "center", behavior: "smooth" });
+    if (!goesOn) resultBox.scrollIntoView({ block: "center", behavior: "smooth" });
   }
   const reportText = () => {
     const d = last?.data;
@@ -1399,6 +1463,12 @@ function init(D: Data) {
   startBtn.onclick = () => void startTest(currentKeys());
   $<HTMLButtonElement>("[data-again]").onclick = () => {
     const keys = last?.data.items.map((x) => x.key).sort(byKey) ?? [];
+    // The next surah may be the one chosen by now: back to the one this result is of.
+    if (last?.from && same(keys, keysOfRange(last.from)) && !same(keys, currentKeys())) {
+      applyRange(last.from);
+      setOverride(null);
+      remember();
+    }
     void startTest(keys.length ? keys : currentKeys());
   };
   $<HTMLButtonElement>("[data-retry-wrong]").onclick = () => {

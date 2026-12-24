@@ -178,35 +178,71 @@ describe("a live session's buttons", () => {
 });
 
 describe("a live session goes on when a way of listening fails", () => {
-  it("goes over to the other way and keeps the reader's place", async () => {
+  it("the AI's free day used up, it goes over to the browser's own and keeps the reader's place", async () => {
     const s = studio();
+    s.session.use("ai");
     s.session.start();
     await pass(400);
     s.say("قل هو الله احد");
-    s.failNow("deaf");
+    s.failNow("quota");
     expect(s.session.phase).toBe("opening");
     await pass(400);
     expect(s.session.phase).toBe("listening");
-    expect(s.session.engine).toBe("ai");
-    expect(s.switched).toEqual(["ai"]);
+    expect(s.session.engine).toBe("browser");
+    expect(s.switched).toEqual(["browser"]);
     s.say("الله الصمد");
     expect(s.session.aligner.next()).toBe(6);
   });
 
+  it("never goes over to the AI by itself, whatever fails", async () => {
+    for (const code of ["deaf", "unavailable", "network", "start", "denied", "busy"] as const) {
+      const s = studio();
+      s.session.start();
+      await pass(400);
+      s.say("قل هو الله احد");
+      s.failNow(code);
+      await pass(1000);
+      expect(s.session.phase).toBe("paused");
+      expect(s.session.error).toBe(code);
+      // One press goes on from the same place, the same way.
+      s.session.toggle();
+      await pass(400);
+      expect(s.session.phase).toBe("listening");
+      s.say("الله الصمد");
+      expect(s.session.aligner.next()).toBe(6);
+      expect(s.made).toEqual(["browser", "browser"]);
+      s.session.cancel();
+    }
+  });
+
+  it("without the browser's own, it says so and waits for the reader to choose", async () => {
+    const s = studio({ ai: true, browser: false });
+    s.session.start();
+    await pass(1000);
+    expect(s.session.phase).toBe("paused");
+    expect(s.session.error).toBe("unavailable");
+    expect(s.made).toEqual([]);
+    s.session.use("ai");
+    s.session.start();
+    await pass(400);
+    expect(s.session.phase).toBe("listening");
+    expect(s.session.engine).toBe("ai");
+  });
+
   it("stops and says why when neither works, and tries again when asked", async () => {
     const s = studio();
+    s.session.use("ai");
     s.fail = { browser: "unavailable", ai: "quota" };
     s.session.start();
     await pass(1000);
     expect(s.session.phase).toBe("paused");
-    expect(s.session.error).toBe("quota");
+    expect(s.session.error).toBe("unavailable");
+    expect(s.made).toEqual(["ai", "browser"]);
     s.fail = {};
     s.session.toggle();
     expect(s.session.error).toBeNull();
     await pass(400);
     expect(s.session.phase).toBe("listening");
-    // It asks the way that was tried last first: the one before it had already failed.
-    expect(s.session.engine).toBe("ai");
   });
 
   it("a microphone taken by a call stays with the AI, for the reader to go on with", async () => {
@@ -228,7 +264,8 @@ describe("a live session goes on when a way of listening fails", () => {
   });
 
   it("a refused microphone is not asked for again by itself", async () => {
-    const s = studio({ ai: true, browser: false });
+    const s = studio();
+    s.session.use("ai");
     s.fail = { ai: "denied" };
     s.session.start();
     await pass(1000);

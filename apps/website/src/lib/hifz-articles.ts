@@ -941,7 +941,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
           ul: [
             "فوري ⚡: التعرّف على الكلام في متصفحك، تظهر فيه الكلمات لحظة نطقها. وهو الاختيار الأول.",
             "الذكاء الاصطناعي: أدق مع التلاوة والمدود، لكنه أبطأ قليلًا، ويحفظ مقطعًا من صوتك عند كل خطأ لتسمعه.",
-            "إن لم يتح متصفحك المحرّك الفوري، يُستخدم الذكاء الاصطناعي تلقائيًا.",
+            "إن لم يتح متصفحك المحرّك الفوري، فاختر الذكاء الاصطناعي.",
           ],
         },
         {
@@ -986,7 +986,7 @@ export const HIFZ_ARTICLES: HifzArticle[] = [
           ul: [
             "Instant ⚡: your browser's speech recognition; words appear as you say them. The first choice.",
             "AI: more accurate with recitation and elongation, a little slower, and it keeps a clip of your voice at each mistake.",
-            "If your browser has no instant engine, the AI is used.",
+            "If your browser has no instant engine, choose the AI.",
           ],
         },
         {

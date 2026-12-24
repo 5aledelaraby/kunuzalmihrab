@@ -1,50 +1,30 @@
 /**
  * Listening with the browser's own speech recognition («فوري»; Web Speech API: Google's service in
- * Chrome, Apple's in Safari). Words appear as they are spoken, with no cost to the site, but less
- * accurately on recitation than the AI (live.ts), and with no recording.
+ * Chrome, Apple's in Safari on a Mac; iPhone and iPad have their own way, phone.ts). Words appear as
+ * they are spoken, with no cost to the site, but less accurately on recitation than the AI (live.ts),
+ * and with no recording.
  *
  * Browsers end recognition by themselves (after a silence, after a minute or so, when the network
  * blinks), so listening is a chain of rounds: a new one starts as soon as one ends, and the words
- * still being spoken when it ended are kept. When new rounds hear nothing it says so, and the
- * session goes on with the AI: on iPhone and iPad that is after the first round, because Safari's
- * later ones open the microphone and hear nothing (WebKit bug 321436, iOS 27).
+ * still being spoken when it ended are kept.
  */
 import { holdMic } from "../../lib/mic-audio";
-import { align } from "./align";
 import type { Heard } from "./follow";
-import { ListenError, appleTouch, type FailCode, type Listener, type ListenerEvents } from "./listener";
+import { ListenError, type FailCode, type Listener, type ListenerEvents } from "./listener";
+import {
+  FATAL,
+  Phrases,
+  bestGuess,
+  recognizer,
+  srClass,
+  words,
+  type Ahead,
+  type Result,
+  type SR,
+} from "./recognition";
 
-interface SR {
-  lang: string;
-  continuous: boolean;
-  interimResults: boolean;
-  maxAlternatives: number;
-  start(): void;
-  stop(): void;
-  abort(): void;
-  onstart: (() => void) | null;
-  onaudiostart: (() => void) | null;
-  onspeechstart: (() => void) | null;
-  onresult: ((e: { resultIndex: number; results: ArrayLike<Result> }) => void) | null;
-  onerror: ((e: { error: string }) => void) | null;
-  onend: (() => void) | null;
-}
-interface Result {
-  isFinal: boolean;
-  length: number;
-  [k: number]: { transcript: string };
-}
-type SRClass = new () => SR;
-const srClass = (): SRClass | undefined =>
-  typeof window === "undefined"
-    ? undefined
-    : ((window as unknown as { SpeechRecognition?: SRClass; webkitSpeechRecognition?: SRClass })
-        .SpeechRecognition ??
-      (window as unknown as { webkitSpeechRecognition?: SRClass }).webkitSpeechRecognition);
-
-export const speechSupported = () => !!srClass();
-
-const words = (t: string) => t.split(/\s+/).filter(Boolean);
+/** Safari's text of a phrase needs its own reading (recognition.ts). */
+const safari = () => /^((?!chrom|android|edg|firefox).)*safari/i.test(navigator.userAgent);
 
 /** A round that gives no sign of life for this long is ended and another one started. */
 const QUIET_MS = 10_000;
@@ -52,12 +32,6 @@ const QUIET_MS = 10_000;
 const EMPTY = 4;
 /** Time a round is given to hand over its last words once it is asked to stop. */
 const LAST_WORDS_MS = 1500;
-
-const FATAL: Record<string, FailCode> = {
-  "not-allowed": "denied",
-  "service-not-allowed": "unavailable",
-  "language-not-supported": "unavailable",
-};
 
 /** One run of the browser's recognition, from start to end. */
 class Round {
@@ -68,6 +42,7 @@ class Round {
   interim: string[] = [];
   heard = false;
   error = "";
+  readonly phrases = safari() ? new Phrases() : null;
   started = Date.now();
   last = Date.now();
   /** Resolves when the browser has let go of the microphone. */
@@ -111,9 +86,7 @@ export class BrowserListener implements Listener {
 
   constructor(
     private ev: ListenerEvents,
-    /** The passage's words ahead of the reader, and what was heard but is not settled yet. */
-    private ahead: () => { heard: string[]; words: string[] },
-    private oneRound = appleTouch(),
+    private ahead: Ahead,
   ) {}
 
   open(): Promise<void> {
@@ -195,13 +168,7 @@ export class BrowserListener implements Listener {
   }
 
   private begin() {
-    const Rec = srClass()!;
-    const rec = new Rec();
-    rec.lang = "ar-SA";
-    rec.continuous = true;
-    rec.interimResults = true;
-    // Several guesses per phrase: the one that fits the passage where the reader is wins.
-    rec.maxAlternatives = 4;
+    const rec = recognizer();
     const r = new Round(rec);
     const alive = () => {
       r.last = Date.now();
@@ -235,13 +202,18 @@ export class BrowserListener implements Listener {
     const t = this.ev.now();
     const sure: Heard[] = [];
     r.interim = [];
-    for (let i = from; i < results.length; i++) {
-      const x = results[i]!;
-      if (x.isFinal && i >= r.done) {
-        for (const w of r.fresh(this.best(r, x))) sure.push({ w, t0: t, t1: t });
-        r.done = i + 1;
-      } else if (!x.isFinal) r.interim.push(...r.fresh(x[0]?.transcript ?? "", false));
-    }
+    if (r.phrases) {
+      const said = r.phrases.read(from, results, this.ahead);
+      for (const w of said.sure) sure.push({ w, t0: t, t1: t });
+      r.interim = said.interim;
+    } else
+      for (let i = from; i < results.length; i++) {
+        const x = results[i]!;
+        if (x.isFinal && i >= r.done) {
+          for (const w of r.fresh(this.best(r, x))) sure.push({ w, t0: t, t1: t });
+          r.done = i + 1;
+        } else if (!x.isFinal) r.interim.push(...r.fresh(x[0]?.transcript ?? "", false));
+      }
     if (sure.length || r.interim.length) {
       r.heard = true;
       this.empty = 0;
@@ -254,23 +226,10 @@ export class BrowserListener implements Listener {
     if (r.interim.length) this.ev.interim(r.interim);
   }
 
-  /** Of the recognizer's guesses for a phrase, the one matching most words of the passage ahead. */
   private best(r: Round, x: Result): string {
-    const { heard, words: ahead } = this.ahead();
-    let pick = x[0]?.transcript ?? "";
-    let top = -1;
-    for (let k = 0; k < x.length; k++) {
-      const t = x[k]?.transcript ?? "";
-      const tail = r.said && t.trim().startsWith(r.said) ? t.trim().slice(r.said.length) : t;
-      const ok = align(heard.concat(words(tail)), ahead, { open: true }).states.filter(
-        (s) => s === "ok",
-      ).length;
-      if (ok > top) {
-        top = ok;
-        pick = t;
-      }
-    }
-    return pick;
+    return bestGuess(x, this.ahead, (t) =>
+      r.said && t.trim().startsWith(r.said) ? t.trim().slice(r.said.length) : t,
+    );
   }
 
   /** A round has ended: its last words are kept, and another one starts while listening is wanted. */
@@ -308,7 +267,6 @@ export class BrowserListener implements Listener {
       this.next(400 * n);
       return;
     }
-    if (this.oneRound) return this.fail("deaf");
     if (!r.heard) {
       this.empty++;
       if (this.empty >= EMPTY) return this.fail("deaf");
