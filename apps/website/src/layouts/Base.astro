@@ -16,6 +16,7 @@ import AudioPlayer from "../components/player/AudioPlayer";
 import SiteSettings from "../components/SiteSettings.astro";
 import InstallGuide from "../components/InstallGuide.astro";
 import InstallPrompt from "../components/InstallPrompt.astro";
+import UiText from "../components/UiText.astro";
 import { defaultRecitation } from "../lib/data";
 import { ENVIRONMENT, SITE_URL, localesFor, policy } from "../lib/site";
 
@@ -242,6 +243,7 @@ import { sectionStyle } from "../lib/section-style";
         />
       )
     }
+    <UiText locale={locale} keys={["tafsir.failed", "tafsir.none", "tafsir.choose", "word.listen", "player.backToAyah", "memo.progress", "quran.ayah"]} />
     <script>
       import { KEYS, write } from "../lib/storage";
       /** Theme buttons anywhere (settings sheets): light, sepia (reading, the default) or dark. */

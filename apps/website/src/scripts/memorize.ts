@@ -4,7 +4,7 @@
  * between repeats. Uses the ayah timing of the chosen recitation (/audio-timing/…) and drives the
  * site player through the "kunuz:play-ayah" and "kunuz:control" events.
  */
-export {};
+import { ui, uiNumber } from "../lib/ui-text";
 
 interface TimedAyah {
   ayah: number;
@@ -58,12 +58,14 @@ function stop(kind: "done" | "" = "") {
 }
 
 function progress(p: Plan): string {
-  const ar = document.documentElement.lang === "ar";
-  const n = (v: number) => v.toLocaleString(ar ? "ar-EG" : "en");
-  const rounds = p.range === 0 ? "∞" : n(p.range);
-  return ar
-    ? `— الآية ${n(p.current)} (${n(p.eachDone + 1)}/${n(p.each)}) · الجولة ${n(p.rangeDone + 1)}/${rounds}`
-    : `— ayah ${n(p.current)} (${n(p.eachDone + 1)}/${n(p.each)}) · round ${n(p.rangeDone + 1)}/${rounds}`;
+  const words = ui("memo.progress", {
+    a: uiNumber(p.current),
+    i: uiNumber(p.eachDone + 1),
+    n: uiNumber(p.each),
+    r: uiNumber(p.rangeDone + 1),
+    m: p.range === 0 ? "∞" : uiNumber(p.range),
+  });
+  return `— ${words}`;
 }
 
 function jump(p: Plan, ayah: number) {

@@ -18,30 +18,34 @@ import { sw } from "./messages/sw";
 import { vi } from "./messages/vi";
 import { bn } from "./messages/bn";
 import { fa } from "./messages/fa";
+import type { Translated } from "./messages/translated";
 
 export * from "./locales";
 export type { MessageKey };
 
+/** Words of the Arabic and English pages only (messages/translated.ts) are in English elsewhere. */
+const complete = (words: Translated): Record<MessageKey, string> => ({ ...en, ...words });
+
 const MESSAGES: Record<Locale, Record<MessageKey, string>> = {
   ar,
   en,
-  fr,
-  id,
-  it,
-  nl,
-  pt,
-  ru,
-  sq,
-  th,
-  tr,
-  ur,
-  zh,
-  ms,
-  es,
-  sw,
-  vi,
-  bn,
-  fa,
+  fr: complete(fr),
+  es: complete(es),
+  id: complete(id),
+  tr: complete(tr),
+  ur: complete(ur),
+  bn: complete(bn),
+  fa: complete(fa),
+  ms: complete(ms),
+  ru: complete(ru),
+  zh: complete(zh),
+  pt: complete(pt),
+  it: complete(it),
+  nl: complete(nl),
+  sq: complete(sq),
+  th: complete(th),
+  sw: complete(sw),
+  vi: complete(vi),
 };
 
 /**

@@ -1,5 +1,5 @@
 ---
-import { formatNumber } from "@mihrab/i18n";
+import { formatNumber, t } from "@mihrab/i18n";
 import { COLLECTIONS, hadithCount, hadithCountAr } from "../../lib/hadith-books";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
@@ -52,12 +52,12 @@ const jsonLd = [{
     <Breadcrumbs locale={locale} items={[{ name: L.title, href: `/${locale}/hadith` }]} />
     <h1>{L.title}</h1>
     <p class="lead">{L.intro}</p>
-    <nav class="hb-cols" aria-label={locale === "ar" ? "كتب الحديث" : "Hadith collections"}>
+    <nav class="hb-cols" aria-label={t(locale, "hadith.collections")}>
       {COLLECTIONS.map((c) => (
         <a class="card hb-col" href={`/${locale === "ar" ? "ar" : "en"}/hadith/${c.id}`}>
           <strong>{locale === "ar" ? c.ar : c.en}</strong>
           <span class="muted small">
-            {locale === "ar" ? hadithCountAr(hadithCount(c), (v) => formatNumber("ar", v)) : `${hadithCount(c)} hadith`}
+            {locale === "ar" ? hadithCountAr(hadithCount(c), (v) => formatNumber("ar", v)) : t(locale, "hadith.count", { n: formatNumber(locale, hadithCount(c)) })}
           </span>
         </a>
       ))}

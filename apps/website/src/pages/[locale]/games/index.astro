@@ -1,5 +1,6 @@
 ---
 /** Test your memorization: short review exercises built only from the Quran text. */
+import { t } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Icon from "../../../components/Icon.astro";
 import Base from "../../../layouts/Base.astro";
@@ -8,32 +9,29 @@ import { pageSeo } from "../../../lib/page-seo";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
-const ar = locale === "ar";
-const title = ar ? "اختبر حفظك" : "Test your memorization";
-const intro = ar
-  ? "تدريبات قصيرة لمراجعة الحفظ ومعرفة سور القرآن الكريم، مبنية من نص المصحف فقط."
-  : "Short exercises to review what you memorized and get to know the surahs, built only from the Quran text.";
+const title = locale === "en" ? "Test your memorization" : t(locale, "nav.game");
+const intro = t(locale, "games.intro");
 const games = [
   {
     href: "/games/complete-ayah",
     icon: "sparkle",
     c: "#c07a1a",
-    name: ar ? "أكمل الآية" : "Complete the ayah",
-    text: ar ? "آية فيها كلمة ناقصة: اختر الكلمة الصحيحة." : "An ayah with one word missing: pick the right word.",
+    name: t(locale, "games.completeAyah"),
+    text: t(locale, "games.completeAyahText"),
   },
   {
     href: "/games/which-surah",
     icon: "book",
     c: "#2f6aa8",
-    name: ar ? "من أي سورة؟" : "Which surah?",
-    text: ar ? "تُعرض آية: اختر السورة التي هي منها." : "An ayah is shown: pick the surah it is from.",
+    name: t(locale, "games.whichSurah"),
+    text: t(locale, "games.whichSurahText"),
   },
   {
     href: "/games/ayah-count",
     icon: "grid",
     c: "#1f7a5a",
-    name: ar ? "كم عدد آيات السورة؟" : "How many ayahs?",
-    text: ar ? "تُذكر سورة: اختر عدد آياتها." : "A surah is named: pick how many ayahs it has.",
+    name: t(locale, "games.ayahCount"),
+    text: t(locale, "games.ayahCountText"),
   },
 ] as const;
 const site = SITE_URL.replace(/\/$/, "");
