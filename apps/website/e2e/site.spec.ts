@@ -439,3 +439,36 @@ test("memorization: tap to reveal, rate each ayah, and see progress and the dail
   // The way of reciting chosen last time is kept.
   await expect(page.locator("[data-group=tmode] [data-v=type]")).toHaveAttribute("aria-pressed", "true");
 });
+
+test.describe("without internet", () => {
+  test("a page opened before opens again, with its pictures; another one says it is not saved", async ({
+    page,
+    context,
+  }) => {
+    await page.goto("/ar");
+    // Production pages register it themselves; test builds do not.
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.register("/sw.js");
+      if (!navigator.serviceWorker.controller)
+        await new Promise((done) =>
+          navigator.serviceWorker.addEventListener("controllerchange", done, { once: true }),
+        );
+    });
+    await page.goto("/ar");
+    const icon = page.locator("main img.cicon").first();
+    await icon.scrollIntoViewIfNeeded();
+    const shown = () => icon.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
+    await expect.poll(shown).toBe(true);
+    const src = await icon.getAttribute("src");
+    await expect.poll(() => page.evaluate(async (s) => Boolean(await caches.match(s!)), src)).toBe(true);
+
+    await context.setOffline(true);
+    await page.goto("/ar");
+    await expect(page.locator("main h1")).toBeVisible();
+    await icon.scrollIntoViewIfNeeded();
+    await expect.poll(shown).toBe(true);
+    await page.goto("/ar/games");
+    await expect(page.locator("main")).toContainText("غير محفوظة على جهازك");
+    await context.setOffline(false);
+  });
+});
