@@ -119,11 +119,21 @@ test("encyclopedia", async ({ page }) => {
   await page.locator("details[data-en-topic] summary").nth(1).click();
   await shot(page, "45-tafsir");
 });
+test("encyclopedia dark", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("kunuz:v1:theme2", '"dark"'));
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/ar/encyclopedia");
+  await shot(page, "48-enc-dark", true);
+  await page.goto("/ar/search");
+  await page.locator("#sq").fill("الزكاة");
+  await shot(page, "49-site-search");
+});
 test.describe("encyclopedia wide", () => {
   test.use({ viewport: { width: 1280, height: 850 }, deviceScaleFactor: 1 });
   test("wide", async ({ page }) => {
     await page.goto("/ar/encyclopedia");
     await shot(page, "46-enc-wide", true);
+    await page.addInitScript(() => localStorage.setItem("kunuz:v1:theme2", '"dark"'));
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/ar/encyclopedia/zakah");
     await shot(page, "47-topic-dark");
