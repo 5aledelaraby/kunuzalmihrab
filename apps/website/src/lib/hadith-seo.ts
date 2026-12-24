@@ -67,8 +67,12 @@ export function bookSeo(
   const near = [prev && `قبله ${bookTitle(prev, true)}`, next && `بعده ${bookTitle(next, true)}`]
     .filter(Boolean)
     .join(" و");
+  // Search results cut a title near 60 characters; the names of the book and collection come first.
+  const long = title.length + c.ar.length > 38;
   return {
-    title: `${title} من ${c.ar} ${b.ar === "المقدمة" ? "مكتوبة" : "مكتوبًا"} بالتشكيل`,
+    title: long
+      ? `${title} من ${c.ar}`
+      : `${title} من ${c.ar} ${b.ar === "المقدمة" ? "مكتوبة" : "مكتوبًا"} بالتشكيل`,
     description: `${title} من ${c.ar}: ${hadithCountAr(b.h.length, ar)} بالنص العربي المشكول، ${one ? `وهو الحديث رقم ${ar(first)}` : `من الحديث رقم ${ar(first)} إلى الحديث رقم ${ar(last)}`}، ولكل حديث رابطه.${near ? ` ${near}.` : ""}`,
   };
 }

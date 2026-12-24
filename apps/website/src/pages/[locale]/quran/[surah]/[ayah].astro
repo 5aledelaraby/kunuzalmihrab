@@ -81,9 +81,13 @@ const title = known
     ? `﴿${a.textUthmani}﴾ ${where}`
     : `${where} مع الاستماع`;
 // The description is the ayah itself, as the owner asked: the first words of the verse, whole and
-// never cut mid-word. The explanation only fills what is left of the snippet.
+// never cut mid-word. The explanation only fills what is left of the snippet. A short ayah ends with
+// its place, since some come word for word in many places (31 times in ar-Rahman).
+const place = `سورة ${s.nameArabic}، الآية ${num(a.ayah)}، الصفحة ${num(a.page)}`;
 const description =
-  a.textUthmani.length <= 160
+  a.textUthmani.length <= 80
+    ? `﴿${a.textUthmani}﴾ (${place})${tafsir ? ` — التفسير الميسر: ${cut(tafsir, 200 - a.textUthmani.length)}` : ""}`
+    : a.textUthmani.length <= 160
     ? `﴿${a.textUthmani}﴾${tafsir ? ` — التفسير الميسر: ${cut(tafsir, 250 - a.textUthmani.length)}` : ""}`
     : `﴿${cut(a.textUthmani, 155)}﴾`;
 const label = (x: (typeof ayahs)[number]) => `${surahOf(x.surah).nameArabic} ${num(x.ayah)}`;
