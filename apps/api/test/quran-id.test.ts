@@ -217,7 +217,7 @@ describe("Quran ID sign-in", () => {
   it("never redirects to another site after sign-in", async () => {
     const e = env();
     fakeQf();
-    for (const next of ["//evil.example", "https://evil.example", "/\\evil.example"]) {
+    for (const next of ["//evil.example", "https://evil.example", "/\\evil.example", "/\t/evil.example"]) {
       const start = await call(e, `/auth/quran/login?next=${encodeURIComponent(next)}`);
       const res = await call(e, "/auth/quran/callback?error=access_denied", {
         headers: { cookie: `qid_login=${cookieValue(start, "qid_login")}` },

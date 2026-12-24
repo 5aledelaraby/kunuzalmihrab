@@ -16,6 +16,8 @@
  * Messages go through the hub (src/notify-hub.ts): instant up to a limit a minute, then a summary.
  * Never the IP address. The only free text is what a visitor types into the contact form.
  * Sent only when TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set; otherwise /t does nothing.
+ * The contact form waits for the answer: 204 only when its message reached Telegram, so the page never
+ * says "sent" for a message that was lost.
  */
 
 import type { HubEvent } from "./notify-hub";
@@ -203,9 +205,28 @@ function durationOf(sec: number): string {
 const AR_PAGES: Record<string, string> = {
   "": "الرئيسية",
   quran: "فهرس القرآن",
-  "prayer-times": "مواقيت الصلاة",
+  "quran/fahras": "فهرس السور",
+  "quran/sajdah": "آيات السجدة",
+  "quran/juz": "الأجزاء",
+  prayer: "مواقيت الصلاة",
   adhkar: "الأذكار",
+  asmaa: "أسماء الله الحسنى",
+  duas: "أدعية القرآن",
   hadith: "الأحاديث",
+  hifz: "الحفظ والتسميع",
+  tajweed: "التجويد",
+  "tajweed/practice": "تدريب التجويد",
+  "tajweed/check": "فاحص التلاوة",
+  topics: "موضوعات القرآن",
+  stories: "قصص القرآن",
+  khatma: "الختمة",
+  games: "اختبر حفظك",
+  media: "فيديو الآيات",
+  radio: "إذاعة القرآن",
+  guides: "الأدلة والمقالات",
+  explore: "اكتشف",
+  bookmarks: "الآيات المحفوظة",
+  install: "تثبيت التطبيق",
   qibla: "القبلة",
   search: "البحث",
   reciters: "القرّاء",
@@ -213,26 +234,32 @@ const AR_PAGES: Record<string, string> = {
   encyclopedia: "الموسوعة",
   contact: "التواصل",
   privacy: "الخصوصية",
+  terms: "الشروط",
   sources: "المصادر",
 };
 
 /** A readable name for a site path: "سورة يس", "مواقيت الصلاة"… (falls back to the path). */
 function pageName(path: string, c: CatalogData): string {
-  const m = /^\/(ar|en)(?:\/(.*))?$/.exec(path);
+  const m = /^\/([a-z]{2})(?:\/(.*))?$/.exec(path);
   if (!m) return path;
   const rest = m[2] ?? "";
-  const lang = m[1] === "en" ? " (EN)" : "";
-  const surah = /^quran\/(\d{1,3})$/.exec(rest);
+  const lang = m[1] === "ar" ? "" : ` (${m[1]!.toUpperCase()})`;
+  const surah = /^quran\/(\d{1,3})(?:\/(\d{1,3}))?$/.exec(rest);
   if (surah) {
     const name = c.surahs?.find((x) => x.n === Number(surah[1]))?.ar;
-    if (name) return `سورة ${name}${lang}`;
+    const ayah = surah[2] ? `، الآية ${num(Number(surah[2]))}` : "";
+    if (name) return `سورة ${name}${ayah}${lang}`;
   }
   const juz = /^quran\/juz\/(\d+)$/.exec(rest);
   if (juz) return `الجزء ${num(Number(juz[1]))}${lang}`;
   const page = /^quran\/page\/(\d+)$/.exec(rest);
   if (page) return `صفحة المصحف ${num(Number(page[1]))}${lang}`;
   if (rest.startsWith("reciters/")) return `صفحة قارئ${lang}`;
-  return (AR_PAGES[rest] ?? path) + (AR_PAGES[rest] ? lang : "");
+  if (AR_PAGES[rest]) return AR_PAGES[rest] + lang;
+  // A page inside a section: the section's name and the page's own address in it.
+  const at = rest.indexOf("/");
+  const section = at > 0 ? AR_PAGES[rest.slice(0, at)] : undefined;
+  return section ? `${section}: ${rest.slice(at + 1)}${lang}` : path;
 }
 
 /** Visitor text: plain, no control characters, trimmed and capped. */
@@ -452,7 +479,7 @@ export async function handleNotify(
   if (origin && origin !== self) return new Response(null, { status: 403 });
   if (isBot(request.headers.get("user-agent") ?? "")) return noContent();
   const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
-  if (!allowed(ip)) return noContent();
+  if (!allowed(ip)) return request.url.endsWith("?form") ? new Response(null, { status: 429 }) : noContent();
   const raw = await request.text();
   if (raw.length > MAX_BODY) return new Response(null, { status: 413 });
   let body: Record<string, unknown>;
@@ -467,28 +494,37 @@ export async function handleNotify(
   if (!event) return noContent();
   if (env.NOTIFY_HUB) {
     const hub = env.NOTIFY_HUB.get(env.NOTIFY_HUB.idFromName("hub"));
-    ctx.waitUntil(
-      hub
-        .fetch("https://hub/event", { method: "POST", body: JSON.stringify(event) })
-        .catch((err: unknown) =>
-          console.error(JSON.stringify({ level: "error", route: "notify", error: String(err) })),
-        ),
+    return deliver(event, ctx, () =>
+      hub.fetch("https://hub/event", { method: "POST", body: JSON.stringify(event) }),
     );
-    return noContent();
   }
-  const text = event.text;
-  ctx.waitUntil(
+  return deliver(event, ctx, () =>
     upstream(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text, disable_web_page_preview: true }),
-    })
-      .then((r) => {
-        if (!r.ok) console.error(JSON.stringify({ level: "error", route: "notify", status: r.status }));
-      })
-      .catch((err: unknown) =>
-        console.error(JSON.stringify({ level: "error", route: "notify", error: String(err) })),
-      ),
+      body: JSON.stringify({
+        chat_id: env.TELEGRAM_CHAT_ID,
+        text: event.text,
+        disable_web_page_preview: true,
+      }),
+    }),
   );
-  return noContent();
+}
+
+/** Visits and the like are sent after the answer; a contact message is waited for (204 or 502). */
+async function deliver(event: HubEvent, ctx: Ctx, send: () => Promise<Response>): Promise<Response> {
+  const sent = send()
+    .then((r) => {
+      if (!r.ok) console.error(JSON.stringify({ level: "error", route: "notify", status: r.status }));
+      return r.ok;
+    })
+    .catch((err: unknown) => {
+      console.error(JSON.stringify({ level: "error", route: "notify", error: String(err) }));
+      return false;
+    });
+  if (event.kind !== "message") {
+    ctx.waitUntil(sent);
+    return noContent();
+  }
+  return (await sent) ? noContent() : new Response(null, { status: 502 });
 }
