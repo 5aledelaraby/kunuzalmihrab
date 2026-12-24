@@ -148,9 +148,9 @@ import { sectionStyle } from "../lib/section-style";
         function apply() {
           var d = document.documentElement;
           try {
-            // «auto» (the default): light, and the calm reading colours on Quran pages.
+            // «auto» (the default): light, and the calm reading colours on Quran and book pages.
             var theme = JSON.parse(localStorage.getItem("kunuz:v1:theme2") || "null");
-            var reading = /^\/[a-z]{2}\/quran\/./.test(location.pathname);
+            var reading = /^\/[a-z]{2}\/(quran\/|books\/(?!subject|authors|search))./.test(location.pathname);
             var eff = theme === "dark" || theme === "light" || theme === "sepia" ? theme : reading ? "sepia" : "light";
             if (eff === "sepia") delete d.dataset.theme;
             else d.dataset.theme = eff;
@@ -257,10 +257,10 @@ import { sectionStyle } from "../lib/section-style";
           return "auto";
         }
       };
-      /** The colours for a choice on this page: «auto» is light, and reading mode on Quran pages. */
+      /** The colours for a choice on this page: «auto» is light, and reading mode on Quran and book pages. */
       function applyTheme(v: string) {
         const d = document.documentElement;
-        const reading = /^\/[a-z]{2}\/quran\/./.test(location.pathname);
+        const reading = /^\/[a-z]{2}\/(quran\/|books\/(?!subject|authors|search))./.test(location.pathname);
         const eff = v === "auto" ? (reading ? "sepia" : "light") : v;
         if (eff === "sepia") delete d.dataset.theme;
         else d.dataset.theme = eff;

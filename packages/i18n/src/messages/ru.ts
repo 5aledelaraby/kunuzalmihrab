@@ -85,6 +85,7 @@ export const ru: Translated = {
   "brand.description": "Полная платформа знаний о Коране и исламе.",
   "nav.library": "Моя библиотека",
   "nav.encyclopedia": "Энциклопедия",
+  "nav.books": "Исламские книги",
   "nav.sources": "Источники",
   "nav.privacy": "Конфиденциальность",
   "footer.rights": "Все права защищены © Kunuz Al Mihrab (kunuzalmihrab.com)",

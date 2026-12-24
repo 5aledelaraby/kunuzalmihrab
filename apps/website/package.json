@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --port 4321",
-    "build": "tsx scripts/og-surahs.ts && astro build && node scripts/offline-manifest.mjs",
+    "build": "tsx scripts/og-surahs.ts && astro build && node scripts/books-dist.mjs && node scripts/offline-manifest.mjs",
     "preview": "wrangler dev --port 4321",
     "typecheck": "astro check",
     "test": "vitest run",

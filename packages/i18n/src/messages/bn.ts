@@ -85,6 +85,7 @@ export const bn: Translated = {
   "brand.description": "কুরআন ও ইসলামি জ্ঞানের একটি পূর্ণাঙ্গ প্ল্যাটফর্ম।",
   "nav.library": "আমার লাইব্রেরি",
   "nav.encyclopedia": "বিশ্বকোষ",
+  "nav.books": "ইসলামি বই",
   "nav.sources": "উৎস",
   "nav.privacy": "গোপনীয়তা",
   "footer.rights": "সর্বস্বত্ব সংরক্ষিত © Kunuz Al Mihrab (kunuzalmihrab.com)",

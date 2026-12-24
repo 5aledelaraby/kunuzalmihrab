@@ -85,6 +85,7 @@ export const sw: Translated = {
   "brand.description": "Jukwaa kamili la maarifa ya Qur'ani na Uislamu.",
   "nav.library": "Maktaba yangu",
   "nav.encyclopedia": "Ensaiklopidia",
+  "nav.books": "Vitabu vya Kiislamu",
   "nav.sources": "Vyanzo",
   "nav.privacy": "Faragha",
   "footer.rights": "Haki zote zimehifadhiwa © Kunuz Al Mihrab (kunuzalmihrab.com)",

@@ -69,6 +69,7 @@ export const SECTION_STYLE: Record<string, { icon: SectionIcon; c: string; img: 
   "/asmaa": { icon: "sparkle", c: "#b26a12", img: "s/names-of-allah" },
   "/explore": { icon: "globe", c: "#3d6b9e", img: "s/explore" },
   "/search": { icon: "search", c: "#55606e", img: "s/search" },
+  "/books": { icon: "libraryBooks", c: "#8a5a2b", img: "s/encyclopedia" },
   "/encyclopedia": { icon: "bookshelf", c: "#7b5a2e", img: "s/encyclopedia" },
   "/library": { icon: "libraryBooks", c: "#5b6abf", img: "s/my-library" },
   "/contact": { icon: "message", c: "#c2557a", img: "envelope" },

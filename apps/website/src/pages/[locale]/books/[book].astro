@@ -1,0 +1,307 @@
+---
+/** One book: what it is, its contents, its first page, and the reader (scripts/books/reader.ts). */
+import { formatNumber } from "@mihrab/i18n";
+import "../../../styles/books.css";
+import BookCover from "../../../components/books/BookCover.astro";
+import BookRow from "../../../components/books/BookRow.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Icon from "../../../components/Icon.astro";
+import ThemePicker from "../../../components/ThemePicker.astro";
+import Base from "../../../layouts/Base.astro";
+import { BOOKS, BOOKS_VERSION, PACK_STARTS, STOP, TEXT_VERSION, bookHead, booksBy, booksIn, type Book } from "../../../lib/books/catalog";
+import { partHtml } from "../../../lib/books/format";
+import { bookWords } from "../../../lib/books/ui";
+import { surahs } from "../../../lib/data";
+import { SITE_URL, assertLocale, fullLocalePaths } from "../../../lib/site";
+
+export const getStaticPaths = () =>
+  fullLocalePaths().flatMap(({ params }) => BOOKS.map((book) => ({ params: { ...params, book: book.slug }, props: { book } })));
+interface Props {
+  book: Book;
+}
+const locale = assertLocale(Astro.params.locale);
+const { book } = Astro.props;
+const ar = locale === "ar";
+const L = bookWords(locale);
+const { author, subject } = book;
+const num = (v: number) => formatNumber(ar ? "ar" : "en", v);
+const year = (v: number) => num(v).replace(/[,٬]/g, "");
+const digits = (v: number | string) => (ar ? String(v).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)] ?? d) : String(v));
+const title = ar ? book.ar : book.en;
+const name = ar ? author.ar : author.en;
+const about = ar ? book.aboutAr : book.aboutEn;
+const head = bookHead(book.slug);
+const suras = surahs.map((s) => s.nameArabic);
+const format = { vols: book.vols, suras, quran: "/ar/quran", digits, volume: L.volume, page: L.page };
+const opening = partHtml(head.first, format);
+const top = Math.min(...head.toc.map((h) => h[0]), 9);
+const chapters = head.toc.filter((h) => h[0] === top);
+const listed = (chapters.length > 3 ? chapters : head.toc).slice(0, 60);
+
+// The files that hold this book, for the reader.
+const packs: [number, number][] = [];
+PACK_STARTS.forEach((start, i) => {
+  const end = PACK_STARTS[i + 1] ?? Infinity;
+  if (start < book.base + book.parts && end > book.base) packs.push([i, start]);
+});
+const data = {
+  slug: book.slug,
+  title: book.ar,
+  author: author.ar,
+  base: book.base,
+  parts: book.parts,
+  vols: book.vols,
+  shelf: book.shelf,
+  packs,
+  v: TEXT_VERSION,
+  wordsV: BOOKS_VERSION,
+  stop: STOP,
+  suras,
+};
+
+const e = book.edition;
+const edition = [e.publisher, e.place, e.number && /^\d+$/.test(e.number) ? "" : e.number, e.year].filter(Boolean).join("، ");
+const sameSubject = booksIn(subject.id);
+const i = sameSubject.indexOf(book);
+const near = [...sameSubject.slice(i + 1), ...sameSubject.slice(0, i)].filter((b) => b.author.id !== author.id).slice(0, 6);
+const others = booksBy(author.id).filter((b) => b !== book).slice(0, 8);
+
+const path = `/books/${book.slug}`;
+const root = SITE_URL.replace(/\/$/, "");
+const url = `${root}/${locale}${path}`;
+/** «لِـ» joined to a name: للإمام، لابن، لأبي. */
+const by = (n: string) => (n.startsWith("ال") ? `لل${n.slice(2)}` : n.startsWith("أبو ") ? `لأبي ${n.slice(4)}` : `ل${n}`);
+const pageTitle = ar ? `${title} | ${name}` : `${title} by ${name} (${book.ar})`;
+const description = ar
+  ? `اقرأ كتاب ${title} ${by(name)} (ت ${year(author.ah)} هـ) كاملًا أونلاين مع بحث وفهرس وعلامات. ${about}`
+  : `Read ${title} by ${name} (d. ${author.ah} AH) in full in Arabic, with search, contents and bookmarks. ${about}`;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    name: title,
+    alternateName: ar ? book.en : book.ar,
+    inLanguage: "ar",
+    url,
+    description: about,
+    about: ar ? subject.ar : subject.en,
+    author: { "@type": "Person", name, alternateName: ar ? author.en : author.ar },
+    license: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    isAccessibleForFree: true,
+    ...(e.editor ? { editor: { "@type": "Person", name: e.editor } } : {}),
+  },
+];
+const keywords = ar
+  ? [title, `كتاب ${title}`, `${title} ${name}`, `قراءة ${title}`, `كتب ${name}`, subject.ar]
+  : [title, book.ar, name, `${title} Arabic`, subject.en];
+
+---
+
+<Base locale={locale} title={pageTitle} description={description} path={path} jsonLd={jsonLd} keywords={keywords} ogType="article">
+  <div class="bk" data-book={JSON.stringify(data)} data-words={JSON.stringify(L)} data-locale={locale} style={`--c:${subject.color}`}>
+    <div class="reading bk-about">
+      <Breadcrumbs
+        locale={locale}
+        items={[
+          { name: L.books, href: `/${locale}/books` },
+          { name: ar ? subject.ar : subject.en, href: `/${locale}/books/subject/${subject.id}` },
+          { name: title, href: `/${locale}${path}` },
+        ]}
+      />
+      <header class="bk-hero">
+        <BookCover book={book} size="l" />
+        <div>
+          <h1>{title}</h1>
+          {!ar && <p class="bk-hero-ar" lang="ar" dir="rtl">{book.ar}</p>}
+          <p class="bk-hero-by">
+            <a href={`/${locale}/books/authors#${author.id}`}>{name}</a>
+            <span class="muted small">({L.died} {year(author.ah)} {L.ah} / {year(author.ce)} {L.ce})</span>
+          </p>
+          <p class="bk-hero-about">{about}</p>
+        </div>
+      </header>
+      <div class="bk-do">
+        <button type="button" class="btn btn-primary bk-resume" data-resume hidden>
+          <Icon name="bookmark" />
+          <span><b>{L.resume}</b><small data-resume-at></small></span>
+        </button>
+        <button type="button" class="btn btn-primary" data-start><Icon name="book" />{L.start}</button>
+        <button type="button" class="btn" data-show="contents"><Icon name="lList" />{L.contents}</button>
+        <button type="button" class="btn" data-show="search"><Icon name="search" />{L.search}</button>
+        <button type="button" class="btn" data-keep hidden aria-pressed="false"><Icon name="library" /><span>{L.keep}</span></button>
+      </div>
+
+      {
+        listed.length > 1 && (
+          <section>
+            <h2>{L.contents}</h2>
+            <ol class="bk-chapters" lang="ar" dir="rtl">
+              {listed.map((h) => (
+                <li><a href={`#${h[2] + 1}${h[3] > 0 ? `.${h[3] + 1}` : ""}`} data-to={`${h[2]}.${h[3]}`}>{h[1]}</a></li>
+              ))}
+            </ol>
+            {head.headings > listed.length && (
+              <button type="button" class="btn" data-show="contents">{L.allContents} ({digits(head.headings)})</button>
+            )}
+          </section>
+        )
+      }
+
+      <section>
+        <h2>{L.details}</h2>
+        <dl class="bk-facts">
+          <div><dt>{L.author}</dt><dd>{ar ? author.fullAr : `${author.en} (${author.fullAr})`}<br /><span class="muted small">{ar ? author.aboutAr : author.aboutEn}</span></dd></div>
+          <div><dt>{L.subject}</dt><dd><a href={`/${locale}/books/subject/${subject.id}`}>{ar ? subject.ar : subject.en}</a></dd></div>
+          <div><dt>{L.volumes}</dt><dd>{book.vols > 1 ? digits(book.vols) : L.oneVolume}</dd></div>
+          {(edition || e.editor) && (
+            <div>
+              <dt>{L.edition}</dt>
+              <dd>
+                <span lang="ar" dir="rtl">{digits(edition)}</span>
+                {e.editor && <><br /><span class="muted small">{L.editor} <bdi lang="ar">{e.editor}</bdi></span></>}
+                {/⟦\d/.test(head.first.join("")) && <><br /><span class="muted small">{L.printed}</span></>}
+              </dd>
+            </div>
+          )}
+          <div>
+            <dt>{L.text}</dt>
+            <dd>
+              <a href="https://openiti.org" rel="noopener" target="_blank">OpenITI</a>
+              <br /><span class="muted small" dir="ltr">{book.version}</span>
+            </dd>
+          </div>
+          <div><dt>{L.licence}</dt><dd><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener" target="_blank" dir="ltr">CC BY-NC-SA 4.0</a></dd></div>
+        </dl>
+      </section>
+
+      <section class="bk-opening">
+        <h2>{L.opening}</h2>
+        <div class="bk-text" lang="ar" dir="rtl" set:html={opening} />
+        <button type="button" class="btn btn-primary bk-go" data-go-on>{L.goOn}</button>
+      </section>
+
+      {others.length > 0 && (
+        <section>
+          <h2>{L.moreBy}</h2>
+          <div class="bk-rows">{others.map((b) => <BookRow locale={locale} book={b} plain />)}</div>
+        </section>
+      )}
+      {near.length > 0 && (
+        <section>
+          <h2>{L.moreIn}</h2>
+          <div class="bk-rows">{near.map((b) => <BookRow locale={locale} book={b} />)}</div>
+        </section>
+      )}
+    </div>
+
+    <div class="bk-reader">
+      <div class="bk-top" data-top>
+        <button type="button" class="bk-i" data-leave aria-label={L.back} title={L.back}><Icon name="chevron" /></button>
+        <button type="button" class="bk-where" data-show="contents">
+          <strong lang="ar" dir="rtl">{book.ar}</strong>
+          <span data-chapter lang="ar" dir="rtl"></span>
+        </button>
+        <button type="button" class="bk-i" data-show="search" aria-label={L.search} title={L.search}><Icon name="search" /></button>
+        <button type="button" class="bk-i" data-show="contents" aria-label={L.contents} title={L.contents}><Icon name="lList" /></button>
+        <button type="button" class="bk-i" data-show="settings" aria-label={L.settings} title={L.settings}><span class="bk-aa" aria-hidden="true">{ar ? "أأ" : "Aa"}</span></button>
+      </div>
+      <div class="bk-page">
+        <button type="button" class="btn bk-earlier" data-earlier hidden>{L.earlier}</button>
+        <div class="bk-text" lang="ar" dir="rtl" data-text></div>
+        <p class="bk-status" data-status role="status" aria-live="polite"></p>
+        <p class="bk-end muted" data-end hidden>﴾ {L.end} ﴿</p>
+      </div>
+      <div class="bk-actions" data-actions hidden role="toolbar">
+        <button type="button" data-do="copy"><Icon name="lCopy" />{L.copy}</button>
+        <button type="button" data-do="share"><Icon name="lShare" />{L.share}</button>
+        <button type="button" data-do="mark" aria-pressed="false"><Icon name="lBookmark" />{L.mark}</button>
+        <button type="button" data-do="link"><Icon name="globe" />{L.link}</button>
+      </div>
+      <div class="bk-bottom" data-bottom>
+        <button type="button" class="bk-i" data-prev aria-label={L.prev} title={L.prev}><Icon name="chevron" /></button>
+        <div class="bk-at">
+          <input type="range" min="1" max={book.parts} value="1" data-slider aria-label={L.place} />
+          <span data-progress></span>
+        </div>
+        <button type="button" class="bk-i bk-i-next" data-next aria-label={L.next} title={L.next}><Icon name="chevron" /></button>
+      </div>
+    </div>
+    <p class="bk-toast" data-toast role="status" hidden></p>
+
+    <dialog class="bk-sheet" data-sheet="contents" aria-label={L.contents}>
+      <div class="bk-sheet-in">
+        <div class="bk-sheet-head">
+          <div class="bk-tabs" role="tablist">
+            <button type="button" role="tab" data-tab="toc" aria-selected="true">{L.contents}</button>
+            <button type="button" role="tab" data-tab="marks" aria-selected="false">{L.marks}</button>
+            <button type="button" role="tab" data-tab="goto" aria-selected="false">{L.goTo}</button>
+          </div>
+          <button type="button" class="bk-i" data-close aria-label={L.close}>✕</button>
+        </div>
+        <div data-pane="toc">
+          <input class="input" type="search" data-toc-filter placeholder={L.filter} aria-label={L.filter} autocomplete="off" />
+          <ul class="bk-toc" data-toc lang="ar" dir="rtl"></ul>
+        </div>
+        <div data-pane="marks" hidden><ul class="bk-marks" data-marks></ul></div>
+        <div data-pane="goto" hidden>
+          <form class="bk-goto" data-goto>
+            {book.vols > 1 && <label>{L.volume}<input class="input" name="vol" inputmode="numeric" value={digits(1)} autocomplete="off" /></label>}
+            <label>{L.page}<input class="input" name="page" inputmode="numeric" autocomplete="off" required /></label>
+            <button class="btn btn-primary">{L.go}</button>
+          </form>
+          <p class="muted" data-goto-note role="status"></p>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="bk-sheet" data-sheet="search" aria-label={L.search}>
+      <div class="bk-sheet-in">
+        <div class="bk-sheet-head"><h2>{L.search}</h2><button type="button" class="bk-i" data-close aria-label={L.close}>✕</button></div>
+        <form class="bk-search" data-search role="search">
+          <input class="input" type="search" name="q" data-q dir="auto" placeholder={L.searchHint} aria-label={L.search} autocomplete="off" enterkeyhint="search" />
+          <label class="bk-check"><input type="checkbox" name="phrase" />{L.phrase}</label>
+        </form>
+        <p class="muted small" data-count role="status" aria-live="polite"></p>
+        <div class="bk-results" data-results></div>
+        <a class="btn" href={`/${locale}/books/search`}>{L.searchAll}</a>
+      </div>
+    </dialog>
+
+    <dialog class="bk-sheet" data-sheet="settings" aria-label={L.settings}>
+      <div class="bk-sheet-in">
+        <div class="bk-sheet-head"><h2>{L.settings}</h2><button type="button" class="bk-i" data-close aria-label={L.close}>✕</button></div>
+        <div class="bk-set">
+          <span>{L.size}</span>
+          <span class="bk-seg">
+            <button type="button" data-zoom="-1" aria-label={L.smaller}>−</button>
+            <output data-size-now></output>
+            <button type="button" data-zoom="1" aria-label={L.bigger}>+</button>
+          </span>
+        </div>
+        {
+          (
+            [
+              [L.spacing, [["space=tight", L.tight], ["space=normal", L.normal], ["space=wide", L.wide]]],
+              [L.font, [["font=site", L.siteFont], ["font=naskh", L.naskh]]],
+              [L.mode, [["mode=scroll", L.scroll], ["mode=pages", L.pages]]],
+              [L.pageNumbers, [["numbers=true", L.show], ["numbers=false", L.hide]]],
+            ] as [string, [string, string][]][]
+          ).map(([label, options]) => (
+            <div class="bk-set">
+              <span>{label}</span>
+              <span class="bk-seg" role="group" aria-label={label}>
+                {options.map(([v, t]) => <button type="button" data-look={v} aria-pressed="false">{t}</button>)}
+              </span>
+            </div>
+          ))
+        }
+        <div class="bk-set bk-set-col"><span>{L.theme}</span><ThemePicker locale={locale} /></div>
+        <button type="button" class="btn" data-keep hidden aria-pressed="false"><Icon name="library" /><span>{L.keep}</span></button>
+      </div>
+    </dialog>
+  </div>
+</Base>
+
+<script>
+  import "../../../scripts/books/reader";
+</script>

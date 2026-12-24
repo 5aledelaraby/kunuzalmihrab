@@ -85,6 +85,7 @@ export const fa: Translated = {
   "brand.description": "بستری جامع برای قرآن و معارف اسلامی.",
   "nav.library": "کتابخانه من",
   "nav.encyclopedia": "دانشنامه",
+  "nav.books": "کتاب‌های اسلامی",
   "nav.sources": "منابع",
   "nav.privacy": "حریم خصوصی",
   "footer.rights": "همه حقوق محفوظ است © کنوز المحراب (kunuzalmihrab.com)",

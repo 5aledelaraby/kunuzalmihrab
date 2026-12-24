@@ -13,6 +13,7 @@ export const ar = {
   "nav.search": "البحث",
   "nav.library": "مكتبتي",
   "nav.encyclopedia": "الموسوعة",
+  "nav.books": "الكتب الإسلامية",
   "nav.sources": "المصادر",
   "nav.privacy": "الخصوصية",
   "nav.hadith": "الأحاديث",

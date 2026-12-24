@@ -1,0 +1,147 @@
+/**
+ * The books: that the word rules of the import and of the browser are the same, that the committed
+ * files match their manifest, and that a page becomes the HTML it should.
+ */
+import { readFileSync, readdirSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { gunzipSync } from "node:zlib";
+import { describe, expect, it } from "vitest";
+import { blockHtml, plain, type FormatOptions } from "../../apps/website/src/lib/books/format";
+import { matches, shardOf, tokens } from "../../apps/website/src/lib/books/words";
+import { inflateGzip } from "../../apps/website/src/scripts/books/inflate";
+
+const ROOT = resolve(import.meta.dirname, "../..");
+const DATA = join(ROOT, "data/books");
+const read = <T>(p: string) => JSON.parse(readFileSync(join(ROOT, p), "utf8")) as T;
+const table = (name: string) => {
+  const [head = "", ...rows] = readFileSync(join(ROOT, "tools/books", name), "utf8")
+    .trimEnd()
+    .split("\n");
+  const keys = head.split("\t");
+  return rows.map((r) => Object.fromEntries(r.split("\t").map((v, i) => [keys[i] ?? "", v])));
+};
+
+interface Manifest {
+  segments: {
+    id: string;
+    base: number;
+    parts: number;
+    packs: number[];
+    packStarts: number[];
+    shelves: number[];
+  }[];
+  books: Record<string, { base: number; parts: number; shelf: number }>;
+}
+const manifest = read<Manifest>("data/books/manifest.json");
+
+describe("looking words up", () => {
+  it("does the same as the import", () => {
+    const cases = read<{ text: string; tokens: string[]; shards: number[] }[]>(
+      "tools/books/words.fixture.json",
+    );
+    for (const c of cases) {
+      expect(tokens(c.text), c.text).toEqual(c.tokens);
+      expect(c.tokens.map(shardOf)).toEqual(c.shards);
+    }
+  });
+  it("finds a word with its vowel marks in the text as printed", () => {
+    const text = "قال: إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ";
+    const [m] = matches(text, new Set(tokens("الأعمال")));
+    expect(text.slice(m?.start, m?.end)).toBe("الْأَعْمَالُ");
+  });
+});
+
+describe("the tables", () => {
+  const books = table("books.tsv");
+  const authors = new Set(table("authors.tsv").map((a) => a.id));
+  const subjects = new Set(table("subjects.tsv").map((s) => s.id));
+  it("names every book once, with an author and a subject that exist", () => {
+    expect(new Set(books.map((b) => b.slug)).size).toBe(books.length);
+    for (const b of books) {
+      expect(b.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+      // Addresses under /books that are not books.
+      expect(["subject", "authors", "search"]).not.toContain(b.slug);
+      expect(authors, b.slug).toContain(b.author);
+      expect(subjects, b.slug).toContain(b.subject);
+      for (const k of ["title_ar", "title_en", "about_ar", "about_en", "version"])
+        expect(b[k], `${b.slug} ${k}`).toBeTruthy();
+    }
+  });
+  it("has every imported book", () => {
+    const known = new Set(books.map((b) => b.slug));
+    for (const slug of Object.keys(manifest.books)) expect(known).toContain(slug);
+  });
+});
+
+describe("the imported files", () => {
+  it("follow one another without a gap", () => {
+    let next = 0;
+    for (const s of manifest.segments) {
+      expect(s.base).toBe(next);
+      expect(s.packStarts).toHaveLength(s.packs.length);
+      next += s.parts;
+    }
+    const books = Object.values(manifest.books).sort((a, b) => a.base - b.base);
+    let at = 0;
+    for (const b of books) {
+      expect(b.base).toBe(at);
+      at += b.parts;
+    }
+    expect(at).toBe(next);
+  });
+  for (const s of manifest.segments)
+    it(`segment ${s.id} holds what its manifest says`, () => {
+      const dir = join(DATA, `seg-${s.id}`);
+      const bundles = readdirSync(dir)
+        .filter((f) => f.startsWith("text-"))
+        .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
+        .map((f) => readFileSync(join(dir, f)));
+      // Cloudflare takes files up to 25 MiB; GitHub warns at 50 MB.
+      for (const b of bundles) expect(b.length).toBeLessThan(25 * 1024 * 1024);
+      const all = Buffer.concat(bundles);
+      expect(all.length).toBe(s.packs.reduce((a, b) => a + b, 0));
+      // The first, the last and a few files between them unpack to the pages they should hold.
+      let from = 0;
+      s.packs.forEach((size, i) => {
+        if (i % 97 === 0 || i === s.packs.length - 1) {
+          const pages = JSON.parse(gunzipSync(all.subarray(from, from + size)).toString()) as string[][];
+          expect(pages).toHaveLength((s.packStarts[i + 1] ?? s.base + s.parts) - (s.packStarts[i] ?? 0));
+          for (const blocks of pages) for (const b of blocks) expect(b).toMatch(/^[1-5pv]/);
+        }
+        from += size;
+      });
+    });
+  it("unpack the same without the browser's own gzip", () => {
+    const s = manifest.segments[0];
+    if (!s) return;
+    const first = readFileSync(join(DATA, `seg-${s.id}/text-0.bin`)).subarray(0, s.packs[0]);
+    expect(Buffer.from(inflateGzip(new Uint8Array(first))).equals(gunzipSync(first))).toBe(true);
+  });
+});
+
+describe("a page as HTML", () => {
+  const o: FormatOptions = {
+    vols: 2,
+    digits: String,
+    volume: "الجزء",
+    page: "صفحة",
+    suras: ["الفاتحة", "البقرة"],
+    quran: "/ar/quran",
+  };
+  it("shows printed page numbers without putting them in what is copied", () => {
+    const b = "pالحمد لله ⟦2:15⟧ رب العالمين";
+    expect(blockHtml(b, 3, o)).toContain('data-v="2" data-p="15"');
+    expect(plain(b)).toBe("الحمد لله رب العالمين");
+  });
+  it("never lets a text write markup", () => {
+    expect(blockHtml('p<img src=x> & "x"', 0, o)).toContain("&lt;img src=x&gt; &amp; &quot;x&quot;");
+  });
+  it("links a named ayah to its page, and nothing else in brackets", () => {
+    expect(blockHtml("p[البقرة: 255]", 0, o)).toContain('href="/ar/quran/2/255"');
+    expect(blockHtml("p[الحديث: 255]", 0, o)).not.toContain("href");
+  });
+  it("keeps the two halves of a line of verse apart", () => {
+    const html = blockHtml("vبدأت ببسم الله في النظم أولا ... تبارك رحمانا رحيما وموئلا", 0, o);
+    expect(html.match(/<span>/g)).toHaveLength(2);
+  });
+});

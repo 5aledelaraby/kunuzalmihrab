@@ -12,6 +12,7 @@ export const en: Record<MessageKey, string> = {
   "nav.search": "Search",
   "nav.library": "My library",
   "nav.encyclopedia": "Encyclopedia",
+  "nav.books": "Islamic books",
   "nav.sources": "Sources",
   "nav.privacy": "Privacy",
   "nav.hadith": "Hadith",

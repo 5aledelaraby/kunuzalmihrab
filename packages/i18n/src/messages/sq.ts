@@ -85,6 +85,7 @@ export const sq: Translated = {
   "brand.description": "Një platformë e plotë e dijes kuranore dhe islame.",
   "nav.library": "Biblioteka ime",
   "nav.encyclopedia": "Enciklopedia",
+  "nav.books": "Libra islamë",
   "nav.sources": "Burimet",
   "nav.privacy": "Privatësia",
   "footer.rights": "Të gjitha të drejtat e rezervuara © Kunuz Al Mihrab (kunuzalmihrab.com)",

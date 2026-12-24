@@ -812,6 +812,578 @@
       },
       "status": "unknown",
       "action": "Terms are in the file header (read by Claude 2026-12-19). Owner decided to use Tanzil for social video; once the owner has confirmed the terms, move to compliant. Name Tanzil and link tanzil.net in each caption."
+    },
+    {
+      "path": "data/books/manifest.json",
+      "sha256": "2abefafddf9d2dfee9f4677fc237f20be00d19d2bc9bbae4ed0e4d905844de39",
+      "hashed": true,
+      "records": 496,
+      "contains": [
+        "which books are in which files"
+      ],
+      "sourceIds": [
+        "mihrab"
+      ],
+      "provider": "Made by tools/books/import_books.py",
+      "providerVersion": "2025.1.9",
+      "retrievedAt": "2026-12-24T21:00:00Z",
+      "licence": {
+        "document": "MIHRAB's own data",
+        "documentDate": "2013-11-25",
+        "readOn": "2026-12-24"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "With credit, for non-commercial use (CC BY-NC-SA 4.0)."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "CC BY-NC-SA 4.0."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Under the same licence, with credit, not for sale."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Under the same licence. Here only the layout changed (pages, headings); the words are as in the source."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "The licence says nothing about it; none planned."
+        }
+      },
+      "status": "own_work",
+      "action": "Each book's page names the corpus, its licence and the file it came from. The licence is non-commercial: before the site shows ads or sells anything, take these books out or get permission."
+    },
+    {
+      "path": "data/books/seg-01/books.br",
+      "sha256": "54011502a5ce2d4c912a86659dd7cae49291bacecac347491d5ed4a2b79793f6",
+      "hashed": true,
+      "records": 364,
+      "contains": [
+        "one line per book: its slug, chapters, printed pages and opening"
+      ],
+      "sourceIds": [
+        "openiti-2025.1.9"
+      ],
+      "provider": "OpenITI corpus (Open Islamicate Texts Initiative), release 2025.1.9, https://doi.org/10.5281/zenodo.17767721",
+      "providerVersion": "2025.1.9",
+      "retrievedAt": "2026-12-24T21:00:00Z",
+      "licence": {
+        "document": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "documentDate": "2013-11-25",
+        "readOn": "2026-12-24"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "With credit, for non-commercial use (CC BY-NC-SA 4.0)."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "CC BY-NC-SA 4.0."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Under the same licence, with credit, not for sale."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Under the same licence. Here only the layout changed (pages, headings); the words are as in the source."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "The licence says nothing about it; none planned."
+        }
+      },
+      "status": "compliant",
+      "action": "Each book's page names the corpus, its licence and the file it came from. The licence is non-commercial: before the site shows ads or sells anything, take these books out or get permission."
+    },
+    {
+      "path": "data/books/seg-01/contents.bin",
+      "sha256": "005eebbc0b07b9764aad95700463b9d02ba67e8c2f23470a456c1b5c2951e23c",
+      "hashed": true,
+      "records": 364,
+      "contains": [
+        "the books' contents lists (chapter names and their places), compressed"
+      ],
+      "sourceIds": [
+        "openiti-2025.1.9"
+      ],
+      "provider": "OpenITI corpus (Open Islamicate Texts Initiative), release 2025.1.9, https://doi.org/10.5281/zenodo.17767721",
+      "providerVersion": "2025.1.9",
+      "retrievedAt": "2026-12-24T21:00:00Z",
+      "licence": {
+        "document": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "documentDate": "2013-11-25",
+        "readOn": "2026-12-24"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "With credit, for non-commercial use (CC BY-NC-SA 4.0)."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "CC BY-NC-SA 4.0."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Under the same licence, with credit, not for sale."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Under the same licence. Here only the layout changed (pages, headings); the words are as in the source."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "The licence says nothing about it; none planned."
+        }
+      },
+      "status": "compliant",
+      "action": "Each book's page names the corpus, its licence and the file it came from. The licence is non-commercial: before the site shows ads or sells anything, take these books out or get permission."
+    },
+    {
+      "path": "data/books/seg-01/text-0.bin",
+      "sha256": "18856a2bff1e718b290b212a5d1534e5b6d2a4a9b9cc4eec77f8281ccd3d8ec2",
+      "hashed": true,
+      "records": 364,
+      "contains": [
+        "the books' text, in reading pages, compressed"
+      ],
+      "sourceIds": [
+        "openiti-2025.1.9"
+      ],
+      "provider": "OpenITI corpus (Open Islamicate Texts Initiative), release 2025.1.9, https://doi.org/10.5281/zenodo.17767721",
+      "providerVersion": "2025.1.9",
+      "retrievedAt": "2026-12-24T21:00:00Z",
+      "licence": {
+        "document": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "documentDate": "2013-11-25",
+        "readOn": "2026-12-24"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "With credit, for non-commercial use (CC BY-NC-SA 4.0)."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "CC BY-NC-SA 4.0."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Under the same licence, with credit, not for sale."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Under the same licence. Here only the layout changed (pages, headings); the words are as in the source."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "The licence says nothing about it; none planned."
+        }
+      },
+      "status": "compliant",
+      "action": "Each book's page names the corpus, its licence and the file it came from. The licence is non-commercial: before the site shows ads or sells anything, take these books out or get permission."
+    },
+    {
+      "path": "data/books/seg-01/text-1.bin",
+      "sha256": "ed6f06bdd88af9a65a989e7d93c8c5d4ee40b2f48ffec7bef1ecd200f0e11981",
+      "hashed": true,
+      "records": 364,
+      "contains": [
+        "the books' text, in reading pages, compressed"
+      ],
+      "sourceIds": [
+        "openiti-2025.1.9"
+      ],
+      "provider": "OpenITI corpus (Open Islamicate Texts Initiative), release 2025.1.9, https://doi.org/10.5281/zenodo.17767721",
+      "providerVersion": "2025.1.9",
+      "retrievedAt": "2026-12-24T21:00:00Z",
+      "licence": {
+        "document": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "documentDate": "2013-11-25",
+        "readOn": "2026-12-24"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "With credit, for non-commercial use (CC BY-NC-SA 4.0)."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "CC BY-NC-SA 4.0."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Under the same licence, with credit, not for sale."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Under the same licence. Here only the layout changed (pages, headings); the words are as in the source."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "The licence says nothing about it; none planned."
+        }
+      },
+      "status": "compliant",
+      "action": "Each book's page names the corpus, its licence and the file it came from. The licence is non-commercial: before the site shows ads or sells anything, take these books out or get permission."
+    },
+    {
+      "path": "data/books/seg-01/text-2.bin",
+      "sha256": "aed6d6853d24c85ab1587e6c8684e512bbc71da90be49304848e604201fe1fab",
+      "hashed": true,
+      "records": 364,
+      "contains": [
+        "the books' text, in reading pages, compressed"
+      ],
+      "sourceIds": [
+        "openiti-2025.1.9"
+      ],
+      "provider": "OpenITI corpus (Open Islamicate Texts Initiative), release 2025.1.9, https://doi.org/10.5281/zenodo.17767721",
+      "providerVersion": "2025.1.9",
+      "retrievedAt": "2026-12-24T21:00:00Z",
+      "licence": {
+        "document": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "documentDate": "2013-11-25",
+        "readOn": "2026-12-24"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "With credit, for non-commercial use (CC BY-NC-SA 4.0)."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "CC BY-NC-SA 4.0."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Under the same licence, with credit, not for sale."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Under the same licence. Here only the layout changed (pages, headings); the words are as in the source."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "The licence says nothing about it; none planned."
+        }
+      },
+      "status": "compliant",
+      "action": "Each book's page names the corpus, its licence and the file it came from. The licence is non-commercial: before the site shows ads or sells anything, take these books out or get permission."
+    },
+    {
+      "path": "data/books/seg-01/words.br",
+      "sha256": "40b44b27cd010cf02c6ba361768d3af16f4eaf6e14cede67455986294bcfcf96",
+      "hashed": true,
+      "records": 364,
+      "contains": [
+        "the index of the words in the texts, for search"
+      ],
+      "sourceIds": [
+        "openiti-2025.1.9"
+      ],
+      "provider": "OpenITI corpus (Open Islamicate Texts Initiative), release 2025.1.9, https://doi.org/10.5281/zenodo.17767721",
+      "providerVersion": "2025.1.9",
+      "retrievedAt": "2026-12-24T21:00:00Z",
+      "licence": {
+        "document": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "documentDate": "2013-11-25",
+        "readOn": "2026-12-24"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "With credit, for non-commercial use (CC BY-NC-SA 4.0)."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "CC BY-NC-SA 4.0."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Under the same licence, with credit, not for sale."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Under the same licence. Here only the layout changed (pages, headings); the words are as in the source."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "The licence says nothing about it; none planned."
+        }
+      },
+      "status": "compliant",
+      "action": "Each book's page names the corpus, its licence and the file it came from. The licence is non-commercial: before the site shows ads or sells anything, take these books out or get permission."
+    },
+    {
+      "path": "data/books/seg-02/books.br",
+      "sha256": "efb4744e1370f80cdba823af97b1729cbd0625713cba937f83d0ff2b58021169",
+      "hashed": true,
+      "records": 132,
+      "contains": [
+        "one line per book: its slug, chapters, printed pages and opening"
+      ],
+      "sourceIds": [
+        "openiti-2025.1.9"
+      ],
+      "provider": "OpenITI corpus (Open Islamicate Texts Initiative), release 2025.1.9, https://doi.org/10.5281/zenodo.17767721",
+      "providerVersion": "2025.1.9",
+      "retrievedAt": "2026-12-24T21:00:00Z",
+      "licence": {
+        "document": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "documentDate": "2013-11-25",
+        "readOn": "2026-12-24"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "With credit, for non-commercial use (CC BY-NC-SA 4.0)."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "CC BY-NC-SA 4.0."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Under the same licence, with credit, not for sale."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Under the same licence. Here only the layout changed (pages, headings); the words are as in the source."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "The licence says nothing about it; none planned."
+        }
+      },
+      "status": "compliant",
+      "action": "Each book's page names the corpus, its licence and the file it came from. The licence is non-commercial: before the site shows ads or sells anything, take these books out or get permission."
+    },
+    {
+      "path": "data/books/seg-02/contents.bin",
+      "sha256": "5812faa9f193a507ba28c60d689c7f9a9d1cffe39a47bc0fbc730249f782aaac",
+      "hashed": true,
+      "records": 132,
+      "contains": [
+        "the books' contents lists (chapter names and their places), compressed"
+      ],
+      "sourceIds": [
+        "openiti-2025.1.9"
+      ],
+      "provider": "OpenITI corpus (Open Islamicate Texts Initiative), release 2025.1.9, https://doi.org/10.5281/zenodo.17767721",
+      "providerVersion": "2025.1.9",
+      "retrievedAt": "2026-12-24T21:00:00Z",
+      "licence": {
+        "document": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "documentDate": "2013-11-25",
+        "readOn": "2026-12-24"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "With credit, for non-commercial use (CC BY-NC-SA 4.0)."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "CC BY-NC-SA 4.0."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Under the same licence, with credit, not for sale."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Under the same licence. Here only the layout changed (pages, headings); the words are as in the source."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "The licence says nothing about it; none planned."
+        }
+      },
+      "status": "compliant",
+      "action": "Each book's page names the corpus, its licence and the file it came from. The licence is non-commercial: before the site shows ads or sells anything, take these books out or get permission."
+    },
+    {
+      "path": "data/books/seg-02/text-0.bin",
+      "sha256": "862f00bd08bd3d184164f31dfd2d0a772978a3898a9db6e6abf33965848ca947",
+      "hashed": true,
+      "records": 132,
+      "contains": [
+        "the books' text, in reading pages, compressed"
+      ],
+      "sourceIds": [
+        "openiti-2025.1.9"
+      ],
+      "provider": "OpenITI corpus (Open Islamicate Texts Initiative), release 2025.1.9, https://doi.org/10.5281/zenodo.17767721",
+      "providerVersion": "2025.1.9",
+      "retrievedAt": "2026-12-24T21:00:00Z",
+      "licence": {
+        "document": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "documentDate": "2013-11-25",
+        "readOn": "2026-12-24"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "With credit, for non-commercial use (CC BY-NC-SA 4.0)."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "CC BY-NC-SA 4.0."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Under the same licence, with credit, not for sale."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Under the same licence. Here only the layout changed (pages, headings); the words are as in the source."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "The licence says nothing about it; none planned."
+        }
+      },
+      "status": "compliant",
+      "action": "Each book's page names the corpus, its licence and the file it came from. The licence is non-commercial: before the site shows ads or sells anything, take these books out or get permission."
+    },
+    {
+      "path": "data/books/seg-02/text-1.bin",
+      "sha256": "64a2b9d25864be29487e30335b95c86519e2a4c0229745f0ce8bc54a7e956f9c",
+      "hashed": true,
+      "records": 132,
+      "contains": [
+        "the books' text, in reading pages, compressed"
+      ],
+      "sourceIds": [
+        "openiti-2025.1.9"
+      ],
+      "provider": "OpenITI corpus (Open Islamicate Texts Initiative), release 2025.1.9, https://doi.org/10.5281/zenodo.17767721",
+      "providerVersion": "2025.1.9",
+      "retrievedAt": "2026-12-24T21:00:00Z",
+      "licence": {
+        "document": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "documentDate": "2013-11-25",
+        "readOn": "2026-12-24"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "With credit, for non-commercial use (CC BY-NC-SA 4.0)."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "CC BY-NC-SA 4.0."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Under the same licence, with credit, not for sale."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Under the same licence. Here only the layout changed (pages, headings); the words are as in the source."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "The licence says nothing about it; none planned."
+        }
+      },
+      "status": "compliant",
+      "action": "Each book's page names the corpus, its licence and the file it came from. The licence is non-commercial: before the site shows ads or sells anything, take these books out or get permission."
+    },
+    {
+      "path": "data/books/seg-02/text-2.bin",
+      "sha256": "598ca3deaf8d1bc8ad44f421c8c9693cb5353ac76fb80892d3ec1ff7b7b00f9a",
+      "hashed": true,
+      "records": 132,
+      "contains": [
+        "the books' text, in reading pages, compressed"
+      ],
+      "sourceIds": [
+        "openiti-2025.1.9"
+      ],
+      "provider": "OpenITI corpus (Open Islamicate Texts Initiative), release 2025.1.9, https://doi.org/10.5281/zenodo.17767721",
+      "providerVersion": "2025.1.9",
+      "retrievedAt": "2026-12-24T21:00:00Z",
+      "licence": {
+        "document": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "documentDate": "2013-11-25",
+        "readOn": "2026-12-24"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "With credit, for non-commercial use (CC BY-NC-SA 4.0)."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "CC BY-NC-SA 4.0."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Under the same licence, with credit, not for sale."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Under the same licence. Here only the layout changed (pages, headings); the words are as in the source."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "The licence says nothing about it; none planned."
+        }
+      },
+      "status": "compliant",
+      "action": "Each book's page names the corpus, its licence and the file it came from. The licence is non-commercial: before the site shows ads or sells anything, take these books out or get permission."
+    },
+    {
+      "path": "data/books/seg-02/words.br",
+      "sha256": "f3275234e7365da190fe571f10b197be8993d8fcf86e72690e7f0ee0695cd128",
+      "hashed": true,
+      "records": 132,
+      "contains": [
+        "the index of the words in the texts, for search"
+      ],
+      "sourceIds": [
+        "openiti-2025.1.9"
+      ],
+      "provider": "OpenITI corpus (Open Islamicate Texts Initiative), release 2025.1.9, https://doi.org/10.5281/zenodo.17767721",
+      "providerVersion": "2025.1.9",
+      "retrievedAt": "2026-12-24T21:00:00Z",
+      "licence": {
+        "document": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "documentDate": "2013-11-25",
+        "readOn": "2026-12-24"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "With credit, for non-commercial use (CC BY-NC-SA 4.0)."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "CC BY-NC-SA 4.0."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Under the same licence, with credit, not for sale."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Under the same licence. Here only the layout changed (pages, headings); the words are as in the source."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "The licence says nothing about it; none planned."
+        }
+      },
+      "status": "compliant",
+      "action": "Each book's page names the corpus, its licence and the file it came from. The licence is non-commercial: before the site shows ads or sells anything, take these books out or get permission."
     }
   ]
 }

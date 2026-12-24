@@ -1,0 +1,95 @@
+---
+/** The library's front page: find a book, search the texts, go on reading, and the subjects. */
+import { formatNumber } from "@mihrab/i18n";
+import "../../styles/books.css";
+import BookCover from "../../components/books/BookCover.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import ColorIcon from "../../components/ColorIcon.astro";
+import Icon from "../../components/Icon.astro";
+import Base from "../../layouts/Base.astro";
+import { BOOKS, BOOKS_VERSION, PICKS, SUBJECTS, booksIn } from "../../lib/books/catalog";
+import { SHELF, SUBJECT_ORDER, booksCount } from "../../lib/books/shelf-i18n";
+import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const W = SHELF[locale];
+/** The books' own pages are in Arabic and English. */
+const to = ar ? "ar" : "en";
+const num = (v: number) => formatNumber(locale, v);
+const fill = (s: string, v: number) => s.replace("{n}", num(v));
+const subjects = SUBJECTS.map((s) => ({ ...s, n: booksIn(s.id).length, label: W.s[SUBJECT_ORDER.indexOf(s.id)] ?? s.en })).filter((s) => s.n > 0);
+const root = SITE_URL.replace(/\/$/, "");
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: W.title,
+    inLanguage: locale,
+    url: `${root}/${locale}/books`,
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: BOOKS.length,
+      itemListElement: PICKS.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: ar ? b.ar : b.en, url: `${root}/${to}/books/${b.slug}` })),
+    },
+  },
+];
+---
+
+<Base locale={locale} title={fill(W.seoTitle, BOOKS.length)} description={W.seo} path="/books" jsonLd={jsonLd}>
+  <div class="container bk-shelf" data-shelf data-to={to} data-v={BOOKS_VERSION} data-words={JSON.stringify({ none: W.none })}>
+    <Breadcrumbs locale={locale} items={[{ name: W.title, href: `/${locale}/books` }]} />
+    <header class="bk-shelf-head">
+      <div>
+        <h1>{W.title}</h1>
+        <p class="lead">{fill(W.intro, BOOKS.length)}</p>
+      </div>
+      <ColorIcon href="/books" size={84} />
+    </header>
+    <form class="bk-find" action={`/${to}/books/search`} role="search" data-find>
+      <Icon name="search" />
+      <input class="input" type="search" name="q" placeholder={W.find} aria-label={W.find} autocomplete="off" dir="auto" enterkeyhint="search" />
+      <button class="btn btn-primary">{W.inside}</button>
+    </form>
+    <div class="bk-found" data-found role="status" aria-live="polite"></div>
+
+    <section data-resume-list hidden>
+      <h2>{W.resume}</h2>
+      <div class="bk-strip" data-places></div>
+    </section>
+    <section data-marks-list hidden>
+      <h2>{W.marks}</h2>
+      <ul class="bk-marks" data-marks></ul>
+    </section>
+
+    <section>
+      <h2>{W.subjects}</h2>
+      <div class="bk-subjects">
+        {subjects.map((s) => (
+          <a class="bk-subject" href={`/${to}/books/subject/${s.id}`} style={`--c:${s.color}`}>
+            <ColorIcon name={s.icon} size={44} />
+            <span><strong>{s.label}</strong><span class="muted small">{booksCount(locale, s.n, num(s.n))}</span></span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <h2>{W.picks}</h2>
+      <div class="bk-picks">
+        {PICKS.map((b) => (
+          <a class="bk-pick" href={`/${to}/books/${b.slug}`} aria-label={`${ar ? b.ar : b.en} (${ar ? b.author.ar : b.author.en})`}>
+            <BookCover book={b} size="m" />
+            {!ar && <span class="small">{b.en}</span>}
+          </a>
+        ))}
+      </div>
+    </section>
+    <p><a class="btn" href={`/${to}/books/authors`}><Icon name="library" />{W.authors}</a></p>
+  </div>
+</Base>
+
+<script>
+  import "../../scripts/books/shelf";
+</script>

@@ -1,0 +1,53 @@
+---
+/** The authors of the library, oldest first, each with his books. */
+import { formatNumber } from "@mihrab/i18n";
+import "../../../styles/books.css";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Base from "../../../layouts/Base.astro";
+import { AUTHORS, booksBy } from "../../../lib/books/catalog";
+import { SHELF } from "../../../lib/books/shelf-i18n";
+import { bookWords } from "../../../lib/books/ui";
+import { assertLocale, fullLocalePaths } from "../../../lib/site";
+
+export const getStaticPaths = fullLocalePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const L = bookWords(locale);
+const W = SHELF[locale];
+const year = (v: number) => formatNumber(ar ? "ar" : "en", v).replace(/[,٬]/g, "");
+/** By Hijri century, so the list has a shape. */
+const centuries = [...new Set(AUTHORS.map((a) => Math.ceil(a.ah / 100)))].map((c) => ({ c, list: AUTHORS.filter((a) => Math.ceil(a.ah / 100) === c) }));
+const ORD = ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر"];
+const nth = (c: number) => `${c}${c === 1 ? "st" : c === 2 ? "nd" : c === 3 ? "rd" : "th"}`;
+const century = (c: number) => (ar ? `القرن ${ORD[c]} الهجري` : `${nth(c)} century AH`);
+const title = ar ? "مؤلفو الكتب الإسلامية وكتبهم" : "Authors of the Islamic books";
+const description = ar
+  ? `${year(AUTHORS.length)} من علماء الإسلام مرتبين على القرون، مع نبذة عن كل واحد وكتبه الكاملة للقراءة.`
+  : `${AUTHORS.length} scholars of Islam by century, with a line on each and the books you can read in full.`;
+---
+
+<Base locale={locale} title={title} description={description} path="/books/authors">
+  <div class="container bk-shelf">
+    <Breadcrumbs locale={locale} items={[{ name: L.books, href: `/${locale}/books` }, { name: W.authors, href: `/${locale}/books/authors` }]} />
+    <h1>{title}</h1>
+    <p class="lead">{description}</p>
+    <nav class="bk-chips" aria-label={W.authors}>
+      {centuries.map(({ c }) => <a href={`#c${c}`}>{century(c)}</a>)}
+    </nav>
+    {centuries.map(({ c, list }) => (
+      <section>
+        <h2 id={`c${c}`}>{century(c)}</h2>
+        <div class="bk-authors">
+          {list.map((a) => (
+            <article class="card" id={a.id}>
+              <h3>{ar ? a.ar : a.en}</h3>
+              <p class="muted small">{ar ? a.fullAr : <bdi lang="ar">{a.fullAr}</bdi>} · {L.died} {year(a.ah)} {L.ah} / {year(a.ce)} {L.ce}</p>
+              <p class="small">{ar ? a.aboutAr : a.aboutEn}</p>
+              <ul>{booksBy(a.id).map((b) => <li><a href={`/${locale}/books/${b.slug}`}>{ar ? b.ar : b.en}</a></li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

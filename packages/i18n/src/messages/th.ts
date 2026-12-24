@@ -85,6 +85,7 @@ export const th: Translated = {
   "brand.description": "แพลตฟอร์มความรู้อัลกุรอานและอิสลามที่ครบถ้วน",
   "nav.library": "คลังของฉัน",
   "nav.encyclopedia": "สารานุกรม",
+  "nav.books": "หนังสืออิสลาม",
   "nav.sources": "แหล่งที่มา",
   "nav.privacy": "ความเป็นส่วนตัว",
   "footer.rights": "สงวนลิขสิทธิ์ © Kunuz Al Mihrab (kunuzalmihrab.com)",

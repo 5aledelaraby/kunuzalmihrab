@@ -81,6 +81,10 @@ function securityHeaders() {
 /data/*
   Cache-Control: public, max-age=3600
 
+/data/books/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
 /icons/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
 

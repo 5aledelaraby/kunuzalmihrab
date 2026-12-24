@@ -85,6 +85,7 @@ export const tr: Translated = {
   "brand.description": "Kapsamlı bir Kur'an ve İslami bilgi platformu.",
   "nav.library": "Kütüphanem",
   "nav.encyclopedia": "Ansiklopedi",
+  "nav.books": "İslami kitaplar",
   "nav.sources": "Kaynaklar",
   "nav.privacy": "Gizlilik",
   "footer.rights": "Tüm hakları saklıdır © Kunuz Al Mihrab (kunuzalmihrab.com)",

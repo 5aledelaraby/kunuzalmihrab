@@ -1,0 +1,71 @@
+---
+/** All the books of one subject. */
+import { formatNumber } from "@mihrab/i18n";
+import "../../../../styles/books.css";
+import BookRow from "../../../../components/books/BookRow.astro";
+import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import ColorIcon from "../../../../components/ColorIcon.astro";
+import Base from "../../../../layouts/Base.astro";
+import { SUBJECTS, booksIn, type Subject } from "../../../../lib/books/catalog";
+import { SHELF, booksCount } from "../../../../lib/books/shelf-i18n";
+import { bookWords } from "../../../../lib/books/ui";
+import { SITE_URL, assertLocale, fullLocalePaths } from "../../../../lib/site";
+
+export const getStaticPaths = () =>
+  fullLocalePaths().flatMap(({ params }) =>
+    SUBJECTS.filter((s) => booksIn(s.id).length > 0).map((subject) => ({ params: { ...params, subject: subject.id }, props: { subject } })),
+  );
+interface Props {
+  subject: Subject;
+}
+const locale = assertLocale(Astro.params.locale);
+const { subject } = Astro.props;
+const ar = locale === "ar";
+const L = bookWords(locale);
+const W = SHELF[locale];
+const books = booksIn(subject.id);
+const name = ar ? subject.ar : subject.en;
+const n = formatNumber(ar ? "ar" : "en", books.length);
+const count = booksCount(locale, books.length, n);
+const path = `/books/subject/${subject.id}`;
+const root = SITE_URL.replace(/\/$/, "");
+const names = books.slice(0, 4).map((b) => (ar ? b.ar : b.en));
+const title = ar ? `كتب ${name}: ${count} للقراءة أونلاين` : `${name}: ${n} Arabic books to read online`;
+const description = ar
+  ? `${subject.aboutAr} اقرأ كاملًا: ${names.join("، ")} وغيرها.`
+  : `${subject.aboutEn} Read in full: ${names.join(", ")} and more.`;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: title,
+    inLanguage: locale,
+    url: `${root}/${locale}${path}`,
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: books.length,
+      itemListElement: books.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: ar ? b.ar : b.en, url: `${root}/${locale}/books/${b.slug}` })),
+    },
+  },
+];
+---
+
+<Base locale={locale} title={title} description={description} path={path} jsonLd={jsonLd}>
+  <div class="container bk-shelf" style={`--c:${subject.color}`}>
+    <Breadcrumbs locale={locale} items={[{ name: L.books, href: `/${locale}/books` }, { name, href: `/${locale}${path}` }]} />
+    <header class="bk-shelf-head">
+      <div>
+        <h1>{name}</h1>
+        <p class="lead">{ar ? subject.aboutAr : subject.aboutEn}</p>
+        <p class="muted">{count}</p>
+      </div>
+      <ColorIcon name={subject.icon} size={84} />
+    </header>
+    <div class="bk-rows">{books.map((b) => <BookRow locale={locale} book={b} />)}</div>
+    <nav class="bk-chips" aria-label={W.subjects}>
+      {SUBJECTS.filter((s) => s !== subject && booksIn(s.id).length > 0).map((s) => (
+        <a href={`/${locale}/books/subject/${s.id}`} style={`--c:${s.color}`}>{ar ? s.ar : s.en}</a>
+      ))}
+    </nav>
+  </div>
+</Base>

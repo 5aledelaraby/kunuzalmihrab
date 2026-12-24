@@ -85,6 +85,7 @@ export const vi: Translated = {
   "brand.description": "Nền tảng tri thức Qur'an và Hồi giáo toàn diện.",
   "nav.library": "Thư viện của tôi",
   "nav.encyclopedia": "Bách khoa",
+  "nav.books": "Sách Hồi giáo",
   "nav.sources": "Nguồn",
   "nav.privacy": "Quyền riêng tư",
   "footer.rights": "Bảo lưu mọi quyền © Kunuz Al Mihrab (kunuzalmihrab.com)",
