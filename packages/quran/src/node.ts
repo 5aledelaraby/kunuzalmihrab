@@ -33,6 +33,13 @@ export const sha256 = (buf: Buffer | string) => createHash("sha256").update(buf)
 export function loadQuranDataset(dir: string = DEFAULT_QURAN_DIR): QuranDataset {
   const read = (name: string) => readFileSync(join(dir, name));
   const manifest = QuranManifestSchema.parse(JSON.parse(read("manifest.json").toString("utf8")));
+  const translationFiles = manifest.editions
+    .filter((e) => e.kind === "translation")
+    .map((e) => `translation-${e.id}.json`);
+  // A file the manifest does not list has no checksum, so a change in it would pass unseen.
+  const listed = new Set(manifest.files.map((f) => f.path));
+  for (const file of ["surahs.json", "ayahs.json", ...translationFiles])
+    if (!listed.has(file)) throw new Error(`The manifest has no checksum for ${file}`);
   for (const f of manifest.files) {
     const actual = sha256(read(f.path));
     if (actual !== f.sha256)
@@ -40,9 +47,9 @@ export function loadQuranDataset(dir: string = DEFAULT_QURAN_DIR): QuranDataset 
   }
   const surahs = z.array(SurahSchema).parse(JSON.parse(read("surahs.json").toString("utf8")));
   const ayahs = z.array(AyahSchema).parse(JSON.parse(read("ayahs.json").toString("utf8")));
-  const translations = manifest.editions
-    .filter((e) => e.kind === "translation")
-    .map((e) => TranslationSchema.parse(JSON.parse(read(`translation-${e.id}.json`).toString("utf8"))));
+  const translations = translationFiles.map((file) =>
+    TranslationSchema.parse(JSON.parse(read(file).toString("utf8"))),
+  );
   return { manifest, surahs, ayahs, translations };
 }
 
@@ -108,12 +115,16 @@ export function readCanonicalLock(dir: string = DEFAULT_QURAN_DIR): CanonicalLoc
   }
 }
 
-/** Unexpected-change detection: every locked edition must match byte-for-byte. */
+/** Unexpected-change detection: every edition must be locked and match its lock byte-for-byte. */
 export function checkCanonicalLock(
   ds: QuranDataset,
   lock: CanonicalLock,
 ): { code: string; message: string; ref?: string }[] {
   const issues: { code: string; message: string; ref?: string }[] = [];
+  // An emptied lock, or an edition added without one, would otherwise protect nothing and still pass.
+  for (const e of ds.manifest.editions)
+    if (!lock.editions[e.id])
+      issues.push({ code: "lock.edition-unlocked", message: `edition ${e.id} has no lock`, ref: e.id });
   for (const [editionId, locked] of Object.entries(lock.editions)) {
     const manifestEdition = ds.manifest.editions.find((e) => e.id === editionId);
     if (!manifestEdition) {
