@@ -33,6 +33,7 @@ export const bn: Translated = {
   "nav.listen": "শুনুন",
   "nav.hifzShort": "হিফজ",
   "nav.prayer": "নামাজের সময়",
+  "nav.hijri": "হিজরি তারিখ",
   "nav.reciters": "কারী",
   "nav.search": "অনুসন্ধান",
   "nav.hadith": "হাদিস",

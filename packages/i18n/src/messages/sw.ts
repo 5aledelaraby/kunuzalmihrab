@@ -33,6 +33,7 @@ export const sw: Translated = {
   "nav.listen": "Sikiliza",
   "nav.hifzShort": "Hifdhi",
   "nav.prayer": "Nyakati za swala",
+  "nav.hijri": "Tarehe ya Hijria",
   "nav.reciters": "Wasomaji",
   "nav.search": "Tafuta",
   "nav.hadith": "Hadithi",

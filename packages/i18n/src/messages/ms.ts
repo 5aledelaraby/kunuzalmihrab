@@ -33,6 +33,7 @@ export const ms: Translated = {
   "nav.listen": "Dengar",
   "nav.hifzShort": "Hafazan",
   "nav.prayer": "Waktu solat",
+  "nav.hijri": "Tarikh Hijrah",
   "nav.reciters": "Qari",
   "nav.search": "Cari",
   "nav.hadith": "Hadis",

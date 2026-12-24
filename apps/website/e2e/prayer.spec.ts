@@ -57,4 +57,17 @@ test.describe("prayer times", () => {
     // Jakarta's qibla is about 295° from north.
     await expect(page.locator(".qibla-guide tbody tr").first()).toContainText("295°");
   });
+
+  test("the Hijri page shows today's date and converts both ways", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-25T10:00:00Z"));
+    await page.goto("/ar/hijri");
+    await expect(page.locator("[data-today-hijri]")).toHaveText("١٦ رجب ١٤٤٨ هـ");
+    await expect(page.locator('[data-event="ramadan"]')).toContainText("٨ فبراير ٢٠٢٧");
+    await expect(page.locator('[data-event="ramadan"] [data-event-left]')).toContainText("٤٥");
+    await page.locator("[data-greg]").fill("2027-02-08");
+    await expect(page.locator("[data-out-hijri]")).toHaveText("١ رمضان ١٤٤٨ هـ");
+    await page.locator("[data-month]").selectOption("10");
+    await page.locator("[data-day]").selectOption("1");
+    await expect(page.locator("[data-out-greg]")).toContainText("٩ مارس ٢٠٢٧");
+  });
 });

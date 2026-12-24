@@ -33,6 +33,7 @@ export const th: Translated = {
   "nav.listen": "ฟัง",
   "nav.hifzShort": "ท่องจำ",
   "nav.prayer": "เวลาละหมาด",
+  "nav.hijri": "วันที่ฮิจเราะห์",
   "nav.reciters": "ผู้อ่าน",
   "nav.search": "ค้นหา",
   "nav.hadith": "หะดีษ",

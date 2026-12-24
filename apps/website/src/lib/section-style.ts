@@ -57,6 +57,7 @@ export const SECTION_STYLE: Record<string, { icon: SectionIcon; c: string; img: 
   "/khatma": { icon: "khatma", c: "#45559e", img: "s/khatmah" },
   "/prayer": { icon: "mosque", c: "#2f6aa8", img: "s/prayer-times" },
   "/qibla": { icon: "compass", c: "#45559e", img: "s/qibla" },
+  "/hijri": { icon: "clock", c: "#7a4fb0", img: "spiral_calendar" },
   "/media": { icon: "film", c: "#9a3f6d", img: "s/verse-video" },
   "/topics": { icon: "tags", c: "#2b7d6e", img: "s/quran-topics" },
   "/duas": { icon: "handHeart", c: "#b0476b", img: "s/rabbana" },

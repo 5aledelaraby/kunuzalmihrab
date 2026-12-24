@@ -33,6 +33,7 @@ export const zh: Translated = {
   "nav.listen": "收听",
   "nav.hifzShort": "背诵",
   "nav.prayer": "礼拜时间",
+  "nav.hijri": "伊斯兰历日期",
   "nav.reciters": "诵读者",
   "nav.search": "搜索",
   "nav.hadith": "圣训",

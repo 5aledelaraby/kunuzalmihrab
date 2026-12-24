@@ -39,6 +39,7 @@ export const ar = {
   "nav.listen": "استمع",
   "nav.hifzShort": "الحفظ",
   "nav.prayer": "مواقيت الصلاة",
+  "nav.hijri": "التاريخ الهجري",
   "nav.menu": "القائمة",
   "nav.breadcrumbs": "مسار التنقل",
   "lang.switch": "English",

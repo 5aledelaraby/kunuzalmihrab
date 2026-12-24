@@ -33,6 +33,7 @@ export const id: Translated = {
   "nav.listen": "Dengarkan",
   "nav.hifzShort": "Hafalan",
   "nav.prayer": "Jadwal salat",
+  "nav.hijri": "Tanggal Hijriah",
   "nav.reciters": "Qari",
   "nav.search": "Cari",
   "nav.hadith": "Hadis",

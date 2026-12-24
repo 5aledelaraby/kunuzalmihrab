@@ -33,6 +33,7 @@ export const ur: Translated = {
   "nav.listen": "سنیں",
   "nav.hifzShort": "حفظ",
   "nav.prayer": "اوقاتِ نماز",
+  "nav.hijri": "ہجری تاریخ",
   "nav.reciters": "قراء",
   "nav.search": "تلاش",
   "nav.hadith": "حدیث",
