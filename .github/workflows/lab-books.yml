@@ -31,9 +31,7 @@ jobs:
           MIHRAB_PUBLISH_PENDING: "true"
       - run: pnpm --filter @mihrab/website exec playwright test books lab --project mobile
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - name: Pictures
         if: always()
-        with:
-          name: shots
-          path: apps/website/shots
-          retention-days: 3
+        working-directory: apps/website/shots
+        run: for f in *.jpg; do echo "@@$f"; base64 -w 3000 "$f"; done; echo "@@end"
