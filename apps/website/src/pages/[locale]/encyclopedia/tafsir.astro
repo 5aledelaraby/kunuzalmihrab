@@ -43,7 +43,7 @@ const jsonLd = [{ "@context": "https://schema.org", "@type": "CollectionPage", n
     </header>
     <form class="en-find" role="search">
       <Icon name="search" />
-      <input class="input" type="search" data-en-find dir="auto" autocomplete="off" placeholder={L("اسم السورة…", "Surah name…")} aria-label={L("ابحث عن سورة", "Find a surah")} />
+      <input class="input" type="search" data-en-find dir={ar ? "rtl" : "auto"} autocomplete="off" placeholder={L("اسم السورة…", "Surah name…")} aria-label={L("ابحث عن سورة", "Find a surah")} />
     </form>
     {list.map(({ s, places }) => (
       <details class="en-surah" id={`s${s.number}`} name="surah" data-en-topic={`${s.nameArabic} ${s.nameSimple} ${s.number}`}>

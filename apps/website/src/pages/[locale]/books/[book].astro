@@ -258,7 +258,7 @@ const keywords = ar
       <div class="bk-sheet-in">
         <div class="bk-sheet-head"><h2>{L.search}</h2><button type="button" class="bk-i" data-close aria-label={L.close}>✕</button></div>
         <form class="bk-search" data-search role="search">
-          <input class="input" type="search" name="q" data-q dir="auto" placeholder={L.searchHint} aria-label={L.search} autocomplete="off" enterkeyhint="search" />
+          <input class="input" type="search" name="q" data-q dir={ar ? "rtl" : "auto"} placeholder={L.searchHint} aria-label={L.search} autocomplete="off" enterkeyhint="search" />
           <label class="bk-check"><input type="checkbox" name="phrase" />{L.phrase}</label>
         </form>
         <p class="muted small" data-count role="status" aria-live="polite"></p>
