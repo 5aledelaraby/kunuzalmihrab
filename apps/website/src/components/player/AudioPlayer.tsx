@@ -14,6 +14,7 @@ import {
 import { formatDuration } from "@mihrab/i18n";
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties } from "react";
 import { loadCatalog, type Catalog, type CatalogRecitation } from "../../lib/catalog";
+import { keepTabInside } from "../../lib/focus";
 import { mushafBoxOf, OPEN_MUSHAF } from "../../lib/mushaf-at";
 import { notify } from "../../lib/notify";
 import { isDownloaded, offlineAudioUrl } from "../../lib/offline-audio";
@@ -152,20 +153,8 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
     if (!now) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && now === "menu") closeMenu();
-      if (e.key !== "Tab") return;
       const box = (now === "menu" ? sheetBox : npBox).current;
-      const items = [
-        ...(box?.querySelectorAll<HTMLElement>("a[href], button, input, select, summary") ?? []),
-      ].filter((x) => x.getClientRects().length > 0);
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (!box || !first || !last) return;
-      const at = document.activeElement;
-      const outside = !box.contains(at);
-      if (e.shiftKey ? at === first || at === box || outside : at === last || outside) {
-        e.preventDefault();
-        (e.shiftKey ? last : first).focus();
-      }
+      if (box) keepTabInside(box, e);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
