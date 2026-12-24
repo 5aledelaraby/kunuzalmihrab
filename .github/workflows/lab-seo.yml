@@ -43,6 +43,12 @@ jobs:
           PUBLIC_API_URL: https://kunuzalmihrab.com
       - name: Audit
         run: test -f out/build-error.txt || node lab/audit.mjs site/apps/website/dist out
+      - name: Screenshots
+        if: always()
+        run: |
+          test -f out/build-error.txt && exit 0
+          (cd site/apps/website && pnpm exec playwright install --with-deps chromium > /dev/null 2>&1) || exit 0
+          node lab/shots.mjs site/apps/website/dist out lab/pages || true
       - name: Hand the results back on their own branch
         if: always()
         run: |
