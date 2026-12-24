@@ -4,15 +4,20 @@
 # GitHub Actions minutes; the full checks (pnpm check, browser tests) run before each push.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+fail() { echo "BUILD CHECK FAILED: $1"; exit 1; }
 export MIHRAB_ENV=production MIHRAB_PUBLISH_PENDING=true
 export SITE_URL=https://kunuzalmihrab.com PUBLIC_API_URL=https://kunuzalmihrab.com
 command -v pnpm >/dev/null || npm install -g pnpm@10.28.0
 pnpm install --frozen-lockfile
+# The licensed Quran and reciter data lives in the owner's private repository (owner decision
+# 2026-12-24). Workers Builds needs the build secret DATA_TOKEN (read-only token for that
+# repository), set in the Worker's Settings > Builds > Variables and secrets.
+test -n "${DATA_TOKEN:-}" || fail "the build secret DATA_TOKEN is missing in Cloudflare (Settings > Builds > Variables and secrets), so the licensed data files cannot be fetched"
+bash scripts/fetch-private-data.sh
 pnpm db:seed:generate
 pnpm --filter @mihrab/website build
 
 cd apps/website/dist
-fail() { echo "BUILD CHECK FAILED: $1"; exit 1; }
 test -f ar.html && test -f en.html && test -f 404.html || fail "main pages missing"
 grep -q "كنوز المحراب" ar.html || fail "Arabic brand name missing"
 grep -q 'rel="canonical" href="https://kunuzalmihrab.com/ar"' ar.html || fail "canonical URL is not the production domain"
