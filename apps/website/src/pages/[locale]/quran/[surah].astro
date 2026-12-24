@@ -72,6 +72,7 @@ const next = n < 114 ? surahOf(n + 1) : null;
   path={path}
   noindex={!policy.quranText}
   ogType="article"
+  quranText
   ogImage={ogImagePath}
   jsonLd={[surahJsonLd({ url: `${SITE_URL}/${locale}${path}`, name: `سورة ${s.nameArabic}`, alternateName: `Surah ${s.nameSimple}`, position: n, inLanguage: locale, quranUrl: `${SITE_URL}/${locale}/quran` }), { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: t(locale, "nav.quran"), item: `${SITE_URL}/${locale}/quran` }, { "@type": "ListItem", position: 2, name: locale === "ar" ? `سورة ${s.nameArabic}` : `${t(locale, "quran.surah")} ${name}`, item: `${SITE_URL}/${locale}${path}` }] }]}
 >

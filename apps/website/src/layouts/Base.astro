@@ -1,9 +1,9 @@
 ---
-import "@fontsource/ibm-plex-sans-arabic/400.css";
-import "@fontsource/ibm-plex-sans-arabic/600.css";
-import "@fontsource/ibm-plex-sans-arabic/700.css";
-import "@fontsource-variable/inter";
-import "@fontsource/amiri-quran/400.css";
+import "../styles/fonts.css";
+import arabicText from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url";
+import arabicBold from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2?url";
+import latinText from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import quranFont from "@fontsource/amiri-quran/files/amiri-quran-arabic-400-normal.woff2?url";
 import "../styles/global.css";
 import { tokensToCss } from "@mihrab/design-system";
 import { LOCALES, LOCALE_INFO, messagesFor, t, type Locale } from "@mihrab/i18n";
@@ -34,9 +34,13 @@ interface Props {
   /** A page-specific share image path ("/og/surah-18.png"); the brand card is the default. */
   ogImage?: string;
   articleDate?: string;
+  /** The page opens on Quran text: its font is asked for with the page. */
+  quranText?: boolean;
 }
-const { locale, title, description, path, jsonLd = [], noindex = false, keywords = [], ogType = "website", articleDate, ogImage: ogImagePath } = Astro.props;
+const { locale, title, description, path, jsonLd = [], noindex = false, keywords = [], ogType = "website", articleDate, ogImage: ogImagePath, quranText = false } = Astro.props;
 const info = LOCALE_INFO[locale];
+/** The fonts of the first screen, asked for with the page instead of after its style sheet. */
+const firstFonts = [...(info.dir === "rtl" ? [arabicText, arabicBold] : [latinText]), ...(quranText ? [quranFont] : [])];
 const fullTitle = `${title} · ${t(locale, "brand.name")}`;
 /**
  * Search results show about 155-160 characters and cut the rest mid-word: on 2026-12-23 the Arabic
@@ -134,6 +138,7 @@ import { sectionStyle } from "../lib/section-style";
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {firstFonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <style is:inline set:html={tokensToCss()}></style>
     <script is:inline>
       (function () {

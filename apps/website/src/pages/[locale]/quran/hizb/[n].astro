@@ -45,7 +45,7 @@ const jsonLd = [{
 }];
 ---
 
-<Base locale={locale} title={title} description={description} path={`/quran/hizb/${n}`} noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
+<Base locale={locale} quranText title={title} description={description} path={`/quran/hizb/${n}`} noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
   {policy.quranText && <ReaderBar locale={locale} surah={verses[0]?.surah ?? 1} page={verses[0]?.page ?? 1} juz={verses[0]?.juz ?? 1} hizb={n} />}
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: t(locale, "quran.juzs"), href: `/${locale}/quran/juz` }, { name: title, href: `/${locale}/quran/hizb/${n}` }]} />
