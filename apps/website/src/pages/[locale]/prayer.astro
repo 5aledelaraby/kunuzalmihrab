@@ -226,8 +226,6 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
 
   let timer = 0;
   let compassOn = false;
-  /** Where the phone points, in degrees from north; null until the compass is running. */
-  let heading: number | null = null;
   /** The «no compass» timer, cleared as soon as a heading arrives: a slow permission grant must
    *  not end with the page saying the compass is unavailable while it is running. */
   let compassTimer = 0;
@@ -428,12 +426,12 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     // until the compass is running (without it there is no heading to compare against).
     function showTurn() {
       const el = $("[data-turn]");
-      if (heading === null) {
+      if (target === null) {
         el.hidden = true;
         return;
       }
       const q = Number(root.dataset.qibla ?? 0);
-      const off = ((q - heading + 540) % 360) - 180;
+      const off = ((q - target + 540) % 360) - 180;
       el.hidden = false;
       el.textContent =
         Math.abs(off) <= 3
