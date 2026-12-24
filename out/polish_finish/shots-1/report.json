@@ -1,0 +1,239 @@
+{
+ "ar_tajweed_check": {
+  "p": "/ar/tajweed/check",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ar",
+    "HisnLabs Tajweed v2"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "quran-transcript"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "(MIT)."
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1974,
+  "axe": []
+ },
+ "ar_install": {
+  "p": "/ar/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2538,
+  "axe": []
+ },
+ "en_tajweed": {
+  "p": "/en/tajweed",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4375,
+  "axe": []
+ },
+ "ar_qibla": {
+  "p": "/ar/qibla",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 3980,
+  "axe": []
+ },
+ "ar_prayer_sepia": {
+  "p": "/ar/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 3617,
+  "axe": []
+ },
+ "ar_topics": {
+  "p": "/ar/topics",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 22404,
+  "axe": []
+ },
+ "ar_asmaa_dark": {
+  "p": "/ar/asmaa",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ar",
+    "Al-Basit"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "The Expander"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 13603,
+  "axe": []
+ },
+ "ar_dark": {
+  "p": "/ar",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 7197,
+  "axe": []
+ },
+ "desk_prayer": {
+  "p": "/ar/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 1126x23"
+  ],
+  "h": 2745,
+  "axe": []
+ },
+ "desk_explore": {
+  "p": "/en/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 1126x23"
+  ],
+  "h": 2565,
+  "axe": []
+ }
+}
