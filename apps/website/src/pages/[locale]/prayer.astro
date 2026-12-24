@@ -224,6 +224,9 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
   let compassOn = false;
   /** Where the phone points, in degrees from north; null until the compass is running. */
   let heading: number | null = null;
+  /** The «no compass» timer, cleared as soon as a heading arrives: a slow permission grant must
+   *  not end with the page saying the compass is unavailable while it is running. */
+  let compassTimer = 0;
   let fullBound = false;
 
   function init() {
@@ -440,6 +443,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       if (h === null) return;
       heading = h;
       compassOn = true;
+      window.clearTimeout(compassTimer);
       const q = Number(root.dataset.qibla ?? 0);
       $("[data-needle]").style.transform = `rotate(${q - h}deg)`;
       $("[data-dial]").style.setProperty("--north", `${-h}deg`);
@@ -464,7 +468,8 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       window.addEventListener("deviceorientationabsolute", onTurn as EventListener);
       window.addEventListener("deviceorientation", onTurn);
       note(T.compassHelp);
-      window.setTimeout(() => {
+      window.clearTimeout(compassTimer);
+      compassTimer = window.setTimeout(() => {
         if (!compassOn) note(T.noCompass);
       }, 3000);
     }
