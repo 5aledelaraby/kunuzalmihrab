@@ -1,4 +1,5 @@
 /** What the memorization page's parts share (built in scripts/hifz.ts, used by the hifz/*-ui.ts modules). */
+import type { Awake, Turn } from "./sound";
 import type { Progress, Range } from "./store";
 
 export interface Data {
@@ -65,6 +66,28 @@ export interface SessionData {
   grade?: boolean;
 }
 
+/** The ways of reciting in «سمّع»; each has its own panel. */
+export type Mode = "live" | "reveal" | "voice" | "type" | "quiz";
+
+/**
+ * A way of reciting. Its panel holds one passage until it is finished or another passage takes its
+ * place, so the reader can go to another button, tab or way of reciting and come back to it as it was.
+ */
+export interface Panel {
+  /** Opens it on these ayahs, from the beginning. */
+  open(keys: string[]): Promise<void>;
+  /** It holds an unfinished passage. */
+  readonly holds: boolean;
+  /** Shows it again, as it was left. */
+  show(): void;
+  /** Hides it. Its sound and microphone stop; nothing is lost. */
+  leave(): void;
+  /** The start button pressed again on the same passage. */
+  go(): void;
+  /** Closes it for good, and gives what was recited so far (null when nothing was). */
+  take(): SessionData | null;
+}
+
 export interface Saved {
   id: string;
   /** Badges earned by this session. */
@@ -107,19 +130,35 @@ export interface Ctx {
   applyRange(r: Range): void;
   /** Starts reciting these ayahs in the chosen (or given) way. */
   startTest(keys: string[], mode?: string): void;
-  playWord(key: string, pos: number): Promise<void>;
-  stopAudio(): void;
-  playBlob(blob: Blob): void;
+  playWord(key: string, pos: number): Promise<boolean>;
+  /** One sound at a time (sound.ts). */
+  turn: Turn;
+  awake: Awake;
+  /**
+   * A button that plays something: pressed again it stops it, and it shows which of the two it does.
+   * `play` starts the sound and resolves false when it cannot.
+   */
+  player(b: HTMLButtonElement, play: () => Promise<boolean>): void;
+  playBlob(blob: Blob): Promise<boolean>;
+  playAyah(key: string): Promise<boolean>;
+  /** How long the reciter takes for an ayah (seconds; 0 when not known). */
+  ayahSeconds(key: string): Promise<number>;
   /** Plays a kept clip of a mistake; false when it is gone. */
   playKeptClip(sessionId: string, n: number): Promise<boolean>;
   renderStats(): void;
   saveSession(d: SessionData): Promise<Saved>;
+  /** Saves a finished recitation and shows its result. */
+  finished(d: SessionData): Promise<void>;
   showResult(d: SessionData, saved: Saved | null): void;
+  /** The start button and the ways of reciting follow the panels' state. */
+  sync(): void;
   modeName(m: string): string;
   /** Re-reads the store and redraws whatever shows it. */
   refreshAll(): void;
   canVoice: boolean;
   canLive: boolean;
+  /** Aborted when the reader leaves the page: listeners on the document end with it. */
+  bye: AbortSignal;
 }
 
 /** Makes an element (text set safely). */

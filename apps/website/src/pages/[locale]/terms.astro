@@ -1,6 +1,7 @@
 ---
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
+import { pageSeo } from "../../lib/page-seo";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
@@ -21,7 +22,8 @@ const points = ar
       "We keep improving the site, and any update to these terms is published on this page.",
     ];
 const title = ar ? "شروط الاستخدام" : "Terms of use";
-const description = ar ? `شروط الاستخدام في كنوز المحراب: ${points[0]}` : `Terms of use of Kunuz Al Mihrab: ${points[0]}`;
+const seo = pageSeo(locale, "terms");
+const description = seo.description;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [
   {
@@ -43,7 +45,7 @@ const jsonLd = [
 ];
 ---
 
-<Base locale={locale} title={title} path="/terms" description={description} jsonLd={jsonLd}>
+<Base locale={locale} title={seo.title} path="/terms" description={description} jsonLd={jsonLd}>
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/terms` }]} />
     <h1>{title}</h1>

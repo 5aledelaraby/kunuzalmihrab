@@ -1,25 +1,19 @@
 /**
- * Live recitation (التسميع المباشر): the reader recites a whole passage and its words appear as
- * they are recited, mistakes marked as they happen. The microphone is captured as 16 kHz samples
- * (public/hifz-capture.js), cut into parts at the reader's pauses (or after ten seconds), and each
- * part is sent to /recite as soon as it is cut; the words heard are aligned with the passage,
- * keeping the reader's place (align.ts, open end). The session is also recorded, compressed, to
- * listen to later, and the moments of the mistakes are kept as short clips (WAV).
+ * Listening with the AI: the microphone is captured as 16 kHz samples (public/hifz-capture.js), cut
+ * into parts at the reader's pauses (segmenter.ts), and each part is sent to /recite as soon as it
+ * is cut (parts.ts). The voice is also recorded, compressed, to listen to later (tape.ts keeps the
+ * samples for the clips of the mistakes).
+ *
+ * A phone takes the microphone away without a word: a call, another app, the screen turned off, a
+ * headset unplugged; on iPhone it may also hand over a microphone that gives only silence. So the
+ * sound itself is watched, and the microphone is opened again when it stops coming.
  */
 import { captureWorklet, micContext, openMic, releaseMic, running } from "../../lib/mic-audio";
-import { align, type WordState } from "./align";
-import { ReciteError, encodeWav, recognize, recordingType } from "./voice";
-
-const RATE = 16000;
-/** The longest live session: thirty minutes. */
-export const LIVE_MAX_SECONDS = 30 * 60;
-/**
- * How much audio is kept (16-bit, about 19 MB): for the clips of the mistakes and, when the whole
- * session fits, a final check of the whole recitation at once (more context, more accurate).
- */
-const KEEP_SAMPLES = 10 * 60 * RATE;
-/** Parts of the final check: at most 45 seconds, cut at a quiet moment. */
-const FINAL_PART = 450;
+import { ListenError, type FailCode, type Listener, type ListenerEvents, type Trouble } from "./listener";
+import { PartQueue } from "./parts";
+import { Segmenter, loudness } from "./segmenter";
+import { RATE, type Tape } from "./tape";
+import { encodeWav, recordingType } from "./voice";
 
 type AC = typeof AudioContext;
 const audioContextClass = (): AC | undefined =>
@@ -30,542 +24,341 @@ const audioContextClass = (): AC | undefined =>
 export const liveSupported = () =>
   typeof navigator !== "undefined" && !!navigator.mediaDevices?.getUserMedia && !!audioContextClass();
 
-export interface Heard {
-  w: string;
-  /** Seconds from the start of the session (pauses excluded). */
-  t0: number;
-  t1: number;
+/** The reader may take a while to answer the browser's question about the microphone. */
+const ASK_MS = 45_000;
+/** No sound at all, or a microphone taken by a call, for this long: it is opened again. */
+const STALL_MS = 3000;
+const MUTED_MS = 6000;
+const TRIES = [300, 1000, 2500, 5000];
+
+const micError = (e: unknown): FailCode => {
+  if (e instanceof ListenError) return e.code;
+  const name = (e as { name?: string })?.name;
+  if (name === "NotAllowedError" || name === "SecurityError") return "denied";
+  if (name === "NotFoundError" || name === "OverconstrainedError") return "nomic";
+  return "start";
+};
+
+/** One opening of the microphone, from getUserMedia to its release. */
+interface Capture {
+  ctx: AudioContext;
+  stream: MediaStream;
+  nodes: AudioNode[];
+  media: MediaRecorder | null;
+  chunks: Blob[];
+  /** When the last block came, and since when they are pure silence. */
+  last: number;
+  silentSince: number;
+  mutedSince: number;
 }
 
-/**
- * Cuts the microphone stream into parts at the reader's pauses. Loud and quiet are judged against
- * the last six seconds (the quietest and loudest moments there), so a voice that grows softer, or
- * a microphone that adjusts its own level, is still followed. A part is dropped only when nothing
- * in it stands out from the background.
- */
-class Segmenter {
-  private blocks: Float32Array[] = [];
-  private level: number[] = [];
-  private recent: number[] = [];
-  private start = 0;
-  constructor(private emit: (start: number, pcm: Float32Array) => void) {}
-  private bounds(): [number, number] {
-    const r = [...this.recent].sort((a, b) => a - b);
-    const lo = r[Math.floor(r.length * 0.1)] ?? 0;
-    const hi = r[Math.floor(r.length * 0.9)] ?? 0;
-    return [lo, Math.max(hi, lo)];
-  }
-  private isQuiet(r: number) {
-    const [lo, hi] = this.bounds();
-    return r < 0.004 || (r < lo + 0.08 * (hi - lo) && r < lo * 3 + 0.02);
-  }
-  private isVoice(r: number) {
-    const [lo, hi] = this.bounds();
-    return r > 0.008 && r > lo * 2.5 && r > lo + 0.25 * (hi - lo);
-  }
-  /** A block of 16 kHz samples starting at sample `at` of the session. */
-  push(b: Float32Array, at: number) {
-    if (!this.blocks.length) this.start = at;
-    let e = 0;
-    for (let i = 0; i < b.length; i++) e += b[i]! * b[i]!;
-    const r = Math.sqrt(e / Math.max(1, b.length));
-    this.recent.push(r);
-    if (this.recent.length > 60) this.recent.shift();
-    this.blocks.push(b);
-    this.level.push(r);
-    const n = this.blocks.length;
-    // A pause: four quiet blocks (0.4 s); the part ends in its middle.
-    const tail = this.level.slice(-4);
-    const spoke = this.level.some((x) => this.isVoice(x));
-    if (n >= 20 && spoke && tail.length === 4 && tail.every((x) => this.isQuiet(x))) this.cut(n - 2);
-    else if (n >= 100) {
-      // Ten seconds without a pause: cut at the quietest moment of the last three seconds.
-      let best = n - 1;
-      for (let k = n - 30; k < n; k++) if (this.level[k]! < this.level[best]!) best = k;
-      this.cut(best + 1);
-    } else if (n >= 40 && !spoke) this.drop(n - 2);
-  }
-  /** Sends what is left (on pause and at the end). */
-  flush() {
-    if (this.blocks.length && this.level.some((x) => this.isVoice(x))) this.cut(this.blocks.length);
-    else this.drop(this.blocks.length);
-  }
-  private cut(k: number) {
-    const parts = this.blocks.slice(0, k);
-    const pcm = new Float32Array(parts.reduce((a, p) => a + p.length, 0));
-    let o = 0;
-    for (const p of parts) {
-      pcm.set(p, o);
-      o += p.length;
-    }
-    const start = this.start;
-    this.drop(k);
-    this.emit(start, pcm);
-  }
-  private drop(k: number) {
-    for (const p of this.blocks.slice(0, k)) this.start += p.length;
-    this.blocks = this.blocks.slice(k);
-    this.level = this.level.slice(k);
-  }
-}
-
-/**
- * Follows the reader through the passage. Words well behind the reader are settled ("committed")
- * so each new part is aligned only from there: quick even for a long surah.
- */
-export class LiveAligner {
-  states: WordState[];
-  heardOf: number[];
-  heard: Heard[] = [];
-  /** Words before baseW (and heard words before baseH) are settled. */
-  baseW = 0;
-  baseH = 0;
-  constructor(
-    public words: string[],
-    private onSettle?: (from: number, to: number) => void,
-  ) {
-    this.states = words.map(() => "pending");
-    this.heardOf = words.map(() => -1);
-  }
-  add(words: Heard[]) {
-    this.heard.push(...words);
-    this.realign();
-  }
-  /** Settles everything (the end of the session). */
-  settleAll() {
-    this.realign();
-    const to = this.words.length;
-    if (to > this.baseW) this.onSettle?.(this.baseW, to);
-    this.baseW = to;
-    this.baseH = this.heard.length;
-  }
-  private realign() {
-    const hs = this.heard.slice(this.baseH).map((h) => h.w);
-    const ws = this.words.slice(this.baseW);
-    if (!ws.length || !hs.length) return;
-    const r = align(hs, ws, { open: true });
-    for (let j = 0; j < ws.length; j++) {
-      this.states[this.baseW + j] = r.states[j]!;
-      this.heardOf[this.baseW + j] = r.heardOf[j]! >= 0 ? this.baseH + r.heardOf[j]! : -1;
-    }
-    // Settle up to the last word matched together with the one before it, once eight more
-    // words have been heard after it.
-    let settle = -1;
-    for (let j = ws.length - 1; j >= 0; j--)
-      if (r.states[j] === "ok" && (j === 0 || r.states[j - 1] === "ok") && hs.length - r.heardEnd[j]! >= 8) {
-        settle = j;
-        break;
-      }
-    if (settle >= 0) {
-      const from = this.baseW;
-      this.baseW += settle + 1;
-      this.baseH += r.heardEnd[settle]!;
-      this.onSettle?.(from, this.baseW);
-    }
-  }
-  /** The first word not reached yet (-1 when all were). */
-  next(): number {
-    return this.states.indexOf("pending");
-  }
-}
-
-export interface LiveEvents {
-  /** The words' states changed. */
-  update(): void;
-  /** The microphone's level (0..1), several times a second. */
-  level?(v: number): void;
-  /** How many parts are waiting for their text. */
-  waiting?(n: number): void;
-  /** A part could not be checked (the error's code). */
-  error?(code: ReciteError["code"] | "mic"): void;
-  /** Every word of the passage has been reached. */
-  complete?(): void;
-}
-
-export interface LiveResult {
-  /** The compressed recording of the session, when the browser can record one. */
-  audio: Blob | null;
-  seconds: number;
-}
-
-/** A live recitation of one passage. */
-export class LiveSession {
-  readonly aligner: LiveAligner;
-  /** Words revealed by «a peek». */
-  readonly peeks = new Set<number>();
-  /** Clips (WAV) around the mistaken words, by word index. */
-  readonly clips = new Map<number, Blob>();
-  paused = false;
-  running = false;
-  private ctx: AudioContext | null = null;
-  private stream: MediaStream | null = null;
-  private nodes: AudioNode[] = [];
-  private media: MediaRecorder | null = null;
-  private chunks: Blob[] = [];
-  private samples = 0;
-  private pcm: Int16Array[] = [];
-  private pcmStart = 0;
-  /** Loudness of each 100 ms block of the session, to cut the final check at quiet moments. */
-  private levels: number[] = [];
+export class AiListener implements Listener {
+  readonly engine = "ai" as const;
+  private cap: Capture | null = null;
+  /** Listening is wanted (between open and close). */
+  private on = false;
+  /** Changes with every open and close: what was started before it no longer counts. */
+  private turn = 0;
   private seg: Segmenter;
-  private seq = 0;
-  private applied = 0;
-  private results = new Map<number, Heard[]>();
-  private inFlight = 0;
-  private stopped = false;
+  private queue: PartQueue;
+  private watch: ReturnType<typeof setInterval> | undefined;
+  private closed: () => void = () => undefined;
+  private reopening = false;
+  private trouble: { mic: Trouble; net: Trouble } = { mic: null, net: null };
+  /** Times the microphone was opened again without any sound coming from it. */
+  private deaf = 0;
+  /** The compressed recordings, one for each opening. */
+  private recordings: Promise<Blob | null>[] = [];
 
   constructor(
-    words: string[],
-    private ev: LiveEvents,
+    private ev: ListenerEvents,
+    private tape: Tape,
   ) {
-    this.aligner = new LiveAligner(words, (from, to) => this.clipMistakes(from, to));
-    this.seg = new Segmenter((start, pcm) => this.send(start, pcm));
+    this.seg = new Segmenter((t0, blocks) => {
+      const n = blocks.reduce((a, b) => a + b.length, 0);
+      if (n < RATE * 0.4) return;
+      const pcm = new Float32Array(n);
+      let o = 0;
+      for (const b of blocks) {
+        pcm.set(b, o);
+        o += b.length;
+      }
+      this.queue.add(t0, n / RATE, encodeWav(pcm));
+    });
+    this.queue = new PartQueue({
+      heard: (w) => ev.heard(w),
+      lost: (a, b) => ev.lost(a, b),
+      waiting: (n) => ev.waiting(n),
+      trouble: (t) => this.tell({ net: t }),
+      failed: (code) => ev.failed(code),
+    });
   }
 
-  get seconds() {
-    return this.samples / RATE;
+  /** What is in the way: the microphone first, then the connection. */
+  private tell(t: { mic?: Trouble; net?: Trouble }) {
+    const before = this.trouble.mic ?? this.trouble.net;
+    Object.assign(this.trouble, t);
+    const now = this.trouble.mic ?? this.trouble.net;
+    if (now !== before) this.ev.trouble(now);
   }
 
-  /** Starts listening. Call it from the tap that starts the session (iPhone needs that). */
-  async start() {
-    // Made (or woken) before anything is awaited, while the tap still counts.
-    const ctx = micContext();
-    if (!ctx) throw new ReciteError("unavailable");
-    this.ctx = ctx;
-    // Loaded while the microphone opens, so listening starts at once (once per page).
-    const module = captureWorklet(ctx);
+  async open() {
+    this.on = true;
+    const turn = ++this.turn;
+    this.deaf = 0;
+    const closed = new Promise<null>((r) => (this.closed = () => r(null)));
+    const opening = this.capture(ASK_MS);
+    // Closed while the microphone was still being asked for: it is let go as soon as it opens.
+    void opening.then(
+      (cap) => {
+        if (turn !== this.turn) this.release(cap);
+      },
+      () => undefined,
+    );
+    let cap: Capture | null;
     try {
-      this.stream = await openMic();
+      cap = await Promise.race([opening, closed]);
     } catch (e) {
-      releaseMic(null, []);
-      this.ctx = null;
+      if (turn === this.turn) this.on = false;
+      throw new ListenError(micError(e));
+    }
+    if (!cap || turn !== this.turn) return;
+    this.cap = cap;
+    cap.last = Date.now();
+    clearInterval(this.watch);
+    this.watch = setInterval(() => this.check(), 500);
+  }
+
+  close() {
+    this.on = false;
+    this.turn++;
+    this.closed();
+    clearInterval(this.watch);
+    this.seg.flush();
+    const cap = this.cap;
+    this.cap = null;
+    if (cap) this.release(cap);
+    this.tell({ mic: null });
+    this.ev.level(0);
+  }
+
+  settled(ms: number) {
+    return this.queue.settled(ms);
+  }
+
+  destroy() {
+    this.close();
+    this.queue.stop();
+  }
+
+  /** The recording of the session when the microphone was opened once only. */
+  async recording(): Promise<Blob | null> {
+    const all = (await Promise.all(this.recordings)).filter((b): b is Blob => !!b && b.size > 0);
+    return this.recordings.length === 1 ? (all[0] ?? null) : null;
+  }
+
+  private async capture(wait: number): Promise<Capture> {
+    // Made before anything is awaited, while the tap still counts.
+    const ctx = micContext();
+    if (!ctx) throw new ListenError("unavailable");
+    // Loaded while the microphone opens, so listening starts at once.
+    const module = captureWorklet(ctx);
+    let stream: MediaStream;
+    try {
+      stream = await openMic(wait);
+    } catch (e) {
+      releaseMic(null, [], ctx);
       throw e;
     }
-    const source = ctx.createMediaStreamSource(this.stream);
-    // The listening runs into a stream that goes nowhere, never to the speakers: on some phones any
-    // path to the speakers, even a silent one, lets the reader hear their own voice back.
-    let sink: AudioNode;
+    const now = Date.now();
+    const cap: Capture = {
+      ctx,
+      stream,
+      nodes: [],
+      media: null,
+      chunks: [],
+      last: now,
+      silentSince: 0,
+      mutedSince: 0,
+    };
     try {
-      sink = ctx.createMediaStreamDestination();
-    } catch {
-      const mute = ctx.createGain();
-      mute.gain.value = 0;
-      mute.connect(ctx.destination);
-      sink = mute;
+      const source = ctx.createMediaStreamSource(stream);
+      // The listening runs into a stream that goes nowhere, never to the speakers: on some phones any
+      // path to the speakers, even a silent one, lets the reader hear their own voice back.
+      let sink: AudioNode;
+      try {
+        sink = ctx.createMediaStreamDestination();
+      } catch {
+        const mute = ctx.createGain();
+        mute.gain.value = 0;
+        mute.connect(ctx.destination);
+        sink = mute;
+      }
+      const node = (await module) ? this.worklet(ctx, cap) : this.processor(ctx, cap);
+      source.connect(node);
+      node.connect(sink);
+      cap.nodes = [source, node, sink];
+      await running(ctx);
+    } catch (e) {
+      releaseMic(stream, cap.nodes, ctx);
+      throw e;
     }
-    let node: AudioNode;
-    try {
-      if (!(await module)) throw new Error("no worklet");
-      const w = new AudioWorkletNode(ctx, "hifz-capture");
-      w.port.onmessage = (e: MessageEvent<Float32Array>) => this.block(e.data);
-      node = w;
-    } catch {
-      // Older browsers: the same work on the page itself.
-      const sp = ctx.createScriptProcessor(4096, 1, 1);
-      const ratio = ctx.sampleRate / RATE;
-      let acc = 0;
-      let sum = 0;
-      let count = 0;
-      let out = new Float32Array(1600);
-      let len = 0;
-      sp.onaudioprocess = (e) => {
-        const ch = e.inputBuffer.getChannelData(0);
-        for (let i = 0; i < ch.length; i++) {
-          sum += ch[i]!;
-          count++;
-          acc += 1;
-          if (acc >= ratio) {
-            acc -= ratio;
-            out[len++] = sum / count;
-            sum = 0;
-            count = 0;
-            if (len === out.length) {
-              this.block(out);
-              out = new Float32Array(1600);
-              len = 0;
-            }
+    // A call or another app takes the microphone («mute»), or it goes away for good («ended»).
+    const track = stream.getAudioTracks()[0];
+    if (track) {
+      if (track.muted) cap.mutedSince = now;
+      track.onmute = () => (cap.mutedSince = Date.now());
+      track.onunmute = () => {
+        cap.mutedSince = 0;
+        cap.last = Date.now();
+      };
+      track.onended = () => void this.reopen(cap);
+    }
+    this.record(cap);
+    return cap;
+  }
+
+  private worklet(ctx: AudioContext, cap: Capture): AudioNode {
+    const w = new AudioWorkletNode(ctx, "hifz-capture");
+    w.port.onmessage = (e: MessageEvent<Float32Array>) => this.block(cap, e.data);
+    return w;
+  }
+
+  /** Older browsers: the same work on the page itself. */
+  private processor(ctx: AudioContext, cap: Capture): AudioNode {
+    const sp = ctx.createScriptProcessor(4096, 1, 1);
+    const ratio = ctx.sampleRate / RATE;
+    let acc = 0;
+    let sum = 0;
+    let count = 0;
+    let out = new Float32Array(1600);
+    let len = 0;
+    sp.onaudioprocess = (e) => {
+      const ch = e.inputBuffer.getChannelData(0);
+      for (let i = 0; i < ch.length; i++) {
+        sum += ch[i]!;
+        count++;
+        acc += 1;
+        if (acc >= ratio) {
+          acc -= ratio;
+          out[len++] = sum / count;
+          sum = 0;
+          count = 0;
+          if (len === out.length) {
+            this.block(cap, out);
+            out = new Float32Array(1600);
+            len = 0;
           }
         }
-      };
-      node = sp;
-    }
-    source.connect(node);
-    node.connect(sink);
-    this.nodes = [source, node, sink];
-    await running(ctx);
-    // The compressed recording, to listen to later and to send to a teacher.
+      }
+    };
+    return sp;
+  }
+
+  /** The compressed recording, to listen to later and to share. */
+  private record(cap: Capture) {
     try {
       const type = recordingType();
-      this.media = new MediaRecorder(this.stream, {
+      const m = new MediaRecorder(cap.stream, {
         ...(type ? { mimeType: type } : {}),
         audioBitsPerSecond: 32000,
       });
-      this.chunks = [];
-      this.media.ondataavailable = (e) => {
-        if (e.data.size) this.chunks.push(e.data);
+      m.ondataavailable = (e) => {
+        if (e.data.size) cap.chunks.push(e.data);
       };
-      this.media.start(1000);
+      const done = new Promise<Blob | null>((resolve) => {
+        const end = () =>
+          resolve(cap.chunks.length ? new Blob(cap.chunks, { type: m.mimeType || "audio/webm" }) : null);
+        m.onstop = end;
+        m.onerror = end;
+      });
+      m.start(1000);
+      cap.media = m;
+      this.recordings.push(done);
     } catch {
-      this.media = null;
+      cap.media = null;
+      this.recordings.push(Promise.resolve(null));
     }
-    this.running = true;
   }
 
-  private block(b: Float32Array) {
-    if (!this.running || this.paused) return;
+  private release(cap: Capture) {
+    const track = cap.stream.getAudioTracks()[0];
+    if (track) track.onmute = track.onunmute = track.onended = null;
+    try {
+      if (cap.media && cap.media.state !== "inactive") cap.media.stop();
+    } catch {
+      // Already stopped: its recording was handed over then.
+    }
+    releaseMic(cap.stream, cap.nodes, cap.ctx);
+  }
+
+  private block(cap: Capture, b: Float32Array) {
+    if (cap !== this.cap || !this.on) return;
+    const now = Date.now();
+    cap.last = now;
+    const level = loudness(b);
+    // Pure silence is a microphone that is not really open: a real one always has some noise.
+    if (level < 1e-6) cap.silentSince ||= now;
+    else {
+      cap.silentSince = 0;
+      this.deaf = 0;
+      if (!cap.mutedSince) this.tell({ mic: null });
+    }
     let peak = 0;
     for (let i = 0; i < b.length; i += 4) peak = Math.max(peak, Math.abs(b[i]!));
-    this.ev.level?.(peak);
-    const at = this.samples;
-    this.samples += b.length;
-    const q = new Int16Array(b.length);
-    let e = 0;
-    for (let i = 0; i < b.length; i++) {
-      q[i] = Math.max(-1, Math.min(1, b[i]!)) * 0x7fff;
-      e += b[i]! * b[i]!;
-    }
-    this.pcm.push(q);
-    this.levels.push(Math.sqrt(e / Math.max(1, b.length)));
-    let kept = this.samples - this.pcmStart;
-    while (kept > KEEP_SAMPLES && this.pcm.length > 1) {
-      const old = this.pcm.shift()!;
-      this.pcmStart += old.length;
-      kept -= old.length;
-    }
+    this.ev.level(peak);
+    const at = this.ev.now();
+    this.tape.push(b, at, level);
     this.seg.push(b, at);
-    if (this.seconds >= LIVE_MAX_SECONDS) this.ev.complete?.();
+    this.ev.passed(b.length / RATE);
   }
 
-  private send(start: number, pcm: Float32Array) {
-    if (pcm.length < RATE * 0.4) return;
-    const n = this.seq++;
-    const offset = start / RATE;
-    const wav = encodeWav(pcm);
-    this.inFlight++;
-    this.ev.waiting?.(this.inFlight);
-    const attempt = async (tries: number): Promise<Heard[]> => {
-      try {
-        const r = await recognize(wav);
-        return r.words.map(([w, t0, t1]) => ({ w, t0: offset + t0, t1: offset + t1 }));
-      } catch (e) {
-        const code = e instanceof ReciteError ? e.code : "network";
-        if (tries > 0 && (code === "busy" || code === "slow" || code === "network")) {
-          await new Promise((r) => setTimeout(r, code === "slow" ? 4000 : 1500));
-          return attempt(tries - 1);
-        }
-        throw e;
-      }
-    };
-    void attempt(2)
-      .catch((e: unknown) => {
-        this.ev.error?.(e instanceof ReciteError ? e.code : "network");
-        return [] as Heard[];
-      })
-      .then((words) => {
-        this.results.set(n, words);
-        this.inFlight--;
-        this.ev.waiting?.(this.inFlight);
-        // Parts are applied in order, whichever answer comes first.
-        let changed = false;
-        while (this.results.has(this.applied)) {
-          const got = this.results.get(this.applied)!;
-          this.results.delete(this.applied);
-          this.applied++;
-          if (got.length && !this.stopped) {
-            this.aligner.add(got);
-            changed = true;
-          }
-        }
-        if (changed) {
-          this.ev.update();
-          if (this.aligner.next() < 0) this.ev.complete?.();
-        }
-      });
-  }
-
-  /** The time (seconds) around a word, for its clip. */
-  private span(j: number): [number, number] | null {
-    const a = this.aligner;
-    const h = a.heardOf[j]!;
-    if (h >= 0 && a.heard[h]) return [a.heard[h].t0 - 0.45, a.heard[h].t1 + 0.45];
-    let prev = -1;
-    for (let x = j - 1; x >= 0; x--)
-      if (a.heardOf[x]! >= 0) {
-        prev = a.heardOf[x]!;
-        break;
-      }
-    let next = -1;
-    for (let x = j + 1; x < a.words.length; x++)
-      if (a.heardOf[x]! >= 0) {
-        next = a.heardOf[x]!;
-        break;
-      }
-    const t0 = prev >= 0 ? a.heard[prev]!.t1 - 0.8 : next >= 0 ? a.heard[next]!.t0 - 2 : -1;
-    const t1 = next >= 0 ? a.heard[next]!.t0 + 0.4 : prev >= 0 ? a.heard[prev]!.t1 + 1.5 : -1;
-    if (t0 < -0.5 || t1 <= t0) return null;
-    return [t0, Math.min(t1, t0 + 5)];
-  }
-
-  private clipMistakes(from: number, to: number) {
-    for (let j = from; j < to; j++) {
-      const s = this.aligner.states[j];
-      if ((s !== "wrong" && s !== "missing") || this.clips.has(j)) continue;
-      const sp = this.span(j);
-      const clip = sp && this.clip(sp[0], sp[1]);
-      if (clip) this.clips.set(j, clip);
+  /** Twice a second: is sound still coming? */
+  private check() {
+    const cap = this.cap;
+    if (!cap || !this.on || this.reopening) return;
+    const now = Date.now();
+    if (cap.mutedSince) {
+      this.tell({ mic: "interrupted" });
+      if (now - cap.mutedSince > MUTED_MS && !document.hidden) void this.reopen(cap);
+      return;
     }
+    const still = now - cap.last;
+    if (still > 1000) void cap.ctx.resume().catch(() => undefined);
+    if (still > STALL_MS || (cap.silentSince && now - cap.silentSince > STALL_MS)) void this.reopen(cap);
   }
 
-  private clip(t0: number, t1: number): Blob | null {
-    const a = Math.max(0, Math.floor(t0 * RATE));
-    const b = Math.min(this.samples, Math.floor(t1 * RATE));
-    if (b - a < RATE * 0.3 || a < this.pcmStart) return null;
-    const out = new Float32Array(b - a);
-    let pos = this.pcmStart;
-    for (const c of this.pcm) {
-      const s = Math.max(a, pos);
-      const e = Math.min(b, pos + c.length);
-      for (let x = s; x < e; x++) out[x - a] = c[x - pos]! / 0x8000;
-      pos += c.length;
-      if (pos >= b) break;
-    }
-    return encodeWav(out);
-  }
-
-  pause() {
-    if (!this.running || this.paused) return;
-    this.paused = true;
+  /** Opens the microphone again after it stopped giving sound. */
+  private async reopen(old: Capture) {
+    if (this.reopening || old !== this.cap || !this.on) return;
+    this.reopening = true;
+    const turn = this.turn;
+    this.tell({ mic: old.mutedSince ? "interrupted" : "reconnecting" });
+    this.ev.level(0);
+    if (old.silentSince) this.deaf++;
+    // What was said before the cut is checked at once.
     this.seg.flush();
-    try {
-      this.media?.pause();
-    } catch {
-      // keeps recording; the clips do not depend on it
-    }
-  }
-
-  resume() {
-    if (!this.running || !this.paused) return;
-    this.paused = false;
-    void this.ctx?.resume().catch(() => undefined);
-    try {
-      this.media?.resume();
-    } catch {
-      // see pause()
-    }
-  }
-
-  /** Shows the next word for a moment; counted as a peek. Returns its index (-1 if none). */
-  peek(): number {
-    const j = this.aligner.next();
-    if (j >= 0) this.peeks.add(j);
-    return j;
-  }
-
-  /** Ends the session: waits for the last parts and settles every word. */
-  async finish(): Promise<LiveResult> {
-    if (!this.running) return { audio: null, seconds: this.seconds };
-    this.running = false;
-    this.seg.flush();
-    const audio = await new Promise<Blob | null>((resolve) => {
-      const m = this.media;
-      if (!m || m.state === "inactive") {
-        resolve(this.chunks.length ? new Blob(this.chunks, { type: m?.mimeType || "audio/webm" }) : null);
-        return;
-      }
-      m.onstop = () =>
-        resolve(this.chunks.length ? new Blob(this.chunks, { type: m.mimeType || "audio/webm" }) : null);
-      try {
-        m.stop();
-      } catch {
-        resolve(null);
-      }
-    });
-    this.release();
-    const until = Date.now() + 25_000;
-    while (this.applied < this.seq && Date.now() < until) await new Promise((r) => setTimeout(r, 150));
-    this.stopped = true;
-    await this.finalCheck();
-    this.aligner.settleAll();
-    this.ev.update();
-    this.pcm = [];
-    return { audio, seconds: this.seconds };
-  }
-
-  /**
-   * The whole recitation checked again at once (when it was all kept): recognition with the full
-   * context is more accurate than part by part. Its alignment is kept when it finds at least as
-   * many right words as the live one.
-   */
-  private async finalCheck() {
-    if (this.pcmStart > 0 || !this.pcm.length || this.samples < RATE) return;
-    const block = this.pcm[0]!.length;
-    const n = this.pcm.length;
-    const cuts: [number, number][] = [];
-    let from = 0;
-    while (n - from > FINAL_PART) {
-      let best = from + FINAL_PART - 1;
-      for (let k = from + Math.round(FINAL_PART * 0.65); k < from + FINAL_PART; k++)
-        if (this.levels[k]! < this.levels[best]!) best = k;
-      cuts.push([from, best + 1]);
-      from = best + 1;
-    }
-    cuts.push([from, n]);
-    const partWords = await Promise.all(
-      cuts.map(async ([a, b], i) => {
-        // At most three at a time.
-        await new Promise((r) => setTimeout(r, Math.floor(i / 3) * 400));
-        const pcm = new Float32Array((b - a) * block);
-        for (let k = a; k < b; k++) {
-          const c = this.pcm[k]!;
-          for (let x = 0; x < c.length; x++) pcm[(k - a) * block + x] = c[x]! / 0x8000;
-        }
-        const offset = (a * block) / RATE;
+    this.cap = null;
+    this.release(old);
+    let code: FailCode = this.deaf > 2 ? "deaf" : "start";
+    if (this.deaf <= 2)
+      for (const wait of TRIES) {
+        await new Promise((r) => setTimeout(r, wait));
+        if (turn !== this.turn) break;
         try {
-          const r = await recognize(encodeWav(pcm));
-          return r.words.map(([w, t0, t1]) => ({ w, t0: offset + t0, t1: offset + t1 }));
-        } catch {
-          return null;
+          const cap = await this.capture(10_000);
+          if (turn !== this.turn) this.release(cap);
+          else this.cap = cap;
+          break;
+        } catch (e) {
+          code = micError(e);
+          if (code === "denied" && !document.hidden) break;
         }
-      }),
-    );
-    if (partWords.some((x) => x === null)) return;
-    const heard = partWords.flat() as Heard[];
-    if (!heard.length) return;
-    const r = align(
-      heard.map((h) => h.w),
-      this.aligner.words,
-      { open: true },
-    );
-    const okNow = this.aligner.states.filter((x) => x === "ok").length;
-    const okFinal = r.states.filter((x) => x === "ok").length;
-    if (okFinal < okNow) return;
-    this.aligner.heard = heard;
-    this.aligner.states = r.states;
-    this.aligner.heardOf = r.heardOf;
-    this.aligner.baseW = 0;
-    this.aligner.baseH = 0;
-    this.clips.clear();
-    this.clipMistakes(0, this.aligner.words.length);
-  }
-
-  /** Stops without keeping anything (leaving the page). */
-  cancel() {
-    this.running = false;
-    this.stopped = true;
-    try {
-      if (this.media && this.media.state !== "inactive") this.media.stop();
-    } catch {
-      // already stopped
-    }
-    this.release();
-    this.pcm = [];
-  }
-
-  private release() {
-    // The microphone is released; the page's audio context only sleeps (kept for the next time).
-    releaseMic(this.stream, this.nodes);
-    this.nodes = [];
-    this.stream = null;
-    this.ctx = null;
+      }
+    this.reopening = false;
+    if (turn !== this.turn || this.cap) return;
+    this.on = false;
+    clearInterval(this.watch);
+    this.ev.failed(code);
   }
 }

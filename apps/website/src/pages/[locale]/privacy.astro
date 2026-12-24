@@ -2,6 +2,7 @@
 import { t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
+import { pageSeo } from "../../lib/page-seo";
 import { SITE_URL, WEB_ANALYTICS_ON, assertLocale, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
@@ -43,7 +44,8 @@ const notes = ar
       "What you mark as learned in the 99 names is kept on your device.",
     ];
 const privacyTitle = t(locale, "nav.privacy");
-const privacyDescription = locale === "ar" ? `سياسة الخصوصية في كنوز المحراب: ${points[0]}` : `Privacy at Kunuz Al Mihrab: ${points[0]}`;
+const seo = pageSeo(locale, "privacy");
+const privacyDescription = seo.description;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
   "@context": "https://schema.org",
@@ -62,7 +64,7 @@ const jsonLd = [{
 }];
 ---
 
-<Base locale={locale} title={privacyTitle} path="/privacy" description={privacyDescription} jsonLd={jsonLd}>
+<Base locale={locale} title={seo.title} path="/privacy" description={privacyDescription} jsonLd={jsonLd}>
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.privacy"), href: `/${locale}/privacy` }]} />
     <h1>{t(locale, "nav.privacy")}</h1>

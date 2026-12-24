@@ -8,6 +8,7 @@ import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
 import HadithList from "../../../../components/HadithList.astro";
 import Base from "../../../../layouts/Base.astro";
 import { COLLECTIONS, bookTitle, hadithCount, hadithCountAr, type HadithCollection } from "../../../../lib/hadith-books";
+import { collectionSeo } from "../../../../lib/hadith-seo";
 import { SITE_URL } from "../../../../lib/site";
 
 export function getStaticPaths() {
@@ -22,9 +23,11 @@ const name = ar ? c.ar : c.en;
 const total = hadithCount(c);
 const single = c.books.length === 1;
 const hadithTitle = ar ? "الحديث الشريف" : "Hadith";
-const description = ar
+const { title, description } = collectionSeo(c, ar);
+const lead = ar
   ? `${name}: ${hadithCountAr(total, num)}${single ? "" : ` في ${num(c.books.length)} كتابًا`}، بنصّها العربي المشكول، ولكل حديث رقمه ورابطه.`
   : `${name}: ${total} hadith${single ? "" : ` in ${c.books.length} books`}, in their fully vocalized Arabic text, each with its number and link.`;
+const others = COLLECTIONS.filter((x) => x.id !== c.id);
 const ranges = c.books.map((b) => [b.n, Number(b.h[0]![0]), Number(b.h[b.h.length - 1]![0])]);
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const path = `/hadith/${c.id}`;
@@ -48,11 +51,11 @@ const jsonLd = [
 ];
 ---
 
-<Base locale={locale} title={name} description={description} path={path} jsonLd={jsonLd}>
+<Base locale={locale} title={title} description={description} path={path} jsonLd={jsonLd}>
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: hadithTitle, href: `/${locale}/hadith` }, { name, href: `/${locale}${path}` }]} />
     <h1>{name}</h1>
-    <p class="lead">{description}</p>
+    <p class="lead">{lead}</p>
     {
       single ? (
         <HadithList locale={locale} hadith={c.books[0]!.h} source={name} />
@@ -86,6 +89,18 @@ const jsonLd = [
         </>
       )
     }
+    <nav class="hc-others" aria-labelledby="hc-others">
+      <h2 id="hc-others">{ar ? "كتب حديث أخرى" : "Other hadith collections"}</h2>
+      <ul>
+        {
+          others.map((x) => (
+            <li>
+              <a href={`/${locale}/hadith/${x.id}`}>{ar ? x.ar : x.en}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </div>
 </Base>
 
@@ -158,5 +173,26 @@ const jsonLd = [
   }
   .hc-credit {
     margin-block-start: var(--space-5);
+  }
+  .hc-others h2 {
+    margin: var(--space-6) 0 var(--space-2);
+    font-size: var(--text-md);
+  }
+  .hc-others ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hc-others a {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    font-size: var(--text-sm);
+    text-decoration: none;
   }
 </style>

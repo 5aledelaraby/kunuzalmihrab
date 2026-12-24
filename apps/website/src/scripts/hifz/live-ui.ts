@@ -2,26 +2,35 @@
  * The live recitation panel of «سمّع» (hifz.astro [data-live]): the passage's words hidden (or
  * shown to read along), revealed and coloured as the reader recites; pause, a peek at the next
  * word, finish. The session is then saved (progress, mistakes with clips of the reader's voice,
- * the recording) and its result shown. See live.ts for the listening itself.
+ * the recording) and its result shown. See session.ts for the listening itself.
+ *
+ * All the buttons are drawn from the session's state in one place (`render`), so they always agree
+ * with each other and with what the microphone is really doing.
  */
 import { plainWord } from "./align";
 import { hiddenWords } from "./hide";
-import { LiveSession, liveSupported } from "./live";
-import { buildPassage, hiddenClass, hideOptions } from "./passage";
-import { BrowserSession, speechSupported } from "./speech";
-import { quietSite, type Ctx, type Problem, type SessionItem } from "./ui";
-import type { ReciteError } from "./voice";
+import { appleTouch, type Engine, type FailCode } from "./listener";
+import { liveSupported } from "./live";
+import { buildPassage, hiddenClass, hideOptions, type PWord } from "./passage";
+import { LiveSession, type LiveSnapshot } from "./session";
+import { speechSupported } from "./speech";
 import { tx } from "./tx";
+import type { Ctx, Panel, Problem, SessionData, SessionItem } from "./ui";
 
-interface Word {
-  /** Hidden by the chosen pattern until recited. */
-  hidden: boolean;
-  /** Index of its ayah in the passage. */
-  a: number;
-  /** Position in the ayah (from 1). */
-  w: number;
-  text: string;
-  el: HTMLElement;
+/** Back to the page within this time, the recitation goes on by itself. */
+const AWAY_MS = 5 * 60_000;
+/** A recitation left unfinished waits this long on the device. */
+const DRAFT_MS = 12 * 60 * 60_000;
+const DRAFT_KEY = "kunuz-hifz-draft-1";
+/** A second press on «finish» this long after the first shows the result without the last check. */
+const SKIP_MS = 1500;
+
+interface Draft {
+  at: number;
+  who: string;
+  keys: string[];
+  live: LiveSnapshot;
+  flagged: [number, string | null][];
 }
 
 export function initLive(c: Ctx) {
@@ -31,131 +40,140 @@ export function initLive(c: Ctx) {
   const mic = c.$<HTMLButtonElement>("[data-live-mic]");
   const micLabel = c.$("[data-live-label]");
   const pauseBtn = c.$<HTMLButtonElement>("[data-live-pause]");
+  const pauseIcon = c.$("[data-live-pause-icon]");
   const pauseLabel = c.$("[data-live-pause-label]");
   const peekBtn = c.$<HTMLButtonElement>("[data-live-peek]");
   const finishBtn = c.$<HTMLButtonElement>("[data-live-finish]");
+  const finishLabel = c.$("[data-live-finish-label]");
+  const restartBtn = c.$<HTMLButtonElement>("[data-live-restart]");
   const status = c.$("[data-live-status]");
   const okEl = c.$("[data-live-ok]");
   const badEl = c.$("[data-live-bad]");
   const peekEl = c.$("[data-live-peeks]");
   const timeEl = c.$("[data-live-time]");
   const bar = c.$("[data-live-bar]");
+  const strictBox = c.$<HTMLInputElement>("[data-strict]");
+
   let keys: string[] = [];
-  let words: Word[] = [];
-  let session: LiveSession | BrowserSession | null = null;
-  /** The session just finished (its words can be tapped to see what was heard). */
-  let lastSession: LiveSession | BrowserSession | null = null;
-  let opts = hideOptions(c, 1);
-  let strict = false;
+  let words: PWord[] = [];
+  let session: LiveSession | null = null;
+  /** The recitation shown is over: its words can be tapped to see what was heard. */
+  let over = false;
+  let seed = 1;
+  let opts = hideOptions(c, seed);
   /** Strict mode: words found wrong (with the reader already past them), and what was heard. */
   let flagged = new Map<number, string | undefined>();
-  let clockTimer = 0;
-  let waiting = 0;
-  let finishing = false;
   let lastNext = -1;
-  type Lock = { release(): Promise<void> };
-  let wake: Lock | null = null;
-  const awake = async (on: boolean) => {
-    try {
-      const wl = (navigator as Navigator & { wakeLock?: { request(t: "screen"): Promise<Lock> } }).wakeLock;
-      if (on && !wake && wl) wake = await wl.request("screen");
-      if (!on && wake) {
-        await wake.release();
-        wake = null;
-      }
-    } catch {
-      wake = null;
-    }
-  };
+  let openingSince = 0;
+  let finishingSince = 0;
+  /** A line shown under the buttons for a few seconds. */
+  let note = "";
+  let noteTimer = 0;
+  /** Changes whenever another passage (or the same one afresh) is opened. */
+  let turn = 0;
 
-  const errorText = (code: ReciteError["code"] | "mic" | string) => {
-    const m: Record<string, [string, string]> = {
-      NotAllowedError: [
-        "اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح ثم أعد المحاولة.",
-        "Allow this site to use the microphone in your browser settings, then try again.",
-      ],
-      NotFoundError: ["لم نجد ميكروفونًا في هذا الجهاز.", "No microphone was found on this device."],
-      slow: [
-        "ضغط كبير الآن؛ تابع وسيُستكمل التحقق.",
-        "Busy right now; keep going and checking will catch up.",
-      ],
-      busy: [
-        "تعذّر التحقق من جزء من تلاوتك؛ تابع القراءة.",
-        "Part of your recitation could not be checked; keep going.",
-      ],
-      network: ["تحقّق من اتصال الإنترنت.", "Check your internet connection."],
-      unavailable: [
-        "التسميع بالصوت غير متاح الآن؛ اختر «أكشف بنفسي».",
-        "Reciting aloud is unavailable now; choose «I reveal it myself».",
-      ],
+  const strict = () => strictBox.checked;
+  const engine = (): Engine => (c.chip("engine") === "browser" && speechSupported() ? "browser" : "ai");
+  const listening = () => session?.phase === "listening" || session?.phase === "opening";
+
+  const errorText = (code: FailCode): string => {
+    // Inside another app's browser (Facebook, Instagram) the question is never asked.
+    if (code === "denied" && /FBAN|FBAV|Instagram|Line\//.test(navigator.userAgent)) return T.eInApp ?? "";
+    const m: Record<FailCode, string | undefined> = {
+      denied: T.eDenied,
+      nomic: T.eNoMic,
+      deaf: T.eDeaf,
+      unavailable: T.eUnavailable,
+      quota: T.eQuota,
+      busy: T.eBusy,
+      network: T.eNetwork,
+      start: T.eStart,
     };
-    const t = m[code === "SecurityError" ? "NotAllowedError" : code] ?? [
-      "تعذّر بدء التسجيل.",
-      "Recording could not start.",
-    ];
-    return ar ? t[0] : tx(t[1]);
+    return m[code] ?? "";
   };
 
-  /** Opens the panel on these ayahs, ready to start. */
-  async function open(ks: string[]) {
-    cancel();
-    // Warms the cache for the microphone's worklet, so listening starts at once.
-    void fetch("/hifz-capture.js").catch(() => undefined);
-    keys = ks;
-    opts = hideOptions(c, Math.floor(Math.random() * 1e9));
-    strict = c.$<HTMLInputElement>("[data-strict]").checked;
-    flagged = new Map();
-    words = (await buildPassage(c, textBox, keys, opts.pattern === "letter")).words;
-    // The hiding pattern, ayah by ayah.
-    for (let a = 0; a < keys.length; a++) {
-      const ws = words.filter((w) => w.a === a);
-      const mask = hiddenWords(ws.length, opts, a + 1);
-      ws.forEach((w, k) => (w.hidden = mask[k]! && !(opts.hint && k === 0)));
-    }
-    textBox.classList.toggle("hz-no-numbers", !opts.numbers);
-    c.$("[data-live-ref]").textContent = `${c.label(keys)} — ${c.ayahsTxt(keys.length)}`;
-    okEl.textContent = c.num(0);
-    badEl.textContent = c.num(0);
-    peekEl.textContent = c.num(0);
-    timeEl.textContent = c.clock(0);
-    bar.style.inlineSize = "0%";
-    status.textContent = "";
-    mic.hidden = false;
-    mic.disabled = false;
-    mic.setAttribute("aria-pressed", "false");
-    micLabel.textContent = T.liveStart ?? "";
-    pauseBtn.hidden = true;
-    peekBtn.hidden = true;
-    finishBtn.hidden = true;
-    lastNext = -1;
-    paint();
-    box.hidden = false;
-    box.scrollIntoView({ block: "start", behavior: "smooth" });
+  function tell(text: string) {
+    note = text;
+    clearTimeout(noteTimer);
+    noteTimer = window.setTimeout(() => {
+      note = "";
+      render();
+    }, 6000);
+    render();
+  }
+
+  // ---------- drawing ----------
+
+  /** The first mistake not put right yet, in strict mode (-1 when none). */
+  const openMistake = () =>
+    strict() && session ? session.aligner.states.findIndex((x) => x === "wrong" || x === "missing") : -1;
+
+  /** Every button and label of the panel, from the session's state. */
+  function render() {
+    const s = session;
+    const p = s?.phase ?? "idle";
+    const on = listening();
+    // Paused before anything was recited is no different from not started.
+    const started = on || (p === "paused" && (s!.aligner.begun || s!.seconds >= 1));
+    mic.setAttribute("aria-pressed", String(on));
+    mic.setAttribute("aria-busy", String(p === "opening" || !!s?.trouble));
+    mic.disabled = p === "finishing";
+    if (!on) mic.style.removeProperty("--lvl");
+    micLabel.textContent =
+      (over
+        ? T.again
+        : p === "opening"
+          ? T.liveOpening
+          : p === "listening"
+            ? T.liveListening
+            : started
+              ? T.livePaused
+              : p === "finishing"
+                ? T.liveFinishing
+                : T.micStart) ?? "";
+    pauseBtn.hidden = !started;
+    pauseIcon.textContent = on ? "⏸" : "▶";
+    pauseLabel.textContent = (on ? T.livePause : T.liveResume) ?? "";
+    peekBtn.hidden = !started;
+    peekBtn.disabled = !s || s.aligner.next() < 0;
+    finishBtn.hidden = !started && p !== "finishing";
+    finishLabel.textContent = (p === "finishing" ? T.liveSkip : T.liveFinish) ?? "";
+    restartBtn.hidden = p !== "paused" || !s?.aligner.begun;
+
+    const stop = openMistake();
+    let text = "";
+    if (p === "finishing") text = "";
+    else if (s?.error) text = errorText(s.error);
+    else if (p === "opening") text = Date.now() - openingSince > 2500 ? (T.liveAsk ?? "") : "";
+    else if (s?.trouble)
+      text =
+        (s.trouble === "offline" ? T.tOffline : s.trouble === "interrupted" ? T.tInterrupted : T.tBack) ?? "";
+    else if (note) text = note;
+    else if (stop >= 0 && started && words[stop])
+      text = ar ? `صحّح «${words[stop].text}» ثم تابع.` : tx("Put «{0}» right, then go on.", words[stop].text);
+    else if (p === "listening" && s!.waiting > 0) text = T.liveChecking ?? "";
+    if (status.textContent !== text) status.textContent = text;
   }
 
   function paint() {
-    const st = session?.aligner.states;
+    const a = session?.aligner;
+    const st = a?.states;
     const peeks = session?.peeks;
     const next = st ? st.indexOf("pending") : 0;
     let ok = 0;
     let bad = 0;
     let reached = 0;
-    // Strict mode: nothing after the first unresolved mistake is shown until it is put right.
-    let lastOk = -1;
-    if (st)
-      for (let i = st.length - 1; i >= 0; i--)
-        if (st[i] === "ok") {
-          lastOk = i;
-          break;
-        }
-    if (st && session)
+    if (st && a) {
+      const lastOk = st.lastIndexOf("ok");
       st.forEach((x, i) => {
-        if ((x === "wrong" || x === "missing") && i < lastOk && !flagged.has(i)) {
-          const h = session!.aligner.heardOf[i]!;
-          flagged.set(i, x === "wrong" && h >= 0 ? session!.aligner.heard[h]?.w : undefined);
+        if ((x === "wrong" || x === "missing") && i < lastOk && !flagged.has(i) && !a.unsure(i)) {
+          const h = a.heardOf[i]!;
+          flagged.set(i, x === "wrong" && h >= 0 ? a.heard[h]?.w : undefined);
         }
       });
-    const stop = strict && st ? st.findIndex((x) => x === "wrong" || x === "missing") : -1;
+    }
+    // Strict mode: nothing after the first unresolved mistake is shown until it is put right.
+    const stop = openMistake();
     const hide = hiddenClass(opts.pattern, opts.style);
     words.forEach((w, i) => {
       const s = st?.[i] ?? "pending";
@@ -181,22 +199,20 @@ export function initLive(c: Ctx) {
           ok++;
           e.classList.add("hz-ok");
           if (peeks?.has(i)) e.classList.add("was-peek");
-        } else {
+          // Could not be checked (the connection): shown as it is, and not a mistake.
+        } else if (!a?.unsure(i)) {
           bad++;
           e.classList.add(s === "wrong" ? "hz-bad" : "hz-miss");
         }
       }
-      if (i === next) e.classList.add("is-next");
+      if (i === next && !over) e.classList.add("is-next");
     });
-    if (stop >= 0 && session && !finishing)
-      status.textContent = ar
-        ? `صحّح «${words[stop]!.text}» ثم تابع.`
-        : tx("Put «{0}» right, then go on.", words[stop]!.text);
     okEl.textContent = c.num(ok);
     badEl.textContent = c.num(bad);
     peekEl.textContent = c.num(peeks?.size ?? 0);
+    timeEl.textContent = c.clock(session?.seconds ?? 0);
     bar.style.inlineSize = `${words.length ? (reached / words.length) * 100 : 0}%`;
-    if (next >= 0 && next !== lastNext && session) {
+    if (next >= 0 && next !== lastNext && listening()) {
       lastNext = next;
       const e = words[next]!.el;
       const r = e.getBoundingClientRect();
@@ -206,118 +222,131 @@ export function initLive(c: Ctx) {
     }
   }
 
-  const setStatus = () => {
-    if (!session) return;
-    status.textContent = finishing
-      ? (T.liveFinishing ?? "")
-      : waiting > 0 && !session.paused
-        ? (T.liveChecking ?? "")
-        : "";
-  };
-
-  async function begin() {
-    if (session || !words.length) return;
-    c.stopAudio();
-    quietSite();
-    finishing = false;
-    waiting = 0;
-    const instant = c.chip("engine") === "browser" && speechSupported();
-    const Engine = instant ? BrowserSession : LiveSession;
-    const s = new Engine(
-      words.map((w) => w.text),
-      {
-        update: paint,
-        level: (v) => mic.style.setProperty("--lvl", Math.min(1, v * 2.5).toFixed(2)),
-        waiting: (n) => {
-          waiting = n;
-          setStatus();
-        },
-        error: (code) => {
-          if (code === "unavailable") {
-            status.textContent = errorText(code);
-            cancel();
-            return;
-          }
-          status.textContent = errorText(code);
-          setTimeout(setStatus, 4000);
-        },
-        complete: () => void finish(),
-      },
-    );
-    session = s;
-    try {
-      await s.start();
-    } catch (e) {
-      session = null;
-      status.textContent = errorText(
-        (e as { name?: string; code?: string })?.code ?? (e as { name?: string })?.name ?? "mic",
-      );
-      return;
+  /** The hiding pattern, ayah by ayah. */
+  function mask() {
+    opts = hideOptions(c, seed);
+    for (let a = 0; a < keys.length; a++) {
+      const ws = words.filter((w) => w.a === a);
+      const m = hiddenWords(ws.length, opts, a + 1);
+      ws.forEach((w, k) => (w.hidden = m[k]! && !(opts.hint && k === 0)));
     }
-    void awake(true);
-    mic.setAttribute("aria-pressed", "true");
-    mic.disabled = true;
-    micLabel.textContent = T.liveListening ?? "";
-    pauseBtn.hidden = false;
-    peekBtn.hidden = false;
-    finishBtn.hidden = false;
-    pauseLabel.textContent = T.livePause ?? "";
-    setStatus();
-    paint();
-    clockTimer = window.setInterval(() => {
-      if (!session) return;
-      timeEl.textContent = c.clock(session.seconds);
-    }, 500);
+    textBox.classList.toggle("hz-no-numbers", !opts.numbers);
   }
 
-  function togglePause() {
-    if (!session) return;
-    if (session.paused) {
-      session.resume();
-      pauseLabel.textContent = T.livePause ?? "";
-      mic.setAttribute("aria-pressed", "true");
-      micLabel.textContent = T.liveListening ?? "";
-      peekBtn.hidden = false;
-    } else {
-      session.pause();
-      pauseLabel.textContent = T.liveResume ?? "";
-      mic.setAttribute("aria-pressed", "false");
-      mic.style.removeProperty("--lvl");
-      micLabel.textContent = T.livePaused ?? "";
-      peekBtn.hidden = true;
+  /** The words' elements, in the look and hiding chosen; the recitation's state is not touched. */
+  async function draw(): Promise<boolean> {
+    const t = turn;
+    opts = hideOptions(c, seed);
+    const built = await buildPassage(c, textBox, keys, opts.pattern === "letter", () => t === turn);
+    if (!built || t !== turn) return false;
+    words = built.words;
+    mask();
+    paint();
+    return true;
+  }
+
+  // ---------- the recitation ----------
+
+  function makeSession() {
+    const s: LiveSession = new LiveSession(
+      words.map((w) => w.text),
+      {
+        update: () => {
+          if (s !== session) return;
+          paint();
+          render();
+          keepSoon();
+        },
+        change: () => {
+          if (s !== session) return;
+          if (s.phase === "opening") openingSince ||= Date.now();
+          else openingSince = 0;
+          c.awake.set("live", listening());
+          if (!listening()) {
+            c.turn.free("live");
+            if (s.phase === "paused") keep();
+          }
+          render();
+          c.sync();
+        },
+        level: (v) => {
+          if (s === session && listening()) mic.style.setProperty("--lvl", Math.min(1, v * 2.5).toFixed(2));
+        },
+        complete: (timeUp) => {
+          // In strict mode the recitation is not over while a mistake waits to be put right.
+          if (s === session && s.phase !== "finishing" && (timeUp || openMistake() < 0)) void finish();
+        },
+        switched: (to) => {
+          if (s !== session) return;
+          c.setChip("engine", to);
+          tell((to === "ai" ? T.toAi : T.toBrowser) ?? "");
+        },
+      },
+      engine(),
+    );
+    return s;
+  }
+
+  /** Opens the panel on these ayahs, ready to start. */
+  async function open(ks: string[], draft?: Draft) {
+    cancel();
+    // Warms the cache for the microphone's worklet, so listening starts at once.
+    void fetch("/hifz-capture.js").catch(() => undefined);
+    keys = ks;
+    seed = Math.floor(Math.random() * 1e9);
+    flagged = new Map();
+    over = false;
+    lastNext = -1;
+    words = [];
+    note = "";
+    box.hidden = false;
+    c.$("[data-live-ref]").textContent = `${c.label(keys)} — ${c.ayahsTxt(keys.length)}`;
+    if (!(await draw())) return;
+    session = makeSession();
+    if (draft && session.restore(draft.live))
+      flagged = new Map(draft.flagged.map(([i, w]) => [i, w ?? undefined]));
+    paint();
+    render();
+    c.sync();
+  }
+
+  /** The big button: starts, pauses, goes on; after the end, starts over. */
+  function press() {
+    if (over) {
+      void again();
+      return;
     }
-    setStatus();
+    if (!session || !words.length) return;
+    if (listening()) session.pause();
+    else listen();
+  }
+
+  function listen() {
+    if (!session || session.phase === "finishing") return;
+    note = "";
+    c.turn.take("live", () => session?.pause("elsewhere"));
+    session.start();
+  }
+
+  /** The same passage from its beginning. */
+  async function again() {
+    const ks = keys;
+    c.sync();
+    await open(ks);
+    listen();
   }
 
   function peek() {
-    if (!session) return;
-    const j = session.peek();
+    const j = session?.peek() ?? -1;
     if (j < 0) return;
     paint();
-    words[j]!.el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    render();
+    words[j]?.el.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
-  async function finish() {
-    const s = session;
-    if (!s || finishing) return;
-    finishing = true;
-    setStatus();
-    pauseBtn.hidden = true;
-    peekBtn.hidden = true;
-    finishBtn.hidden = true;
-    mic.setAttribute("aria-pressed", "false");
-    mic.style.removeProperty("--lvl");
-    clearInterval(clockTimer);
-    const res = await s.finish();
-    void awake(false);
-    timeEl.textContent = c.clock(res.seconds);
-    session = s;
-    paint();
-    session = null;
-    lastSession = s;
-    finishing = false;
+  /** What was recited, ayah by ayah (one left half way counts only if it already had a mistake). */
+  function result(s: LiveSession, audio: Blob | null): SessionData | null {
     const st = s.aligner.states;
-    // One item per ayah recited (an ayah left half way counts only if it already had a mistake).
     const items: SessionItem[] = [];
     let okWords = 0;
     let reachedWords = 0;
@@ -327,10 +356,12 @@ export function initLive(c: Ctx) {
       const reached = states.filter((x) => x !== "pending").length;
       if (!reached) continue;
       const problems: Problem[] = [];
+      let unsure = false;
       for (const i of idx) {
         const x = st[i];
         const w = words[i]!;
-        if (x === "wrong" || x === "missing") {
+        if (s.aligner.unsure(i)) unsure = true;
+        else if (x === "wrong" || x === "missing") {
           const h = s.aligner.heardOf[i]!;
           problems.push({
             w: w.w,
@@ -339,63 +370,161 @@ export function initLive(c: Ctx) {
             word: w.text,
             clip: s.clips.get(i),
           });
-        } else if (x === "ok" && strict && flagged.has(i))
+        } else if (x === "ok" && strict() && flagged.has(i))
           problems.push({ w: w.w, t: "wrong", h: flagged.get(i), word: w.text, fixed: true });
         else if (x === "ok" && s.peeks.has(i)) problems.push({ w: w.w, t: "peek", word: w.text });
       }
       const complete = reached === states.length;
-      if (!complete && !problems.some((p) => p.t !== "peek")) continue;
+      // Part of the ayah could not be checked: it is not graded, unless a mistake was heard in it.
+      if ((!complete || unsure) && !problems.some((p) => p.t !== "peek")) continue;
       reachedWords += reached;
       okWords += states.filter((x) => x === "ok").length;
       items.push({ key: keys[a]!, ok: complete && !problems.length, problems });
     }
-    mic.disabled = false;
-    micLabel.textContent = T.liveStart ?? "";
-    status.textContent = "";
-    if (!items.length) {
-      status.textContent = ar
-        ? "لم نسمع تلاوة من هذا المقطع. اضغط «ابدأ التسميع» واقرأ بصوت واضح."
-        : tx("No recitation of this passage was heard. Press «Start reciting» and recite clearly.");
-      paint();
-      return;
-    }
-    const data = {
+    if (!items.length) return null;
+    return {
       mode: "live",
       items,
-      secs: Math.round(res.seconds),
-      audio: res.audio,
+      secs: Math.round(s.seconds),
+      audio,
       peeks: s.peeks.size,
       words: reachedWords,
       okWords,
     };
-    const saved = await c.saveSession(data);
-    c.showResult(data, saved);
   }
 
-  /** Stops without saving (another passage, another tab, leaving the page). */
-  function cancel() {
-    clearInterval(clockTimer);
+  async function finish() {
+    const s = session;
+    if (!s) return;
+    if (s.phase === "finishing") {
+      if (Date.now() - finishingSince > SKIP_MS) s.skipWait();
+      return;
+    }
+    if (over || s.phase === "idle") return;
+    finishingSince = Date.now();
+    const t = turn;
+    const res = await s.finish();
+    if (t !== turn || s !== session) return;
+    drop();
+    const data = result(s, res.audio);
+    if (!data) {
+      // Nothing of the passage was heard: ready to start again at once.
+      session = makeSession();
+      paint();
+      tell(T.liveNothing ?? "");
+      c.sync();
+      return;
+    }
+    over = true;
+    paint();
+    render();
+    c.sync();
+    await c.finished(data);
+  }
+
+  /** Stops without saving (`leaving`: the page goes, the recitation waits on the device). */
+  function cancel(leaving = false) {
+    if (leaving) keep();
+    turn++;
+    clearTimeout(noteTimer);
+    clearTimeout(keepTimer);
+    note = "";
     session?.cancel();
     session = null;
-    finishing = false;
-    void awake(false);
-    mic.style.removeProperty("--lvl");
-    mic.setAttribute("aria-pressed", "false");
+    over = false;
+    c.turn.free("live");
+    c.awake.set("live", false);
+    if (!leaving) drop();
   }
 
-  mic.onclick = () => void begin();
-  pauseBtn.onclick = togglePause;
+  // ---------- an unfinished recitation stays on the device ----------
+
+  let keepTimer = 0;
+  function keep() {
+    clearTimeout(keepTimer);
+    keepTimer = 0;
+    if (!session || over || !session.aligner.begun) return;
+    const d: Draft = {
+      at: Date.now(),
+      who: c.P.name,
+      keys,
+      live: session.snapshot(),
+      flagged: [...flagged].map(([i, w]) => [i, w ?? null]),
+    };
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+    } catch {
+      // Not kept; the recitation itself is not affected.
+    }
+  }
+  const keepSoon = () => {
+    keepTimer ||= window.setTimeout(keep, 1500);
+  };
+  const drop = () => {
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+    } catch {
+      // Storage unavailable: nothing was kept either.
+    }
+  };
+  const readDraft = (): Draft | null => {
+    try {
+      return JSON.parse(localStorage.getItem(DRAFT_KEY) ?? "null") as Draft | null;
+    } catch {
+      return null;
+    }
+  };
+  /** The recitation left unfinished last time, opened paused where it stopped: its ayahs, or null. */
+  async function resumeKept(): Promise<string[] | null> {
+    const d = readDraft();
+    const fits =
+      d &&
+      Date.now() - d.at < DRAFT_MS &&
+      d.who === c.P.name &&
+      Array.isArray(d.keys) &&
+      d.keys.length > 0 &&
+      d.keys.every((k) => /^\d{1,3}:\d{1,3}$/.test(k)) &&
+      typeof d.live?.follow?.s === "string" &&
+      Array.isArray(d.flagged);
+    if (!d || !fits) {
+      drop();
+      return null;
+    }
+    await open(d.keys, d);
+    if (!session?.aligner.begun) {
+      cancel();
+      box.hidden = true;
+      // Without a connection the text did not come: it waits for another time.
+      if (words.length < d.live.follow.s.length)
+        try {
+          localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+        } catch {
+          // Not kept.
+        }
+      return null;
+    }
+    keep();
+    tell(T.liveKept ?? "");
+    return keys;
+  }
+
+  // ---------- the page around it ----------
+
+  mic.onclick = press;
+  pauseBtn.onclick = press;
   peekBtn.onclick = peek;
   finishBtn.onclick = () => void finish();
-  // Words already said (or peeked) can be tapped to hear the reciter say them.
+  restartBtn.onclick = () => void open(keys);
+  // Words already said (or peeked) can be tapped to hear the reciter say them, but not while the
+  // microphone is listening.
   textBox.addEventListener("click", (e) => {
     const t = (e.target as Element).closest<HTMLElement>(".hz-w");
-    if (!t || session) return;
+    if (!t || listening() || session?.phase === "finishing") return;
     const i = words.findIndex((w) => w.el === t);
     if (i < 0 || t.classList.contains("is-masked") || t.classList.contains("is-shadow")) return;
-    if (t.classList.contains("hz-bad") && lastSession) {
-      const h = lastSession.aligner.heardOf[i]!;
-      const said = h >= 0 ? lastSession.aligner.heard[h]?.w : undefined;
+    if (t.classList.contains("hz-bad") && session) {
+      const h = session.aligner.heardOf[i]!;
+      const said = h >= 0 ? session.aligner.heard[h]?.w : undefined;
       if (said)
         c.say(
           ar
@@ -405,18 +534,95 @@ export function initLive(c: Ctx) {
     }
     void c.playWord(keys[words[i]!.a]!, words[i]!.w);
   });
-  document.addEventListener("astro:before-swap", cancel, { once: true });
+  // The options change what is on the page at once, without touching the recitation.
+  for (const g of ["hpat", "hpct", "hstyle", "look"])
+    c.onChip(g, () => {
+      if (!words.length) return;
+      const letters = c.chip("hpat") === "letter";
+      if (g === "look" || letters !== (opts.pattern === "letter")) void draw();
+      else {
+        mask();
+        paint();
+      }
+    });
+  for (const k of ["hide-numbers", "hint-first"])
+    c.$(`[data-${k}]`).addEventListener("change", () => {
+      if (!words.length) return;
+      mask();
+      paint();
+    });
+  strictBox.addEventListener("change", () => {
+    paint();
+    render();
+  });
+  c.onChip("engine", () => session?.use(engine()));
 
-  return {
-    open,
-    cancel,
-    get active() {
-      return !!session;
+  // The page hidden (another app, the screen off, a call): it pauses, and goes on when it is back.
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+      if (document.visibilityState === "hidden") {
+        if (listening()) session!.pause("away");
+        keep();
+      } else {
+        void c.awake.apply();
+        if (session?.phase === "paused" && session.reason === "away" && !box.hidden) {
+          c.turn.take("live", () => session?.pause("elsewhere"));
+          session.comeBack(AWAY_MS);
+        }
+      }
     },
-    supported: liveSupported(),
+    { signal: c.bye },
+  );
+  window.addEventListener("pagehide", keep, { signal: c.bye });
+  const clockTimer = window.setInterval(() => {
+    if (!session || !listening()) return;
+    timeEl.textContent = c.clock(session.seconds);
+    if (session.phase === "opening") render();
+  }, 500);
+  c.bye.addEventListener("abort", () => {
+    clearInterval(clockTimer);
+    cancel(true);
+  });
+
+  const panel: Panel = {
+    open: (ks) => open(ks),
+    get holds() {
+      return !!session && !over;
+    },
+    show() {
+      box.hidden = false;
+      render();
+    },
+    leave() {
+      if (listening()) session!.pause("elsewhere");
+      box.hidden = true;
+    },
+    go() {
+      if (session && !over && !listening()) listen();
+    },
+    take() {
+      const s = session;
+      if (!s || over || !s.aligner.begun) {
+        cancel();
+        box.hidden = true;
+        return null;
+      }
+      s.pause("elsewhere");
+      s.aligner.settleAll();
+      const data = result(s, s.tape.all());
+      cancel();
+      box.hidden = true;
+      return data;
+    },
+  };
+  return Object.assign(panel, {
+    resumeKept,
+    /** iPhone's browsers can always use the AI; elsewhere either way will do. */
+    supported: liveSupported() || (speechSupported() && !appleTouch()),
     /** For tests and the result: the plain words of the passage. */
     plain: () => words.map((w) => plainWord(w.text)),
-  };
+  });
 }
 
 export type LiveUI = ReturnType<typeof initLive>;

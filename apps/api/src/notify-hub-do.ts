@@ -24,7 +24,7 @@ export class NotifyHub extends DurableObject<HubEnv> {
         setAlarm: (at) => storage.setAlarm(at),
       },
       async (text) => {
-        if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return;
+        if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return false;
         const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
           method: "POST",
           headers: { "content-type": "application/json" },
@@ -32,6 +32,7 @@ export class NotifyHub extends DurableObject<HubEnv> {
         }).catch(() => null);
         if (!r?.ok)
           console.error(JSON.stringify({ level: "error", route: "notify-hub", status: r?.status ?? 0 }));
+        return Boolean(r?.ok);
       },
     );
   }
@@ -53,8 +54,7 @@ export class NotifyHub extends DurableObject<HubEnv> {
       return Response.json(entry);
     }
     const e = (await request.json()) as HubEvent;
-    await this.hub.handle(e);
-    return new Response(null, { status: 204 });
+    return new Response(null, { status: (await this.hub.handle(e)) ? 204 : 502 });
   }
 
   override async alarm(): Promise<void> {

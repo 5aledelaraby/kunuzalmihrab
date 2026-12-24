@@ -10,6 +10,7 @@ import { ayahCount } from "./count";
 import { ayahsOfSurah, surah as surahOf } from "./data";
 import { surahName } from "./names";
 import { arabicOrdinal } from "./ordinal";
+import { hasMerit } from "./surah-hadith";
 import en from "./surah-copy/en.json";
 import fr from "./surah-copy/fr.json";
 import es from "./surah-copy/es.json";
@@ -106,7 +107,7 @@ export function surahCopy(locale: Locale, n: number): SurahCopy {
     return {
       full: `سورة ${name}`,
       title: `سورة ${name} مكتوبة كاملة بالتشكيل مع التفسير والاستماع`,
-      description: `اقرأ سورة ${name} مكتوبة كاملة برسم المصحف: ${count}، ${place}، ${onPages}، مع التفسير الميسّر وتفاسير ابن كثير والسعدي والطبري، واستمع إليها بأصوات أشهر القرّاء مع تتبّع الآيات.`,
+      description: `اقرأ سورة ${name} مكتوبة كاملة برسم المصحف: ${count}، ${place}، ${onPages}، ${hasMerit(n) ? "وفضلها من الحديث، " : ""}مع التفسير الميسّر وتفاسير ابن كثير والسعدي والطبري، واستمع إليها بأصوات أشهر القرّاء مع تتبّع الآيات.`,
       heading: `أسئلة عن سورة ${name}`,
       answers: [
         { q: `كم عدد آيات سورة ${name}؟`, a: `عدد آيات سورة ${name} ${count}.` },

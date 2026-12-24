@@ -62,3 +62,25 @@ export async function autoStartAllowed(): Promise<boolean> {
     new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 1200)),
   ]);
 }
+
+/**
+ * For screen readers: which way to turn, said at most once every few seconds. The visible text
+ * changes with every movement of the phone, too fast to be read out.
+ */
+export function announcer(el: HTMLElement, gap = 3000): (text: string) => void {
+  let last = 0;
+  let timer = 0;
+  let next = "";
+  return (text) => {
+    next = text;
+    if (timer) return;
+    timer = window.setTimeout(
+      () => {
+        timer = 0;
+        last = Date.now();
+        if (el.textContent !== next) el.textContent = next;
+      },
+      Math.max(0, gap - (Date.now() - last)),
+    );
+  };
+}

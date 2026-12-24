@@ -5,10 +5,10 @@
  */
 import { makeQuiz, sameOrder, type Question, type QuizKind } from "./quiz";
 import { keyIndex, similarTo } from "./similar";
-import type { Ctx, SessionItem } from "./ui";
+import type { Ctx, Panel, SessionData, SessionItem } from "./ui";
 import { tx } from "./tx";
 
-export function initQuiz(c: Ctx) {
+export function initQuiz(c: Ctx): Panel {
   const { ar, T } = c;
   const box = c.$("[data-quiz]");
   const kindEl = c.$("[data-quiz-kind]");
@@ -33,6 +33,8 @@ export function initQuiz(c: Ctx) {
   let answered = false;
   let tapped: number[] = [];
   const results: { q: Question; ok: boolean; chosen: string }[] = [];
+  /** Changes with every opening: what was still loading for the one before is dropped. */
+  let turn = 0;
 
   const refOf = (k: string) => {
     const [s, a] = c.split(k);
@@ -110,7 +112,9 @@ export function initQuiz(c: Ctx) {
     feedback.className = `hz-quiz-feedback ${ok ? "is-right" : "is-wrong"}`;
     feedback.textContent = ok ? (T.quizRight ?? "") : (T.quizWrong ?? "");
     // The whole ayah, to fix the right answer in mind.
+    const t = turn;
     void c.wordsOf(q.key).then((ws) => {
+      if (t !== turn || qs[at] !== q) return;
       const full = c.el("span", "hz-quiz-full", `${refOf(q.key)}: ${ws.join(" ")}`);
       feedback.append(c.el("br"), full);
     });
@@ -141,7 +145,8 @@ export function initQuiz(c: Ctx) {
   }
 
   checkBtn.onclick = () => {
-    const q = qs[at]!;
+    const q = qs[at];
+    if (!q || answered) return;
     const said = tapped.map((i) => q.options[i]!);
     const ok = sameOrder(said, q.order!);
     builtEl.classList.toggle("is-right", ok);
@@ -153,33 +158,47 @@ export function initQuiz(c: Ctx) {
     reveal(ok, said.join(" "));
   };
   nextBtn.onclick = () => {
+    if (!answered) return;
     at++;
     if (at < qs.length) show();
     else void finish();
   };
   c.$<HTMLButtonElement>("[data-quiz-finish]").onclick = () => void finish();
 
-  async function finish() {
-    if (!results.length) {
-      box.hidden = true;
-      return;
-    }
+  function result(): SessionData | null {
+    if (!results.length) return null;
     const items: SessionItem[] = results.map((r) => ({
       key: r.q.key,
       ok: r.ok,
       problems: [],
       ...(r.ok ? {} : { note: `${kindName[r.q.kind]} ${ar ? "اخترت" : tx("you chose")} «${r.chosen}»` }),
     }));
-    const data = { mode: "quiz", items, grade: false };
-    const saved = await c.saveSession(data);
+    return { mode: "quiz", items, grade: false };
+  }
+  function close() {
+    turn++;
     box.hidden = true;
-    c.showResult(data, saved);
+    keys = [];
+    qs = [];
+    results.length = 0;
+  }
+  async function finish() {
+    if (!keys.length) return;
+    const data = result();
+    close();
+    if (data) await c.finished(data);
+    else c.sync();
   }
 
   async function open(ks: string[]) {
+    const t = ++turn;
     keys = ks;
+    qs = [];
     results.length = 0;
     at = 0;
+    answered = false;
+    nextBtn.hidden = true;
+    checkBtn.hidden = true;
     box.hidden = false;
     kindEl.textContent = "";
     optionsEl.replaceChildren();
@@ -188,8 +207,7 @@ export function initQuiz(c: Ctx) {
     feedback.textContent = ar ? "يجهّز التمارين…" : tx("Preparing the exercises…");
     progress.textContent = "";
     c.$("[data-quiz-ref]").textContent = c.label(keys);
-    box.scrollIntoView({ block: "start", behavior: "smooth" });
-    qs = await makeQuiz(
+    const made = await makeQuiz(
       {
         keys,
         words: (k) => c.wordsOf(k),
@@ -199,6 +217,8 @@ export function initQuiz(c: Ctx) {
       },
       Math.min(10, Math.max(5, keys.length * 2)),
     );
+    if (t !== turn) return;
+    qs = made;
     if (!qs.length) {
       feedback.textContent = ar
         ? "المقطع قصير جدًا للتمارين؛ اختر آيات أكثر."
@@ -210,8 +230,16 @@ export function initQuiz(c: Ctx) {
 
   return {
     open,
-    close() {
-      box.hidden = true;
+    get holds() {
+      return keys.length > 0;
+    },
+    show: () => void (box.hidden = false),
+    leave: () => void (box.hidden = true),
+    go: () => undefined,
+    take() {
+      const data = result();
+      close();
+      return data;
     },
   };
 }

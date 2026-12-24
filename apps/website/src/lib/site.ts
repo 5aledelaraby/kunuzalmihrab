@@ -127,7 +127,7 @@ export const localePaths = () => LOCALES.map((locale) => ({ params: { locale } }
 export const fullLocalePaths = () => FULL_LOCALES.map((locale) => ({ params: { locale } }));
 /** Paths that exist only in the full languages (other languages are redirected by the site worker). */
 export const FULL_ONLY =
-  /^\/(quran\/(page|juz|hizb)(\/|$)|reciters\/|hadith\/|tajweed(\/|$)|stories(\/|$)|books\/|library$|encyclopedia$|sources$)/;
+  /^\/(quran\/(page|hizb)(\/|$)|reciters\/|hadith\/|tajweed(\/|$)|stories(\/|$)|books\/|library$|encyclopedia$|sources$)/;
 /** The languages the memorization articles and the guides are written in (lib/articles-i18n.ts). */
 export const ARTICLE_LOCALES = [
   "ar",
@@ -163,8 +163,11 @@ export const localesFor = (path: string): readonly Locale[] =>
         : LOCALES;
 /** Topics made in Arabic only (lib/topics-more.ts). */
 const AR_TOPICS = new Set(MORE_TOPICS.map((t) => `/topics/${t.slug}`));
-/** Paths made in Arabic only: one page per ayah (pages/[locale]/quran/[surah]/[ayah].astro). */
-export const AR_ONLY = /^\/quran\/\d{1,3}\/\d{1,3}$/;
+/**
+ * Paths made in Arabic only: one page per ayah (pages/[locale]/quran/[surah]/[ayah].astro), and the
+ * prayer times of Egypt's cities (pages/[locale]/prayer/).
+ */
+export const AR_ONLY = /^\/(quran\/\d{1,3}\/\d{1,3}|prayer\/[a-z-]+)$/;
 
 export function assertLocale(value: string | undefined): Locale {
   if (!isLocale(value)) throw new Error(`Unknown locale ${value}`);

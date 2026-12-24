@@ -7,6 +7,7 @@
 import { formatNumber } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Base from "../../../layouts/Base.astro";
+import { ayahCount } from "../../../lib/count";
 import { assertLocale, policy } from "../../../lib/site";
 import { STORIES, STORY_CATEGORIES } from "../../../lib/stories";
 
@@ -24,13 +25,20 @@ const stories = (v: number) =>
   ar ? (v === 1 ? "قصة واحدة" : v === 2 ? "قصتان" : v <= 10 ? `${n(v)} قصص` : `${n(v)} قصة`) : `${v} stories`;
 const title = ar ? "قصص القرآن الكريم" : "Stories from the Quran";
 const description = ar
-  ? `قصص القرآن الكريم كما وردت في آياته: ${stories(published.length)}، كل قصة بآياتها وتفسيرها الميسّر لكل آية.`
-  : `Stories from the Quran as its verses tell them: ${published.length} stories, each with its verses and the tafsir of every verse.`;
+  ? `قصص القرآن الكريم كما وردت في آياته: ${stories(published.length)}، منها قصص آدم ونوح وإبراهيم وموسى ويوسف وعيسى ومريم عليهم السلام، وأصحاب الكهف، كل قصة بآياتها وتفسيرها الميسّر.`
+  : `Stories from the Quran as its verses tell them: ${published.length} stories, from Adam, Noah and Abraham to Moses, Joseph, Jesus and Mary, each with its verses, translation and tafsir.`;
 // Search-only words: what people type for these stories. Never rendered as page text.
 const keywords = [...new Set(published.flatMap((s) => s.synonyms))].slice(0, 40);
 ---
 
-<Base locale={locale} title={title} description={description} path="/stories" keywords={keywords} noindex={!policy.quranText}>
+<Base
+  locale={locale}
+  title={ar ? "قصص القرآن الكريم مكتوبة: الأنبياء والأقوام والغزوات" : "Quran stories: the prophets, peoples and battles"}
+  description={description}
+  path="/stories"
+  keywords={keywords}
+  noindex={!policy.quranText}
+>
   <div class="reading">
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/stories` }]} />
     <header class="surah-head">
@@ -50,7 +58,7 @@ const keywords = [...new Set(published.flatMap((s) => s.synonyms))].slice(0, 40)
                   <a href={`/${locale}/stories/${s.id}`}>{ar ? s.ar : s.en}</a>
                   <span class="muted small">
                     {" — "}
-                    {ar ? `${n(s.keys.length)} آية` : `${s.keys.length} verses`}
+                    {ayahCount(locale, s.keys.length)}
                   </span>
                 </li>
               ))}

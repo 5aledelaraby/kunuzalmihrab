@@ -105,7 +105,7 @@ const jsonLd = [{
 
     <div class="st-layout">
       <div class="st-stage">
-        <canvas class="st-canvas" data-canvas width="720" height="1280" aria-label={T.title}></canvas>
+        <canvas class="st-canvas" data-canvas width="720" height="1280" role="img" aria-label={T.title}></canvas>
         <p class="st-status" data-status role="status"></p>
         <div class="st-actions">
           <button type="button" class="btn" data-preview>▶ {T.preview}</button>
@@ -123,7 +123,7 @@ const jsonLd = [{
       </div>
 
       <div class="st-panel card">
-        <div class="st-tabs" role="tablist">
+        <div class="st-tabs" role="tablist" aria-label={T.title}>
           <button type="button" role="tab" aria-selected="true" data-tab="ayahs">{T.tabAyahs}</button>
           <button type="button" role="tab" aria-selected="false" data-tab="bg">{T.tabBg}</button>
           <button type="button" role="tab" aria-selected="false" data-tab="text">{T.tabText}</button>
@@ -169,7 +169,7 @@ const jsonLd = [{
         <section data-pane="text" hidden>
           <div class="st-field">
             <span>{T.quranSize}</span>
-            <div class="st-step"><button type="button" data-step="quran:-1">−</button><output data-out-quran>5</output><button type="button" data-step="quran:1">+</button></div>
+            <div class="st-step"><button type="button" data-step="quran:-1" aria-label={`${T.quranSize} −`}>−</button><output data-out-quran>5</output><button type="button" data-step="quran:1" aria-label={`${T.quranSize} +`}>+</button></div>
           </div>
           <label class="st-field">
             <span>{T.translation}</span>
@@ -179,7 +179,7 @@ const jsonLd = [{
           </label>
           <div class="st-field">
             <span>{T.transSize}</span>
-            <div class="st-step"><button type="button" data-step="trans:-1">−</button><output data-out-trans>3</output><button type="button" data-step="trans:1">+</button></div>
+            <div class="st-step"><button type="button" data-step="trans:-1" aria-label={`${T.transSize} −`}>−</button><output data-out-trans>3</output><button type="button" data-step="trans:1" aria-label={`${T.transSize} +`}>+</button></div>
           </div>
           <div class="st-field">
             <span>{T.showRef}</span>
@@ -213,11 +213,11 @@ const jsonLd = [{
           </div>
           <div class="st-field">
             <span>{T.boxOpacity}</span>
-            <div class="st-step"><button type="button" data-step="box:-10">−</button><output data-out-box>40%</output><button type="button" data-step="box:10">+</button></div>
+            <div class="st-step"><button type="button" data-step="box:-10" aria-label={`${T.boxOpacity} −`}>−</button><output data-out-box>40%</output><button type="button" data-step="box:10" aria-label={`${T.boxOpacity} +`}>+</button></div>
           </div>
           <div class="st-field">
             <span>{T.border}</span>
-            <div class="st-step"><button type="button" data-step="border:-4">−</button><output data-out-border>0</output><button type="button" data-step="border:4">+</button></div>
+            <div class="st-step"><button type="button" data-step="border:-4" aria-label={`${T.border} −`}>−</button><output data-out-border>0</output><button type="button" data-step="border:4" aria-label={`${T.border} +`}>+</button></div>
           </div>
           <button type="button" class="btn" data-reset>{T.reset}</button>
         </section>

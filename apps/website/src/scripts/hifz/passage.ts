@@ -46,13 +46,17 @@ export interface PWord {
   hidden: boolean;
 }
 
-/** Fills `box` with these ayahs; returns their words in order. */
+/**
+ * Fills `box` with these ayahs; returns their words in order. The texts take a moment to come: when
+ * `still` says that something else was opened meanwhile, the box is left alone (null).
+ */
 export async function buildPassage(
   c: Ctx,
   box: HTMLElement,
   keys: string[],
   letter: boolean,
-): Promise<{ words: PWord[]; ends: HTMLElement[]; mushaf: boolean }> {
+  still: () => boolean = () => true,
+): Promise<{ words: PWord[]; ends: HTMLElement[]; mushaf: boolean } | null> {
   const { ar } = c;
   const words: PWord[] = [];
   const ends: HTMLElement[] = [];
@@ -81,6 +85,7 @@ export async function buildPassage(
   // stays in plain lines, in the same Uthmani script.
   const look = c.chip("look") || "mushaf";
   const layout = look === "mushaf" && !letter ? await mushafWords(keys, texts) : null;
+  if (!still()) return null;
   box.classList.toggle("hz-mushaf", !!layout);
   if (layout) {
     // The end signs take the mushaf's drawing too.

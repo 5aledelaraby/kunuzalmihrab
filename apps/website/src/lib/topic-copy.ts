@@ -135,7 +135,7 @@ export interface TopicCopy {
 }
 
 /** «الآيات ٩–٢٦», «الآية ٥», «الآيات ٣٦–٤٤ و٤٨»: the ayahs of one surah in a topic, runs joined. */
-function arabicRanges(list: number[]): string {
+export function arabicRanges(list: number[]): string {
   const num = (v: number) => formatNumber("ar", v);
   const runs: [number, number][] = [];
   for (const a of list) {
