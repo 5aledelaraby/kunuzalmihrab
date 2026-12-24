@@ -1818,6 +1818,10 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
   box-shadow: 0 12px 32px rgb(60 40 20 / 0.16);
   direction: rtl;
 }
+/* Near the bottom of the screen (scripts/ayah-menu.ts). */
+.ab-menu.is-up {
+  inset-block: auto calc(100% + 4px);
+}
 :root[dir="ltr"] .ab-menu {
   direction: ltr;
 }

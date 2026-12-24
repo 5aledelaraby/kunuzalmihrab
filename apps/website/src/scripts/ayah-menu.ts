@@ -32,9 +32,42 @@ document.addEventListener(
   true,
 );
 
+/** Low on the screen the player and the tab bar would cover the menu: it opens upwards there, and
+ * where there is no room above either, the page moves up until the whole menu shows. */
+document.addEventListener(
+  "toggle",
+  (e) => {
+    const d = e.target as HTMLElement;
+    if (!(d instanceof HTMLDetailsElement) || !d.matches("details.ab-more")) return;
+    const menu = d.querySelector<HTMLElement>(".ab-menu");
+    menu?.classList.remove("is-up");
+    if (!menu || !d.open) return;
+    // The other scripts add their own items to the menu on the same event.
+    requestAnimationFrame(() => {
+      const edge = (selector: string) => document.querySelector(selector)?.getBoundingClientRect();
+      const bars = [edge(".tabbar"), edge(".player")].filter((r) => r?.height);
+      const floor = Math.min(window.innerHeight, ...bars.map((r) => r!.top)) - 8;
+      const box = menu.getBoundingClientRect();
+      if (box.bottom <= floor) return;
+      const ceiling = Math.max(0, edge("[data-reader-bar]")?.bottom ?? 0) + 8;
+      if (d.getBoundingClientRect().top - box.height - 4 >= ceiling) menu.classList.add("is-up");
+      else window.scrollBy({ top: box.bottom - floor });
+    });
+  },
+  true,
+);
+
 /** A choice in the menu closes it (after its own action has run). */
 document.addEventListener("click", (e) => {
   const item = (e.target as Element | null)?.closest<HTMLElement>("details.ab-more .ab-menu :is(button, a)");
   const d = item?.closest<HTMLDetailsElement>("details.ab-more");
   if (d) window.setTimeout(() => d.removeAttribute("open"));
+});
+
+/** Escape closes the menu and goes back to its «⋯» button. */
+document.addEventListener("keydown", (e) => {
+  const d = e.key === "Escape" && document.querySelector<HTMLDetailsElement>("details.ab-more[open]");
+  if (!d) return;
+  d.open = false;
+  d.querySelector<HTMLElement>("summary")?.focus();
 });

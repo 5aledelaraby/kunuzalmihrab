@@ -58,3 +58,29 @@ test("closing a panel, by its button or by Back, leaves the page as it was", asy
     await expect(page).toHaveURL(/\/ar\/contact$/);
   }
 });
+
+test("the ayah menu opens where the whole of it can be seen and tapped", async ({ page }) => {
+  await page.goto("/ar/quran/112");
+  const dots = page.locator("#v112-3 details.ab-more > summary");
+  const menu = page.locator("#v112-3 .ab-menu");
+  for (const height of [844, 560]) {
+    await page.setViewportSize({ width: 390, height });
+    // The «⋯» button just above the tab bar.
+    await dots.evaluate((el) => window.scrollBy(0, el.getBoundingClientRect().bottom - (window.innerHeight - 90)));
+    await dots.click();
+    await expect
+      .poll(async () =>
+        menu.evaluate((el) => {
+          const box = el.getBoundingClientRect();
+          const tabs = document.querySelector(".tabbar")!.getBoundingClientRect();
+          const bar = document.querySelector("[data-reader-bar]")!.getBoundingClientRect();
+          return box.height > 200 && box.top >= bar.bottom && box.bottom <= tabs.top;
+        }),
+      )
+      .toBe(true);
+    await menu.getByRole("link").last().click({ trial: true });
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+    await expect(dots).toBeFocused();
+  }
+});
