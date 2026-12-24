@@ -9,10 +9,9 @@
  * fails the check; an intentional change must go through the importer as a new edition version.
  */
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import {
   CANONICAL_LOCK_FILE,
-  DEFAULT_QURAN_DIR,
   buildEditionLock,
   checkCanonicalLock,
   loadQuranDataset,
@@ -20,9 +19,11 @@ import {
   sha256,
   type CanonicalLock,
 } from "@mihrab/quran/node";
+import { dataDir, quranDir } from "./data-dir";
 
-const ROOT = resolve(import.meta.dirname, "..");
-const HISTORY = join(ROOT, "data/import-history.jsonl");
+const DATA = dataDir();
+const QURAN = quranDir(DATA);
+const HISTORY = join(DATA, "import-history.jsonl");
 
 const EDITION_META: Record<string, { script: string; orthography: string }> = {
   uthmani: {
@@ -38,7 +39,7 @@ const EDITION_META: Record<string, { script: string; orthography: string }> = {
 };
 
 if (process.argv.includes("--init")) {
-  const lockPath = join(DEFAULT_QURAN_DIR, CANONICAL_LOCK_FILE);
+  const lockPath = join(QURAN, CANONICAL_LOCK_FILE);
   if (existsSync(lockPath)) {
     console.error(
       "A canonical lock already exists. Text changes must go through the importer as a new edition version.",
@@ -46,7 +47,7 @@ if (process.argv.includes("--init")) {
     process.exit(1);
   }
   // 1. Add edition metadata (version, script, orthography) — the text files are not touched.
-  const manifestPath = join(DEFAULT_QURAN_DIR, "manifest.json");
+  const manifestPath = join(QURAN, "manifest.json");
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as {
     editions: Record<string, unknown>[];
     approvedBy?: string | null;
@@ -61,7 +62,7 @@ if (process.argv.includes("--init")) {
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
 
   // 2. Verify the dataset (checksums, schema) and build the lock.
-  const ds = loadQuranDataset();
+  const ds = loadQuranDataset(QURAN);
   const lock: CanonicalLock = {
     lockVersion: 1,
     note: "Canonical Quran text checksums. Do not edit by hand; changes require a new edition version via the importer.",
@@ -87,12 +88,12 @@ if (process.argv.includes("--init")) {
   );
   console.log(`Lock written for ${Object.keys(lock.editions).length} editions.`);
 } else {
-  const lock = readCanonicalLock();
+  const lock = readCanonicalLock(QURAN);
   if (!lock) {
     console.error("No canonical lock found. Run pnpm data:lock --init once.");
     process.exit(1);
   }
-  const issues = checkCanonicalLock(loadQuranDataset(), lock);
+  const issues = checkCanonicalLock(loadQuranDataset(QURAN), lock);
   for (const i of issues) console.error(`✗ [${i.code}] ${i.message}`);
   if (issues.length) process.exit(1);
   console.log(`✓ canonical text matches the lock (${Object.keys(lock.editions).join(", ")})`);

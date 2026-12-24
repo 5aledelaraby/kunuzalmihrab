@@ -10,9 +10,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
-
-export const ROOT = resolve(import.meta.dirname, "..");
-export const REGISTER = join(ROOT, "data/licence-register.json");
+import { dataDir } from "./data-dir";
 
 interface Entry {
   path: string;
@@ -26,6 +24,10 @@ interface Register {
   files: Entry[];
 }
 
+/** Paths in the register start with "data/". */
+const registerFile = (data: string) => join(data, "licence-register.json");
+const onDisk = (data: string, path: string) => join(data, relative("data", path));
+
 const sha = (p: string) => createHash("sha256").update(readFileSync(p)).digest("hex");
 const walk = (dir: string): string[] =>
   readdirSync(dir).flatMap((f) => {
@@ -34,18 +36,18 @@ const walk = (dir: string): string[] =>
     return statSync(p).isDirectory() ? walk(p) : [p];
   });
 
-export function registerIssues(): { critical: string[]; warnings: string[] } {
-  const reg = JSON.parse(readFileSync(REGISTER, "utf8")) as Register;
+export function registerIssues(data: string): { critical: string[]; warnings: string[] } {
+  const reg = JSON.parse(readFileSync(registerFile(data), "utf8")) as Register;
   const critical: string[] = [];
   const warnings: string[] = [];
-  const files = walk(join(ROOT, "data"))
-    .map((p) => relative(ROOT, p))
+  const files = walk(data)
+    .map((p) => join("data", relative(data, p)))
     .filter((p) => p !== "data/licence-register.json");
   const byPath = new Map(reg.files.map((e) => [e.path, e]));
   for (const f of files) {
     const e = byPath.get(f);
     if (!e) critical.push(`${f} is not in the licence register`);
-    else if (e.hashed && e.sha256 !== sha(join(ROOT, f)))
+    else if (e.hashed && e.sha256 !== sha(onDisk(data, f)))
       critical.push(
         `${f} changed since its licence entry was recorded (run pnpm data:register --refresh after reviewing)`,
       );
@@ -60,10 +62,11 @@ export function registerIssues(): { critical: string[]; warnings: string[] } {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename)) {
+  const data = dataDir();
   if (process.argv.includes("--refresh")) {
-    const reg = JSON.parse(readFileSync(REGISTER, "utf8")) as Register & Record<string, unknown>;
+    const reg = JSON.parse(readFileSync(registerFile(data), "utf8")) as Register & Record<string, unknown>;
     for (const e of reg.files) {
-      const p = join(ROOT, e.path);
+      const p = onDisk(data, e.path);
       if (e.hashed) e.sha256 = sha(p);
       // Only .json files have a record count to read; others (text, .jsonl) keep theirs or are counted by line.
       const d = e.path.endsWith(".json") ? (JSON.parse(readFileSync(p, "utf8")) as unknown) : null;
@@ -75,10 +78,10 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename
             ? readFileSync(p, "utf8").split("\n").filter(Boolean).length
             : e.records;
     }
-    writeFileSync(REGISTER, JSON.stringify(reg, null, 2) + "\n");
+    writeFileSync(registerFile(data), JSON.stringify(reg, null, 2) + "\n");
     console.log(`refreshed ${reg.files.length} entries (hashes and counts only)`);
   }
-  const { critical, warnings } = registerIssues();
+  const { critical, warnings } = registerIssues(data);
   for (const w of warnings) console.log(`warning: ${w}`);
   for (const c of critical) console.log(`CRITICAL: ${c}`);
   process.exit(critical.length ? 1 : 0);

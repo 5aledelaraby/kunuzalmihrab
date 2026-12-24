@@ -10,7 +10,8 @@
   "scripts": {
     "build": "turbo run build",
     "typecheck": "turbo run typecheck && tsc -p tsconfig.json",
-    "test": "turbo run test",
+    "test": "turbo run test && pnpm test:gates",
+    "test:gates": "vitest run --root scripts --testTimeout 60000",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

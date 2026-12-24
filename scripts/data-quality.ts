@@ -9,10 +9,11 @@
  * Automated checks verify structure and consistency only — never religious authenticity.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dataDir, quranDir, recitersDir } from "./data-dir";
 import { registerIssues } from "./licence-register";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { verifyReciters } from "@mihrab/audio/dataset";
-import { DEFAULT_RECITERS_DIR, loadRecitersDataset } from "@mihrab/audio/node";
+import { loadRecitersDataset } from "@mihrab/audio/node";
 import {
   buildFullSeed,
   createMigratedDatabase,
@@ -22,7 +23,6 @@ import {
 import { PREDICATES, parseEntityId, type Predicate } from "@mihrab/knowledge-core";
 import { verifyQuranDataset, verifyTranslation } from "@mihrab/quran";
 import {
-  DEFAULT_QURAN_DIR,
   checkCanonicalLock,
   editionTexts,
   loadQuranDataset,
@@ -43,16 +43,19 @@ const checks: Check[] = [];
 const add = (id: string, title: string, severity: Severity, passed: boolean, detail: string) =>
   checks.push({ id, title, severity, passed, detail });
 
-const quran = loadQuranDataset();
-const reciters = loadRecitersDataset();
+const DATA = dataDir();
+const QURAN = quranDir(DATA);
+const RECITERS = recitersDir(DATA);
+const quran = loadQuranDataset(QURAN);
+const reciters = loadRecitersDataset(RECITERS);
 const db = createMigratedDatabase();
 execStatements(
   db.raw,
   buildFullSeed({
-    quran: { ...quran, manifestSha: sha256(readFileSync(join(DEFAULT_QURAN_DIR, "manifest.json"))) },
+    quran: { ...quran, manifestSha: sha256(readFileSync(join(QURAN, "manifest.json"))) },
     reciters: {
       sources: reciters.manifest.sources,
-      manifestSha: sha256(readFileSync(join(DEFAULT_RECITERS_DIR, "manifest.json"))),
+      manifestSha: sha256(readFileSync(join(RECITERS, "manifest.json"))),
       generatedAt: reciters.manifest.generatedAt,
       reciters: reciters.reciters,
       riwayat: reciters.riwayat,
@@ -77,7 +80,7 @@ add(
         .join("; ")
     : "114 surahs, 6236 verses, contiguous numbering, Arabic-only text",
 );
-const lock = readCanonicalLock();
+const lock = readCanonicalLock(QURAN);
 const lockIssues = lock ? checkCanonicalLock(quran, lock) : [{ message: "no canonical lock" }];
 add(
   "quran.canonical-lock",
@@ -310,7 +313,7 @@ add(
 );
 
 // ---- Licences per file ----
-const reg = registerIssues();
+const reg = registerIssues(DATA);
 add(
   "data.licence-register",
   "Every data file has a licence entry and is unchanged since",
@@ -328,7 +331,7 @@ add(
 
 // ---- Report ----
 const critical = checks.filter((c) => !c.passed && c.severity === "critical");
-const out = resolve(import.meta.dirname, "../reports");
+const out = join(DATA, "../reports");
 mkdirSync(out, { recursive: true });
 const summary = {
   generatedAt: new Date().toISOString(),

@@ -6,6 +6,9 @@ import { verifyReciters } from "@mihrab/audio/dataset";
 import { loadRecitersDataset } from "@mihrab/audio/node";
 import { verifyQuranDataset, verifyTranslation } from "@mihrab/quran";
 import { loadQuranDataset } from "@mihrab/quran/node";
+import { dataDir, quranDir, recitersDir } from "./data-dir";
+
+const DATA = dataDir();
 
 let failed = 0;
 const report = (name: string, issues: { code: string; message: string; ref?: string }[]) => {
@@ -16,7 +19,7 @@ const report = (name: string, issues: { code: string; message: string; ref?: str
   failed += issues.length;
 };
 
-const quran = loadQuranDataset();
+const quran = loadQuranDataset(quranDir(DATA));
 console.log(
   `Quran: ${quran.surahs.length} surahs, ${quran.ayahs.length} verses (checksums OK, generated ${quran.manifest.generatedAt})`,
 );
@@ -30,7 +33,7 @@ for (const c of quran.manifest.crossChecks) {
 }
 for (const r of quran.manifest.reviewItems) console.log(`  ? review item: ${r.topic} — ${r.note}`);
 
-const rec = loadRecitersDataset();
+const rec = loadRecitersDataset(recitersDir(DATA));
 const recCount = rec.reciters.reduce((n, r) => n + r.recitations.length, 0);
 console.log(`Reciters: ${rec.reciters.length} reciters, ${recCount} recitations (checksums OK)`);
 report("Reciter references", verifyReciters(rec.reciters, rec.riwayat));
