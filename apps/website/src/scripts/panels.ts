@@ -27,9 +27,12 @@ function moveFocus(d: HTMLDetailsElement) {
   const box = dialogOf(d);
   if (!box) return;
   if (d.open) {
-    openers.set(d, d.contains(document.activeElement) ? document.activeElement : lastFocus);
+    const now = document.activeElement;
+    // This runs a moment after the panel opened: a quick hand may already be on one of its buttons.
+    const inside = box.contains(now);
+    openers.set(d, d.contains(now) && !inside ? now : lastFocus);
     box.tabIndex = -1;
-    box.focus({ preventScroll: true });
+    if (!inside) box.focus({ preventScroll: true });
     return;
   }
   const back = openers.get(d);

@@ -18,34 +18,132 @@ const START = ["/ar", "/en", "/manifest.webmanifest", "/favicon.svg", "/icon-192
 const SLOW_MS = 2000; // how long to wait for the network before showing a saved page
 const MATCH = { ignoreSearch: true, ignoreVary: true };
 
-/** Pages are addresses without a file extension, outside the API and audio routes. */
-const isPage = (path) =>
-  !/\.[a-z0-9]{2,12}$/i.test(path) &&
-  !/^\/(?:v1|t|qf|audio-timing|offline-audio)(?:\/|$)/.test(path) &&
-  path !== "/sw.js";
+/** The page shown for an address that is not saved, in the site's languages: title, text, two buttons. */
+const WORDS = {
+  ar: [
+    "لا يوجد اتصال بالإنترنت",
+    "هذه الصفحة غير محفوظة على جهازك بعد. القرآن الكريم والصفحات الرئيسية متاحة دون اتصال.",
+    "افتح القرآن الكريم",
+    "الرئيسية",
+  ],
+  en: [
+    "You're offline",
+    "This page hasn't been saved on this device yet. The Holy Quran and the main pages are available offline.",
+    "Open the Holy Quran",
+    "Home",
+  ],
+  fr: [
+    "Vous êtes hors ligne",
+    "Cette page n’est pas encore enregistrée sur cet appareil. Le Saint Coran et les pages principales sont disponibles hors ligne.",
+    "Ouvrir le Saint Coran",
+    "Accueil",
+  ],
+  es: [
+    "Sin conexión",
+    "Esta página aún no está guardada en este dispositivo. El Sagrado Corán y las páginas principales están disponibles sin conexión.",
+    "Abrir el Sagrado Corán",
+    "Inicio",
+  ],
+  id: [
+    "Anda sedang offline",
+    "Halaman ini belum tersimpan di perangkat ini. Al-Qur'an dan halaman utama tersedia tanpa internet.",
+    "Buka Al-Qur'an",
+    "Beranda",
+  ],
+  tr: [
+    "Çevrimdışısınız",
+    "Bu sayfa henüz bu cihaza kaydedilmedi. Kur'an-ı Kerim ve ana sayfalar çevrimdışı kullanılabilir.",
+    "Kur'an-ı Kerim'i aç",
+    "Ana sayfa",
+  ],
+  ur: [
+    "انٹرنیٹ دستیاب نہیں",
+    "یہ صفحہ ابھی اس آلے پر محفوظ نہیں ہوا۔ قرآن کریم اور مرکزی صفحات انٹرنیٹ کے بغیر دستیاب ہیں۔",
+    "قرآن کریم کھولیں",
+    "ہوم",
+  ],
+  bn: [
+    "আপনি অফলাইনে আছেন",
+    "এই পাতাটি এখনো এই ডিভাইসে সংরক্ষিত হয়নি। পবিত্র কুরআন ও প্রধান পাতাগুলো ইন্টারনেট ছাড়াই পড়া যায়।",
+    "পবিত্র কুরআন খুলুন",
+    "হোম",
+  ],
+  fa: [
+    "اتصال اینترنت برقرار نیست",
+    "این صفحه هنوز روی این دستگاه ذخیره نشده است. قرآن کریم و صفحه‌های اصلی بدون اینترنت در دسترس‌اند.",
+    "باز کردن قرآن کریم",
+    "خانه",
+  ],
+  ms: [
+    "Anda di luar talian",
+    "Halaman ini belum disimpan pada peranti ini. Al-Quran dan halaman utama tersedia tanpa internet.",
+    "Buka Al-Quran",
+    "Laman utama",
+  ],
+  ru: [
+    "Нет подключения к интернету",
+    "Эта страница ещё не сохранена на этом устройстве. Священный Коран и основные страницы доступны без интернета.",
+    "Открыть Священный Коран",
+    "Главная",
+  ],
+  zh: ["您已离线", "此页面尚未保存到本设备。《古兰经》和主要页面可以离线使用。", "打开《古兰经》", "首页"],
+  pt: [
+    "Você está sem conexão",
+    "Esta página ainda não foi salva neste aparelho. O Alcorão Sagrado e as páginas principais estão disponíveis sem internet.",
+    "Abrir o Alcorão Sagrado",
+    "Início",
+  ],
+  it: [
+    "Sei offline",
+    "Questa pagina non è ancora salvata su questo dispositivo. Il Sacro Corano e le pagine principali sono disponibili offline.",
+    "Apri il Sacro Corano",
+    "Home",
+  ],
+  nl: [
+    "Je bent offline",
+    "Deze pagina is nog niet op dit apparaat bewaard. De Heilige Koran en de hoofdpagina's zijn offline beschikbaar.",
+    "Open de Heilige Koran",
+    "Home",
+  ],
+  sq: [
+    "Jeni jashtë linje",
+    "Kjo faqe nuk është ruajtur ende në këtë pajisje. Kurani i Shenjtë dhe faqet kryesore janë të disponueshme pa internet.",
+    "Hap Kuranin e Shenjtë",
+    "Kreu",
+  ],
+  th: [
+    "คุณกำลังออฟไลน์",
+    "หน้านี้ยังไม่ได้บันทึกไว้ในอุปกรณ์นี้ อัลกุรอานและหน้าหลักต่าง ๆ ใช้งานได้แบบออฟไลน์",
+    "เปิดอัลกุรอาน",
+    "หน้าแรก",
+  ],
+  sw: [
+    "Huna intaneti",
+    "Ukurasa huu bado haujahifadhiwa kwenye kifaa hiki. Qurani Tukufu na kurasa kuu zinapatikana bila intaneti.",
+    "Fungua Qurani Tukufu",
+    "Mwanzo",
+  ],
+  vi: [
+    "Bạn đang ngoại tuyến",
+    "Trang này chưa được lưu trên thiết bị này. Kinh Qur'an và các trang chính dùng được khi không có mạng.",
+    "Mở Kinh Qur'an",
+    "Trang chủ",
+  ],
+};
+const RTL = ["ar", "fa", "ur"];
+const languageOf = (path) => path.split("/")[1] || "ar";
+
+/**
+ * The site's pages: "/" and every address under a language, without a file extension. The server's own
+ * answers (who is signed in, their notes and bookmarks, the visitor's place) are not pages: they are
+ * never saved, and a saved copy never stands in for them.
+ */
+const isPage = (path) => Object.hasOwn(WORDS, languageOf(path)) && !/\.[a-z0-9]{2,12}$/i.test(path);
 
 function offlinePage(path) {
-  const en = path.startsWith("/en");
-  const body = en
-    ? {
-        dir: "ltr",
-        lang: "en",
-        title: "You're offline",
-        text: "This page hasn't been saved on this device yet. The Holy Quran and the main pages are available offline.",
-        quran: "Open the Holy Quran",
-        home: "Home",
-        l: "en",
-      }
-    : {
-        dir: "rtl",
-        lang: "ar",
-        title: "لا يوجد اتصال بالإنترنت",
-        text: "هذه الصفحة غير محفوظة على جهازك بعد. القرآن الكريم والصفحات الرئيسية متاحة دون اتصال.",
-        quran: "افتح القرآن الكريم",
-        home: "الرئيسية",
-        l: "ar",
-      };
-  const html = `<!doctype html><html lang="${body.lang}" dir="${body.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${body.title}</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f1e7;color:#1d2a24;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}main{max-width:28rem;padding:2rem;text-align:center}h1{color:#0f3d2e;font-size:1.5rem}p{line-height:1.8;color:#4a564f}a{display:inline-block;margin:.4rem;padding:.7rem 1.3rem;border-radius:999px;background:#12705a;color:#fff;text-decoration:none;font-weight:600}a.alt{background:transparent;color:#12705a;border:1px solid #12705a}</style></head><body><main><h1>${body.title}</h1><p>${body.text}</p><a href="/${body.l}/quran">${body.quran}</a><a class="alt" href="/${body.l}">${body.home}</a></main></body></html>`;
+  const l = Object.hasOwn(WORDS, languageOf(path)) ? languageOf(path) : "ar";
+  const [title, text, quran, home] = WORDS[l];
+  const html = `<!doctype html><html lang="${l}" dir="${RTL.includes(l) ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f1e7;color:#1d2a24;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}main{max-width:28rem;padding:2rem;text-align:center}h1{color:#0f3d2e;font-size:1.5rem}p{line-height:1.8;color:#4a564f}a{display:inline-block;margin:.4rem;padding:.7rem 1.3rem;border-radius:999px;background:#12705a;color:#fff;text-decoration:none;font-weight:600}a.alt{background:transparent;color:#12705a;border:1px solid #12705a}</style></head><body><main><h1>${title}</h1><p>${text}</p><a href="/${l}/quran">${quran}</a><a class="alt" href="/${l}">${home}</a></main></body></html>`;
   return new Response(html, {
     status: 200,
     headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
@@ -93,6 +191,15 @@ self.addEventListener("install", (event) => {
   );
 });
 
+/** Earlier versions of this file saved the server's own answers among the pages: remove them. */
+async function dropStrays() {
+  const pages = await caches.open(PAGES);
+  for (const req of await pages.keys()) {
+    const { pathname } = new URL(req.url);
+    if (!isPage(pathname) && !/\.[a-z0-9]{2,12}$/i.test(pathname)) await pages.delete(req);
+  }
+}
+
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
@@ -105,6 +212,7 @@ self.addEventListener("activate", (event) => {
         ),
       )
       .then(() => self.registration.navigationPreload?.enable())
+      .then(dropStrays)
       .then(() => self.clients.claim()),
   );
 });
@@ -206,8 +314,20 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (req.mode === "navigate" || isPage(url.pathname)) {
+  if (isPage(url.pathname)) {
     event.respondWith(page(event, url));
+    return;
+  }
+
+  // Signing in and back. The browser has already asked (see "activate"), and a sign-in answer can be
+  // used once, so that request is the one that counts.
+  if (req.mode === "navigate") {
+    event.respondWith(
+      Promise.resolve(event.preloadResponse)
+        .catch(() => undefined)
+        .then((res) => res ?? fetch(req))
+        .catch(() => offlinePage(url.pathname)),
+    );
     return;
   }
 

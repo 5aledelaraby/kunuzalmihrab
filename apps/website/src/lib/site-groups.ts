@@ -49,6 +49,7 @@ export const SITE_GROUPS: SiteGroup[] = [
       { href: "/adhkar", label: "nav.adhkar" },
       { href: "/qibla", label: "nav.qibla" },
       { href: "/prayer", label: "nav.prayer" },
+      { href: "/hijri", label: "nav.hijri" },
     ],
   },
   {
