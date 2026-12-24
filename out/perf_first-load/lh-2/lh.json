@@ -1,0 +1,263 @@
+{
+ "/ar/quran/2": {
+  "median": {
+   "score": 100,
+   "fcp": 1508,
+   "lcp": 1508,
+   "tbt": 20,
+   "cls": 0.004,
+   "si": 1633,
+   "kb": 515
+  },
+  "runs": [
+   {
+    "score": 100,
+    "fcp": 1511,
+    "lcp": 1511,
+    "tbt": 20,
+    "cls": 0.004,
+    "si": 1633,
+    "kb": 515
+   },
+   {
+    "score": 100,
+    "fcp": 1508,
+    "lcp": 1508,
+    "tbt": 25,
+    "cls": 0.004,
+    "si": 1508,
+    "kb": 515
+   },
+   {
+    "score": 100,
+    "fcp": 1509,
+    "lcp": 1509,
+    "tbt": 20,
+    "cls": 0.004,
+    "si": 1601,
+    "kb": 515
+   },
+   {
+    "score": 100,
+    "fcp": 1508,
+    "lcp": 1508,
+    "tbt": 17,
+    "cls": 0.004,
+    "si": 1685,
+    "kb": 515
+   },
+   {
+    "score": 100,
+    "fcp": 1507,
+    "lcp": 1507,
+    "tbt": 44,
+    "cls": 0.004,
+    "si": 1779,
+    "kb": 515
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "kb": 120
+   },
+   "Font": {
+    "n": 5,
+    "kb": 238
+   },
+   "Script": {
+    "n": 37,
+    "kb": 125
+   },
+   "Stylesheet": {
+    "n": 4,
+    "kb": 15
+   },
+   "Manifest": {
+    "n": 1,
+    "kb": 1
+   },
+   "Image": {
+    "n": 3,
+    "kb": 0
+   },
+   "Fetch": {
+    "n": 276,
+    "kb": 16
+   },
+   "Other": {
+    "n": 2,
+    "kb": 1
+   }
+  },
+  "lcpEl": "اقرأ واستمع إلى سورة البقرة كاملة (السورة ٢)، وعدد آياتها ٢٨٦. نزلت في المدينة …",
+  "lcpSel": "main#content > div.reading > section.surah-intro > p.intro-desc",
+  "shifts": "[{\"type\":\"table\",\"headings\":[{\"key\":\"node\",\"valueType\":\"node\",\"subItemsHeading\":{\"key\":\"extra\"},\"label\":\"Element\"},{\"key\":\"score\",\"valueType\":\"numeric\",\"subItemsHeading\":{\"key\":\"cause\",\"valueType\":\"text\"},\"granularity\":0.001,\"label\":\"Layout shift score\"}],\"items\":[{\"node\":{\"type\":\"text\",\"value\":\"Total\"},\"score\":0.003916431126735717},{\"node\":{\"type\":\"node\",\"lhId\":\"page-1-SPAN\",\"path\":\"1,HTML,1,BODY,5,MAIN,4,DIV,2,SECTION,0,DIV,0,SPAN\",\"selector\":\"div.reading > section.surah-intro > div.intro-head > span.surah-callig\",\"boundingRect\":{\"top\":260,\"bottom\":340,\"left\":119,\"right\":293,\"width\":175,\"height\":81},\"snippet\":\"<span class=\\\"surah-callig\\\" aria-hidden=\\\"true\\\" data-astro-cid-ayddi54y=\\\"\\\">\",\"nodeLabel\":\"002 surah\"},\"score\":0.003916431126735717}]}]",
+  "longTasks": [
+   {
+    "url": "Unattributable",
+    "duration": 120,
+    "startTime": 1401.4070000000002
+   },
+   {
+    "url": "https://localhost:4443/ar/quran/2",
+    "duration": 93,
+    "startTime": 1675.4070000000002
+   },
+   {
+    "url": "Unattributable",
+    "duration": 72,
+    "startTime": 1521.4070000000002
+   }
+  ],
+  "fonts": [
+   [
+    "ibm-plex-sans-arabic-arabic-400-normal.CyU-ddYS.woff2",
+    42,
+    64
+   ],
+   [
+    "ibm-plex-sans-arabic-arabic-600-normal.0pRdybE_.woff2",
+    45,
+    64
+   ],
+   [
+    "amiri-quran-arabic-400-normal.wRcqfVJx.woff2",
+    45,
+    64
+   ],
+   [
+    "ibm-plex-sans-arabic-latin-400-normal.Bo5KPYvw.woff2",
+    19,
+    167
+   ],
+   [
+    "sura_names.woff2",
+    88,
+    168
+   ]
+  ],
+  "imgs": 3
+ },
+ "/ar/reciters": {
+  "median": {
+   "score": 98,
+   "fcp": 1057,
+   "lcp": 2407,
+   "tbt": 0,
+   "cls": 0,
+   "si": 1058,
+   "kb": 248
+  },
+  "runs": [
+   {
+    "score": 98,
+    "fcp": 1057,
+    "lcp": 2407,
+    "tbt": 35,
+    "cls": 0,
+    "si": 1118,
+    "kb": 248
+   },
+   {
+    "score": 98,
+    "fcp": 1058,
+    "lcp": 2408,
+    "tbt": 0,
+    "cls": 0,
+    "si": 1058,
+    "kb": 248
+   },
+   {
+    "score": 98,
+    "fcp": 1057,
+    "lcp": 2407,
+    "tbt": 34,
+    "cls": 0,
+    "si": 1062,
+    "kb": 248
+   },
+   {
+    "score": 98,
+    "fcp": 1057,
+    "lcp": 2407,
+    "tbt": 0,
+    "cls": 0,
+    "si": 1057,
+    "kb": 248
+   },
+   {
+    "score": 98,
+    "fcp": 1058,
+    "lcp": 2408,
+    "tbt": 0,
+    "cls": 0,
+    "si": 1058,
+    "kb": 248
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "kb": 28
+   },
+   "Font": {
+    "n": 3,
+    "kb": 105
+   },
+   "Script": {
+    "n": 27,
+    "kb": 97
+   },
+   "Stylesheet": {
+    "n": 2,
+    "kb": 14
+   },
+   "Manifest": {
+    "n": 1,
+    "kb": 1
+   },
+   "Other": {
+    "n": 2,
+    "kb": 1
+   },
+   "Fetch": {
+    "n": 269,
+    "kb": 2
+   }
+  },
+  "lcpEl": "القرآن الكريم وصفحات الموقع الرئيسية متاحة الآن دون إنترنت.",
+  "lcpSel": "body > div.site-toast",
+  "shifts": "[]",
+  "longTasks": [
+   {
+    "url": "https://localhost:4443/ar/reciters",
+    "duration": 85,
+    "startTime": 1001.835
+   },
+   {
+    "url": "Unattributable",
+    "duration": 52,
+    "startTime": 908.835
+   }
+  ],
+  "fonts": [
+   [
+    "ibm-plex-sans-arabic-arabic-400-normal.CyU-ddYS.woff2",
+    42,
+    25
+   ],
+   [
+    "ibm-plex-sans-arabic-arabic-600-normal.0pRdybE_.woff2",
+    45,
+    25
+   ],
+   [
+    "ibm-plex-sans-arabic-latin-400-normal.Bo5KPYvw.woff2",
+    19,
+    113
+   ]
+  ],
+  "imgs": 0
+ }
+}
