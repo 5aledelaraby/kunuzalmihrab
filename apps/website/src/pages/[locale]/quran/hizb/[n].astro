@@ -48,7 +48,7 @@ const jsonLd = [{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: locale === "ar" ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+    { "@type": "ListItem", position: 1, name: t(locale, "nav.home"), item: `${siteRoot}/${locale}` },
     { "@type": "ListItem", position: 2, name: t(locale, "nav.quran"), item: `${siteRoot}/${locale}/quran` },
     { "@type": "ListItem", position: 3, name: t(locale, "quran.juzs"), item: `${siteRoot}/${locale}/quran/juz` },
     { "@type": "ListItem", position: 4, name: title, item: `${siteRoot}/${locale}/quran/hizb/${n}` },

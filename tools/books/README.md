@@ -23,7 +23,8 @@ non-commercial use only). The text is never written, corrected or summarized her
    out (the words the book itself begins and ends with).
 3. `pip install brotli zopfli`, then
    `python3 tools/books/import_books.py <corpus> --segment 05 --books slug-one,slug-two`
-   (`--all-new` takes every book that has no text yet).
+   (`--all-new` takes every book that has no text yet). `PACK=800000` before it puts more pages in each
+   file, which keeps the number of files down for books of many volumes.
 4. `python3 tools/books/register.py`, then `pnpm check`.
 
 Nothing else is needed: the build makes a page for every imported book, and the lists, the sitemap and

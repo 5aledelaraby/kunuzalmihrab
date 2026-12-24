@@ -20,10 +20,13 @@ const juzOf = new Map<number, number>();
 for (const a of ayahs) if (!juzOf.has(a.surah)) juzOf.set(a.surah, a.juz);
 const makki = surahs.filter((s) => s.revelationPlace === "makkah").length;
 const total = surahs.reduce((x, s) => x + s.versesCount, 0);
-const title = ar ? "فهرس سور القرآن الكريم وعدد آياتها" : "Index of the surahs of the Quran";
+const seo = pageSeo(locale, "fahras");
+const title = ar ? "فهرس سور القرآن الكريم وعدد آياتها" : locale === "en" ? "Index of the surahs of the Quran" : seo.title;
 const description = ar
   ? `فهرس سور القرآن الكريم الـ${n(114)}: اسم كل سورة وعدد آياتها، ومكية أم مدنية (${n(makki)} مكية و${n(114 - makki)} مدنية)، وترتيب نزولها، وجزؤها وصفحاتها في المصحف — ${n(total)} ${ayahWord(total)}.`
-  : `All 114 surahs of the Quran: number of ayahs, Makki or Madani (${makki} Makki, ${114 - makki} Madani), order of revelation, juz and pages in the Mushaf — ${total} ayahs in all.`;
+  : locale !== "en"
+    ? seo.description
+    : `All 114 surahs of the Quran: number of ayahs, Makki or Madani (${makki} Makki, ${114 - makki} Madani), order of revelation, juz and pages in the Mushaf — ${total} ayahs in all.`;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [
   {
@@ -48,24 +51,38 @@ const jsonLd = [
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+      { "@type": "ListItem", position: 1, name: t(locale, "nav.home"), item: `${siteRoot}/${locale}` },
       { "@type": "ListItem", position: 2, name: t(locale, "nav.quran"), item: `${siteRoot}/${locale}/quran` },
-      { "@type": "ListItem", position: 3, name: ar ? "فهرس السور" : "Surah index", item: `${siteRoot}/${locale}/quran/fahras` },
+      { "@type": "ListItem", position: 3, name: t(locale, "nav.surahIndex"), item: `${siteRoot}/${locale}/quran/fahras` },
     ],
   },
 ];
 const L = ar
   ? { no: "الرقم", name: "السورة", place: "النزول", ayahs: "الآيات", order: "ترتيب النزول", juz: "الجزء", pages: "الصفحات", makkah: "مكية", madinah: "مدنية", all: "الكل", sort: "ترتيب حسب" }
-  : { no: "No.", name: "Surah", place: "Revealed", ayahs: "Ayahs", order: "Revelation order", juz: "Juz", pages: "Pages", makkah: "Makki", madinah: "Madani", all: "All", sort: "Sort by" };
+  : locale === "en"
+    ? { no: "No.", name: "Surah", place: "Revealed", ayahs: "Ayahs", order: "Revelation order", juz: "Juz", pages: "Pages", makkah: "Makki", madinah: "Madani", all: "All", sort: "Sort by" }
+    : {
+        no: t(locale, "quran.mushafPosition"),
+        name: t(locale, "quran.surah"),
+        place: `${t(locale, "quran.makkah")} / ${t(locale, "quran.madinah")}`,
+        ayahs: t(locale, "quran.ayahCount"),
+        order: t(locale, "quran.revelationOrder"),
+        juz: t(locale, "quran.juz"),
+        pages: t(locale, "quran.pages"),
+        makkah: t(locale, "quran.makkah"),
+        madinah: t(locale, "quran.madinah"),
+        all: t(locale, "common.all"),
+        sort: t(locale, "quran.orderLabel"),
+      };
 ---
 
-<Base locale={locale} {...pageSeo(locale, "fahras")} path="/quran/fahras" jsonLd={jsonLd}>
+<Base locale={locale} {...seo} path="/quran/fahras" jsonLd={jsonLd}>
   <div class="container">
     <Breadcrumbs
       locale={locale}
       items={[
         { name: t(locale, "nav.quran"), href: `/${locale}/quran` },
-        { name: ar ? "فهرس السور" : "Surah index", href: `/${locale}/quran/fahras` },
+        { name: t(locale, "nav.surahIndex"), href: `/${locale}/quran/fahras` },
       ]}
     />
     <h1>{title}</h1>

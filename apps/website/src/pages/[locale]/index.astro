@@ -23,6 +23,11 @@ const locale = assertLocale(Astro.params.locale);
 // Sections in four groups, each with its own colour and coloured picture (owner requests
 // 2026-12-11 and 2026-12-18).
 const names = surahs.map((s) => surahName(s, locale));
+// The main sections have their own names in Arabic and English, and the menu's names elsewhere.
+const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
+  const inMenu = SITE_GROUPS.flatMap((g) => g.items).find((i) => i.href === p.href);
+  return locale === "ar" ? p.ar : locale === "en" || !inMenu ? p.en : t(locale, inMenu.label);
+};
 ---
 
 <Base
@@ -209,7 +214,7 @@ const names = surahs.map((s) => surahName(s, locale));
               <a class="card pillar" href={sectionHref(locale, p.href)}>
                 <span class="pillar-name">
                   <span class="pillar-ic cl"><ColorIcon href={p.href} size={22} /></span>
-                  {locale === "ar" ? p.ar : p.en}
+                  {pillarName(p)}
                 </span>
                 {!PUBLIC_SITE && <span class="badge" data-status={p.status}>{t(locale, `status.${p.status}`)}</span>}
                 <span class="go"><Icon name="chevron" /></span>
@@ -218,7 +223,7 @@ const names = surahs.map((s) => surahName(s, locale));
               <div class="card pillar">
                 <span class="pillar-name">
                   <span class="pillar-ic"><Icon name="sparkle" /></span>
-                  {locale === "ar" ? p.ar : p.en}
+                  {pillarName(p)}
                 </span>
                 {!PUBLIC_SITE && <span class="badge" data-status={p.status}>{t(locale, `status.${p.status}`)}</span>}
               </div>
