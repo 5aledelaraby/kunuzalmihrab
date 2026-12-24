@@ -53,8 +53,11 @@ describe("pages made only in Arabic and English", () => {
     const res = await site.fetch(new Request("https://kunuzalmihrab.com/fr/quran/page/5"), env, ctx);
     expect(res.status).toBe(302);
     expect(res.headers.get("location")).toBe("https://kunuzalmihrab.com/en/quran/page/5");
-    const juz = await site.fetch(new Request("https://kunuzalmihrab.com/ur/quran/juz"), env, ctx);
-    expect(juz.headers.get("location")).toBe("https://kunuzalmihrab.com/en/quran/juz");
+    const hizb = await site.fetch(new Request("https://kunuzalmihrab.com/ur/quran/hizb/3"), env, ctx);
+    expect(hizb.headers.get("location")).toBe("https://kunuzalmihrab.com/en/quran/hizb/3");
+    // The juz pages are in every language.
+    const juz = await site.fetch(new Request("https://kunuzalmihrab.com/ur/quran/juz/30"), env, ctx);
+    expect(juz.status).toBe(200);
     // Tajweed lessons and hadith books.
     for (const path of ["tajweed", "tajweed/madd", "tajweed/matn/tuhfa", "hadith/bukhari/2"]) {
       const r = await site.fetch(new Request(`https://kunuzalmihrab.com/tr/${path}`), env, ctx);
