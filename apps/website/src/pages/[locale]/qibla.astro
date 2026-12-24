@@ -165,8 +165,9 @@ const cards = [
   type Saved = { lat: number; lon: number; label: string; precise?: boolean };
 
   function init() {
-    const root = document.querySelector<HTMLElement>("[data-qibla]");
-    if (!root) return;
+    const found = document.querySelector<HTMLElement>("[data-qibla]");
+    if (!found) return;
+    const root: HTMLElement = found;
     const T = JSON.parse(root.dataset.t ?? "{}") as Record<string, string>;
     const ar = root.dataset.locale === "ar";
     const lang = ar ? "ar-EG" : (root.dataset.locale ?? "en");
