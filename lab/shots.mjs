@@ -1,11 +1,12 @@
 // Phone screenshots + layout/direction/axe audit for a list of pages.
-import { chromium } from "playwright";
+import { chromium, webkit } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 const [out, base, list] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 const jobs = JSON.parse(readFileSync(list, "utf8"));
-const browser = await chromium.launch({ args: ["--ignore-certificate-errors"] });
+const WK = process.env.ENGINE === "webkit";
+const browser = WK ? await webkit.launch() : await chromium.launch({ args: ["--ignore-certificate-errors"] });
 const report = {};
 let i = 0;
 async function worker() {

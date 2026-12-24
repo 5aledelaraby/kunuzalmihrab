@@ -16,7 +16,7 @@ jobs:
           echo "m=$(jq -c '
             . as $c | [ .refs[] as $r | .jobs[] as $j | $c |
               if $j == "lh" then ({ref:$r,job:"lh",part:"1",args:"/ar /ar/quran/36"},{ref:$r,job:"lh",part:"2",args:"/ar/quran/2 /ar/reciters"},{ref:$r,job:"lh",part:"3",args:"/ar/search /ar/qibla /en"})
-              elif $j == "shots" then (range(0;4) | {ref:$r,job:"shots",part:tostring,args:""})
+              elif $j == "shots" or $j == "wkshots" then (range(0;4) | {ref:$r,job:$j,part:tostring,args:""})
               elif $j == "inpab" then {ref:$r,job:"inpab",part:"1",args:(.base // "main")}
               else {ref:$r,job:$j,part:"1",args:""} end ] | {include:.}' lab/run.json)" >> "$GITHUB_OUTPUT"
   iphone:
@@ -111,7 +111,7 @@ jobs:
           mkdir -p /tmp/t && cp -r lab /tmp/t/lab && cd /tmp/t
           openssl req -x509 -newkey rsa:2048 -nodes -keyout lab/key.pem -out lab/cert.pem -days 2 -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost" 2>/dev/null
           npm init -y > /dev/null && npm i --no-audit --no-fund lighthouse@13 chrome-launcher@1 playwright@1.63.0 @axe-core/playwright@4 > /dev/null
-          npx playwright install --with-deps chromium > /dev/null
+          npx playwright install --with-deps chromium ${{ matrix.job == 'wkshots' && 'webkit' || '' }} > /dev/null
           echo "CHROME_PATH=$(node -e 'console.log(require("playwright").chromium.executablePath())')" >> "$GITHUB_ENV"
       - name: Measure
         run: |
@@ -126,7 +126,7 @@ jobs:
               for i in 1 2 3; do for v in "a 4443" "b 4444"; do set -- $v; mkdir -p "$O/$1$i"; node lab/inp.mjs "$O/$1$i" https://localhost:$2; done; done ;;
             inp) node lab/inp.mjs "$O" https://localhost:4443 ;;
             nav) node lab/inp.mjs "$O" https://localhost:4443 nav ;;
-            shots) jq '[to_entries[] | select(.key % 4 == ${{ matrix.part }}) | .value]' lab/pages.json > /tmp/p.json; node lab/shots.mjs "$O" https://localhost:4443 /tmp/p.json ;;
+            shots|wkshots) [ "${{ matrix.job }}" = wkshots ] && export ENGINE=webkit; jq '[to_entries[] | select(.key % 4 == ${{ matrix.part }}) | .value]' lab/pages.json > /tmp/p.json; node lab/shots.mjs "$O" https://localhost:4443 /tmp/p.json ;;
           esac
       - name: Hand the results back on their own branch
         if: always()
