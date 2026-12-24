@@ -30,7 +30,7 @@ jobs:
           MIHRAB_ENV: production
           MIHRAB_PUBLISH_PENDING: "true"
       - run: cd apps/website/dist && echo "FILES $(find . -type f | wc -l) MB $(du -sm . | cut -f1) BIGGEST $(find . -type f -printf '%s %p\n' | sort -rn | head -1)"; for d in */ ar/*/; do echo "DIR $d $(find $d -type f | wc -l)"; done; ls sitemap*; grep -c "<loc>" sitemap*books* sitemap*encyc* || true
-      - run: pnpm --filter @mihrab/website exec playwright test books encyclopedia lab --project mobile
+      - run: pnpm --filter @mihrab/website exec playwright test focus --project mobile --project desktop --workers 4
         continue-on-error: true
       - name: Pictures
         if: always()
