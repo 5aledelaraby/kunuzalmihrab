@@ -1,0 +1,32 @@
+name: Lab recite
+on:
+  push:
+    branches: [lab/recite]
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: bash scripts/fetch-private-data.sh
+        env:
+          DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
+      - run: pnpm --filter @mihrab/website exec playwright install --with-deps webkit
+      - run: pnpm db:seed:generate
+      - run: pnpm --filter @mihrab/api db:local:reset
+      - run: pnpm --filter @mihrab/website build
+      - run: pnpm --filter @mihrab/website exec playwright test -c playwright.lab.config.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab
+          path: apps/website/lab-out
+          retention-days: 3
