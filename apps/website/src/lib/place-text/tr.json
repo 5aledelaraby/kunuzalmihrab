@@ -1,0 +1,156 @@
+{
+  "title": "Kıble yönü",
+  "intro": "Kâbe okun altına gelene kadar dönün: kıble o yöndür.",
+  "start": "Pusulayı aç",
+  "needTap": "Tarayıcınız (iPhone'da Safari) siz dokunmadan pusulayı başlatmaz. Bu, sitenin değil tarayıcının kuralıdır.",
+  "restart": "Tekrar dene",
+  "turn": "Dönün:",
+  "right": "sağa",
+  "left": "sola",
+  "aligned": "Kıbleye dönüksünüz",
+  "distance": "Mekke'ye uzaklık",
+  "km": "km",
+  "fromNorth": "derece, kuzeyden",
+  "locating": "Konumunuz bulunuyor…",
+  "locate": "Tam konumumu kullan",
+  "precise": "Şu anki konumunuz",
+  "denied": "Konum izni verilmedi.",
+  "approx": "Yaklaşık konum",
+  "noPlace": "Kıbleyi görmek için konumunuzu paylaşın.",
+  "noAbsolute": "Bu cihaz mutlak yön bildirmiyor. Kuzeyden olan açıyı normal bir pusulayla kullanın.",
+  "deniedCompass": "Pusula izni verilmedi. Kuzeyden olan açıyı kullanın ya da tarayıcı ayarlarından harekete erişime izin verin.",
+  "noCompass": "Bu cihazda pusula yok.",
+  "hold": "Telefonu yatay tutun.",
+  "prayersLink": "Namaz vakitleri",
+  "howTitle": "Telefonla kıble nasıl bulunur?",
+  "how1": "Sayfanın konumunuzu kullanmasına izin verin; bulunduğunuz yerden Kâbe'ye olan açı hesaplansın.",
+  "how2": "Pusulayı açın ve telefonu metalden ve mıknatıstan uzakta, yatay tutun.",
+  "how3": "Kâbe okun altına gelene kadar dönün. Görünen sayı kuzeyden olan açıdır.",
+  "wrongTitle": "Pusula neden yanlış yönü gösterir?",
+  "wrong": "Metal, telefon kılıfındaki mıknatıs ya da yakındaki bir cihaz pusulayı saptırabilir. Onlardan uzaklaşın, telefonu sekiz çizerek hareket ettirin ve tekrar bakın.",
+  "citiesTitle": "Şehirlere göre kıble yönü",
+  "citiesIntro": "Açı, gerçek kuzeyden saat yönünde ölçülür; her pusulayla ya da harita üzerinde kullanabilirsiniz.",
+  "city": "Şehir",
+  "angle": "Kuzeyden açı",
+  "prayerTitle": "Konumunuza göre namaz vakitleri ve kıble yönü",
+  "prayerIntro": "Konumunuza göre bugünün namaz vakitleri, sonraki namaza kalan süre ve telefonda çalışan pusulayla derece olarak kıble yönü.",
+  "prayerDenied": "Konum izni verilmedi. Vakitler yaklaşık konumunuza göre gösteriliyor.",
+  "prayerNoPlace": "Vakitleri görmek için konumunuzu paylaşın.",
+  "approxAsk": "Ağa göre yaklaşık konumunuz:",
+  "useApprox": "Bu konumu kullan",
+  "next": "Sonraki namaz",
+  "in": "kalan",
+  "method": "Hesaplama yöntemi",
+  "asr": "İkindi vakti",
+  "asrShafi": "Çoğunluk (Şafii, Maliki, Hanbeli)",
+  "asrHanafi": "Hanefi",
+  "qiblaPage": "Kıble sayfası",
+  "compassHelp": "Telefonu yatay tutun, ok yukarıyı gösterene kadar dönün.",
+  "fullscreen": "Tam ekran",
+  "close": "Kapat",
+  "calcTitle": "Namaz vakitleri nasıl hesaplanır?",
+  "calc": "Sayfa, vakitleri konumunuza ve tarihe göre, ülkenizde yaygın olan yöntemle kendi cihazınızda hesaplar. Yukarıdaki ayarlardan başka bir yöntem ve Hanefi ikindi vaktini seçebilirsiniz.",
+  "n": "K",
+  "e": "D",
+  "s": "G",
+  "w": "B",
+  "prayers": {
+    "fajr": "İmsak",
+    "sunrise": "Güneş",
+    "dhuhr": "Öğle",
+    "asr": "İkindi",
+    "maghrib": "Akşam",
+    "isha": "Yatsı"
+  },
+  "methods": {
+    "Egyptian": "Mısır Genel Ölçüm Kurumu",
+    "UmmAlQura": "Ümmülkura (Mekke)",
+    "MuslimWorldLeague": "Dünya İslam Birliği",
+    "Dubai": "Dubai",
+    "Kuwait": "Kuveyt",
+    "Qatar": "Katar",
+    "Karachi": "Karaçi İslami İlimler Üniversitesi",
+    "Turkey": "Diyanet İşleri Başkanlığı",
+    "Singapore": "Singapur, Malezya, Endonezya",
+    "NorthAmerica": "Kuzey Amerika (ISNA)",
+    "MoonsightingCommittee": "Moonsighting Committee",
+    "Tehran": "Tahran"
+  },
+  "cities": [
+    {
+      "name": "İstanbul",
+      "lat": 41.008,
+      "lon": 28.978
+    },
+    {
+      "name": "Ankara",
+      "lat": 39.933,
+      "lon": 32.86
+    },
+    {
+      "name": "İzmir",
+      "lat": 38.424,
+      "lon": 27.143
+    },
+    {
+      "name": "Bursa",
+      "lat": 40.183,
+      "lon": 29.067
+    },
+    {
+      "name": "Antalya",
+      "lat": 36.897,
+      "lon": 30.713
+    },
+    {
+      "name": "Konya",
+      "lat": 37.871,
+      "lon": 32.485
+    },
+    {
+      "name": "Adana",
+      "lat": 37.0,
+      "lon": 35.321
+    },
+    {
+      "name": "Gaziantep",
+      "lat": 37.066,
+      "lon": 37.383
+    },
+    {
+      "name": "Şanlıurfa",
+      "lat": 37.159,
+      "lon": 38.797
+    },
+    {
+      "name": "Diyarbakır",
+      "lat": 37.914,
+      "lon": 40.231
+    },
+    {
+      "name": "Kayseri",
+      "lat": 38.722,
+      "lon": 35.487
+    },
+    {
+      "name": "Trabzon",
+      "lat": 41.005,
+      "lon": 39.717
+    },
+    {
+      "name": "Erzurum",
+      "lat": 39.905,
+      "lon": 41.266
+    },
+    {
+      "name": "Berlin",
+      "lat": 52.52,
+      "lon": 13.405
+    },
+    {
+      "name": "Köln",
+      "lat": 50.938,
+      "lon": 6.96
+    }
+  ]
+}

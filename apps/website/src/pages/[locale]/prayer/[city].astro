@@ -1,0 +1,324 @@
+---
+/**
+ * Prayer times of one Egyptian city, Arabic only (lib/prayer-cities.ts). Today's times and the time
+ * left are worked out in the browser, so the page is right on the day it is read; the tables of the
+ * year and of Ramadan are written when the site is built.
+ */
+import { formatNumber, t } from "@mihrab/i18n";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import RamadanTable from "../../../components/RamadanTable.astro";
+import Base from "../../../layouts/Base.astro";
+import {
+  EGYPT_CITIES,
+  PRAYERS,
+  PRAYER_NAMES,
+  day,
+  dayTimes,
+  nearestCities,
+  nextRamadan,
+  yearRange,
+} from "../../../lib/prayer-cities";
+import { distanceToMakkah, qiblaAngle } from "../../../lib/qibla";
+import { SITE_URL, assertLocale } from "../../../lib/site";
+
+export function getStaticPaths() {
+  return EGYPT_CITIES.map((c) => ({ params: { locale: "ar", city: c.slug } }));
+}
+
+const locale = assertLocale(Astro.params.locale);
+const city = EGYPT_CITIES.find((c) => c.slug === Astro.params.city)!;
+const num = (v: number) => formatNumber("ar", Math.round(v));
+const now = new Date();
+const year = now.getUTCFullYear();
+const path = `/prayer/${city.slug}`;
+const angle = qiblaAngle(city.lat, city.lon);
+const km = distanceToMakkah(city.lat, city.lon);
+const fajr = yearRange(city, "fajr", year);
+const maghrib = yearRange(city, "maghrib", year);
+const isha = yearRange(city, "isha", year);
+const ramadan = nextRamadan(now);
+const MONTH = new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "long", timeZone: "UTC" });
+const rows = Array.from({ length: 12 }, (_, m) => [day(year, m + 1, 1), day(year, m + 1, 15)])
+  .flat()
+  .map((d) => ({ label: MONTH.format(d), times: dayTimes(city, d) }));
+/** In a table the column already says morning or evening; without ص and م it fits a phone. */
+const bare = (time: string) => time.replace(/\s*[صم]$/, "");
+const title = `مواقيت الصلاة في ${city.name} اليوم وموعد أذان الفجر والمغرب`;
+const description = `مواقيت الصلاة اليوم في ${city.name}: الفجر والشروق والظهر والعصر والمغرب والعشاء، والوقت المتبقي على الأذان القادم، وإمساكية رمضان ${num(ramadan.hijriYear)}، ومواقيت السنة كلها.`;
+const answers = [
+  {
+    q: `متى أذان الفجر في ${city.name}؟`,
+    a: `موعد فجر اليوم في أعلى الصفحة. وعلى مدار السنة يكون أذان الفجر في ${city.name} بين ${fajr.first} و${fajr.last}.`,
+  },
+  {
+    q: `متى أذان المغرب في ${city.name}؟`,
+    a: `موعد مغرب اليوم في أعلى الصفحة. وعلى مدار السنة يكون أذان المغرب في ${city.name} بين ${maghrib.first} و${maghrib.last}، والعشاء بين ${isha.first} و${isha.last}.`,
+  },
+  {
+    q: `ما اتجاه القبلة في ${city.name}؟`,
+    a: `اتجاه القبلة في ${city.name} على زاوية ${num(angle)} درجة من الشمال الجغرافي، في اتجاه عقارب الساعة. والمسافة إلى مكة ${num(km)} كم.`,
+  },
+  {
+    q: `كيف حُسبت مواقيت الصلاة في ${city.name}؟`,
+    a: "من موقع المدينة والتاريخ، بطريقة الهيئة المصرية العامة للمساحة، وبالتوقيت المحلي شاملًا التوقيت الصيفي.",
+  },
+];
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: t(locale, "nav.home"), item: `${siteRoot}/ar` },
+      { "@type": "ListItem", position: 2, name: "مواقيت الصلاة", item: `${siteRoot}/ar/prayer` },
+      { "@type": "ListItem", position: 3, name: city.name, item: `${siteRoot}/ar${path}` },
+    ],
+  },
+];
+---
+
+<Base locale={locale} title={title} description={description} path={path} jsonLd={jsonLd}>
+  <div
+    class="container narrow"
+    data-city-prayer
+    data-lat={city.lat}
+    data-lon={city.lon}
+    data-names={JSON.stringify(PRAYER_NAMES)}
+  >
+    <Breadcrumbs
+      locale={locale}
+      items={[
+        { name: "مواقيت الصلاة", href: "/ar/prayer" },
+        { name: city.name, href: `/ar${path}` },
+      ]}
+    />
+    <h1>مواقيت الصلاة في {city.name}</h1>
+    <p class="muted" data-date></p>
+
+    <section class="cp-next" data-next hidden>
+      <span>الصلاة القادمة</span>
+      <strong data-next-name></strong>
+      <span>بعد <bdi dir="ltr" data-next-in></bdi></span>
+    </section>
+    <ol class="cp-today plain">
+      {
+        PRAYERS.map((p) => (
+          <li data-row={p}>
+            <span>{PRAYER_NAMES[p]}</span>
+            <time data-time={p}>–</time>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="cp-links">
+      <a class="btn" href="/ar/qibla">بوصلة القبلة</a>
+      <a class="btn" href="/ar/prayer">المواقيت من موقعي</a>
+    </p>
+
+    <section>
+      <h2>أسئلة عن مواقيت الصلاة في {city.name}</h2>
+      {
+        answers.map((x) => (
+          <>
+            <h3>{x.q}</h3>
+            <p>{x.a}</p>
+          </>
+        ))
+      }
+    </section>
+
+    <section>
+      <h2 id="ramadan">إمساكية رمضان {num(ramadan.hijriYear)} في {city.name}</h2>
+      <RamadanTable city={city} ramadan={ramadan} />
+    </section>
+
+    <section>
+      <h2 id="year">مواقيت الصلاة في {city.name} على مدار السنة</h2>
+      <div class="cp-scroll">
+        <table aria-labelledby="year">
+          <thead>
+            <tr>
+              <th scope="col">اليوم</th>
+              {PRAYERS.map((p) => <th scope="col">{PRAYER_NAMES[p]}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rows.map((r) => (
+                <tr>
+                  <th scope="row">{r.label}</th>
+                  {PRAYERS.map((p) => <td>{bare(r.times[p])}</td>)}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <nav aria-labelledby="near">
+      <h2 id="near">مواقيت الصلاة في مدن قريبة</h2>
+      <ul class="cp-near">
+        {
+          nearestCities(city, 10).map((c) => (
+            <li>
+              <a href={`/ar/prayer/${c.slug}`}>{c.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</Base>
+
+<script>
+  import { CalculationMethod, Coordinates, PrayerTimes } from "adhan";
+
+  const ORDER = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
+  const ZONE = "Africa/Cairo";
+  let timer = 0;
+
+  function init() {
+    window.clearInterval(timer);
+    const root = document.querySelector<HTMLElement>("[data-city-prayer]");
+    if (!root) return;
+    const names = JSON.parse(root.dataset.names ?? "{}") as Record<string, string>;
+    const coords = new Coordinates(Number(root.dataset.lat), Number(root.dataset.lon));
+    const params = CalculationMethod.Egyptian();
+    const $ = (s: string) => root.querySelector<HTMLElement>(s)!;
+    const clock = new Intl.DateTimeFormat("ar-EG", { hour: "numeric", minute: "2-digit", timeZone: ZONE });
+    const two = (n: number) => n.toLocaleString("ar-EG", { minimumIntegerDigits: 2 });
+    // The day in Egypt, wherever the reader is.
+    const dayInEgypt = (at: Date) => {
+      const p = new Intl.DateTimeFormat("en-CA", { timeZone: ZONE }).format(at).split("-").map(Number);
+      return new Date(p[0]!, p[1]! - 1, p[2]!);
+    };
+    let shown = "";
+    let today: PrayerTimes;
+    let tomorrow: PrayerTimes;
+
+    function draw(now: Date) {
+      const d = dayInEgypt(now);
+      shown = d.toDateString();
+      today = new PrayerTimes(coords, d, params);
+      tomorrow = new PrayerTimes(coords, new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1), params);
+      for (const k of ORDER) $(`[data-time="${k}"]`).textContent = clock.format(today[k]);
+      const full = { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: ZONE } as const;
+      const hijri = new Intl.DateTimeFormat("ar-EG-u-ca-islamic-umalqura", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: ZONE,
+      });
+      $("[data-date]").textContent = `${new Intl.DateTimeFormat("ar-EG", full).format(now)} · ${hijri.format(now)}`;
+    }
+    function tick() {
+      const now = new Date();
+      if (dayInEgypt(now).toDateString() !== shown) draw(now);
+      const k = ORDER.find((x) => x !== "sunrise" && today[x] > now);
+      const at = k ? today[k] : tomorrow.fajr;
+      const left = Math.max(0, Math.round((at.getTime() - now.getTime()) / 1000));
+      $("[data-next]").hidden = false;
+      $("[data-next-name]").textContent = `${names[k ?? "fajr"]} · ${clock.format(at)}`;
+      $("[data-next-in]").textContent =
+        `${two(Math.floor(left / 3600))}:${two(Math.floor((left % 3600) / 60))}:${two(left % 60)}`;
+      root!.querySelectorAll<HTMLElement>("[data-row]").forEach((li) => {
+        li.classList.toggle("is-next", li.dataset.row === (k ?? "fajr"));
+      });
+    }
+    tick();
+    timer = window.setInterval(tick, 1000);
+  }
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .cp-next {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-1);
+    margin-block: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+  .cp-next[hidden] {
+    display: none;
+  }
+  .cp-next strong {
+    font-size: var(--text-lg);
+    color: var(--color-primary);
+  }
+  .cp-today {
+    margin: var(--space-4) 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cp-today li {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-4);
+    border-block-end: 1px solid var(--color-border);
+  }
+  .cp-today li.is-next {
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+  .cp-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  section h2,
+  nav h2 {
+    margin-block: var(--space-6) var(--space-3);
+    font-size: var(--text-lg);
+  }
+  h3 {
+    margin: var(--space-3) 0 var(--space-1);
+    font-size: var(--text-base);
+  }
+  h3 + p {
+    margin: 0;
+  }
+  .cp-scroll {
+    overflow-x: auto;
+  }
+  table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
+  th,
+  td {
+    padding: var(--space-2);
+    border-block-end: 1px solid var(--color-border);
+    text-align: start;
+  }
+  @media (max-width: 40rem) {
+    th,
+    td {
+      padding-inline: 0.25rem;
+      font-size: var(--text-xs);
+    }
+  }
+  .cp-near {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cp-near a {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+</style>

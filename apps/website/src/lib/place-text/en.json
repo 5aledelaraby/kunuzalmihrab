@@ -1,0 +1,171 @@
+{
+  "title": "Qibla direction",
+  "intro": "Turn until the Kaaba stands under the arrow: that is the qibla.",
+  "start": "Turn on the compass",
+  "needTap": "Your browser (Safari on iPhone) will not start the compass without a tap from you. That is the browser's rule, not the site's.",
+  "restart": "Try again",
+  "turn": "Turn",
+  "right": "right",
+  "left": "left",
+  "aligned": "You are facing the qibla",
+  "distance": "Distance to Makkah",
+  "km": "km",
+  "fromNorth": "degrees from north",
+  "locating": "Finding your location…",
+  "locate": "Use my precise location",
+  "precise": "Your current location",
+  "denied": "Location was not allowed.",
+  "approx": "Approximate location",
+  "noPlace": "Share your location to see the qibla.",
+  "noAbsolute": "This device does not report an absolute heading. Use the angle from north with an ordinary compass.",
+  "deniedCompass": "Compass permission was not given. Use the angle from north, or allow motion access in your browser settings.",
+  "noCompass": "No compass on this device.",
+  "hold": "Hold the phone flat.",
+  "prayersLink": "Prayer times",
+  "howTitle": "How to find the qibla with your phone",
+  "how1": "Allow the page to use your location, so it can work out the angle to the Kaaba from where you are.",
+  "how2": "Turn on the compass and hold the phone flat, away from metal and magnets.",
+  "how3": "Turn until the Kaaba stands under the arrow. The number shows the angle from north.",
+  "wrongTitle": "Why does the compass point the wrong way?",
+  "wrong": "Metal, a magnet in the phone case or a nearby device can turn the compass aside. Move away from them, move the phone in a figure of eight, then look again.",
+  "citiesTitle": "Qibla direction by city",
+  "citiesIntro": "The angle is counted clockwise from true north, so you can use it with any compass or with a map.",
+  "city": "City",
+  "angle": "Angle from north",
+  "prayerTitle": "Prayer times and qibla direction from your location",
+  "prayerIntro": "Today's prayer times for your location, the time left until the next prayer, and the qibla direction in degrees with a compass that works on your phone.",
+  "prayerDenied": "Location was not allowed. Times are shown for your approximate location.",
+  "prayerNoPlace": "Share your location to see the times.",
+  "approxAsk": "Your approximate network location:",
+  "useApprox": "Use this location",
+  "next": "Next prayer",
+  "in": "in",
+  "method": "Calculation method",
+  "asr": "Asr time",
+  "asrShafi": "Standard (Shafi'i, Maliki, Hanbali)",
+  "asrHanafi": "Hanafi",
+  "qiblaPage": "Qibla page",
+  "compassHelp": "Hold the phone flat, then turn until the arrow points up.",
+  "fullscreen": "Full screen",
+  "close": "Close",
+  "calcTitle": "How are the prayer times worked out?",
+  "calc": "The page works out the times on your device from your location and the date, with the method usual in your country. You can choose another method, and the Hanafi time for Asr, in the settings above.",
+  "n": "N",
+  "e": "E",
+  "s": "S",
+  "w": "W",
+  "prayers": {
+    "fajr": "Fajr",
+    "sunrise": "Sunrise",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Maghrib",
+    "isha": "Isha"
+  },
+  "methods": {
+    "Egyptian": "Egyptian General Authority of Survey",
+    "UmmAlQura": "Umm al-Qura (Makkah)",
+    "MuslimWorldLeague": "Muslim World League",
+    "Dubai": "Dubai",
+    "Kuwait": "Kuwait",
+    "Qatar": "Qatar",
+    "Karachi": "University of Islamic Sciences, Karachi",
+    "Turkey": "Diyanet (Turkey)",
+    "Singapore": "Singapore, Malaysia, Indonesia",
+    "NorthAmerica": "North America (ISNA)",
+    "MoonsightingCommittee": "Moonsighting Committee",
+    "Tehran": "Tehran"
+  },
+  "cities": [
+    {
+      "name": "London",
+      "lat": 51.507,
+      "lon": -0.128
+    },
+    {
+      "name": "Birmingham",
+      "lat": 52.486,
+      "lon": -1.89
+    },
+    {
+      "name": "Manchester",
+      "lat": 53.481,
+      "lon": -2.242
+    },
+    {
+      "name": "New York",
+      "lat": 40.713,
+      "lon": -74.006
+    },
+    {
+      "name": "Chicago",
+      "lat": 41.878,
+      "lon": -87.63
+    },
+    {
+      "name": "Houston",
+      "lat": 29.76,
+      "lon": -95.37
+    },
+    {
+      "name": "Los Angeles",
+      "lat": 34.052,
+      "lon": -118.244
+    },
+    {
+      "name": "Toronto",
+      "lat": 43.653,
+      "lon": -79.383
+    },
+    {
+      "name": "Sydney",
+      "lat": -33.869,
+      "lon": 151.209
+    },
+    {
+      "name": "Melbourne",
+      "lat": -37.814,
+      "lon": 144.963
+    },
+    {
+      "name": "Delhi",
+      "lat": 28.614,
+      "lon": 77.209
+    },
+    {
+      "name": "Karachi",
+      "lat": 24.861,
+      "lon": 67.01
+    },
+    {
+      "name": "Dubai",
+      "lat": 25.205,
+      "lon": 55.271
+    },
+    {
+      "name": "Singapore",
+      "lat": 1.352,
+      "lon": 103.82
+    },
+    {
+      "name": "Lagos",
+      "lat": 6.524,
+      "lon": 3.379
+    },
+    {
+      "name": "Nairobi",
+      "lat": -1.292,
+      "lon": 36.822
+    },
+    {
+      "name": "Johannesburg",
+      "lat": -26.204,
+      "lon": 28.047
+    },
+    {
+      "name": "Cairo",
+      "lat": 30.044,
+      "lon": 31.236
+    }
+  ]
+}

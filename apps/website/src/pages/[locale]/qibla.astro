@@ -9,57 +9,19 @@
  * with the ring but stay upright, so they are readable at any angle. The bearing comes from the
  * visitor's place, the same one /prayer keeps.
  */
+import { t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import QiblaGuide from "../../components/QiblaGuide.astro";
 import Base from "../../layouts/Base.astro";
-import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 import { pageSeo } from "../../lib/page-seo";
+import { placeText } from "../../lib/place-text";
+import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
-const ar = locale === "ar";
-const L = (a: string, e: string) => (ar ? a : e);
-
-const T = {
-  title: L("اتجاه القبلة", "Qibla direction"),
-  intro: L(
-    "أدِر هاتفك حتى تقف الكعبة تحت السهم، فتكون في اتجاه القبلة.",
-    "Turn until the Kaaba stands under the arrow: that is the qibla.",
-  ),
-  start: L("شغّل البوصلة", "Turn on the compass"),
-  needTap: L(
-    "متصفحك (سفاري على الآيفون) مش بيسمح بتشغيل البوصلة غير بعد دوسة منك — ده قيد في المتصفح نفسه، مش في الموقع.",
-    "Your browser (Safari on iPhone) will not start the compass without a tap from you. That is the browser's rule, not the site's.",
-  ),
-  restart: L("أعد المحاولة", "Try again"),
-  turn: L("لف", "Turn"),
-  right: L("يمين", "right"),
-  left: L("يسار", "left"),
-  aligned: L("أنت في اتجاه القبلة", "You are facing the qibla"),
-  distance: L("المسافة إلى مكة", "Distance to Makkah"),
-  km: L("كم", "km"),
-  fromNorth: L("درجة من الشمال", "degrees from north"),
-  locating: L("جارٍ تحديد موقعك…", "Finding your location…"),
-  locate: L("حدّد موقعي بدقة", "Use my precise location"),
-  precise: L("موقعك الحالي", "Your current location"),
-  denied: L("لم يُسمح بتحديد الموقع.", "Location was not allowed."),
-  approx: L("موقع تقريبي", "Approximate location"),
-  noPlace: L("حدّد موقعك لعرض القبلة.", "Share your location to see the qibla."),
-  noAbsolute: L(
-    "جهازك لا يوفّر اتجاهًا مطلقًا للبوصلة. استخدم الزاوية من الشمال بالبوصلة العادية.",
-    "This device does not report an absolute heading. Use the angle from north with an ordinary compass.",
-  ),
-  deniedCompass: L(
-    "لم يُسمح باستخدام البوصلة. استخدم الزاوية من الشمال، أو اسمح بالوصول إلى حركة الجهاز من إعدادات المتصفح.",
-    "Compass permission was not given. Use the angle from north, or allow motion access in your browser settings.",
-  ),
-  noCompass: L("البوصلة غير متاحة على هذا الجهاز.", "No compass on this device."),
-  hold: L("امسك الهاتف أفقيًا.", "Hold the phone flat."),
-  prayers: L("مواقيت الصلاة", "Prayer times"),
-  n: L("ش", "N"),
-  e: L("ق", "E"),
-  s: L("ج", "S"),
-  w: L("غ", "W"),
-};
+const T = placeText(locale);
+// What the script on this page needs; the list of cities stays in the HTML.
+const { cities: _cities, methods: _methods, prayers: _prayers, ...scriptText } = T;
 
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [
@@ -77,7 +39,7 @@ const jsonLd = [
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+      { "@type": "ListItem", position: 1, name: t(locale, "nav.home"), item: `${siteRoot}/${locale}` },
       { "@type": "ListItem", position: 2, name: T.title, item: `${siteRoot}/${locale}/qibla` },
     ],
   },
@@ -95,7 +57,7 @@ const cards = [
 ---
 
 <Base locale={locale} {...pageSeo(locale, "qibla")} path="/qibla" jsonLd={jsonLd}>
-  <div class="container narrow qb" data-qibla data-state="searching" data-locale={locale} data-t={JSON.stringify(T)}>
+  <div class="container narrow qb" data-qibla data-state="searching" data-locale={locale} data-t={JSON.stringify(scriptText)}>
     <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/qibla` }]} />
     <h1>{T.title}</h1>
     <p class="lead">{T.intro}</p>
@@ -159,9 +121,10 @@ const cards = [
     <p class="qb-state muted small" data-state-text></p>
 
     <div class="qb-actions">
-      <a class="btn" href={`/${locale}/prayer`}>{T.prayers}</a>
+      <a class="btn" href={`/${locale}/prayer`}>{T.prayersLink}</a>
     </div>
   </div>
+  <QiblaGuide locale={locale} />
 </Base>
 
 <script>

@@ -1,0 +1,156 @@
+{
+  "title": "Arah kiblat",
+  "intro": "Putar badan sampai Ka'bah berada di bawah panah: itulah arah kiblat.",
+  "start": "Nyalakan kompas",
+  "needTap": "Browser Anda (Safari di iPhone) tidak menjalankan kompas tanpa ketukan dari Anda. Itu aturan browser, bukan aturan situs ini.",
+  "restart": "Coba lagi",
+  "turn": "Putar",
+  "right": "ke kanan",
+  "left": "ke kiri",
+  "aligned": "Anda sudah menghadap kiblat",
+  "distance": "Jarak ke Makkah",
+  "km": "km",
+  "fromNorth": "derajat dari utara",
+  "locating": "Mencari lokasi Anda…",
+  "locate": "Gunakan lokasi tepat saya",
+  "precise": "Lokasi Anda sekarang",
+  "denied": "Lokasi tidak diizinkan.",
+  "approx": "Perkiraan lokasi",
+  "noPlace": "Bagikan lokasi Anda untuk melihat arah kiblat.",
+  "noAbsolute": "Perangkat ini tidak memberi arah mutlak. Gunakan sudut dari utara dengan kompas biasa.",
+  "deniedCompass": "Kompas tidak diizinkan. Gunakan sudut dari utara, atau izinkan akses gerakan di pengaturan browser.",
+  "noCompass": "Tidak ada kompas di perangkat ini.",
+  "hold": "Pegang ponsel mendatar.",
+  "prayersLink": "Jadwal salat",
+  "howTitle": "Cara mencari arah kiblat dengan ponsel",
+  "how1": "Izinkan halaman ini memakai lokasi Anda, supaya sudut ke Ka'bah dihitung dari tempat Anda berada.",
+  "how2": "Nyalakan kompas dan pegang ponsel mendatar, jauh dari logam dan magnet.",
+  "how3": "Putar badan sampai Ka'bah berada di bawah panah. Angkanya adalah sudut dari utara.",
+  "wrongTitle": "Mengapa kompas menunjuk ke arah yang salah?",
+  "wrong": "Logam, magnet pada casing, atau alat elektronik di dekatnya bisa membelokkan kompas. Menjauhlah dari benda itu, gerakkan ponsel membentuk angka delapan, lalu lihat lagi.",
+  "citiesTitle": "Arah kiblat menurut kota",
+  "citiesIntro": "Sudut dihitung searah jarum jam dari utara sejati, jadi bisa dipakai dengan kompas apa pun atau di peta.",
+  "city": "Kota",
+  "angle": "Sudut dari utara",
+  "prayerTitle": "Jadwal salat dan arah kiblat dari lokasi Anda",
+  "prayerIntro": "Jadwal salat hari ini untuk lokasi Anda, sisa waktu menuju salat berikutnya, dan arah kiblat dalam derajat dengan kompas yang berjalan di ponsel.",
+  "prayerDenied": "Lokasi tidak diizinkan. Yang tampil adalah jadwal untuk perkiraan lokasi Anda.",
+  "prayerNoPlace": "Bagikan lokasi Anda untuk melihat jadwalnya.",
+  "approxAsk": "Perkiraan lokasi Anda dari jaringan:",
+  "useApprox": "Gunakan lokasi ini",
+  "next": "Salat berikutnya",
+  "in": "dalam",
+  "method": "Metode perhitungan",
+  "asr": "Waktu Asar",
+  "asrShafi": "Mayoritas (Syafi'i, Maliki, Hanbali)",
+  "asrHanafi": "Hanafi",
+  "qiblaPage": "Halaman kiblat",
+  "compassHelp": "Pegang ponsel mendatar, lalu putar badan sampai panah menunjuk ke atas.",
+  "fullscreen": "Layar penuh",
+  "close": "Tutup",
+  "calcTitle": "Bagaimana jadwal salat dihitung?",
+  "calc": "Halaman ini menghitung waktunya di perangkat Anda dari lokasi dan tanggal, dengan metode yang biasa dipakai di negara Anda. Metode lain, juga waktu Asar menurut Hanafi, bisa dipilih di pengaturan di atas.",
+  "n": "U",
+  "e": "T",
+  "s": "S",
+  "w": "B",
+  "prayers": {
+    "fajr": "Subuh",
+    "sunrise": "Terbit",
+    "dhuhr": "Zuhur",
+    "asr": "Asar",
+    "maghrib": "Magrib",
+    "isha": "Isya"
+  },
+  "methods": {
+    "Egyptian": "Otoritas Survei Umum Mesir",
+    "UmmAlQura": "Umm al-Qura (Makkah)",
+    "MuslimWorldLeague": "Liga Muslim Dunia",
+    "Dubai": "Dubai",
+    "Kuwait": "Kuwait",
+    "Qatar": "Qatar",
+    "Karachi": "Universitas Ilmu Islam, Karachi",
+    "Turkey": "Diyanet (Turki)",
+    "Singapore": "Singapura, Malaysia, Indonesia",
+    "NorthAmerica": "Amerika Utara (ISNA)",
+    "MoonsightingCommittee": "Moonsighting Committee",
+    "Tehran": "Teheran"
+  },
+  "cities": [
+    {
+      "name": "Jakarta",
+      "lat": -6.208,
+      "lon": 106.846
+    },
+    {
+      "name": "Surabaya",
+      "lat": -7.258,
+      "lon": 112.752
+    },
+    {
+      "name": "Bandung",
+      "lat": -6.917,
+      "lon": 107.619
+    },
+    {
+      "name": "Medan",
+      "lat": 3.595,
+      "lon": 98.672
+    },
+    {
+      "name": "Semarang",
+      "lat": -6.967,
+      "lon": 110.417
+    },
+    {
+      "name": "Yogyakarta",
+      "lat": -7.796,
+      "lon": 110.369
+    },
+    {
+      "name": "Malang",
+      "lat": -7.966,
+      "lon": 112.633
+    },
+    {
+      "name": "Palembang",
+      "lat": -2.977,
+      "lon": 104.776
+    },
+    {
+      "name": "Pekanbaru",
+      "lat": 0.507,
+      "lon": 101.448
+    },
+    {
+      "name": "Padang",
+      "lat": -0.947,
+      "lon": 100.417
+    },
+    {
+      "name": "Banda Aceh",
+      "lat": 5.548,
+      "lon": 95.324
+    },
+    {
+      "name": "Makassar",
+      "lat": -5.148,
+      "lon": 119.432
+    },
+    {
+      "name": "Balikpapan",
+      "lat": -1.238,
+      "lon": 116.853
+    },
+    {
+      "name": "Pontianak",
+      "lat": -0.026,
+      "lon": 109.342
+    },
+    {
+      "name": "Denpasar",
+      "lat": -8.67,
+      "lon": 115.213
+    }
+  ]
+}

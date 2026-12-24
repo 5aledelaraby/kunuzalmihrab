@@ -1,0 +1,151 @@
+{
+  "title": "Direção da qibla",
+  "intro": "Gire até a Caaba ficar sob a seta: essa é a qibla.",
+  "start": "Ligar a bússola",
+  "needTap": "O seu navegador (Safari no iPhone) não inicia a bússola sem um toque seu. É uma regra do navegador, não do site.",
+  "restart": "Tentar de novo",
+  "turn": "Gire",
+  "right": "para a direita",
+  "left": "para a esquerda",
+  "aligned": "Você está de frente para a qibla",
+  "distance": "Distância até Meca",
+  "km": "km",
+  "fromNorth": "graus a partir do norte",
+  "locating": "Procurando a sua localização…",
+  "locate": "Usar a minha localização exata",
+  "precise": "A sua localização atual",
+  "denied": "A localização não foi permitida.",
+  "approx": "Localização aproximada",
+  "noPlace": "Compartilhe a sua localização para ver a qibla.",
+  "noAbsolute": "Este aparelho não informa uma direção absoluta. Use o ângulo a partir do norte com uma bússola comum.",
+  "deniedCompass": "A bússola não foi permitida. Use o ângulo a partir do norte, ou permita o acesso ao movimento nas configurações do navegador.",
+  "noCompass": "Este aparelho não tem bússola.",
+  "hold": "Segure o telefone na horizontal.",
+  "prayersLink": "Horários de oração",
+  "howTitle": "Como encontrar a qibla com o telefone",
+  "how1": "Permita que a página use a sua localização, para calcular o ângulo até a Caaba a partir de onde você está.",
+  "how2": "Ligue a bússola e segure o telefone na horizontal, longe de metais e ímãs.",
+  "how3": "Gire até a Caaba ficar sob a seta. O número mostra o ângulo a partir do norte.",
+  "wrongTitle": "Por que a bússola aponta para o lado errado?",
+  "wrong": "Metal, um ímã na capa ou um aparelho por perto podem desviar a bússola. Afaste-se deles, mova o telefone em forma de oito e olhe de novo.",
+  "citiesTitle": "Direção da qibla por cidade",
+  "citiesIntro": "O ângulo é contado no sentido horário a partir do norte geográfico: serve com qualquer bússola ou com um mapa.",
+  "city": "Cidade",
+  "angle": "Ângulo a partir do norte",
+  "prayerTitle": "Horários de oração e direção da qibla na sua localização",
+  "prayerIntro": "Os horários de oração de hoje para a sua localização, o tempo até a próxima oração e a direção da qibla em graus, com uma bússola que funciona no telefone.",
+  "prayerDenied": "A localização não foi permitida. Os horários são os da sua localização aproximada.",
+  "prayerNoPlace": "Compartilhe a sua localização para ver os horários.",
+  "approxAsk": "A sua localização aproximada pela rede:",
+  "useApprox": "Usar esta localização",
+  "next": "Próxima oração",
+  "in": "em",
+  "method": "Método de cálculo",
+  "asr": "Hora do Asr",
+  "asrShafi": "Maioria (shafi'i, maliki, hanbali)",
+  "asrHanafi": "Hanafi",
+  "qiblaPage": "Página da qibla",
+  "compassHelp": "Segure o telefone na horizontal e gire até a seta apontar para cima.",
+  "fullscreen": "Tela cheia",
+  "close": "Fechar",
+  "calcTitle": "Como são calculados os horários de oração?",
+  "calc": "A página calcula os horários no seu aparelho, a partir da sua localização e da data, com o método usual do seu país. Você pode escolher outro método, e a hora hanafi do Asr, nas opções acima.",
+  "n": "N",
+  "e": "L",
+  "s": "S",
+  "w": "O",
+  "prayers": {
+    "fajr": "Fajr",
+    "sunrise": "Nascer do sol",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Maghrib",
+    "isha": "Isha"
+  },
+  "methods": {
+    "Egyptian": "Autoridade Geral Egípcia de Topografia",
+    "UmmAlQura": "Umm al-Qura (Meca)",
+    "MuslimWorldLeague": "Liga Mundial Islâmica",
+    "Dubai": "Dubai",
+    "Kuwait": "Kuwait",
+    "Qatar": "Catar",
+    "Karachi": "Universidade de Ciências Islâmicas de Karachi",
+    "Turkey": "Diyanet (Turquia)",
+    "Singapore": "Singapura, Malásia, Indonésia",
+    "NorthAmerica": "América do Norte (ISNA)",
+    "MoonsightingCommittee": "Moonsighting Committee",
+    "Tehran": "Teerã"
+  },
+  "cities": [
+    {
+      "name": "São Paulo",
+      "lat": -23.551,
+      "lon": -46.633
+    },
+    {
+      "name": "Rio de Janeiro",
+      "lat": -22.907,
+      "lon": -43.173
+    },
+    {
+      "name": "Brasília",
+      "lat": -15.794,
+      "lon": -47.883
+    },
+    {
+      "name": "Foz do Iguaçu",
+      "lat": -25.516,
+      "lon": -54.585
+    },
+    {
+      "name": "Curitiba",
+      "lat": -25.428,
+      "lon": -49.273
+    },
+    {
+      "name": "Porto Alegre",
+      "lat": -30.035,
+      "lon": -51.218
+    },
+    {
+      "name": "Salvador",
+      "lat": -12.971,
+      "lon": -38.501
+    },
+    {
+      "name": "Lisboa",
+      "lat": 38.722,
+      "lon": -9.139
+    },
+    {
+      "name": "Porto",
+      "lat": 41.158,
+      "lon": -8.629
+    },
+    {
+      "name": "Maputo",
+      "lat": -25.969,
+      "lon": 32.573
+    },
+    {
+      "name": "Beira",
+      "lat": -19.844,
+      "lon": 34.839
+    },
+    {
+      "name": "Nampula",
+      "lat": -15.117,
+      "lon": 39.265
+    },
+    {
+      "name": "Luanda",
+      "lat": -8.839,
+      "lon": 13.289
+    },
+    {
+      "name": "Bissau",
+      "lat": 11.861,
+      "lon": -15.598
+    }
+  ]
+}
