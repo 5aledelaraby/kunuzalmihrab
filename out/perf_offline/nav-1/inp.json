@@ -1,0 +1,1108 @@
+{
+ "home > surah 18": [
+  {
+   "worst": [
+    [
+     "click",
+     40,
+     9,
+     20
+    ],
+    [
+     "pointerdown",
+     16,
+     3,
+     10
+    ],
+    [
+     "pointerup",
+     16,
+     1,
+     14
+    ]
+   ],
+   "nav": [
+    [
+     306,
+     467
+    ]
+   ],
+   "ltMax": 84,
+   "lts": [
+    [
+     3420,
+     84
+    ],
+    [
+     514,
+     74
+    ],
+    [
+     3505,
+     68
+    ],
+    [
+     3598,
+     52
+    ]
+   ]
+  },
+  {
+   "worst": [
+    [
+     "click",
+     40,
+     9,
+     18
+    ],
+    [
+     "pointerdown",
+     16,
+     3,
+     10
+    ],
+    [
+     "pointerup",
+     16,
+     0,
+     13
+    ]
+   ],
+   "nav": [
+    [
+     254,
+     398
+    ]
+   ],
+   "ltMax": 77,
+   "lts": [
+    [
+     3367,
+     77
+    ],
+    [
+     513,
+     71
+    ],
+    [
+     3447,
+     58
+    ],
+    [
+     3523,
+     52
+    ]
+   ]
+  },
+  {
+   "worst": [
+    [
+     "click",
+     40,
+     10,
+     19
+    ],
+    [
+     "pointerdown",
+     16,
+     3,
+     10
+    ],
+    [
+     "pointerup",
+     16,
+     0,
+     14
+    ]
+   ],
+   "nav": [
+    [
+     255,
+     424
+    ]
+   ],
+   "ltMax": 129,
+   "lts": [
+    [
+     120,
+     129
+    ],
+    [
+     497,
+     85
+    ],
+    [
+     3338,
+     82
+    ],
+    [
+     3422,
+     60
+    ]
+   ]
+  }
+ ],
+ "home > surah 2": [
+  {
+   "worst": [
+    [
+     "click",
+     40,
+     11,
+     20
+    ],
+    [
+     "pointerdown",
+     16,
+     4,
+     9
+    ],
+    [
+     "pointerup",
+     16,
+     1,
+     13
+    ]
+   ],
+   "nav": [
+    [
+     387,
+     600
+    ]
+   ],
+   "ltMax": 106,
+   "lts": [
+    [
+     3507,
+     106
+    ],
+    [
+     128,
+     104
+    ],
+    [
+     3333,
+     97
+    ],
+    [
+     523,
+     76
+    ]
+   ]
+  },
+  {
+   "worst": [
+    [
+     "click",
+     40,
+     9,
+     19
+    ],
+    [
+     "pointerdown",
+     16,
+     3,
+     10
+    ],
+    [
+     "pointerup",
+     16,
+     1,
+     13
+    ]
+   ],
+   "nav": [
+    [
+     295,
+     447
+    ]
+   ],
+   "ltMax": 118,
+   "lts": [
+    [
+     652,
+     118
+    ],
+    [
+     3428,
+     80
+    ],
+    [
+     3294,
+     73
+    ],
+    [
+     517,
+     72
+    ]
+   ]
+  },
+  {
+   "worst": [
+    [
+     "click",
+     32,
+     9,
+     21
+    ],
+    [
+     "pointerdown",
+     16,
+     3,
+     12
+    ],
+    [
+     "pointerup",
+     16,
+     0,
+     16
+    ]
+   ],
+   "nav": [
+    [
+     340,
+     525
+    ]
+   ],
+   "ltMax": 96,
+   "lts": [
+    [
+     117,
+     96
+    ],
+    [
+     3413,
+     89
+    ],
+    [
+     3257,
+     86
+    ],
+    [
+     3503,
+     77
+    ]
+   ]
+  }
+ ],
+ "home > surah 2, tap at once": [
+  {
+   "worst": [
+    [
+     "click",
+     64,
+     5,
+     19
+    ],
+    [
+     "click",
+     40,
+     11,
+     17
+    ],
+    [
+     "pointerdown",
+     16,
+     3,
+     9
+    ]
+   ],
+   "nav": [
+    [
+     347,
+     526
+    ]
+   ],
+   "ltMax": 106,
+   "lts": [
+    [
+     123,
+     106
+    ],
+    [
+     3437,
+     89
+    ],
+    [
+     3276,
+     84
+    ],
+    [
+     492,
+     78
+    ]
+   ]
+  },
+  {
+   "worst": [
+    [
+     "click",
+     64,
+     6,
+     14
+    ],
+    [
+     "click",
+     40,
+     11,
+     20
+    ],
+    [
+     "pointerdown",
+     16,
+     4,
+     9
+    ]
+   ],
+   "nav": [
+    [
+     386,
+     599
+    ]
+   ],
+   "ltMax": 106,
+   "lts": [
+    [
+     3429,
+     106
+    ],
+    [
+     116,
+     92
+    ],
+    [
+     3259,
+     92
+    ],
+    [
+     3824,
+     80
+    ]
+   ]
+  },
+  {
+   "worst": [
+    [
+     "click",
+     64,
+     4,
+     18
+    ],
+    [
+     "click",
+     40,
+     10,
+     18
+    ],
+    [
+     "pointerdown",
+     16,
+     2,
+     11
+    ]
+   ],
+   "nav": [
+    [
+     352,
+     530
+    ]
+   ],
+   "ltMax": 97,
+   "lts": [
+    [
+     117,
+     97
+    ],
+    [
+     3424,
+     92
+    ],
+    [
+     3266,
+     87
+    ],
+    [
+     3519,
+     73
+    ]
+   ]
+  }
+ ],
+ "home > reciters": [
+  {
+   "error": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 19927.86400000001ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 × waiting for element"
+  },
+  {
+   "error": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 19921.146999999997ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 × waiting for elemen"
+  },
+  {
+   "error": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 19923.759999999995ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 × waiting for elemen"
+  }
+ ],
+ "home > mushaf": [
+  {
+   "error": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 19920.033999999985ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 × waiting for elemen"
+  },
+  {
+   "error": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 19918.84600000002ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 × waiting for element"
+  },
+  {
+   "error": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 19928.896999999997ms exceeded.\nCall log:\n  - attempting scroll into view action\n    2 × waiting for elemen"
+  }
+ ],
+ "surah 2 > home": [
+  {
+   "worst": [
+    [
+     "click",
+     72,
+     18,
+     28
+    ],
+    [
+     "pointerdown",
+     16,
+     5,
+     8
+    ],
+    [
+     "pointerup",
+     16,
+     1,
+     13
+    ]
+   ],
+   "nav": [
+    [
+     450,
+     722
+    ]
+   ],
+   "ltMax": 189,
+   "lts": [
+    [
+     3877,
+     189
+    ],
+    [
+     3752,
+     124
+    ],
+    [
+     753,
+     83
+    ],
+    [
+     836,
+     76
+    ]
+   ]
+  },
+  {
+   "worst": [
+    [
+     "click",
+     56,
+     17,
+     22
+    ],
+    [
+     "pointerdown",
+     16,
+     3,
+     9
+    ],
+    [
+     "pointerup",
+     16,
+     0,
+     13
+    ]
+   ],
+   "nav": [
+    [
+     385,
+     622
+    ]
+   ],
+   "ltMax": 163,
+   "lts": [
+    [
+     3832,
+     163
+    ],
+    [
+     3722,
+     109
+    ],
+    [
+     974,
+     80
+    ],
+    [
+     854,
+     78
+    ]
+   ]
+  },
+  {
+   "worst": [
+    [
+     "click",
+     64,
+     17,
+     27
+    ],
+    [
+     "pointerdown",
+     16,
+     3,
+     9
+    ],
+    [
+     "pointerup",
+     16,
+     0,
+     14
+    ]
+   ],
+   "nav": [
+    [
+     424,
+     555
+    ]
+   ],
+   "ltMax": 175,
+   "lts": [
+    [
+     3820,
+     175
+    ],
+    [
+     3695,
+     125
+    ],
+    [
+     921,
+     78
+    ],
+    [
+     807,
+     77
+    ]
+   ]
+  }
+ ],
+ "surah 36 > next": [
+  {
+   "error": "TimeoutError: locator.tap: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator('a[href=\"/ar/quran/37\"]').first()\n    - locator resolved to <a href=\"/ar/"
+  },
+  {
+   "error": "TimeoutError: locator.tap: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator('a[href=\"/ar/quran/37\"]').first()\n    - locator resolved to <a href=\"/ar/"
+  },
+  {
+   "error": "TimeoutError: locator.tap: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator('a[href=\"/ar/quran/37\"]').first()\n    - locator resolved to <a href=\"/ar/"
+  }
+ ],
+ "mushaf > next page": [
+  {
+   "worst": [
+    [
+     "pointerdown",
+     64,
+     4,
+     13
+    ],
+    [
+     "pointerup",
+     64,
+     0,
+     18
+    ],
+    [
+     "click",
+     64,
+     16,
+     32
+    ]
+   ],
+   "nav": [
+    [
+     219,
+     342
+    ]
+   ],
+   "ltMax": 114,
+   "lts": [
+    [
+     3503,
+     114
+    ],
+    [
+     617,
+     80
+    ],
+    [
+     537,
+     60
+    ],
+    [
+     3443,
+     57
+    ]
+   ]
+  },
+  {
+   "worst": [
+    [
+     "click",
+     56,
+     16,
+     27
+    ],
+    [
+     "pointerdown",
+     16,
+     3,
+     11
+    ],
+    [
+     "pointerup",
+     16,
+     0,
+     14
+    ]
+   ],
+   "nav": [
+    [
+     182,
+     264
+    ]
+   ],
+   "ltMax": 81,
+   "lts": [
+    [
+     529,
+     81
+    ],
+    [
+     3419,
+     77
+    ],
+    [
+     610,
+     62
+    ]
+   ]
+  },
+  {
+   "worst": [
+    [
+     "pointerdown",
+     64,
+     3,
+     15
+    ],
+    [
+     "pointerup",
+     64,
+     0,
+     18
+    ],
+    [
+     "click",
+     64,
+     15,
+     33
+    ]
+   ],
+   "nav": [
+    [
+     214,
+     322
+    ]
+   ],
+   "ltMax": 113,
+   "lts": [
+    [
+     3525,
+     113
+    ],
+    [
+     551,
+     85
+    ],
+    [
+     636,
+     63
+    ]
+   ]
+  }
+ ],
+ "playing, then settings": [
+  {
+   "worst": [
+    [
+     "click",
+     136,
+     36,
+     76
+    ],
+    [
+     "pointerdown",
+     80,
+     5,
+     51
+    ],
+    [
+     "pointerup",
+     80,
+     1,
+     58
+    ]
+   ],
+   "nav": [],
+   "ltMax": 93,
+   "lts": [
+    [
+     576,
+     93
+    ],
+    [
+     730,
+     68
+    ],
+    [
+     669,
+     59
+    ],
+    [
+     3566,
+     54
+    ]
+   ]
+  },
+  {
+   "worst": [
+    [
+     "click",
+     152,
+     33,
+     84
+    ],
+    [
+     "pointerdown",
+     80,
+     1,
+     51
+    ],
+    [
+     "pointerup",
+     80,
+     0,
+     57
+    ]
+   ],
+   "nav": [],
+   "ltMax": 78,
+   "lts": [
+    [
+     699,
+     78
+    ],
+    [
+     599,
+     63
+    ],
+    [
+     3450,
+     60
+    ],
+    [
+     545,
+     50
+    ]
+   ]
+  },
+  {
+   "worst": [
+    [
+     "pointerdown",
+     144,
+     3,
+     55
+    ],
+    [
+     "pointerup",
+     144,
+     0,
+     60
+    ],
+    [
+     "click",
+     144,
+     33,
+     81
+    ]
+   ],
+   "nav": [],
+   "ltMax": 79,
+   "lts": [
+    [
+     577,
+     79
+    ],
+    [
+     3513,
+     79
+    ],
+    [
+     721,
+     66
+    ],
+    [
+     656,
+     65
+    ]
+   ]
+  }
+ ],
+ "playing, then ayah menu": [
+  {
+   "worst": [
+    [
+     "click",
+     96,
+     36,
+     20
+    ],
+    [
+     "click",
+     56,
+     2,
+     24
+    ]
+   ],
+   "nav": [],
+   "ltMax": 130,
+   "lts": [
+    [
+     741,
+     130
+    ],
+    [
+     871,
+     86
+    ],
+    [
+     1013,
+     77
+    ],
+    [
+     3645,
+     69
+    ]
+   ]
+  },
+  {
+   "worst": [
+    [
+     "click",
+     88,
+     35,
+     21
+    ],
+    [
+     "click",
+     64,
+     3,
+     33
+    ],
+    [
+     "pointerdown",
+     16,
+     4,
+     11
+    ]
+   ],
+   "nav": [],
+   "ltMax": 72,
+   "lts": [
+    [
+     825,
+     72
+    ],
+    [
+     722,
+     70
+    ],
+    [
+     3513,
+     67
+    ],
+    [
+     653,
+     65
+    ]
+   ]
+  },
+  {
+   "worst": [
+    [
+     "click",
+     104,
+     39,
+     27
+    ],
+    [
+     "click",
+     64,
+     3,
+     35
+    ],
+    [
+     "pointerdown",
+     16,
+     4,
+     9
+    ]
+   ],
+   "nav": [],
+   "ltMax": 148,
+   "lts": [
+    [
+     911,
+     148
+    ],
+    [
+     772,
+     138
+    ],
+    [
+     1118,
+     84
+    ],
+    [
+     3707,
+     78
+    ]
+   ]
+  }
+ ],
+ "first tap while loading": [
+  {
+   "worst": [
+    [
+     "click",
+     112,
+     43,
+     29
+    ],
+    [
+     "pointerdown",
+     16,
+     5,
+     6
+    ],
+    [
+     "pointerup",
+     16,
+     2,
+     12
+    ]
+   ],
+   "nav": [],
+   "ltMax": 85,
+   "lts": [
+    [
+     1566,
+     85
+    ],
+    [
+     719,
+     84
+    ],
+    [
+     991,
+     82
+    ],
+    [
+     803,
+     78
+    ]
+   ]
+  },
+  {
+   "worst": [
+    [
+     "click",
+     96,
+     35,
+     19
+    ]
+   ],
+   "nav": [],
+   "ltMax": 73,
+   "lts": [
+    [
+     758,
+     73
+    ],
+    [
+     911,
+     69
+    ],
+    [
+     1423,
+     68
+    ],
+    [
+     688,
+     66
+    ]
+   ]
+  },
+  {
+   "worst": [
+    [
+     "click",
+     96,
+     36,
+     22
+    ],
+    [
+     "pointerdown",
+     16,
+     4,
+     7
+    ],
+    [
+     "pointerup",
+     16,
+     0,
+     12
+    ]
+   ],
+   "nav": [],
+   "ltMax": 79,
+   "lts": [
+    [
+     782,
+     79
+    ],
+    [
+     957,
+     78
+    ],
+    [
+     1539,
+     73
+    ],
+    [
+     708,
+     72
+    ]
+   ]
+  }
+ ]
+}
