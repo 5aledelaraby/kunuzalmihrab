@@ -1,0 +1,3912 @@
+{
+ "ar_tajweed_check": {
+  "p": "/ar/tajweed/check",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ar",
+    "HisnLabs Tajweed v2"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "quran-transcript"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "(MIT)."
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1862,
+  "axe": []
+ },
+ "ar_quran_sajdah": {
+  "p": "/ar/quran/sajdah",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 7154,
+  "axe": []
+ },
+ "ar_hifz": {
+  "p": "/ar/hifz",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ar",
+    "0.75×"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "1×"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "1.25×"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 5275,
+  "axe": []
+ },
+ "ar_quran_36": {
+  "p": "/ar/quran/36",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 32944,
+  "axe": []
+ },
+ "ar_stories": {
+  "p": "/ar/stories",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 3049,
+  "axe": []
+ },
+ "ar_media": {
+  "p": "/ar/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2422,
+  "axe": []
+ },
+ "ar_hadith_bukhari": {
+  "p": "/ar/hadith/bukhari",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 9505,
+  "axe": []
+ },
+ "ar_library": {
+  "p": "/ar/library",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1546,
+  "axe": []
+ },
+ "ar_terms": {
+  "p": "/ar/terms",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1499,
+  "axe": []
+ },
+ "ar_guides": {
+  "p": "/ar/guides",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 3656,
+  "axe": []
+ },
+ "en_quran_page_3": {
+  "p": "/en/quran/page/3",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 5135,
+  "axe": []
+ },
+ "en": {
+  "p": "/en",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 7226,
+  "axe": []
+ },
+ "en_hifz_recite_aloud": {
+  "p": "/en/hifz/recite-aloud",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4403,
+  "axe": []
+ },
+ "en_tajweed_practice": {
+  "p": "/en/tajweed/practice",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1545,
+  "axe": []
+ },
+ "en_reciters": {
+  "p": "/en/reciters",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 31841,
+  "axe": []
+ },
+ "en_asmaa": {
+  "p": "/en/asmaa",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 13184,
+  "axe": []
+ },
+ "en_duas": {
+  "p": "/en/duas",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "en",
+    "Our Lord, indeed we have heard a caller [i.e., Prophet Muḥammad (ﷺ)] calling to "
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24846,
+  "axe": []
+ },
+ "en_search": {
+  "p": "/en/search",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1374,
+  "axe": []
+ },
+ "en_games": {
+  "p": "/en/games",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1686,
+  "axe": []
+ },
+ "en_install": {
+  "p": "/en/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2471,
+  "axe": []
+ },
+ "en_sources": {
+  "p": "/en/sources",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2854,
+  "axe": []
+ },
+ "ur_topics_creation": {
+  "p": "/ur/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ur",
+    "Topics"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "The universe and nature"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Signs in creation"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Signs in creation in the Quran"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "19 ayahs of the Quran about Signs in creation, from Surahs Al-Baqarah, Ali 'Imra"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Related topics"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "All topics →"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 8427,
+  "axe": []
+ },
+ "ur_hadith": {
+  "p": "/ur/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ur",
+    "Sahih al-Bukhari"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Sahih Muslim"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Sunan Abi Dawud"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Sunan an-Nasa'i"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Jami' at-Tirmidhi"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Sunan Ibn Majah"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Muwatta Malik"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "An-Nawawi's Forty Hadith"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Forty Hadith Qudsi"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Forty Hadith of Shah Waliullah Dehlawi"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2573,
+  "axe": []
+ },
+ "ur_media": {
+  "p": "/ur/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2473,
+  "axe": []
+ },
+ "ur_reciters": {
+  "p": "/ur/reciters",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ibrahim Al-Akdar"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ibrahim Al-Jebreen"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ibrahim Aljormy"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ibrahim Aldosari"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Warsh A'n Nafi'"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ibrahem Assadan"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ibrahim Al-Shahri"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ibrahim Al-Asiri"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ibrahim Kshidan"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Qalon A'n Nafi'"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ahmad Alhuthaifi"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ahmad Al-Hawashi"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ahmed Al-Swailem"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ahmed Al-trabulsi"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Qalon A'n Nafi'"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ahmad Al Nufais"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ahmad Al-Ajmy"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ahmad Shaheen"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Hafs A'n Assem"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ahmad Deban"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ibn Jammaz A'n Abi Ja'far"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Hesham A'n Ibn Amer"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Khalaf A'n Hamzah"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat AlDorai A'n Al-Kisa'ai"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Assosi A'n Abi Amr"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Ibn Thakwan A'n Ibn Amer"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Warsh A'n Nafi' Men Tariq Alazraq"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Rewayat Aldori A'n Abi Amr"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24864,
+  "axe": []
+ },
+ "ur_explore": {
+  "p": "/ur/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ur",
+    "Al-Baqarah 255"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Al-Baqarah 285–286"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Patience"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Repentance"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Allah's mercy"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Supplication"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Prayer"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Fasting"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Zakah and charity"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Hajj"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Taqwa (God-consciousness)"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Gratitude"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Knowledge"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Kindness to parents"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "The orphan"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Remembrance of Allah"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Justice"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Paradise"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Trust in Allah"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Truthfulness"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Forgiveness"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Family and marriage"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "The prophets"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "The Prophet's character"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Death and the hereafter"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Signs in creation"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Moses and al-Khidr"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Mercy"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Patience"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Repentance"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Paradise"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Supplication"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Prayer"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Fasting"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Zakah"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Hajj"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Taqwa"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Gratitude"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Knowledge"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Orphans"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Remembrance"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 5015,
+  "axe": []
+ },
+ "ur_privacy": {
+  "p": "/ur/privacy",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ur",
+    "The site needs no account and has no advertising."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Signing in with Quran ID is optional: we keep only your first name and sign-in d"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "We use Cloudflare Web Analytics to measure how fast pages load: aggregate number"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Notes on how the site works"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "The qibla angle is calculated from your location to the Kaaba in Mecca (21.42°N,"
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "The video from the video maker is made on your own device and never uploaded."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "What you keep in «My library» stays on your device and is not sent to the site."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "The adhkar counter keeps your progress on your device."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "Exercise results are kept on your device."
+   ],
+   [
+    "latin-in-rtl",
+    "ur",
+    "What you mark as learned in the 99 names is kept on your device."
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1924,
+  "axe": []
+ },
+ "fa_khatma": {
+  "p": "/fa/khatma",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1596,
+  "axe": []
+ },
+ "fa_quran": {
+  "p": "/fa/quran",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "fa",
+    "Surah index"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Sajdah ayahs"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Quran topics and ayahs"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Reading and memorization guides"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 10670,
+  "axe": []
+ },
+ "fa_prayer": {
+  "p": "/fa/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "fa",
+    "Prayer times and qibla direction from your location"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Prayer times and qibla direction from your location"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Today's prayer times for your location, the time left until the next prayer, and"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Share your location to see the times."
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Use my precise location"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Fajr"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Sunrise"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Dhuhr"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Asr"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Maghrib"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Isha"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Calculation method"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Calculation method"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Asr time"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Qibla direction"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "degrees from north"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Distance to Makkah"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Turn on the compass"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Full screen"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Qibla page"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2446,
+  "axe": []
+ },
+ "fa_bookmarks": {
+  "p": "/fa/bookmarks",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1377,
+  "axe": []
+ },
+ "fa_duas": {
+  "p": "/fa/duas",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24050,
+  "axe": []
+ },
+ "fa_install": {
+  "p": "/fa/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2472,
+  "axe": []
+ },
+ "fa_radio": {
+  "p": "/fa/radio",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "fa",
+    "Mishary Alafasi"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Mohammed Siddiq Al-Minshawi"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Mahmoud Khalil Al-Hussary"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Abdulrahman Alsudaes"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Khalid Al-Shoraimy"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Maher Al Meaqli"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Ibrahim Aldosari"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Nasser Alqatami"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Khalid Algamdi"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Ahmad Al-Ajmy"
+   ],
+   [
+    "latin-in-rtl",
+    "fa",
+    "Shaik Abu Bakr Al Shatri"
+   ]
+  ],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2909,
+  "axe": []
+ },
+ "fr_hadith": {
+  "p": "/fr/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2525,
+  "axe": []
+ },
+ "fr_topics_creation": {
+  "p": "/fr/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 8619,
+  "axe": []
+ },
+ "fr_reciters": {
+  "p": "/fr/reciters",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24873,
+  "axe": []
+ },
+ "fr_media": {
+  "p": "/fr/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2596,
+  "axe": []
+ },
+ "fr_privacy": {
+  "p": "/fr/privacy",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1946,
+  "axe": []
+ },
+ "fr_explore": {
+  "p": "/fr/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4864,
+  "axe": []
+ },
+ "tr_khatma": {
+  "p": "/tr/khatma",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1617,
+  "axe": []
+ },
+ "tr_quran": {
+  "p": "/tr/quran",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 10691,
+  "axe": []
+ },
+ "tr_prayer": {
+  "p": "/tr/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2497,
+  "axe": []
+ },
+ "tr_bookmarks": {
+  "p": "/tr/bookmarks",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1423,
+  "axe": []
+ },
+ "tr_install": {
+  "p": "/tr/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2550,
+  "axe": []
+ },
+ "tr_duas": {
+  "p": "/tr/duas",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 25634,
+  "axe": []
+ },
+ "tr_radio": {
+  "p": "/tr/radio",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2909,
+  "axe": []
+ },
+ "id_topics_creation": {
+  "p": "/id/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 8619,
+  "axe": []
+ },
+ "id_reciters": {
+  "p": "/id/reciters",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24873,
+  "axe": []
+ },
+ "id_hadith": {
+  "p": "/id/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2525,
+  "axe": []
+ },
+ "id_media": {
+  "p": "/id/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2544,
+  "axe": []
+ },
+ "id_explore": {
+  "p": "/id/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4840,
+  "axe": []
+ },
+ "id_privacy": {
+  "p": "/id/privacy",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1946,
+  "axe": []
+ },
+ "vi_khatma": {
+  "p": "/vi/khatma",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1639,
+  "axe": []
+ },
+ "vi_quran": {
+  "p": "/vi/quran",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 10713,
+  "axe": []
+ },
+ "vi_prayer": {
+  "p": "/vi/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2433,
+  "axe": []
+ },
+ "vi_bookmarks": {
+  "p": "/vi/bookmarks",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1420,
+  "axe": []
+ },
+ "vi_duas": {
+  "p": "/vi/duas",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 25699,
+  "axe": []
+ },
+ "vi_install": {
+  "p": "/vi/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2486,
+  "axe": []
+ },
+ "vi_radio": {
+  "p": "/vi/radio",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 3061,
+  "axe": []
+ },
+ "zh_hadith": {
+  "p": "/zh/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2454,
+  "axe": []
+ },
+ "zh_topics_creation": {
+  "p": "/zh/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 8576,
+  "axe": []
+ },
+ "zh_reciters": {
+  "p": "/zh/reciters",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24830,
+  "axe": []
+ },
+ "zh_media": {
+  "p": "/zh/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2422,
+  "axe": []
+ },
+ "zh_privacy": {
+  "p": "/zh/privacy",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1902,
+  "axe": []
+ },
+ "ru_khatma": {
+  "p": "/ru/khatma",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1674,
+  "axe": []
+ },
+ "zh_explore": {
+  "p": "/zh/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4768,
+  "axe": []
+ },
+ "ru_quran": {
+  "p": "/ru/quran",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 10743,
+  "axe": []
+ },
+ "ru_bookmarks": {
+  "p": "/ru/bookmarks",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1452,
+  "axe": []
+ },
+ "ru_prayer": {
+  "p": "/ru/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2466,
+  "axe": []
+ },
+ "ru_install": {
+  "p": "/ru/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2693,
+  "axe": []
+ },
+ "ru_duas": {
+  "p": "/ru/duas",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24126,
+  "axe": []
+ },
+ "ru_radio": {
+  "p": "/ru/radio",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 3096,
+  "axe": []
+ },
+ "bn_hadith": {
+  "p": "/bn/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2454,
+  "axe": []
+ },
+ "bn_topics_creation": {
+  "p": "/bn/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 8576,
+  "axe": []
+ },
+ "bn_reciters": {
+  "p": "/bn/reciters",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24830,
+  "axe": []
+ },
+ "bn_media": {
+  "p": "/bn/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2452,
+  "axe": []
+ },
+ "bn_explore": {
+  "p": "/bn/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4768,
+  "axe": []
+ },
+ "bn_privacy": {
+  "p": "/bn/privacy",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1902,
+  "axe": []
+ },
+ "th_khatma": {
+  "p": "/th/khatma",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1568,
+  "axe": []
+ },
+ "th_quran": {
+  "p": "/th/quran",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 10670,
+  "axe": []
+ },
+ "th_prayer": {
+  "p": "/th/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2390,
+  "axe": []
+ },
+ "th_duas": {
+  "p": "/th/duas",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24050,
+  "axe": []
+ },
+ "th_bookmarks": {
+  "p": "/th/bookmarks",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1352,
+  "axe": []
+ },
+ "th_install": {
+  "p": "/th/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2387,
+  "axe": []
+ },
+ "th_radio": {
+  "p": "/th/radio",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2887,
+  "axe": []
+ },
+ "es_hadith": {
+  "p": "/es/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2544,
+  "axe": []
+ },
+ "es_topics_creation": {
+  "p": "/es/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 8638,
+  "axe": []
+ },
+ "es_reciters": {
+  "p": "/es/reciters",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24892,
+  "axe": []
+ },
+ "es_media": {
+  "p": "/es/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2608,
+  "axe": []
+ },
+ "es_privacy": {
+  "p": "/es/privacy",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1964,
+  "axe": []
+ },
+ "es_explore": {
+  "p": "/es/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4883,
+  "axe": []
+ },
+ "ms_khatma": {
+  "p": "/ms/khatma",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1639,
+  "axe": []
+ },
+ "ms_quran": {
+  "p": "/ms/quran",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 10713,
+  "axe": []
+ },
+ "ms_prayer": {
+  "p": "/ms/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2433,
+  "axe": []
+ },
+ "ms_bookmarks": {
+  "p": "/ms/bookmarks",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1420,
+  "axe": []
+ },
+ "ms_install": {
+  "p": "/ms/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2600,
+  "axe": []
+ },
+ "ms_duas": {
+  "p": "/ms/duas",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24118,
+  "axe": []
+ },
+ "ms_radio": {
+  "p": "/ms/radio",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2952,
+  "axe": []
+ },
+ "pt_hadith": {
+  "p": "/pt/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2544,
+  "axe": []
+ },
+ "pt_topics_creation": {
+  "p": "/pt/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 8638,
+  "axe": []
+ },
+ "pt_reciters": {
+  "p": "/pt/reciters",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24892,
+  "axe": []
+ },
+ "pt_media": {
+  "p": "/pt/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2585,
+  "axe": []
+ },
+ "pt_explore": {
+  "p": "/pt/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4908,
+  "axe": []
+ },
+ "pt_privacy": {
+  "p": "/pt/privacy",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1964,
+  "axe": []
+ },
+ "it_khatma": {
+  "p": "/it/khatma",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1617,
+  "axe": []
+ },
+ "it_quran": {
+  "p": "/it/quran",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 10691,
+  "axe": []
+ },
+ "it_prayer": {
+  "p": "/it/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2412,
+  "axe": []
+ },
+ "it_bookmarks": {
+  "p": "/it/bookmarks",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1423,
+  "axe": []
+ },
+ "it_install": {
+  "p": "/it/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2607,
+  "axe": []
+ },
+ "it_duas": {
+  "p": "/it/duas",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24141,
+  "axe": []
+ },
+ "it_radio": {
+  "p": "/it/radio",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2959,
+  "axe": []
+ },
+ "nl_hadith": {
+  "p": "/nl/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2551,
+  "axe": []
+ },
+ "nl_topics_creation": {
+  "p": "/nl/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 8645,
+  "axe": []
+ },
+ "nl_reciters": {
+  "p": "/nl/reciters",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24900,
+  "axe": []
+ },
+ "nl_media": {
+  "p": "/nl/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2622,
+  "axe": []
+ },
+ "nl_privacy": {
+  "p": "/nl/privacy",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1972,
+  "axe": []
+ },
+ "nl_explore": {
+  "p": "/nl/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4918,
+  "axe": []
+ },
+ "sq_khatma": {
+  "p": "/sq/khatma",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1636,
+  "axe": []
+ },
+ "sq_quran": {
+  "p": "/sq/quran",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 10710,
+  "axe": []
+ },
+ "sq_prayer": {
+  "p": "/sq/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2430,
+  "axe": []
+ },
+ "sq_bookmarks": {
+  "p": "/sq/bookmarks",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1417,
+  "axe": []
+ },
+ "sq_duas": {
+  "p": "/sq/duas",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24115,
+  "axe": []
+ },
+ "sq_install": {
+  "p": "/sq/install",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2540,
+  "axe": []
+ },
+ "sq_radio": {
+  "p": "/sq/radio",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2971,
+  "axe": []
+ },
+ "sw_hadith": {
+  "p": "/sw/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2533,
+  "axe": []
+ },
+ "sw_topics_creation": {
+  "p": "/sw/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 8627,
+  "axe": []
+ },
+ "sw_reciters": {
+  "p": "/sw/reciters",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 24881,
+  "axe": []
+ },
+ "sw_media": {
+  "p": "/sw/media",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2552,
+  "axe": []
+ },
+ "sw_privacy": {
+  "p": "/sw/privacy",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 1953,
+  "axe": []
+ },
+ "sw_explore": {
+  "p": "/sw/explore",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4847,
+  "axe": []
+ },
+ "ar_prayer_dark": {
+  "p": "/ar/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2301,
+  "axe": []
+ },
+ "ar_quran_1_dark": {
+  "p": "/ar/quran/1",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 4857,
+  "axe": []
+ },
+ "ar_hadith_dark": {
+  "p": "/ar/hadith",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2482,
+  "axe": []
+ },
+ "ar_prayer_w360": {
+  "p": "/ar/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 2301,
+  "axe": []
+ },
+ "ar_reciters_w1280": {
+  "p": "/ar/reciters",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 1126x23",
+   "A. 58x23",
+   "A. 30x23",
+   "A. 101x23"
+  ],
+  "h": 8283,
+  "axe": []
+ },
+ "ar_settings": {
+  "p": "/ar",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x46",
+   "A. 23x120"
+  ],
+  "h": 6913,
+  "axe": []
+ }
+}
