@@ -186,6 +186,7 @@ const FOLDERS: Record<string, string> = {
   "/quran/page": "/quran",
   "/quran/hizb": "/quran/juz",
   "/reciters/riwayah": "/reciters",
+  "/books/subject": "/books",
   "/tajweed/matn": "/tajweed",
 };
 /** One level up from a path such as "/quran/page/5" (the back button's address). */

@@ -81,7 +81,7 @@ const jsonLd = policy.reciters ? [{
             <ul>
               {used.map((w) => (
                 <li>
-                  <a href={`/${locale}/reciters/riwayah/${w.id}`}>{locale === "ar" ? w.nameAr : (w.nameEn ?? w.nameAr)}</a>
+                  <a href={sectionHref(locale, `/reciters/riwayah/${w.id}`)}>{locale === "ar" ? w.nameAr : (w.nameEn ?? w.nameAr)}</a>
                 </li>
               ))}
             </ul>
