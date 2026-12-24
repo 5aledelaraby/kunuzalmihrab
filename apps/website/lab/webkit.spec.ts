@@ -38,10 +38,12 @@ async function mic(page: Page) {
       }
       return d.stream;
     };
-    const md = navigator.mediaDevices ?? {};
-    Object.defineProperty(md, "getUserMedia", { value: get, configurable: true });
-    if (!navigator.mediaDevices) Object.defineProperty(navigator, "mediaDevices", { value: md });
+    MediaDevices.prototype.getUserMedia = get;
   });
+}
+async function shot(page: Page, name: string) {
+  const b = await page.screenshot({ type: "jpeg", quality: 55, scale: "css" });
+  console.log(`SHOT ${name} ${b.toString("base64")}`);
 }
 const state = (page: Page) => page.evaluate(() => JSON.stringify((window as unknown as { lab: unknown }).lab));
 
@@ -64,6 +66,7 @@ test("what this WebKit has", async ({ page }) => {
 });
 
 test("the AI follows a recitation in WebKit", async ({ page }) => {
+  test.setTimeout(80_000);
   page.on("pageerror", (e) => console.log("pageerror", String(e)));
   page.on("console", (m) => m.type() !== "log" && console.log(m.type(), m.text()));
   await mic(page);
@@ -77,27 +80,27 @@ test("the AI follows a recitation in WebKit", async ({ page }) => {
     });
   });
   await page.goto("/ar/hifz");
-  await page.screenshot({ path: "lab-out/1-learn.png", fullPage: false });
+  await shot(page, "1-learn");
   await page.selectOption("[data-surah]", "112");
   await page.click('[data-tab="test"]');
-  await page.screenshot({ path: "lab-out/2-test.png" });
+  await shot(page, "2-test");
   await page.click("[data-start-test]");
   await page.waitForTimeout(1200);
-  await page.screenshot({ path: "lab-out/3-open.png" });
+  await shot(page, "3-open");
   await page.click("[data-live-mic]");
   await page.waitForTimeout(100);
-  await page.screenshot({ path: "lab-out/4-opening.png" });
+  await shot(page, "4-opening");
   await page.waitForTimeout(4000);
   console.log(await state(page), "calls", calls, await page.locator("[data-live-label]").textContent(), "|", await page.locator("[data-live-status]").textContent());
-  await page.screenshot({ path: "lab-out/5-listening.png" });
+  await shot(page, "5-listening");
   await page.locator("[data-live-pause]").dispatchEvent("click");
   await page.waitForTimeout(500);
-  await page.screenshot({ path: "lab-out/6-paused.png" });
+  await shot(page, "6-paused");
   console.log(await state(page));
   await page.locator("[data-live-pause]").dispatchEvent("click");
   await expect(page.locator("[data-result-score]")).toContainText("من ٤", { timeout: 40_000 });
   await page.waitForTimeout(500);
-  await page.screenshot({ path: "lab-out/7-result.png" });
+  await shot(page, "7-result");
   console.log(await state(page), "calls", calls, await page.locator("[data-result-score]").textContent());
 });
 
@@ -111,7 +114,7 @@ test("quota and error lines on a phone", async ({ page }) => {
   await page.waitForTimeout(800);
   await page.click("[data-live-mic]");
   await expect(page.locator("[data-live-status]")).toContainText("حد اليوم", { timeout: 20_000 });
-  await page.screenshot({ path: "lab-out/8-quota.png" });
+  await shot(page, "8-quota");
 });
 
 test("dark, a recitation left and taken up again", async ({ page }) => {
@@ -132,11 +135,11 @@ test("dark, a recitation left and taken up again", async ({ page }) => {
   await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
   await expect(page.locator("[data-live-status]")).toContainText("توقفت");
   await page.locator("[data-live]").scrollIntoViewIfNeeded();
-  await page.screenshot({ path: "lab-out/9-kept-dark.png" });
+  await shot(page, "9-kept-dark");
   // Sound of the reciter after the microphone.
   await page.locator('[data-tab="learn"]').dispatchEvent("click");
   await page.locator("[data-play]").dispatchEvent("click");
   await page.waitForTimeout(2500);
-  await page.screenshot({ path: "lab-out/10-learn-play.png" });
+  await shot(page, "10-learn-play");
   console.log("play", await page.locator("[data-play]").textContent(), await page.locator("[data-count]").textContent());
 });
