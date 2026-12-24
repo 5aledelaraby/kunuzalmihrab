@@ -5,7 +5,7 @@ MIHRAB (مِحراب) is an Arabic-first, multilingual Islamic knowledge platfor
 ## Principles in force
 
 - **Sacred text is data, never generated.** Quran text enters only through importers that store it exactly as received, cross-check it against an independent source and checksum it ([religious-content-governance.md](religious-content-governance.md)).
-- **Licence gate.** Content whose source licence is not verified is visible in development/staging only. Production refuses it (API `451`, static pages show a notice). See [ADR-0003](../docs/adr/0003-licence-gate.md).
+- **Licence gate.** Content whose source licence is not verified is refused by the API (`451`) and left out of the pages where the gate is on. In production the owner has switched it off: [licence-gate.md](../docs/licence-gate.md).
 - **One implementation per rule.** Domain logic lives in packages and is shared by the API, the website and tooling.
 - **Fail loudly.** Typed errors, problem documents, structured logs; no silent fallbacks.
 
@@ -69,11 +69,11 @@ Quran text, surah metadata and the reciter directory change only when a new impo
 
 ## Environments
 
-| Environment | Website                                                   | API                                                                | Licence mode                       | Indexing  |
-| ----------- | --------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------- | --------- |
-| development | `astro dev`/`preview`                                     | `wrangler dev` + local D1                                          | shows `pending` with banner        | `noindex` |
-| staging     | Workers static assets (`kunuz-al-mihrab-website-staging`) | `kunuz-al-mihrab-api-staging` + D1 `kunuz-al-mihrab-staging`       | shows `pending` with banner        | `noindex` |
-| production  | `kunuz-al-mihrab-website-production`                      | `kunuz-al-mihrab-api-production` + D1 `kunuz-al-mihrab-production` | **verified only** (forced in code) | `index`   |
+| Environment | Website                                                   | API                                                                | Licence mode                          | Indexing  |
+| ----------- | --------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------- | --------- |
+| development | `astro dev`/`preview`                                     | `wrangler dev` + local D1                                          | shows `pending` with banner           | `noindex` |
+| staging     | Workers static assets (`kunuz-al-mihrab-website-staging`) | `kunuz-al-mihrab-api-staging` + D1 `kunuz-al-mihrab-staging`       | shows `pending` with banner           | `noindex` |
+| production  | `kunuz-al-mihrab-website-production`                      | `kunuz-al-mihrab-api-production` + D1 `kunuz-al-mihrab-production` | shows `pending`, no banner (gate off) | `index`   |
 
 Staging and production resources are not created yet: they need a Cloudflare account, the domain, and the owner's approval (rule 20).
 

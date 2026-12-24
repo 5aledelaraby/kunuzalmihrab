@@ -14,20 +14,20 @@ Rules below come from the MIHRAB brief (§6, §14, §19). Items marked **PROPOSE
 
 ## How the rules are enforced
 
-| Rule                  | Enforcement                                                                                                                                                             |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Attribution           | `sources` table + `SourceSchema`; every content table has `source_id`; `content_sources` holds exact references                                                         |
-| Unmodified Quran text | Importers store text as received; manifest `transforms` for scripts must be empty (tested); byte-for-byte round-trip test from dataset to database and to rendered page |
-| Integrity             | `verifyQuranDataset` + cross-check against an independent provider; CI gate `pnpm data:verify`                                                                          |
-| Licence               | `license_status` per source; production shows only `verified` (forced in code); staging/dev show `pending` with a visible banner                                        |
-| Scholarly differences | Recorded as review items with each source's position — never resolved by code                                                                                           |
+| Rule                  | Enforcement                                                                                                                                                                                                                               |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Attribution           | `sources` table + `SourceSchema`; every content table has `source_id`; `content_sources` holds exact references                                                                                                                           |
+| Unmodified Quran text | Importers store text as received; manifest `transforms` for scripts must be empty (tested); byte-for-byte round-trip test from dataset to database and to rendered page                                                                   |
+| Integrity             | `verifyQuranDataset` + cross-check against an independent provider; CI gate `pnpm data:verify`                                                                                                                                            |
+| Licence               | `license_status` per source, checked in code. **Switched off in production** by the owner (2026-12-09), so `pending` is shown there too: [licence-gate.md](licence-gate.md). Staging and development show `pending` with a visible banner |
+| Scholarly differences | Recorded as review items with each source's position — never resolved by code                                                                                                                                                             |
 
 ## Licence statuses
 
-| Status       | Meaning                                                          | Production            |
+| Status       | Meaning                                                          | Production (gate off) |
 | ------------ | ---------------------------------------------------------------- | --------------------- |
 | `verified`   | Terms read and recorded; our use is permitted; attribution known | shown                 |
-| `pending`    | Terms not yet confirmed                                          | hidden (451 / notice) |
+| `pending`    | Terms not yet confirmed                                          | **shown**             |
 | `restricted` | Terms forbid or limit our use                                    | hidden everywhere     |
 | `unknown`    | Nothing known                                                    | hidden everywhere     |
 
@@ -41,7 +41,7 @@ Rules below come from the MIHRAB brief (§6, §14, §19). Items marked **PROPOSE
 
 ## Current sources
 
-See `/ar/sources` on the site or `data/*/manifest.json`. All four current sources are **pending** (Quran.com API, Saheeh International translation via Quran.com, AlQuran.cloud cross-check, MP3Quran). This blocks production display until verified — see [risk-register.md](risk-register.md).
+See `/ar/sources` on the site or `data/*/manifest.json`. All four current sources are **pending** (Quran.com API, Saheeh International translation via Quran.com, AlQuran.cloud cross-check, MP3Quran). Production shows them anyway while the gate is off: [licence-gate.md](licence-gate.md), risk R1 in [risk-register.md](risk-register.md).
 
 ## PROPOSED (needs approval)
 

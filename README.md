@@ -51,6 +51,6 @@ docs/             Audit, vision, PRD, IA, taxonomy, design system, policies, roa
 ## Rules that the code enforces
 
 - Quran text is imported, never generated; stored exactly as received; checksummed; cross-checked; tested byte-for-byte.
-- Production shows only content whose source licence is verified (API returns `451` otherwise).
+- The licence gate is **switched off in production** (owner decision 2026-12-09): kunuzalmihrab.com also shows sources whose licence is still `pending`. The switches, and what is shown because of them: [docs/licence-gate.md](docs/licence-gate.md).
 - Scholarly differences are recorded for review, not silently resolved.
 - Deployments to staging/production need the owner's approval.
