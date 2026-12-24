@@ -1,0 +1,39 @@
+name: Lab books
+on:
+  push:
+    branches: [lab/books]
+permissions:
+  contents: read
+concurrency:
+  group: lab-books
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: bash scripts/fetch-private-data.sh
+        env:
+          DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
+      - run: pnpm --filter @mihrab/website exec playwright install --with-deps chromium
+      - run: pnpm db:seed:generate
+      - run: pnpm --filter @mihrab/api db:local:reset
+      - run: pnpm --filter @mihrab/website build
+        env:
+          MIHRAB_ENV: production
+          MIHRAB_PUBLISH_PENDING: "true"
+      - run: pnpm --filter @mihrab/website exec playwright test books lab --project mobile
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: apps/website/shots
+          retention-days: 3
