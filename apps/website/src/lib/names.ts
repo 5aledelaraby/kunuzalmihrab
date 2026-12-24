@@ -1,8 +1,11 @@
 import type { Locale } from "@mihrab/i18n";
+import { SURAH_NAMES } from "./surah-names";
 
-/** Languages written in Arabic script read the surah names in Arabic; the others in Latin letters. */
-const ARABIC_NAMES = new Set<Locale>(["ar", "ur", "fa"]);
-
-export function surahName(s: { nameArabic: string; nameSimple: string }, locale: Locale): string {
-  return ARABIC_NAMES.has(locale) ? s.nameArabic : s.nameSimple;
+/** A surah's name as the language writes it: Arabic, its own list, or the Latin names of the dataset. */
+export function surahName(
+  s: { number: number; nameArabic: string; nameSimple: string },
+  locale: Locale,
+): string {
+  if (locale === "ar") return s.nameArabic;
+  return SURAH_NAMES[locale]?.[s.number - 1] ?? s.nameSimple;
 }

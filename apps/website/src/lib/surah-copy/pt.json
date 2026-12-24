@@ -1,0 +1,22 @@
+{
+  "full": "Surata {name}",
+  "title": "Surata {name}: em árabe, com tradução e áudio",
+  "desc": "Leia a surata {name} completa: {count} versículos em árabe com tradução em português, surata {place}, páginas {pages}. Ouça a recitação e acompanhe versículo por versículo.",
+  "mk": "mequense",
+  "md": "medinense",
+  "h": "Sobre a surata {name}",
+  "qCount": "Quantos versículos tem a surata {name}?",
+  "aCount": "A surata {name} tem {count} versículos.",
+  "qWhere": "Em que juz e em que páginas fica a surata {name}?",
+  "aWhere": "Juz: {juz}. Hizb: {hizb}. Páginas do mushaf de Medina: {pages}.",
+  "qPlace": "A surata {name} é mequense ou medinense?",
+  "aPlace": "A surata {name} é {place}. Na ordem da revelação, é a número {order}.",
+  "qNumber": "Qual é o número da surata {name} no Alcorão?",
+  "aNumber": "A surata {name} é a número {n} de 114.",
+  "prev": "Antes dela vem {prev}.",
+  "next": "Depois dela vem {next}.",
+  "qSajdah": "Há prostração na surata {name}?",
+  "aSajdah": "Sim, no versículo {ayahs}.",
+  "qBig": "Como ler a surata {name} com letra maior?",
+  "aBig": "Abra “{settings}” acima da surata e toque em “{larger}”."
+}

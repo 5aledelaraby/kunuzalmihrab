@@ -1,0 +1,22 @@
+{
+  "full": "Sura {name}",
+  "title": "Sura {name}: en árabe, con traducción y audio",
+  "desc": "Lee completa la sura {name}: {count} aleyas en árabe con traducción al español, sura {place}, páginas {pages}. Escucha la recitación y sigue cada aleya.",
+  "mk": "mequí",
+  "md": "mediní",
+  "h": "Sobre la sura {name}",
+  "qCount": "¿Cuántas aleyas tiene la sura {name}?",
+  "aCount": "La sura {name} tiene {count} aleyas.",
+  "qWhere": "¿En qué yuz y en qué páginas está la sura {name}?",
+  "aWhere": "Yuz: {juz}. Hizb: {hizb}. Páginas del mushaf de Medina: {pages}.",
+  "qPlace": "¿La sura {name} es mequí o mediní?",
+  "aPlace": "La sura {name} es {place}. En el orden de la revelación es la número {order}.",
+  "qNumber": "¿Qué número tiene la sura {name} en el Corán?",
+  "aNumber": "La sura {name} es la número {n} de 114.",
+  "prev": "Antes está {prev}.",
+  "next": "Después viene {next}.",
+  "qSajdah": "¿Hay postración en la sura {name}?",
+  "aSajdah": "Sí, en la aleya {ayahs}.",
+  "qBig": "¿Cómo leer la sura {name} con letra grande?",
+  "aBig": "Abre «{settings}» encima de la sura y pulsa «{larger}»."
+}

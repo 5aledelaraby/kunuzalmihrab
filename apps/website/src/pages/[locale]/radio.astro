@@ -7,7 +7,7 @@ import { formatNumber } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Icon from "../../components/Icon.astro";
 import Base from "../../layouts/Base.astro";
-import { reciters } from "../../lib/data";
+import { knownReciters } from "../../lib/known-reciters";
 import { SITE_URL, assertLocale, localePaths, policy } from "../../lib/site";
 import { pageSeo } from "../../lib/page-seo";
 
@@ -17,10 +17,7 @@ const ar = locale === "ar";
 const num = (v: number) => formatNumber(locale, v);
 
 // Well-known reciters: each one's most complete murattal recitation.
-const WANTED = ["العفاسي", "عبد الباسط", "المنشاوي", "الحصري", "السديس", "الشريم", "المعيقلي", "الدوسري", "القطامي", "الغامدي", "العجمي", "الشاطري"];
-const famous = WANTED.flatMap((w) => {
-  const r = reciters.find((x) => x.nameAr.includes(w));
-  if (!r) return [];
+const famous = knownReciters.flatMap((r) => {
   const best = [...r.recitations].sort((a, b) => b.surahs.length - a.surahs.length)[0];
   return best && best.surahs.length >= 60 ? [{ id: best.id, nameAr: r.nameAr, nameEn: r.nameEn, count: best.surahs.length }] : [];
 });

@@ -1,0 +1,22 @@
+{
+  "full": "Surah {name}",
+  "title": "Surah {name}: tiếng Ả Rập, bản dịch và nghe đọc",
+  "desc": "Đọc trọn Surah {name}: {count} câu tiếng Ả Rập kèm bản dịch tiếng Việt, chương {place}, trang {pages}. Nghe tụng đọc và theo dõi từng câu.",
+  "mk": "Makkah",
+  "md": "Madinah",
+  "h": "Về Surah {name}",
+  "qCount": "Surah {name} có bao nhiêu câu?",
+  "aCount": "Surah {name} có {count} câu.",
+  "qWhere": "Surah {name} nằm ở juz nào, trang nào?",
+  "aWhere": "Juz: {juz}. Hizb: {hizb}. Trang trong bản Mushaf Madinah: {pages}.",
+  "qPlace": "Surah {name} được mặc khải ở Makkah hay Madinah?",
+  "aPlace": "Surah {name} là chương {place}. Theo thứ tự mặc khải, đây là chương thứ {order}.",
+  "qNumber": "Surah {name} là chương thứ mấy của Kinh Qur'an?",
+  "aNumber": "Surah {name} là chương {n} trong 114 chương.",
+  "prev": "Trước đó là Surah {prev}.",
+  "next": "Sau đó là Surah {next}.",
+  "qSajdah": "Surah {name} có câu sujud không?",
+  "aSajdah": "Có, ở câu {ayahs}.",
+  "qBig": "Làm sao đọc Surah {name} với chữ lớn hơn?",
+  "aBig": "Mở “{settings}” phía trên chương rồi nhấn “{larger}”."
+}

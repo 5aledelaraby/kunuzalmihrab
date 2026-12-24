@@ -1,0 +1,22 @@
+{
+  "full": "{name} Suresi",
+  "title": "{name} Suresi oku: Arapçası, meali ve dinle",
+  "desc": "{name} Suresi'ni baştan sona okuyun: {count} ayet, Arapça metin ve Türkçe meal, {place} bir sure, sayfa {pages}. Tilaveti dinleyin ve ayet ayet takip edin.",
+  "mk": "Mekkî",
+  "md": "Medenî",
+  "h": "{name} Suresi hakkında",
+  "qCount": "{name} Suresi kaç ayettir?",
+  "aCount": "{name} Suresi {count} ayettir.",
+  "qWhere": "{name} Suresi hangi cüzde ve kaçıncı sayfada?",
+  "aWhere": "Cüz: {juz}. Hizb: {hizb}. Medine mushafında sayfa: {pages}.",
+  "qPlace": "{name} Suresi Mekkî mi, Medenî mi?",
+  "aPlace": "{name} Suresi {place} bir suredir. İniş sırasında {order}. suredir.",
+  "qNumber": "{name} Suresi Kur'an'da kaçıncı suredir?",
+  "aNumber": "{name} Suresi 114 sure içinde {n}. suredir.",
+  "prev": "Ondan önce {prev} Suresi gelir.",
+  "next": "Ondan sonra {next} Suresi gelir.",
+  "qSajdah": "{name} Suresi'nde secde ayeti var mı?",
+  "aSajdah": "Evet, {ayahs}. ayette.",
+  "qBig": "{name} Suresi büyük yazıyla nasıl okunur?",
+  "aBig": "Surenin üstündeki “{settings}” bölümünü açın ve “{larger}” düğmesine basın."
+}

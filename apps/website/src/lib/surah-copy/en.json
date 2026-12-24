@@ -1,0 +1,22 @@
+{
+  "full": "Surah {name}",
+  "title": "Surah {name}: Arabic text, translation and audio",
+  "desc": "Read Surah {name} in full: {count} verses in Arabic with English translation and tafsir, {place}, pages {pages}. Listen to famous reciters and follow verse by verse.",
+  "mk": "Makki (Meccan)",
+  "md": "Madani (Medinan)",
+  "h": "About {full}",
+  "qCount": "How many verses are in {full}?",
+  "aCount": "{full} has {count} verses.",
+  "qWhere": "Which juz and pages is {full} in?",
+  "aWhere": "{full} is in juz {juz}, hizb {hizb}, on pages {pages} of the Madinah Mushaf.",
+  "qPlace": "Is {full} Makki or Madani?",
+  "aPlace": "{full} is {place}. In the order of revelation it is number {order}.",
+  "qNumber": "What number is {full} in the Quran?",
+  "aNumber": "{full} is surah {n} of 114.",
+  "prev": "Before it comes {prev}.",
+  "next": "After it comes {next}.",
+  "qSajdah": "Is there a prostration in {full}?",
+  "aSajdah": "Yes, at verse {ayahs}.",
+  "qBig": "How can I read {full} in larger text?",
+  "aBig": "Open “{settings}” above the surah and press “{larger}”."
+}
