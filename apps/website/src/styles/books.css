@@ -549,7 +549,7 @@
 html[data-bk="read"] {
   scroll-padding-top: 4.5rem;
 }
-html[data-bk="read"] :is(.site-header, .site-footer, .tabbar, .install-line, .bk-about, main > .install) {
+html[data-bk="read"] :is(.site-header, .site-footer, .tabbar, .ib, .ig, .bk-about) {
   display: none;
 }
 html[data-bk="read"] main {
