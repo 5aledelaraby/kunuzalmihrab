@@ -112,6 +112,21 @@ function securityHeaders() {
               ? `/${locale}/topics/musa-alkhidr /${locale}/stories/musa-khidr 301`
               : `/${locale}/topics/musa-alkhidr /${locale}/topics 301`,
           ),
+          // Folders that hold pages but have none of their own: the header's back button and
+          // visitors who shorten an address land there.
+          ...["ar", "en"].flatMap((locale) => [
+            `/${locale}/quran/page /${locale}/quran/page/1 301`,
+            `/${locale}/quran/hizb /${locale}/quran/juz 301`,
+            `/${locale}/reciters/riwayah /${locale}/reciters 301`,
+            `/${locale}/tajweed/matn /${locale}/tajweed 301`,
+          ]),
+          // The stories are written in Arabic and English. The menus of the other languages link to
+          // them as they do to the other Arabic-and-English pages, which the site worker sends to
+          // English; the stories were missing there and answered 404.
+          ...LOCALES.filter((locale) => !["ar", "en"].includes(locale)).flatMap((locale) => [
+            `/${locale}/stories /en/stories 302`,
+            `/${locale}/stories/* /en/stories/:splat 302`,
+          ]),
           "",
         ].join("\n");
         writeFileSync(new URL("_redirects", dir), redirects);
