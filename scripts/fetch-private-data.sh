@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copies the licensed data files listed in data/private-files.txt from the owner's private repository
+# Copies the licensed data files listed in scripts/private-data-files.txt from the owner's private repository
 # into this checkout, at the same paths. This repository is public, and those files may not be
 # redistributed, so they are kept out of it (owner decision 2026-12-24).
 #
@@ -10,7 +10,7 @@ set -euo pipefail
 
 repo="${MIHRAB_DATA_REPO:-5aledelaraby/kunuzalmihrab-data}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
-list="$root/data/private-files.txt"
+list="$root/scripts/private-data-files.txt"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
