@@ -1,0 +1,51 @@
+name: Lab SEO audit (temporary)
+on:
+  push:
+    branches: ["lab/seo"]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: echo "ref=$(cat lab/ref)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.r.outputs.ref }}
+          path: site
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: site/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+        working-directory: site
+      - run: bash scripts/fetch-private-data.sh
+        working-directory: site
+        env:
+          DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
+      - name: Build the way production does
+        working-directory: site
+        run: |
+          pnpm db:seed:generate
+          pnpm --filter @mihrab/website build > /tmp/build.log 2>&1 || { tail -80 /tmp/build.log; mkdir -p "$GITHUB_WORKSPACE/out"; tail -80 /tmp/build.log > "$GITHUB_WORKSPACE/out/build-error.txt"; exit 0; }
+          grep -iE "built in|page\(s\)" /tmp/build.log | tail -5
+        env:
+          MIHRAB_ENV: production
+          MIHRAB_PUBLISH_PENDING: "true"
+          SITE_URL: https://kunuzalmihrab.com
+          PUBLIC_API_URL: https://kunuzalmihrab.com
+      - name: Audit
+        run: test -f out/build-error.txt || node lab/audit.mjs site/apps/website/dist out
+      - name: Hand the results back on their own branch
+        if: always()
+        run: |
+          mkdir -p out; cp lab/ref out/ref
+          git config user.name lab; git config user.email lab@users.noreply.github.com
+          git checkout -q --orphan r && git rm -rq --cached . && rm -rf site && git add -f out && git commit -qm "lab results" && git push -qf origin r:refs/heads/lab-results/seo-${{ github.run_number }}
