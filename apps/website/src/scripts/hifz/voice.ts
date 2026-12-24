@@ -218,13 +218,16 @@ export class ReciteError extends Error {
 /** A recognized word and its time in the recording, in seconds. */
 export type TimedWord = [word: string, start: number, end: number];
 
-/** An answer that takes longer than this is not coming (a dropped connection can wait forever). */
-const ANSWER_MS = 25_000;
+/**
+ * An answer that takes longer than this is not coming (a dropped connection can wait forever). A
+ * slow connection gets the time to send a long recording: a second for every 40 KB.
+ */
+const answerMs = (bytes: number) => 25_000 + bytes / 40;
 
 /** Sends one 16 kHz WAV part to /recite: its text, words with times, and how long the speech lasted. */
 export async function recognize(part: Blob): Promise<{ text: string; speech: number; words: TimedWord[] }> {
   const stop = new AbortController();
-  const timer = setTimeout(() => stop.abort(), ANSWER_MS);
+  const timer = setTimeout(() => stop.abort(), answerMs(part.size));
   let res: Response;
   let body: { text?: string; speech?: number; words?: unknown; error?: string };
   try {
