@@ -9,6 +9,7 @@ import ColorIcon from "../../components/ColorIcon.astro";
 import Icon from "../../components/Icon.astro";
 import Base from "../../layouts/Base.astro";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
+import { topicName } from "../../lib/topic-copy";
 import { TOPICS } from "../../lib/topics";
 import { pageSeo } from "../../lib/page-seo";
 
@@ -131,7 +132,7 @@ const jsonLd = [{
         TOPICS.map((tp, i) => (
           <li>
             <a class="topic" href={`/${locale}/topics/${tp.slug}`} style={`--c:${["#1f7a5a", "#2f6aa8", "#7a4fb0", "#b26a12", "#14808a", "#a8473f", "#45559e", "#8a6a1f"][i % 8]}`}>
-              {ar ? tp.ar : tp.en}
+              {topicName(tp.slug, locale)}
             </a>
           </li>
         ))

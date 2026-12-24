@@ -1,0 +1,117 @@
+{
+  "names": {
+    "sabr": {
+      "name": "Sabır",
+      "about": "Sabır"
+    },
+    "tawbah": {
+      "name": "Tövbe",
+      "about": "Tövbe"
+    },
+    "rahmah": {
+      "name": "Allah'ın rahmeti",
+      "about": "Allah'ın rahmeti"
+    },
+    "dua": {
+      "name": "Dua",
+      "about": "Dua"
+    },
+    "salah": {
+      "name": "Namaz",
+      "about": "Namaz"
+    },
+    "siyam": {
+      "name": "Oruç",
+      "about": "Oruç"
+    },
+    "zakah": {
+      "name": "Zekât ve sadaka",
+      "about": "Zekât ve sadaka"
+    },
+    "hajj": {
+      "name": "Hac",
+      "about": "Hac"
+    },
+    "taqwa": {
+      "name": "Takva",
+      "about": "Takva"
+    },
+    "shukr": {
+      "name": "Şükür",
+      "about": "Şükür"
+    },
+    "ilm": {
+      "name": "İlim",
+      "about": "İlim"
+    },
+    "parents": {
+      "name": "Anne babaya iyilik",
+      "about": "Anne babaya iyilik"
+    },
+    "orphans": {
+      "name": "Yetimler",
+      "about": "Yetimler"
+    },
+    "dhikr": {
+      "name": "Allah'ı zikir",
+      "about": "Allah'ı zikir"
+    },
+    "adl": {
+      "name": "Adalet",
+      "about": "Adalet"
+    },
+    "jannah": {
+      "name": "Cennet",
+      "about": "Cennet"
+    },
+    "tawakkul": {
+      "name": "Allah'a tevekkül",
+      "about": "Allah'a tevekkül"
+    },
+    "honesty": {
+      "name": "Doğruluk",
+      "about": "Doğruluk"
+    },
+    "forgiveness": {
+      "name": "Affetmek ve bağışlanma",
+      "about": "Affetmek ve bağışlanma"
+    },
+    "family": {
+      "name": "Aile ve evlilik",
+      "about": "Aile ve evlilik"
+    },
+    "prophets": {
+      "name": "Peygamberler",
+      "about": "Peygamberler"
+    },
+    "mercy_prophet": {
+      "name": "Peygamberimizin ahlakı",
+      "about": "Peygamberimizin ahlakı"
+    },
+    "death": {
+      "name": "Ölüm ve ahiret",
+      "about": "Ölüm ve ahiret"
+    },
+    "creation": {
+      "name": "Yaratılış",
+      "about": "Yaratılış"
+    }
+  },
+  "groups": {
+    "aqidah": "İman ve akaid",
+    "ibadat": "İbadetler",
+    "akhlaq": "Ahlak ve muamele",
+    "usrah": "Aile ve toplum",
+    "anbiya": "Peygamberler",
+    "qasas": "Kıssalar ve olaylar",
+    "kawn": "Kâinat ve tabiat"
+  },
+  "title": "{about} ile ilgili ayetler: Arapça ve meal",
+  "desc": "{about} ile ilgili {count} ayet: {surahs} ve diğer surelerden, Arapça metin, Türkçe meal ve sesli okunuşla.",
+  "descAll": "{about} ile ilgili {count} ayet ({surahs}): Arapça metin, Türkçe meal ve sesli okunuşla.",
+  "index": "Kur'an'da konular",
+  "related": "İlgili konular",
+  "all": "Bütün konular",
+  "count": "{count} ayet, mealiyle",
+  "hTopics": "{full} konuları"
+}

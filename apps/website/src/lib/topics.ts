@@ -22,11 +22,6 @@ export interface Topic {
   ar: string;
   en: string;
   keys: string[];
-  /**
-   * Two sentences of our own, and only facts that are in the tafsir or the verse text itself
-   * (owner's rule, 2026-12-23). Everything else on the page is the Quran and its tafsir.
-   */
-  intro?: { ar: string; en: string };
 }
 
 /** The group of each of the topics below. */
@@ -55,7 +50,6 @@ export const TOPIC_CATEGORY: Record<string, TopicCategory> = {
   mercy_prophet: "anbiya",
   death: "aqidah",
   creation: "kawn",
-  "musa-alkhidr": "qasas",
 };
 
 export const TOPICS: Topic[] = [
@@ -415,44 +409,6 @@ export const TOPICS: Topic[] = [
       "88:18",
       "88:19",
       "88:20",
-    ],
-  },
-  {
-    slug: "musa-alkhidr",
-    ar: "موسى والخضر",
-    en: "Moses and al-Khidr",
-    // Every clause below is in the Muyassar tafsir of 18:60 and 18:65-66: Moses tells his servant
-    // Yusha' ibn Nun that he will keep walking to the meeting of the two seas to reach the righteous
-    // servant and learn what he does not know; there they find a servant given mercy and knowledge,
-    // and Moses asks to follow him. Nothing is added from outside.
-    intro: {
-      ar: "قصة موسى عليه السلام مع الخضر كما وردت في سورة الكهف: قال موسى لخادمه يوشع بن نون إنه لا يزال يسير حتى يبلغ ملتقى البحرين ليصل إلى العبد الصالح فيتعلم منه ما ليس عنده من العلم. وهناك وجدا عبدًا صالحًا من عباد الله آتاه الله رحمة من عنده وعلّمه من لدنه علمًا، فسأله موسى أن يتبعه ليتعلم منه.",
-      en: "The story of Moses and al-Khidr as it comes in Surah Al-Kahf: Moses tells his servant Yusha' ibn Nun that he will keep walking until he reaches the meeting of the two seas, to find the righteous servant and learn from him what he does not know. There they find a righteous servant whom God has given mercy and knowledge, and Moses asks to follow him and learn.",
-    },
-    keys: [
-      "18:60",
-      "18:61",
-      "18:62",
-      "18:63",
-      "18:64",
-      "18:65",
-      "18:66",
-      "18:67",
-      "18:68",
-      "18:69",
-      "18:70",
-      "18:71",
-      "18:72",
-      "18:73",
-      "18:74",
-      "18:75",
-      "18:76",
-      "18:77",
-      "18:78",
-      "18:79",
-      "18:80",
-      "18:81",
-      "18:82",
     ],
   },
 ];

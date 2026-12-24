@@ -12,7 +12,7 @@ generated file. Run: python3 scripts/topics/build_topics.py (from apps/website).
 import json, re, sys, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(ROOT, "..", "..", "..", "..", "data", "quran", "ayahs.json")
+DATA = os.path.join(os.environ.get("MIHRAB_DATA_DIR") or os.path.join(ROOT, "..", "..", "..", "..", "data"), "quran", "ayahs.json")
 OUT = os.path.join(ROOT, "..", "..", "src", "lib", "topics-more.ts")
 CAP = 40
 
@@ -65,6 +65,9 @@ def build(t):
         for k in KEYS:
             if rx.search(TEXT[k]):
                 keys.add(k)
+    if t.get("keep"):
+        rx = re.compile(t["keep"])
+        keys = {k for k in keys if rx.search(TEXT[k])}
     if t.get("notIn"):
         rx = re.compile(t["notIn"])
         keys = {k for k in keys if not rx.search(TEXT[k])}
@@ -259,7 +262,43 @@ T = [
   dict(slug="alshuhada", ar="الشهداء أحياء عند ربهم", cat=C_QS, passage="2:154,3:169-171"),
   dict(slug="albarq-walraad", ar="البرق والرعد والسحاب", cat=C_KAW, words=["البرق","برق","الرعد","رعد","السحاب","سحاب","سحابا"]),
   dict(slug="atwar-khalq-alinsan", ar="أطوار خلق الإنسان", cat=C_KAW, passage="22:5,23:12-14,40:67,75:37-39,86:5-7"),
+  # --- added 2026-12-25: what people search for ("آيات عن الرزق") and had no page ---
+  dict(slug="alrizq", ar="الرزق", cat=C_AQ, words=["الرزق","رزق","رزقا","رزقه","رزقها","رزقهم","رزقهن","رزقكم","رزقنا","رزقوا","رزقناه","رزقناهم","رزقناكم","رزقني","يرزق","يرزقكم","يرزقها","يرزقه","يرزقون","ترزق","ترزقانه","نرزقك","نرزقكم","نرزقهم","ليرزقنهم","لرزقنا","ارزق","ارزقنا","ارزقهم","ارزقوهم","الرازقين","رازقين","الرزاق"]),
+  dict(slug="alyusr", ar="اليسر بعد العسر", cat=C_AQ, words=["يسرا","اليسر","لليسرى","ميسرة","العسر","العسرة"], exclude=["51:3"]),
+  dict(slug="alibtila", ar="الابتلاء والبلاء", cat=C_AQ, words=["بلاء","البلاء","يبلوكم","ليبلوكم","ليبلو","ليبلونكم","ليبلوني","لنبلونكم","نبلوهم","لنبلوهم","نبلوكم","نبلو","بلوناهم","بلونا","ابتلاه","ابتلى","ابتلي","مبتليكم","ليبتليكم","ليبتلي","لتبلون","لمبتلين"]),
+  dict(slug="alhuzn", ar="الحزن", cat=C_AQ, words=["يحزنون","تحزن","يحزنك","ليحزنك","تحزنوا","تحزنون","الحزن","تحزني","حزنا","حزني","ليحزنني","يحزنهم","يحزن","ليحزن"]),
+  dict(slug="alyas", ar="اليأس والقنوط", cat=C_AQ, words=["يئس","يياس","يئسوا","ليئوس","يئوس","يئوسا","استياسوا","استياس","تياسوا","يئسن","يقنط","يقنطون","تقنطوا","قنطوا","قنوط","القانطين"], exclude=["5:3","65:4"]),
+  dict(slug="man-yuhibbuhum-allah", ar="من يحبهم الله ومن لا يحبهم", cat=C_AKH, phrases=["الله يحب","لا يحب","يحبهم ويحبونه","يحببكم الله"]),
+  dict(slug="alnasr", ar="النصر", cat=C_AQ, words=["النصر","نصر","نصرا","نصره","بنصره","بنصر","نصركم","نصرنا","نصرناه","نصرناهم","ينصركم","لينصرن","لينصرنه","ينصرك","ينصره","ينصرنا","ينصرني","انصرنا","انصرني","لننصر","لننصرنكم","تنصروا"]),
+  dict(slug="alfalah", ar="الفلاح والفوز", cat=C_AKH, words=["المفلحون","المفلحين","تفلحون","تفلحوا","يفلح","يفلحون","افلح","الفوز","فوزا","الفائزون","افوز"]),
+  dict(slug="alqabr", ar="القبر والبرزخ", cat=C_AQ, words=["القبور","قبره","المقابر","فاقبره","برزخ","الاجداث"], exclude=["25:53","55:20"]),
+  dict(slug="albaath", ar="البعث بعد الموت", cat=C_AQ, words=["البعث","مبعوثون","لمبعوثون","بمبعوثين","لتبعثن","يبعثون","تبعثون","يبعثوا","يبعثهم","بعثناكم","بعثنا","النشور","نشورا","بمنشرين","انشره"], keep=r"البعث|بعوث|لتبعثن|بعثون|يبعثوا|يبعثهم|بعثناكم من|من بعثنا|نشور|بمنشرين|انشره", exclude=["25:3","25:47"]),
+  dict(slug="alhisab", ar="الحساب والميزان", cat=C_AQ, words=["الحساب","حساب","حسابا","حسابه","حسابهم","حسابيه","الموازين","موازينه"], exclude=["10:5","17:12","55:7"]),
+  dict(slug="alnisa", ar="النساء والمرأة", cat=C_US, words=["النساء","نساء","نساءكم","نساءهم","نساءنا","للنساء","نسوة","النسوة","امراة","امرات","امراته","امراتك","امراتي","امراتان","امراتين","لامراته"]),
+  dict(slug="alamr-bilmaruf", ar="الأمر بالمعروف والنهي عن المنكر", cat=C_AKH, phrases=["يامرون بالمعروف","تامرون بالمعروف","يامرهم بالمعروف","الامرون بالمعروف","امروا بالمعروف","امر بالمعروف"]),
+  dict(slug="aldawah-ila-allah", ar="الدعوة إلى الله", cat=C_AKH, passage="3:104,12:108,16:125,28:87,33:45-46,41:33-35"),
+  dict(slug="alukhuwwah", ar="الأخوة بين المؤمنين", cat=C_US, passage="3:103,9:11,15:47,49:10,59:10"),
 ]
+
+# How often a hand-picked topic's word occurs in the whole Quran, with every form of it: people ask
+# "كم مرة ذكر الصبر في القرآن". Written to topics-more.ts as WORD_COUNTS.
+COUNTS = {
+  "sabr": dict(rx=r"صا?بر|صبار|صطبر"),
+  "shukr": dict(rx=r"شكر|شكور|شاكر"),
+  "tawbah": dict(words="تاب تابا تابوا يتوب يتوبوا يتوبون ليتوبوا توبوا تبت تبتم اتوب تتوبا يتب تب التواب تواب توابا التوابين التوبة توبة توبتهم التوب التائبون تائبات متاب متابا", exclude=["111:1"]),
+  "alrizq": dict(rx=r"رزق|رازق|رزاق"),
+}
+
+def count_words(c):
+    n, keys = 0, 0
+    rx = re.compile(c["rx"]) if c.get("rx") else re.compile("^[وف]?(?:" + "|".join(c["words"].split()) + ")$")
+    for k in KEYS:
+        if k in c.get("exclude", []):
+            continue
+        hits = sum(1 for w in TEXT[k].split() if rx.search(w))
+        n += hits
+        keys += hits > 0
+    return n, keys
 
 def main():
     seen = set()
@@ -288,7 +327,13 @@ def main():
             kind = "passage" if t.get("passage") and not t.get("words") and not t.get("phrases") else "words"
             f.write(f"  // {rule}\n")
             f.write("  { slug: " + json.dumps(t["slug"]) + ", ar: " + json.dumps(t["ar"], ensure_ascii=False) + ", cat: " + json.dumps(t["cat"]) + ", kind: " + json.dumps(kind) + ", total: " + str(total) + ", keys: " + json.dumps(keys) + " },\n")
-        f.write("];\n")
+        f.write("];\n\n")
+        f.write("/** Topics whose word was counted in the whole Quran with all its forms: occurrences and ayahs. */\n")
+        f.write("export const WORD_COUNTS: Record<string, { times: number; ayahs: number }> = {\n")
+        for slug, c in COUNTS.items():
+            times, n = count_words(c)
+            f.write(f"  {slug}: {{ times: {times}, ayahs: {n} }},\n")
+        f.write("};\n")
     print(len(rows), "topics written to", os.path.relpath(OUT))
 
 main()
