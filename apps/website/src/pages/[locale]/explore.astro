@@ -78,9 +78,26 @@ const sections: { href: string; icon: Parameters<typeof Icon>[0]["name"]; key: M
 ];
 // Arabic and English have their own longer names here; the other languages use the site's shared names.
 const sectionName = (s: (typeof sections)[number]) => (ar ? s.ar : locale === "en" ? s.en : w(s.key));
+/** The verse's own name in each language, as the page's description has it. */
+const KURSI: Partial<Record<string, string>> = {
+  ur: "آیت الکرسی",
+  fa: "آیة‌الکرسی",
+  tr: "Ayetel Kürsi",
+  id: "Ayat Kursi",
+  ms: "Ayat Kursi",
+  bn: "আয়াতুল কুরসি",
+  fr: "Verset du Trône",
+  es: "Aleya del Trono",
+  it: "Versetto del Trono",
+  ru: "Аят «аль-Курси»",
+  zh: "库尔西经文",
+  sq: "Ajetul-Kursi",
+  th: "อายะตุลกุรซี",
+  sw: "Ayatul Kursi",
+};
 const passageName = (p: (typeof passages)[number]) => {
   if (ar || locale === "en") return ar ? p.ar : p.en;
-  if (p.at === 255) return locale === "ur" ? "آیت الکرسی" : locale === "fa" ? "آیة‌الکرسی" : p.en;
+  if (p.at === 255) return KURSI[locale] ?? p.en;
   if (p.at === 285) return w("explore.lastTwo");
   return `${w("quran.surah")} ${surahName(surahs[p.n - 1]!, locale)}`;
 };
@@ -193,6 +210,9 @@ const jsonLd = [{
     grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
     gap: var(--space-3);
     margin-block-end: var(--space-6);
+  }
+  .ex-grid > li {
+    display: grid;
   }
   .ex-pass,
   .ex-sec {
