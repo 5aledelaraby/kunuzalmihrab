@@ -11,7 +11,7 @@ import Base from "../../../../layouts/Base.astro";
 import { ayahs as all, juzIndex, surah as surahOf } from "../../../../lib/data";
 import { SITE_URL, assertLocale, policy } from "../../../../lib/site";
 import { surahName } from "../../../../lib/names";
-import { juzCopy } from "../../../../lib/juz-copy";
+import { juzCopy, juzSurahs } from "../../../../lib/juz-copy";
 
 export function getStaticPaths() {
   return LOCALES.flatMap((locale) => juzIndex.map((j) => ({ params: { locale, n: String(j.number) } })));
@@ -25,6 +25,7 @@ const info = juzIndex[n - 1];
 const num = (v: number) => formatNumber(locale, v);
 const copy = juzCopy(locale, n);
 const title = copy.heading;
+const inside = juzSurahs(n);
 const startName = info ? surahName(surahOf(info.start.surah), locale) : "";
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
@@ -48,6 +49,17 @@ const jsonLd = [{
       <p class="muted">{t(locale, "quran.startsAt")} {startName} {num(info?.start.ayah ?? 1)} · {ayahCount(locale, info?.verseCount ?? 0)}</p>
       <p class="muted">{copy.description}</p>
     </header>
+    <details class="juz-surahs">
+      <summary>{copy.surahs} ({num(inside.length)})</summary>
+      <ol>
+        {inside.map((s) => (
+          <li value={s.surah}>
+            <a href={`/${locale}/quran/${s.surah}`}>{surahName(surahOf(s.surah), locale)}</a>{" "}
+            <span class="muted small">{num(s.from)}–{num(s.to)}</span>
+          </li>
+        ))}
+      </ol>
+    </details>
     <ReaderToolbar locale={locale} />
     {policy.quranText && <TajweedLegend locale={locale} />}
     {policy.quranText && <MushafPage locale={locale} pages={pages} />}
@@ -58,3 +70,33 @@ const jsonLd = [{
     </nav>
   </div>
 </Base>
+
+<style>
+  .juz-surahs {
+    margin-block: 0 var(--space-4);
+  }
+  .juz-surahs summary {
+    min-block-size: var(--touch);
+    padding-block: var(--space-2);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .juz-surahs ol {
+    columns: 10rem;
+    margin: 0;
+    padding-inline-start: var(--space-6);
+  }
+  .juz-surahs li {
+    padding-block: var(--space-1);
+    break-inside: avoid;
+  }
+  .juz-surahs ol:lang(ar) {
+    list-style-type: arabic-indic;
+  }
+  .juz-surahs ol:lang(fa) {
+    list-style-type: persian;
+  }
+  .juz-surahs ol:lang(bn) {
+    list-style-type: bengali;
+  }
+</style>

@@ -6,6 +6,7 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { ADHKAR_PAGES } from "./adhkar-pages";
 import { BOOKS, SUBJECTS, type Book, type Subject } from "./books/catalog";
 import { fold } from "./books/words";
 import { COLLECTIONS } from "./hadith-books";
@@ -146,6 +147,10 @@ function linkTo(href: string): Link {
   if (kind === "books") {
     const b = bookOf.get(slug);
     if (b) return { href, ar: b.ar, en: b.en };
+  }
+  if (kind === "adhkar" && slug) {
+    const p = ADHKAR_PAGES.find((x) => x.slug === slug);
+    if (p) return { href, ar: p.name, en: "" };
   }
   const name = PAGE_NAMES[href];
   if (name) return { href, ar: name[0], en: name[1] };

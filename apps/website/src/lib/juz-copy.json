@@ -11,7 +11,8 @@
     "next": "Juz’ suivant",
     "n28": "Juz’ Qad Sami‘a",
     "n29": "Juz’ Tabarak",
-    "n30": "Juz’ Amma"
+    "n30": "Juz’ Amma",
+    "surahs": "Sourates du juz’ {n}"
   },
   "es": {
     "full": "Yuz {n}",
@@ -25,7 +26,8 @@
     "next": "Yuz siguiente",
     "n28": "Yuz Qad Sami‘a",
     "n29": "Yuz Tabarak",
-    "n30": "Yuz Amma"
+    "n30": "Yuz Amma",
+    "surahs": "Suras del yuz {n}"
   },
   "id": {
     "full": "Juz {n}",
@@ -39,7 +41,8 @@
     "next": "Juz berikutnya",
     "n28": "Juz Qad Sami'a",
     "n29": "Juz Tabarak",
-    "n30": "Juz Amma"
+    "n30": "Juz Amma",
+    "surahs": "Surat dalam juz {n}"
   },
   "tr": {
     "full": "{n}. cüz",
@@ -53,7 +56,8 @@
     "next": "Sonraki cüz",
     "n28": "Kad Semi cüzü",
     "n29": "Tebareke cüzü",
-    "n30": "Amme cüzü"
+    "n30": "Amme cüzü",
+    "surahs": "{n}. cüzdeki sureler"
   },
   "ur": {
     "full": "پارہ {n}",
@@ -67,7 +71,8 @@
     "next": "اگلا پارہ",
     "n28": "قد سمع اللہ",
     "n29": "تبارک الذی",
-    "n30": "عم پارہ"
+    "n30": "عم پارہ",
+    "surahs": "پارہ {n} کی سورتیں"
   },
   "bn": {
     "full": "পারা {n}",
@@ -81,7 +86,8 @@
     "next": "পরের পারা",
     "n28": "ক্বাদ সামিআল্লাহ",
     "n29": "তাবারাকাল্লাযী",
-    "n30": "আমপারা"
+    "n30": "আমপারা",
+    "surahs": "{n} নং পারার সূরাসমূহ"
   },
   "fa": {
     "full": "جزء {n}",
@@ -95,7 +101,8 @@
     "next": "جزء بعدی",
     "n28": "جزء قد سمع",
     "n29": "جزء تبارک",
-    "n30": "جزء عمّ"
+    "n30": "جزء عمّ",
+    "surahs": "سوره‌های جزء {n}"
   },
   "ms": {
     "full": "Juzuk {n}",
@@ -109,7 +116,8 @@
     "next": "Juzuk seterusnya",
     "n28": "Juz Qad Sami'a",
     "n29": "Juz Tabarak",
-    "n30": "Juz Amma"
+    "n30": "Juz Amma",
+    "surahs": "Surah dalam juzuk {n}"
   },
   "ru": {
     "full": "Джуз {n}",
@@ -123,7 +131,8 @@
     "next": "Следующий джуз",
     "n28": "джуз Кад Сами‘а",
     "n29": "джуз Табарак",
-    "n30": "джуз Амма"
+    "n30": "джуз Амма",
+    "surahs": "Суры {n}-го джуза"
   },
   "zh": {
     "full": "第{n}卷",
@@ -137,7 +146,8 @@
     "next": "下一卷",
     "n28": "Qad Sami‘a",
     "n29": "Tabarak",
-    "n30": "Juz Amma"
+    "n30": "Juz Amma",
+    "surahs": "第{n}卷包含的章"
   },
   "pt": {
     "full": "Juz {n}",
@@ -151,7 +161,8 @@
     "next": "Próximo juz",
     "n28": "Juz Qad Sami‘a",
     "n29": "Juz Tabarak",
-    "n30": "Juz Amma"
+    "n30": "Juz Amma",
+    "surahs": "Suratas do juz {n}"
   },
   "it": {
     "full": "Juz {n}",
@@ -165,7 +176,8 @@
     "next": "Juz successivo",
     "n28": "Juz Qad Sami‘a",
     "n29": "Juz Tabarak",
-    "n30": "Juz Amma"
+    "n30": "Juz Amma",
+    "surahs": "Sure del juz {n}"
   },
   "nl": {
     "full": "Juz {n}",
@@ -179,7 +191,8 @@
     "next": "Volgende juz",
     "n28": "Juz Qad Sami‘a",
     "n29": "Juz Tabarak",
-    "n30": "Juz Amma"
+    "n30": "Juz Amma",
+    "surahs": "Soera’s in juz {n}"
   },
   "sq": {
     "full": "Xhuzi {n}",
@@ -193,7 +206,8 @@
     "next": "Xhuzi tjetër",
     "n28": "Kad Semia",
     "n29": "Tebareke",
-    "n30": "xhuzi Amme"
+    "n30": "xhuzi Amme",
+    "surahs": "Suret e xhuzit {n}"
   },
   "th": {
     "full": "ญุซที่ {n}",
@@ -207,7 +221,8 @@
     "next": "ญุซถัดไป",
     "n28": "เกาะด์สะมิอะ",
     "n29": "ตะบาเราะกะ",
-    "n30": "ญุซอัมมา"
+    "n30": "ญุซอัมมา",
+    "surahs": "ซูเราะฮ์ในญุซที่ {n}"
   },
   "sw": {
     "full": "Juzuu ya {n}",
@@ -221,7 +236,8 @@
     "next": "Juzuu inayofuata",
     "n28": "Juzuu Qad Sami‘a",
     "n29": "Juzuu Tabarak",
-    "n30": "Juzuu Amma"
+    "n30": "Juzuu Amma",
+    "surahs": "Sura za juzuu ya {n}"
   },
   "vi": {
     "full": "Juz {n}",
@@ -235,6 +251,7 @@
     "next": "Juz tiếp theo",
     "n28": "Juz Qad Sami‘a",
     "n29": "Juz Tabarak",
-    "n30": "Juz Amma"
+    "n30": "Juz Amma",
+    "surahs": "Các chương trong juz {n}"
   }
 }

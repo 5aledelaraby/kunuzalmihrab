@@ -26,6 +26,7 @@ const name = ar ? topic.ar : topic.en;
 const path = `/encyclopedia/${topic.slug}`;
 const groups = bySubject(topic);
 const quran = topic.quran.filter((l) => ar || l.en);
+const pages = topic.pages.filter((l) => ar || l.en);
 const books = topic.chapters.length;
 const LAW = ["taharah", "salah", "pillars", "family", "muamalat", "hudud"];
 /** Which books the sections are read in, for the page's title. */
@@ -124,10 +125,10 @@ const FIRST = 6;
         <ul class="en-topics">{topic.hadith.map((l) => <li><a href={at(l.href)}>{ar ? l.ar : l.en}</a></li>)}</ul>
       </section>
     )}
-    {topic.pages.length > 0 && (
+    {pages.length > 0 && (
       <section>
         <h2>{L("على الموقع", "On this site")}</h2>
-        <ul class="en-topics">{topic.pages.map((l) => <li><a href={at(l.href)}>{ar ? l.ar : l.en}</a></li>)}</ul>
+        <ul class="en-topics">{pages.map((l) => <li><a href={at(l.href)}>{ar ? l.ar : l.en}</a></li>)}</ul>
       </section>
     )}
 
