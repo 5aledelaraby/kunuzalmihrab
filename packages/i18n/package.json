@@ -4,6 +4,7 @@
   "private": true,
   "description": "Locales, messages and number formatting (Arabic-first, RTL-native)",
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": "./src/index.ts"
   },

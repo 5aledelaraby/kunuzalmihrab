@@ -1,0 +1,22 @@
+{
+  "full": "Soera {name}",
+  "title": "Soera {name}: Arabische tekst, vertaling en audio",
+  "desc": "Lees soera {name} in haar geheel: {count} verzen in het Arabisch met Nederlandse vertaling, een {place} soera, pagina's {pages}. Luister naar de recitatie en volg vers voor vers.",
+  "mk": "Mekkaanse",
+  "md": "Medinensische",
+  "h": "Over soera {name}",
+  "qCount": "Hoeveel verzen heeft soera {name}?",
+  "aCount": "Soera {name} heeft {count} verzen.",
+  "qWhere": "In welke juz en op welke pagina's staat soera {name}?",
+  "aWhere": "Juz: {juz}. Hizb: {hizb}. Pagina's in de mushaf van Medina: {pages}.",
+  "qPlace": "Is soera {name} Mekkaans of Medinensisch?",
+  "aPlace": "Soera {name} is een {place} soera. In de volgorde van openbaring is ze nummer {order}.",
+  "qNumber": "Welk nummer heeft soera {name} in de Koran?",
+  "aNumber": "Soera {name} is nummer {n} van de 114 soera's.",
+  "prev": "Ervoor staat {prev}.",
+  "next": "Erna komt {next}.",
+  "qSajdah": "Is er een neerknieling in soera {name}?",
+  "aSajdah": "Ja, bij vers {ayahs}.",
+  "qBig": "Hoe lees ik soera {name} in grotere letters?",
+  "aBig": "Open “{settings}” boven de soera en druk op “{larger}”."
+}

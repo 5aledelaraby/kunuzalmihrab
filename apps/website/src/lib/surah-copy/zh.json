@@ -1,0 +1,22 @@
+{
+  "full": "{name}章",
+  "title": "《古兰经》第{n}章 {name}：阿拉伯语原文、中文译文与诵读",
+  "desc": "完整阅读《古兰经》第{n}章（{name}）：共{count}节，阿拉伯语原文配中文译文，{place}，第{pages}页。可聆听诵读，并逐节跟读。",
+  "mk": "麦加章",
+  "md": "麦地那章",
+  "h": "关于第{n}章（{name}）",
+  "qCount": "{name}章有多少节？",
+  "aCount": "{name}章共有{count}节。",
+  "qWhere": "{name}章在第几卷、第几页？",
+  "aWhere": "第{juz}卷，第{hizb}希兹卜，麦地那版经本第{pages}页。",
+  "qPlace": "{name}章是麦加章还是麦地那章？",
+  "aPlace": "{name}章是{place}，按降示次序排第{order}。",
+  "qNumber": "{name}章是《古兰经》第几章？",
+  "aNumber": "{name}章是《古兰经》114章中的第{n}章。",
+  "prev": "前一章是{prev}章。",
+  "next": "后一章是{next}章。",
+  "qSajdah": "{name}章里有叩头经文吗？",
+  "aSajdah": "有，在第{ayahs}节。",
+  "qBig": "怎样用大字阅读{name}章？",
+  "aBig": "打开经文上方的“{settings}”，然后点“{larger}”。"
+}

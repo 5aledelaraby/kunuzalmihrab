@@ -1,4 +1,6 @@
 ---
+import { t, type Locale } from "@mihrab/i18n";
+
 /**
  * «أضف كنوز المحراب على شاشتك»: a quiet strip that appears only when the browser says the site can be installed
  * (Chrome's `beforeinstallprompt`) and then opens that same prompt. On iPhone, where the event does not exist, it
@@ -10,31 +12,24 @@
  * access is guarded, so private mode or a blocked storage never breaks the page.
  */
 interface Props {
-  locale: string;
+  locale: Locale;
 }
 const { locale } = Astro.props;
-const ar = locale === "ar";
 const T = {
-  title: ar ? "أضف كنوز المحراب لشاشتك" : "Add Kunuz Al Mihrab",
-  ios: ar ? "من زر المشاركة في سفاري اختر «أضف إلى الشاشة الرئيسية»." : "In Safari, tap Share, then “Add to Home Screen”.",
+  title: t(locale, "install.promptTitle"),
+  ios: t(locale, "install.promptIos"),
   // Inside Facebook, Instagram, TikTok and the rest of the in-app browsers the install event never
   // fires: the line says so and points at the browser instead of leaving the visitor with nothing.
-  inapp: ar
-    ? "التثبيت مش شغال من جوه التطبيق. افتح الرابط في كروم، أو من قائمة ⋮ اختار «فتح في المتصفح»."
-    : "Installing does not work inside this app. Open the link in Chrome, or use ⋮ → “Open in browser”.",
+  inapp: t(locale, "install.promptInApp"),
   // A desktop browser installs from the address bar; the line says where the icon is.
-  desktop: ar
-    ? "ثبّت كنوز المحراب من كروم أو إيدج: أيقونة التثبيت في شريط العنوان."
-    : "Install Kunuz Al Mihrab from Chrome or Edge: the install icon in the address bar.",
+  desktop: t(locale, "install.promptDesktop"),
   // Anything else: one clear way to the steps page.
-  howLine: ar ? "كيف أثبّت التطبيق؟" : "How do I install the app?",
+  howLine: t(locale, "install.howInstall"),
   // Android Chrome can also stay silent for a while: this line still leads to the steps page.
-  android: ar
-    ? "تثبيت كنوز المحراب من كروم: افتح الخطوات واتبعها."
-    : "Install Kunuz Al Mihrab from Chrome: open the steps and follow them.",
-  add: ar ? "أضف" : "Add",
-  how: ar ? "كيف؟" : "How?",
-  close: ar ? "إغلاق" : "Close",
+  android: t(locale, "install.promptAndroid"),
+  add: t(locale, "install.add"),
+  how: locale === "ar" ? "كيف؟" : t(locale, "install.how"),
+  close: t(locale, "common.close"),
 };
 ---
 

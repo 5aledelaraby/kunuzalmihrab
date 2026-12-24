@@ -1,0 +1,22 @@
+{
+  "full": "Sura {name}",
+  "title": "Sura {name}: in arabo, con traduzione e audio",
+  "desc": "Leggi per intero la sura {name}: {count} versetti in arabo con la traduzione in italiano, sura {place}, pagine {pages}. Ascolta la recitazione e segui versetto per versetto.",
+  "mk": "meccana",
+  "md": "medinese",
+  "h": "Sulla sura {name}",
+  "qCount": "Quanti versetti ha la sura {name}?",
+  "aCount": "La sura {name} ha {count} versetti.",
+  "qWhere": "In quale juz e a quali pagine si trova la sura {name}?",
+  "aWhere": "Juz: {juz}. Hizb: {hizb}. Pagine del mushaf di Medina: {pages}.",
+  "qPlace": "La sura {name} è meccana o medinese?",
+  "aPlace": "La sura {name} è {place}. Nell'ordine della rivelazione è la numero {order}.",
+  "qNumber": "Che numero ha la sura {name} nel Corano?",
+  "aNumber": "La sura {name} è la numero {n} di 114.",
+  "prev": "Prima viene {prev}.",
+  "next": "Dopo viene {next}.",
+  "qSajdah": "C'è una prosternazione nella sura {name}?",
+  "aSajdah": "Sì, al versetto {ayahs}.",
+  "qBig": "Come leggere la sura {name} con caratteri grandi?",
+  "aBig": "Apri «{settings}» sopra la sura e premi «{larger}»."
+}

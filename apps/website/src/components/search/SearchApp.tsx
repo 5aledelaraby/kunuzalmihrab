@@ -178,7 +178,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
       : `/${locale}/reciters/${key.replace(/^mp3quran-/, "")}`;
   };
   const abort = useRef<AbortController | null>(null);
-  const fmt = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : "en", { useGrouping: false });
+  const fmt = new Intl.NumberFormat(locale === "ar" ? "ar-EG-u-nu-arab" : locale, { useGrouping: false });
   const ayahHref = (s: number, a: number) =>
     locale === "ar" ? `/ar/quran/${s}/${a}` : `/${locale}/quran/${s}#v${s}-${a}`;
 
@@ -396,7 +396,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
       {ref && (
         <p className="search-ref">
           <a className="btn btn-primary" href={ref.href}>
-            {locale === "ar" ? "اذهب إلى الآية" : "Go to ayah"} {ref.label}
+            {L("search.goToAyah")} {ref.label}
           </a>
         </p>
       )}
@@ -412,7 +412,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
         </ul>
       )}
       {qfNav.length > 0 && (
-        <ul className="suggestions" aria-label={locale === "ar" ? "انتقل إلى" : "Go to"}>
+        <ul className="suggestions" aria-label={L("search.goTo")}>
           {qfNav.map((x) => (
             <li key={x.id}>
               <a className="btn" href={x.href}>
@@ -459,27 +459,19 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
         <section className="root-results" aria-labelledby="root-h">
           {rt.state === "idle" && (
             <button type="button" className="btn" onClick={() => void searchRoot(searched)}>
-              {locale === "ar"
-                ? `كل الكلمات من جذر «${searched}»`
-                : `All words from the root of «${searched}»`}
+              {L("search.allOfRoot").replace("{w}", searched)}
             </button>
           )}
           {rt.state === "loading" && !rt.root && <p className="muted">…</p>}
-          {rt.state === "none" && (
-            <p className="muted">
-              {locale === "ar" ? "لم نجد جذر هذه الكلمة." : "No root found for this word."}
-            </p>
-          )}
-          {rt.state === "error" && (
-            <p className="notice">
-              {locale === "ar" ? "تعذّر البحث بالجذر الآن." : "Root search is unavailable now."}
-            </p>
-          )}
+          {rt.state === "none" && <p className="muted">{L("search.noRoot")}</p>}
+          {rt.state === "error" && <p className="notice">{L("search.rootUnavailable")}</p>}
           {rt.root && (
             <>
               <h2 id="root-h">
-                {locale === "ar" ? "جذر" : "Root"} «{[...rt.root].join(" ")}» —{" "}
-                {locale === "ar" ? ayahCountAr(rt.keys.length, fmt) : `${fmt.format(rt.keys.length)} ayahs`}
+                {L("search.root")} «{[...rt.root].join(" ")}» —{" "}
+                {locale === "ar"
+                  ? ayahCountAr(rt.keys.length, fmt)
+                  : L("search.ayahs").replace("{n}", fmt.format(rt.keys.length))}
               </h2>
               <ol className="results">
                 {rt.shown.map((v) => {
@@ -498,11 +490,11 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
               </ol>
               {rt.shown.length < rt.keys.length && rt.state === "done" && (
                 <button type="button" className="btn" onClick={() => void showMore(rt.keys, rt.shown.length)}>
-                  {locale === "ar" ? "المزيد" : "More"}
+                  {L("search.more")}
                 </button>
               )}
               <p className="muted small">
-                {locale === "ar" ? "الجذور من " : "Roots from "}
+                {L("search.rootsFrom")}{" "}
                 <a href="https://corpus.quran.com" rel="noopener">
                   Quranic Arabic Corpus
                 </a>{" "}
@@ -535,13 +527,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
       {extra.length > 0 && (
         <section className="qf-results" aria-labelledby="qf-h">
           <h2 id="qf-h">
-            {locale === "ar"
-              ? hits.length
-                ? "نتائج أخرى من محرك بحث Quran Foundation"
-                : "نتائج من محرك بحث Quran Foundation"
-              : hits.length
-                ? "More results from Quran Foundation search"
-                : "Results from Quran Foundation search"}{" "}
+            {L(hits.length ? "search.qfMore" : "search.qfResults")}{" "}
             <span className="muted small">({fmt.format(Math.max(qf.total, extra.length))})</span>
           </h2>
           <ol className="results">
@@ -573,7 +559,7 @@ export default function SearchApp({ locale, apiUrl, labels, surahNames }: Props)
                 if (ctrl && qf.next) void loadQf(q.trim(), qf.next, ctrl.signal);
               }}
             >
-              {locale === "ar" ? "المزيد من النتائج" : "More results"}
+              {L("search.moreResults")}
             </button>
           )}
         </section>

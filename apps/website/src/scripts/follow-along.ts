@@ -8,6 +8,7 @@
  * recited, the page follows to it.
  */
 import { navigate } from "astro:transitions/client";
+import { ui, uiNumber } from "../lib/ui-text";
 
 interface TimedAyah {
   ayah: number;
@@ -153,8 +154,6 @@ function updatePill() {
     return hidePill();
   }
   if (following) return hidePill();
-  const ar = document.documentElement.lang === "ar";
-  const n = ar ? lastShown.ayah.toLocaleString("ar-EG") : String(lastShown.ayah);
   const arrow = r.top < 0 ? "↑" : "↓";
   if (!pill) {
     pill = document.createElement("button");
@@ -169,7 +168,7 @@ function updatePill() {
     });
     document.body.append(pill);
   }
-  pill.textContent = `${arrow} ${ar ? `الآية ${n} تُتلى الآن` : `Ayah ${n} is playing`}`;
+  pill.textContent = `${arrow} ${ui("player.backToAyah", { n: uiNumber(lastShown.ayah) })}`;
   pill.style.insetBlockEnd = `${Math.max(12, innerHeight - bar + 12)}px`;
 }
 

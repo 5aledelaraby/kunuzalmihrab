@@ -3,6 +3,7 @@
  * meaning and reading in Latin letters (pages other than Arabic), and a button that plays the word
  * as recited. Data comes with the verse words (scripts/qcf-verses.ts); audio from Quran.com's CDN.
  */
+import { ui } from "../lib/ui-text";
 const AUDIO = "https://audio.qurancdn.com/";
 let pop: HTMLDivElement | null = null;
 let current: HTMLElement | null = null;
@@ -53,7 +54,7 @@ function open(w: HTMLElement) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "wp-play";
-    b.textContent = ar ? "▶ استمع للكلمة" : "▶ Listen";
+    b.textContent = `▶ ${ui("word.listen")}`;
     b.onclick = (e) => {
       e.stopPropagation();
       play(d.au!);

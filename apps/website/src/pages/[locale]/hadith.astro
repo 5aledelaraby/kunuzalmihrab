@@ -1,5 +1,5 @@
 ---
-import { formatNumber } from "@mihrab/i18n";
+import { LOCALE_INFO, formatNumber, t } from "@mihrab/i18n";
 import { COLLECTIONS, hadithCount, hadithCountAr } from "../../lib/hadith-books";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
@@ -9,39 +9,25 @@ import { pageSeo } from "../../lib/page-seo";
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
-const L = ar
-  ? {
-      title: "الأحاديث النبوية",
-      intro: "أحاديث نبوية مع شرحها ودرجتها وتخريجها، مرتبة حسب الموضوع.",
-      back: "→ رجوع",
-      more: "المزيد",
-      loading: "جارٍ التحميل…",
-      failed: "تعذّر التحميل الآن، حاول مرة أخرى.",
-      grade: "الدرجة",
-      source: "التخريج",
-      explanation: "الشرح",
-      lessons: "من فوائد الحديث",
-      reference: "المراجع",
-    }
-  : {
-      title: "Hadith",
-      intro: "Prophetic hadith with explanation, grading and sources, arranged by topic.",
-      back: "← Back",
-      more: "More",
-      loading: "Loading…",
-      failed: "Could not load right now; please try again.",
-      grade: "Grade",
-      source: "Narrated in",
-      explanation: "Explanation",
-      lessons: "Lessons",
-      reference: "References",
-    };
+const L = {
+  title: ar ? "الأحاديث النبوية" : t(locale, "nav.hadith"),
+  intro: t(locale, "hadith.intro"),
+  back: `${LOCALE_INFO[locale].dir === "rtl" ? "→" : "←"} ${t(locale, "nav.back")}`,
+  more: t(locale, "hadith.more"),
+  loading: t(locale, "player.loading"),
+  failed: t(locale, "hadith.failed"),
+  grade: t(locale, "hadith.grade"),
+  source: t(locale, "hadith.source"),
+  explanation: t(locale, "hadith.explanation"),
+  lessons: t(locale, "hadith.lessons"),
+  reference: t(locale, "hadith.reference"),
+};
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `${siteRoot}/${locale}` },
+    { "@type": "ListItem", position: 1, name: t(locale, "nav.home"), item: `${siteRoot}/${locale}` },
     { "@type": "ListItem", position: 2, name: L.title, item: `${siteRoot}/${locale}/hadith` },
   ],
 }];
@@ -52,12 +38,12 @@ const jsonLd = [{
     <Breadcrumbs locale={locale} items={[{ name: L.title, href: `/${locale}/hadith` }]} />
     <h1>{L.title}</h1>
     <p class="lead">{L.intro}</p>
-    <nav class="hb-cols" aria-label={locale === "ar" ? "كتب الحديث" : "Hadith collections"}>
+    <nav class="hb-cols" aria-label={t(locale, "hadith.collections")}>
       {COLLECTIONS.map((c) => (
         <a class="card hb-col" href={`/${locale === "ar" ? "ar" : "en"}/hadith/${c.id}`}>
           <strong>{locale === "ar" ? c.ar : c.en}</strong>
           <span class="muted small">
-            {locale === "ar" ? hadithCountAr(hadithCount(c), (v) => formatNumber("ar", v)) : `${hadithCount(c)} hadith`}
+            {locale === "ar" ? hadithCountAr(hadithCount(c), (v) => formatNumber("ar", v)) : t(locale, "hadith.count", { n: formatNumber(locale, hadithCount(c)) })}
           </span>
         </a>
       ))}

@@ -67,7 +67,7 @@ import QuranIdAccount from "./QuranIdAccount.astro";
   }
   {
     playSurah !== undefined && (
-      <button type="button" class="btn tb-share" data-share-surah={`/${locale}/quran/${playSurah}`} data-done={t(locale, "quran.linkCopied")} title={locale === "ar" ? "مشاركة السورة" : "Share surah"} aria-label={locale === "ar" ? "مشاركة السورة" : "Share surah"}>
+      <button type="button" class="btn tb-share" data-share-surah={`/${locale}/quran/${playSurah}`} data-done={t(locale, "quran.linkCopied")} title={t(locale, "quran.shareSurah")} aria-label={t(locale, "quran.shareSurah")}>
         <Icon name="share" />
       </button>
     )

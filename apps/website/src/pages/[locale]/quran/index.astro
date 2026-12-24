@@ -65,7 +65,7 @@ const jsonLd = [{
     <ul class="grid list" id="surah-list">
       {
         surahs.map((s) => (
-          <li data-n={s.number} data-rev={s.revelationOrder} data-search={`${s.number} ${normalizeArabic(s.nameArabic)} ${s.nameSimple.toLowerCase()} ${s.nameComplex.toLowerCase()}`}>
+          <li data-n={s.number} data-rev={s.revelationOrder} data-search={`${s.number} ${normalizeArabic(s.nameArabic)} ${s.nameSimple.toLowerCase()} ${s.nameComplex.toLowerCase()} ${surahName(s, locale).toLowerCase()}`}>
             <SurahCard locale={locale} s={s} />
           </li>
         ))

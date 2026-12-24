@@ -34,7 +34,7 @@ const guidesWord = articleWords(guidesLocale);
     <p class="owner">{t(locale, "footer.owner")}</p>
     <p class="rights">{t(locale, "footer.rights")}</p>
     <p class="contact-line">
-      <a href={`/${locale}/install`}>{locale === "ar" ? "ثبّت التطبيق" : "Install the app"}</a>
+      <a href={`/${locale}/install`}>{t(locale, "nav.install")}</a>
       <span aria-hidden="true">·</span>
       {t(locale, "footer.whatsapp")}: <a href={OWNER.whatsappLink} rel="noopener" target="_blank" dir="ltr">{OWNER.whatsappDisplay}</a>
       <span aria-hidden="true">·</span>

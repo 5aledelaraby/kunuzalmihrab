@@ -7,46 +7,43 @@
  * be written down where a phone can read them. The illustration is drawn in SVG: no screenshot goes stale when the
  * browser's menu changes wording.
  */
+import { t, type MessageKey } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { assertLocale, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
-const ar = locale === "ar";
-const L = (a: string, e: string) => (ar ? a : e);
+const w = (key: MessageKey) => t(locale, key);
 
 const T = {
-  title: L("ثبّت كنوز المحراب على شاشتك", "Install Kunuz Al Mihrab on your screen"),
-  intro: L(
-    "الموقع يشتغل كتطبيق من غير متجر: أيقونة على شاشتك، وفتح على ملء الشاشة من غير شريط عنوان، ونفس المحتوى يتحدّث لوحده.",
-    "The site works as an app without a store: an icon on your screen, full screen with no address bar, and the same content, updated by itself.",
-  ),
-  steps: L("الخطوات", "The steps"),
-  android: L("أندرويد (كروم أو إيدج)", "Android (Chrome or Edge)"),
+  title: w("installPage.title"),
+  intro: w("installPage.intro"),
+  steps: w("installPage.steps"),
+  android: w("installPage.android"),
   androidSteps: [
-    L("افتح القائمة (⋮) في أعلى المتصفح.", "Open the browser menu (⋮)."),
-    L("اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».", "Choose “Install app” or “Add to Home screen”."),
-    L("أكّد: هتلاقي أيقونة كنوز المحراب على شاشتك.", "Confirm: the Kunuz Al Mihrab icon appears on your screen."),
+    w("installPage.android1"),
+    w("installPage.android2"),
+    w("installPage.android3"),
   ],
-  ios: L("آيفون وآيباد (سفاري)", "iPhone and iPad (Safari)"),
+  ios: w("installPage.ios"),
   iosSteps: [
-    L("افتح الموقع في سفاري.", "Open the site in Safari."),
-    L("دوس زر المشاركة (المربع اللي طالع منه سهم).", "Tap Share (the square with the arrow)."),
-    L("اختار «أضف إلى الشاشة الرئيسية»، وبعدين «أضف».", "Choose “Add to Home Screen”, then “Add”."),
+    w("installPage.ios1"),
+    w("installPage.ios2"),
+    w("install.iosSafari2"),
   ],
-  desktop: L("الكمبيوتر (كروم أو إيدج)", "Computer (Chrome or Edge)"),
+  desktop: w("installPage.desktop"),
   desktopSteps: [
-    L("دوس أيقونة التثبيت في شريط العنوان، أو من القائمة اختر «تثبيت».", "Click the install icon in the address bar, or choose “Install” from the menu."),
-    L("التطبيق يفتح في نافذة لوحده.", "The app opens in its own window."),
+    w("installPage.desktop1"),
+    w("installPage.desktop2"),
   ],
-  noteTitle: L("حاجات تستاهل تعرفها", "Worth knowing"),
+  noteTitle: w("installPage.noteTitle"),
   notes: [
-    L("التطبيق هو الموقع نفسه، فمفيش تحديث تنزّله: أي جديد يوصلك أول ما تفتح.", "The app is the site itself, so there is no update to download: anything new arrives the next time you open it."),
-    L("التثبيت مجاني ومش محتاج حساب.", "Installing is free and needs no account."),
-    L("لو حبيت تشيله: اضغط مطوّل على الأيقونة واختار «إزالة».", "To remove it: press and hold the icon, then choose “Remove”."),
+    w("installPage.note1"),
+    w("installPage.note2"),
+    w("installPage.note3"),
   ],
-  back: L("رجوع للرئيسية", "Back to the home page"),
+  back: w("installPage.back"),
 };
 const steps = [
   { head: T.android, rows: T.androidSteps },
@@ -72,7 +69,7 @@ const steps = [
         <path d="M234 111h24" stroke="var(--color-text-muted)" stroke-width="3" stroke-linecap="round"></path>
         <path d="M60 118h34M60 132h22" stroke="var(--color-border)" stroke-width="4" stroke-linecap="round"></path>
       </svg>
-      <figcaption>{ar ? "أيقونة على الشاشة، وتفتح على ملء الشاشة." : "An icon on your screen, opening full screen."}</figcaption>
+      <figcaption>{w("installPage.art")}</figcaption>
     </figure>
 
     <h2>{T.steps}</h2>

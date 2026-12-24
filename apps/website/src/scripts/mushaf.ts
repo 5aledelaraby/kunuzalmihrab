@@ -8,6 +8,7 @@
 import { pageFont, pageVerses, type QVerse, type QWord } from "../lib/qcf";
 import { mushafBoxOf, OPEN_MUSHAF } from "../lib/mushaf-at";
 import { openShare, refOf } from "./share-card";
+import { ui, uiNumber } from "../lib/ui-text";
 
 const VIEW_KEY = "kunuz:v1:page-view";
 const BISMILLAH = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ";
@@ -174,9 +175,8 @@ function select(word: HTMLElement) {
   if (!bar) return;
   const [s, a] = key.split(":");
   const ar = document.documentElement.lang === "ar";
-  bar.querySelector<HTMLElement>("[data-bar-label]")!.textContent = ar
-    ? `الآية ${Number(a).toLocaleString("ar-EG")}`
-    : `Ayah ${key}`;
+  bar.querySelector<HTMLElement>("[data-bar-label]")!.textContent =
+    `${ar ? "الآية" : ui("quran.ayah")} ${uiNumber(Number(a))}`;
   bar.querySelector<HTMLElement>("[data-bar-play]")!.dataset.playAyah = key;
   bar.querySelector<HTMLElement>("[data-bar-share]")!.dataset.key = key;
   bar.querySelector<HTMLAnchorElement>("[data-bar-tafsir]")!.href =

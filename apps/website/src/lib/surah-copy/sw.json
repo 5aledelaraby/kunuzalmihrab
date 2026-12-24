@@ -1,0 +1,22 @@
+{
+  "full": "Surah {name}",
+  "title": "Surah {name}: Kiarabu, tafsiri na kusikiliza",
+  "desc": "Soma Surah {name} yote: aya {count} kwa Kiarabu pamoja na tafsiri ya Kiswahili, sura ya {place}, kurasa {pages}. Sikiliza kisomo na ufuatilie aya kwa aya.",
+  "mk": "Makka",
+  "md": "Madina",
+  "h": "Kuhusu Surah {name}",
+  "qCount": "Surah {name} ina aya ngapi?",
+  "aCount": "Surah {name} ina aya {count}.",
+  "qWhere": "Surah {name} iko katika juzuu gani na kurasa zipi?",
+  "aWhere": "Juzuu: {juz}. Hizb: {hizb}. Kurasa katika msahafu wa Madina: {pages}.",
+  "qPlace": "Je, Surah {name} iliteremshwa Makka au Madina?",
+  "aPlace": "Surah {name} ni sura ya {place}. Kwa mpangilio wa kuteremshwa ni ya {order}.",
+  "qNumber": "Surah {name} ni sura ya ngapi katika Qurani?",
+  "aNumber": "Surah {name} ni sura ya {n} kati ya sura 114.",
+  "prev": "Kabla yake ni Surah {prev}.",
+  "next": "Baada yake ni Surah {next}.",
+  "qSajdah": "Je, kuna sijda katika Surah {name}?",
+  "aSajdah": "Ndiyo, katika aya ya {ayahs}.",
+  "qBig": "Nitasomaje Surah {name} kwa herufi kubwa?",
+  "aBig": "Fungua “{settings}” juu ya sura kisha bonyeza “{larger}”."
+}

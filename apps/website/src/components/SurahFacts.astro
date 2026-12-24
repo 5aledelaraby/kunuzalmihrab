@@ -1,0 +1,125 @@
+---
+/**
+ * The end of a surah's page: short answers to what people ask about the surah, all read from the
+ * Quran data (lib/surah-copy.ts), then links to its juz, its topics and its reciters. The linked
+ * pages exist in Arabic and English, so only those two languages show the links.
+ */
+import { formatNumber, t, type Locale } from "@mihrab/i18n";
+import { surah as surahOf } from "../lib/data";
+import { knownReciters } from "../lib/known-reciters";
+import { policy } from "../lib/site";
+import type { SurahCopy } from "../lib/surah-copy";
+import { topicsOfSurah } from "../lib/surah-topics";
+
+interface Props {
+  locale: Locale;
+  surah: number;
+  copy: SurahCopy;
+}
+const { locale, surah: n, copy } = Astro.props;
+const ar = locale === "ar";
+const full = ar || locale === "en";
+const num = (v: number) => formatNumber(locale, v);
+const pages = [...new Set(surahOf(n).pages)];
+const topics = full ? topicsOfSurah(n, ar) : [];
+const voices =
+  full && policy.reciters
+    ? knownReciters.filter((r) => r.recitations.some((m) => m.surahs.includes(n))).slice(0, 10)
+    : [];
+const places = full
+  ? [
+      ...copy.juz.map((j) => ({ href: `juz/${j}`, text: `${t(locale, "quran.juz")} ${num(j)}` })),
+      ...copy.hizb.map((h) => ({ href: `hizb/${h}`, text: `${t(locale, "quran.hizb")} ${num(h)}` })),
+      ...pages.map((p) => ({ href: `page/${p}`, text: `${t(locale, "quran.page")} ${num(p)}` })),
+    ]
+  : [];
+---
+
+<section class="surah-facts" aria-labelledby="surah-facts-title">
+  <h2 id="surah-facts-title">{copy.heading}</h2>
+  <div class="answers">
+    {
+      copy.answers.map((x) => (
+        <div class="answer">
+          <h3>{x.q}</h3>
+          <p>{x.a}</p>
+        </div>
+      ))
+    }
+  </div>
+  {
+    places.length > 0 && (
+      <nav aria-labelledby="surah-places">
+        <h2 id="surah-places">{ar ? `${copy.full} في المصحف` : `${copy.full} in the Mushaf`}</h2>
+        <ul>{places.map((x) => <li><a href={`/${locale}/quran/${x.href}`}>{x.text}</a></li>)}</ul>
+      </nav>
+    )
+  }
+  {
+    topics.length > 0 && (
+      <nav aria-labelledby="surah-topics">
+        <h2 id="surah-topics">{ar ? `مواضيع في ${copy.full}` : `Topics in ${copy.full}`}</h2>
+        <ul>{topics.map((x) => <li><a href={`/${locale}/topics/${x.slug}`}>{x.name}</a></li>)}</ul>
+      </nav>
+    )
+  }
+  {
+    voices.length > 0 && (
+      <nav aria-labelledby="surah-voices">
+        <h2 id="surah-voices">{ar ? `استمع إلى ${copy.full} بصوت` : `Listen to ${copy.full} by`}</h2>
+        <ul>
+          {voices.map((r) => (
+            <li><a href={`/${locale}/reciters/${r.id}`}>{ar ? r.nameAr : (r.nameEn ?? r.nameAr)}</a></li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+</section>
+
+<style>
+  .surah-facts {
+    margin-block: var(--space-6);
+  }
+  h2 {
+    margin: var(--space-5) 0 var(--space-3);
+    font-size: var(--text-lg);
+    color: var(--color-primary);
+  }
+  .answers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: var(--space-3);
+  }
+  .answer {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+  h3 {
+    margin: 0 0 var(--space-1);
+    font-size: var(--text-base);
+    font-weight: 600;
+  }
+  .answer p {
+    margin: 0;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li a {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+</style>
