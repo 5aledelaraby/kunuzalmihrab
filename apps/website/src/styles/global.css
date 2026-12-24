@@ -2619,6 +2619,7 @@ body:has(.reader-bar) .surah-intro .settings-panel {
   font-size: var(--text-sm);
 }
 .surah-intro .tb-main > .tb-share {
+  position: relative;
   display: grid;
   place-items: center;
   inline-size: 2.4rem;

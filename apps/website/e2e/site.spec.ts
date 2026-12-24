@@ -76,6 +76,21 @@ test.describe("Quran reading", () => {
     await expect(page).toHaveURL(/\/ar\/quran\/18$/);
   });
 
+  test("sharing the surah twice keeps the button's icon and says the link was copied", async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "share", { value: undefined });
+      Object.defineProperty(navigator, "clipboard", { value: { writeText: async () => undefined } });
+    });
+    await page.goto("/ar/quran/112");
+    const share = page.locator("[data-share-surah]");
+    await share.click();
+    await expect(share.locator("[role=status]")).toBeVisible();
+    await share.click();
+    await expect(share.locator("[role=status]")).toHaveCount(0);
+    await expect(share.locator("svg *").first()).toBeAttached();
+    await expect(share).toHaveAttribute("title", "مشاركة السورة");
+  });
+
   test("mushaf page and juz navigation come from the data", async ({ page }) => {
     await page.goto("/ar/quran/page/604");
     await expect(page.locator(".surah-divider")).toHaveCount(3);
