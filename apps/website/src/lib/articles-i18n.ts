@@ -3,7 +3,7 @@
  * languages than Arabic and English: each file in articles-tr/ holds one language's articles and
  * the few words around them. A language or article missing there shows the English.
  */
-import type { Locale } from "@mihrab/i18n";
+import { t, type Locale } from "@mihrab/i18n";
 import type { ArticleText } from "./hifz-articles";
 import ms from "./articles-tr/ms.json";
 import es from "./articles-tr/es.json";
@@ -42,8 +42,22 @@ export function articleText(
   return PACKS[locale]?.[kind][article.slug] ?? article.en;
 }
 
-/** The words around the articles: Arabic, else this language's, else the English. */
+/** Links around the articles that the site's own words already name in every language. */
+const SHARED: Partial<Record<string, Parameters<typeof t>[1]>> = {
+  "Quran surah index": "nav.surahIndex",
+  "Quran topics": "nav.topics",
+  "Memorization and recitation": "nav.hifz",
+  "Reading and memorization guides": "nav.guides",
+  "Related resources": "nav.more",
+  "Related Quran resources": "nav.more",
+};
+
+/** The words around the articles: Arabic and English as written, else this language's, else the English. */
 export const articleWords =
   (locale: Locale) =>
-  (arabic: string, english: string): string =>
-    locale === "ar" ? arabic : (PACKS[locale]?.ui[english] ?? english);
+  (arabic: string, english: string): string => {
+    if (locale === "ar") return arabic;
+    if (locale === "en") return english;
+    const shared = SHARED[english];
+    return PACKS[locale]?.ui[english] ?? (shared ? t(locale, shared) : english);
+  };
