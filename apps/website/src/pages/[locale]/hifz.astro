@@ -20,6 +20,7 @@ import Icon from "../../components/Icon.astro";
 import { articleText } from "../../lib/articles-i18n";
 import { HIFZ_ARTICLES } from "../../lib/hifz-articles";
 import { HIFZ_TR } from "../../lib/hifz-tr";
+import { pageSeo } from "../../lib/page-seo";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
@@ -295,11 +296,7 @@ const T = {
 // Search: the words people use for memorizing and reciting the Quran online.
 const articles = HIFZ_ARTICLES.map((a) => ({ slug: a.slug, ...articleText(a, "hifz", locale) }));
 const seo = {
-  title: L("حفظ القرآن وتسميعه أونلاين مجانًا — تسميع بالصوت وتصحيح الحفظ", "Memorize and recite the Quran online for free — check your memorization aloud"),
-  description: L(
-    "تحفيظ القرآن أونلاين مجانًا: احفظ بالاستماع والتكرار، وسمّع بصوتك ليكشف الذكاء الاصطناعي الصحيح والخطأ والناقص، واختبر حفظك بإخفاء الكلمات، وراجع في موعدك.",
-    "Memorize the Quran online for free: listen and repeat, recite aloud while AI marks right, wrong and skipped words, test yourself by hiding words, and review on time.",
-  ),
+  ...pageSeo(locale, "hifz"),
   keywords: ar
     ? ["حفظ القرآن", "تحفيظ القرآن أونلاين", "تسميع القرآن", "تسميع القرآن بالصوت", "تصحيح حفظ القرآن", "اختبار حفظ القرآن", "مراجعة حفظ القرآن", "خطة حفظ القرآن", "حفظ جزء عم"]
     : ["memorize Quran online", "Quran memorization", "Quran recitation checker", "hifz", "test Quran memorization", "Quran revision"],
