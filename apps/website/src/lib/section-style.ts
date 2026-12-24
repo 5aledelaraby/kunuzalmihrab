@@ -43,7 +43,7 @@ export type SectionIcon =
 /**
  * img: the section's coloured picture, used where sections are listed as tiles; the line icon stays
  * for small places. "s/…" = the site's own 3D section icon pack in public/icons/s (owner's pack
- * «Kunuz Al Mihrab 3D Icon Pack», added 2026-12-24, resized to 112 px WebP); "k/…" = the site's
+ * «Kunuz Al Mihrab 3D Icon Pack», added 2026-12-24, resized to 160 px WebP); "k/…" = the site's
  * earlier 3D pictures in public/icons/k (made for the site with Canva's image generator, owned by
  * the site); other names = public/icons/c (Microsoft Fluent Emoji 3D, MIT licence).
  */
