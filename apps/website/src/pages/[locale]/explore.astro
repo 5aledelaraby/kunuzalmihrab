@@ -4,7 +4,7 @@
  * well-known surahs and passages, topics that open a search of the Quran for that word, and every
  * section of the site in one place.
  */
-import { t, type MessageKey } from "@mihrab/i18n";
+import { formatNumber, t, type MessageKey } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ColorIcon from "../../components/ColorIcon.astro";
 import Icon from "../../components/Icon.astro";
@@ -19,12 +19,13 @@ import { pageSeo } from "../../lib/page-seo";
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const ar = locale === "ar";
-const L = (a: string, e: string) => (ar ? a : e);
 const w = (key: MessageKey) => t(locale, key);
 
+const ayahsOf = (...list: number[]) => `${surahName(surahs[1]!, locale)} ${list.map((v) => formatNumber(locale, v)).join("–")}`;
+
 const passages = [
-  { n: 2, at: 255, ar: "آية الكرسي", en: "Ayat al-Kursi", sub: L("البقرة ٢٥٥", "Al-Baqarah 255") },
-  { n: 2, at: 285, ar: "خواتيم سورة البقرة", en: "Last two ayahs of Al-Baqarah", sub: L("البقرة ٢٨٥–٢٨٦", "Al-Baqarah 285–286") },
+  { n: 2, at: 255, ar: "آية الكرسي", en: "Ayat al-Kursi", sub: ayahsOf(255) },
+  { n: 2, at: 285, ar: "خواتيم سورة البقرة", en: "Last two ayahs of Al-Baqarah", sub: ayahsOf(285, 286) },
   { n: 18, ar: "سورة الكهف", en: "Surah Al-Kahf" },
   { n: 36, ar: "سورة يس", en: "Surah Ya-Sin" },
   { n: 67, ar: "سورة الملك", en: "Surah Al-Mulk" },
@@ -36,24 +37,25 @@ const passages = [
   { n: 113, ar: "سورة الفلق", en: "Surah Al-Falaq" },
   { n: 114, ar: "سورة الناس", en: "Surah An-Nas" },
 ];
-// [label ar, label en, colour, search query] — the query is the word form our Quran search finds
+// [label ar, label en, colour, search query, the topic that names it in the other languages]. The
+// query is the word form our Quran search finds
 // best (it matches the start of each word).
 const topics = [
-  ["الرحمة", "Mercy", "#1f7a5a", "رحم"],
-  ["الصبر", "Patience", "#2f6aa8", "صبر"],
-  ["التوبة", "Repentance", "#7a4fb0", "توب"],
-  ["الجنة", "Paradise", "#14808a", "الجنة"],
-  ["الدعاء", "Supplication", "#b26a12", "دعاء"],
-  ["الصلاة", "Prayer", "#a8473f", "الصلاة"],
-  ["الصيام", "Fasting", "#45559e", "الصيام"],
-  ["الزكاة", "Zakah", "#8a6a1f", "الزكاة"],
-  ["الحج", "Hajj", "#1f7a5a", "الحج"],
-  ["التقوى", "Taqwa", "#2f6aa8", "اتقوا"],
-  ["الشكر", "Gratitude", "#7a4fb0", "الشاكرين"],
-  ["العلم", "Knowledge", "#14808a", "العلم"],
-  ["اليتامى", "Orphans", "#a8473f", "اليتامى"],
-  ["الذكر", "Remembrance", "#45559e", "الذكر"],
-  ["العدل", "Justice", "#8a6a1f", "عدل"],
+  ["الرحمة", "Mercy", "#1f7a5a", "رحم", "rahmah"],
+  ["الصبر", "Patience", "#2f6aa8", "صبر", "sabr"],
+  ["التوبة", "Repentance", "#7a4fb0", "توب", "tawbah"],
+  ["الجنة", "Paradise", "#14808a", "الجنة", "jannah"],
+  ["الدعاء", "Supplication", "#b26a12", "دعاء", "dua"],
+  ["الصلاة", "Prayer", "#a8473f", "الصلاة", "salah"],
+  ["الصيام", "Fasting", "#45559e", "الصيام", "siyam"],
+  ["الزكاة", "Zakah", "#8a6a1f", "الزكاة", "zakah"],
+  ["الحج", "Hajj", "#1f7a5a", "الحج", "hajj"],
+  ["التقوى", "Taqwa", "#2f6aa8", "اتقوا", "taqwa"],
+  ["الشكر", "Gratitude", "#7a4fb0", "الشاكرين", "shukr"],
+  ["العلم", "Knowledge", "#14808a", "العلم", "ilm"],
+  ["اليتامى", "Orphans", "#a8473f", "اليتامى", "orphans"],
+  ["الذكر", "Remembrance", "#45559e", "الذكر", "dhikr"],
+  ["العدل", "Justice", "#8a6a1f", "عدل", "adl"],
 ];
 const sections: { href: string; icon: Parameters<typeof Icon>[0]["name"]; key: MessageKey; ar: string; en: string; c: string }[] = [
   { href: "/hifz", icon: "brain", key: "nav.hifz", ar: "حفظ القرآن وتسميعه", en: "Memorize the Quran", c: "#14808a" },
@@ -153,10 +155,10 @@ const jsonLd = [{
     <h3>{w("explore.word")}</h3>
     <ul class="ex-topics plain">
       {
-        topics.map(([a, e, c, q]) => (
+        topics.map(([a, e, c, q, slug]) => (
           <li>
             <a class="topic" href={`/${locale}/search?q=${encodeURIComponent(q ?? "")}`} style={`--c:${c}`}>
-              {ar ? a : e}
+              {ar ? a : locale === "en" ? e : topicName(slug!, locale)}
             </a>
           </li>
         ))

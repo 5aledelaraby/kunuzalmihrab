@@ -46,11 +46,11 @@ const jsonLd = [{
       <a class="btn" aria-current="page" href={`/${locale}/quran`}>{t(locale, "quran.surahs")}</a>
       <a class="btn" href={`/${locale}/quran/juz`}>{t(locale, "quran.juzs")}</a>
       <a class="btn" href={sectionHref(locale, "/quran/page/1")}>{t(locale, "quran.pages")}</a>
-      <a class="btn" href={`/${locale}/quran/fahras`}>{locale === "ar" ? "فهرس السور" : "Surah index"}</a>
-      <a class="btn" href={`/${locale}/quran/sajdah`}>{locale === "ar" ? "آيات السجدة" : "Sajdah ayahs"}</a>
+      <a class="btn" href={`/${locale}/quran/fahras`}>{t(locale, "nav.surahIndex")}</a>
+      <a class="btn" href={`/${locale}/quran/sajdah`}>{t(locale, "nav.sajdah")}</a>
     </nav>
     <nav class="related-links" aria-label={L("محتوى مرتبط", "Related Quran resources")}>
-      <a href={`/${locale}/topics`}>{locale === "ar" ? "موضوعات القرآن وآياتها" : "Quran topics and ayahs"}</a>
+      <a href={`/${locale}/topics`}>{t(locale, "nav.topics")}</a>
       {hasGuides && <a href={`/${locale}/guides`}>{L("أدلة القراءة والحفظ", "Reading and memorization guides")}</a>}
     </nav>
     <div class="order-switch" role="group" aria-label={t(locale, "quran.orderLabel")}>
