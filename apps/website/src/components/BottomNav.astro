@@ -8,6 +8,7 @@ import ColorIcon from "./ColorIcon.astro";
 import Icon from "./Icon.astro";
 import { SITE_GROUPS } from "../lib/site-groups";
 import { sectionStyle } from "../lib/section-style";
+import { sectionHref } from "../lib/site";
 
 interface Props {
   locale: Locale;
@@ -57,7 +58,7 @@ const moreActive = !tabs.some(tabActive) && more.some((m) => active(m.href));
             <ul>
               {g.items.map((m) => (
                 <li>
-                  <a href={`/${locale}${m.href}`} aria-current={active(`/${locale}${m.href}`) ? "page" : undefined} style={`--c:${sectionStyle(m.href).c}`}>
+                  <a href={sectionHref(locale, m.href)} aria-current={active(`/${locale}${m.href}`) ? "page" : undefined} style={`--c:${sectionStyle(m.href).c}`}>
                     <span class="more-ic">
                       <ColorIcon href={m.href} size={24} />
                     </span>

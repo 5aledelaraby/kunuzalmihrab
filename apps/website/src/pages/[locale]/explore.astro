@@ -11,7 +11,7 @@ import Icon from "../../components/Icon.astro";
 import Base from "../../layouts/Base.astro";
 import { surahs } from "../../lib/data";
 import { surahName } from "../../lib/names";
-import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
+import { SITE_URL, assertLocale, localePaths, sectionHref } from "../../lib/site";
 import { topicName } from "../../lib/topic-copy";
 import { TOPICS } from "../../lib/topics";
 import { pageSeo } from "../../lib/page-seo";
@@ -99,7 +99,7 @@ const jsonLd = [{
       "@type": "ListItem",
       position: index + 1,
       name: sectionName(section),
-      url: `${siteRoot}/${locale}${section.href}`,
+      url: `${siteRoot}${sectionHref(locale, section.href)}`,
     })),
   },
 }, {
@@ -168,7 +168,7 @@ const jsonLd = [{
       {
         sections.map((s) => (
           <li>
-            <a class="card ex-sec" href={`/${locale}${s.href}`} style={`--c:${s.c}`}>
+            <a class="card ex-sec" href={sectionHref(locale, s.href)} style={`--c:${s.c}`}>
               <span class="ex-icon" aria-hidden="true">
                 <ColorIcon href={s.href} size={28} />
               </span>

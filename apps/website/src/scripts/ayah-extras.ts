@@ -10,16 +10,17 @@
  */
 import { htmlToBlocks, qget, renderBlocks } from "../lib/qcom";
 import { hint } from "../lib/qid";
+import { uiNumber } from "../lib/ui-text";
+import { isArabic as ar, tr } from "./ayah-tools-text";
 
 type Kind = "qa" | "hadith" | "reflect" | "qiraat";
-const ar = () => document.documentElement.lang === "ar";
+/** The language of what the service sends: it has Arabic and English. */
 const lang = () => (ar() ? "ar" : "en");
-const n = (x: number) => x.toLocaleString(ar() ? "ar-EG" : "en");
-const LABEL: Record<Kind, [string, string]> = {
-  qa: ["أسئلة وأجوبة", "Q&A"],
-  hadith: ["أحاديث", "Hadith"],
-  reflect: ["تدبّرات", "Reflections"],
-  qiraat: ["القراءات", "Qira'at"],
+const LABEL: Record<Kind, () => string> = {
+  qa: () => tr("أسئلة وأجوبة", "Q&A"),
+  hadith: () => tr("أحاديث", "Hadith"),
+  reflect: () => tr("تدبّرات", "Reflections"),
+  qiraat: () => tr("القراءات", "Qira'at"),
 };
 
 /** API text → paragraphs: HTML is reduced to text; plain text is split on its line breaks. */
@@ -59,8 +60,8 @@ function addButton(key: string, kind: Kind, total?: number) {
   b.dataset.extra = kind;
   b.dataset.key = key;
   b.setAttribute("aria-expanded", "false");
-  const name = LABEL[kind][ar() ? 0 : 1];
-  b.textContent = total ? `${name} (${n(total)})` : name;
+  const name = LABEL[kind]();
+  b.textContent = total ? `${name} (${uiNumber(total)})` : name;
   tools.append(b);
 }
 
@@ -174,8 +175,8 @@ interface Post {
   references?: { chapterId: number; from: number; to?: number }[];
 }
 
-const note = (box: HTMLElement, ar_: string, en: string): void => {
-  box.textContent = ar() ? ar_ : en;
+const note = (box: HTMLElement, text: string): void => {
+  box.textContent = text;
 };
 
 type QName = { name?: string } | string | null | undefined;
@@ -256,8 +257,7 @@ async function fillQiraat(key: string, box: HTMLElement): Promise<void> {
   if (!r.junctures?.length)
     return void note(
       box,
-      "لا يوجد اختلاف بين القراءات في هذه الآية.",
-      "No differences between the readings in this ayah.",
+      tr("لا يوجد اختلاف بين القراءات في هذه الآية.", "No differences between the readings in this ayah."),
     );
   const readerName = new Map(r.readers.map((x) => [x.id, nameOf(x, AR_READERS)]));
   const transmitter = new Map(r.transmitters.map((x) => [x.id, x]));
@@ -302,7 +302,7 @@ async function fillQiraat(key: string, box: HTMLElement): Promise<void> {
       if (latin(hafs).includes("asim")) {
         const tag = document.createElement("span");
         tag.className = "qiraat-hafs";
-        tag.textContent = ar() ? "رواية حفص (المكتوبة في المصحف هنا)" : "Hafs (the text shown here)";
+        tag.textContent = tr("رواية حفص (المكتوبة في المصحف هنا)", "Hafs (the text shown here)");
         li.append(tag);
       }
       const notes = (rd.explanations?.length ? rd.explanations : rd.explanation ? [rd.explanation] : [])
@@ -323,9 +323,10 @@ async function fillQiraat(key: string, box: HTMLElement): Promise<void> {
   }
   const src = document.createElement("p");
   src.className = "qa-by";
-  src.textContent = ar()
-    ? "المصدر: Quran Foundation — القراءات العشر المتواترة"
-    : "Source: Quran Foundation — the ten readings";
+  src.textContent = tr(
+    "المصدر: Quran Foundation — القراءات العشر المتواترة",
+    "Source: Quran Foundation — the ten readings",
+  );
   box.append(src);
 }
 
@@ -338,7 +339,7 @@ async function fill(kind: Kind, key: string, box: HTMLElement): Promise<void> {
     );
     const qs = (r.questions ?? []).filter((q) => q.answers?.some((x) => x.status !== "Draft"));
     if (!qs.length)
-      return void note(box, "لا توجد أسئلة منشورة لهذه الآية.", "No published questions for this ayah.");
+      return void note(box, tr("لا توجد أسئلة منشورة لهذه الآية.", "No published questions for this ayah."));
     box.replaceChildren();
     for (const q of qs) {
       const item = document.createElement("details");
@@ -368,7 +369,7 @@ async function fill(kind: Kind, key: string, box: HTMLElement): Promise<void> {
     );
     const list = r.hadiths ?? [];
     if (!list.length)
-      return void note(box, "لا توجد أحاديث مرتبطة بهذه الآية.", "No hadith linked to this ayah.");
+      return void note(box, tr("لا توجد أحاديث مرتبطة بهذه الآية.", "No hadith linked to this ayah."));
     box.replaceChildren();
     for (const h of list) {
       const text = h.hadith.find((x) => x.lang === lang()) ?? h.hadith[0];
@@ -378,7 +379,7 @@ async function fill(kind: Kind, key: string, box: HTMLElement): Promise<void> {
       const head = document.createElement("p");
       head.className = "qa-by";
       const grade = text.grades?.[0]?.grade;
-      head.textContent = `${h.name} — ${ar() ? "رقم" : "No."} ${h.hadithNumber}${grade ? ` · ${grade}` : ""}`;
+      head.textContent = `${h.name} — ${tr("رقم", "No.")} ${h.hadithNumber}${grade ? ` · ${grade}` : ""}`;
       const body = document.createElement("div");
       body.className = "qa-answer";
       body.dir = text.lang === "ar" ? "rtl" : "ltr";
@@ -391,7 +392,7 @@ async function fill(kind: Kind, key: string, box: HTMLElement): Promise<void> {
   const r = await qget<{ data: Post[] }>(reflectQuery(surah!, ayah!, ayah!, 10));
   const posts = (r.data ?? []).filter(trusted).slice(0, 5);
   if (!posts.length)
-    return void note(box, "لا توجد تدبّرات منشورة لهذه الآية بعد.", "No reflections on this ayah yet.");
+    return void note(box, tr("لا توجد تدبّرات منشورة لهذه الآية بعد.", "No reflections on this ayah yet."));
   box.replaceChildren();
   for (const p of posts) {
     const item = document.createElement("div");
@@ -434,7 +435,7 @@ async function toggle(btn: HTMLButtonElement) {
   try {
     await fill(kind, key, box);
   } catch {
-    note(box, "تعذّر التحميل الآن.", "Could not be loaded now.");
+    note(box, tr("تعذّر التحميل الآن.", "Could not be loaded now."));
   }
 }
 
