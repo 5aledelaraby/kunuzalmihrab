@@ -29,7 +29,10 @@ const squash = (s: string) =>
     .trim();
 
 /** Where the most of the words stand close together, and how many: not the first «من» of a long paragraph. */
-function closest(text: string, hits: readonly { start: number; end: number }[]): { at: number; most: number } {
+function closest(
+  text: string,
+  hits: readonly { start: number; end: number }[],
+): { at: number; most: number } {
   let at = hits[0]?.start ?? 0;
   let most = 0;
   hits.forEach((h, i) => {
