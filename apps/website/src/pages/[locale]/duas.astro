@@ -57,6 +57,11 @@ const jsonLd = policy.quranText ? [{
       <h1>{title}</h1>
       <p class="muted">{intro}</p>
     </header>
+    {ar && (
+      <p>
+        <a href="/ar/adhkar#adhkar-pages">أذكار وأدعية مكتوبة من الحديث</a>
+      </p>
+    )}
     {policy.quranText && <AyahList locale={locale} ayahs={list} surahHeaders />}
   </div>
 </Base>

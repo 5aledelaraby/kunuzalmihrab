@@ -183,6 +183,7 @@ test.describe("accessibility and mobile", () => {
     "/ar/hijri",
     "/ar/media",
     "/ur/adhkar",
+    "/ar/adhkar/sabah",
     "/ar/topics",
   ]) {
     test(`no serious axe violations on ${path}`, async ({ page }) => {

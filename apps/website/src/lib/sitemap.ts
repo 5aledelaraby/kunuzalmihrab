@@ -1,3 +1,4 @@
+import { ADHKAR_PAGES } from "./adhkar-pages";
 import { COLLECTIONS } from "./hadith-books";
 import { LESSONS } from "./tajweed-lessons";
 import { AUTHORS, BOOKS, SUBJECTS, booksIn } from "./books/catalog";
@@ -35,6 +36,7 @@ export const SITEMAPS = {
       "/asmaa",
       "/qibla",
       "/adhkar",
+      ...ADHKAR_PAGES.map((p) => `/adhkar/${p.slug}`),
       "/radio",
       "/khatma",
       "/prayer",

@@ -1,0 +1,177 @@
+---
+/**
+ * The adhkar and duas of one occasion, Arabic only: each dhikr as its hadith has it, how many times it
+ * is said where the hadith says so (with the day's counter of the adhkar page), and the whole hadith.
+ */
+import { formatNumber, t } from "@mihrab/i18n";
+import AyahList from "../../../components/AyahList.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Base from "../../../layouts/Base.astro";
+import { ADHKAR_PAGES, adhkarEntries, type AdhkarPage } from "../../../lib/adhkar-pages";
+import { ayahs } from "../../../lib/data";
+import { SITE_URL, assertLocale, policy } from "../../../lib/site";
+
+export function getStaticPaths() {
+  return ADHKAR_PAGES.map((page) => ({ params: { locale: "ar", slug: page.slug }, props: { page } }));
+}
+
+interface Props {
+  page: AdhkarPage;
+}
+const locale = assertLocale(Astro.params.locale);
+const { page } = Astro.props;
+const entries = adhkarEntries(page);
+const others = ADHKAR_PAGES.filter((p) => p.slug !== page.slug);
+const TIMES: Record<number, string> = { 3: "ثلاث مرات", 100: "مئة مرة" };
+const verses = (keys: string[]) =>
+  ayahs.filter((a) => keys.some((k) => (k.includes(":") ? a.key === k : a.surah === Number(k))));
+
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: page.name,
+    description: page.description,
+    inLanguage: locale,
+    url: `${siteRoot}/ar/adhkar/${page.slug}`,
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: entries.length,
+      itemListElement: entries.map((e, i) => ({ "@type": "ListItem", position: i + 1, name: e.name })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: t(locale, "nav.home"), item: `${siteRoot}/ar` },
+      { "@type": "ListItem", position: 2, name: t(locale, "adhkar.title"), item: `${siteRoot}/ar/adhkar` },
+      { "@type": "ListItem", position: 3, name: page.name, item: `${siteRoot}/ar/adhkar/${page.slug}` },
+    ],
+  },
+];
+---
+
+<Base locale={locale} title={page.title} description={page.description} path={`/adhkar/${page.slug}`} jsonLd={jsonLd}>
+  <div class="reading">
+    <Breadcrumbs
+      locale={locale}
+      items={[
+        { name: t(locale, "adhkar.title"), href: "/ar/adhkar" },
+        { name: page.name, href: `/ar/adhkar/${page.slug}` },
+      ]}
+    />
+    <h1>{page.name}</h1>
+
+    {
+      entries.map((e, i) => (
+        <section class="ad-item">
+          <h2>{e.name}</h2>
+          {e.text && <p class="ad-text">{e.text}</p>}
+          {e.quran && policy.quranText && (
+            <AyahList locale={locale} ayahs={verses(e.quran)} surahHeaders tafsirCollapsed />
+          )}
+          <div class="ad-row">
+            <a class="small" href={e.hadith.href}>
+              {e.hadith.source}
+            </a>
+            {e.times && (
+              <button
+                type="button"
+                class="btn btn-primary ad-count"
+                data-dhikr={`${page.slug}-${i}`}
+                data-max={e.times}
+                aria-label={`${e.name}: ${TIMES[e.times]}`}
+              >
+                <span data-n>٠</span> من {formatNumber("ar", e.times)}
+              </button>
+            )}
+          </div>
+          <details>
+            <summary>نص الحديث كاملًا</summary>
+            <blockquote cite={e.hadith.href}>
+              {e.hadith.text.split("\n").map((p) => (
+                <p>{p}</p>
+              ))}
+            </blockquote>
+          </details>
+        </section>
+      ))
+    }
+
+    <nav aria-labelledby="ad-more">
+      <h2 id="ad-more">أذكار وأدعية أخرى</h2>
+      <ul class="ad-links">
+        {
+          others.map((p) => (
+            <li>
+              <a class="btn" href={`/ar/adhkar/${p.slug}`}>{p.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</Base>
+
+<script>
+  import "../../../scripts/tools/adhkar";
+</script>
+
+<style>
+  .ad-item {
+    margin-block: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  h2 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-lg);
+    color: var(--color-primary);
+  }
+  .ad-text {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-lg);
+    line-height: 2.1;
+  }
+  .ad-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ad-count {
+    min-inline-size: 6.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .ad-count[data-done] {
+    background: var(--color-success, #1f7a4d);
+  }
+  details {
+    margin-block-start: var(--space-2);
+  }
+  summary {
+    min-block-size: var(--touch);
+    padding-block: var(--space-2);
+    cursor: pointer;
+  }
+  blockquote {
+    margin: 0;
+    line-height: 2;
+  }
+  blockquote p {
+    margin: 0 0 var(--space-2);
+  }
+  .ad-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>
