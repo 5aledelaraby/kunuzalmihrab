@@ -12,6 +12,7 @@ import { formatNumber, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { NAMES } from "../../lib/asmaa";
+import { NAME_SLUGS } from "../../lib/asmaa-pages";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 import { pageSeo } from "../../lib/page-seo";
 
@@ -81,7 +82,11 @@ const jsonLd = [
         NAMES.map((x) => (
           <li class="nm-row" data-name={x.n} data-learned="0">
             <span class="nm-n" aria-hidden="true">{num(x.n)}</span>
-            <span class="nm-ar" dir="rtl" lang="ar">{x.ar}</span>
+            {ar && NAME_SLUGS.has(x.n) ? (
+              <a class="nm-ar" href={`/ar/asmaa/${NAME_SLUGS.get(x.n)}`}>{x.ar}</a>
+            ) : (
+              <span class="nm-ar" dir="rtl" lang="ar">{x.ar}</span>
+            )}
             <span class="nm-meta">
               <span class="nm-tr" lang="en" dir="ltr">{x.tr}</span>
               <span class="nm-en" lang="en" dir="ltr">{x.en}</span>

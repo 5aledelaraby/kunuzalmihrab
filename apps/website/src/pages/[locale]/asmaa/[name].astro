@@ -1,0 +1,173 @@
+---
+/**
+ * One of the names of Allah, Arabic only: what it means in the scholars' own words, quoted from the
+ * books of the library, and the ayahs that hold it (lib/asmaa-pages.ts).
+ */
+import { formatNumber, t } from "@mihrab/i18n";
+import AyahList from "../../../components/AyahList.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Base from "../../../layouts/Base.astro";
+import { SOURCE } from "../../../lib/asmaa";
+import { NAME_SLUGS, namePages, type NamePage } from "../../../lib/asmaa-pages";
+import { NAMES } from "../../../lib/asmaa";
+import { ayahs } from "../../../lib/data";
+import { SITE_URL, assertLocale, policy } from "../../../lib/site";
+
+export function getStaticPaths() {
+  const pages = namePages();
+  return pages.map((page) => ({ params: { locale: "ar", name: page.slug }, props: { page } }));
+}
+
+interface Props {
+  page: NamePage;
+}
+const locale = assertLocale(Astro.params.locale);
+const { page } = Astro.props;
+const heading = `اسم الله ${page.ar}`;
+const path = `/asmaa/${page.slug}`;
+const list = "أسماء الله الحسنى";
+const num = (n: number) => formatNumber("ar", n);
+const verses = (keys: string[]) => ayahs.filter((a) => keys.includes(a.key));
+const others = NAMES.filter((x) => x.n !== page.n && NAME_SLUGS.has(x.n));
+const narration = `/ar/hadith/${SOURCE.collection}/${SOURCE.book}#h${SOURCE.hadith}`;
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    name: page.ar,
+    alternateName: page.tr,
+    description: page.quotes[0]?.text ?? page.hadith?.text,
+    inLanguage: "ar",
+    url: `${siteRoot}/ar${path}`,
+    inDefinedTermSet: { "@type": "DefinedTermSet", name: list, url: `${siteRoot}/ar/asmaa` },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: t(locale, "nav.home"), item: `${siteRoot}/ar` },
+      { "@type": "ListItem", position: 2, name: list, item: `${siteRoot}/ar/asmaa` },
+      { "@type": "ListItem", position: 3, name: heading, item: `${siteRoot}/ar${path}` },
+    ],
+  },
+];
+---
+
+<Base locale={locale} title={page.title} description={page.description} path={path} jsonLd={jsonLd}>
+  <div class="reading">
+    <Breadcrumbs
+      locale={locale}
+      items={[
+        { name: list, href: "/ar/asmaa" },
+        { name: heading, href: `/ar${path}` },
+      ]}
+    />
+    <h1>{heading}</h1>
+    <p class="muted">
+      الاسم رقم {num(page.n)} من أسماء الله الحسنى التسعة والتسعين، بترتيبها في <a href={narration}>حديث الترمذي</a>.
+    </p>
+
+    <section>
+      <h2>معنى اسم الله {page.ar}</h2>
+      {
+        page.hadith && (
+          <figure>
+            <blockquote cite={page.hadith.from.href}>
+              <p>«{page.hadith.text}»</p>
+            </blockquote>
+            <figcaption>
+              من دعاء النبي ﷺ: <a href={page.hadith.from.href}>{page.hadith.from.source}</a>
+            </figcaption>
+          </figure>
+        )
+      }
+      {
+        page.quotes.map((q) => (
+          <figure>
+            <blockquote cite={q.href}>
+              <p>«{q.text}»</p>
+            </blockquote>
+            <figcaption>
+              {q.says} <a href={q.href}>«{q.title}»</a>
+            </figcaption>
+          </figure>
+        ))
+      }
+      <p>
+        <a class="btn" href={page.maqsad}>شرح الاسم عند الغزالي في «المقصد الأسنى»</a>
+      </p>
+    </section>
+
+    {
+      policy.quranText && page.ayahs.length > 0 && (
+        <section class="nm-ayahs">
+          <h2>آيات ورد فيها اسم الله {page.ar}</h2>
+          <AyahList locale={locale} ayahs={verses(page.ayahs)} surahHeaders tafsirCollapsed />
+        </section>
+      )
+    }
+    {
+      policy.quranText && page.near.length > 0 && (
+        <section class="nm-ayahs">
+          <h2>آيات في معنى اسم الله {page.ar}</h2>
+          <AyahList locale={locale} ayahs={verses(page.near)} surahHeaders tafsirCollapsed />
+        </section>
+      )
+    }
+
+    <nav aria-labelledby="nm-more">
+      <h2 id="nm-more">باقي أسماء الله الحسنى</h2>
+      <ul class="nm-links">
+        {
+          others.map((x) => (
+            <li>
+              <a class="btn" href={`/ar/asmaa/${NAME_SLUGS.get(x.n)}`}>{x.ar}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  section {
+    margin-block: var(--space-5, 2rem);
+  }
+  h2 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-lg);
+    color: var(--color-primary);
+  }
+  figure {
+    margin: 0 0 var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  blockquote {
+    margin: 0;
+    font-size: var(--text-lg);
+    line-height: 2;
+  }
+  blockquote p {
+    margin: 0 0 var(--space-2);
+  }
+  figcaption {
+    color: var(--color-text-muted);
+  }
+  /* A few short ayahs: drawn at once, so that no empty space waits for them. */
+  .nm-ayahs :global(article.ayah) {
+    content-visibility: visible;
+  }
+  .nm-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>
