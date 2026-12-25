@@ -39,6 +39,15 @@ const { next, done, skip } = words;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
+  /* It comes in softly over the page the visitor has just begun to read. */
+  @keyframes tour-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .tour {
+    animation: tour-in 320ms ease-out both;
+  }
   /* What the bubble speaks of stays bright; the rest of the page steps back. */
   .tour-ring {
     position: absolute;
