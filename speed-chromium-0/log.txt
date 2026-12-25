@@ -1,0 +1,20 @@
+run a /ar 1075 1 div.ig-body > div.ig-step > ol > li
+run b /ar 1071 1 div.ig-body > div.ig-step > ol > li
+run a /ar 1053 1 div.ig-body > div.ig-step > ol > li
+run b /ar 1058 1 div.ig-body > div.ig-step > ol > li
+run a /ar 1056 1 div.ig-body > div.ig-step > ol > li
+run b /ar 1058 1 div.ig-body > div.ig-step > ol > li
+run a /ar 1052 1 div.ig-body > div.ig-step > ol > li
+run b /ar 1058 1 div.ig-body > div.ig-step > ol > li
+run a /ar 1080 0.99 div.ig-body > div.ig-step > ol > li
+run b /ar 1057 1 div.ig-body > div.ig-step > ol > li
+run a /ar 1054 0.99 div.ig-body > div.ig-step > ol > li
+run b /ar 1092 0.99 div.ig-body > div.ig-step > ol > li
+run a /ar 1053 1 div.ig-body > div.ig-step > ol > li
+run b /ar 1050 1 div.ig-body > div.ig-step > ol > li
+run a /ar 1060 1 div.ig-body > div.ig-step > ol > li
+run b /ar 1050 1 div.ig-body > div.ig-step > ol > li
+run a /ar 1055 1 div.ig-body > div.ig-step > ol > li
+run b /ar 1055 1 div.ig-body > div.ig-step > ol > li
+a /ar {"score":100,"fcp":1056,"lcp":1056,"tbt":47,"cls":0,"si":1076,"kb":518,"js":106,"css":18,"font":150,"img":216,"el":0,"doc":25,"fetch":1,"req":86}
+b /ar {"score":100,"fcp":1058,"lcp":1058,"tbt":52,"cls":0,"si":1058,"kb":493,"js":106,"css":18,"font":125,"img":216,"el":0,"doc":25,"fetch":1,"req":86}

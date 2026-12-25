@@ -1,0 +1,206 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 50 tests using 2 workers
+
+  ✓   2 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (9.0s)
+  ✓   3 [iphone] › e2e/continue.spec.ts:39:1 › the place is written in the page's language, beside the one of the recitation (2.9s)
+  ✓   4 [iphone] › e2e/continue.spec.ts:53:1 › a saved place that is not one changes nothing (2.8s)
+  ✘   1 [iphone] › e2e/continue.spec.ts:14:1 › the first visit has the usual words, and a place left in a surah comes back on the button (17.2s)
+  ✓   5 [iphone] › e2e/continue.spec.ts:60:1 › coming back to the home page inside a visit brings the newest place (7.0s)
+  ✘   6 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (9.1s)
+  ✓   7 [iphone] › e2e/continue.spec.ts:14:1 › the first visit has the usual words, and a place left in a surah comes back on the button (7.6s)
+  ✓   8 [iphone] › e2e/continue.spec.ts:39:1 › the place is written in the page's language, beside the one of the recitation (3.2s)
+  ✓   9 [iphone] › e2e/continue.spec.ts:53:1 › a saved place that is not one changes nothing (3.4s)
+  ✓  10 [iphone] › e2e/continue.spec.ts:60:1 › coming back to the home page inside a visit brings the newest place (4.0s)
+  ✓  11 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.5s)
+  ✓  12 [iphone] › e2e/continue.spec.ts:39:1 › the place is written in the page's language, beside the one of the recitation (2.9s)
+  ✓  14 [iphone] › e2e/continue.spec.ts:53:1 › a saved place that is not one changes nothing (3.6s)
+  ✓  13 [iphone] › e2e/continue.spec.ts:14:1 › the first visit has the usual words, and a place left in a surah comes back on the button (10.0s)
+  ✓  15 [iphone] › e2e/continue.spec.ts:60:1 › coming back to the home page inside a visit brings the newest place (4.2s)
+  ✓  17 [iphone] › e2e/continue.spec.ts:14:1 › the first visit has the usual words, and a place left in a surah comes back on the button (7.7s)
+  ✓  18 [iphone] › e2e/continue.spec.ts:39:1 › the place is written in the page's language, beside the one of the recitation (3.0s)
+  ✘  16 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (10.4s)
+  ✓  19 [iphone] › e2e/continue.spec.ts:53:1 › a saved place that is not one changes nothing (3.1s)
+  ✓  20 [iphone] › e2e/continue.spec.ts:60:1 › coming back to the home page inside a visit brings the newest place (4.2s)
+  ✓  22 [iphone] › e2e/continue.spec.ts:14:1 › the first visit has the usual words, and a place left in a surah comes back on the button (7.5s)
+  ✘  21 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (9.8s)
+  ✓  23 [iphone] › e2e/continue.spec.ts:39:1 › the place is written in the page's language, beside the one of the recitation (2.9s)
+  ✓  24 [iphone] › e2e/continue.spec.ts:53:1 › a saved place that is not one changes nothing (3.3s)
+  ✓  25 [iphone] › e2e/continue.spec.ts:60:1 › coming back to the home page inside a visit brings the newest place (4.1s)
+  ✓  26 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.7s)
+  ✓  28 [iphone] › e2e/continue.spec.ts:39:1 › the place is written in the page's language, beside the one of the recitation (3.3s)
+  ✓  29 [iphone] › e2e/continue.spec.ts:53:1 › a saved place that is not one changes nothing (3.3s)
+  ✓  27 [iphone] › e2e/continue.spec.ts:14:1 › the first visit has the usual words, and a place left in a surah comes back on the button (9.7s)
+  ✓  30 [iphone] › e2e/continue.spec.ts:60:1 › coming back to the home page inside a visit brings the newest place (3.9s)
+  ✓  31 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.5s)
+  ✓  33 [iphone] › e2e/continue.spec.ts:39:1 › the place is written in the page's language, beside the one of the recitation (3.2s)
+  ✓  34 [iphone] › e2e/continue.spec.ts:53:1 › a saved place that is not one changes nothing (3.7s)
+  ✓  32 [iphone] › e2e/continue.spec.ts:14:1 › the first visit has the usual words, and a place left in a surah comes back on the button (9.9s)
+  ✓  35 [iphone] › e2e/continue.spec.ts:60:1 › coming back to the home page inside a visit brings the newest place (3.9s)
+  ✓  36 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.7s)
+  ✓  38 [iphone] › e2e/continue.spec.ts:39:1 › the place is written in the page's language, beside the one of the recitation (3.3s)
+  ✓  39 [iphone] › e2e/continue.spec.ts:53:1 › a saved place that is not one changes nothing (3.4s)
+  ✓  37 [iphone] › e2e/continue.spec.ts:14:1 › the first visit has the usual words, and a place left in a surah comes back on the button (9.7s)
+  ✓  40 [iphone] › e2e/continue.spec.ts:60:1 › coming back to the home page inside a visit brings the newest place (3.8s)
+  ✓  41 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.5s)
+  ✓  43 [iphone] › e2e/continue.spec.ts:39:1 › the place is written in the page's language, beside the one of the recitation (3.2s)
+  ✓  44 [iphone] › e2e/continue.spec.ts:53:1 › a saved place that is not one changes nothing (3.3s)
+  ✓  42 [iphone] › e2e/continue.spec.ts:14:1 › the first visit has the usual words, and a place left in a surah comes back on the button (10.2s)
+  ✓  45 [iphone] › e2e/continue.spec.ts:60:1 › coming back to the home page inside a visit brings the newest place (3.8s)
+  ✓  46 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.6s)
+  ✓  48 [iphone] › e2e/continue.spec.ts:39:1 › the place is written in the page's language, beside the one of the recitation (3.6s)
+  ✓  49 [iphone] › e2e/continue.spec.ts:53:1 › a saved place that is not one changes nothing (3.3s)
+  ✓  47 [iphone] › e2e/continue.spec.ts:14:1 › the first visit has the usual words, and a place left in a surah comes back on the button (9.6s)
+  ✓  50 [iphone] › e2e/continue.spec.ts:60:1 › coming back to the home page inside a visit brings the newest place (3.1s)
+
+
+  1) [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.player')
+    Expected: "paused"
+    Received: "playing"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.player') with timeout 5000ms
+      - waiting for locator('.player')
+        6 × locator resolved to <section class="player" data-status="retrying" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "retrying"
+        6 × locator resolved to <section class="player" data-status="playing" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "playing"
+
+
+      129 |     await page.reload();
+      130 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+    > 131 |     await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
+          |                                           ^
+      132 |   });
+      133 |
+      134 |   test("sleep timer is reachable on phones via the panel", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:131:43
+
+    Error Context: test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.player')
+    Expected: "paused"
+    Received: "playing"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.player') with timeout 5000ms
+      - waiting for locator('.player')
+        6 × locator resolved to <section class="player" data-status="retrying" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "retrying"
+        7 × locator resolved to <section class="player" data-status="playing" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "playing"
+
+
+      129 |     await page.reload();
+      130 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+    > 131 |     await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
+          |                                           ^
+      132 |   });
+      133 |
+      134 |   test("sleep timer is reachable on phones via the panel", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:131:43
+
+    Error Context: test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat3/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat3/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat3/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.player')
+    Expected: "paused"
+    Received: "playing"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.player') with timeout 5000ms
+      - waiting for locator('.player')
+        6 × locator resolved to <section class="player" data-status="retrying" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "retrying"
+        7 × locator resolved to <section class="player" data-status="playing" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "playing"
+
+
+      129 |     await page.reload();
+      130 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+    > 131 |     await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
+          |                                           ^
+      132 |   });
+      133 |
+      134 |   test("sleep timer is reachable on phones via the panel", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:131:43
+
+    Error Context: test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat4/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat4/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat4/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [iphone] › e2e/continue.spec.ts:14:1 › the first visit has the usual words, and a place left in a surah comes back on the button 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/ar\/quran\/18#v18-24$/
+    Received string:  "http://localhost:4321/ar"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        - locator resolved to <html lang="ar" dir="rtl" data-theme="light" data-tiles="pending" data-tiles-ready="1" data-install="ios-safari" data-astro-transition="forward">…</html>
+        - unexpected value "http://localhost:4321/ar"
+
+
+      33 |   expect(Math.abs((await heroHeight(page)) - before)).toBeLessThanOrEqual(4);
+      34 |   await read(page).click();
+    > 35 |   await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/);
+         |                      ^
+      36 |   await expect(page.locator('[data-verse="18:24"]')).toBeInViewport();
+      37 | });
+      38 |
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/continue.spec.ts:35:22
+
+    Error Context: test-results/continue-the-first-visit-h-f46c4-ah-comes-back-on-the-button-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/continue-the-first-visit-h-f46c4-ah-comes-back-on-the-button-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/continue-the-first-visit-h-f46c4-ah-comes-back-on-the-button-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+    [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+    [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+    [iphone] › e2e/continue.spec.ts:14:1 › the first visit has the usual words, and a place left in a surah comes back on the button 
+  46 passed (2.6m)

@@ -1,0 +1,1630 @@
+{
+ "/fa": {
+  "a": {
+   "median": {
+    "score": 100,
+    "fcp": 1052,
+    "lcp": 1052,
+    "tbt": 48,
+    "cls": 0.02,
+    "si": 2343,
+    "kb": 518,
+    "js": 106,
+    "css": 18,
+    "font": 150,
+    "img": 216,
+    "el": 0,
+    "doc": 25,
+    "fetch": 1,
+    "req": 87
+   },
+   "runs": [
+    {
+     "score": 100,
+     "fcp": 1069,
+     "lcp": 1069,
+     "tbt": 48,
+     "cls": 0.02,
+     "si": 2347,
+     "kb": 518,
+     "js": 106,
+     "css": 18,
+     "font": 150,
+     "img": 216,
+     "el": 0,
+     "doc": 25,
+     "fetch": 1,
+     "req": 87
+    },
+    {
+     "score": 99,
+     "fcp": 1050,
+     "lcp": 1050,
+     "tbt": 122,
+     "cls": 0.02,
+     "si": 2518,
+     "kb": 518,
+     "js": 106,
+     "css": 18,
+     "font": 150,
+     "img": 216,
+     "el": 0,
+     "doc": 25,
+     "fetch": 1,
+     "req": 87
+    },
+    {
+     "score": 100,
+     "fcp": 1066,
+     "lcp": 1066,
+     "tbt": 36,
+     "cls": 0.02,
+     "si": 2073,
+     "kb": 518,
+     "js": 106,
+     "css": 18,
+     "font": 150,
+     "img": 216,
+     "el": 0,
+     "doc": 25,
+     "fetch": 1,
+     "req": 87
+    },
+    {
+     "score": 100,
+     "fcp": 1050,
+     "lcp": 1050,
+     "tbt": 15,
+     "cls": 0.019,
+     "si": 2013,
+     "kb": 518,
+     "js": 106,
+     "css": 18,
+     "font": 150,
+     "img": 216,
+     "el": 0,
+     "doc": 25,
+     "fetch": 1,
+     "req": 87
+    },
+    {
+     "score": 99,
+     "fcp": 1054,
+     "lcp": 1054,
+     "tbt": 131,
+     "cls": 0.02,
+     "si": 2345,
+     "kb": 518,
+     "js": 106,
+     "css": 18,
+     "font": 150,
+     "img": 216,
+     "el": 0,
+     "doc": 25,
+     "fetch": 1,
+     "req": 87
+    },
+    {
+     "score": 100,
+     "fcp": 1051,
+     "lcp": 1051,
+     "tbt": 17,
+     "cls": 0.02,
+     "si": 2383,
+     "kb": 518,
+     "js": 106,
+     "css": 18,
+     "font": 150,
+     "img": 216,
+     "el": 0,
+     "doc": 25,
+     "fetch": 1,
+     "req": 87
+    },
+    {
+     "score": 100,
+     "fcp": 1052,
+     "lcp": 1052,
+     "tbt": 61,
+     "cls": 0.02,
+     "si": 2316,
+     "kb": 518,
+     "js": 106,
+     "css": 18,
+     "font": 150,
+     "img": 216,
+     "el": 0,
+     "doc": 25,
+     "fetch": 1,
+     "req": 87
+    },
+    {
+     "score": 100,
+     "fcp": 1052,
+     "lcp": 1052,
+     "tbt": 42,
+     "cls": 0.02,
+     "si": 2343,
+     "kb": 518,
+     "js": 106,
+     "css": 18,
+     "font": 150,
+     "img": 216,
+     "el": 0,
+     "doc": 25,
+     "fetch": 1,
+     "req": 87
+    },
+    {
+     "score": 100,
+     "fcp": 1059,
+     "lcp": 1059,
+     "tbt": 62,
+     "cls": 0.02,
+     "si": 2148,
+     "kb": 518,
+     "js": 106,
+     "css": 18,
+     "font": 150,
+     "img": 216,
+     "el": 0,
+     "doc": 25,
+     "fetch": 1,
+     "req": 87
+    }
+   ],
+   "html": 162,
+   "dom": 1865,
+   "lcpEl": "div.ig-body > div.ig-step > ol > li",
+   "cls": "[{\"type\":\"table\",\"headings\":[{\"key\":\"node\",\"valueType\":\"node\",\"subItemsHeading\":{\"key\":\"extra\"},\"label\":\"Element\"},{\"key\":\"score\",\"valueType\":\"numeric\",\"subItemsHeading\":{\"key\":\"cause\",\"valueType\":\"text\"},\"granularity\":0.001,\"label\":\"Layout shift score\"}],\"items\":[{\"node\":{\"type\":\"text\",\"value\":\"Total\"},\"score\":0.02035268629296282},{\"node\":{\"type\":\"node\",\"lhId\":\"page-1-DIV\",\"path\":\"1,HTML,1,BODY,5,MAIN,2,SECTION,0,DIV\",\"selector\":\"body > main#content > section.hero > div.container\",\"boundingRect\":{\"top\":252,\"bottom\":704,\"left\":15,\"right\":397,\"width\":382,\"height\":452},\"snippet\":\"<div class=\\\"container hero-card\\\" data-astro-cid-5qqjv3h6=\\\"\\\">\",\"nodeLabel\":\"قرآن و دانش شما، در جیبتان\\n\\nگوش دهید · بخوانید · حفظ کنید · بفهمید — آنلاین و آ…\"},\"score\":0.02035268629296282,\"subItems\":{\"type\":\"subitems\",\"items\":[{\"extra\":{\"type\":\"url\",\"value\":\"https://localhost:4443/_astro/ibm-plex-sans-arabic-latin-400-normal.Bo5KPYvw.woff2\"},\"cause\":\"Web font\"}]}}]}]",
+   "long": [
+    {
+     "url": "https://localhost:4443/fa",
+     "duration": 132,
+     "startTime": 1170.106
+    },
+    {
+     "url": "Unattributable",
+     "duration": 106,
+     "startTime": 910.106
+    },
+    {
+     "url": "Unattributable",
+     "duration": 70,
+     "startTime": 1016.106
+    }
+   ],
+   "unusedJs": [
+    [
+     "client.Dq5US3Tk.js",
+     61,
+     38
+    ]
+   ],
+   "net": [
+    [
+     "/fa",
+     "Document",
+     25.2,
+     1,
+     "VeryHigh"
+    ],
+    [
+     "/_astro/ibm-plex-sans-arabic-arabic-400-normal.CyU-ddYS.woff2",
+     "Font",
+     41.9,
+     56,
+     "High"
+    ],
+    [
+     "/_astro/ibm-plex-sans-arabic-arabic-600-normal.0pRdybE_.woff2",
+     "Font",
+     44.7,
+     56,
+     "High"
+    ],
+    [
+     "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.DETu-iIL.js",
+     "Script",
+     0.8,
+     61,
+     "High"
+    ],
+    [
+     "/_astro/Base.D-No-KjZ.css",
+     "Stylesheet",
+     15.4,
+     62,
+     "VeryHigh"
+    ],
+    [
+     "/_astro/index.CLs_EHVj.css",
+     "Stylesheet",
+     2.8,
+     62,
+     "VeryHigh"
+    ],
+    [
+     "/_astro/page.CvB3G3kI.js",
+     "Script",
+     0.1,
+     63,
+     "High"
+    ],
+    [
+     "/_astro/Header.astro_astro_type_script_index_0_lang.B3smYXdT.js",
+     "Script",
+     0.2,
+     63,
+     "High"
+    ],
+    [
+     "/_astro/QuranIdAccount.astro_astro_type_script_index_0_lang.ijKyFwfI.js",
+     "Script",
+     0.7,
+     63,
+     "High"
+    ],
+    [
+     "/_astro/SiteSettings.astro_astro_type_script_index_0_lang.B3sCuFHj.js",
+     "Script",
+     0.3,
+     63,
+     "High"
+    ],
+    [
+     "/_astro/InstallGuide.astro_astro_type_script_index_0_lang.DzXLNN2-.js",
+     "Script",
+     0.5,
+     63,
+     "High"
+    ],
+    [
+     "/_astro/index.astro_astro_type_script_index_0_lang.DNo8gN3F.js",
+     "Script",
+     0.4,
+     63,
+     "High"
+    ],
+    [
+     "/_astro/BottomNav.astro_astro_type_script_index_0_lang.C5VQPRV-.js",
+     "Script",
+     0.1,
+     63,
+     "High"
+    ],
+    [
+     "/_astro/InstallPrompt.astro_astro_type_script_index_0_lang.TPG0aIUu.js",
+     "Script",
+     1,
+     64,
+     "High"
+    ],
+    [
+     "/_astro/Base.astro_astro_type_script_index_0_lang.AXAdAprS.js",
+     "Script",
+     0.6,
+     64,
+     "High"
+    ],
+    [
+     "/_astro/Tour.astro_astro_type_script_index_0_lang.pG3ipand.js",
+     "Script",
+     1,
+     64,
+     "High"
+    ],
+    [
+     "/_astro/Base.astro_astro_type_script_index_1_lang.DGQ128YK.js",
+     "Script",
+     5.4,
+     65,
+     "High"
+    ],
+    [
+     "/_astro/index.astro_astro_type_script_index_1_lang.BHAijE8-.js",
+     "Script",
+     1.3,
+     65,
+     "High"
+    ],
+    [
+     "/manifest.webmanifest",
+     "Manifest",
+     0.6,
+     81,
+     "Medium"
+    ],
+    [
+     "/_astro/AudioPlayer.BEgTqzG2.js",
+     "Script",
+     8.9,
+     102,
+     "High"
+    ],
+    [
+     "/_astro/client.Dq5US3Tk.js",
+     "Script",
+     61,
+     102,
+     "High"
+    ],
+    [
+     "/_astro/client.G4Vu_VDf.js",
+     "Script",
+     4.2,
+     102,
+     "High"
+    ],
+    [
+     "/_astro/prefetch.CbUG_QhQ.js",
+     "Script",
+     1.1,
+     102,
+     "High"
+    ],
+    [
+     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80…",
+     "Image",
+     0,
+     120,
+     "Low"
+    ],
+    [
+     "/_astro/ibm-plex-sans-arabic-latin-400-normal.Bo5KPYvw.woff2",
+     "Font",
+     18.8,
+     179,
+     "VeryHigh"
+    ],
+    [
+     "/icons/s/mushaf.webp",
+     "Image",
+     5.9,
+     172,
+     "Low"
+    ],
+    [
+     "/icons/s/quran-stories.webp",
+     "Image",
+     7.6,
+     172,
+     "Low"
+    ],
+    [
+     "/icons/s/surah-index.webp",
+     "Image",
+     5.8,
+     172,
+     "Low"
+    ],
+    [
+     "/icons/s/juz.webp",
+     "Image",
+     7.5,
+     172,
+     "Low"
+    ],
+    [
+     "/icons/s/hizb.webp",
+     "Image",
+     5.7,
+     173,
+     "Low"
+    ],
+    [
+     "/icons/s/sajdah.webp",
+     "Image",
+     7.3,
+     173,
+     "Low"
+    ],
+    [
+     "/icons/s/rabbana.webp",
+     "Image",
+     7.7,
+     173,
+     "Low"
+    ],
+    [
+     "/icons/s/tajweed-lessons.webp",
+     "Image",
+     6.9,
+     173,
+     "Low"
+    ],
+    [
+     "/icons/s/tajweed-practice.webp",
+     "Image",
+     7.5,
+     173,
+     "Low"
+    ],
+    [
+     "/icons/s/tajweed-quiz.webp",
+     "Image",
+     6.5,
+     173,
+     "Low"
+    ],
+    [
+     "/icons/s/memorisation-test.webp",
+     "Image",
+     7,
+     173,
+     "Low"
+    ],
+    [
+     "/icons/s/hadith.webp",
+     "Image",
+     6.4,
+     174,
+     "Low"
+    ],
+    [
+     "/icons/s/encyclopedia.webp",
+     "Image",
+     6.9,
+     174,
+     "Low"
+    ],
+    [
+     "/icons/s/names-of-allah.webp",
+     "Image",
+     6.9,
+     174,
+     "Low"
+    ],
+    [
+     "/icons/s/adhkar.webp",
+     "Image",
+     7.9,
+     174,
+     "Low"
+    ],
+    [
+     "/icons/s/qibla.webp",
+     "Image",
+     6.5,
+     175,
+     "Low"
+    ],
+    [
+     "/icons/s/prayer-times.webp",
+     "Image",
+     7.4,
+     175,
+     "Low"
+    ],
+    [
+     "/icons/c/spiral_calendar.webp",
+     "Image",
+     3.5,
+     175,
+     "Low"
+    ],
+    [
+     "/icons/s/saved-verses.webp",
+     "Image",
+     6.2,
+     175,
+     "Low"
+    ],
+    [
+     "/icons/s/explore.webp",
+     "Image",
+     7,
+     177,
+     "Low"
+    ],
+    [
+     "/icons/s/my-library.webp",
+     "Image",
+     6.4,
+     177,
+     "Low"
+    ],
+    [
+     "/icons/s/guides-articles.webp",
+     "Image",
+     8,
+     178,
+     "Low"
+    ],
+    [
+     "/icons/s/sources.webp",
+     "Image",
+     7.4,
+     178,
+     "Low"
+    ],
+    [
+     "/icons/s/install-app.webp",
+     "Image",
+     5.4,
+     178,
+     "Low"
+    ],
+    [
+     "/icons/s/quran.webp",
+     "Image",
+     7.7,
+     178,
+     "High"
+    ],
+    [
+     "/icons/s/reciters.webp",
+     "Image",
+     6.4,
+     178,
+     "Low"
+    ],
+    [
+     "/icons/s/quran-radio.webp",
+     "Image",
+     8.1,
+     178,
+     "Low"
+    ],
+    [
+     "/icons/s/khatmah.webp",
+     "Image",
+     7.1,
+     178,
+     "Low"
+    ],
+    [
+     "/icons/s/quran-topics.webp",
+     "Image",
+     7.3,
+     179,
+     "Low"
+    ],
+    [
+     "/icons/s/verse-video.webp",
+     "Image",
+     4.9,
+     179,
+     "Low"
+    ],
+    [
+     "/icons/s/memorisation.webp",
+     "Image",
+     6.8,
+     179,
+     "Low"
+    ],
+    [
+     "/icons/s/search.webp",
+     "Image",
+     6.8,
+     179,
+     "Low"
+    ],
+    [
+     "/_astro/qid.DDSBTtJe.js",
+     "Script",
+     0.9,
+     182,
+     "High"
+    ],
+    [
+     "/_astro/storage._T4ICyaH.js",
+     "Script",
+     0.6,
+     182,
+     "High"
+    ],
+    [
+     "/_astro/preload-helper.C_TS3VOc.js",
+     "Script",
+     0.9,
+     192,
+     "High"
+    ],
+    [
+     "/_astro/ayah-link.CxoGskyw.js",
+     "Script",
+     0.2,
+     192,
+     "High"
+    ],
+    [
+     "/_astro/flash.D09sCiX3.js",
+     "Script",
+     0.2,
+     192,
+     "High"
+    ],
+    [
+     "/_astro/html-text.N2tKQRod.js",
+     "Script",
+     0.3,
+     192,
+     "High"
+    ],
+    [
+     "/_astro/qcom.SXdB8lj8.js",
+     "Script",
+     1,
+     193,
+     "High"
+    ],
+    [
+     "/_astro/qf-translations.D0Fblwcp.js",
+     "Script",
+     0.1,
+     193,
+     "High"
+    ],
+    [
+     "/_astro/ui-text.CpqsY6_I.js",
+     "Script",
+     0.3,
+     193,
+     "High"
+    ],
+    [
+     "/_astro/panels.DAlmmkmr.js",
+     "Script",
+     0.9,
+     195,
+     "High"
+    ],
+    [
+     "/_astro/audio-busy.WXYapxKW.js",
+     "Script",
+     0.2,
+     195,
+     "High"
+    ],
+    [
+     "/_astro/notify.DLslkf9K.js",
+     "Script",
+     1.1,
+     196,
+     "High"
+    ],
+    [
+     "/_astro/react.CKh5T0An.js",
+     "Script",
+     2.9,
+     196,
+     "High"
+    ],
+    [
+     "/_astro/catalog.C0N24CkI.js",
+     "Script",
+     0.2,
+     196,
+     "High"
+    ],
+    [
+     "/_astro/focus.DwuzLex9.js",
+     "Script",
+     0.3,
+     196,
+     "High"
+    ],
+    [
+     "/_astro/mushaf-at.wpAd-cJR.js",
+     "Script",
+     0.2,
+     196,
+     "High"
+    ],
+    [
+     "/_astro/offline-audio.C4oSqUvY.js",
+     "Script",
+     0.8,
+     196,
+     "High"
+    ],
+    [
+     "/_astro/reciter-list.Cb97Mixx.js",
+     "Script",
+     0.6,
+     197,
+     "High"
+    ],
+    [
+     "/_astro/search-list.gzQ2W8oM.js",
+     "Script",
+     5.2,
+     197,
+     "High"
+    ],
+    [
+     "/_astro/jsx-runtime.B08O8uWM.js",
+     "Script",
+     0.3,
+     197,
+     "High"
+    ],
+    [
+     "/_astro/client.ChiJXsfH.js",
+     "Script",
+     0.1,
+     197,
+     "High"
+    ],
+    [
+     "/_astro/rolldown-runtime.D6EKPMGT.js",
+     "Script",
+     0.3,
+     197,
+     "High"
+    ],
+    [
+     "/_astro/arabic.Bn7fJ58F.js",
+     "Script",
+     0.5,
+     318,
+     "High"
+    ],
+    [
+     "/_astro/mic-audio.JF352d1w.js",
+     "Script",
+     0.7,
+     318,
+     "High"
+    ],
+    [
+     "/data/daily/359.json",
+     "Fetch",
+     0.9,
+     327,
+     "High"
+    ],
+    [
+     "/favicon.svg",
+     "Other",
+     0.5,
+     347,
+     "High"
+    ],
+    [
+     "/qf/verses/by_key/2:265?translations=29",
+     "Fetch",
+     0,
+     361,
+     "High"
+    ],
+    [
+     "/favicon.svg",
+     "Other",
+     0.5,
+     361,
+     "High"
+    ],
+    [
+     "/_astro/amiri-quran-arabic-400-normal.wRcqfVJx.woff2",
+     "Font",
+     44.7,
+     391,
+     "VeryHigh"
+    ],
+    [
+     "/_astro/tour-show.Dea4atCN.js",
+     "Script",
+     0,
+     1527,
+     "High"
+    ]
+   ]
+  },
+  "b": {
+   "median": {
+    "score": 100,
+    "fcp": 1056,
+    "lcp": 1056,
+    "tbt": 52,
+    "cls": 0.02,
+    "si": 2356,
+    "kb": 494,
+    "js": 106,
+    "css": 18,
+    "font": 125,
+    "img": 216,
+    "el": 0,
+    "doc": 26,
+    "fetch": 1,
+    "req": 87
+   },
+   "runs": [
+    {
+     "score": 100,
+     "fcp": 1079,
+     "lcp": 1079,
+     "tbt": 60,
+     "cls": 0.02,
+     "si": 2368,
+     "kb": 494,
+     "js": 106,
+     "css": 18,
+     "font": 125,
+     "img": 216,
+     "el": 0,
+     "doc": 26,
+     "fetch": 1,
+     "req": 87
+    },
+    {
+     "score": 99,
+     "fcp": 1050,
+     "lcp": 1050,
+     "tbt": 73,
+     "cls": 0.02,
+     "si": 2535,
+     "kb": 494,
+     "js": 106,
+     "css": 18,
+     "font": 125,
+     "img": 216,
+     "el": 0,
+     "doc": 26,
+     "fetch": 1,
+     "req": 87
+    },
+    {
+     "score": 100,
+     "fcp": 1056,
+     "lcp": 1056,
+     "tbt": 48,
+     "cls": 0.02,
+     "si": 2366,
+     "kb": 494,
+     "js": 106,
+     "css": 18,
+     "font": 125,
+     "img": 216,
+     "el": 0,
+     "doc": 26,
+     "fetch": 1,
+     "req": 87
+    },
+    {
+     "score": 100,
+     "fcp": 1055,
+     "lcp": 1055,
+     "tbt": 65,
+     "cls": 0.02,
+     "si": 2320,
+     "kb": 494,
+     "js": 106,
+     "css": 18,
+     "font": 125,
+     "img": 216,
+     "el": 0,
+     "doc": 26,
+     "fetch": 1,
+     "req": 87
+    },
+    {
+     "score": 100,
+     "fcp": 1060,
+     "lcp": 1060,
+     "tbt": 34,
+     "cls": 0.02,
+     "si": 2316,
+     "kb": 494,
+     "js": 106,
+     "css": 18,
+     "font": 125,
+     "img": 216,
+     "el": 0,
+     "doc": 26,
+     "fetch": 1,
+     "req": 87
+    },
+    {
+     "score": 100,
+     "fcp": 1059,
+     "lcp": 1059,
+     "tbt": 30,
+     "cls": 0.018,
+     "si": 2340,
+     "kb": 494,
+     "js": 106,
+     "css": 18,
+     "font": 125,
+     "img": 216,
+     "el": 0,
+     "doc": 26,
+     "fetch": 1,
+     "req": 87
+    },
+    {
+     "score": 100,
+     "fcp": 1051,
+     "lcp": 1051,
+     "tbt": 49,
+     "cls": 0.02,
+     "si": 2431,
+     "kb": 494,
+     "js": 106,
+     "css": 18,
+     "font": 125,
+     "img": 216,
+     "el": 0,
+     "doc": 26,
+     "fetch": 1,
+     "req": 87
+    },
+    {
+     "score": 100,
+     "fcp": 1050,
+     "lcp": 1050,
+     "tbt": 52,
+     "cls": 0.02,
+     "si": 2356,
+     "kb": 494,
+     "js": 106,
+     "css": 18,
+     "font": 125,
+     "img": 216,
+     "el": 0,
+     "doc": 26,
+     "fetch": 1,
+     "req": 87
+    },
+    {
+     "score": 100,
+     "fcp": 1056,
+     "lcp": 1056,
+     "tbt": 54,
+     "cls": 0.02,
+     "si": 2079,
+     "kb": 494,
+     "js": 106,
+     "css": 18,
+     "font": 125,
+     "img": 216,
+     "el": 0,
+     "doc": 26,
+     "fetch": 1,
+     "req": 87
+    }
+   ],
+   "html": 165,
+   "dom": 1866,
+   "lcpEl": "div.ig-body > div.ig-step > ol > li",
+   "cls": "[{\"type\":\"table\",\"headings\":[{\"key\":\"node\",\"valueType\":\"node\",\"subItemsHeading\":{\"key\":\"extra\"},\"label\":\"Element\"},{\"key\":\"score\",\"valueType\":\"numeric\",\"subItemsHeading\":{\"key\":\"cause\",\"valueType\":\"text\"},\"granularity\":0.001,\"label\":\"Layout shift score\"}],\"items\":[{\"node\":{\"type\":\"text\",\"value\":\"Total\"},\"score\":0.02035268629296282},{\"node\":{\"type\":\"node\",\"lhId\":\"page-1-DIV\",\"path\":\"1,HTML,1,BODY,5,MAIN,2,SECTION,0,DIV\",\"selector\":\"body > main#content > section.hero > div.container\",\"boundingRect\":{\"top\":252,\"bottom\":704,\"left\":15,\"right\":397,\"width\":382,\"height\":452},\"snippet\":\"<div class=\\\"container hero-card\\\" data-astro-cid-5qqjv3h6=\\\"\\\">\",\"nodeLabel\":\"قرآن و دانش شما، در جیبتان\\n\\nگوش دهید · بخوانید · حفظ کنید · بفهمید — آنلاین و آ…\"},\"score\":0.02035268629296282,\"subItems\":{\"type\":\"subitems\",\"items\":[{\"extra\":{\"type\":\"url\",\"value\":\"https://localhost:4444/_astro/ibm-plex-sans-arabic-latin-400-normal.Bo5KPYvw.woff2\"},\"cause\":\"Web font\"}]}}]}]",
+   "long": [
+    {
+     "url": "https://localhost:4444/fa",
+     "duration": 130,
+     "startTime": 1044
+    },
+    {
+     "url": "Unattributable",
+     "duration": 62,
+     "startTime": 907
+    },
+    {
+     "url": "Unattributable",
+     "duration": 57,
+     "startTime": 1174
+    }
+   ],
+   "unusedJs": [
+    [
+     "client.Dq5US3Tk.js",
+     61,
+     38
+    ]
+   ],
+   "net": [
+    [
+     "/fa",
+     "Document",
+     25.9,
+     1,
+     "VeryHigh"
+    ],
+    [
+     "/_astro/plex-arabic-400.D6qBzkdU.woff2",
+     "Font",
+     29.6,
+     32,
+     "High"
+    ],
+    [
+     "/_astro/plex-arabic-600.Dy52d4nb.woff2",
+     "Font",
+     31.7,
+     32,
+     "High"
+    ],
+    [
+     "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.DETu-iIL.js",
+     "Script",
+     0.8,
+     38,
+     "High"
+    ],
+    [
+     "/_astro/Base.guRjhL3Q.css",
+     "Stylesheet",
+     15.6,
+     39,
+     "VeryHigh"
+    ],
+    [
+     "/_astro/index.DLyW5q6n.css",
+     "Stylesheet",
+     2.9,
+     39,
+     "VeryHigh"
+    ],
+    [
+     "/_astro/page.CvB3G3kI.js",
+     "Script",
+     0.1,
+     39,
+     "High"
+    ],
+    [
+     "/_astro/Header.astro_astro_type_script_index_0_lang.B3smYXdT.js",
+     "Script",
+     0.2,
+     40,
+     "High"
+    ],
+    [
+     "/_astro/QuranIdAccount.astro_astro_type_script_index_0_lang.BBiCNAr9.js",
+     "Script",
+     0.7,
+     40,
+     "High"
+    ],
+    [
+     "/_astro/SiteSettings.astro_astro_type_script_index_0_lang.B3sCuFHj.js",
+     "Script",
+     0.3,
+     40,
+     "High"
+    ],
+    [
+     "/_astro/InstallGuide.astro_astro_type_script_index_0_lang.DzXLNN2-.js",
+     "Script",
+     0.5,
+     41,
+     "High"
+    ],
+    [
+     "/_astro/index.astro_astro_type_script_index_0_lang.DNo8gN3F.js",
+     "Script",
+     0.4,
+     41,
+     "High"
+    ],
+    [
+     "/_astro/BottomNav.astro_astro_type_script_index_0_lang.C5VQPRV-.js",
+     "Script",
+     0.1,
+     41,
+     "High"
+    ],
+    [
+     "/_astro/InstallPrompt.astro_astro_type_script_index_0_lang.TPG0aIUu.js",
+     "Script",
+     1,
+     42,
+     "High"
+    ],
+    [
+     "/_astro/Base.astro_astro_type_script_index_0_lang.BDcZDu-w.js",
+     "Script",
+     0.6,
+     42,
+     "High"
+    ],
+    [
+     "/_astro/Tour.astro_astro_type_script_index_0_lang.pG3ipand.js",
+     "Script",
+     1,
+     42,
+     "High"
+    ],
+    [
+     "/_astro/Base.astro_astro_type_script_index_1_lang.Dd8u3BFW.js",
+     "Script",
+     5.4,
+     43,
+     "High"
+    ],
+    [
+     "/_astro/index.astro_astro_type_script_index_1_lang.BlnOv2TY.js",
+     "Script",
+     1.3,
+     44,
+     "High"
+    ],
+    [
+     "/manifest.webmanifest",
+     "Manifest",
+     0.6,
+     58,
+     "Medium"
+    ],
+    [
+     "/_astro/AudioPlayer.BEgTqzG2.js",
+     "Script",
+     8.9,
+     76,
+     "High"
+    ],
+    [
+     "/_astro/client.Dq5US3Tk.js",
+     "Script",
+     61,
+     76,
+     "High"
+    ],
+    [
+     "/_astro/client.G4Vu_VDf.js",
+     "Script",
+     4.2,
+     82,
+     "High"
+    ],
+    [
+     "/_astro/prefetch.CbUG_QhQ.js",
+     "Script",
+     1.1,
+     82,
+     "High"
+    ],
+    [
+     "/_astro/qid.DDSBTtJe.js",
+     "Script",
+     0.9,
+     82,
+     "High"
+    ],
+    [
+     "/_astro/storage._T4ICyaH.js",
+     "Script",
+     0.6,
+     82,
+     "High"
+    ],
+    [
+     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80…",
+     "Image",
+     0,
+     92,
+     "Low"
+    ],
+    [
+     "/_astro/ibm-plex-sans-arabic-latin-400-normal.Bo5KPYvw.woff2",
+     "Font",
+     18.8,
+     155,
+     "VeryHigh"
+    ],
+    [
+     "/icons/s/mushaf.webp",
+     "Image",
+     5.9,
+     143,
+     "Low"
+    ],
+    [
+     "/icons/s/quran-stories.webp",
+     "Image",
+     7.6,
+     144,
+     "Low"
+    ],
+    [
+     "/icons/s/surah-index.webp",
+     "Image",
+     5.8,
+     144,
+     "Low"
+    ],
+    [
+     "/icons/s/juz.webp",
+     "Image",
+     7.5,
+     145,
+     "Low"
+    ],
+    [
+     "/icons/s/hizb.webp",
+     "Image",
+     5.7,
+     145,
+     "Low"
+    ],
+    [
+     "/icons/s/sajdah.webp",
+     "Image",
+     7.3,
+     145,
+     "Low"
+    ],
+    [
+     "/icons/s/rabbana.webp",
+     "Image",
+     7.7,
+     146,
+     "Low"
+    ],
+    [
+     "/icons/s/tajweed-lessons.webp",
+     "Image",
+     6.9,
+     146,
+     "Low"
+    ],
+    [
+     "/icons/s/tajweed-practice.webp",
+     "Image",
+     7.5,
+     146,
+     "Low"
+    ],
+    [
+     "/icons/s/tajweed-quiz.webp",
+     "Image",
+     6.5,
+     146,
+     "Low"
+    ],
+    [
+     "/icons/s/memorisation-test.webp",
+     "Image",
+     7,
+     146,
+     "Low"
+    ],
+    [
+     "/icons/s/hadith.webp",
+     "Image",
+     6.4,
+     146,
+     "Low"
+    ],
+    [
+     "/icons/s/encyclopedia.webp",
+     "Image",
+     6.9,
+     146,
+     "Low"
+    ],
+    [
+     "/icons/s/names-of-allah.webp",
+     "Image",
+     6.9,
+     146,
+     "Low"
+    ],
+    [
+     "/icons/s/adhkar.webp",
+     "Image",
+     7.9,
+     147,
+     "Low"
+    ],
+    [
+     "/icons/s/qibla.webp",
+     "Image",
+     6.5,
+     147,
+     "Low"
+    ],
+    [
+     "/icons/s/prayer-times.webp",
+     "Image",
+     7.4,
+     147,
+     "Low"
+    ],
+    [
+     "/icons/c/spiral_calendar.webp",
+     "Image",
+     3.5,
+     147,
+     "Low"
+    ],
+    [
+     "/icons/s/saved-verses.webp",
+     "Image",
+     6.2,
+     147,
+     "Low"
+    ],
+    [
+     "/icons/s/explore.webp",
+     "Image",
+     7,
+     153,
+     "Low"
+    ],
+    [
+     "/icons/s/my-library.webp",
+     "Image",
+     6.4,
+     153,
+     "Low"
+    ],
+    [
+     "/icons/s/guides-articles.webp",
+     "Image",
+     8,
+     154,
+     "Low"
+    ],
+    [
+     "/icons/s/sources.webp",
+     "Image",
+     7.4,
+     154,
+     "Low"
+    ],
+    [
+     "/icons/s/install-app.webp",
+     "Image",
+     5.4,
+     154,
+     "Low"
+    ],
+    [
+     "/icons/s/quran.webp",
+     "Image",
+     7.7,
+     154,
+     "High"
+    ],
+    [
+     "/icons/s/reciters.webp",
+     "Image",
+     6.4,
+     154,
+     "Low"
+    ],
+    [
+     "/icons/s/quran-radio.webp",
+     "Image",
+     8.1,
+     154,
+     "Low"
+    ],
+    [
+     "/icons/s/khatmah.webp",
+     "Image",
+     7.1,
+     154,
+     "Low"
+    ],
+    [
+     "/icons/s/quran-topics.webp",
+     "Image",
+     7.3,
+     155,
+     "Low"
+    ],
+    [
+     "/icons/s/verse-video.webp",
+     "Image",
+     4.9,
+     155,
+     "Low"
+    ],
+    [
+     "/icons/s/memorisation.webp",
+     "Image",
+     6.8,
+     155,
+     "Low"
+    ],
+    [
+     "/icons/s/search.webp",
+     "Image",
+     6.8,
+     155,
+     "Low"
+    ],
+    [
+     "/_astro/preload-helper.C_TS3VOc.js",
+     "Script",
+     0.9,
+     155,
+     "High"
+    ],
+    [
+     "/_astro/ui-text.CpqsY6_I.js",
+     "Script",
+     0.3,
+     155,
+     "High"
+    ],
+    [
+     "/_astro/panels.DAlmmkmr.js",
+     "Script",
+     0.9,
+     155,
+     "High"
+    ],
+    [
+     "/_astro/audio-busy.WXYapxKW.js",
+     "Script",
+     0.2,
+     156,
+     "High"
+    ],
+    [
+     "/_astro/notify.DLslkf9K.js",
+     "Script",
+     1.1,
+     156,
+     "High"
+    ],
+    [
+     "/_astro/ayah-link.CxoGskyw.js",
+     "Script",
+     0.2,
+     157,
+     "High"
+    ],
+    [
+     "/_astro/flash.D09sCiX3.js",
+     "Script",
+     0.2,
+     158,
+     "High"
+    ],
+    [
+     "/_astro/html-text.N2tKQRod.js",
+     "Script",
+     0.3,
+     158,
+     "High"
+    ],
+    [
+     "/_astro/qcom.SXdB8lj8.js",
+     "Script",
+     1,
+     158,
+     "High"
+    ],
+    [
+     "/_astro/qf-translations.D0Fblwcp.js",
+     "Script",
+     0.1,
+     159,
+     "High"
+    ],
+    [
+     "/_astro/react.CKh5T0An.js",
+     "Script",
+     2.9,
+     159,
+     "High"
+    ],
+    [
+     "/_astro/catalog.C0N24CkI.js",
+     "Script",
+     0.2,
+     160,
+     "High"
+    ],
+    [
+     "/_astro/focus.DwuzLex9.js",
+     "Script",
+     0.3,
+     160,
+     "High"
+    ],
+    [
+     "/_astro/mushaf-at.wpAd-cJR.js",
+     "Script",
+     0.2,
+     161,
+     "High"
+    ],
+    [
+     "/_astro/offline-audio.C4oSqUvY.js",
+     "Script",
+     0.8,
+     161,
+     "High"
+    ],
+    [
+     "/_astro/reciter-list.Cb97Mixx.js",
+     "Script",
+     0.6,
+     162,
+     "High"
+    ],
+    [
+     "/_astro/search-list.gzQ2W8oM.js",
+     "Script",
+     5.2,
+     162,
+     "High"
+    ],
+    [
+     "/_astro/jsx-runtime.B08O8uWM.js",
+     "Script",
+     0.3,
+     163,
+     "High"
+    ],
+    [
+     "/_astro/client.ChiJXsfH.js",
+     "Script",
+     0.1,
+     163,
+     "High"
+    ],
+    [
+     "/_astro/rolldown-runtime.D6EKPMGT.js",
+     "Script",
+     0.3,
+     164,
+     "High"
+    ],
+    [
+     "/_astro/arabic.Bn7fJ58F.js",
+     "Script",
+     0.5,
+     271,
+     "High"
+    ],
+    [
+     "/_astro/mic-audio.JF352d1w.js",
+     "Script",
+     0.7,
+     271,
+     "High"
+    ],
+    [
+     "/data/daily/359.json",
+     "Fetch",
+     0.9,
+     294,
+     "High"
+    ],
+    [
+     "/favicon.svg",
+     "Other",
+     0.5,
+     314,
+     "High"
+    ],
+    [
+     "/qf/verses/by_key/2:265?translations=29",
+     "Fetch",
+     0,
+     330,
+     "High"
+    ],
+    [
+     "/favicon.svg",
+     "Other",
+     0.5,
+     330,
+     "High"
+    ],
+    [
+     "/_astro/amiri-quran-arabic-400-normal.wRcqfVJx.woff2",
+     "Font",
+     44.7,
+     354,
+     "VeryHigh"
+    ],
+    [
+     "/_astro/tour-show.Dea4atCN.js",
+     "Script",
+     0,
+     1494,
+     "High"
+    ]
+   ]
+  }
+ }
+}
