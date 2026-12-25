@@ -31,8 +31,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  # Code scanning (the Security tab) is not available on this private repository
-  # without GitHub Code Security, so results are not uploaded there. The analysis
+  # Results are not uploaded to the Security tab: this was written while the repository was
+  # private, where code scanning needs GitHub Code Security. The analysis
   # still runs on every pull request; this job fails if it reports any finding,
   # and the SARIF file is kept as a run artifact.
   codeql:

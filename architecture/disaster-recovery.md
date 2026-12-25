@@ -1,16 +1,18 @@
 # Disaster recovery plan
 
+> Written on 2026-12-09, before the site opened. For a bad change today: revert its commit on `main`, and Cloudflare publishes the site as it was ([AGENTS.md](../AGENTS.md#undoing-a-change)). The nightly export and the drills below are not set up.
+
 Status: **designed**; the backup jobs and drills need the Cloudflare account (blocked). Targets are proposed for the current scale and need the owner's approval.
 
 ## What must survive
 
-| Asset                                          | Source of truth                                      | Recovery path                                           |
-| ---------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------- |
-| Reference data (Quran, reciters)               | `data/` in git (checksummed, locked)                 | Rebuild D1: migrations + `pnpm db:seed:generate` + seed |
-| Code and configuration                         | git (private repository)                             | Redeploy from a tag                                     |
-| Editorial content, reviews, audit log (future) | D1 production                                        | D1 Time Travel / nightly export                         |
-| User data (future accounts)                    | D1 production                                        | D1 Time Travel / nightly export                         |
-| Secrets                                        | Cloudflare secrets (`wrangler secret`), never in git | Re-issue from the owner's account                       |
+| Asset                                          | Source of truth                                                              | Recovery path                                           |
+| ---------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Reference data (Quran, reciters)               | `data/` in git and in the private `kunuzalmihrab-data` (checksummed, locked) | Rebuild D1: migrations + `pnpm db:seed:generate` + seed |
+| Code and configuration                         | git (public repository)                                                      | Redeploy from a tag                                     |
+| Editorial content, reviews, audit log (future) | D1 production                                                                | D1 Time Travel / nightly export                         |
+| User data (future accounts)                    | D1 production                                                                | D1 Time Travel / nightly export                         |
+| Secrets                                        | Cloudflare secrets (`wrangler secret`), never in git                         | Re-issue from the owner's account                       |
 
 ## Objectives (proposed)
 
