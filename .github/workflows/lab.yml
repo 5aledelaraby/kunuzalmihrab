@@ -4,6 +4,7 @@ on:
     branches: ["lab/home"]
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: lab-home-${{ github.sha }}
 jobs:
@@ -13,6 +14,7 @@ jobs:
       builds: ${{ steps.p.outputs.builds }}
       work: ${{ steps.p.outputs.work }}
       any: ${{ steps.p.outputs.any }}
+      reuse: ${{ steps.p.outputs.reuse }}
       suite: ${{ steps.p.outputs.suite }}
     steps:
       - uses: actions/checkout@v4
@@ -20,6 +22,7 @@ jobs:
         run: node lab/plan.mjs >> "$GITHUB_OUTPUT"
   build:
     needs: plan
+    if: needs.plan.outputs.reuse == ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -63,7 +66,7 @@ jobs:
           compression-level: 0
   go:
     needs: [plan, build]
-    if: needs.plan.outputs.any == 'true'
+    if: always() && needs.plan.outputs.any == 'true' && (needs.build.result == 'success' || needs.plan.outputs.reuse != '')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
@@ -78,6 +81,8 @@ jobs:
         with:
           pattern: dist-*
           path: /tmp/d
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.plan.outputs.reuse || github.run_id }}
       - name: Tools
         run: |
           for n in a b; do [ -f /tmp/d/dist-$n/dist.tar.zst ] && mkdir -p /tmp/$n && tar --zstd -xf /tmp/d/dist-$n/dist.tar.zst -C /tmp/$n; done; ls /tmp/a/dist | head -3
