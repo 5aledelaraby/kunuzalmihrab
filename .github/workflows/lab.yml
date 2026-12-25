@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      matrix: { shard: [1] }
+      matrix: { shard: [1, 2] }
     steps:
       - uses: actions/checkout@v4
         with: { ref: feat/notifications }
@@ -21,17 +21,12 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-      - run: bash scripts/fetch-private-data.sh
-        env: { DATA_TOKEN: "${{ secrets.DATA_TOKEN }}" }
-      - run: pnpm --filter @mihrab/website exec playwright install --with-deps webkit > /dev/null
       - run: |
-          pnpm db:seed:generate > /dev/null
-          pnpm --filter @mihrab/api db:local:reset > /dev/null
-          pnpm --filter @mihrab/website build > /tmp/b.log 2>&1 || { tail -50 /tmp/b.log; exit 1; }
-          mkdir -p /tmp/out
-          cat > apps/website/playwright.webkit.config.ts <<'X'
-          import { devices } from "@playwright/test";
-          import base from "./playwright.config";
-          export default { ...base, retries: 1, projects: [{ name: "iphone", use: { ...devices["iPhone 15 Pro"] } }] };
-          X
-          cp .lab/lab/diag.spec.ts apps/website/e2e/ && cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts e2e/diag.spec.ts e2e/fajr-reminder.spec.ts --reporter=line 2>&1 | grep -vE '^\s*$'
+          node .lab/lab/config.mjs; mkdir -p apps/website/dist/data/push; mkdir -p /tmp/out
+          echo '{"ar":{"dir":"rtl","brand":"k","welcome":"w","title":"t"}}' > apps/website/dist/data/push/words.json
+          cat apps/website/src/pages/data/push/words.json.ts | tail -20
+          echo '<!doctype html><title>x</title>' > apps/website/dist/index.html
+          echo 'self.addEventListener("push",(e)=>e.waitUntil(self.registration.showNotification("x")))' > apps/website/dist/sw.js
+          cp .lab/lab/fresh.mjs apps/website/
+          (cd apps/api; pnpm exec wrangler dev --config wrangler.lab.json --port 4321 > /tmp/w.log 2>&1 &)
+          sleep 12; cd apps/website; xvfb-run -a timeout 280 node fresh.mjs; grep -aE "refused|ERROR" /tmp/w.log | head
