@@ -1,7 +1,7 @@
 ---
 import "../styles/fonts.css";
-import arabicText from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url";
-import arabicBold from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2?url";
+import arabicText from "../assets/fonts/plex-arabic-400.woff2?url";
+import arabicBold from "../assets/fonts/plex-arabic-600.woff2?url";
 import latinText from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import quranFont from "@fontsource/amiri-quran/files/amiri-quran-arabic-400-normal.woff2?url";
 import "../styles/global.css";
@@ -43,7 +43,9 @@ interface Props {
 }
 const { locale, title, description, path, jsonLd = [], noindex = false, keywords = [], ogType = "website", articleDate, ogImage: ogImagePath, quranText = false } = Astro.props;
 const info = LOCALE_INFO[locale];
-/** The fonts of the first screen, asked for with the page instead of after its style sheet. */
+/** The fonts of the first screen, asked for with the page instead of after its style sheet. Both weights
+ * of the Arabic face: with the semibold left for later the home page moved while it opened (layout shift 0.10
+ * in Persian) and was no faster. */
 const firstFonts = [...(info.dir === "rtl" ? [arabicText, arabicBold] : [latinText]), ...(quranText ? [quranFont] : [])];
 const fullTitle = `${title} · ${t(locale, "brand.name")}`;
 /**
