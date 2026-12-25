@@ -1,0 +1,37 @@
+a-phone-light home shifts []
+a-phone-dark home shifts []
+a-small-light home shifts []
+a-laptop-light home shifts []
+b-phone-light home shifts []
+b-phone-dark home shifts []
+b-small-light home shifts []
+b-laptop-light home shifts [[0.0016,["#text"]]]
+install iphone ["iphone","browser",["اضغط زر المشاركة، أو افتح القائمة جنب العنوان واختر «مشاركة». | انزل واختر «إضافة إلى الشاشة الرئيسية»، ثم «إضافة»."]]
+install iphone-dark ["iphone","browser",["اضغط زر المشاركة، أو افتح القائمة جنب العنوان واختر «مشاركة». | انزل واختر «إضافة إلى الشاشة الرئيسية»، ثم «إضافة»."]]
+install chrome-on-iphone ["computer","browser",["ثبّت كنوز المحراب من كروم أو إيدج: أيقونة التثبيت في شريط العنوان."]]
+install android ["android","browser",["افتح قائمة المتصفح (⋮). | اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»."]]
+install facebook ["iphone","in-app",["اضغط زر المشاركة، أو افتح القائمة جنب العنوان واختر «مشاركة». | انزل واختر «إضافة إلى الشاشة الرئيسية»، ثم «إضافة»."]]
+install laptop ["computer","browser",["ثبّت كنوز المحراب من كروم أو إيدج: أيقونة التثبيت في شريط العنوان."]]
+install iphone-ru ["iphone","browser",["Нажмите кнопку «Поделиться» или откройте меню рядом с адресом и выберите «Поделиться». | Прокрутите вниз, выберите «На экран „Домой“», затем «Добавить»."]]
+install iphone-ur ["iphone","browser",["شیئر کا بٹن دبائیں، یا پتے کے ساتھ والا مینو کھول کر «شیئر» چنیں۔ | نیچے جائیں، «ہوم اسکرین میں شامل کریں» چنیں، پھر «شامل کریں»۔"]]
+phone-_ar {"ready":16,"none":0,"bad":[],"up":{"67":16},"after":"","press":["pressed",0]}
+phone-_ar_quran_2 {"ready":16,"none":0,"bad":[],"up":{"67":11,"99":1,"132":4},"after":"","press":["pressed",0]}
+phone-play-_ar_quran_2 {"ready":16,"none":0,"bad":[{"s":"ready","b":245,"bad":["<button type=\"button\" class=\"ab-btn\" data-play-ayah=\"2:19\" title=\"استمع من هنا\" aria-label"],"out":false},{"s":"ready","b":213,"bad":["<button type=\"button\" class=\"ab-btn\" data-play-ayah=\"2:20\" title=\"استمع من هنا\" aria-label"],"out":false}],"up":{"181":11,"213":1,"245":4},"after":"","press":["pressed",0]}
+phone-_en_quran_2 {"ready":16,"none":0,"bad":[],"up":{"67":12,"99":2,"132":1,"164":1},"after":"","press":["pressed",0]}
+phone-_ar_quran_page_3 {"ready":14,"none":2,"bad":[],"up":{"67":10,"99":1,"132":2,"164":1},"last":{"s":"","y":4003,"h":5119},"after":"","press":["not there",3950]}
+phone-_ar_quran_juz_1 {"ready":16,"none":0,"bad":[],"up":{"67":10,"99":3,"132":2,"164":1},"after":"","press":["pressed",0]}
+phone-_ar_reciters {"ready":16,"none":0,"bad":[],"up":{"67":16},"after":"","press":["pressed",0]}
+small-_ar {"ready":16,"none":0,"bad":[],"up":{"67":16},"after":"","press":["pressed",0]}
+small-_ar_quran_2 {"ready":16,"none":0,"bad":[{"s":"ready","b":132,"bad":["<button type=\"button\" class=\"ab-btn\" data-play-ayah=\"2:10\" title=\"استمع من هنا\" aria-label"],"out":false}],"up":{"67":12,"99":1,"132":3},"after":"","press":["pressed",0]}
+small-play-_ar_quran_2 {"ready":16,"none":0,"bad":[],"up":{"181":13,"213":1,"245":1,"277":1},"after":"","press":["pressed",0]}
+small-_en_quran_2 {"ready":16,"none":0,"bad":[],"up":{"67":12,"99":2,"164":2},"after":"","press":["pressed",0]}
+small-_ar_quran_page_3 {"ready":16,"none":0,"bad":[],"up":{"67":12,"99":1,"132":2,"196":1},"after":"","press":["not there",4585]}
+small-_ar_quran_juz_1 {"ready":16,"none":0,"bad":[],"up":{"67":12,"99":1,"132":3},"after":"","press":["pressed",0]}
+small-_ar_reciters {"ready":16,"none":0,"bad":[],"up":{"67":16},"after":"","press":["pressed",0]}
+laptop-_ar {"ready":16,"none":0,"bad":[],"up":{"12":16},"after":"","press":["pressed",0]}
+laptop-_ar_quran_2 {"ready":16,"none":0,"bad":[],"up":{"12":16},"after":"","press":["pressed",0]}
+laptop-play-_ar_quran_2 {"ready":16,"none":0,"bad":[],"up":{"134":16},"after":"","press":["pressed",0]}
+laptop-_en_quran_2 {"ready":16,"none":0,"bad":[],"up":{"12":16},"after":"","press":["pressed",0]}
+laptop-_ar_quran_page_3 {"ready":16,"none":0,"bad":[],"up":{"12":16},"after":"","press":["pressed",0]}
+laptop-_ar_quran_juz_1 {"ready":16,"none":0,"bad":[],"up":{"12":16},"after":"","press":["pressed",0]}
+laptop-_ar_reciters {"ready":16,"none":0,"bad":[],"up":{"12":16},"after":"","press":["pressed",0]}

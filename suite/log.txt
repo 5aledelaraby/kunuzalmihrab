@@ -1,0 +1,164 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 80 tests using 2 workers
+
+  ✓   1 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (7.0s)
+  ✓   3 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (3.5s)
+  ✓   2 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (14.3s)
+  ✓   5 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (2.7s)
+  ✓   6 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (1.7s)
+  ✓   7 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (1.6s)
+  ✘   4 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (10.6s)
+  ✓   8 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (2.4s)
+  ✓   9 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (2.9s)
+  ✓  10 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (2.5s)
+  ✓  11 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (2.1s)
+  ✓  13 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (4.0s)
+  ✓  12 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (7.8s)
+  ✓  14 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (4.0s)
+  ✓  15 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (2.8s)
+  ✓  16 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (2.4s)
+  ✓  17 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (2.9s)
+  ✓  18 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (3.0s)
+  ✓  19 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (2.8s)
+  ✓  20 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (2.1s)
+  ✓  21 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (1.8s)
+  ✓  23 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (4.5s)
+  ✓  22 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (8.9s)
+  ✓  24 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (4.0s)
+  ✓  26 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (2.1s)
+  ✓  25 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (3.3s)
+  ✓  27 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (2.7s)
+  ✓  28 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (3.5s)
+  ✓  29 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (2.9s)
+  ✓  30 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (2.2s)
+  ✓  31 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (1.9s)
+  ✓  33 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (4.0s)
+  ✓  32 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (5.8s)
+  ✓  35 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (2.6s)
+  ✓  34 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (4.2s)
+  ✓  36 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (2.5s)
+  ✓  37 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (2.5s)
+  ✓  38 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (2.9s)
+  ✓  39 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (2.8s)
+  ✓  40 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (2.3s)
+  ✓  41 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (1.9s)
+  ✓  43 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (4.3s)
+  ✓  42 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (7.8s)
+  ✓  44 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (3.9s)
+  ✓  45 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (3.0s)
+  ✓  46 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (2.2s)
+  ✓  47 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (2.8s)
+  ✓  48 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (3.1s)
+  ✓  49 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (2.8s)
+  ✓  50 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (2.5s)
+  ✓  51 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (2.1s)
+  ✓  52 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (5.7s)
+  ✓  53 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (4.1s)
+  ✓  55 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (2.8s)
+  ✓  54 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (4.4s)
+  ✓  56 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (2.5s)
+  ✓  57 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (2.8s)
+  ✓  58 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (3.1s)
+  ✓  59 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (2.8s)
+  ✓  60 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (2.2s)
+  ✓  61 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (1.9s)
+  ✓  63 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (4.2s)
+  ✓  62 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (8.4s)
+  ✓  64 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (4.2s)
+  ✓  65 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (3.1s)
+  ✓  66 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (2.3s)
+  ✓  67 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (2.8s)
+  ✓  68 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (3.3s)
+  ✓  69 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (2.8s)
+  ✓  70 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (2.4s)
+  ✓  71 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (2.2s)
+  ✓  73 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (4.0s)
+  ✓  72 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (8.0s)
+  ✓  74 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (3.5s)
+  ✓  75 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (3.1s)
+  ✓  76 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (2.4s)
+  ✓  77 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (2.6s)
+  ✓  78 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (3.0s)
+  ✓  80 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (2.3s)
+  ✘  79 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (8.3s)
+
+
+  1) [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation ───────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('player-title')
+    Expected substring: "الفاتحة"
+    Received string:    "سورة آل عمران"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('player-title') with timeout 5000ms
+      - waiting for getByTestId('player-title')
+        10 × locator resolved to <strong data-testid="player-title">سورة البقرة</strong>
+           - unexpected value "سورة البقرة"
+        4 × locator resolved to <strong data-testid="player-title">سورة آل عمران</strong>
+          - unexpected value "سورة آل عمران"
+
+
+      62 |     expect(await page.evaluate(() => (window as unknown as { __marker?: boolean }).__marker)).toBe(true);
+      63 |     await expect(page.locator(".player")).toBeVisible();
+    > 64 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+         |                                                    ^
+      65 |   });
+      66 |
+      67 |   test("a reciter page plays a chosen surah from that recitation", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:64:52
+
+    Error Context: test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.player')
+    Expected: "paused"
+    Received: "playing"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.player') with timeout 5000ms
+      - waiting for locator('.player')
+        6 × locator resolved to <section class="player" data-status="retrying" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "retrying"
+        7 × locator resolved to <section class="player" data-status="playing" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "playing"
+
+
+      129 |     await page.reload();
+      130 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+    > 131 |     await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
+          |                                           ^
+      132 |   });
+      133 |
+      134 |   test("sleep timer is reachable on phones via the panel", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:131:43
+
+    Error Context: test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat7/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat7/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat7/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation ────────
+    [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+  78 passed (2.7m)
