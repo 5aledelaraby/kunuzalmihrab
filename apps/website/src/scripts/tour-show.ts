@@ -24,7 +24,8 @@ const EDGE = 12;
 
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function target(step: TourStep): HTMLElement | null {
+function target(step: TourStep | undefined): HTMLElement | null {
+  if (!step) return null;
   return (
     [...document.querySelectorAll<HTMLElement>(step.on)].find((el) => {
       const r = el.getBoundingClientRect();
@@ -78,7 +79,7 @@ export function startTour(all: TourStep[], words: Words, told: Told): (() => voi
     let r = el?.getBoundingClientRect();
     if (!r?.width) {
       // The page has put another in its place (the reader's bar, when it sticks to the top).
-      el = steps[at] ? target(steps[at]) : null;
+      el = target(steps[at]);
       r = el?.getBoundingClientRect();
       if (!r) return;
     }
