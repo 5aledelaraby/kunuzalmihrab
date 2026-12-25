@@ -1,0 +1,295 @@
+{
+ "ar_quran_2_255_w402": {
+  "p": "/ar/quran/2/255",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 2913,
+  "axe": []
+ },
+ "ar_topics_w402": {
+  "p": "/ar/topics",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 22376,
+  "axe": []
+ },
+ "ar_quran_w402": {
+  "p": "/ar/quran",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 10808,
+  "axe": []
+ },
+ "ar_adhkar_w402": {
+  "p": "/ar/adhkar",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 3025,
+  "axe": []
+ },
+ "ar_books_riyad_salihin_3_w402": {
+  "p": "/ar/books/riyad-salihin#3",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "INPUT. 292x23"
+  ],
+  "h": 11400,
+  "axe": [
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "button[data-show=\"settings\"] :: Text inside the element is not included in the accessible name"
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "n": 1,
+    "ex": [
+     "html :: Page must have a level-one heading"
+    ]
+   }
+  ]
+ },
+ "ar_prayer_w402": {
+  "p": "/ar/prayer",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 4600,
+  "axe": []
+ },
+ "ar_radio_w402": {
+  "p": "/ar/radio",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 3058,
+  "axe": []
+ },
+ "ar_games_w402": {
+  "p": "/ar/games",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 1754,
+  "axe": []
+ },
+ "ar_contact_w402": {
+  "p": "/ar/contact",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ar",
+    "Facebook"
+   ]
+  ],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 1968,
+  "axe": []
+ },
+ "ar_library_w402": {
+  "p": "/ar/library",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 1717,
+  "axe": []
+ },
+ "ar_quran_juz_30_w402": {
+  "p": "/ar/quran/juz/30",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 215054,
+  "axe": []
+ },
+ "en_hifz_w402": {
+  "p": "/en/hifz",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ar",
+    "Surah Al-Fatihah"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "≈ 1 similar"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "≈ 6 similar"
+   ]
+  ],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 5699,
+  "axe": []
+ },
+ "en_w402": {
+  "p": "/en",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 310x22",
+   "A.daily-ref 109x22"
+  ],
+  "h": 7637,
+  "axe": []
+ },
+ "ur_w402": {
+  "p": "/ur",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 310x22",
+   "A.daily-ref 65x22"
+  ],
+  "h": 7273,
+  "axe": []
+ },
+ "fr_hijri_w402": {
+  "p": "/fr/hijri",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 3153,
+  "axe": []
+ },
+ "tr_quran_67_w402": {
+  "p": "/tr/quran/67",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 13570,
+  "axe": []
+ },
+ "ru_qibla_w402": {
+  "p": "/ru/qibla",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 3589,
+  "axe": []
+ },
+ "ar_tiles_320": {
+  "p": "/ar",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 228x22",
+   "A.daily-ref 85x22"
+  ],
+  "h": 8125
+ }
+}
