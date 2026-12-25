@@ -1,0 +1,70 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 8 tests using 2 workers
+
+  ✓  1 [iphone] › e2e/voice-search.spec.ts:87:1 › a reciter is found by saying the name, and the surah waits meanwhile (13.0s)
+  ✓  2 [iphone] › e2e/voice-search.spec.ts:114:1 › a row pressed while it still listens is chosen, and the surah goes on with it (13.3s)
+  ✓  3 [iphone] › e2e/voice-search.spec.ts:131:1 › a refused microphone is said in the list, and typing goes on (3.7s)
+  ✓  4 [iphone] › e2e/voice-search.spec.ts:145:1 › in the page's language; closing the list ends it (3.8s)
+  ✓  5 [iphone] › e2e/voice-search.spec.ts:161:1 › no button where the browser cannot hear (3.0s)
+  ✘  6 [iphone] › e2e/voice-search.spec.ts:206:3 › on iPhone, where the browser's own recognition hears once › three searches in a row are heard, each a short recording (7.3s)
+  ✓  7 [iphone] › e2e/voice-search.spec.ts:233:3 › on iPhone, where the browser's own recognition hears once › the day's allowance used up: it says so, and typing goes on (6.4s)
+  ✓  9 [iphone] › e2e/voice-search.spec.ts:245:3 › on iPhone, where the browser's own recognition hears once › closing the list while it listens sends nothing (5.1s)
+  ✘  8 [iphone] › e2e/voice-search.spec.ts:206:3 › on iPhone, where the browser's own recognition hears once › three searches in a row are heard, each a short recording (retry #1) (6.4s)
+
+
+  1) [iphone] › e2e/voice-search.spec.ts:206:3 › on iPhone, where the browser's own recognition hears once › three searches in a row are heard, each a short recording 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      224 |       await expect(sheet.locator("[role=option]:visible").first()).toContainText(name);
+      225 |       await expect(status(page)).toHaveAttribute("data-status", "playing");
+    > 226 |       expect(await open(page)).toBe(0);
+          |                                ^
+      227 |     }
+      228 |     // At most three seconds each (32 KB a second), and never the browser's own recognition.
+      229 |     for (const size of sizes) expect(size).toBeLessThan(96_044);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/voice-search.spec.ts:226:32
+
+    Error Context: test-results/voice-search-on-iPhone-whe-144dc-eard-each-a-short-recording-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/voice-search-on-iPhone-whe-144dc-eard-each-a-short-recording-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/voice-search-on-iPhone-whe-144dc-eard-each-a-short-recording-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      224 |       await expect(sheet.locator("[role=option]:visible").first()).toContainText(name);
+      225 |       await expect(status(page)).toHaveAttribute("data-status", "playing");
+    > 226 |       expect(await open(page)).toBe(0);
+          |                                ^
+      227 |     }
+      228 |     // At most three seconds each (32 KB a second), and never the browser's own recognition.
+      229 |     for (const size of sizes) expect(size).toBeLessThan(96_044);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/voice-search.spec.ts:226:32
+
+    Error Context: test-results/voice-search-on-iPhone-whe-144dc-eard-each-a-short-recording-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/voice-search-on-iPhone-whe-144dc-eard-each-a-short-recording-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/voice-search-on-iPhone-whe-144dc-eard-each-a-short-recording-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [iphone] › e2e/voice-search.spec.ts:206:3 › on iPhone, where the browser's own recognition hears once › three searches in a row are heard, each a short recording 
+  7 passed (40.2s)
