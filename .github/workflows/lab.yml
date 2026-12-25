@@ -24,11 +24,11 @@ jobs:
         env: { MIHRAB_ENV: production, MIHRAB_PUBLISH_PENDING: "true", SITE_URL: "https://kunuzalmihrab.com", PUBLIC_API_URL: "https://kunuzalmihrab.com" }
       - uses: actions/upload-artifact@v4
         with: { name: dist, path: /tmp/dist.tar.zst, retention-days: 1, compression-level: 0 }
-  real:
+  pictures:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 11
-    steps: &setup
+    steps:
       - uses: actions/checkout@v4
         with: { ref: feat/notifications }
       - uses: actions/checkout@v4
@@ -46,43 +46,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "out-${{ github.job }}", path: /tmp/out, retention-days: 1 }
-  pictures:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 11
-    steps: *setup
-  suite:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix: { shard: [1, 2, 3] }
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: feat/notifications }
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 24, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
-      - run: bash scripts/fetch-private-data.sh
-        env: { DATA_TOKEN: "${{ secrets.DATA_TOKEN }}" }
-      - run: pnpm --filter @mihrab/website exec playwright install --with-deps webkit > /dev/null
-      - run: |
-          pnpm db:seed:generate > /dev/null
-          pnpm --filter @mihrab/api db:local:reset > /dev/null
-          pnpm --filter @mihrab/website build > /tmp/b.log 2>&1 || { tail -50 /tmp/b.log; exit 1; }
-          mkdir -p /tmp/out
-          cat > apps/website/playwright.webkit.config.ts <<'X'
-          import { devices } from "@playwright/test";
-          import base from "./playwright.config";
-          export default { ...base, retries: 2, projects: [{ name: "iphone", use: { ...devices["iPhone 15 Pro"] } }] };
-          X
-          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts --shard ${{ matrix.shard }}/3 2>&1 | tee /tmp/out/webkit-${{ matrix.shard }}.txt | grep -vE '✓|^\s*$' | tail -150 || true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "out-suite-${{ matrix.shard }}", path: /tmp/out, retention-days: 1 }
   collect:
-    needs: [real, pictures, suite]
+    needs: [pictures]
     if: always()
     runs-on: ubuntu-latest
     steps:
