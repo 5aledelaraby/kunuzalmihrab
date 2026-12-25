@@ -668,8 +668,8 @@ async function init(D: Data) {
 const palmImg = typeof Image === "undefined" ? ({} as HTMLImageElement) : new Image();
 const wheatImg = typeof Image === "undefined" ? ({} as HTMLImageElement) : new Image();
 if (typeof Image !== "undefined") {
-  palmImg.src = "/brand/share-palm.png";
-  wheatImg.src = "/brand/share-wheat.png";
+  palmImg.src = "/brand/share-palm.webp";
+  wheatImg.src = "/brand/share-wheat.webp";
 }
 const rand = (i: number) => {
   const x = Math.sin(i * 12.9898) * 43758.5453;
