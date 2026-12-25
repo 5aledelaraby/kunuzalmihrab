@@ -4,6 +4,7 @@ import { OWNER } from "../lib/owner";
 import { articleWords } from "../lib/articles-i18n";
 import { ARTICLE_LOCALES, PUBLIC_SITE, sectionHref } from "../lib/site";
 import { SITE_GROUPS } from "../lib/site-groups";
+import Wordmark from "./Wordmark.astro";
 
 interface Props {
   locale: Locale;
@@ -14,6 +15,7 @@ const guidesWord = articleWords(guidesLocale);
 ---
 
 <footer class="site-footer">
+  <span class="foot-mark"><Wordmark height={44} markOnly /></span>
   <div class="container">
     <nav class="foot-groups" aria-label={t(locale, "footer.links")}>
       {
@@ -69,10 +71,45 @@ const guidesWord = articleWords(guidesLocale);
 
 <style>
   .site-footer {
-    border-block-start: 1px solid var(--color-border);
-    padding-block: var(--space-6);
+    position: relative;
+    isolation: isolate;
+    margin-block-start: var(--space-7);
+    padding-block: var(--space-7) var(--space-6);
     text-align: center;
     font-size: var(--text-sm);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface) 75%, var(--color-bg)), var(--color-bg));
+  }
+  /* A gold thread that fades out to the sides, with the site's star on it. */
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 1px;
+    background: linear-gradient(90deg, transparent, #c9a24f 30%, #c9a24f 70%, transparent);
+  }
+  /* The same quiet star pattern as the first card of the home page. */
+  .site-footer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23C9A24F' stroke-opacity='.14' stroke-width='1'%3E%3Crect x='25' y='25' width='30' height='30'/%3E%3Crect x='25' y='25' width='30' height='30' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 80px 80px;
+    background-position: center top;
+    mask-image: linear-gradient(180deg, #000, transparent 12rem);
+  }
+  .foot-mark {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 50%;
+    translate: -50% -50%;
+    padding-inline: var(--space-3);
+    background: var(--color-bg);
+    border-radius: 50%;
+  }
+  :global(html[dir="rtl"]) .foot-mark {
+    translate: 50% -50%;
   }
   .foot-groups {
     display: grid;
@@ -84,6 +121,7 @@ const guidesWord = articleWords(guidesLocale);
   .foot-title {
     margin: 0 0 var(--space-2);
     font-weight: 700;
+    color: var(--color-accent);
   }
   .foot-groups ul {
     list-style: none;
@@ -104,7 +142,6 @@ const guidesWord = articleWords(guidesLocale);
   .owner {
     margin-block: var(--space-2) 0;
     font-weight: 600;
-    letter-spacing: 0.01em;
   }
   .contact-line > span,
   .links > span {

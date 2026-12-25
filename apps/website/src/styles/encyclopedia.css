@@ -58,7 +58,7 @@
 .en-numbers strong {
   font-size: var(--text-lg);
   font-weight: 600;
-  color: color-mix(in srgb, var(--c) 72%, var(--color-text));
+  color: color-mix(in srgb, var(--c) var(--tint, 72%), var(--color-text));
 }
 .en-numbers span {
   font-size: var(--text-sm);
