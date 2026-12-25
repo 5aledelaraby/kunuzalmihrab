@@ -150,6 +150,20 @@ function offlinePage(path) {
   });
 }
 
+/**
+ * True when the styles and scripts a saved page asks for are saved too. Their names change with each
+ * release and the old files leave the site: without them the page would come up bare.
+ */
+async function isWhole(saved) {
+  const html = await saved.clone().text();
+  const files = new Set([...html.matchAll(/(?:href|src)="(\/_astro\/[^"]+\.(?:css|js))"/g)].map((m) => m[1]));
+  const found = await Promise.all([...files].map((f) => caches.match(f, MATCH)));
+  return found.every(Boolean);
+}
+
+const isAnswer = (res) =>
+  Boolean(res) && (res.ok || res.status === 404 || res.redirected || res.type === "opaqueredirect");
+
 /** Network first with a time limit when a saved copy exists; saved copy or offline page otherwise. */
 async function page(event, url) {
   const req = event.request;
@@ -171,8 +185,11 @@ async function page(event, url) {
   if (saved) {
     const slow = new Promise((resolve) => setTimeout(() => resolve(null), SLOW_MS));
     const fresh = await Promise.race([network.catch(() => null), slow]);
-    const moved = fresh?.redirected || fresh?.type === "opaqueredirect";
-    if (fresh && (fresh.ok || fresh.status === 404 || moved)) return fresh;
+    if (isAnswer(fresh)) return fresh;
+    if (!fresh && !(await isWhole(saved))) {
+      const late = await network.catch(() => null);
+      if (isAnswer(late)) return late;
+    }
     return saved;
   }
   try {
