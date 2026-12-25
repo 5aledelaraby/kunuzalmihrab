@@ -25,7 +25,7 @@ jobs:
           node .lab/lab/config.mjs; mkdir -p apps/website/dist/data/push; mkdir -p /tmp/out
           echo '{"ar":{"dir":"rtl","brand":"k","welcome":"w","title":"t"}}' > apps/website/dist/data/push/words.json
           cat apps/website/src/pages/data/push/words.json.ts | tail -20
-          echo '<!doctype html><title>x</title>' > apps/website/dist/index.html
+          mkdir -p apps/website/dist/ar/x; echo '<!doctype html><title>x</title>' > apps/website/dist/ar/x/index.html
           echo 'self.addEventListener("push",(e)=>e.waitUntil(self.registration.showNotification("x")))' > apps/website/dist/sw.js
           cp .lab/lab/fresh.mjs apps/website/
           (cd apps/api; pnpm exec wrangler dev --config wrangler.lab.json --port 4321 > /tmp/w.log 2>&1 &)
