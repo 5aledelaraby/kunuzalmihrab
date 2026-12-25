@@ -61,7 +61,7 @@ const jsonLd = [{
           <ul class="plain guide-list">
             {g.items.map((i) => (
               <li style={`--c:${i.c}`}>
-                <a class="card guide" href={i.href}>
+                <a class="card guide side-bar" href={i.href}>
                   <strong>{i.t.title}</strong>
                   <span>{i.t.description}</span>
                 </a>
@@ -101,7 +101,7 @@ const jsonLd = [{
     gap: var(--space-1);
     block-size: 100%;
     padding: var(--space-4);
-    border-inline-start: 4px solid var(--c);
+    --bar: var(--c);
     color: var(--color-text);
     text-decoration: none;
   }

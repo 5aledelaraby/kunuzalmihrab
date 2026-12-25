@@ -113,6 +113,10 @@ const num = (s: string) => (ar ? s.split(".").map((p) => formatNumber("ar", Numb
   }
   .hl-item {
     scroll-margin-block-start: 5rem;
+    /* A long book has hundreds of hadith on one page: those far from the screen are not laid out until they
+       come near. The size is an estimate that keeps the scrollbar steady. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 15rem;
   }
   .hl-item:target {
     border-color: var(--color-link);
@@ -132,7 +136,7 @@ const num = (s: string) => (ar ? s.split(".").map((p) => formatNumber("ar", Numb
     padding: 0.2rem 0.6rem;
     border-radius: var(--radius-pill);
     background: color-mix(in srgb, #a8473f 12%, var(--color-surface));
-    color: #a8473f;
+    color: color-mix(in srgb, #a8473f var(--tint, 100%), var(--color-text));
     font-weight: 700;
     text-decoration: none;
     font-variant-numeric: tabular-nums;
