@@ -309,6 +309,7 @@ export const ur: Translated = {
   "common.close": "بند کریں",
   "common.remove": "ہٹائیں",
   "common.all": "سب",
+  "common.toTop": "صفحے کے شروع پر واپس",
   "common.findInList": "اس فہرست میں تلاش کریں",
   "install.otherDevices": "دوسرے آلات",
   "install.fullPage": "مکمل صفحہ",

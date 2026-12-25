@@ -308,6 +308,7 @@ export const ru: Translated = {
   "common.close": "Закрыть",
   "common.remove": "Удалить",
   "common.all": "Все",
+  "common.toTop": "Наверх",
   "common.findInList": "Поиск по списку",
   "install.otherDevices": "Другие устройства",
   "install.fullPage": "Вся страница",

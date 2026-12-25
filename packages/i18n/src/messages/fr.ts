@@ -313,6 +313,7 @@ export const fr: Translated = {
   "common.close": "Fermer",
   "common.remove": "Retirer",
   "common.all": "Tout",
+  "common.toTop": "Revenir en haut",
   "common.findInList": "Rechercher dans la liste",
   "install.otherDevices": "Autres appareils",
   "install.fullPage": "La page complète",

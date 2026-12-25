@@ -243,6 +243,8 @@ const byHand = () => {
 };
 window.addEventListener("wheel", byHand, { passive: true });
 window.addEventListener("touchmove", byHand, { passive: true });
+// «Back to the top» (scripts/to-top.ts) leaves the ayah as well.
+window.addEventListener("kunuz:left-ayah", byHand);
 window.addEventListener("keydown", (e) => {
   const t = e.target as HTMLElement | null;
   if (SCROLL_KEYS.has(e.key) && !t?.closest("input, textarea, select, [contenteditable]")) byHand();

@@ -308,6 +308,7 @@ export const fa: Translated = {
   "common.close": "بستن",
   "common.remove": "حذف",
   "common.all": "همه",
+  "common.toTop": "بازگشت به بالای صفحه",
   "common.findInList": "جستجو در این فهرست",
   "install.otherDevices": "دستگاه‌های دیگر",
   "install.fullPage": "صفحهٔ کامل",

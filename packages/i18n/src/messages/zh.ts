@@ -303,6 +303,7 @@ export const zh: Translated = {
   "common.close": "关闭",
   "common.remove": "移除",
   "common.all": "全部",
+  "common.toTop": "返回顶部",
   "common.findInList": "在列表中搜索",
   "install.otherDevices": "其他设备",
   "install.fullPage": "完整页面",

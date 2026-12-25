@@ -307,6 +307,7 @@ export const vi: Translated = {
   "common.close": "Đóng",
   "common.remove": "Xóa",
   "common.all": "Tất cả",
+  "common.toTop": "Về đầu trang",
   "common.findInList": "Tìm trong danh sách này",
   "install.otherDevices": "Thiết bị khác",
   "install.fullPage": "Trang đầy đủ",

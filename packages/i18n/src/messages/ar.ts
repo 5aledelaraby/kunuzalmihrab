@@ -365,6 +365,7 @@ export const ar = {
   "common.close": "إغلاق",
   "common.remove": "إزالة",
   "common.all": "الكل",
+  "common.toTop": "ارجع لأول الصفحة",
   "common.findInList": "ابحث في القائمة",
   "install.otherDevices": "أجهزة أخرى",
   "install.fullPage": "الصفحة الكاملة",

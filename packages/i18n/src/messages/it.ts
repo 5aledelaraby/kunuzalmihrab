@@ -311,6 +311,7 @@ export const it: Translated = {
   "common.close": "Chiudi",
   "common.remove": "Rimuovi",
   "common.all": "Tutti",
+  "common.toTop": "Torna in alto",
   "common.findInList": "Cerca nell'elenco",
   "install.otherDevices": "Altri dispositivi",
   "install.fullPage": "La pagina completa",

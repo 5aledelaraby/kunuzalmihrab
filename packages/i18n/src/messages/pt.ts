@@ -309,6 +309,7 @@ export const pt: Translated = {
   "common.close": "Fechar",
   "common.remove": "Remover",
   "common.all": "Tudo",
+  "common.toTop": "Voltar ao topo",
   "common.findInList": "Pesquisar na lista",
   "install.otherDevices": "Outros aparelhos",
   "install.fullPage": "A página completa",
