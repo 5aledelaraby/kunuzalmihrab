@@ -125,3 +125,34 @@ for (const p of ["hifz", "media"])
     await page.waitForTimeout(300);
     await look(page, `voice-${p}-2listening`, "details[open].list-pick");
   });
+
+for (const file of ["silence.mp3", "tone-30s.mp3"])
+  test(`debug ${file}`, async ({ page }) => {
+    await quiet(page);
+    await page.addInitScript(EAR);
+    await page.addInitScript(() => {
+      const t0 = performance.now();
+      const say = (...x: unknown[]) => console.log("DBG", Math.round(performance.now() - t0), ...x);
+      for (const n of ["kunuz:control", "kunuz:recitation", "kunuz:voice"]) window.addEventListener(n, (e) => say(n, JSON.stringify((e as CustomEvent).detail)));
+      window.addEventListener("popstate", () => say("popstate"));
+      document.addEventListener("click", (e) => say("click", (e.target as Element).textContent?.slice(0, 40)), true);
+      setInterval(() => { const p = document.querySelector<HTMLElement>(".player"); if (!p) return; const now = [p.dataset.status, p.querySelector("[data-testid=player-title]")?.textContent, p.querySelector("[data-testid=player-reciter]")?.textContent, document.querySelector(".toast,[role=status].player-toast")?.textContent].join("|"); if (now !== (window as any).was) { (window as any).was = now; say(now); } }, 30);
+    });
+    page.on("console", (m) => m.text().startsWith("DBG") && console.log(test.info().project.name, m.text()));
+    page.on("pageerror", (e) => console.log("PAGEERROR", e.message));
+    page.on("request", (r) => r.url().includes("audio-timing") && console.log("REQ", r.url()));
+    page.on("requestfailed", (r) => console.log("FAILED", r.url(), r.failure()?.errorText));
+    const body = readFileSync("e2e/fixtures/" + file);
+    await page.route("**/*.mp3", (r) => r.fulfill({ body, contentType: "audio/mpeg" }));
+    await page.goto("/ar/quran/1");
+    await page.locator("[data-play-surah]").click();
+    await page.locator(".player[data-status=playing]").waitFor();
+    await page.getByTestId("player-reciter").click();
+    const sheet = page.getByRole("dialog", { name: "اختر القارئ" });
+    await sheet.locator(".sl-mic").click();
+    await page.waitForTimeout(200);
+    await page.evaluate(() => (window as any).sayIt("الحصري", false));
+    await sheet.locator("[role=option]:visible").first().click();
+    await page.waitForTimeout(4000);
+    console.log(test.info().project.name, file, await page.getByTestId("player-reciter").textContent());
+  });
