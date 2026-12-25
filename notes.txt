@@ -1,0 +1,25 @@
+iphone-ar_quran_page_50: no target: reader .tb-play | reader [data-recitation-picker] > summary
+iphone-ar_home: step 4 {"over":0,"t":599,"b":665,"h":659,"out":false}
+iphone-ar_quran_page_50: step 3 {"over":0,"t":-6,"b":6,"h":659,"out":false}
+iphone-ar_quran_36: step 5 {"over":0,"t":-6,"b":6,"h":659,"out":false}
+iphone-ar_topics_patience: no target: home [data-hero-play] | home .hero-search | home [data-tiles-root] .tiles
+iphone-ar_topics_patience: step 1 {"over":0,"t":599,"b":665,"h":659,"out":false}
+iphone-ar_hifz: no target: hifz [data-identify]
+iphone-ar_prayer: no target: prayer [data-compass]
+iphone-ur_hifz: no target: hifz [data-identify]
+iphone-fr_quran_36: step 4 {"over":0,"t":-6,"b":6,"h":659,"out":false}
+iphone-th_prayer: no target: prayer [data-compass] | prayer [data-list-filter]
+iphone-bn_adhkar: no target: adhkar [data-list-filter]
+iphone-zh_home: step 4 {"over":0,"t":599,"b":665,"h":659,"out":false}
+android-ar_home: step 4 {"over":0,"t":779,"b":845,"h":839,"out":false}
+laptop-ar_home: no target: home .tab-more > summary
+laptop-ar_quran_36: no target: reader [data-recitation-picker] > summary
+laptop-ar_quran_page_50: no target: reader .tb-play | reader [data-recitation-picker] > summary
+laptop-ar_quran_page_50: step 3 {"over":0,"t":-6,"b":6,"h":768,"out":false}
+laptop-ar_quran_36: step 5 {"over":0,"t":-6,"b":6,"h":768,"out":false}
+laptop-ar_topics_patience: no target: home [data-hero-play] | home .hero-search | home [data-tiles-root] .tiles | home .tab-more > summary
+laptop-fr_quran_36: no target: reader [data-recitation-picker] > summary
+laptop-th_prayer: no target: prayer [data-list-filter]
+laptop-fr_quran_36: step 4 {"over":0,"t":-6,"b":6,"h":768,"out":false}
+laptop-bn_adhkar: no target: adhkar [data-list-filter]
+laptop-zh_home: no target: home .tab-more > summary
