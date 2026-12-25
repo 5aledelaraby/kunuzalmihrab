@@ -7,34 +7,19 @@ const dev = { ...devices[WK ? "iPhone 15 Pro" : "Pixel 7"], ignoreHTTPSErrors: t
 const open = async (url, theme, closed = true) => {
   const c = await b.newContext(dev), p = await c.newPage();
   p.on("pageerror", (e) => console.log("ERR", url, String(e).slice(0, 200)));
-  await p.addInitScript(([t, closed]) => { if (t) localStorage.setItem("kunuz:v1:theme2", JSON.stringify(t)); localStorage.setItem("kunuz:v1:tour", JSON.stringify({ off: true })); }, [theme, closed]);
+  await p.addInitScript(([t, closed]) => { if (t) localStorage.setItem("kunuz:v1:theme2", JSON.stringify(t)); localStorage.setItem("kunuz:v2:install", JSON.stringify({ closed: Date.now() })); localStorage.setItem("kunuz:v1:tour", JSON.stringify({ off: true })); }, [theme, closed]);
   await p.goto(url, { waitUntil: "load" }); await p.waitForTimeout(1200);
   return [c, p];
 };
-for (const [v, base] of versions()) {
-  for (const [step, wait] of [[150, 120], [600, 60]]) {
-    const [c, p] = await open(base + "/ar");
-    const rows = [];
-    let shot = false;
-    for (let y = 0; y < 2600; y += step) {
-      await p.evaluate((y) => scrollTo(0, y), y); await p.waitForTimeout(wait);
-      const r = await p.evaluate(() => { const l = document.querySelector(".tiles > li"); return [Math.round(scrollY), document.documentElement.dataset.tiles, Math.round(document.querySelector("[data-tiles-root]").getBoundingClientRect().top), getComputedStyle(l).opacity, Math.round(l.getBoundingClientRect().top)]; });
-      rows.push(r.join("/"));
-      if (!shot && r[2] < 100) { shot = true; await p.waitForTimeout(1200); await p.screenshot({ path: `${out}/${v}-tiles-${step}.jpg`, type: "jpeg", quality: 70 }); }
-    }
-    await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(1500);
-    console.log(v, step, rows.join(" "), "| end", await p.evaluate(() => [document.documentElement.dataset.tiles, ...[...document.querySelectorAll(".tiles > li")].slice(0, 4).map((l) => getComputedStyle(l).opacity)].join(",")));
-    await p.screenshot({ path: `${out}/${v}-full-${step}.jpg`, type: "jpeg", quality: 60, fullPage: true, clip: { x: 0, y: 0, width: 390, height: 3400 } });
-    await c.close();
-  }
-}
 const [v, base] = versions().at(-1);
 const shot = (p, n) => p.screenshot({ path: `${out}/idea-${n}.jpg`, type: "jpeg", quality: 85 });
+const tall = (p, n) => p.screenshot({ path: `${out}/idea-${n}.jpg`, type: "jpeg", quality: 80, fullPage: true, clip: { x: 0, y: 0, width: 393, height: 1500 } });
 for (const theme of [null, "dark"]) {
   const t = theme ?? "light";
   { const [c, p] = await open(base + "/ar", theme); await shot(p, `1-before-${t}`);
-    await p.evaluate(() => { const h = document.querySelector(".hero"), i = h.previousElementSibling, d = document.querySelector("[data-daily]"), n = document.querySelector("[data-tiles-root]"); console.log(i?.className); n.before(d); d.style.marginBlock = "1rem"; n.after(i); });
-    await p.waitForTimeout(600); await shot(p, `1-after-${t}`); await c.close(); }
+    await tall(p, `1-tall-before-${t}`);
+    await p.evaluate(async () => { const g = document.querySelector("[data-install-guide]"), d = document.querySelector("[data-daily]"), n = document.querySelector("[data-tiles-root]"); const x = new DOMParser().parseFromString(await (await fetch("/ar/topics")).text(), "text/html").querySelector("[data-install-guide]"); g.remove(); document.querySelector(".hero").after(document.importNode(x, true)); n.before(d); d.style.marginBlock = "1rem"; document.documentElement.dataset.tiles = "in"; });
+    await p.waitForTimeout(600); await shot(p, `1-after-${t}`); await tall(p, `1-tall-after-${t}`); await c.close(); }
   for (const [n, path] of [["2", "/ar/stories/adam"]]) { const [c, p] = await open(base + path, theme); await shot(p, `${n}-before-${t}`);
     await p.addStyleTag({ content: "main h1{font-family:'IBM Plex Sans Arabic',sans-serif!important;font-size:1.75rem!important;font-weight:700!important;line-height:1.45!important;margin-block-end:.75rem!important}" }); await p.waitForTimeout(400); await shot(p, `${n}-after-${t}`); await c.close(); }
   { const [c, p] = await open(base + "/ar/quran/2", theme); await p.evaluate(() => scrollTo(0, 3000)); await p.waitForTimeout(600); await shot(p, `3-before-${t}`);
