@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expandPlayer, stubAudio } from "./helpers";
+import { expandPlayer, stubAudio, openReciters } from "./helpers";
 
 test.describe("audio player", () => {
   test("listen plays the surah from the default recitation", async ({ page }) => {
@@ -109,12 +109,12 @@ test.describe("audio player", () => {
     await expect(page.locator(".player")).toHaveAttribute("data-status", "playing");
     const audio = page.getByTestId("audio");
     const before = await audio.evaluate((a: HTMLAudioElement) => a.src);
-    const picker = page.locator("[data-recitation-picker] select");
-    const other = await picker.evaluate(
-      (s: HTMLSelectElement) =>
-        [...s.options].find((o) => o.value !== s.value && Number(o.value) < 900000)?.value,
-    );
-    await picker.selectOption(other ?? "");
+    const sheet = await openReciters(page);
+    const other = sheet.locator('[role=option][aria-selected=false]:not([data-recitation^="900"])').first();
+    const id = await other.getAttribute("data-recitation");
+    await other.click();
+    await expect(sheet).toBeHidden();
+    await expect(page.locator("[data-recitation-picker]")).toHaveAttribute("data-value", id ?? "");
     await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => a.src)).not.toBe(before);
     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
     await expect(page.locator(".player")).toHaveAttribute("data-status", "playing");

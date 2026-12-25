@@ -139,6 +139,7 @@ for (const theme of ["sepia", "dark"])
     if (theme === "dark") await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     for (const [open, panel] of [
       ["[data-memo] > summary", "[data-memo] > .qc-pop"],
+      ["[data-recitation-picker] > summary", "[data-recitation-picker] > .qc-pop"],
       ["[data-open-settings]", "[data-settings] > .qc-pop"],
       ["[data-surah-nav] > summary", "[data-surah-nav] > .qc-pop"],
       ["header .lang-pick > summary", "header .lang-pick > .qc-pop"],

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { ayahs } from "./helpers";
+import { ayahs, openReciters } from "./helpers";
 
 test.describe("layout, language and SEO", () => {
   test("root redirects to Arabic, which is RTL", async ({ page }) => {
@@ -376,20 +376,74 @@ test.describe("reciter picker and listening from an ayah", () => {
   test("lists recitations with follow-along first and remembers the choice", async ({ page }) => {
     await page.route("**/audio-timing/reads.json", (r) => r.fulfill({ json: { recitations: [123] } }));
     await page.goto("/ar/quran/36");
-    const select = page.locator("[data-recitation-picker] select");
-    await expect(select).toBeVisible();
+    const picker = page.locator("[data-recitation-picker]");
+    const groups = (await openReciters(page)).locator("[role=group]");
     // Quran.com recitations (word by word) first, then ayah follow-along, then the rest.
-    await expect(select.locator("optgroup").first()).toHaveAttribute(
-      "label",
+    await expect(groups.locator(".rp-title")).toHaveText([
       "مع تتبّع كلمة بكلمة (Quran.com)",
-    );
-    await expect(select.locator("optgroup").nth(1)).toHaveAttribute("label", "مع تتبّع الآيات");
-    await expect(select.locator("optgroup").nth(1).locator("option")).toHaveCount(1);
-    expect(await select.locator("option").count()).toBeGreaterThan(50);
-    const other = await select.locator("optgroup").nth(2).locator("option").first().getAttribute("value");
-    await select.selectOption(other ?? "");
+      "مع تتبّع الآيات",
+      "تلاوات أخرى",
+    ]);
+    await expect(groups.nth(1).locator("[role=option]")).toHaveCount(1);
+    expect(await groups.locator("[role=option]").count()).toBeGreaterThan(50);
+    const other = groups.nth(2).locator("[role=option]").first();
+    const id = await other.getAttribute("data-recitation");
+    await other.click();
+    await expect(picker).toHaveAttribute("data-value", id ?? "");
     await page.reload();
-    await expect(page.locator("[data-recitation-picker] select")).toHaveValue(other ?? "");
+    await expect(picker).toHaveAttribute("data-value", id ?? "");
+  });
+
+  test("finds a reciter by a part of the name", async ({ page }) => {
+    await page.goto("/ar/quran/38");
+    const sheet = await openReciters(page);
+    const search = sheet.getByRole("searchbox", { name: "ابحث عن قارئ" });
+    const shown = sheet.locator("[role=option]:visible");
+    const all = await shown.count();
+    for (const typed of ["المنشاوى", "منشاوي", "Minshawi"]) {
+      await search.fill(typed);
+      await expect(shown.first()).toContainText("المنشاوي");
+      expect(await shown.count()).toBeLessThan(15);
+    }
+    // One reciter, several recitations: each row says which one it is.
+    await search.fill("عبدالباسط مجود");
+    await expect(shown.first()).toContainText("عبد الباسط عبد الصمد");
+    await expect(shown.first()).toContainText("مجود");
+    await search.fill("زززز");
+    await expect(shown).toHaveCount(0);
+    await expect(sheet.getByRole("status")).toHaveText("لا يوجد قارئ مطابق");
+    await search.fill("");
+    await expect(shown).toHaveCount(all);
+  });
+
+  test("the reciter list works from the keyboard, and Back closes only the list", async ({ page }) => {
+    await page.goto("/en/quran/38");
+    const picker = page.locator("[data-recitation-picker]");
+    const button = picker.locator("summary");
+    await expect(button).toBeVisible();
+    await button.focus();
+    await page.keyboard.press("Enter");
+    const sheet = picker.getByRole("dialog");
+    await expect(sheet).toBeVisible();
+    await expect(sheet.locator("[aria-selected=true]")).toBeInViewport();
+    const search = sheet.getByRole("searchbox");
+    await search.fill("basit");
+    await page.keyboard.press("ArrowDown");
+    const row = sheet.locator("[role=option]:focus");
+    await expect(row).toContainText(/basit/i);
+    const id = await row.getAttribute("data-recitation");
+    await page.keyboard.press("Enter");
+    await expect(sheet).toBeHidden();
+    await expect(picker).toHaveAttribute("data-value", id ?? "");
+    await expect(button).toBeFocused();
+
+    await button.click();
+    await expect(sheet).toBeVisible();
+    // The list is whole again at the next opening.
+    await expect(search).toHaveValue("");
+    await page.goBack({ waitUntil: "commit" });
+    await expect(sheet).toBeHidden();
+    await expect(page).toHaveURL(/\/en\/quran\/38$/);
   });
 
   test("starts the surah at the chosen ayah when timing exists", async ({ page }) => {

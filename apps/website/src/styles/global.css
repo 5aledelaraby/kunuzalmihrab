@@ -757,7 +757,6 @@ button.card:hover {
   font-size: var(--text-md);
 }
 @media (max-width: 40rem) {
-  .toolbar > .picker,
   .toolbar > .btn-primary {
     flex-basis: 100%;
   }
@@ -1382,38 +1381,6 @@ html:has(.reader-bar) {
   inline-size: 1.4rem;
   block-size: 1.4rem;
 }
-.tb-listen .picker {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  flex: 1;
-  min-inline-size: 0;
-}
-.tb-listen .picker[hidden] {
-  display: none;
-}
-.picker-label {
-  display: inline-flex;
-  flex: none;
-  color: var(--color-link);
-}
-.picker-label svg {
-  inline-size: 1.1rem;
-  block-size: 1.1rem;
-}
-.tb-listen .picker select {
-  flex: 1;
-  inline-size: 100%;
-  min-inline-size: 0;
-  min-block-size: 3rem;
-  padding-inline-start: 0.2rem;
-  border: 0;
-  background-color: transparent;
-  box-shadow: none;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  text-overflow: ellipsis;
-}
 .tb-meanings {
   display: inline-flex;
   align-items: center;
@@ -1436,14 +1403,6 @@ html:has(.reader-bar) {
   font-weight: 600;
   color: var(--color-text);
   cursor: pointer;
-}
-.tb-second .picker {
-  flex: 1 1 16rem;
-}
-.tb-second .picker select {
-  inline-size: 100%;
-  border-radius: var(--radius-pill);
-  background: var(--color-bg);
 }
 /* Settings open from the reading bar's gear, as a sheet. */
 body:has(.reader-bar) .toolbar .settings-panel > summary.btn {
