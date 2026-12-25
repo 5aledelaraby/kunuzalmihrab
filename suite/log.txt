@@ -1,0 +1,266 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 184 tests using 2 workers
+
+  ✓    2 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (10.3s)
+  ✓    3 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (4.3s)
+  ✘    1 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (25.7s)
+  ✘    4 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (13.0s)
+  ✓    5 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (3.2s)
+  ✓    6 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (3.2s)
+  ✓    7 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (3.7s)
+  ✓    8 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (4.2s)
+  ✓    9 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.7s)
+  ✓   10 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (3.2s)
+  ✓   12 [iphone] › e2e/reading-tools.spec.ts:19:1 › the verse of the day stays in the reader's language (2.0s)
+  ✓   11 [iphone] › e2e/reading-tools.spec.ts:4:1 › sharing the surah twice keeps the button's icon and says the link was copied (4.4s)
+  ✓   13 [iphone] › e2e/reading-tools.spec.ts:30:1 › the video maker opens on the ayah in the address, and on a real one when that does not exist (2.5s)
+  ✓   15 [iphone] › e2e/reading-tools.spec.ts:63:1 › the ayah menu leads to the ayah's page of the mushaf and to its juz (3.0s)
+  ✓   14 [iphone] › e2e/reading-tools.spec.ts:42:1 › closing a panel, by its button or by Back, leaves the page as it was (8.3s)
+  ✓   16 [iphone] › e2e/reading-tools.spec.ts:80:1 › the ayah menu opens where the whole of it can be seen and tapped (5.2s)
+  ✓   17 [iphone] › e2e/reading-tools.spec.ts:108:1 › the translations open inside the reading settings, and closing these gives the whole page back (9.7s)
+  ✓   18 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (sepia) (12.0s)
+  ✓   20 [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah (4.4s)
+  ✓   19 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (dark) (12.7s)
+  ✓   22 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صفحة التسميع) (4.7s)
+  ✓   21 [iphone] › e2e/reciter-list.spec.ts:46:1 › the same list opens from the player's options and from its full view (13.5s)
+  ✓   23 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صانع الفيديو) (6.2s)
+  ✓   24 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (2.6s)
+  ✓   26 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (5.0s)
+  ✓   25 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (10.6s)
+  ✓   27 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (5.2s)
+  ✓   29 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (2.9s)
+  ✓   28 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (4.0s)
+  ✓   30 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (3.3s)
+  ✓   31 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (4.7s)
+  ✓   32 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (4.2s)
+  ✓   33 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (3.4s)
+  ✓   35 [iphone] › e2e/reading-tools.spec.ts:19:1 › the verse of the day stays in the reader's language (2.4s)
+  ✓   34 [iphone] › e2e/reading-tools.spec.ts:4:1 › sharing the surah twice keeps the button's icon and says the link was copied (4.3s)
+  ✓   36 [iphone] › e2e/reading-tools.spec.ts:30:1 › the video maker opens on the ayah in the address, and on a real one when that does not exist (1.9s)
+  ✓   38 [iphone] › e2e/reading-tools.spec.ts:63:1 › the ayah menu leads to the ayah's page of the mushaf and to its juz (3.2s)
+  ✓   37 [iphone] › e2e/reading-tools.spec.ts:42:1 › closing a panel, by its button or by Back, leaves the page as it was (6.4s)
+  ✓   39 [iphone] › e2e/reading-tools.spec.ts:80:1 › the ayah menu opens where the whole of it can be seen and tapped (4.8s)
+  ✓   40 [iphone] › e2e/reading-tools.spec.ts:108:1 › the translations open inside the reading settings, and closing these gives the whole page back (9.1s)
+  ✓   41 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (sepia) (12.8s)
+  ✓   43 [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah (4.2s)
+  ✓   42 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (dark) (12.8s)
+  ✓   44 [iphone] › e2e/reciter-list.spec.ts:46:1 › the same list opens from the player's options and from its full view (5.7s)
+  ✓   45 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صفحة التسميع) (3.8s)
+  ✓   46 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صانع الفيديو) (4.5s)
+  ✓   47 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (3.0s)
+  ✓   48 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (5.1s)
+  ✓   50 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (4.8s)
+  ✓   51 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (3.5s)
+  ✓   49 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (14.7s)
+  ✓   52 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (3.5s)
+  ✓   53 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (3.2s)
+  ✓   54 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (3.9s)
+  ✓   55 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.6s)
+  ✓   56 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (3.2s)
+  ✓   58 [iphone] › e2e/reading-tools.spec.ts:19:1 › the verse of the day stays in the reader's language (2.3s)
+  ✓   57 [iphone] › e2e/reading-tools.spec.ts:4:1 › sharing the surah twice keeps the button's icon and says the link was copied (4.4s)
+  ✓   59 [iphone] › e2e/reading-tools.spec.ts:30:1 › the video maker opens on the ayah in the address, and on a real one when that does not exist (2.5s)
+  ✓   61 [iphone] › e2e/reading-tools.spec.ts:63:1 › the ayah menu leads to the ayah's page of the mushaf and to its juz (3.0s)
+  ✓   60 [iphone] › e2e/reading-tools.spec.ts:42:1 › closing a panel, by its button or by Back, leaves the page as it was (6.3s)
+  ✓   62 [iphone] › e2e/reading-tools.spec.ts:80:1 › the ayah menu opens where the whole of it can be seen and tapped (5.0s)
+  ✓   63 [iphone] › e2e/reading-tools.spec.ts:108:1 › the translations open inside the reading settings, and closing these gives the whole page back (8.2s)
+  ✓   64 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (sepia) (12.6s)
+  ✓   66 [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah (4.2s)
+  ✓   65 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (dark) (13.0s)
+  ✓   68 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صفحة التسميع) (3.9s)
+  ✓   67 [iphone] › e2e/reciter-list.spec.ts:46:1 › the same list opens from the player's options and from its full view (5.7s)
+  ✓   69 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صانع الفيديو) (4.5s)
+  ✓   70 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (2.9s)
+  ✓   71 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (5.2s)
+  ✓   73 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (4.8s)
+  ✓   74 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (4.2s)
+  ✓   72 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (15.6s)
+  ✓   75 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (3.2s)
+  ✓   76 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (3.4s)
+  ✓   77 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (4.1s)
+  ✓   78 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (4.1s)
+  ✓   79 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (3.2s)
+  ✓   81 [iphone] › e2e/reading-tools.spec.ts:19:1 › the verse of the day stays in the reader's language (2.5s)
+  ✓   80 [iphone] › e2e/reading-tools.spec.ts:4:1 › sharing the surah twice keeps the button's icon and says the link was copied (4.2s)
+  ✓   82 [iphone] › e2e/reading-tools.spec.ts:30:1 › the video maker opens on the ayah in the address, and on a real one when that does not exist (2.3s)
+  ✓   84 [iphone] › e2e/reading-tools.spec.ts:63:1 › the ayah menu leads to the ayah's page of the mushaf and to its juz (3.1s)
+  ✓   83 [iphone] › e2e/reading-tools.spec.ts:42:1 › closing a panel, by its button or by Back, leaves the page as it was (6.3s)
+  ✓   85 [iphone] › e2e/reading-tools.spec.ts:80:1 › the ayah menu opens where the whole of it can be seen and tapped (4.9s)
+  ✓   86 [iphone] › e2e/reading-tools.spec.ts:108:1 › the translations open inside the reading settings, and closing these gives the whole page back (8.0s)
+  ✓   87 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (sepia) (12.9s)
+  ✓   89 [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah (4.1s)
+  ✓   88 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (dark) (12.8s)
+  ✓   91 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صفحة التسميع) (3.8s)
+  ✓   90 [iphone] › e2e/reciter-list.spec.ts:46:1 › the same list opens from the player's options and from its full view (5.6s)
+  ✓   92 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صانع الفيديو) (4.3s)
+  ✓   93 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (3.0s)
+  ✓   94 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (5.1s)
+  ✓   96 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (4.7s)
+  ✓   97 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (3.9s)
+  ✓   95 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (14.8s)
+  ✓   98 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (3.0s)
+  ✓   99 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (3.2s)
+  ✓  100 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (4.1s)
+  ✓  101 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.7s)
+  ✓  102 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (3.2s)
+  ✓  104 [iphone] › e2e/reading-tools.spec.ts:19:1 › the verse of the day stays in the reader's language (2.2s)
+  ✓  103 [iphone] › e2e/reading-tools.spec.ts:4:1 › sharing the surah twice keeps the button's icon and says the link was copied (4.6s)
+  ✓  105 [iphone] › e2e/reading-tools.spec.ts:30:1 › the video maker opens on the ayah in the address, and on a real one when that does not exist (2.4s)
+  ✓  107 [iphone] › e2e/reading-tools.spec.ts:63:1 › the ayah menu leads to the ayah's page of the mushaf and to its juz (3.4s)
+  ✓  106 [iphone] › e2e/reading-tools.spec.ts:42:1 › closing a panel, by its button or by Back, leaves the page as it was (6.8s)
+  ✓  108 [iphone] › e2e/reading-tools.spec.ts:80:1 › the ayah menu opens where the whole of it can be seen and tapped (4.9s)
+  ✓  109 [iphone] › e2e/reading-tools.spec.ts:108:1 › the translations open inside the reading settings, and closing these gives the whole page back (9.9s)
+  ✓  110 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (sepia) (12.3s)
+  ✓  112 [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah (4.3s)
+  ✓  111 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (dark) (12.9s)
+  ✓  113 [iphone] › e2e/reciter-list.spec.ts:46:1 › the same list opens from the player's options and from its full view (5.3s)
+  ✓  114 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صفحة التسميع) (3.8s)
+  ✓  115 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صانع الفيديو) (4.1s)
+  ✓  116 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (2.6s)
+  ✓  117 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (5.5s)
+  ✓  119 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (4.9s)
+  ✓  118 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (10.9s)
+  ✓  121 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (3.0s)
+  ✓  120 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (4.2s)
+  ✓  122 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (3.7s)
+  ✓  123 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (4.0s)
+  ✓  124 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.8s)
+  ✓  125 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (3.4s)
+  ✓  127 [iphone] › e2e/reading-tools.spec.ts:19:1 › the verse of the day stays in the reader's language (2.4s)
+  ✓  126 [iphone] › e2e/reading-tools.spec.ts:4:1 › sharing the surah twice keeps the button's icon and says the link was copied (4.4s)
+  ✓  128 [iphone] › e2e/reading-tools.spec.ts:30:1 › the video maker opens on the ayah in the address, and on a real one when that does not exist (2.1s)
+  ✓  130 [iphone] › e2e/reading-tools.spec.ts:63:1 › the ayah menu leads to the ayah's page of the mushaf and to its juz (3.2s)
+  ✓  129 [iphone] › e2e/reading-tools.spec.ts:42:1 › closing a panel, by its button or by Back, leaves the page as it was (6.7s)
+  ✓  131 [iphone] › e2e/reading-tools.spec.ts:80:1 › the ayah menu opens where the whole of it can be seen and tapped (4.2s)
+  ✓  132 [iphone] › e2e/reading-tools.spec.ts:108:1 › the translations open inside the reading settings, and closing these gives the whole page back (8.2s)
+  ✓  133 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (sepia) (12.5s)
+  ✓  135 [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah (4.1s)
+  ✓  134 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (dark) (13.1s)
+  ✓  136 [iphone] › e2e/reciter-list.spec.ts:46:1 › the same list opens from the player's options and from its full view (5.5s)
+  ✓  137 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صفحة التسميع) (3.9s)
+  ✓  138 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صانع الفيديو) (4.3s)
+  ✓  139 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (3.0s)
+  ✓  140 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (5.1s)
+  ✓  142 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (4.6s)
+  ✓  141 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (9.7s)
+  ✓  144 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (3.0s)
+  ✓  143 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (4.2s)
+  ✓  145 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (3.5s)
+  ✓  146 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (4.1s)
+  ✓  147 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (4.0s)
+  ✓  148 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (3.1s)
+  ✓  150 [iphone] › e2e/reading-tools.spec.ts:19:1 › the verse of the day stays in the reader's language (2.5s)
+  ✓  149 [iphone] › e2e/reading-tools.spec.ts:4:1 › sharing the surah twice keeps the button's icon and says the link was copied (4.8s)
+  ✓  151 [iphone] › e2e/reading-tools.spec.ts:30:1 › the video maker opens on the ayah in the address, and on a real one when that does not exist (2.1s)
+  ✓  153 [iphone] › e2e/reading-tools.spec.ts:63:1 › the ayah menu leads to the ayah's page of the mushaf and to its juz (3.3s)
+  ✓  152 [iphone] › e2e/reading-tools.spec.ts:42:1 › closing a panel, by its button or by Back, leaves the page as it was (6.2s)
+  ✓  154 [iphone] › e2e/reading-tools.spec.ts:80:1 › the ayah menu opens where the whole of it can be seen and tapped (5.1s)
+  ✓  155 [iphone] › e2e/reading-tools.spec.ts:108:1 › the translations open inside the reading settings, and closing these gives the whole page back (8.0s)
+  ✓  156 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (sepia) (12.8s)
+  ✓  158 [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah (3.9s)
+  ✓  157 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (dark) (12.8s)
+  ✓  160 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صفحة التسميع) (3.8s)
+  ✓  159 [iphone] › e2e/reciter-list.spec.ts:46:1 › the same list opens from the player's options and from its full view (5.9s)
+  ✓  161 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صانع الفيديو) (4.9s)
+  ✓  162 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (3.1s)
+  ✓  163 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (5.1s)
+  ✓  165 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (5.2s)
+  ✓  166 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (3.6s)
+  ✓  164 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (13.4s)
+  ✓  167 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (3.2s)
+  ✓  168 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (3.5s)
+  ✓  169 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (4.1s)
+  ✓  170 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.5s)
+  ✓  171 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (2.9s)
+  ✓  172 [iphone] › e2e/reading-tools.spec.ts:4:1 › sharing the surah twice keeps the button's icon and says the link was copied (4.3s)
+  ✓  173 [iphone] › e2e/reading-tools.spec.ts:19:1 › the verse of the day stays in the reader's language (1.9s)
+  ✓  174 [iphone] › e2e/reading-tools.spec.ts:30:1 › the video maker opens on the ayah in the address, and on a real one when that does not exist (2.7s)
+  ✓  176 [iphone] › e2e/reading-tools.spec.ts:63:1 › the ayah menu leads to the ayah's page of the mushaf and to its juz (3.4s)
+  ✓  175 [iphone] › e2e/reading-tools.spec.ts:42:1 › closing a panel, by its button or by Back, leaves the page as it was (6.1s)
+  ✓  177 [iphone] › e2e/reading-tools.spec.ts:80:1 › the ayah menu opens where the whole of it can be seen and tapped (4.8s)
+  ✓  178 [iphone] › e2e/reading-tools.spec.ts:108:1 › the translations open inside the reading settings, and closing these gives the whole page back (8.2s)
+  ✓  179 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (sepia) (13.2s)
+  ✓  180 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (dark) (12.7s)
+  ✓  181 [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah (4.3s)
+  ✓  183 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صفحة التسميع) (4.2s)
+  ✓  184 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صانع الفيديو) (4.2s)
+  ✓  182 [iphone] › e2e/reciter-list.spec.ts:46:1 › the same list opens from the player's options and from its full view (10.5s)
+
+
+  1) [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls ──────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('player-title')
+    Expected substring: "البقرة"
+    Received string:    "سورة النساء"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('player-title') with timeout 5000ms
+      - waiting for getByTestId('player-title')
+        8 × locator resolved to <strong data-testid="player-title">سورة النساء</strong>
+          - unexpected value "سورة النساء"
+
+
+      22 |     await expandPlayer(page);
+      23 |     await page.getByRole("button", { name: "السورة التالية" }).click();
+    > 24 |     await expect(page.getByTestId("player-title")).toContainText("البقرة");
+         |                                                    ^
+      25 |     const repeat = page.locator(".chip[data-repeat='all']");
+      26 |     await repeat.click();
+      27 |     await expect(repeat).toHaveAttribute("aria-pressed", "true");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:24:52
+
+    Error Context: test-results/audio-audio-player-next-track-repeat-and-speed-controls-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-next-track-repeat-and-speed-controls-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-next-track-repeat-and-speed-controls-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation ───────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('player-title')
+    Expected substring: "الفاتحة"
+    Received string:    "سورة آل عمران"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('player-title') with timeout 5000ms
+      - waiting for getByTestId('player-title')
+        10 × locator resolved to <strong data-testid="player-title">سورة البقرة</strong>
+           - unexpected value "سورة البقرة"
+        4 × locator resolved to <strong data-testid="player-title">سورة آل عمران</strong>
+          - unexpected value "سورة آل عمران"
+
+
+      62 |     expect(await page.evaluate(() => (window as unknown as { __marker?: boolean }).__marker)).toBe(true);
+      63 |     await expect(page.locator(".player")).toBeVisible();
+    > 64 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+         |                                                    ^
+      65 |   });
+      66 |
+      67 |   test("a reciter page plays a chosen surah from that recitation", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:64:52
+
+    Error Context: test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls ───────
+    [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation ────────
+  182 passed (9.0m)
