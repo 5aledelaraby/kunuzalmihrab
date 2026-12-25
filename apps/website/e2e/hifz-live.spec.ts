@@ -225,6 +225,32 @@ test.describe("on iPhone", () => {
     await expect.poll(async () => (await lab(page)).open).toBe(0);
   });
 
+  test("a reciter searched for by voice takes nothing from the recitation's one round", async ({ page }) => {
+    await page.route("**/audio-timing/reads.json", (r) =>
+      r.fulfill({ json: { recitations: [900002, 900007, 123] } }),
+    );
+    await install(page, "iphone");
+    await open(page);
+    await page.click("[data-live-mic]");
+    await say(page, IKHLAS.slice(0, 4));
+    await expect(ok(page)).toHaveCount(4);
+    const field = page.locator("select[data-reciter] + details");
+    await press(page, "select[data-reciter] + details > summary");
+    await expect(field).toHaveAttribute("open", "");
+    await press(page, "select[data-reciter] + details .sl-mic");
+    // The recitation waits meanwhile.
+    await expect(label(page)).toHaveText("متوقف مؤقتًا");
+    await expect(field.locator(".sl-mic")).toHaveClass(/is-listening/);
+    await say(page, ["الباسط"]);
+    await expect(field.locator("[role=option]:not([hidden])")).toHaveCount(1);
+    await expect(field.locator(".sl-mic")).toHaveAttribute("aria-pressed", "false");
+    await press(page, "select[data-reciter] + details [role=option]:not([hidden])");
+    await press(page, "[data-live-pause]");
+    await say(page, IKHLAS.slice(4, 8));
+    await expect(ok(page)).toHaveCount(8);
+    expect(await lab(page)).toEqual({ rounds: 1, open: 1, max: 1 });
+  });
+
   test("the AI only when the reader chooses it, and then it stays chosen", async ({ page }) => {
     await install(page, "iphone");
     await answer(page, [...IKHLAS]);

@@ -4,10 +4,13 @@
  *  - Typing a part of a name leaves the matches (lib/list-search.ts), names that begin with it first.
  *  - From the box, ↓ goes to the rows; ↑ ↓ Home End move in them, Enter or Space chooses, and typing
  *    goes on in the box.
+ *  - The microphone in the box takes the name by voice, where the browser can hear (voice-search.ts).
  *  - While a phone's keyboard is open, the sheet takes the part of the screen above it.
  */
-import { listQuery, matchList, type ListIndex } from "../lib/list-search";
-import { uiNumber } from "../lib/ui-text";
+import { listQuery, matchList, spokenQuery, type ListIndex } from "../lib/list-search";
+import { ui, uiNumber } from "../lib/ui-text";
+import { speechSupported } from "../lib/web-speech";
+import { VoiceSearch, type VoiceProblem } from "./voice-search";
 
 export interface ListItem {
   value: string;
@@ -42,6 +45,8 @@ export interface ListOptions {
 
 const PHONE = "(max-width: 48rem)";
 const WITH_MOUSE = "(hover: hover) and (pointer: fine)";
+const MIC =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5.5a3 3 0 0 0 3 3zm5.3-3a5.3 5.3 0 0 1-10.6 0H5a7 7 0 0 0 6 6.9V21h2v-2.6a7 7 0 0 0 6-6.9z" fill="currentColor"/></svg>';
 let made = 0;
 
 interface Row {
@@ -50,19 +55,23 @@ interface Row {
 }
 
 export class SearchList {
+  private readonly box = document.createElement("div");
   private readonly search = document.createElement("input");
+  private readonly mic = document.createElement("button");
   private readonly status = document.createElement("p");
   private readonly list = document.createElement("div");
   private readonly groups: { el: HTMLElement; rows: Row[] }[];
   private readonly off = new AbortController();
+  private voice: VoiceSearch | null = null;
 
   constructor(
     host: HTMLElement,
     private readonly options: ListOptions,
   ) {
     const { words } = options;
-    const { search, status, list } = this;
+    const { box, search, mic, status, list } = this;
     const signal = this.off.signal;
+    box.className = "sl-box";
     search.className = "sl-search";
     search.type = "search";
     search.placeholder = words.search;
@@ -72,6 +81,14 @@ export class SearchList {
     search.setAttribute("autocorrect", "off");
     search.setAttribute("autocapitalize", "off");
     search.enterKeyHint = "search";
+    mic.className = "sl-mic";
+    mic.type = "button";
+    mic.innerHTML = MIC;
+    mic.title = ui("search.voice");
+    mic.setAttribute("aria-label", ui("search.voice"));
+    mic.setAttribute("aria-pressed", "false");
+    mic.hidden = !speechSupported();
+    box.append(search, mic);
     status.className = "sl-status visually-hidden";
     status.setAttribute("role", "status");
     list.className = "sl-list";
@@ -95,14 +112,21 @@ export class SearchList {
       return { el, rows };
     });
     list.append(...this.groups.map((g) => g.el));
-    search.hidden = this.rows().length <= (options.whole ?? 0);
-    host.replaceChildren(search, status, list);
+    search.hidden = box.hidden = this.rows().length <= (options.whole ?? 0);
+    host.replaceChildren(box, status, list);
     this.show(options.value);
 
-    search.addEventListener("input", () => this.filter());
+    search.addEventListener("input", () => {
+      this.voice?.cancel();
+      this.filter();
+    });
     search.addEventListener("focus", () => this.fit());
     search.addEventListener("blur", () => this.fit());
     search.addEventListener("keydown", (e) => this.searchKey(e));
+    mic.addEventListener("click", () => this.listen());
+    mic.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") this.searchKey(e);
+    });
     list.addEventListener("keydown", (e) => this.listKey(e));
     list.addEventListener("click", (e) => this.pick(this.rowOf(e.target)));
     window.visualViewport?.addEventListener("resize", () => this.fit(), { signal });
@@ -126,12 +150,14 @@ export class SearchList {
 
   /** When its sheet has closed: the list is whole again for the next time. */
   closed() {
+    this.voice?.cancel();
     this.search.value = "";
     this.filter();
     this.fit();
   }
 
   destroy() {
+    this.voice?.cancel();
     this.off.abort();
     this.options.sheet.classList.remove("is-typing");
   }
@@ -180,6 +206,57 @@ export class SearchList {
     if (!typing) return;
     sheet.style.setProperty("--sl-top", `${view.offsetTop}px`);
     sheet.style.setProperty("--sl-height", `${view.height}px`);
+  }
+
+  /** The microphone: listens for one phrase; pressed again, it stops. */
+  private listen() {
+    if (this.mic.getAttribute("aria-pressed") === "true") return this.voice?.stop();
+    // The keyboard, if it is open, gives the list its room back.
+    this.search.blur();
+    this.search.value = "";
+    this.filter();
+    this.mic.setAttribute("aria-pressed", "true");
+    this.voice = new VoiceSearch(
+      {
+        listening: () => {
+          this.mic.classList.add("is-listening");
+          this.search.placeholder = ui("search.voiceNow");
+        },
+        heard: (guesses, final) => this.heard(guesses, final),
+        done: (problem) => {
+          this.mic.setAttribute("aria-pressed", "false");
+          this.mic.classList.remove("is-listening");
+          this.search.placeholder = this.options.words.search;
+          if (problem) this.tell(problem);
+        },
+      },
+      ui("search.voiceCue"),
+    );
+  }
+
+  /** What was said so far goes in the box; the list follows once something in it is like it. */
+  private heard(guesses: string[], final: boolean) {
+    const items = this.rows().map((r) => r.item);
+    const { text, found } = spokenQuery(
+      items.map((i) => i.index),
+      items.map((i) => `${i.title} ${i.detail ?? ""}`),
+      guesses,
+    );
+    // Halfway through a name the words are shown as they come.
+    const counts = final || (found && text === guesses[0]?.trim());
+    this.search.value = counts ? text : (guesses[0] ?? "");
+    if (counts) this.filter();
+  }
+
+  private tell(problem: VoiceProblem) {
+    this.status.textContent = ui(
+      problem === "denied"
+        ? "search.voiceDenied"
+        : problem === "silent"
+          ? "search.voiceSilent"
+          : "search.voiceFailed",
+    );
+    this.status.classList.remove("visually-hidden");
   }
 
   private filter() {
@@ -251,6 +328,12 @@ export class SearchList {
   }
 
   private pick(el: HTMLElement | null | undefined) {
-    if (el) this.options.onPick(el.dataset.value ?? "");
+    if (!el) return;
+    const choose = () => this.options.onPick(el.dataset.value ?? "");
+    const waiting = this.voice?.holdsPlayer ? this.voice : null;
+    this.voice?.cancel();
+    if (!waiting) return choose();
+    // The surah goes on first: the player changes the reciter of what is playing.
+    void waiting.over.then(() => setTimeout(choose, 60));
   }
 }

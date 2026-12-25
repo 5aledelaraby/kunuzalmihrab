@@ -283,6 +283,13 @@ export const ru: Translated = {
   "player.noTiming": "Для этого чтения нет времени аятов, поэтому показана вся сура.",
   "player.backToAyah": "Читается аят {n}",
   "search.none": "Ничего не найдено.",
+  "search.voice": "Голосовой поиск",
+  "search.voiceNow": "Говорите…",
+  "search.voiceCue": "Говорите",
+  "search.voiceSilent": "Ничего не слышно. Нажмите на микрофон и попробуйте ещё раз.",
+  "search.voiceDenied":
+    "Разрешите этому сайту использовать микрофон в настройках браузера и попробуйте ещё раз.",
+  "search.voiceFailed": "Голосовой поиск здесь сейчас недоступен.",
   "search.error": "Поиск недоступен. Попробуйте ещё раз.",
   "search.suggestions": "Подсказки",
   "search.recent": "Недавние запросы",

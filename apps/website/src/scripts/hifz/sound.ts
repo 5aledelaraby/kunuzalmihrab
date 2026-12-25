@@ -10,7 +10,8 @@ export class Turn {
   private since = 0;
   private siteMs = -1;
   private siteMoves = 0;
-  /** Called before any sound or recording but the live recitation's own microphone. */
+  /** Called before any sound or recording but the live recitation's own microphone, which the search by
+   *  voice shares. */
   onOther: () => void = () => undefined;
 
   take(who: string, stop: () => void) {
@@ -19,7 +20,7 @@ export class Turn {
     this.since = Date.now();
     this.siteMoves = 0;
     if (before && before.who !== who) before.stop();
-    if (who !== "live") this.onOther();
+    if (who !== "live" && who !== "search") this.onOther();
     if (who !== "site") quietSite();
   }
 

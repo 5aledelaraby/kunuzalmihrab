@@ -283,6 +283,13 @@ export const tr: Translated = {
   "player.noTiming": "Bu tilavette ayet zamanları yok, bu yüzden surenin tamamı gösteriliyor.",
   "player.backToAyah": "{n}. ayet okunuyor",
   "search.none": "Sonuç yok.",
+  "search.voice": "Sesle ara",
+  "search.voiceNow": "Şimdi konuşun…",
+  "search.voiceCue": "Buyurun",
+  "search.voiceSilent": "Hiçbir şey duyulmadı. Mikrofona basıp yeniden deneyin.",
+  "search.voiceDenied":
+    "Tarayıcı ayarlarından bu sitenin mikrofonu kullanmasına izin verin, sonra yeniden deneyin.",
+  "search.voiceFailed": "Sesle arama şu anda burada kullanılamıyor.",
   "search.error": "Arama hizmetine ulaşılamadı. Lütfen yeniden deneyin.",
   "search.suggestions": "Öneriler",
   "search.recent": "Son aramalar",

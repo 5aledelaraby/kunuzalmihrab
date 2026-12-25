@@ -284,6 +284,13 @@ export const sq: Translated = {
   "player.noTiming": "Ky lexim nuk ka kohën e ajeteve, prandaj shfaqet e gjithë surja.",
   "player.backToAyah": "Po lexohet ajeti {n}",
   "search.none": "Asnjë rezultat.",
+  "search.voice": "Kërko me zë",
+  "search.voiceNow": "Fol tani…",
+  "search.voiceCue": "Urdhëro",
+  "search.voiceSilent": "Nuk u dëgjua asgjë. Shtyp mikrofonin dhe provo përsëri.",
+  "search.voiceDenied":
+    "Lejoje këtë faqe të përdorë mikrofonin te cilësimet e shfletuesit, pastaj provo përsëri.",
+  "search.voiceFailed": "Kërkimi me zë nuk është i disponueshëm këtu tani.",
   "search.error": "Shërbimi i kërkimit nuk u arrit. Provoni përsëri.",
   "search.suggestions": "Sugjerime",
   "search.recent": "Kërkimet e fundit",
