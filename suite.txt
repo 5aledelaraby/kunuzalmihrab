@@ -1,0 +1,237 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 111 tests using 2 workers
+
+  ✓    1 [iphone] › e2e/list-fields.spec.ts:27:1 › Back closes the list and stays on the page (3.3s)
+  ✓    2 [iphone] › e2e/list-fields.spec.ts:6:1 › a surah is found by a part of its name, and its ayahs follow (5.3s)
+  ✓    4 [iphone] › e2e/list-fields.spec.ts:53:1 › choosing in the list tells the page: the Hijri date is converted (2.4s)
+  ✓    5 [iphone] › e2e/prayer.spec.ts:6:3 › prayer times › shows today's times, the next prayer and the qibla for the approximate city (1.7s)
+  ✓    3 [iphone] › e2e/list-fields.spec.ts:37:1 › the subject of the books, the riwayah and the month are chosen the same way (6.2s)
+  ✓    7 [iphone] › e2e/prayer.spec.ts:32:3 › prayer times › a precise place saved with an unknown method still shows the times (1.6s)
+  ✓    6 [iphone] › e2e/prayer.spec.ts:21:3 › prayer times › the calculation method is kept (2.2s)
+  ✓    8 [iphone] › e2e/prayer.spec.ts:47:3 › prayer times › a city's page shows today's times there, its year and its Ramadan (1.9s)
+  ✓    9 [iphone] › e2e/prayer.spec.ts:56:3 › prayer times › a Saudi city keeps the clock of Riyadh and the Umm al-Qura calendar (1.8s)
+  ✓   10 [iphone] › e2e/prayer.spec.ts:65:3 › prayer times › the qibla page lists the angle of the language's own cities (1.1s)
+  ✓   11 [iphone] › e2e/prayer.spec.ts:71:3 › prayer times › the Hijri page shows today's date and converts both ways (1.4s)
+  ✓   13 [iphone] › e2e/reading-tools.spec.ts:19:1 › the verse of the day stays in the reader's language (2.2s)
+  ✓   14 [iphone] › e2e/reading-tools.spec.ts:30:1 › the video maker opens on the ayah in the address, and on a real one when that does not exist (1.6s)
+  ✓   12 [iphone] › e2e/reading-tools.spec.ts:4:1 › sharing the surah twice keeps the button's icon and says the link was copied (5.2s)
+  ✓   16 [iphone] › e2e/reading-tools.spec.ts:63:1 › the ayah menu leads to the ayah's page of the mushaf and to its juz (2.5s)
+  ✓   15 [iphone] › e2e/reading-tools.spec.ts:42:1 › closing a panel, by its button or by Back, leaves the page as it was (5.0s)
+  ✓   17 [iphone] › e2e/reading-tools.spec.ts:80:1 › the ayah menu opens where the whole of it can be seen and tapped (3.7s)
+  ✓   18 [iphone] › e2e/reading-tools.spec.ts:108:1 › the translations open inside the reading settings, and closing these gives the whole page back (6.7s)
+  ✓   19 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (sepia) (9.0s)
+  ✓   21 [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah (3.5s)
+  ✓   20 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (dark) (9.7s)
+  ✓   22 [iphone] › e2e/reciter-list.spec.ts:46:1 › the same list opens from the player's options and from its full view (4.6s)
+  ✓   23 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صفحة التسميع) (2.9s)
+  ✓   25 [iphone] › e2e/site.spec.ts:7:3 › layout, language and SEO › root redirects to Arabic, which is RTL (1.5s)
+  ✓   24 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صانع الفيديو) (3.5s)
+  ✓   26 [iphone] › e2e/site.spec.ts:15:3 › layout, language and SEO › English is LTR and links to its Arabic alternate (3.0s)
+  ✓   28 [iphone] › e2e/site.spec.ts:30:3 › layout, language and SEO › sitemaps are generated (138ms)
+  ✓   27 [iphone] › e2e/site.spec.ts:24:3 › layout, language and SEO › non-production builds are not indexable (2.2s)
+  ✓   30 [iphone] › e2e/site.spec.ts:48:3 › layout, language and SEO › unknown pages show the 404 page (1.1s)
+  ✓   31 [iphone] › e2e/site.spec.ts:56:3 › Quran reading › Al-Fatihah renders exactly the verified text (1.7s)
+  ✓   29 [iphone] › e2e/site.spec.ts:38:3 › layout, language and SEO › language switch keeps the page (5.5s)
+  ✓   32 [iphone] › e2e/site.spec.ts:63:3 › Quran reading › bismillah comes from the dataset and is omitted for At-Tawbah (3.5s)
+  ✓   33 [iphone] › e2e/site.spec.ts:70:3 › Quran reading › surah list filters by name without diacritics (4.1s)
+  ✓   34 [iphone] › e2e/site.spec.ts:79:3 › Quran reading › the back button returns to the page before, or goes up a level when there is none (6.1s)
+  ✓   35 [iphone] › e2e/site.spec.ts:95:3 › Quran reading › mushaf page and juz navigation come from the data (7.3s)
+  ✓   36 [iphone] › e2e/site.spec.ts:104:3 › Quran reading › the juz pages are in the reader's language (5.4s)
+  ✓   37 [iphone] › e2e/site.spec.ts:113:3 › Quran reading › bookmarks persist and appear in the library (5.1s)
+  ✓   38 [iphone] › e2e/site.spec.ts:124:3 › Quran reading › reading settings change font size, mode and script (3.4s)
+  ✓   40 [iphone] › e2e/site.spec.ts:157:3 › reciters › favourite reciter shows in the library (1.9s)
+  ✓   39 [iphone] › e2e/site.spec.ts:145:3 › reciters › directory filters by name and riwayah (2.4s)
+  ✓   42 [iphone] › e2e/site.spec.ts:182:3 › search (API) › shows a clear error when the API is unreachable (1.3s)
+  ✓   41 [iphone] › e2e/site.spec.ts:167:3 › search (API) › finds verses without diacritics and links to them (4.1s)
+  ✓   44 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar (1.7s)
+  ✓   43 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar (5.0s)
+  ✓   46 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/quran/1 (1.4s)
+  ✓   45 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/quran/1 (3.1s)
+  ✓   48 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/quran/2 (2.4s)
+  ✓   49 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/reciters (4.1s)
+  ✓   50 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/reciters (1.3s)
+  ✓   51 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/reciters/123 (2.2s)
+  ✓   52 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/reciters/123 (1.0s)
+  ✓   47 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/quran/2 (12.8s)
+  ✓   54 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/quran/juz (1.4s)
+  ✓   53 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/quran/juz (2.8s)
+  ✓   56 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/encyclopedia (1.6s)
+  ✓   55 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/encyclopedia (4.2s)
+  ✓   57 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/sources (2.3s)
+  ✓   58 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/sources (1.1s)
+  ✓   60 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/hifz (1.6s)
+  ✓   59 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/hifz (3.6s)
+  ✓   62 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/reciters (1.4s)
+  ✓   61 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/reciters (4.5s)
+  ✓   63 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/search (2.0s)
+  ✓   64 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/search (1.1s)
+  ✓   66 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/qibla (1.3s)
+  ✓   65 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/qibla (2.9s)
+  ✓   68 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/prayer (1.4s)
+  ✓   67 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/prayer (3.1s)
+  ✓   70 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/hijri (1.2s)
+  ✓   69 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/hijri (2.4s)
+  ✓   72 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/media (1.4s)
+  ✓   71 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/media (3.4s)
+  ✓   73 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ur/adhkar (2.7s)
+  ✓   74 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ur/adhkar (1.2s)
+  ✓   76 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/adhkar/sabah (1.5s)
+  ✓   75 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/adhkar/sabah (3.4s)
+  ✓   77 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/asmaa/ar-razzaq (2.4s)
+  ✓   78 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/asmaa/ar-razzaq (1.2s)
+  ✓   80 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/duas/yunus (1.1s)
+  ✓   79 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/duas/yunus (2.6s)
+  ✓   82 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/topics (1.4s)
+  ✓   81 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/topics (3.3s)
+  ✓   84 [iphone] › e2e/site.spec.ts:273:3 › search suggestions (API) › suggest surahs and reciters despite typos (1.9s)
+  ✓   85 [iphone] › e2e/site.spec.ts:298:3 › follow along and offline audio › highlights the ayah being recited and offers a download (3.0s)
+  ✓   86 [iphone] › e2e/site.spec.ts:330:3 › follow along and offline audio › a download goes on, and says so, after turning to another page and back (4.8s)
+  ✓   87 [iphone] › e2e/site.spec.ts:353:3 › follow along and offline audio › tafsir from the mushaf shows the ayah with its tafsir (2.6s)
+  ✓   88 [iphone] › e2e/site.spec.ts:377:3 › reciter picker and listening from an ayah › lists recitations with follow-along first and remembers the choice (3.7s)
+  ✓   83 [iphone] › e2e/site.spec.ts:230:3 › the icons of the home page › come in when their section is reached, on every visit, and rest while it is away (19.1s)
+  ✓   89 [iphone] › e2e/site.spec.ts:398:3 › reciter picker and listening from an ayah › finds a reciter by a part of the name (3.6s)
+  ✓   91 [iphone] › e2e/site.spec.ts:450:3 › reciter picker and listening from an ayah › starts the surah at the chosen ayah when timing exists (2.3s)
+  ✓   90 [iphone] › e2e/site.spec.ts:420:3 › reciter picker and listening from an ayah › the reciter list works from the keyboard, and Back closes only the list (3.9s)
+  ✓   93 [iphone] › e2e/site.spec.ts:501:1 › an old address of the Quran leads to its place now (227ms)
+  ✓   94 [iphone] › e2e/site.spec.ts:518:1 › ayah video maker opens with its canvas and controls (2.2s)
+  ✓   92 [iphone] › e2e/site.spec.ts:487:3 › daily tools › adhkar counters and the tasbih count and remember (3.8s)
+  ✓   95 [iphone] › e2e/site.spec.ts:527:1 › games hub lists the games, which-surah and ayah-count ask a question (2.5s)
+  ✓   96 [iphone] › e2e/site.spec.ts:541:1 › topics page groups topics and a surah index sorts by ayah count (2.9s)
+  ✓   98 [iphone] › e2e/site.spec.ts:593:1 › memorization: tap to reveal, rate each ayah, and see progress and the daily plan (15.1s)
+  ✘   99 [iphone] › e2e/site.spec.ts:644:3 › without internet › a page opened before opens again, with its pictures; another one says it is not saved (5.3s)
+  ✘  100 [iphone] › e2e/site.spec.ts:644:3 › without internet › a page opened before opens again, with its pictures; another one says it is not saved (retry #1) (4.9s)
+  ✓   97 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (28.7s)
+  ✓  101 [iphone] › e2e/site.spec.ts:707:3 › without internet › the list of pages to save covers every language of the site (40ms)
+  ✓  103 [iphone] › e2e/site.spec.ts:680:3 › without internet › only pages are saved: never who is signed in, their notes, or the visitor's place (2.5s)
+  ✓  102 [iphone] › e2e/tajweed.spec.ts:35:3 › learn tajweed › lessons list, a lesson with examples, and the poems (5.5s)
+  ✓  104 [iphone] › e2e/tajweed.spec.ts:49:3 › learn tajweed › name the rule: an answer is marked and the score kept (2.6s)
+  ✓  105 [iphone] › e2e/tajweed.spec.ts:59:3 › learn tajweed › English page (1.5s)
+  ✓  106 [iphone] › e2e/tour.spec.ts:11:1 › the first visit to a section explains it; a press anywhere goes on, and it is not said twice (6.4s)
+  ✓  107 [iphone] › e2e/tour.spec.ts:32:1 › the bubble stays inside the screen and beside what it speaks of (7.4s)
+  ✓  108 [iphone] › e2e/tour.spec.ts:52:1 › the keyboard goes through the tour, and Escape ends it (2.6s)
+  ✓  110 [iphone] › e2e/tour.spec.ts:81:1 › a link to one ayah is read in peace (3.7s)
+  ✓  111 [iphone] › e2e/tajweed-check.spec.ts:17:1 › only the checker page may compile WebAssembly (54ms)
+  ✘  112 [iphone] › e2e/tajweed-check.spec.ts:29:1 › record an ayah: the model loads and the words are listed (0ms)
+  ✘  113 [iphone] › e2e/tajweed-check.spec.ts:29:1 › record an ayah: the model loads and the words are listed (retry #1) (1ms)
+  ✓  109 [iphone] › e2e/tour.spec.ts:66:1 › the settings show the tour again; someone who skips three is left alone (8.4s)
+
+
+  1) [iphone] › e2e/site.spec.ts:644:3 › without internet › a page opened before opens again, with its pictures; another one says it is not saved 
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:4321/ar", waiting until "load"
+
+
+      666 |
+      667 |     await context.setOffline(true);
+    > 668 |     await page.goto("/ar");
+          |                ^
+      669 |     await expect(page.locator("main h1")).toBeVisible();
+      670 |     await tile.scrollIntoViewIfNeeded();
+      671 |     await expect.poll(shown).toBe(true);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/e2e/site.spec.ts:668:16
+
+    Error Context: test-results/site-without-internet-a-pa-0cb3d-er-one-says-it-is-not-saved-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-without-internet-a-pa-0cb3d-er-one-says-it-is-not-saved-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/site-without-internet-a-pa-0cb3d-er-one-says-it-is-not-saved-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:4321/ar", waiting until "load"
+
+
+      666 |
+      667 |     await context.setOffline(true);
+    > 668 |     await page.goto("/ar");
+          |                ^
+      669 |     await expect(page.locator("main h1")).toBeVisible();
+      670 |     await tile.scrollIntoViewIfNeeded();
+      671 |     await expect.poll(shown).toBe(true);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/e2e/site.spec.ts:668:16
+
+    Error Context: test-results/site-without-internet-a-pa-0cb3d-er-one-says-it-is-not-saved-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-without-internet-a-pa-0cb3d-er-one-says-it-is-not-saved-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/site-without-internet-a-pa-0cb3d-er-one-says-it-is-not-saved-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [iphone] › e2e/tajweed-check.spec.ts:29:1 › record an ayah: the model loads and the words are listed 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19815
+    [pid=19815][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19815
+      - [pid=19815][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19815] <gracefully close start>
+      - [pid=19815] <kill>
+      - [pid=19815] <will force kill>
+      - [pid=19815] <process did exit: exitCode=1, signal=null>
+      - [pid=19815] starting temporary directories cleanup
+      - [pid=19815] finished temporary directories cleanup
+      - [pid=19815] <gracefully close end>
+
+
+    Error Context: test-results/tajweed-check-record-an-ay-45461-ds-and-the-words-are-listed-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tajweed-check-record-an-ay-45461-ds-and-the-words-are-listed-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/tajweed-check-record-an-ay-45461-ds-and-the-words-are-listed-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19836
+    [pid=19836][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19836
+      - [pid=19836][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19836] <gracefully close start>
+      - [pid=19836] <kill>
+      - [pid=19836] <will force kill>
+      - [pid=19836] <process did exit: exitCode=1, signal=null>
+      - [pid=19836] starting temporary directories cleanup
+      - [pid=19836] finished temporary directories cleanup
+      - [pid=19836] <gracefully close end>
+
+
+    Error Context: test-results/tajweed-check-record-an-ay-45461-ds-and-the-words-are-listed-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tajweed-check-record-an-ay-45461-ds-and-the-words-are-listed-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/tajweed-check-record-an-ay-45461-ds-and-the-words-are-listed-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [iphone] › e2e/site.spec.ts:644:3 › without internet › a page opened before opens again, with its pictures; another one says it is not saved 
+    [iphone] › e2e/tajweed-check.spec.ts:29:1 › record an ayah: the model loads and the words are listed 
+  109 passed (3.5m)
