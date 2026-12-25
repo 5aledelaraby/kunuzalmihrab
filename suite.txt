@@ -1,0 +1,206 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 14 tests using 2 workers
+
+  ✓   2 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (2.0s)
+  ✓   3 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (3.8s)
+  ✓   1 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (6.1s)
+  ✓   5 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (3.1s)
+  ✓   4 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (3.5s)
+  ✓   6 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (2.1s)
+  ✓   7 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (2.5s)
+  ✓   8 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (2.8s)
+  ✓   9 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (2.8s)
+  ✓  10 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (2.1s)
+  ✓  12 [iphone] › e2e/reciter-list.spec.ts:45:1 › the same list opens from the player's options and from its full view (2.9s)
+  ✘  11 [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah (7.0s)
+  ✘  14 [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah (retry #1) (6.3s)
+  ✘  13 [iphone] › e2e/reciter-list.spec.ts:69:3 › the reciter of a form is found by a part of the name (صفحة التسميع) (30.3s)
+  ✘  15 [iphone] › e2e/reciter-list.spec.ts:69:3 › the reciter of a form is found by a part of the name (صانع الفيديو) (30.2s)
+  ✘  16 [iphone] › e2e/reciter-list.spec.ts:69:3 › the reciter of a form is found by a part of the name (صفحة التسميع) (retry #1) (30.3s)
+  ✘  17 [iphone] › e2e/reciter-list.spec.ts:69:3 › the reciter of a form is found by a part of the name (صانع الفيديو) (retry #1) (30.2s)
+
+
+  1) [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah 
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator: getByRole('dialog', { name: 'اختر القارئ' }).locator('[aria-selected=true]')
+    Expected: in viewport
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeInViewport" getByRole('dialog', { name: 'اختر القارئ' }).locator('[aria-selected=true]') with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'اختر القارئ' }).locator('[aria-selected=true]')
+
+
+      20 |   const { width, height } = (await name.boundingBox())!;
+      21 |   await name.click({ position: { x: width / 2, y: height + 3 }, force: true });
+    > 22 |   await expect(sheet.locator("[aria-selected=true]")).toBeInViewport();
+         |                                                       ^
+      23 |   // Opened from the name, there are no options to go back to.
+      24 |   await expect(sheet.getByRole("button")).toHaveCount(1);
+      25 |   await sheet.getByRole("searchbox", { name: "ابحث عن قارئ" }).fill("منشاوى مجود");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/reciter-list.spec.ts:22:55
+
+    Error Context: test-results/reciter-list-the-reciter-s-47fd1--one-goes-on-with-the-surah-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/reciter-list-the-reciter-s-47fd1--one-goes-on-with-the-surah-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/reciter-list-the-reciter-s-47fd1--one-goes-on-with-the-surah-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator: getByRole('dialog', { name: 'اختر القارئ' }).locator('[aria-selected=true]')
+    Expected: in viewport
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeInViewport" getByRole('dialog', { name: 'اختر القارئ' }).locator('[aria-selected=true]') with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'اختر القارئ' }).locator('[aria-selected=true]')
+
+
+      20 |   const { width, height } = (await name.boundingBox())!;
+      21 |   await name.click({ position: { x: width / 2, y: height + 3 }, force: true });
+    > 22 |   await expect(sheet.locator("[aria-selected=true]")).toBeInViewport();
+         |                                                       ^
+      23 |   // Opened from the name, there are no options to go back to.
+      24 |   await expect(sheet.getByRole("button")).toHaveCount(1);
+      25 |   await sheet.getByRole("searchbox", { name: "ابحث عن قارئ" }).fill("منشاوى مجود");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/reciter-list.spec.ts:22:55
+
+    Error Context: test-results/reciter-list-the-reciter-s-47fd1--one-goes-on-with-the-surah-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/reciter-list-the-reciter-s-47fd1--one-goes-on-with-the-surah-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/reciter-list-the-reciter-s-47fd1--one-goes-on-with-the-surah-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [iphone] › e2e/reciter-list.spec.ts:69:3 › the reciter of a form is found by a part of the name (صفحة التسميع) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('select[data-reciter] + details').getByRole('dialog', { name: /القارئ/ }).getByRole('searchbox')
+
+
+      83 |     const sheet = field.getByRole("dialog", { name: /القارئ/ });
+      84 |     await expect(rows(sheet)).toHaveCount(3);
+    > 85 |     await sheet.getByRole("searchbox").fill("عبدالباسط");
+         |                                        ^
+      86 |     await expect(rows(sheet)).toHaveCount(1);
+      87 |     await rows(sheet).first().click();
+      88 |     await expect(sheet).toBeHidden();
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/reciter-list.spec.ts:85:40
+
+    Error Context: test-results/reciter-list-the-reciter-o-bd899-t-of-the-name-صفحة-التسميع--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/reciter-list-the-reciter-o-bd899-t-of-the-name-صفحة-التسميع--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/reciter-list-the-reciter-o-bd899-t-of-the-name-صفحة-التسميع--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('select[data-reciter] + details').getByRole('dialog', { name: /القارئ/ }).getByRole('searchbox')
+
+
+      83 |     const sheet = field.getByRole("dialog", { name: /القارئ/ });
+      84 |     await expect(rows(sheet)).toHaveCount(3);
+    > 85 |     await sheet.getByRole("searchbox").fill("عبدالباسط");
+         |                                        ^
+      86 |     await expect(rows(sheet)).toHaveCount(1);
+      87 |     await rows(sheet).first().click();
+      88 |     await expect(sheet).toBeHidden();
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/reciter-list.spec.ts:85:40
+
+    Error Context: test-results/reciter-list-the-reciter-o-bd899-t-of-the-name-صفحة-التسميع--iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/reciter-list-the-reciter-o-bd899-t-of-the-name-صفحة-التسميع--iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/reciter-list-the-reciter-o-bd899-t-of-the-name-صفحة-التسميع--iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [iphone] › e2e/reciter-list.spec.ts:69:3 › the reciter of a form is found by a part of the name (صانع الفيديو) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('select[data-reciter] + details').getByRole('dialog', { name: /القارئ/ }).getByRole('searchbox')
+
+
+      83 |     const sheet = field.getByRole("dialog", { name: /القارئ/ });
+      84 |     await expect(rows(sheet)).toHaveCount(3);
+    > 85 |     await sheet.getByRole("searchbox").fill("عبدالباسط");
+         |                                        ^
+      86 |     await expect(rows(sheet)).toHaveCount(1);
+      87 |     await rows(sheet).first().click();
+      88 |     await expect(sheet).toBeHidden();
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/reciter-list.spec.ts:85:40
+
+    Error Context: test-results/reciter-list-the-reciter-o-3c702-t-of-the-name-صانع-الفيديو--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/reciter-list-the-reciter-o-3c702-t-of-the-name-صانع-الفيديو--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/reciter-list-the-reciter-o-3c702-t-of-the-name-صانع-الفيديو--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('select[data-reciter] + details').getByRole('dialog', { name: /القارئ/ }).getByRole('searchbox')
+
+
+      83 |     const sheet = field.getByRole("dialog", { name: /القارئ/ });
+      84 |     await expect(rows(sheet)).toHaveCount(3);
+    > 85 |     await sheet.getByRole("searchbox").fill("عبدالباسط");
+         |                                        ^
+      86 |     await expect(rows(sheet)).toHaveCount(1);
+      87 |     await rows(sheet).first().click();
+      88 |     await expect(sheet).toBeHidden();
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/reciter-list.spec.ts:85:40
+
+    Error Context: test-results/reciter-list-the-reciter-o-3c702-t-of-the-name-صانع-الفيديو--iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/reciter-list-the-reciter-o-3c702-t-of-the-name-صانع-الفيديو--iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/reciter-list-the-reciter-o-3c702-t-of-the-name-صانع-الفيديو--iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah 
+    [iphone] › e2e/reciter-list.spec.ts:69:3 › the reciter of a form is found by a part of the name (صفحة التسميع) 
+    [iphone] › e2e/reciter-list.spec.ts:69:3 › the reciter of a form is found by a part of the name (صانع الفيديو) 
+  11 passed (1.6m)

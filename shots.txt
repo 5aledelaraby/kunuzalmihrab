@@ -1,0 +1,138 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 16 tests using 2 workers
+
+iphone-player-arlight-1bar {"inner":[393,659],"over":0,"who":[121,526,99,26],"player":[0,516,393,89],"rows":0,"focus":"btn tb-play"}
+iphone-player-ar-1bar {"inner":[393,659],"over":0,"who":[121,526,99,26],"player":[0,516,393,89],"rows":0,"focus":"btn tb-play"}
+iphone-player-ar-1bar axe []
+iphone-player-arlight-1bar axe []
+iphone-player-ar-2list {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[119,507,99,26],"player":[0,498,393,107],"rows":257,"focus":"player-sheet is-list"}
+iphone-player-arlight-2list {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[119,507,99,26],"player":[0,498,393,107],"rows":257,"focus":"player-sheet is-list"}
+iphone-player-ar-2list axe []
+iphone-player-ar-3typed {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[119,526,99,26],"player":[0,516,393,89],"rows":5,"focus":"sl-search"}
+iphone-player-arlight-2list axe []
+iphone-player-arlight-3typed {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[119,526,99,26],"player":[0,516,393,89],"rows":5,"focus":"sl-search"}
+iphone-player-ar-4options {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[119,526,99,26],"player":[0,516,393,89],"rows":262,"focus":"player-sheet is-list"}
+iphone-player-ar-5full {"inner":[393,659],"over":0,"who":[119,526,99,26],"player":[0,516,393,89],"rows":0,"focus":"pbtn"}
+iphone-player-arlight-4options {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[119,526,99,26],"player":[0,516,393,89],"rows":262,"focus":"player-sheet is-list"}
+iphone-player-ar-5full axe []
+  ✓   2 [iphone] › shots/shots.spec.ts:32:3 › player ar  (20.5s)
+iphone-player-arlight-5full {"inner":[393,659],"over":0,"who":[119,526,99,26],"player":[0,516,393,89],"rows":0,"focus":"pbtn"}
+iphone-player-arlight-5full axe []
+  ✓   1 [iphone] › shots/shots.spec.ts:32:3 › player ar light (22.3s)
+iphone-player-ardark-1bar {"inner":[393,659],"over":0,"who":[121,526,99,26],"player":[0,516,393,89],"rows":0,"focus":"btn tb-play"}
+iphone-player-ardark-1bar axe []
+iphone-player-ardark-2list {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[121,526,99,26],"player":[0,516,393,89],"rows":257,"focus":"player-sheet is-list"}
+iphone-hifz-en-1closed {"inner":[393,659],"over":0,"rows":0,"focus":""}
+iphone-hifz-en-1closed axe []
+iphone-hifz-en-2open {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[11,156,329,46],"list":[11,210,371,449],"rows":26,"focus":"qc-pop list-sheet"}
+iphone-hifz-en-2open axe []
+iphone-hifz-en-3typed {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[11,156,329,46],"list":[11,210,371,449],"rows":2,"focus":"sl-search"}
+  ✓   4 [iphone] › shots/shots.spec.ts:50:3 › form en hifz (7.5s)
+iphone-player-ardark-2list axe []
+iphone-player-ardark-3typed {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[119,526,99,26],"player":[0,516,393,89],"rows":5,"focus":"sl-search"}
+android-player-ar-1bar {"inner":[412,839],"over":0,"who":[126,706,111,26],"player":[0,696,412,89],"rows":0,"focus":"btn tb-play"}
+android-player-ar-1bar axe []
+iphone-player-ardark-4options {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[119,526,99,26],"player":[0,516,393,89],"rows":262,"focus":"player-sheet is-list"}
+android-player-ar-2list {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[126,706,111,26],"player":[0,696,412,89],"rows":257,"focus":"player-sheet is-list"}
+iphone-player-ardark-5full {"inner":[393,659],"over":0,"who":[119,526,99,26],"player":[0,516,393,89],"rows":0,"focus":"pbtn"}
+iphone-player-ardark-5full axe []
+  ✓   3 [iphone] › shots/shots.spec.ts:32:3 › player ar dark (15.1s)
+android-player-ar-2list axe []
+android-player-arlight-1bar {"inner":[412,839],"over":0,"who":[126,706,111,26],"player":[0,696,412,89],"rows":0,"focus":"btn tb-play"}
+android-player-ar-3typed {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[123,706,111,26],"player":[0,696,412,89],"rows":5,"focus":"sl-search"}
+android-player-arlight-1bar axe []
+android-player-ar-4options {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[123,706,111,26],"player":[0,696,412,89],"rows":261,"focus":"player-sheet is-list"}
+android-player-arlight-2list {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[126,706,111,26],"player":[0,696,412,89],"rows":257,"focus":"player-sheet is-list"}
+android-player-ar-5full {"inner":[412,839],"over":0,"who":[124,706,111,26],"player":[0,696,412,89],"rows":0,"focus":"pbtn"}
+android-player-ar-5full axe []
+  ✓   5 [android] › shots/shots.spec.ts:32:3 › player ar  (9.0s)
+android-player-ardark-1bar {"inner":[412,839],"over":0,"who":[126,706,111,26],"player":[0,696,412,89],"rows":0,"focus":"btn tb-play"}
+android-player-arlight-2list axe []
+android-player-ardark-1bar axe []
+android-player-arlight-3typed {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[123,706,111,26],"player":[0,696,412,89],"rows":5,"focus":"sl-search"}
+android-player-ardark-2list {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[126,706,111,26],"player":[0,696,412,89],"rows":257,"focus":"player-sheet is-list"}
+android-player-arlight-4options {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[123,706,111,26],"player":[0,696,412,89],"rows":261,"focus":"player-sheet is-list"}
+android-player-arlight-5full {"inner":[412,839],"over":0,"who":[124,706,111,26],"player":[0,696,412,89],"rows":0,"focus":"pbtn"}
+android-player-arlight-5full axe []
+  ✓   6 [android] › shots/shots.spec.ts:32:3 › player ar light (9.8s)
+android-player-ardark-2list axe []
+android-hifz-en-1closed {"inner":[412,839],"over":0,"rows":0,"focus":""}
+android-player-ardark-3typed {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[123,706,111,26],"player":[0,696,412,89],"rows":5,"focus":"sl-search"}
+android-hifz-en-1closed axe []
+android-player-ardark-4options {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[124,706,111,26],"player":[0,696,412,89],"rows":261,"focus":"player-sheet is-list"}
+android-hifz-en-2open {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[11,196,348,46],"list":[11,250,390,589],"rows":26,"focus":"qc-pop list-sheet"}
+android-player-ardark-5full {"inner":[412,839],"over":0,"who":[124,706,111,26],"player":[0,696,412,89],"rows":0,"focus":"pbtn"}
+android-hifz-en-2open axe []
+android-player-ardark-5full axe []
+  ✓   7 [android] › shots/shots.spec.ts:32:3 › player ar dark (9.6s)
+android-hifz-en-3typed {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[11,196,348,46],"list":[11,250,390,589],"rows":2,"focus":"sl-search"}
+  ✓   8 [android] › shots/shots.spec.ts:50:3 › form en hifz (3.8s)
+laptop-player-ar-1bar {"inner":[1366,700],"over":0,"who":[596,615,118,28],"player":[0,605,1366,95],"rows":0,"focus":"btn tb-play"}
+laptop-player-arlight-1bar {"inner":[1366,700],"over":0,"who":[596,615,118,28],"player":[0,605,1366,95],"rows":0,"focus":"btn tb-play"}
+laptop-player-ar-1bar axe []
+laptop-player-arlight-1bar axe []
+laptop-player-ar-2list {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[596,615,118,28],"player":[0,605,1366,95],"rows":257,"focus":"sl-search"}
+laptop-player-arlight-2list {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[596,615,118,28],"player":[0,605,1366,95],"rows":257,"focus":"sl-search"}
+laptop-player-ar-2list axe []
+laptop-player-arlight-2list axe []
+laptop-player-ar-3typed {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[594,615,118,28],"player":[0,605,1366,95],"rows":5,"focus":"sl-search"}
+laptop-player-arlight-3typed {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[594,615,118,28],"player":[0,605,1366,95],"rows":5,"focus":"sl-search"}
+laptop-player-arlight-4options {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[594,615,118,28],"player":[0,605,1366,95],"rows":261,"focus":"sl-search"}
+laptop-player-ar-4options {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[594,595,118,28],"player":[0,586,1366,114],"rows":261,"focus":"sl-search"}
+laptop-player-arlight-5full {"inner":[1366,700],"over":0,"who":[594,615,118,28],"player":[0,605,1366,95],"rows":0,"focus":"pbtn"}
+laptop-player-ar-5full {"inner":[1366,700],"over":0,"who":[594,615,118,28],"player":[0,605,1366,95],"rows":0,"focus":"pbtn"}
+laptop-player-arlight-5full axe []
+  ✓  10 [laptop] › shots/shots.spec.ts:32:3 › player ar light (9.3s)
+laptop-player-ar-5full axe []
+  ✓   9 [laptop] › shots/shots.spec.ts:32:3 › player ar  (9.9s)
+laptop-player-ardark-1bar {"inner":[1366,700],"over":0,"who":[596,615,118,28],"player":[0,605,1366,95],"rows":0,"focus":"btn tb-play"}
+laptop-hifz-en-1closed {"inner":[1366,700],"over":0,"rows":0,"focus":""}
+laptop-player-ardark-1bar axe []
+laptop-hifz-en-1closed axe []
+laptop-hifz-en-2open {"inner":[1366,700],"over":0,"sheet":[826,156,416,448],"search":[839,169,346,48],"list":[839,225,390,366],"rows":26,"focus":"sl-search"}
+laptop-player-ardark-2list {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[596,615,118,28],"player":[0,605,1366,95],"rows":257,"focus":"sl-search"}
+laptop-hifz-en-2open axe []
+laptop-hifz-en-3typed {"inner":[1366,700],"over":0,"sheet":[826,156,416,448],"search":[839,169,346,48],"list":[839,225,390,366],"rows":2,"focus":"sl-search"}
+  ✓  12 [laptop] › shots/shots.spec.ts:50:3 › form en hifz (3.9s)
+laptop-player-ardark-2list axe []
+laptop-player-ardark-3typed {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[594,615,118,28],"player":[0,605,1366,95],"rows":5,"focus":"sl-search"}
+laptop-player-ardark-4options {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[594,615,118,28],"player":[0,605,1366,95],"rows":261,"focus":"sl-search"}
+mac-player-ar-1bar {"inner":[1366,700],"over":0,"who":[603,615,105,28],"player":[0,605,1366,95],"rows":0,"focus":"btn tb-play"}
+laptop-player-ardark-5full {"inner":[1366,700],"over":0,"who":[594,615,118,28],"player":[0,605,1366,95],"rows":0,"focus":"pbtn"}
+mac-player-ar-1bar axe []
+laptop-player-ardark-5full axe []
+  ✓  11 [laptop] › shots/shots.spec.ts:32:3 › player ar dark (9.4s)
+mac-player-ar-2list {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[603,615,105,28],"player":[0,605,1366,95],"rows":257,"focus":"sl-search"}
+mac-player-arlight-1bar {"inner":[1366,700],"over":0,"who":[603,615,105,28],"player":[0,605,1366,95],"rows":0,"focus":"btn tb-play"}
+mac-player-arlight-1bar axe []
+mac-player-arlight-2list {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[603,615,105,28],"player":[0,605,1366,95],"rows":257,"focus":"sl-search"}
+mac-player-ar-2list axe []
+mac-player-ar-3typed {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[601,615,105,28],"player":[0,605,1366,95],"rows":5,"focus":"sl-search"}
+mac-player-ar-4options {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[601,615,105,28],"player":[0,605,1366,95],"rows":262,"focus":"sl-search"}
+mac-player-ar-5full {"inner":[1366,700],"over":0,"who":[601,615,105,28],"player":[0,605,1366,95],"rows":0,"focus":"pbtn"}
+mac-player-arlight-2list axe []
+mac-player-ar-5full axe []
+  ✓  13 [mac] › shots/shots.spec.ts:32:3 › player ar  (17.2s)
+mac-player-arlight-3typed {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[601,615,105,28],"player":[0,605,1366,95],"rows":5,"focus":"sl-search"}
+mac-player-arlight-4options {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[601,615,105,28],"player":[0,605,1366,95],"rows":262,"focus":"sl-search"}
+mac-player-ardark-1bar {"inner":[1366,700],"over":0,"who":[603,615,105,28],"player":[0,605,1366,95],"rows":0,"focus":"btn tb-play"}
+mac-player-arlight-5full {"inner":[1366,700],"over":0,"who":[601,615,105,28],"player":[0,605,1366,95],"rows":0,"focus":"pbtn"}
+mac-player-ardark-1bar axe []
+mac-player-arlight-5full axe []
+  ✓  14 [mac] › shots/shots.spec.ts:32:3 › player ar light (16.1s)
+mac-player-ardark-2list {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[603,615,105,28],"player":[0,605,1366,95],"rows":257,"focus":"sl-search"}
+mac-hifz-en-1closed {"inner":[1366,700],"over":0,"rows":0,"focus":""}
+mac-hifz-en-1closed axe []
+mac-hifz-en-2open {"inner":[1366,700],"over":0,"sheet":[826,156,416,448],"search":[839,169,346,48],"list":[839,225,390,366],"rows":26,"focus":"sl-search"}
+mac-hifz-en-2open axe []
+mac-player-ardark-2list axe []
+mac-hifz-en-3typed {"inner":[1366,700],"over":0,"sheet":[826,156,416,448],"search":[839,169,346,48],"list":[839,225,390,366],"rows":2,"focus":"sl-search"}
+  ✓  16 [mac] › shots/shots.spec.ts:50:3 › form en hifz (7.8s)
+mac-player-ardark-3typed {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[601,615,105,28],"player":[0,605,1366,95],"rows":5,"focus":"sl-search"}
+mac-player-ardark-4options {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[601,615,105,28],"player":[0,605,1366,95],"rows":262,"focus":"sl-search"}
+mac-player-ardark-5full {"inner":[1366,700],"over":0,"who":[601,615,105,28],"player":[0,605,1366,95],"rows":0,"focus":"pbtn"}
+mac-player-ardark-5full axe []
+  ✓  15 [mac] › shots/shots.spec.ts:32:3 › player ar dark (14.8s)
+
+  16 passed (1.7m)
