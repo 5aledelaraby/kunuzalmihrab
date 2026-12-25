@@ -68,12 +68,14 @@ async function play(page: Page) {
 }
 const toggle = (page: Page) => page.getByTestId("player-toggle").click();
 
-/** Another reciter from the player's own options. */
+/** Another reciter from the player's own options (the last group: the Quran.com ones need https). */
 async function choose(page: Page, reciter: string) {
   await expandPlayer(page);
   await page.locator(".player-sheet .sheet-link").click();
   await page
-    .locator(".player-sheet .rec", { hasText: reciter })
+    .locator(".player-sheet .rec-group")
+    .last()
+    .locator(".rec", { hasText: reciter })
     .and(page.locator(":not([aria-current])"))
     .first()
     .click();
@@ -182,7 +184,7 @@ test("another reciter from the player's options goes on at the same ayah, and ay
   await play(page);
   const audio = page.getByTestId("audio");
   let src = await audio.evaluate((a: HTMLAudioElement) => a.src);
-  await listen(page, 5);
+  await seek(page, 16);
   await playsFrom(page, 16);
   for (const reciter of ["محمود خليل الحصري", "ماهر المعيقلي"]) {
     await expect(page.locator(".player .pa-chip")).toHaveText(/[٥٦]/);
@@ -200,7 +202,7 @@ test("a second reciter chosen before the first one's file arrives keeps the plac
   await open(page);
   await page.route(/\/audio-timing\/(?!123\/)\d+\/1\.json$/, (r) => r.fulfill({ json: timing(3000, 6000) }));
   await play(page);
-  await listen(page, 5);
+  await seek(page, 16);
   await playsFrom(page, 16);
   const audio = page.getByTestId("audio");
   const src = await audio.evaluate((a: HTMLAudioElement) => a.src);
@@ -253,7 +255,7 @@ test("a surah saved on the device: pause and play go on from the same point, and
   expect(await page.getByTestId("audio").evaluate((a: HTMLAudioElement) => a.src)).toContain(
     "/offline-audio/",
   );
-  await listen(page, 5);
+  await seek(page, 16);
   await playsFrom(page, 16);
   await toggle(page);
   await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
