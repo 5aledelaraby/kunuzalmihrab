@@ -1,0 +1,20 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 14 tests using 2 workers
+
+  ✓   2 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (2.7s)
+  ✓   3 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (4.7s)
+  ✓   4 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (4.8s)
+  ✓   1 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (14.0s)
+  ✓   6 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (1.9s)
+  ✓   5 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (5.2s)
+  ✓   7 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (3.4s)
+  ✓   8 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (4.0s)
+  ✓   9 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.2s)
+  ✓  10 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (2.9s)
+  ✓  11 [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah (4.2s)
+  ✓  12 [iphone] › e2e/reciter-list.spec.ts:46:1 › the same list opens from the player's options and from its full view (5.3s)
+  ✓  13 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صفحة التسميع) (3.5s)
+  ✓  14 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صانع الفيديو) (4.9s)
+
+  14 passed (42.5s)
