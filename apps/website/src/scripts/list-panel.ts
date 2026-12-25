@@ -105,9 +105,19 @@ function panelFor(label: string) {
 function groupsOf(select: HTMLSelectElement): ListGroup[] {
   const groups: ListGroup[] = [];
   for (const o of select.options) {
+    if (o.hidden || o.disabled) continue;
     const label = o.parentElement instanceof HTMLOptGroupElement ? o.parentElement.label : "";
     if (groups.at(-1)?.label !== label) groups.push({ label, items: [] });
-    groups.at(-1)!.items.push({ value: o.value, title: o.text, index: listIndex([o.text]) });
+    groups.at(-1)!.items.push({
+      value: o.value,
+      title: o.text,
+      // Made at the first search: some fields have hundreds of options.
+      get index() {
+        const index = listIndex([o.text]);
+        Object.defineProperty(this, "index", { value: index });
+        return index;
+      },
+    });
   }
   return groups;
 }
@@ -130,7 +140,8 @@ export function searchSelect(
     groups: () => (groups ??= (options.groups ?? (() => groupsOf(select)))()),
     onPick: (value) => {
       select.value = value;
-      select.dispatchEvent(new Event("change", { bubbles: true }));
+      // The two events of a <select>: some pages listen to the first, others to the second.
+      for (const type of ["input", "change"]) select.dispatchEvent(new Event(type, { bubbles: true }));
     },
   });
   // The page's script sets the value without an event: the button follows.
@@ -143,11 +154,11 @@ export function searchSelect(
       panel.show(select.value);
     },
   });
+  select.hidden = true;
   new MutationObserver(() => {
     groups = null;
     panel.renew(select.value);
-  }).observe(select, { childList: true, subtree: true });
-  select.hidden = true;
+  }).observe(select, { childList: true, subtree: true, attributeFilter: ["hidden", "disabled"] });
   select.after(box);
   panel.show(select.value);
   addCloseButtons();

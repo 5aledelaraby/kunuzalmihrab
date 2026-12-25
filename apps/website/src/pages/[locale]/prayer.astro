@@ -91,12 +91,12 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
 
     <details class="card pr-settings">
       <summary>{T.method}</summary>
-      <label class="pr-field">
+      <div class="pr-field">
         <span>{T.method}</span>
-        <select class="input" data-method>
+        <select class="input" data-method data-pick-list aria-label={T.method}>
           {Object.entries(T.methods).map(([v, l]) => <option value={v}>{l}</option>)}
         </select>
-      </label>
+      </div>
       <label class="pr-field">
         <span>{T.asr}</span>
         <select class="input" data-madhab>

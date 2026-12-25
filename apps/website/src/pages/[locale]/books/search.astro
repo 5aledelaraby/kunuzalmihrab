@@ -37,7 +37,7 @@ const examples = ["إنما الأعمال بالنيات", "الصبر على �
       <input class="input" type="search" name="q" dir={ar ? "rtl" : "auto"} placeholder={L.searchHint} aria-label={L.searchAll} autocomplete="off" enterkeyhint="search" />
       <div class="bk-search-row">
         <label class="bk-check"><input type="checkbox" name="phrase" />{L.phrase}</label>
-        <select class="input" name="in" aria-label={W.subjects}>
+        <select class="input" name="in" data-pick-list aria-label={W.subjects}>
           <option value="">{more.all}</option>
           {SUBJECTS.filter((s) => booksIn(s.id).length > 0).map((s) => <option value={s.id}>{ar ? s.ar : s.en}</option>)}
         </select>

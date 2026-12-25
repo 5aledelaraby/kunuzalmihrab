@@ -61,9 +61,9 @@ const jsonLd = [
     {
       policy.quranText && (
         <>
-          <label class="scope">
+          <div class="scope">
             <span>{T.scope}</span>
-            <select data-scope>
+            <select data-scope data-pick-list aria-label={T.scope}>
               <option value="juz30">{T.juz30}</option>
               <option value="juz29">{T.juz29}</option>
               {surahs.map((s) => (
@@ -72,7 +72,7 @@ const jsonLd = [
                 </option>
               ))}
             </select>
-          </label>
+          </div>
           <p class="score">
             <span class="ok">
               ✓ {T.correct}: <b data-ok>0</b>

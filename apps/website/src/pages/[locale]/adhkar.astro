@@ -193,6 +193,10 @@ const jsonLd = [
   .tasbih .row .input {
     flex: 1 1 9rem;
   }
+  /* A dhikr is read whole: it takes a line of its own on a phone. */
+  .tasbih .row [data-phrase] {
+    flex-basis: 16rem;
+  }
   .phrase {
     margin: 0;
     font-size: var(--text-2xl, 1.75rem);

@@ -149,7 +149,8 @@ test.describe("reciters", () => {
     await page.fill("#rq", "العفاسي");
     await expect(page.locator("#rlist > li:visible")).toHaveCount(1);
     await page.fill("#rq", "");
-    await page.selectOption("#rw", { index: 2 });
+    const riwayah = page.locator("#rw option").nth(2);
+    await choose(page, "#rw", (await riwayah.getAttribute("value")) ?? "");
     expect(await page.locator("#rlist > li:visible").count()).toBeLessThan(all);
   });
 
@@ -550,9 +551,9 @@ test("topics page groups topics and a surah index sorts by ayah count", async ({
 
 test("memorization: similar ayahs, exercises, a random place, and the memorization map", async ({ page }) => {
   await page.goto("/ar/hifz");
-  await page.selectOption("[data-surah]", "2");
-  await page.selectOption("[data-from]", "47");
-  await page.selectOption("[data-to]", "52");
+  await choose(page, "[data-surah]", "2");
+  await choose(page, "[data-from]", "47");
+  await choose(page, "[data-to]", "52");
   // Al-Baqarah 49 resembles Al-A'raf 141 and Ibrahim 6: the words that differ are coloured.
   const li = page.locator('[data-learn-list] li[data-i="2"]');
   await li.locator(".hz-sim-btn").click();

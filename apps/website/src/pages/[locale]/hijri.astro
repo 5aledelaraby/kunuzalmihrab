@@ -58,10 +58,10 @@ const jsonLd = [
         <fieldset class="card">
           <legend class="hj-label">{T.hijri}</legend>
           <div class="hj-parts">
-            <select class="input" data-day aria-label={T.day}>
+            <select class="input" data-day data-pick-list aria-label={T.day}>
               {Array.from({ length: 30 }, (_, i) => <option value={i + 1}>{formatNumber(locale, i + 1)}</option>)}
             </select>
-            <select class="input" data-month aria-label={T.month}>
+            <select class="input" data-month data-pick-list aria-label={T.month}>
               {T.monthNames.map((m, i) => <option value={i + 1}>{m}</option>)}
             </select>
             <input

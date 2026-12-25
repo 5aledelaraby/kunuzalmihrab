@@ -171,6 +171,11 @@
   border-width: 0 2.5px 2.5px 0;
   transform: rotate(45deg);
 }
+/* A list short enough to be seen whole takes no more room than it needs. */
+.list-sheet:has(.sl-search[hidden]) {
+  block-size: auto;
+  max-block-size: min(28rem, 65vh);
+}
 @media (max-width: 48rem) {
   .list-sheet {
     position: fixed;
