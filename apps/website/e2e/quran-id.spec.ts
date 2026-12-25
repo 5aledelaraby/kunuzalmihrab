@@ -90,7 +90,12 @@ test.describe("Quran ID", () => {
     await page.goto("/en/khatma");
     await page.locator("[data-open-site-settings]").first().click();
     const row = page.locator("details[data-site-settings] [data-qid]");
-    await expect(row).toBeVisible();
+    // One line in the settings; the explanation and the button come when it is opened.
+    await expect(row.locator("summary")).toHaveText(/Quran\.com account/);
+    await expect(row.locator("[data-qid-in]")).toBeHidden();
+    expect((await row.boundingBox())!.height).toBeLessThan(80);
+    await row.locator("summary").click();
+    await expect(row.locator("[data-qid-in]")).toBeVisible();
     await expect(row.locator("[data-qid-in]")).toHaveText(/Sign in with Quran ID/);
   });
 
@@ -172,6 +177,7 @@ test.describe("Quran ID", () => {
     await page.goto("/ar/khatma");
     await page.locator("[data-open-site-settings]").first().click();
     const row = page.locator("details[data-site-settings] [data-qid]");
+    await expect(row.locator("[data-qid-name]")).toBeVisible();
     await expect(row.locator("[data-qid-name]")).toHaveText("أهلًا Khaled");
     await expect(row.locator("[data-qid-streak]")).toContainText("٤");
     await page.keyboard.press("Escape");
