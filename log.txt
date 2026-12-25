@@ -1,0 +1,65 @@
+
+Running 36 tests using 2 workers
+
+  ✓   2 [iphone] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (15.4s)
+  ✓   1 [iphone] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (15.6s)
+  ✓   3 [iphone] › four.spec.ts:27:3 › the account is one line (2.2s)
+  ✓   4 [iphone] › four.spec.ts:27:3 › the account is one line (2.1s)
+  ✓   5 [iphone] › four.spec.ts:39:3 › three looks (1.8s)
+  ✓   6 [iphone] › four.spec.ts:39:3 › three looks (1.8s)
+M  iphone round 1 top 120 18:24
+M  iphone round 1 top 120 18:24
+M  iphone round 2 top 120 18:24
+M  iphone round 2 top 120 18:24
+M  iphone round 3 top 120 18:24
+M  iphone round 3 top 120 18:24
+M  iphone round 4 top 120 18:24
+  ✓   7 [iphone] › four.spec.ts:49:3 › continue reading, round after round (25.6s)
+M  iphone round 4 top 120 18:24
+  ✓   8 [iphone] › four.spec.ts:49:3 › continue reading, round after round (26.4s)
+  ✓   9 [iphone] › four.spec.ts:78:3 › the listening button too, inside one visit (10.6s)
+  ✓  10 [iphone] › four.spec.ts:78:3 › the listening button too, inside one visit (10.0s)
+  ✓  11 [iphone] › four.spec.ts:94:3 › the lighter font (1.0s)
+  ✓  12 [iphone] › four.spec.ts:94:3 › the lighter font (979ms)
+  ✓  14 [laptop] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (5.3s)
+  ✓  15 [laptop] › four.spec.ts:27:3 › the account is one line (602ms)
+  ✓  13 [iphone] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (6.5s)
+  ✓  16 [laptop] › four.spec.ts:39:3 › three looks (984ms)
+  ✓  17 [iphone] › four.spec.ts:27:3 › the account is one line (1.5s)
+  ✓  19 [iphone] › four.spec.ts:39:3 › three looks (1.7s)
+M  laptop round 1 top 120 18:24
+M  laptop round 2 top 120 18:24
+M  iphone round 1 top 120 18:24
+M  laptop round 3 top 120 18:24
+M  iphone round 2 top 120 18:24
+M  laptop round 4 top 120 18:24
+  ✓  18 [laptop] › four.spec.ts:49:3 › continue reading, round after round (22.0s)
+M  iphone round 3 top 120 18:24
+M  iphone round 4 top 120 18:24
+  ✓  20 [iphone] › four.spec.ts:49:3 › continue reading, round after round (25.6s)
+  ✓  21 [laptop] › four.spec.ts:78:3 › the listening button too, inside one visit (8.6s)
+  ✓  23 [laptop] › four.spec.ts:94:3 › the lighter font (434ms)
+  ✓  24 [laptop] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (5.0s)
+  ✓  25 [laptop] › four.spec.ts:27:3 › the account is one line (588ms)
+  ✓  22 [iphone] › four.spec.ts:78:3 › the listening button too, inside one visit (9.7s)
+  ✓  26 [laptop] › four.spec.ts:39:3 › three looks (956ms)
+  ✓  27 [iphone] › four.spec.ts:94:3 › the lighter font (957ms)
+  ✓  29 [laptop] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (5.2s)
+M  laptop round 1 top 120 18:24
+  ✓  30 [laptop] › four.spec.ts:27:3 › the account is one line (764ms)
+  ✓  31 [laptop] › four.spec.ts:39:3 › three looks (874ms)
+M  laptop round 2 top 120 18:24
+M  laptop round 1 top 120 18:24
+M  laptop round 3 top 120 18:24
+M  laptop round 2 top 120 18:24
+M  laptop round 4 top 120 18:24
+  ✓  28 [laptop] › four.spec.ts:49:3 › continue reading, round after round (21.1s)
+M  laptop round 3 top 120 18:24
+M  laptop round 4 top 120 18:24
+  ✓  32 [laptop] › four.spec.ts:49:3 › continue reading, round after round (20.7s)
+  ✓  33 [laptop] › four.spec.ts:78:3 › the listening button too, inside one visit (8.4s)
+  ✓  35 [laptop] › four.spec.ts:94:3 › the lighter font (505ms)
+  ✓  34 [laptop] › four.spec.ts:78:3 › the listening button too, inside one visit (8.3s)
+  ✓  36 [laptop] › four.spec.ts:94:3 › the lighter font (362ms)
+
+  36 passed (2.4m)
