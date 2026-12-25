@@ -294,8 +294,8 @@ import { sectionStyle } from "../lib/section-style";
     <Header locale={locale} path={path} />
     <SiteSettings locale={locale} path={path} />
     <main id="content" tabindex="-1" style={`--sec:${sectionStyle(path).c}`}>
-      {/* Every page except the home page, which carries the full card: one collapsed row that opens
-          the same per-device steps, so a visitor landing straight on a surah from Google finds the
+      {/* Every page except the home page, which has the same row under its first card: one collapsed row
+          that opens the per-device steps, so a visitor landing straight on a surah from Google finds the
           way in without the text being pushed down. */}
       {path !== "" && <InstallGuide locale={locale} variant="line" />}
       <slot />
