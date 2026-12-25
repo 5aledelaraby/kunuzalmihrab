@@ -6,6 +6,7 @@
  * Whatever the order of presses, the buttons agree with each other and one microphone is open at most.
  */
 import { expect, test, type Page } from "@playwright/test";
+import { choose } from "./helpers";
 
 const ARGS = ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"];
 test.use({
@@ -137,7 +138,7 @@ const press = (page: Page, sel: string) => page.locator(sel).first().dispatchEve
 
 async function open(page: Page, engine?: "ai" | "browser") {
   await page.goto("/ar/hifz");
-  await page.selectOption("[data-surah]", "112");
+  await choose(page, "[data-surah]", "112");
   await page.click('[data-tab="test"]');
   if (engine) await press(page, `[data-group=engine] [data-v=${engine}]`);
   await page.click("[data-start-test]");
@@ -296,7 +297,7 @@ test("the same passage waits, as it was left, behind every tab, button and way o
   await press(page, "[data-live-mic]");
   await say(page, IKHLAS.slice(0, 6));
   await expect(ok(page)).toHaveCount(6);
-  await page.selectOption("[data-surah]", "114");
+  await choose(page, "[data-surah]", "114");
   await expect(start).toHaveText("ابدأ التسميع");
   await start.click();
   await expect(page.locator("[data-live-text] .hz-w")).toHaveCount(20);
@@ -323,7 +324,7 @@ test("the day's free allowance used up: it says so and keeps the recitation", as
     const w = window as unknown as Record<string, unknown>;
     w.SpeechRecognition = w.webkitSpeechRecognition = undefined;
   });
-  await page.selectOption("[data-surah]", "112");
+  await choose(page, "[data-surah]", "112");
   await page.click('[data-tab="test"]');
   await press(page, "[data-group=engine] [data-v=ai]");
   await page.click("[data-start-test]");
@@ -378,7 +379,7 @@ for (const seed of [1, 2, 3])
     await install(page, "chrome");
     await page.route("**/recite", (route) => route.fulfill({ json: { text: "", speech: 0, words: [] } }));
     await page.goto("/ar/hifz");
-    await page.selectOption("[data-surah]", "112");
+    await choose(page, "[data-surah]", "112");
     let n = seed * 7919;
     const random = () => (n = (n * 1664525 + 1013904223) % 2 ** 32) / 2 ** 32;
     const log: string[] = [];
@@ -407,7 +408,7 @@ for (const seed of [1, 2, 3])
     expect((await lab(page)).max, why).toBeLessThanOrEqual(1);
     // From wherever that led: another passage, recited to its end.
     await press(page, '[data-tab="learn"]');
-    await page.selectOption("[data-surah]", "108");
+    await choose(page, "[data-surah]", "108");
     await press(page, '[data-tab="test"]');
     await press(page, "[data-group=tmode] [data-v=live]");
     await press(page, "[data-group=engine] [data-v=browser]");
