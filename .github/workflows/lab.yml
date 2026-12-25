@@ -12,10 +12,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: "Page change x20 before 116", ref: "773c7514a01069bf25a3334d397f34acc4bff40d", specs: "audio.spec", args: "--project=iphone --repeat-each=20 -g 'keeps playing'" }
-          - { name: "Page change x20 with 117", ref: "212df501e391691f1025806dc00b136d60a92ead", specs: "audio.spec", args: "--project=iphone --repeat-each=20 -g 'keeps playing'" }
-          - { name: "Page change x20 with 118", ref: "ff1fc57320a23e86e24a17199cd11797e9133194", specs: "audio.spec", args: "--project=iphone --repeat-each=20 -g 'keeps playing'" }
-          - { name: "Page change x20 with 119", ref: "6b15857dc4afb5c10ff6784d5b948cb27c0b8388", specs: "audio.spec", args: "--project=iphone --repeat-each=20 -g 'keeps playing'" }
+          - { name: "Card now", ref: "c39d9195f19ee862477a674de9697930abb05fe9", specs: "zz-diag", args: "--project=iphone --project=chrome" }
+          - { name: "Card this afternoon", ref: "773c7514a01069bf25a3334d397f34acc4bff40d", specs: "zz-diag", args: "--project=iphone --project=chrome" }
+          - { name: "Card yesterday", ref: "eaf2a344a7b385eb4daee18e9fc612059ebff95c", specs: "zz-diag", args: "--project=iphone --project=chrome" }
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
@@ -48,7 +47,7 @@ jobs:
             { name: "android", testMatch: /player-place|zz-diag|reader-bar/, use: { ...devices["Pixel 7"] } },
           ] });
           X
-          cp .lab/zz-diag.spec.ts apps/website/e2e/; [ -f apps/website/e2e/reader-bar.spec.ts ] || cp .lab/reader-bar.spec.ts apps/website/e2e/
+          mkdir -p apps/website/e2e/fixtures; cp .lab/zz-diag.spec.ts apps/website/e2e/; [ -f apps/website/e2e/fixtures/tone-30s.mp3 ] || cp .lab/tone-30s.mp3 apps/website/e2e/fixtures/
           cd apps/website && pnpm exec playwright test -c playwright.lab.config.ts ${{ matrix.specs }} ${{ matrix.args }}
       - if: always()
         run: cat apps/website/test-results/*/error-context.md 2>/dev/null | head -300
