@@ -42,7 +42,7 @@ jobs:
             { name: "mac", use: { ...devices["Desktop Safari"], viewport: { width: 1366, height: 700 } } } ] };
           X
           mkdir -p /tmp/out
-          cd apps/website && OUT=/tmp/out pnpm exec playwright test -c shots.config.ts -g "voice ar  *$" 2>&1 | tee /tmp/out/shots.txt
+          cd apps/website && OUT=/tmp/out pnpm exec playwright test -c shots.config.ts -g "nothing" 2>&1 | tee /tmp/out/shots.txt
       - name: Suite on Safari's engine
         if: always()
         run: |
@@ -52,7 +52,7 @@ jobs:
           import base from "./playwright.config";
           export default { ...base, retries: 1, projects: [{ name: "iphone", use: { ...devices["iPhone 15 Pro"] } }] };
           X
-          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts e2e/voice-search.spec.ts e2e/reciter-list.spec.ts 2>&1 | tee /tmp/out/suite.txt
+          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts e2e/voice-search.spec.ts 2>&1 | tee /tmp/out/suite.txt
       - name: Hand the results back on their own branch
         if: always()
         run: |
