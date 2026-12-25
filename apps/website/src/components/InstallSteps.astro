@@ -37,12 +37,12 @@ const devices = [
         <ol class:list={{ "is-one": d.lines.length === 1 }}>
           {d.lines.map((line, i) => (
             <li>
-              {line}
               {d.id === "iphone" && i === 0 && (
                 <svg class="ig-share-ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 14.5V3M8 6.5 12 2.8l4 3.7M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16" />
                 </svg>
               )}
+              {line}
             </li>
           ))}
         </ol>
@@ -110,7 +110,7 @@ const devices = [
   }
   .ig-share-ic {
     vertical-align: -0.3em;
-    margin-inline-start: 0.25rem;
+    margin-inline-end: 0.15rem;
     color: var(--color-primary);
   }
   .ig-devices {
