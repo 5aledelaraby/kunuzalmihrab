@@ -12,10 +12,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: "Safari x8 main 1", ref: "59e085cf1146b8a73e66dafd32e281fe5112306d", specs: "audio.spec reading-tools", args: "--project=iphone --repeat-each=8 -g 'next track|keeps playing|translations open'" }
-          - { name: "Safari x8 fix 1", ref: "746f7372f81a4310229950c0f8387a18791a9401", specs: "audio.spec reading-tools", args: "--project=iphone --repeat-each=8 -g 'next track|keeps playing|translations open'" }
-          - { name: "Safari x8 main 2", ref: "59e085cf1146b8a73e66dafd32e281fe5112306d", specs: "audio.spec reading-tools", args: "--project=iphone --repeat-each=8 -g 'next track|keeps playing|translations open'" }
-          - { name: "Safari x8 fix 2", ref: "746f7372f81a4310229950c0f8387a18791a9401", specs: "audio.spec reading-tools", args: "--project=iphone --repeat-each=8 -g 'next track|keeps playing|translations open'" }
+          - { name: "Page change x20 before 116", ref: "773c7514a01069bf25a3334d397f34acc4bff40d", specs: "audio.spec", args: "--project=iphone --repeat-each=20 -g 'keeps playing'" }
+          - { name: "Page change x20 with 117", ref: "212df501e391691f1025806dc00b136d60a92ead", specs: "audio.spec", args: "--project=iphone --repeat-each=20 -g 'keeps playing'" }
+          - { name: "Page change x20 with 118", ref: "ff1fc57320a23e86e24a17199cd11797e9133194", specs: "audio.spec", args: "--project=iphone --repeat-each=20 -g 'keeps playing'" }
+          - { name: "Page change x20 with 119", ref: "6b15857dc4afb5c10ff6784d5b948cb27c0b8388", specs: "audio.spec", args: "--project=iphone --repeat-each=20 -g 'keeps playing'" }
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
