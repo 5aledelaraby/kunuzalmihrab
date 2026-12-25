@@ -286,7 +286,6 @@ export const fa: Translated = {
   "search.none": "نتیجه‌ای نیست.",
   "search.voice": "جستجوی صوتی",
   "search.voiceNow": "اکنون بگویید…",
-  "search.voiceCue": "بفرمایید",
   "search.voiceSilent": "چیزی شنیده نشد. میکروفون را بزنید و دوباره امتحان کنید.",
   "search.voiceDenied": "در تنظیمات مرورگر به این سایت اجازهٔ استفاده از میکروفون بدهید و دوباره امتحان کنید.",
   "search.voiceFailed": "جستجوی صوتی اکنون اینجا در دسترس نیست.",

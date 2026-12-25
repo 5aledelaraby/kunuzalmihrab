@@ -1,14 +1,15 @@
 /**
- * Saying what to look for instead of typing it: one phrase, heard by the browser's own speech
- * recognition (no cost to the site), for the search box of a list (search-list.ts).
+ * Saying what to look for instead of typing it: one phrase, for the search box of a list
+ * (search-list.ts), heard by the browser's own speech recognition, at no cost to the site.
  *  - A surah that is playing waits while it listens, and goes on afterwards.
  *  - It ends by itself after the phrase; a second press, typing, or closing the list ends it too.
- *  - iPhone and iPad: a round that is cut leaves the next ones deaf (hifz/phone.ts), so it is left to
- *    end by itself, a short spoken cue comes before a second one, and a round that the live recitation
- *    keeps open is shared instead of being closed.
+ *  - iPhone and iPad from iOS 27: the browser's recognition hears once in a tab, and the live recitation
+ *    needs that once (hifz/phone.ts). So the phrase is recorded and the site turns it into text
+ *    (voice-clip.ts); a round that the recitation keeps open is shared instead.
  */
 import { freeMic, hearWithRound, holdMic, micFree } from "../lib/mic-audio";
-import { appleTouch, hushCue, markRound, needsCue, speakCue, srClass, type SR } from "../lib/web-speech";
+import { hearsOnce, speechSupported, srClass, type SR } from "../lib/web-speech";
+import { VoiceClip, clipSupported, clipText } from "./voice-clip";
 
 /** Why nothing came of it. */
 export type VoiceProblem = "denied" | "unavailable" | "silent";
@@ -16,6 +17,8 @@ export type VoiceProblem = "denied" | "unavailable" | "silent";
 export interface VoiceEvents {
   /** The microphone is open: time to speak. */
   listening(): void;
+  /** The phrase is over and its words are being worked out. */
+  thinking(): void;
   /** What was heard so far, the likeliest first; `final` once, at the end of the phrase. */
   heard(guesses: string[], final: boolean): void;
   /** It has stopped listening. */
@@ -26,8 +29,7 @@ export interface VoiceEvents {
 const PHRASE_MS = 1_800;
 /** Nothing said for this long: it stops. */
 const SILENT_MS = 8_000;
-/** Time a round has to end by itself after the phrase, on iPhone, and once it is asked to end. */
-const BY_ITSELF_MS = 4_000;
+/** Time a round has to end once it is asked to. */
 const LET_GO_MS = 1_200;
 
 /** The page's language as recognizers know it: Apple's Arabic is ar-SA alone. */
@@ -66,6 +68,8 @@ const player = (action: "play" | "pause") =>
 const announce = (stop: (() => void) | null) =>
   window.dispatchEvent(new CustomEvent("kunuz:voice", { detail: { stop } }));
 
+export const voiceSearchSupported = () => (hearsOnce() ? clipSupported() : speechSupported());
+
 let current: VoiceSearch | null = null;
 /** One at a time. */
 const takeOver = (next: VoiceSearch) => {
@@ -78,19 +82,19 @@ export class VoiceSearch {
   private wants = true;
   private open = true;
   private rec: SR | null = null;
+  private clip: VoiceClip | null = null;
   private leave: (() => void) | null = null;
   private guesses: string[] = [];
   private timer: ReturnType<typeof setTimeout> | undefined;
   private wasPlaying = false;
+  /** Ended by a second press: there is nothing to explain. */
+  private stopped = false;
   private released: () => void = () => undefined;
   /** The microphone is free again, and the surah goes on. */
   readonly over = new Promise<void>((r) => (this.released = r));
 
-  /** Call it from the press. `cue`: what an iPhone says before it listens a second time. */
-  constructor(
-    private readonly ev: VoiceEvents,
-    private readonly cue: string,
-  ) {
+  /** Call it from the press. */
+  constructor(private readonly ev: VoiceEvents) {
     takeOver(this);
     const page = document.documentElement.lang || "ar";
     const status = document.querySelector<HTMLElement>(".player")?.dataset.status ?? "";
@@ -104,11 +108,14 @@ export class VoiceSearch {
     document.addEventListener("visibilitychange", this.hidden);
     window.addEventListener("pagehide", this.gone);
     if (page === "ar" && this.share()) return;
+    if (hearsOnce()) {
+      this.record(page);
+      return;
+    }
     freeMic();
     const free = micFree();
-    const cued = appleTouch() && needsCue() ? speakCue(this.cue, page) : null;
-    if (!free && !cued) this.listen(page);
-    else void Promise.all([free, cued]).then(() => (this.wants ? this.listen(page) : this.release()));
+    if (!free) this.listen(page);
+    else void free.then(() => (this.wants ? this.listen(page) : this.release()));
   }
 
   /** The surah was playing before it began to listen, and waits. */
@@ -119,8 +126,10 @@ export class VoiceSearch {
   /** The visitor has finished: what was heard counts. */
   stop() {
     if (!this.wants) return;
-    this.settle(null);
-    this.end(0);
+    this.stopped = true;
+    if (this.clip && this.open) return this.clip.finish();
+    this.settle("silent");
+    this.end();
   }
 
   /** Nobody wants the answer any more. */
@@ -129,7 +138,7 @@ export class VoiceSearch {
       this.wants = false;
       this.ev.done(null);
     }
-    this.end(0);
+    this.end();
   }
 
   private readonly gone = () => this.cancel();
@@ -156,6 +165,30 @@ export class VoiceSearch {
     return true;
   }
 
+  private record(page: string) {
+    this.clip = new VoiceClip({
+      listening: () => this.wants && this.ev.listening(),
+      recorded: (wav) => {
+        this.release();
+        if (!this.wants) return;
+        if (!wav) return this.settle("silent");
+        this.ev.thinking();
+        clipText(wav, page).then(
+          (text) => {
+            if (!this.wants) return;
+            if (text) this.guesses = [text];
+            this.settle("silent");
+          },
+          () => this.wants && this.settle("unavailable"),
+        );
+      },
+      failed: (problem) => {
+        if (this.wants) this.settle(problem);
+        this.release();
+      },
+    });
+  }
+
   private listen(page: string) {
     const rec = new (srClass()!)();
     this.rec = rec;
@@ -163,7 +196,6 @@ export class VoiceSearch {
     rec.continuous = false;
     rec.interimResults = true;
     rec.maxAlternatives = 5;
-    if (appleTouch()) markRound();
     holdMic(this.over);
     let problem = "";
     rec.onstart = () => this.wants && this.ready();
@@ -212,43 +244,38 @@ export class VoiceSearch {
   /** The phrase is over, or nothing was said. */
   private finish() {
     if (!this.wants) return;
-    const heard = this.guesses.length > 0;
     this.settle("silent");
-    this.end(heard && appleTouch() ? BY_ITSELF_MS : 0);
+    this.end();
   }
 
   /** Gives the answer; `problem` counts only when nothing was heard. */
-  private settle(problem: VoiceProblem | null) {
+  private settle(problem: VoiceProblem) {
     this.wants = false;
     clearTimeout(this.timer);
     const heard = this.guesses.length > 0;
     if (heard) this.ev.heard(this.guesses, true);
-    this.ev.done(heard ? null : problem);
+    this.ev.done(heard || this.stopped ? null : problem);
   }
 
-  /** Lets go of the microphone, after `ms` if it has not ended by itself. */
-  private end(ms: number) {
+  /** Lets go of the microphone. */
+  private end() {
     clearTimeout(this.timer);
     if (!this.open) return;
-    if (!this.rec) {
-      if (!this.leave) hushCue();
-      return this.release();
+    this.clip?.cancel();
+    if (!this.rec) return this.release();
+    try {
+      this.rec.stop();
+    } catch {
+      // Already ended.
     }
     this.timer = setTimeout(() => {
       try {
-        this.rec?.stop();
+        this.rec?.abort();
       } catch {
         // Already ended.
       }
-      this.timer = setTimeout(() => {
-        try {
-          this.rec?.abort();
-        } catch {
-          // Already ended.
-        }
-        this.release();
-      }, LET_GO_MS);
-    }, ms);
+      this.release();
+    }, LET_GO_MS);
   }
 
   private release() {

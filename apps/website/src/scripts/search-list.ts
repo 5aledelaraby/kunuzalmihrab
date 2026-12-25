@@ -9,8 +9,7 @@
  */
 import { listQuery, matchList, spokenQuery, type ListIndex } from "../lib/list-search";
 import { ui, uiNumber } from "../lib/ui-text";
-import { speechSupported } from "../lib/web-speech";
-import { VoiceSearch, type VoiceProblem } from "./voice-search";
+import { VoiceSearch, voiceSearchSupported, type VoiceProblem } from "./voice-search";
 
 export interface ListItem {
   value: string;
@@ -87,7 +86,7 @@ export class SearchList {
     mic.title = ui("search.voice");
     mic.setAttribute("aria-label", ui("search.voice"));
     mic.setAttribute("aria-pressed", "false");
-    mic.hidden = !speechSupported();
+    mic.hidden = !voiceSearchSupported();
     box.append(search, mic);
     status.className = "sl-status visually-hidden";
     status.setAttribute("role", "status");
@@ -216,22 +215,23 @@ export class SearchList {
     this.search.value = "";
     this.filter();
     this.mic.setAttribute("aria-pressed", "true");
-    this.voice = new VoiceSearch(
-      {
-        listening: () => {
-          this.mic.classList.add("is-listening");
-          this.search.placeholder = ui("search.voiceNow");
-        },
-        heard: (guesses, final) => this.heard(guesses, final),
-        done: (problem) => {
-          this.mic.setAttribute("aria-pressed", "false");
-          this.mic.classList.remove("is-listening");
-          this.search.placeholder = this.options.words.search;
-          if (problem) this.tell(problem);
-        },
+    this.voice = new VoiceSearch({
+      listening: () => {
+        this.mic.classList.add("is-listening");
+        this.search.placeholder = ui("search.voiceNow");
       },
-      ui("search.voiceCue"),
-    );
+      thinking: () => {
+        this.mic.classList.remove("is-listening");
+        this.search.placeholder = "…";
+      },
+      heard: (guesses, final) => this.heard(guesses, final),
+      done: (problem) => {
+        this.mic.setAttribute("aria-pressed", "false");
+        this.mic.classList.remove("is-listening");
+        this.search.placeholder = this.options.words.search;
+        if (problem) this.tell(problem);
+      },
+    });
   }
 
   /** What was said so far goes in the box; the list follows once something in it is like it. */
