@@ -12,15 +12,20 @@ const HIJRI_MONTH = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
   timeZone: "UTC",
 });
 
-/** In Ramadan the Umm al-Qura calendar puts isha two hours after maghrib instead of an hour and a half. */
-export function ummAlQuraIsha(params: CalculationParameters, date: Date): void {
-  const day = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 12);
-  params.adjustments.isha = Number.parseInt(HIJRI_MONTH.format(day), 10) === 9 ? 30 : 0;
+/** Where the calendar people go by in a country differs from adhan's method of the same name. */
+export function followCalendar(params: CalculationParameters, method: string, date: Date): void {
+  // In Ramadan the Umm al-Qura calendar puts isha two hours after maghrib, not an hour and a half.
+  if (method === "UmmAlQura") {
+    const day = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 12);
+    params.adjustments.isha = Number.parseInt(HIJRI_MONTH.format(day), 10) === 9 ? 30 : 0;
+  }
+  // The calendar of the Emirates gives asr itself; adhan adds three minutes to it.
+  if (method === "Dubai") params.adjustments.asr = -3;
 }
 
 /** The times at a place on the day that `date` shows on the local clock (adhan reads its local parts). */
 export function timesAt(place: { lat: number; lon: number }, method: PrayerMethod, date: Date): PrayerTimes {
   const params = CalculationMethod[method]();
-  if (method === "UmmAlQura") ummAlQuraIsha(params, date);
+  followCalendar(params, method, date);
   return new PrayerTimes(new Coordinates(place.lat, place.lon), date, params);
 }

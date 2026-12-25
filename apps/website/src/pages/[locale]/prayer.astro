@@ -171,7 +171,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
 <script>
   import { CalculationMethod, Coordinates, Madhab, PrayerTimes, Qibla } from "adhan";
   import { announcer, autoStartAllowed } from "../../lib/compass";
-  import { ummAlQuraIsha } from "../../lib/prayer-method";
+  import { followCalendar } from "../../lib/prayer-method";
   import { KEYS, read, write } from "../../lib/storage";
 
   type MethodName =
@@ -291,7 +291,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       $<HTMLSelectElement>("[data-madhab]").value = s.madhab ?? "shafi";
       const coords = new Coordinates(lat, lon);
       const params = CalculationMethod[method]();
-      if (method === "UmmAlQura") ummAlQuraIsha(params, new Date());
+      followCalendar(params, method, new Date());
       params.madhab = s.madhab === "hanafi" ? Madhab.Hanafi : Madhab.Shafi;
       const today = new PrayerTimes(coords, new Date(), params);
       const show = (d: Date) => {

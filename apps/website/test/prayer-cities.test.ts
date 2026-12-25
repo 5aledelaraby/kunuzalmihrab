@@ -29,10 +29,12 @@ describe("the prayer times of the cities", () => {
     ["riyadh", 2026, 12, 24, "5:11 6:35 11:53 14:52 17:11 18:41"],
     // The hijri calendar of Abu Dhabi for 1447.
     ["abu-dhabi", 2025, 12, 25, "5:42 7:00 12:25 15:22 17:44 19:03"],
+    ["abu-dhabi", 2025, 6, 26, "4:06 5:32 12:28 15:46 19:18 20:44"],
+    ["abu-dhabi", 2026, 2, 19, "5:36 6:50 12:39 15:54 18:22 19:36"],
     // Al-Anba, Kuwait.
     ["kuwait", 2026, 12, 25, "5:14 6:39 11:47 14:37 16:55 18:17"],
     ["doha", 2026, 12, 25, "4:55 6:17 11:34 14:31 16:51 18:21"],
-  ])("are within two minutes of the published ones in %s", (slug, y, m, d, published) => {
+  ])("are within two minutes of the published ones in %s, %i-%i-%i", (slug, y, m, d, published) => {
     const ours = minutes(slug, y, m, d);
     published.split(" ").forEach((time, i) => {
       const [h, min] = time.split(":").map(Number) as [number, number];
