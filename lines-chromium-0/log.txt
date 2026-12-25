@@ -1,0 +1,24 @@
+FAIL a 4 TimeoutError: page.waitForFunction: Timeout 20000ms exceeded.
+FAIL a 3 TimeoutError: page.waitForFunction: Timeout 20000ms exceeded.
+FAIL a 2 TimeoutError: page.waitForFunction: Timeout 20000ms exceeded.
+data from {"https://kunuzalmihrab.com/qf":462}
+a 320 measured 111 cut 44 worst 12.7 surahs 10,17,19,22,23,24,26,27,28,31,34,37,38,39,42,46,50,52,54,56,60,62,63,67,68,69,70,73,74,75,76,78,79,82,83,92,93,95,97,98,99,100,104,109 | other lines past the edge 
+a 360 measured 111 cut 34 worst 10.8 surahs 17,19,23,24,26,31,34,37,38,39,42,46,50,52,54,56,60,62,63,67,68,70,73,78,79,82,83,92,97,98,99,100,104,109 | other lines past the edge 
+a 393 measured 111 cut 40 worst 13.9 surahs 17,19,23,24,26,28,31,34,37,38,39,42,46,50,52,54,56,60,62,63,67,68,70,73,74,75,76,78,79,82,83,92,93,95,97,98,99,100,104,109 | other lines past the edge 
+a 430 measured 111 cut 38 worst 14.8 surahs 17,19,23,24,26,28,31,34,37,38,39,42,46,50,52,54,56,60,62,63,67,68,70,73,74,75,78,79,82,83,92,95,97,98,99,100,104,109 | other lines past the edge 
+a 768 measured 111 cut 38 worst 17.3 surahs 17,19,23,24,26,28,31,34,37,38,39,42,46,50,52,54,56,60,62,63,67,68,70,73,74,75,76,78,79,82,83,92,97,98,99,100,104,109 | other lines past the edge 
+a 1366 measured 111 cut 0 worst 0 surahs  | other lines past the edge 
+b 320 measured 114 cut 0 worst 0 surahs  | other lines past the edge 
+b 360 measured 114 cut 0 worst 0 surahs  | other lines past the edge 
+b 393 measured 114 cut 0 worst 0 surahs  | other lines past the edge 
+b 430 measured 114 cut 0 worst 0 surahs  | other lines past the edge 
+b 768 measured 114 cut 0 worst 0 surahs  | other lines past the edge 
+b 1366 measured 114 cut 0 worst 0 surahs  | other lines past the edge 
+changed though it was not cut 320 9,45
+changed though it was not cut 360 28,74,75
+changed though it was not cut 393 
+changed though it was not cut 430 69,76,93
+changed though it was not cut 768 
+changed though it was not cut 1366 
+hifz box 32
+hifz cut {}
