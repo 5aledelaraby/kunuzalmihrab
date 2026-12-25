@@ -65,6 +65,9 @@ const ICON = {
   close:
     "M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z",
 };
+/** The <audio> element holds this file (a saved surah's address is relative; `src` never is). */
+const holds = (a: HTMLAudioElement, url: string) => a.src === new URL(url, location.href).href;
+
 /** Previous / next ayah arrows point the reading direction (mirrored in Arabic, as on quran.com). */
 const Svg = ({ d, flip = false }: { d: string; flip?: boolean }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className={flip ? "flip-rtl" : undefined}>
@@ -84,6 +87,8 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
   const fracRef = useRef<number | null>(null);
   /** Position kept across a reload of the same file (after a network error). */
   const keepRef = useRef(0);
+  /** Counts the listener's choices of a place or a reciter: an answer that comes late gives way to a newer one. */
+  const choice = useRef(0);
   const timingCache = useRef(new Map<string, Promise<TimedAyah[] | null>>());
   const [time, setTime] = useState(0);
   const [muted, setMuted] = useState(false);
@@ -213,6 +218,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
       ayah?: number,
       opts: { atMs?: number; frac?: number; autoplay?: boolean; strict?: boolean } = {},
     ) => {
+      const mine = ++choice.current;
       let catalog: Catalog;
       try {
         catalog = await loadCatalog(catalogUrl);
@@ -221,6 +227,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
         flash(L("player.error"));
         return;
       }
+      if (mine !== choice.current) return;
       catalogRef.current = catalog;
       const preferred = recitationId ?? read<number | null>(KEYS.recitation, null) ?? defaultRecitationId;
       let rec = catalog.recitations.find((r) => r.id === preferred) ?? null;
@@ -234,7 +241,6 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
         flash(L("player.error"));
         return;
       }
-      recitationRef.current = rec;
       const tracks = buildQueue(rec);
       const index =
         surah === null
@@ -244,17 +250,28 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
               tracks.findIndex((t) => t.surah === surah),
             );
       let resumeAt = opts.atMs !== undefined ? opts.atMs / 1000 : 0;
-      fracRef.current = opts.frac ?? null;
+      let untimed = false;
       if (surah !== null && ayah !== undefined && ayah > 1 && opts.atMs === undefined) {
         try {
           const r = await fetch(`/audio-timing/${rec.id}/${surah}.json`);
           const body = r.ok ? ((await r.json()) as { ayahs: { ayah: number; start: number }[] }) : null;
           const at = body?.ayahs.find((x) => x.ayah === ayah)?.start;
           if (at !== undefined) resumeAt = at / 1000;
-          else flash(L("player.fromStart"));
+          else untimed = true;
         } catch {
-          flash(L("player.fromStart"));
+          untimed = true;
         }
+        if (mine !== choice.current) return;
+        if (untimed) flash(L("player.fromStart"));
+      }
+      recitationRef.current = rec;
+      fracRef.current = opts.frac ?? null;
+      if (ayah !== undefined) {
+        // `resumeAt` is applied when a file loads. This one may be loaded already: move in it now.
+        const a = audioRef.current;
+        const file = tracks[index]?.urls[0];
+        keepRef.current = 0;
+        if (a && file && a.readyState > 0 && holds(a, file)) a.currentTime = resumeAt;
       }
       dispatch({ type: "load", tracks, startIndex: index, autoplay: opts.autoplay ?? true, resumeAt });
     },
@@ -286,10 +303,15 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
       const s = stateRef.current;
       const t = currentTrack(s);
       const a = audioRef.current;
-      if (!t || !a || t.recitationId === id) return;
+      if (!t || !a) return;
+      const mine = ++choice.current;
+      if (t.recitationId === id) return;
       const keepPlaying = s.status === "playing" || s.status === "loading";
-      const ms = a.currentTime * 1000;
+      // While the file chosen last is still on its way, the place is the one it will start at.
+      const coming = a.readyState === 0;
+      const ms = (coming ? s.resumeAt : a.currentTime) * 1000;
       const [from, to] = await Promise.all([timing(t.recitationId, t.surah), timing(id, t.surah)]);
+      if (mine !== choice.current) return;
       let atMs: number | undefined;
       let frac: number | undefined;
       if (from?.length && to?.length) {
@@ -303,8 +325,11 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
           }
         }
       }
-      if (atMs === undefined && Number.isFinite(a.duration) && a.duration > 0)
-        frac = a.currentTime / a.duration;
+      if (atMs === undefined) {
+        const whole = coming ? (from?.at(-1)?.end ?? 0) : a.duration * 1000;
+        if (coming && fracRef.current !== null) frac = fracRef.current;
+        else if (whole > 0 && Number.isFinite(whole)) frac = Math.min(1, ms / whole);
+      }
       await start(id, t.surah, undefined, { atMs, frac, autoplay: keepPlaying, strict: true });
     },
     [start, timing],
@@ -569,19 +594,25 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
       a.preload = "auto";
       // Same file, already loaded and healthy (play after pause): continue from where it stopped.
       // Reload only for a new file or after an error / retry.
-      if (a.src !== url) a.src = url;
+      if (!holds(a, url)) a.src = url;
       else if (a.error || state.attempts > 0 || a.readyState === 0) {
         if (a.currentTime > 0 && stateRef.current.resumeAt === 0) keepRef.current = a.currentTime;
         a.load();
       } else if (a.ended) a.currentTime = 0;
       a.playbackRate = state.speed;
-      a.play().catch((err: unknown) => {
-        if (err instanceof DOMException && err.name === "NotAllowedError") dispatch({ type: "pause" });
-        else if (!(err instanceof DOMException && err.name === "AbortError"))
-          console.warn("[kunuz-al-mihrab] play() rejected", err);
-      });
+      a.play()
+        .then(() => {
+          // A file that was playing all along sends no new "playing" event.
+          const s = stateRef.current;
+          if (s.status === "loading" && currentUrl(s) === url && !a.paused) dispatch({ type: "playing" });
+        })
+        .catch((err: unknown) => {
+          if (err instanceof DOMException && err.name === "NotAllowedError") dispatch({ type: "pause" });
+          else if (!(err instanceof DOMException && err.name === "AbortError"))
+            console.warn("[kunuz-al-mihrab] play() rejected", err);
+        });
     } else if (state.status === "paused") {
-      if (a.src !== url) a.src = url;
+      if (!holds(a, url)) a.src = url;
       if (!a.paused) a.pause();
     }
   }, [state.status, url, state.sourceIndex, state.attempts, state.speed]);
