@@ -561,7 +561,10 @@ test.describe("without internet", () => {
     });
     await page.goto("/ar");
     const icon = page.locator("main img.cicon").first();
-    await icon.scrollIntoViewIfNeeded();
+    // The picture floats without end (owner request 2026-12-25), so it never has a stable box.
+    // Scroll its tile into view instead, and keep checking the picture itself.
+    const tile = icon.locator("xpath=ancestor::a[1]");
+    await tile.scrollIntoViewIfNeeded();
     const shown = () => icon.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
     await expect.poll(shown).toBe(true);
     const src = await icon.getAttribute("src");
@@ -570,7 +573,7 @@ test.describe("without internet", () => {
     await context.setOffline(true);
     await page.goto("/ar");
     await expect(page.locator("main h1")).toBeVisible();
-    await icon.scrollIntoViewIfNeeded();
+    await tile.scrollIntoViewIfNeeded();
     await expect.poll(shown).toBe(true);
     await page.goto("/ar/games");
     await expect(page.locator("main")).toContainText("غير محفوظة على جهازك");
