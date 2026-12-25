@@ -12,7 +12,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: "Bar at rest, three browsers", ref: "212df501e391691f1025806dc00b136d60a92ead", specs: "zz-diag", args: "--project=iphone --project=chrome --project=android" }
+          - { name: "New, bar and player running, three browsers", ref: "746f7372f81a4310229950c0f8387a18791a9401", specs: "zz-diag reader-bar", args: "--project=iphone --project=chrome --project=android --repeat-each=2" }
+          - { name: "Live site's code, same test", ref: "59e085cf1146b8a73e66dafd32e281fe5112306d", specs: "reader-bar", args: "--project=iphone --project=chrome --project=android" }
+          - { name: "New, Safari player", ref: "746f7372f81a4310229950c0f8387a18791a9401", specs: "player-place audio.spec", args: "--project=iphone" }
+          - { name: "New, Safari reading", ref: "746f7372f81a4310229950c0f8387a18791a9401", specs: "reading-tools keyboard tour reciter-list", args: "--project=iphone" }
+          - { name: "New, Chrome player", ref: "746f7372f81a4310229950c0f8387a18791a9401", specs: "player-place", args: "--project=chrome --project=android" }
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
@@ -41,11 +45,11 @@ jobs:
           import base from "./playwright.config";
           export default defineConfig({ ...base, retries: 0, projects: [
             { name: "iphone", use: { ...devices["iPhone 15 Pro"] } },
-            { name: "chrome", testMatch: /player-place|zz-diag/, use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } } },
-            { name: "android", testMatch: /player-place|zz-diag/, use: { ...devices["Pixel 7"] } },
+            { name: "chrome", testMatch: /player-place|zz-diag|reader-bar/, use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } } },
+            { name: "android", testMatch: /player-place|zz-diag|reader-bar/, use: { ...devices["Pixel 7"] } },
           ] });
           X
-          cp .lab/zz-diag.spec.ts apps/website/e2e/
+          cp .lab/zz-diag.spec.ts apps/website/e2e/; [ -f apps/website/e2e/reader-bar.spec.ts ] || cp .lab/reader-bar.spec.ts apps/website/e2e/
           cd apps/website && pnpm exec playwright test -c playwright.lab.config.ts ${{ matrix.specs }} ${{ matrix.args }}
       - if: always()
         run: cat apps/website/test-results/*/error-context.md 2>/dev/null | head -300
