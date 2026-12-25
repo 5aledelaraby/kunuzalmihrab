@@ -56,7 +56,7 @@ Every line is live. One pull request is one commit on `main`, so each can be rev
 
 | PR                                 | What changed                                                                                    |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------- |
-| #59 #102 #105                      | 3D section icons, and their motion on the home page                                             |
+| #59 #102 #105 #135                 | 3D section icons. #135 took out the motion that #102 and #105 gave them                         |
 | #62 #63 #79 #106 #117 #123         | First load, offline reading, slow connections, a lighter Arabic font                            |
 | #72 #80 #92 #95 #113 #114          | Keyboard, contrast, Back on iPhone, styles after a publish                                      |
 | #110 #111 #112                     | Search in long lists, and first-visit bubbles in every section                                  |
