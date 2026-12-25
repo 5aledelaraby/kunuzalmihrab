@@ -9,6 +9,7 @@
  */
 import { t, type MessageKey } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import InstallSteps from "../../components/InstallSteps.astro";
 import Base from "../../layouts/Base.astro";
 import { assertLocale, localePaths } from "../../lib/site";
 
@@ -20,23 +21,6 @@ const T = {
   title: w("installPage.title"),
   intro: w("installPage.intro"),
   steps: w("installPage.steps"),
-  android: w("installPage.android"),
-  androidSteps: [
-    w("installPage.android1"),
-    w("installPage.android2"),
-    w("installPage.android3"),
-  ],
-  ios: w("installPage.ios"),
-  iosSteps: [
-    w("installPage.ios1"),
-    w("installPage.ios2"),
-    w("install.iosSafari2"),
-  ],
-  desktop: w("installPage.desktop"),
-  desktopSteps: [
-    w("installPage.desktop1"),
-    w("installPage.desktop2"),
-  ],
   noteTitle: w("installPage.noteTitle"),
   notes: [
     w("installPage.note1"),
@@ -45,11 +29,6 @@ const T = {
   ],
   back: w("installPage.back"),
 };
-const steps = [
-  { head: T.android, rows: T.androidSteps },
-  { head: T.ios, rows: T.iosSteps },
-  { head: T.desktop, rows: T.desktopSteps },
-];
 ---
 
 <Base locale={locale} title={T.title} description={T.intro} path="/install">
@@ -73,19 +52,8 @@ const steps = [
     </figure>
 
     <h2>{T.steps}</h2>
-    <div class="install-steps">
-      {
-        steps.map((s) => (
-          <section class="card install-step">
-            <h3>{s.head}</h3>
-            <ol>
-              {s.rows.map((r) => (
-                <li>{r}</li>
-              ))}
-            </ol>
-          </section>
-        ))
-      }
+    <div class="card install-steps">
+      <InstallSteps locale={locale} />
     </div>
 
     <section class="card install-notes">
@@ -122,17 +90,7 @@ const steps = [
     margin-block-start: var(--space-2);
   }
   .install-steps {
-    display: grid;
-    gap: var(--space-3);
     margin-block-end: var(--space-4);
-  }
-  .install-step h3 {
-    margin-block: 0 var(--space-2);
-  }
-  .install-step ol {
-    margin: 0;
-    padding-inline-start: 1.25rem;
-    line-height: 1.9;
   }
   .install-notes ul {
     margin: 0;
