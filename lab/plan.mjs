@@ -7,3 +7,5 @@ console.log(`builds=${JSON.stringify({ include: builds })}`);
 console.log(`work=${JSON.stringify({ include: work })}`);
 console.log(`any=${work.length > 0}`);
 console.log(`suite=${r.suite ?? ""}`);
+console.log(`specs=${r.specs ?? ""}`);
+console.log(`repeat=${r.repeat ?? 1}`);

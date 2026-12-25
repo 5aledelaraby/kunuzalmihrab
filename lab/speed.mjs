@@ -4,7 +4,7 @@ import * as chromeLauncher from "chrome-launcher";
 import { writeFileSync, readFileSync } from "node:fs";
 import { brotliCompressSync } from "node:zlib";
 import { pages, part, versions, D } from "./lib.mjs";
-const out = process.argv[2], N = Number(process.env.N ?? 5);
+const out = process.argv[2], N = Number(process.env.N ?? 9);
 const med = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
 const all = {};
 for (const p of part(pages("speed"))) {
@@ -16,8 +16,8 @@ for (const p of part(pages("speed"))) {
       const a = r.lhr.audits; last[v] = r.lhr;
       const net = a["network-requests"]?.details?.items ?? [];
       const kb = (t) => Math.round(net.filter((x) => x.resourceType === t).reduce((s, x) => s + (x.transferSize ?? 0), 0) / 1024);
-      (runs[v] ??= []).push({ score: Math.round(r.lhr.categories.performance.score * 100), fcp: Math.round(a["first-contentful-paint"].numericValue), lcp: Math.round(a["largest-contentful-paint"].numericValue), tbt: Math.round(a["total-blocking-time"].numericValue), cls: +a["cumulative-layout-shift"].numericValue.toFixed(3), si: Math.round(a["speed-index"].numericValue), kb: Math.round(a["total-byte-weight"].numericValue / 1024), js: kb("Script"), css: kb("Stylesheet"), font: kb("Font"), img: kb("Image"), doc: kb("Document"), fetch: kb("Fetch"), req: net.length });
-    } catch (e) { console.log("error", p, v, String(e).slice(0, 200)); }
+      (runs[v] ??= []).push({ score: Math.round(r.lhr.categories.performance.score * 100), fcp: Math.round(a["first-contentful-paint"].numericValue), lcp: Math.round(a["largest-contentful-paint"].numericValue), tbt: Math.round(a["total-blocking-time"].numericValue), cls: +a["cumulative-layout-shift"].numericValue.toFixed(3), si: Math.round(a["speed-index"].numericValue), kb: Math.round(a["total-byte-weight"].numericValue / 1024), js: kb("Script"), css: kb("Stylesheet"), font: kb("Font"), img: kb("Image"), el: 0, doc: kb("Document"), fetch: kb("Fetch"), req: net.length });
+    console.log("run", v, p, r.lhr.audits["largest-contentful-paint"].numericValue | 0, r.lhr.categories.performance.score, (JSON.stringify(a["lcp-breakdown-insight"]?.details ?? {}).match(/"selector":"([^"]{0,160})/) ?? [])[1]); } catch (e) { console.log("error", p, v, String(e).slice(0, 200)); }
     await chrome.kill();
   }
   all[p] = {};
