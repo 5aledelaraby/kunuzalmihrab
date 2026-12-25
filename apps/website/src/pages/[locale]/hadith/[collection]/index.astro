@@ -6,6 +6,7 @@
 import { formatNumber, type Locale } from "@mihrab/i18n";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
 import HadithList from "../../../../components/HadithList.astro";
+import ListFilter from "../../../../components/ListFilter.astro";
 import Base from "../../../../layouts/Base.astro";
 import { COLLECTIONS, bookTitle, hadithCount, hadithCountAr, type HadithCollection } from "../../../../lib/hadith-books";
 import { collectionSeo } from "../../../../lib/hadith-seo";
@@ -69,9 +70,10 @@ const jsonLd = [
             <button class="btn btn-primary" type="submit">{ar ? "اذهب" : "Go"}</button>
             <p class="muted small" data-hc-msg role="status"></p>
           </form>
+          <ListFilter locale={locale} items=".hc-books > li" label={ar ? "ابحث عن كتاب: الصلاة، الصوم…" : "Find a book: prayer, fasting…"} />
           <ol class="hc-books plain">
             {c.books.map((b) => (
-              <li>
+              <li data-find={`${b.n} ${bookTitle(b, ar)}`}>
                 <a class="card hc-book" href={`/${locale}${path}/${b.n}`}>
                   <span class="hc-n">{num(b.n)}</span>
                   <span class="hc-t">

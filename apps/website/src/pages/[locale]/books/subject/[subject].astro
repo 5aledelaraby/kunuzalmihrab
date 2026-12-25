@@ -4,6 +4,7 @@ import { formatNumber } from "@mihrab/i18n";
 import BookRow from "../../../../components/books/BookRow.astro";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
 import ColorIcon from "../../../../components/ColorIcon.astro";
+import ListFilter from "../../../../components/ListFilter.astro";
 import Base from "../../../../layouts/Base.astro";
 import { SUBJECTS, booksIn, type Subject } from "../../../../lib/books/catalog";
 import { SHELF, booksCount } from "../../../../lib/books/shelf-i18n";
@@ -62,6 +63,7 @@ const jsonLd = [
       </div>
       <ColorIcon name={subject.icon} size={84} />
     </header>
+    {books.length > 12 && <ListFilter locale={locale} items=".bk-rows > *" label={ar ? "ابحث عن كتاب أو مؤلف" : "Find a book or an author"} />}
     <div class="bk-rows">{books.map((b) => <BookRow locale={locale} book={b} />)}</div>
     <nav class="bk-chips" aria-label={W.subjects}>
       {SUBJECTS.filter((s) => s !== subject && booksIn(s.id).length > 0).map((s) => (

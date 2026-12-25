@@ -18,7 +18,9 @@ import { keepTabInside } from "../../lib/focus";
 import { mushafBoxOf, OPEN_MUSHAF } from "../../lib/mushaf-at";
 import { notify } from "../../lib/notify";
 import { isDownloaded, offlineAudioUrl } from "../../lib/offline-audio";
+import { reciterGroups, reciterWords } from "../../lib/reciter-list";
 import { KEYS, pushCapped, read, write, type RecentAudio } from "../../lib/storage";
+import { SearchList } from "../../scripts/search-list";
 import "./player.css";
 
 interface Props {
@@ -75,6 +77,52 @@ const Svg = ({ d, flip = false }: { d: string; flip?: boolean }) => (
   </svg>
 );
 
+/** The reciters of a surah, with the search box over them (scripts/search-list.ts draws them). */
+function ReciterList(props: {
+  surah: number;
+  chosen: number;
+  loading: string;
+  onPick: (id: number) => void;
+  onError: () => void;
+}) {
+  const host = useRef<HTMLDivElement>(null);
+  const list = useRef<SearchList | null>(null);
+  const [ready, setReady] = useState(false);
+  const now = useRef(props);
+  now.current = props;
+  useEffect(() => {
+    let gone = false;
+    reciterGroups((r) => r.surahs.includes(now.current.surah))
+      .then((groups) => {
+        const box = host.current;
+        const sheet = box?.closest<HTMLElement>(".player-sheet");
+        if (gone || !box || !sheet) return;
+        box.hidden = false;
+        list.current = new SearchList(box, {
+          groups,
+          value: String(now.current.chosen),
+          words: reciterWords(),
+          sheet,
+          onPick: (value) => now.current.onPick(Number(value)),
+        });
+        setReady(true);
+        list.current.opened();
+      })
+      .catch(() => now.current.onError());
+    return () => {
+      gone = true;
+      list.current?.destroy();
+    };
+  }, []);
+  useEffect(() => list.current?.show(String(props.chosen)), [props.chosen]);
+  return (
+    <>
+      {!ready && <p className="muted">{props.loading}</p>}
+      <div ref={host} className="list-body" hidden={!ready} />
+    </>
+  );
+}
+
 export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitationId }: Props) {
   const L = (k: string) => labels[k] ?? k;
   const [state, dispatch] = useReducer(playerReducer, initialPlayerState);
@@ -95,11 +143,8 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
   const [time, setTime] = useState(0);
   const [muted, setMuted] = useState(false);
   const [menu, setMenu] = useState<null | "main" | "reciters">(null);
-  const [reciters, setReciters] = useState<{
-    words: CatalogRecitation[];
-    follow: CatalogRecitation[];
-    other: CatalogRecitation[];
-  } | null>(null);
+  /** The list of reciters was opened from the options («back» leads there), not from the reciter's name. */
+  const [fromOptions, setFromOptions] = useState(false);
   const [duration, setDuration] = useState(0);
   // The options sheet; the phone Back button closes it.
   useEffect(() => {
@@ -127,6 +172,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
   const sheetBox = useRef<HTMLDivElement>(null);
   const expandBtn = useRef<HTMLButtonElement>(null);
   const optionsBtn = useRef<HTMLButtonElement>(null);
+  const reciterBtn = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (full) npClose.current?.focus();
   }, [full]);
@@ -149,23 +195,26 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
   /* Focus for keyboard and screen reader users: the options sheet takes it when it opens (and when it
      turns to the reciters), Tab stays inside the open sheet, Escape closes it, and the button that
      opened a sheet gets the focus back. */
-  const lastOpen = useRef<"menu" | "full" | null>(null);
+  const lastOpen = useRef<"menu" | "who" | "full" | null>(null);
   useEffect(() => {
-    const now = menu ? "menu" : full ? "full" : null;
+    const now = menu ? (menu === "reciters" && !fromOptions ? "who" : "menu") : full ? "full" : null;
     const before = lastOpen.current;
     lastOpen.current = now;
-    if (now === "menu") sheetBox.current?.focus({ preventScroll: true });
+    const inSheet = sheetBox.current?.contains(document.activeElement);
+    if (menu && !inSheet) sheetBox.current?.focus({ preventScroll: true });
     if (now === null && before && (!document.activeElement || document.activeElement === document.body))
-      (before === "menu" ? optionsBtn : expandBtn).current?.focus({ preventScroll: true });
+      ({ menu: optionsBtn, who: reciterBtn, full: expandBtn })[before].current?.focus({
+        preventScroll: true,
+      });
     if (!now) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && now === "menu") closeMenu();
-      const box = (now === "menu" ? sheetBox : npBox).current;
+      if (e.key === "Escape" && now !== "full") closeMenu();
+      const box = (now === "full" ? npBox : sheetBox).current;
       if (box) keepTabInside(box, e);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [menu, full]);
+  }, [menu, full, fromOptions]);
   const closeFull = () => {
     if ((history.state as { kunuzPanel?: boolean } | null)?.kunuzPanel) history.back();
     else setFull(false);
@@ -472,37 +521,17 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
     return () => window.removeEventListener("kunuz:radio", onRadio);
   }, [radio]);
 
-  // Reciters for the current surah (the player's "choose reciter" list).
-  const openReciters = async () => {
+  /** The list of reciters, from the options or straight from the reciter's name. */
+  const openReciters = (from: "options" | "name") => {
+    setFromOptions(from === "options");
+    setFull(false);
     setMenu("reciters");
-    const t = currentTrack(stateRef.current);
-    if (!t) return;
-    try {
-      const [catalog, timed] = await Promise.all([
-        loadCatalog(catalogUrl),
-        fetch("/audio-timing/reads.json")
-          .then((r) => (r.ok ? (r.json() as Promise<{ recitations: number[] }>) : { recitations: [] }))
-          .then((b) => new Set(b.recitations))
-          .catch(() => new Set<number>()),
-      ]);
-      const name = (r: CatalogRecitation) => (locale === "ar" ? r.reciterAr : (r.reciterEn ?? r.reciterAr));
-      const list = catalog.recitations
-        .filter((r) => r.surahs.includes(t.surah))
-        .sort((a, b) => name(a).localeCompare(name(b), locale));
-      const words = (r: CatalogRecitation) => r.id >= 900_000;
-      setReciters({
-        words: list.filter(words),
-        follow: list.filter((r) => timed.has(r.id) && !words(r)),
-        other: list.filter((r) => !timed.has(r.id) && !words(r)),
-      });
-    } catch {
-      flash(L("player.error"));
-    }
   };
   const chooseReciter = (id: number) => {
+    closeMenu();
+    if (id === currentTrack(stateRef.current)?.recitationId) return;
     write(KEYS.recitation, id);
     window.dispatchEvent(new CustomEvent("kunuz:recitation", { detail: id }));
-    closeMenu();
   };
 
   // Delegated clicks from anywhere on the site (works across view transitions).
@@ -875,20 +904,35 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
             />
             <div className="player-meta">
               <span className="ptime">{formatDuration(time)}</span>
-              <button
-                ref={expandBtn}
-                type="button"
-                className="player-read"
-                title={L("player.expand")}
-                aria-haspopup="dialog"
-                aria-expanded={full}
-                onClick={() => setFull(true)}
-                data-testid="player-expand"
-              >
-                <strong data-testid="player-title">{track.title}</strong>
-                {curAyah !== null && <span className="pa-chip">{ayahLabel(curAyah)}</span>}
-                <span className="pr-sub"> · {track.subtitle}</span>
-              </button>
+              <span className="player-now">
+                <button
+                  ref={expandBtn}
+                  type="button"
+                  className="player-read"
+                  title={L("player.expand")}
+                  aria-haspopup="dialog"
+                  aria-expanded={full}
+                  onClick={() => setFull(true)}
+                  data-testid="player-expand"
+                >
+                  <strong data-testid="player-title">{track.title}</strong>
+                  {curAyah !== null && <span className="pa-chip">{ayahLabel(curAyah)}</span>}
+                </button>
+                <button
+                  ref={reciterBtn}
+                  type="button"
+                  className="player-who"
+                  title={L("player.chooseReciter")}
+                  aria-label={`${L("player.chooseReciter")}: ${track.subtitle}`}
+                  aria-haspopup="dialog"
+                  aria-expanded={menu === "reciters"}
+                  onClick={() => openReciters("name")}
+                  data-testid="player-reciter"
+                >
+                  <span className="pr-sub">{track.subtitle}</span>
+                  <Svg d={ICON.down} />
+                </button>
+              </span>
               <span className="ptime">{formatDuration(duration)}</span>
             </div>
             {statusText && (
@@ -1004,16 +1048,28 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
             </div>
             <p className="np-title">{track.title}</p>
             <p className="np-reciter">
-              {track.subtitle}
-              {recitationRef.current && (
+              <button
+                type="button"
+                className="np-who"
+                title={L("player.chooseReciter")}
+                aria-haspopup="dialog"
+                onClick={() => openReciters("name")}
+              >
+                <span className="visually-hidden">{L("player.chooseReciter")}: </span>
                 <span>
-                  {" "}
-                  ·{" "}
-                  {locale === "ar"
-                    ? recitationRef.current.nameAr
-                    : (recitationRef.current.nameEn ?? recitationRef.current.nameAr)}
+                  {track.subtitle}
+                  {recitationRef.current && (
+                    <span>
+                      {" "}
+                      ·{" "}
+                      {locale === "ar"
+                        ? recitationRef.current.nameAr
+                        : (recitationRef.current.nameEn ?? recitationRef.current.nameAr)}
+                    </span>
+                  )}
                 </span>
-              )}
+                <Svg d={ICON.down} />
+              </button>
             </p>
             {/* Not a live region: a screen reader would talk over the recitation at every ayah. */}
             <div className="np-ayah">
@@ -1121,7 +1177,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
           <div className="player-scrim" aria-hidden="true" onClick={closeMenu} />
           <div
             ref={sheetBox}
-            className="player-sheet"
+            className={menu === "reciters" ? "player-sheet is-list" : "player-sheet"}
             role="dialog"
             aria-modal="true"
             aria-label={L(menu === "main" ? "player.options" : "player.chooseReciter")}
@@ -1140,7 +1196,7 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
                     <Svg d={ICON.close} />
                   </button>
                 </div>
-                <button type="button" className="sheet-link" onClick={() => void openReciters()}>
+                <button type="button" className="sheet-link" onClick={() => openReciters("options")}>
                   <span>{L("player.chooseReciter")}</span>
                   <span className="muted">{track.subtitle}</span>
                   <span className="chev" aria-hidden="true">
@@ -1233,14 +1289,16 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
             ) : (
               <>
                 <div className="sheet-head">
-                  <button
-                    type="button"
-                    className="pbtn back"
-                    aria-label={L("player.back")}
-                    onClick={() => setMenu("main")}
-                  >
-                    <span aria-hidden="true">›</span>
-                  </button>
+                  {fromOptions && (
+                    <button
+                      type="button"
+                      className="pbtn back"
+                      aria-label={L("player.back")}
+                      onClick={() => setMenu("main")}
+                    >
+                      <span aria-hidden="true">›</span>
+                    </button>
+                  )}
                   <strong>{L("player.chooseReciter")}</strong>
                   <button
                     type="button"
@@ -1251,49 +1309,13 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
                     <Svg d={ICON.close} />
                   </button>
                 </div>
-                {!reciters ? (
-                  <p className="muted">{L("player.loading")}</p>
-                ) : (
-                  (
-                    [
-                      ["audio.wordByWord", reciters.words],
-                      ["audio.followAlong", reciters.follow],
-                      ["audio.otherRecitations", reciters.other],
-                    ] as const
-                  ).map(([label, list]) =>
-                    list.length === 0 ? null : (
-                      <section key={label} className="rec-group">
-                        <h3>{L(label)}</h3>
-                        <ul>
-                          {list.map((r) => {
-                            const current = r.id === track.recitationId;
-                            return (
-                              <li key={r.id}>
-                                <button
-                                  type="button"
-                                  className="rec"
-                                  aria-current={current ? "true" : undefined}
-                                  onClick={() => chooseReciter(r.id)}
-                                >
-                                  <span className="check" aria-hidden="true">
-                                    {current ? "✓" : ""}
-                                  </span>
-                                  <span>
-                                    {locale === "ar" ? r.reciterAr : (r.reciterEn ?? r.reciterAr)}
-                                    <span className="muted">
-                                      {" "}
-                                      - {locale === "ar" ? r.nameAr : (r.nameEn ?? r.nameAr)}
-                                    </span>
-                                  </span>
-                                </button>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </section>
-                    ),
-                  )
-                )}
+                <ReciterList
+                  surah={track.surah}
+                  chosen={track.recitationId}
+                  loading={L("player.loading")}
+                  onPick={chooseReciter}
+                  onError={() => flash(L("player.error"))}
+                />
               </>
             )}
           </div>

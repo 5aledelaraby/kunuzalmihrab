@@ -1,6 +1,7 @@
 ---
 import { formatNumber, t, type MessageKey } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import ListFilter from "../../components/ListFilter.astro";
 import Base from "../../layouts/Base.astro";
 import { assertLocale, localePaths } from "../../lib/site";
 import { pageSeo } from "../../lib/page-seo";
@@ -104,6 +105,7 @@ const jsonLd = [
       locale === "ar" && (
         <nav aria-labelledby="adhkar-pages">
           <h2 id="adhkar-pages">أذكار وأدعية مكتوبة</h2>
+          <ListFilter locale={locale} items=".pages > li" label="ابحث عن ذكر: السفر، الاستخارة…" />
           <ul class="pages">
             {ADHKAR_PAGES.map((p) => (
               <li>

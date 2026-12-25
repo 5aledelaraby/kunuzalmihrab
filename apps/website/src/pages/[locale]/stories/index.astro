@@ -6,6 +6,7 @@
  */
 import { formatNumber } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import ListFilter from "../../../components/ListFilter.astro";
 import Base from "../../../layouts/Base.astro";
 import { ayahCount } from "../../../lib/count";
 import { assertLocale, policy } from "../../../lib/site";
@@ -43,12 +44,13 @@ const keywords = [...new Set(published.flatMap((s) => s.synonyms))].slice(0, 40)
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/stories` }]} />
     <h1>{title}</h1>
     <p class="lead">{description}</p>
+    <ListFilter locale={locale} items=".story-list > li" groups=".story-list-group" label={ar ? "ابحث عن قصة: يوسف، أصحاب الكهف…" : "Find a story: Joseph, the cave…"} />
     {
       STORY_CATEGORIES.map((c) => {
         const items = published.filter((s) => s.cat === c.id);
         if (!items.length) return null;
         return (
-          <section id={c.id} aria-labelledby={`cat-${c.id}`}>
+          <section class="story-list-group" id={c.id} aria-labelledby={`cat-${c.id}`}>
             <h2 id={`cat-${c.id}`} class="section-title">{ar ? c.ar : c.en}</h2>
             <ul class="story-list">
               {items.map((s) => (

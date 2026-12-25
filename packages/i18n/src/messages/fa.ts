@@ -303,6 +303,7 @@ export const fa: Translated = {
   "common.close": "بستن",
   "common.remove": "حذف",
   "common.all": "همه",
+  "common.findInList": "جستجو در این فهرست",
   "install.otherDevices": "دستگاه‌های دیگر",
   "install.fullPage": "صفحهٔ کامل",
   "install.androidChrome": "کروم در اندروید",

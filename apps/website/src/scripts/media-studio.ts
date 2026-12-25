@@ -9,6 +9,7 @@ import { loadCatalog, type CatalogRecitation } from "../lib/catalog";
 import { textOfHtml, withoutElements } from "../lib/html-text";
 import { surahVerses } from "../lib/qcom";
 import { chapterVerses, pageFont, type QVerse } from "../lib/qcf";
+import { reciterField } from "./reciter-field";
 
 type Data = {
   locale: string;
@@ -153,6 +154,7 @@ async function init(D: Data) {
       sel.reciter.add(new Option(style ? `${name} — ${style}` : name, String(r.id)));
     }
     sel.reciter.value = String(recs.find((r) => r.id === 900007)?.id ?? recs[0]?.id ?? "");
+    await reciterField(sel.reciter, (r) => ok.has(r.id));
   } catch {
     status.textContent = D.t.failed ?? "";
   }

@@ -2,6 +2,7 @@
 /** Reciters of one riwayah (e.g. Warsh from Nafi'), each linked to their page. Arabic and English. */
 import { FULL_LOCALES, formatNumber, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import ListFilter from "../../../../components/ListFilter.astro";
 import Base from "../../../../layouts/Base.astro";
 import { reciters, riwayat } from "../../../../lib/data";
 import { SITE_URL, assertLocale, policy } from "../../../../lib/site";
@@ -51,7 +52,8 @@ const jsonLd = policy.reciters ? [{
     />
     <h1>{seo.title}</h1>
     <p class="lead">{seo.description}</p>
-    <ul class="grid plain">
+    {list.length > 12 && <ListFilter locale={locale} items=".riw-list > li" label={t(locale, "reciters.filter")} />}
+    <ul class="grid plain riw-list">
       {
         list.map((r) => (
           <li>

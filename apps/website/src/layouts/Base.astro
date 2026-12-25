@@ -5,6 +5,7 @@ import arabicBold from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-ara
 import latinText from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import quranFont from "@fontsource/amiri-quran/files/amiri-quran-arabic-400-normal.woff2?url";
 import "../styles/global.css";
+import "../styles/search-list.css";
 import { tokensToCss } from "@mihrab/design-system";
 import { LOCALES, LOCALE_INFO, messagesFor, t, type Locale } from "@mihrab/i18n";
 import { alternates, jsonLdScript, localizedUrl, webPageJsonLd } from "@mihrab/seo";
@@ -69,7 +70,7 @@ const desc = shortDescription(description ?? t(locale, "brand.description"));
 const canonical = localizedUrl(SITE_URL, locale, path);
 const alts = alternates(SITE_URL, localesFor(path), path, "ar");
 const messages = messagesFor(locale);
-const playerLabels = Object.fromEntries(Object.entries(messages).filter(([k]) => k.startsWith("player.") || k.startsWith("quran.surah") || ["audio.wordByWord", "audio.followAlong", "audio.otherRecitations"].includes(k)));
+const playerLabels = Object.fromEntries(Object.entries(messages).filter(([k]) => k.startsWith("player.") || k.startsWith("quran.surah")));
 const robots = noindex || ENVIRONMENT !== "production" ? "noindex, nofollow" : "index, follow";
 const ogImage = ogImagePath
   ? `${SITE_URL.replace(/\/$/, "")}${ogImagePath}`
@@ -272,7 +273,7 @@ import { sectionStyle } from "../lib/section-style";
         />
       )
     }
-    <UiText locale={locale} keys={["tafsir.failed", "tafsir.none", "tafsir.choose", "word.listen", "player.backToAyah", "memo.progress", "quran.ayah", "offline.browsing", "offline.ready", "common.close", "common.copied", "quran.surah", "quran.shareImage", "share.video", "share.download", "share.copyText", "share.preparing"]} />
+    <UiText locale={locale} keys={["tafsir.failed", "tafsir.none", "tafsir.choose", "word.listen", "player.backToAyah", "memo.progress", "quran.ayah", "offline.browsing", "offline.ready", "common.close", "common.copied", "quran.surah", "quran.shareImage", "share.video", "share.download", "share.copyText", "share.preparing", "audio.reciter", "audio.wordByWord", "audio.followAlong", "audio.otherRecitations", "reciters.filter", "reciters.noMatch", "reciters.count"]} />
     <script>
       import { KEYS, write } from "../lib/storage";
       /** Theme buttons anywhere (settings sheets): light, sepia (reading, the default) or dark. */

@@ -110,8 +110,8 @@ test.describe("audio player", () => {
     const audio = page.getByTestId("audio");
     const before = await audio.evaluate((a: HTMLAudioElement) => a.src);
     const sheet = await openReciters(page);
-    const other = sheet.locator('[role=option][aria-selected=false]:not([data-recitation^="900"])').first();
-    const id = await other.getAttribute("data-recitation");
+    const other = sheet.locator('[role=option][aria-selected=false]:not([data-value^="900"])').first();
+    const id = await other.getAttribute("data-value");
     await other.click();
     await expect(sheet).toBeHidden();
     await expect(page.locator("[data-recitation-picker]")).toHaveAttribute("data-value", id ?? "");
