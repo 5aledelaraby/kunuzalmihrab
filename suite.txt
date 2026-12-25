@@ -1,0 +1,93 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 13 tests using 2 workers
+
+  ✓   2 [iphone] › e2e/list-fields.spec.ts:27:1 › Back closes the list and stays on the page (2.0s)
+  ✓   1 [iphone] › e2e/list-fields.spec.ts:6:1 › a surah is found by a part of its name, and its ayahs follow (4.2s)
+  ✓   4 [iphone] › e2e/list-fields.spec.ts:53:1 › choosing in the list tells the page: the Hijri date is converted (1.8s)
+  ✓   3 [iphone] › e2e/list-fields.spec.ts:37:1 › the subject of the books, the riwayah and the month are chosen the same way (5.9s)
+  ✓   5 [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah (3.0s)
+  ✓   7 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صفحة التسميع) (2.5s)
+  ✓   6 [iphone] › e2e/reciter-list.spec.ts:46:1 › the same list opens from the player's options and from its full view (4.1s)
+  ✓   8 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صانع الفيديو) (3.3s)
+  ✓   9 [iphone] › e2e/voice-search.spec.ts:86:1 › a reciter is found by saying the name, and the surah waits meanwhile (7.5s)
+  ✓  11 [iphone] › e2e/voice-search.spec.ts:129:1 › a refused microphone is said in the list, and typing goes on (2.0s)
+  ✘  10 [iphone] › e2e/voice-search.spec.ts:113:1 › a row pressed while it still listens is chosen, and the surah goes on with it (7.8s)
+  ✓  12 [iphone] › e2e/voice-search.spec.ts:143:1 › in the page's language; closing the list ends it (2.3s)
+  ✓  14 [iphone] › e2e/voice-search.spec.ts:159:1 › no button where the browser cannot hear (1.8s)
+  ✘  13 [iphone] › e2e/voice-search.spec.ts:113:1 › a row pressed while it still listens is chosen, and the surah goes on with it (retry #1) (8.2s)
+
+
+  1) [iphone] › e2e/voice-search.spec.ts:113:1 › a row pressed while it still listens is chosen, and the surah goes on with it 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('player-reciter')
+    Expected substring: "الحصري"
+    Received string:    "مشاري العفاسي"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('player-reciter') with timeout 5000ms
+      - waiting for getByTestId('player-reciter')
+        13 × locator resolved to <button type="button" class="player-who" title="اختر القارئ" aria-expanded="false" aria-haspopup="dialog" data-testid="player-reciter" aria-label="اختر القارئ: مشاري العفاسي">…</button>
+           - unexpected value "مشاري العفاسي"
+
+
+      122 |   await first.click();
+      123 |   await expect(sheet).toBeHidden();
+    > 124 |   await expect(page.getByTestId("player-reciter")).toContainText("الحصري");
+          |                                                    ^
+      125 |   await expect(status(page)).toHaveAttribute("data-status", "playing");
+      126 |   expect((await ear(page)).open).toBe(0);
+      127 | });
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/voice-search.spec.ts:124:52
+
+    Error Context: test-results/voice-search-a-row-pressed-74f4f-d-the-surah-goes-on-with-it-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/voice-search-a-row-pressed-74f4f-d-the-surah-goes-on-with-it-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/voice-search-a-row-pressed-74f4f-d-the-surah-goes-on-with-it-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('player-reciter')
+    Expected substring: "الحصري"
+    Received string:    "مشاري العفاسي"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('player-reciter') with timeout 5000ms
+      - waiting for getByTestId('player-reciter')
+        13 × locator resolved to <button type="button" class="player-who" title="اختر القارئ" aria-expanded="false" aria-haspopup="dialog" data-testid="player-reciter" aria-label="اختر القارئ: مشاري العفاسي">…</button>
+           - unexpected value "مشاري العفاسي"
+
+
+      122 |   await first.click();
+      123 |   await expect(sheet).toBeHidden();
+    > 124 |   await expect(page.getByTestId("player-reciter")).toContainText("الحصري");
+          |                                                    ^
+      125 |   await expect(status(page)).toHaveAttribute("data-status", "playing");
+      126 |   expect((await ear(page)).open).toBe(0);
+      127 | });
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/voice-search.spec.ts:124:52
+
+    Error Context: test-results/voice-search-a-row-pressed-74f4f-d-the-surah-goes-on-with-it-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/voice-search-a-row-pressed-74f4f-d-the-surah-goes-on-with-it-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/voice-search-a-row-pressed-74f4f-d-the-surah-goes-on-with-it-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [iphone] › e2e/voice-search.spec.ts:113:1 › a row pressed while it still listens is chosen, and the surah goes on with it 
+  12 passed (36.4s)

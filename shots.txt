@@ -1,0 +1,324 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 28 tests using 2 workers
+
+iphone-voice-ar-1list {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[121,520,99,32],"player":[0,511,393,94],"rows":257,"focus":"player-sheet is-list"}
+iphone-voice-ardark-1list {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[121,520,99,32],"player":[0,511,393,94],"rows":257,"focus":"player-sheet is-list"}
+iphone-voice-ardark-1list axe []
+iphone-voice-ar-1list axe []
+iphone-voice-ar-2listening {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[119,520,99,32],"player":[0,511,393,94],"rows":257,"focus":"sl-mic is-listening"}
+iphone-voice-ardark-2listening {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[119,520,99,32],"player":[0,511,393,94],"rows":257,"focus":"sl-mic is-listening"}
+iphone-voice-ardark-2listening axe []
+iphone-voice-ar-2listening axe []
+iphone-voice-ar-3found {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[119,520,99,32],"player":[0,511,393,94],"rows":8,"focus":"sl-mic"}
+iphone-voice-ardark-3found {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[119,520,99,32],"player":[0,511,393,94],"rows":8,"focus":"sl-mic"}
+iphone-voice-ardark-3found axe []
+iphone-voice-ar-3found axe []
+iphone-voice-ardark-4refused {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,347,363,312],"who":[119,520,99,32],"player":[0,511,393,94],"rows":257,"focus":"sl-mic"}
+iphone-voice-ar-4refused {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,347,363,312],"who":[119,520,99,32],"player":[0,511,393,94],"rows":257,"focus":"sl-mic"}
+iphone-voice-ardark-4refused axe []
+iphone-voice-ar-4refused axe []
+iphone-voice-ardark-5surah {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[53,156,329,41],"list":[11,205,371,454],"who":[119,520,99,32],"player":[0,511,393,94],"rows":262,"focus":"qc-pop list-sheet"}
+iphone-voice-ar-5surah {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[53,156,329,41],"list":[11,205,371,454],"who":[119,520,99,32],"player":[0,511,393,94],"rows":262,"focus":"qc-pop list-sheet"}
+  ✘   1 [iphone] › shots/shots.spec.ts:93:3 › voice ar dark (31.9s)
+  ✘   2 [iphone] › shots/shots.spec.ts:93:3 › voice ar  (32.6s)
+iphone-voice-en-1list {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[173,520,115,32],"player":[0,511,393,94],"rows":257,"focus":"player-sheet is-list"}
+iphone-voice-ur-1list {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[113,520,110,32],"player":[0,511,393,94],"rows":257,"focus":"player-sheet is-list"}
+iphone-voice-en-1list axe []
+iphone-voice-en-2listening {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[190,520,115,32],"player":[0,511,393,94],"rows":257,"focus":"sl-mic is-listening"}
+iphone-voice-ur-1list axe []
+iphone-voice-en-2listening axe []
+iphone-voice-ur-2listening {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[108,520,110,32],"player":[0,511,393,94],"rows":257,"focus":"sl-mic is-listening"}
+iphone-voice-en-3found {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[190,520,115,32],"player":[0,511,393,94],"rows":8,"focus":"sl-mic"}
+iphone-voice-en-3found axe []
+iphone-voice-en-4refused {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,347,363,312],"who":[190,520,115,32],"player":[0,511,393,94],"rows":257,"focus":"sl-mic"}
+iphone-voice-ur-2listening axe []
+iphone-voice-ur-3found {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[108,520,110,32],"player":[0,511,393,94],"rows":8,"focus":"sl-mic"}
+iphone-voice-ur-3found axe []
+iphone-voice-en-4refused axe []
+iphone-voice-ur-4refused {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,347,363,312],"who":[108,520,110,32],"player":[0,511,393,94],"rows":257,"focus":"sl-mic"}
+iphone-voice-en-5surah {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[11,156,329,41],"list":[11,205,371,454],"who":[179,520,115,32],"player":[0,511,393,94],"rows":262,"focus":"qc-pop list-sheet"}
+iphone-voice-ur-4refused axe []
+iphone-voice-en-5surah axe []
+  ✓   3 [iphone] › shots/shots.spec.ts:93:3 › voice en  (22.2s)
+iphone-voice-ur-5surah {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[53,156,329,41],"list":[11,205,371,454],"who":[108,520,110,32],"player":[0,511,393,94],"rows":262,"focus":"qc-pop list-sheet"}
+iphone-voice-vi-1list {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[173,520,115,32],"player":[0,511,393,94],"rows":257,"focus":"player-sheet is-list"}
+iphone-voice-ur-5surah axe []
+  ✓   4 [iphone] › shots/shots.spec.ts:93:3 › voice ur  (24.0s)
+iphone-voice-vi-1list axe []
+iphone-voice-hifz-1open {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[53,156,329,46],"list":[11,210,371,449],"rows":114,"focus":"qc-pop list-sheet"}
+iphone-voice-vi-2listening {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[190,520,115,32],"player":[0,511,393,94],"rows":257,"focus":"sl-mic is-listening"}
+iphone-voice-hifz-1open axe []
+iphone-voice-hifz-2listening {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[53,156,329,46],"list":[11,210,371,449],"rows":114,"focus":"sl-mic is-listening"}
+iphone-voice-vi-2listening axe []
+iphone-voice-hifz-2listening axe []
+  ✓   6 [iphone] › shots/shots.spec.ts:115:3 › voice form hifz (9.3s)
+iphone-voice-vi-3found {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[190,520,115,32],"player":[0,511,393,94],"rows":8,"focus":"sl-mic"}
+iphone-voice-vi-3found axe []
+iphone-voice-vi-4refused {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,347,363,312],"who":[190,520,115,32],"player":[0,511,393,94],"rows":257,"focus":"sl-mic"}
+iphone-voice-media-1open {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[53,156,329,41],"list":[11,205,371,454],"rows":114,"focus":"qc-pop list-sheet"}
+iphone-voice-vi-4refused axe []
+iphone-voice-vi-5surah {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[11,156,329,41],"list":[11,205,371,454],"who":[179,520,115,32],"player":[0,511,393,94],"rows":262,"focus":"qc-pop list-sheet"}
+iphone-voice-media-1open axe []
+iphone-voice-media-2listening {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[53,156,329,41],"list":[11,205,371,454],"rows":114,"focus":"sl-mic is-listening"}
+iphone-voice-vi-5surah axe []
+  ✓   5 [iphone] › shots/shots.spec.ts:93:3 › voice vi  (23.4s)
+iphone-voice-media-2listening axe []
+  ✓   7 [iphone] › shots/shots.spec.ts:115:3 › voice form media (11.6s)
+android-voice-ardark-1list {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[126,700,111,32],"player":[0,691,412,94],"rows":257,"focus":"player-sheet is-list"}
+android-voice-ar-1list {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[126,700,111,32],"player":[0,691,412,94],"rows":257,"focus":"player-sheet is-list"}
+android-voice-ar-1list axe []
+android-voice-ardark-1list axe []
+android-voice-ardark-2listening {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[123,700,111,32],"player":[0,691,412,94],"rows":257,"focus":"sl-mic is-listening"}
+android-voice-ar-2listening {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[123,700,111,32],"player":[0,691,412,94],"rows":257,"focus":"sl-mic is-listening"}
+android-voice-ardark-2listening axe []
+android-voice-ar-2listening axe []
+android-voice-ardark-3found {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[123,700,111,32],"player":[0,691,412,94],"rows":8,"focus":"sl-mic"}
+android-voice-ar-3found {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[123,700,111,32],"player":[0,691,412,94],"rows":8,"focus":"sl-mic"}
+android-voice-ardark-3found axe []
+android-voice-ar-3found axe []
+android-voice-ardark-4refused {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,387,382,452],"who":[124,700,111,32],"player":[0,691,412,94],"rows":257,"focus":"sl-mic"}
+android-voice-ar-4refused {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,387,382,452],"who":[124,700,111,32],"player":[0,691,412,94],"rows":257,"focus":"sl-mic"}
+android-voice-ardark-4refused axe []
+android-voice-ar-4refused axe []
+android-voice-ar-5surah {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[53,196,348,41],"list":[11,245,390,594],"who":[124,700,111,32],"player":[0,691,412,94],"rows":262,"focus":"qc-pop list-sheet"}
+android-voice-ardark-5surah {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[53,196,348,41],"list":[11,245,390,594],"who":[124,700,111,32],"player":[0,691,412,94],"rows":262,"focus":"qc-pop list-sheet"}
+android-voice-ar-5surah axe []
+  ✓   8 [android] › shots/shots.spec.ts:93:3 › voice ar  (18.2s)
+android-voice-ardark-5surah axe []
+  ✓   9 [android] › shots/shots.spec.ts:93:3 › voice ar dark (18.2s)
+android-voice-en-1list {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[183,700,115,32],"player":[0,691,412,94],"rows":257,"focus":"player-sheet is-list"}
+android-voice-ur-1list {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[121,700,109,32],"player":[0,691,412,94],"rows":257,"focus":"player-sheet is-list"}
+android-voice-ur-1list axe []
+android-voice-en-1list axe []
+android-voice-ur-2listening {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[103,700,109,32],"player":[0,691,412,94],"rows":257,"focus":"sl-mic is-listening"}
+android-voice-en-2listening {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[200,700,115,32],"player":[0,691,412,94],"rows":257,"focus":"sl-mic is-listening"}
+android-voice-ur-2listening axe []
+android-voice-en-2listening axe []
+android-voice-ur-3found {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[103,700,109,32],"player":[0,691,412,94],"rows":8,"focus":"sl-mic"}
+android-voice-en-3found {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[200,700,115,32],"player":[0,691,412,94],"rows":8,"focus":"sl-mic"}
+android-voice-ur-3found axe []
+android-voice-en-3found axe []
+android-voice-ur-4refused {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,387,382,452],"who":[103,700,109,32],"player":[0,691,412,94],"rows":257,"focus":"sl-mic"}
+android-voice-en-4refused {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,387,382,452],"who":[200,700,115,32],"player":[0,691,412,94],"rows":257,"focus":"sl-mic"}
+android-voice-ur-4refused axe []
+android-voice-en-4refused axe []
+android-voice-ur-5surah {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[53,196,348,41],"list":[11,245,390,594],"who":[114,700,109,32],"player":[0,691,412,94],"rows":262,"focus":"qc-pop list-sheet"}
+android-voice-en-5surah {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[11,196,348,41],"list":[11,245,390,594],"who":[190,700,115,32],"player":[0,691,412,94],"rows":262,"focus":"qc-pop list-sheet"}
+android-voice-ur-5surah axe []
+  ✓  11 [android] › shots/shots.spec.ts:93:3 › voice ur  (15.7s)
+android-voice-en-5surah axe []
+  ✓  10 [android] › shots/shots.spec.ts:93:3 › voice en  (16.0s)
+android-voice-vi-1list {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[183,700,115,32],"player":[0,691,412,94],"rows":257,"focus":"player-sheet is-list"}
+android-voice-hifz-1open {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[53,196,348,46],"list":[11,250,390,589],"rows":114,"focus":"qc-pop list-sheet"}
+android-voice-hifz-1open axe []
+android-voice-vi-1list axe []
+android-voice-hifz-2listening {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[53,196,348,46],"list":[11,250,390,589],"rows":114,"focus":"sl-mic is-listening"}
+android-voice-vi-2listening {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[183,700,115,32],"player":[0,691,412,94],"rows":257,"focus":"sl-mic is-listening"}
+android-voice-hifz-2listening axe []
+  ✓  13 [android] › shots/shots.spec.ts:115:3 › voice form hifz (4.8s)
+android-voice-media-1open {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[53,196,348,41],"list":[11,245,390,594],"rows":114,"focus":"qc-pop list-sheet"}
+android-voice-vi-2listening axe []
+android-voice-media-1open axe []
+android-voice-vi-3found {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[200,700,115,32],"player":[0,691,412,94],"rows":8,"focus":"sl-mic"}
+android-voice-media-2listening {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[53,196,348,41],"list":[11,245,390,594],"rows":114,"focus":"sl-mic is-listening"}
+android-voice-vi-3found axe []
+android-voice-vi-4refused {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,387,382,452],"who":[200,700,115,32],"player":[0,691,412,94],"rows":257,"focus":"sl-mic"}
+android-voice-media-2listening axe []
+  ✓  14 [android] › shots/shots.spec.ts:115:3 › voice form media (5.0s)
+laptop-voice-ar-1list {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[596,610,118,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-search"}
+android-voice-vi-4refused axe []
+android-voice-vi-5surah {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[11,196,348,41],"list":[11,245,390,594],"who":[190,700,115,32],"player":[0,691,412,94],"rows":262,"focus":"qc-pop list-sheet"}
+laptop-voice-ar-1list axe []
+android-voice-vi-5surah axe []
+  ✓  12 [android] › shots/shots.spec.ts:93:3 › voice vi  (15.6s)
+laptop-voice-ar-2listening {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[594,610,118,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic is-listening"}
+laptop-voice-ardark-1list {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[596,610,118,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-search"}
+laptop-voice-ar-2listening axe []
+laptop-voice-ar-3found {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[594,610,118,34],"player":[0,600,1366,100],"rows":8,"focus":"sl-mic"}
+laptop-voice-ardark-1list axe []
+laptop-voice-ar-3found axe []
+laptop-voice-ar-4refused {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,253,448,335],"who":[594,610,118,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic"}
+laptop-voice-ardark-2listening {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[594,610,118,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic is-listening"}
+laptop-voice-ardark-2listening axe []
+laptop-voice-ar-4refused axe []
+laptop-voice-ardark-3found {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[594,610,118,34],"player":[0,600,1366,100],"rows":8,"focus":"sl-mic"}
+laptop-voice-ar-5surah {"inner":[1366,700],"over":0,"sheet":[328,156,416,448],"search":[385,169,346,44],"list":[341,221,390,370],"who":[594,610,118,34],"player":[0,600,1366,100],"rows":262,"focus":"sl-search"}
+laptop-voice-ardark-3found axe []
+laptop-voice-ardark-4refused {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,253,448,335],"who":[594,610,118,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic"}
+laptop-voice-ar-5surah axe []
+  ✓  15 [laptop] › shots/shots.spec.ts:93:3 › voice ar  (17.9s)
+laptop-voice-ardark-4refused axe []
+laptop-voice-en-1list {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[658,610,123,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-search"}
+laptop-voice-ardark-5surah {"inner":[1366,700],"over":0,"sheet":[328,156,416,448],"search":[385,169,346,44],"list":[341,221,390,370],"who":[594,610,118,34],"player":[0,600,1366,100],"rows":262,"focus":"sl-search"}
+laptop-voice-en-1list axe []
+laptop-voice-ardark-5surah axe []
+  ✓  16 [laptop] › shots/shots.spec.ts:93:3 › voice ar dark (17.3s)
+laptop-voice-en-2listening {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[676,610,123,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic is-listening"}
+laptop-voice-ur-1list {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[592,610,118,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-search"}
+laptop-voice-en-2listening axe []
+laptop-voice-en-3found {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[676,610,123,34],"player":[0,600,1366,100],"rows":8,"focus":"sl-mic"}
+laptop-voice-ur-1list axe []
+laptop-voice-en-3found axe []
+laptop-voice-ur-2listening {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[572,610,118,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic is-listening"}
+laptop-voice-en-4refused {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,253,448,335],"who":[676,610,123,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic"}
+laptop-voice-ur-2listening axe []
+laptop-voice-en-4refused axe []
+laptop-voice-ur-3found {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[572,610,118,34],"player":[0,600,1366,100],"rows":8,"focus":"sl-mic"}
+laptop-voice-en-5surah {"inner":[1366,700],"over":0,"sheet":[622,156,416,448],"search":[635,169,346,44],"list":[635,221,390,370],"who":[664,610,123,34],"player":[0,600,1366,100],"rows":262,"focus":"sl-search"}
+laptop-voice-ur-3found axe []
+laptop-voice-ur-4refused {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,253,448,335],"who":[572,610,118,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic"}
+laptop-voice-en-5surah axe []
+  ✓  17 [laptop] › shots/shots.spec.ts:93:3 › voice en  (17.1s)
+laptop-voice-ur-4refused axe []
+laptop-voice-vi-1list {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[658,610,123,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-search"}
+laptop-voice-ur-5surah {"inner":[1366,700],"over":0,"sheet":[328,156,416,448],"search":[385,169,346,44],"list":[341,221,390,370],"who":[584,610,118,34],"player":[0,600,1366,100],"rows":262,"focus":"sl-search"}
+laptop-voice-vi-1list axe []
+laptop-voice-ur-5surah axe []
+  ✓  18 [laptop] › shots/shots.spec.ts:93:3 › voice ur  (16.8s)
+laptop-voice-vi-2listening {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[676,610,123,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic is-listening"}
+laptop-voice-hifz-1open {"inner":[1366,700],"over":0,"sheet":[124,156,416,448],"search":[181,169,346,44],"list":[137,221,390,370],"rows":114,"focus":"sl-search"}
+laptop-voice-hifz-1open axe []
+laptop-voice-vi-2listening axe []
+laptop-voice-hifz-2listening {"inner":[1366,700],"over":0,"sheet":[124,156,416,448],"search":[181,169,346,44],"list":[137,221,390,370],"rows":114,"focus":"sl-mic is-listening"}
+laptop-voice-vi-3found {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[676,610,123,34],"player":[0,600,1366,100],"rows":8,"focus":"sl-mic"}
+laptop-voice-vi-3found axe []
+laptop-voice-hifz-2listening axe []
+  ✓  20 [laptop] › shots/shots.spec.ts:115:3 › voice form hifz (5.0s)
+laptop-voice-vi-4refused {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,253,448,335],"who":[676,610,123,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic"}
+laptop-voice-media-1open {"inner":[1366,700],"over":0,"sheet":[124,156,416,448],"search":[181,169,346,44],"list":[137,221,390,370],"rows":114,"focus":"sl-search"}
+laptop-voice-media-1open axe []
+laptop-voice-vi-4refused axe []
+laptop-voice-media-2listening {"inner":[1366,700],"over":0,"sheet":[124,156,416,448],"search":[181,169,346,44],"list":[137,221,390,370],"rows":114,"focus":"sl-mic is-listening"}
+laptop-voice-vi-5surah {"inner":[1366,700],"over":0,"sheet":[622,156,416,448],"search":[635,169,346,44],"list":[635,221,390,370],"who":[664,610,123,34],"player":[0,600,1366,100],"rows":262,"focus":"sl-search"}
+laptop-voice-media-2listening axe []
+  ✓  21 [laptop] › shots/shots.spec.ts:115:3 › voice form media (5.1s)
+laptop-voice-vi-5surah axe []
+  ✓  19 [laptop] › shots/shots.spec.ts:93:3 › voice vi  (17.0s)
+mac-voice-ar-1list {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[603,610,105,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-search"}
+mac-voice-ardark-1list {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[603,610,105,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-search"}
+mac-voice-ar-1list axe []
+mac-voice-ardark-1list axe []
+mac-voice-ar-2listening {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[601,610,105,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic is-listening"}
+mac-voice-ardark-2listening {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[601,610,105,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic is-listening"}
+mac-voice-ar-2listening axe []
+mac-voice-ar-3found {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[601,610,105,34],"player":[0,600,1366,100],"rows":8,"focus":"sl-mic"}
+mac-voice-ardark-2listening axe []
+mac-voice-ardark-3found {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[601,610,105,34],"player":[0,600,1366,100],"rows":8,"focus":"sl-mic"}
+mac-voice-ar-3found axe []
+mac-voice-ardark-3found axe []
+mac-voice-ar-4refused {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,253,448,335],"who":[601,610,105,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic"}
+mac-voice-ardark-4refused {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,253,448,335],"who":[601,610,105,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic"}
+mac-voice-ar-4refused axe []
+mac-voice-ardark-4refused axe []
+mac-voice-ar-5surah {"inner":[1366,700],"over":0,"sheet":[328,156,416,448],"search":[385,169,346,44],"list":[341,221,390,370],"who":[601,610,105,34],"player":[0,600,1366,100],"rows":262,"focus":"sl-search"}
+mac-voice-ardark-5surah {"inner":[1366,700],"over":0,"sheet":[328,156,416,448],"search":[385,169,346,44],"list":[341,221,390,370],"who":[601,610,105,34],"player":[0,600,1366,100],"rows":262,"focus":"sl-search"}
+mac-voice-ar-5surah axe []
+  ✓  22 [mac] › shots/shots.spec.ts:93:3 › voice ar  (26.2s)
+mac-voice-ardark-5surah axe []
+  ✓  23 [mac] › shots/shots.spec.ts:93:3 › voice ar dark (24.7s)
+mac-voice-en-1list {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[658,610,123,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-search"}
+mac-voice-ur-1list {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[594,610,118,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-search"}
+mac-voice-en-1list axe []
+mac-voice-ur-1list axe []
+mac-voice-en-2listening {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[676,610,123,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic is-listening"}
+mac-voice-ur-2listening {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[578,610,118,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic is-listening"}
+mac-voice-en-2listening axe []
+mac-voice-ur-2listening axe []
+mac-voice-en-3found {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[665,610,123,34],"player":[0,600,1366,100],"rows":8,"focus":"sl-mic"}
+mac-voice-ur-3found {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[588,610,118,34],"player":[0,600,1366,100],"rows":8,"focus":"sl-mic"}
+mac-voice-en-3found axe []
+mac-voice-ur-3found axe []
+mac-voice-en-4refused {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,253,448,335],"who":[665,610,123,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic"}
+mac-voice-ur-4refused {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,253,448,335],"who":[588,610,118,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic"}
+mac-voice-en-4refused axe []
+mac-voice-ur-4refused axe []
+mac-voice-en-5surah {"inner":[1366,700],"over":0,"sheet":[622,156,416,448],"search":[635,169,346,44],"list":[635,221,390,370],"who":[665,610,123,34],"player":[0,600,1366,100],"rows":262,"focus":"sl-search"}
+mac-voice-ur-5surah {"inner":[1366,700],"over":0,"sheet":[328,156,416,448],"search":[385,169,346,44],"list":[341,221,390,370],"who":[588,610,118,34],"player":[0,600,1366,100],"rows":262,"focus":"sl-search"}
+mac-voice-en-5surah axe []
+  ✓  24 [mac] › shots/shots.spec.ts:93:3 › voice en  (24.9s)
+mac-voice-ur-5surah axe []
+  ✓  25 [mac] › shots/shots.spec.ts:93:3 › voice ur  (24.3s)
+mac-voice-vi-1list {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[658,610,123,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-search"}
+mac-voice-hifz-1open {"inner":[1366,700],"over":0,"sheet":[124,156,416,448],"search":[181,169,346,44],"list":[137,221,390,370],"rows":114,"focus":"sl-search"}
+mac-voice-vi-1list axe []
+mac-voice-hifz-1open axe []
+mac-voice-hifz-2listening {"inner":[1366,700],"over":0,"sheet":[124,156,416,448],"search":[181,169,346,44],"list":[137,221,390,370],"rows":114,"focus":"sl-mic is-listening"}
+mac-voice-vi-2listening {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[676,610,123,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic is-listening"}
+mac-voice-hifz-2listening axe []
+  ✓  27 [mac] › shots/shots.spec.ts:115:3 › voice form hifz (10.0s)
+mac-voice-vi-2listening axe []
+mac-voice-vi-3found {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[676,610,123,34],"player":[0,600,1366,100],"rows":8,"focus":"sl-mic"}
+mac-voice-media-1open {"inner":[1366,700],"over":0,"sheet":[124,156,416,448],"search":[181,169,346,44],"list":[137,221,390,370],"rows":114,"focus":"sl-search"}
+mac-voice-vi-3found axe []
+mac-voice-media-1open axe []
+mac-voice-vi-4refused {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,253,448,335],"who":[665,610,123,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic"}
+mac-voice-media-2listening {"inner":[1366,700],"over":0,"sheet":[124,156,416,448],"search":[181,169,346,44],"list":[137,221,390,370],"rows":114,"focus":"sl-mic is-listening"}
+mac-voice-media-2listening axe []
+  ✓  28 [mac] › shots/shots.spec.ts:115:3 › voice form media (10.0s)
+mac-voice-vi-4refused axe []
+mac-voice-vi-5surah {"inner":[1366,700],"over":0,"sheet":[622,156,416,448],"search":[635,169,346,44],"list":[635,221,390,370],"who":[665,610,123,34],"player":[0,600,1366,100],"rows":262,"focus":"sl-search"}
+mac-voice-vi-5surah axe []
+  ✓  26 [mac] › shots/shots.spec.ts:93:3 › voice vi  (24.2s)
+
+
+  1) [iphone] › shots/shots.spec.ts:93:3 › voice ar  ───────────────────────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: frame.evaluate: Test timeout of 30000ms exceeded.
+
+      18 |   console.log(id, JSON.stringify(facts));
+      19 |   if (box) {
+    > 20 |     const axe = await new AxeBuilder({ page }).include(box).analyze();
+         |                 ^
+      21 |     console.log(id, "axe", JSON.stringify(axe.violations.map((v) => [v.id, v.nodes.length, v.nodes[0]?.html.slice(0, 160), v.nodes[0]?.failureSummary?.slice(0, 200)])));
+      22 |   }
+      23 | }
+        at AxeBuilder.runPartialRecursive (/home/runner/work/kunuzalmihrab/kunuzalmihrab/node_modules/.pnpm/@axe-core+playwright@4.14.1_playwright-core@1.63.0/node_modules/@axe-core/playwright/dist/index.mjs:303:34)
+        at AxeBuilder.analyze (/home/runner/work/kunuzalmihrab/kunuzalmihrab/node_modules/.pnpm/@axe-core+playwright@4.14.1_playwright-core@1.63.0/node_modules/@axe-core/playwright/dist/index.mjs:228:28)
+        at look (/home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/shots/shots.spec.ts:20:17)
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/shots/shots.spec.ts:112:5
+
+    Error Context: test-results/shots-voice-ar--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/shots-voice-ar--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/shots-voice-ar--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [iphone] › shots/shots.spec.ts:93:3 › voice ar dark ───────────────────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: frame.evaluate: Test timeout of 30000ms exceeded.
+
+      18 |   console.log(id, JSON.stringify(facts));
+      19 |   if (box) {
+    > 20 |     const axe = await new AxeBuilder({ page }).include(box).analyze();
+         |                 ^
+      21 |     console.log(id, "axe", JSON.stringify(axe.violations.map((v) => [v.id, v.nodes.length, v.nodes[0]?.html.slice(0, 160), v.nodes[0]?.failureSummary?.slice(0, 200)])));
+      22 |   }
+      23 | }
+        at AxeBuilder.runPartialRecursive (/home/runner/work/kunuzalmihrab/kunuzalmihrab/node_modules/.pnpm/@axe-core+playwright@4.14.1_playwright-core@1.63.0/node_modules/@axe-core/playwright/dist/index.mjs:299:39)
+        at AxeBuilder.analyze (/home/runner/work/kunuzalmihrab/kunuzalmihrab/node_modules/.pnpm/@axe-core+playwright@4.14.1_playwright-core@1.63.0/node_modules/@axe-core/playwright/dist/index.mjs:228:39)
+        at look (/home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/shots/shots.spec.ts:20:17)
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/shots/shots.spec.ts:112:5
+
+    Error Context: test-results/shots-voice-ar-dark-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/shots-voice-ar-dark-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/shots-voice-ar-dark-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [iphone] › shots/shots.spec.ts:93:3 › voice ar  ────────────────────────────────────────────────
+    [iphone] › shots/shots.spec.ts:93:3 › voice ar dark ────────────────────────────────────────────
+  26 passed (4.3m)
