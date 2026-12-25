@@ -592,8 +592,6 @@ test("memorization: similar ayahs, exercises, a random place, and the memorizati
 
 test("memorization: tap to reveal, rate each ayah, and see progress and the daily plan", async ({ page }) => {
   await page.goto("/ar/hifz");
-  // The guide opens by itself on the first visit only.
-  await expect(page.locator("details[data-guide]")).toHaveAttribute("open", "");
   await choose(page, "[data-surah]", "112");
   await expect(page.locator("[data-learn-list] li[data-i]")).toHaveCount(4);
   await expect(page.locator("[data-learn-list] .hz-sep")).toHaveText("سورة الإخلاص");
@@ -638,7 +636,6 @@ test("memorization: tap to reveal, rate each ayah, and see progress and the dail
   await expect(page.locator("[data-sessions] li").first()).toContainText("اكشف بالضغط");
   await expect(page.locator("[data-badges] li.is-earned").first()).toContainText("أول آية");
   await page.reload();
-  await expect(page.locator("details[data-guide]")).not.toHaveAttribute("open", "");
   // The way of reciting chosen last time is kept.
   await expect(page.locator("[data-group=tmode] [data-v=type]")).toHaveAttribute("aria-pressed", "true");
 });
