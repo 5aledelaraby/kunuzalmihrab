@@ -10,10 +10,6 @@ jobs:
     timeout-minutes: 5
     steps:
       - run: |
-          for p in ar ar/khatma ar/media ar/hijri ar/quran/36 en/khatma; do
-            echo "== /$p"; curl -s -m 20 "https://kunuzalmihrab.com/$p" -o p.html -w '%{http_code} %{size_download}\n'
-            for f in $(grep -oE '/_astro/[^" ]+\.(css|js)' p.html | sort -u); do
-              curl -s -m 20 -o f -D h "https://kunuzalmihrab.com$f" -w "%{http_code} %{size_download} %{content_type} $f " ; grep -iE '^(cf-cache-status|cache-control|age):' h | tr -d '\r' | tr '\n' ' '; echo
-            done
-          done
-          curl -s -o /dev/null -D - https://kunuzalmihrab.com/_astro/not-there.css
+          U=https://kunuzalmihrab.com/_astro/none-$RANDOM.css
+          for q in "" "" "" "?x=1" ""; do curl -s -o /dev/null -D - "$U$q" | grep -iE '^(HTTP|cf-cache|age|cache-control|cf-ray|etag)' | tr -d '\r' | tr '\n' ' '; echo; sleep 3; done
+          curl -s -o /dev/null -D - "https://kunuzalmihrab.com/_astro/Base.DLhoibvz.css?x=1" | grep -iE '^(HTTP|cf-cache|etag)'
