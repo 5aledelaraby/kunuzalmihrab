@@ -282,7 +282,6 @@ export const zh: Translated = {
   "search.none": "没有结果。",
   "search.voice": "语音搜索",
   "search.voiceNow": "请说话…",
-  "search.voiceCue": "请说",
   "search.voiceSilent": "没有听到声音。请按麦克风再试一次。",
   "search.voiceDenied": "请在浏览器设置中允许本网站使用麦克风，然后重试。",
   "search.voiceFailed": "语音搜索目前在此不可用。",
