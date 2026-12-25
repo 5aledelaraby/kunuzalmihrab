@@ -23,8 +23,18 @@ for (const [v, base] of only) for (const [dn, dev] of [["phone", phone], ["small
     const w = dev.viewport.width; await tall(p, `${id}-home-tall`, w, 1900); console.log(id, "home shifts", JSON.stringify(await p.evaluate(() => window.__s))); 
     if (dn === "phone" && v === "b") { await p.locator("main [data-install-guide] summary").first().click(); await p.waitForTimeout(300); await tall(p, `${id}-home-open`, w, 1400); }
     await c.close(); }
-  for (const [n, path] of [["story", S], ["topic", "/ar/topics/sabr"], ["en-story", S.replace("/ar/", "/en/")], ["ur-topic", "/ur/topics/sabr"], ["juz", "/ar/quran/juz/1"]]) { const [c, p] = await open(dev, base + path, t); await shot(p, `${id}-${n}`); await c.close(); }
+  for (const [n, path] of []) { const [c, p] = await open(dev, base + path, t); await shot(p, `${id}-${n}`); await c.close(); }
 }
+{ const base = only.at(-1)[1];
+  const mac = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/149 Version/11.1.1 Safari/605.1.15", droid = devices["Pixel 7"].userAgent, ios = devices["iPhone 15 Pro"].userAgent;
+  for (const [n, dev, ua, loc, t] of [["iphone", phone, ios, "ar"], ["iphone-dark", phone, ios, "ar", "dark"], ["chrome-on-iphone", phone, mac, "ar"], ["android", phone, droid, "ar"], ["facebook", phone, ios + " [FBAN/FBIOS;FBAV/500]", "ar"], ["laptop", laptop, undefined, "ar"], ["iphone-ru", small, ios, "ru"], ["iphone-ur", small, ios, "ur"]]) {
+    const [c, p] = await open({ ...dev, ...(ua ? { userAgent: ua } : {}) }, base + `/${loc}/contact`, t);
+    await p.locator("main [data-install-guide] summary").first().click(); await p.waitForTimeout(300); await shot(p, `install-${n}`);
+    console.log("install", n, JSON.stringify(await p.evaluate(() => [document.documentElement.dataset.device, document.documentElement.dataset.install, [...document.querySelectorAll("main [data-install-guide] [data-ig-platform]")].filter((x) => x.checkVisibility()).map((x) => x.innerText.replace(/\n+/g, " | "))])));
+    if (n === "android") { await p.evaluate(() => dispatchEvent(Object.assign(new Event("beforeinstallprompt", { cancelable: true }), { prompt: async () => {}, userChoice: Promise.resolve({ outcome: "dismissed" }) }))); await p.waitForTimeout(300); await shot(p, "install-android-offer"); }
+    if (n === "iphone" || n === "laptop") { await p.goto(base + "/ar/install", { waitUntil: "load" }); await p.waitForTimeout(800); await p.screenshot({ path: `${out}/install-page-${n}.jpg`, type: "jpeg", quality: 75, fullPage: true }); }
+    await c.close();
+  } }
 const [v, base] = only.at(-1);
 for (const [dn, dev] of [["phone", phone], ["small", small], ["laptop", laptop]]) for (const path of ["/ar", "/ar/quran/2", "/en/quran/2", "/ar/quran/page/3", "/ar/quran/juz/1", "/ar/reciters", "/ar/quran", ...pages("shots").filter((x) => /hadith\/.+\/|encyclopedia\/|adhkar|asmaa/.test(x)).slice(0, 5), "/ar/books/riyad-salihin"]) for (const play of path === "/ar/quran/2" ? [0, 1] : [0]) {
   const [c, p] = await open(dev, base + path);
