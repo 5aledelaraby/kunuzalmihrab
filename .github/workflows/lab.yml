@@ -80,7 +80,7 @@ jobs:
           export default defineConfig({ ...base, retries: 1, projects: [{ name: "iphone", use: { ...devices["iPhone 15 Pro"] } }] });
           X
           python3 .lab/lab/webkit-mic.py apps/website/e2e
-          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts hifz tajweed-check site keyboard
+          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts hifz-voice tajweed-check hifz-live -g "AI|record an ayah|allowance|recitation"
       - if: always()
         run: cat apps/website/test-results/*/error-context.md 2>/dev/null | head -400
   go:
