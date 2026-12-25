@@ -13,12 +13,12 @@ export const looks = {
       const s=document.querySelector(".hero-search"), cta=document.querySelector(".cta"); cta.before(s); document.querySelector(".popular-label")?.remove(); })()`,
     css: `
 .site-header.site-header{background:#0C2F28;border-color:transparent;--logo-ink:#F6F2E9;--logo-paper:#0C2F28;--color-band:#0C2F28;--color-on-band:#F6F2E9;color:#F6F2E9;box-shadow:none;animation:none}
-.site-header .btn.on-band{background:rgb(255 255 255/.09);color:#F6F2E9;border-color:transparent}
-main .hero.hero.hero{padding:0;margin:0}
+.site-header.site-header nav a,.site-header.site-header nav summary{color:#E3EFE9}.site-header .btn.on-band{background:rgb(255 255 255/.09);color:#F6F2E9;border-color:transparent}
+main .hero.hero.hero{padding:0;margin:-.9rem 0 0}.site-header{position:sticky;z-index:60}
 main .hero.hero.hero .hero-card.hero-card{inline-size:100%;max-inline-size:none;margin:0;border:0;border-radius:0 0 2.2rem 2.2rem;box-shadow:0 26px 50px -34px rgb(8 40 33/.75);background:radial-gradient(80% 60% at 50% 100%,#1b8a70 0%,transparent 70%),linear-gradient(180deg,#0C2F28 0%,#114538 60%,#14594a 100%)}
 main .hero.hero.hero .hero-card.hero-card::after{background-image:${star(".13")};background-size:72px 72px;mask-image:radial-gradient(90% 80% at 50% 40%,transparent 30%,#000)}
-.x-arch{position:absolute;inset-block:.3rem 0;inset-inline:0;margin-inline:auto;inline-size:min(100%,30rem);block-size:100%;z-index:-1}
-main .hero.hero.hero .hero-inner{--logo-ink:#FBF6EA;--logo-paper:#0C2F28;color:#FBF6EA;padding:3.2rem 1.25rem 1.7rem;gap:.55rem;max-inline-size:34rem;margin-inline:auto}
+.x-arch{position:absolute;inset-block:1.1rem 0;inset-inline:0;margin-inline:auto;inline-size:min(100%,30rem);block-size:100%;z-index:-1}
+main .hero.hero.hero .hero-inner{--logo-ink:#FBF6EA;--logo-paper:#0C2F28;color:#FBF6EA;padding:4rem 1.25rem 1.7rem;gap:.55rem;max-inline-size:34rem;margin-inline:auto}
 main .hero.hero.hero .hero-inner>.wordmark{block-size:3.6rem;inline-size:auto}
 main .hero.hero.hero .hero-mark svg{block-size:3rem;inline-size:auto}
 main .hero.hero.hero h1{color:#fff;font-size:1.2rem;font-weight:600}
@@ -59,7 +59,7 @@ main .hero.hero.hero h1{font-size:1.75rem;font-weight:700;letter-spacing:-.01em;
 main .hero.hero.hero .sub{font-size:.84rem}
 main .hero.hero.hero .hero-search.hero-search{inline-size:100%;margin-block:.8rem .75rem;border:0;border-radius:1.2rem;background:var(--color-surface);box-shadow:inset 0 0 0 1px var(--color-border)}
 main .hero.hero.hero .hero-search input{min-block-size:3.3rem}
-main .hero.hero.hero .cta.cta{display:grid;grid-template-columns:1.25fr 1fr;gap:.65rem;margin:0}
+main .hero.hero.hero .cta.cta{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.65rem;margin:0}
 main .hero.hero.hero .cta .btn.btn{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-block-size:10rem;padding:1rem;border:0;border-radius:1.6rem;text-align:start;white-space:normal}
 main .hero.hero.hero .cta .btn-glass.btn{color:#FBF6EA;background:radial-gradient(90% 70% at 20% 100%,#1b8a70,transparent),linear-gradient(160deg,#0C2F28,#14594a);box-shadow:0 20px 34px -24px rgb(8 48 38/.9)}
 main .hero.hero.hero .cta .btn-glass .x-arch{position:absolute;inset-block:.5rem auto;inset-inline-end:-22%;inset-inline-start:auto;inline-size:88%;block-size:100%;z-index:-1;opacity:.85}
@@ -69,7 +69,7 @@ main .hero.hero.hero .cta.cta .btn-primary.btn-primary.btn>svg:not(.x-arch){back
 main .hero.hero.hero .cta .cta-label{display:grid;gap:.1rem;font-size:.92rem;font-weight:600;line-height:1.4}
 main .hero.hero.hero .cta .cta-dot{display:none}main .hero.hero.hero .cta .cta-place{font-size:1.25rem!important;font-weight:700;white-space:nowrap}
 .x-wave{position:absolute;inset-block-start:1.35rem;inset-inline-end:1rem;display:flex;align-items:center;gap:3px;block-size:32px;opacity:.5}.x-wave i{inline-size:3px;border-radius:3px;background:currentColor}
-.x-more{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin-block-start:.65rem}
+.x-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-block-start:.65rem}
 .x-mini{display:grid;justify-items:start;gap:.5rem;padding:.8rem;border-radius:1.3rem;color:var(--color-text);text-decoration:none;font-size:.84rem;font-weight:600;line-height:1.35;background:color-mix(in srgb,var(--c) 12%,var(--color-bg))}
 :root[data-theme=dark] .x-mini{background:color-mix(in srgb,var(--c) 26%,#24272c)}
 .x-mini img{inline-size:2.4rem;block-size:2.4rem}
@@ -82,7 +82,7 @@ main .daily.daily.daily{border:0;border-radius:1.6rem;padding:1.2rem 1.1rem;box-
 main .tile-group .tile-group-title{display:none!important}main .tile-group[hidden]{display:none}
 ${tiles}
 main .tile-group{margin:0!important}
-@media(min-width:56rem){main .hero.hero.hero .cta .btn.btn{min-block-size:12rem}.x-day{justify-content:flex-start;gap:1.2rem}}`,
+main .hero.hero.hero .hero-inner,main .hero.hero.hero .popular.popular,.x-tabs{min-inline-size:0;max-inline-size:100%}main .hero.hero.hero .popular.popular{padding-block-end:.35rem}@media(max-width:23rem){.x-wave i:nth-child(n+8){display:none}}@media(min-width:56rem){main .hero.hero.hero .cta .btn.btn{min-block-size:12rem}.x-day{justify-content:flex-start;gap:1.2rem}}`,
   },
   // 3. The page: white space, the ayah large, the sections as clear rows.
   page: {
