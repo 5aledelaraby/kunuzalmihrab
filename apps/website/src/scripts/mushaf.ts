@@ -43,6 +43,23 @@ function heading(kind: "name" | "bismillah", surah: number, names: Record<string
   return el;
 }
 
+/**
+ * A surah's last line is centred, with a little room around each word. When it is as long as the others
+ * (al-Mulk, page 564) that room would push its ends off the page, so it is spread like any full line.
+ */
+const lineWidth = new ResizeObserver((entries) => {
+  for (const e of entries) fitLastLines(e.target as HTMLElement);
+});
+function fitLastLines(host: HTMLElement) {
+  for (const row of host.querySelectorAll<HTMLElement>("[data-last-line]")) {
+    row.classList.add("is-short");
+    // The words' own boxes: what a drawing reaches past its box (Safari counts it as overflow) is not length.
+    const first = row.firstElementChild!.getBoundingClientRect();
+    const last = row.lastElementChild!.getBoundingClientRect();
+    if (first.right - last.left > row.clientWidth) row.classList.remove("is-short");
+  }
+}
+
 async function render(box: HTMLElement) {
   const page = Number(box.dataset.mushaf);
   const only = box.dataset.only ? Number(box.dataset.only) : null;
@@ -113,8 +130,10 @@ async function render(box: HTMLElement) {
       nextEmpty ||
       (ln === total && lastSurah === 114) ||
       (only !== null && ln === maxLine && maxLine < total)
-    )
+    ) {
       row.classList.add("is-short");
+      row.dataset.lastLine = "";
+    }
     for (const { key, w } of words) {
       const span = document.createElement("span");
       span.className = w.char_type_name === "end" ? "mw mw-end" : "mw";
@@ -127,12 +146,14 @@ async function render(box: HTMLElement) {
     frag.append(row);
   }
   host.replaceChildren(frag);
+  lineWidth.observe(host);
   if (await fontReady) {
     host.style.setProperty("--qcf", `qcf-p${page}`);
     host.querySelectorAll<HTMLElement>(".mw").forEach((s) => {
       s.textContent = s.dataset.code ?? s.textContent;
     });
     host.classList.add("is-qcf");
+    fitLastLines(host);
   }
 }
 

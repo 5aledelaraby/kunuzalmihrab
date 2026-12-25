@@ -350,6 +350,60 @@ test.describe("follow along and offline audio", () => {
     await expect(download).toContainText("متاحة بدون إنترنت");
   });
 
+  test("a surah's last line stays inside the page: a full one is spread, a short one centred", async ({
+    page,
+  }) => {
+    const letters = "م".repeat(4);
+    const line = (n: number, words: number) =>
+      Array.from({ length: words }, (_, i) => ({
+        page_number: 604,
+        line_number: n,
+        position: i + 1,
+        char_type_name: "word",
+        code_v2: letters,
+        text_qpc_hafs: letters,
+      }));
+    let words = 3;
+    await page.route("**/fonts/quran/**", (r) => r.abort());
+    await page.route("**/qf/verses/by_page/604**", (r) =>
+      r.fulfill({
+        json: {
+          verses: [
+            { verse_key: "112:1", words: line(3, 8) },
+            { verse_key: "112:4", words: line(4, words) },
+          ],
+        },
+      }),
+    );
+    const last = page.locator("[data-mushaf] .mushaf-line:has(.mw)").last();
+    const past = () =>
+      last.evaluate((row) => {
+        const edge = row.getBoundingClientRect();
+        const all = [...row.children].map((w) => w.getBoundingClientRect());
+        return Math.max(
+          edge.left - Math.min(...all.map((r) => r.left)),
+          Math.max(...all.map((r) => r.right)) - edge.right,
+        );
+      });
+    const open = async () => {
+      await page.goto("/ar/quran/112");
+      await page.locator("[data-view-switch] [data-view=mushaf]:visible").first().click();
+      await expect(last.locator(".mw")).toHaveCount(words);
+    };
+    await open();
+    await expect(last).toHaveClass(/is-short/);
+    expect(await past()).toBeLessThan(0);
+    // As many words as fit with no room between them.
+    words = await last.evaluate((row) => {
+      const word = document.createRange();
+      word.selectNodeContents(row.firstElementChild!);
+      return Math.floor(row.clientWidth / word.getBoundingClientRect().width);
+    });
+    await open();
+    await expect(last).not.toHaveClass(/is-short/);
+    expect(await past()).toBeLessThan(1);
+  });
+
   test("tafsir from the mushaf shows the ayah with its tafsir", async ({ page }) => {
     const word = (verse: number) => ({
       page_number: 604,
