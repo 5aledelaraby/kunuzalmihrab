@@ -3,6 +3,15 @@ import { inList, listQuery, listText } from "../lib/list-text";
 
 const OUT = "data-lf-out";
 
+/** The words of an entry, those of each part of it apart, also while another filter of the page hides it. */
+function wordsOf(el: HTMLElement): string {
+  if (el.dataset.find) return el.dataset.find;
+  const parts: string[] = [];
+  const texts = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  while (texts.nextNode()) parts.push(texts.currentNode.nodeValue ?? "");
+  return parts.join(" ");
+}
+
 function start(box: HTMLElement) {
   const input = box.querySelector("input");
   const none = box.querySelector<HTMLElement>("[data-none]");
@@ -14,10 +23,7 @@ function start(box: HTMLElement) {
   // Read at the first letter: most visits never type here.
   let entries: { el: HTMLElement; text: string }[] | null = null;
   const show = () => {
-    entries ??= all(items).map((el) => ({
-      el,
-      text: listText(el.dataset.find ?? (el.innerText || el.textContent || "")),
-    }));
+    entries ??= all(items).map((el) => ({ el, text: listText(wordsOf(el)) }));
     const query = listQuery(input.value);
     let left = 0;
     for (const { el, text } of entries) {
