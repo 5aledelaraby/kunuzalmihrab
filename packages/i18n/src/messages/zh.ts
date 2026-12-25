@@ -300,6 +300,7 @@ export const zh: Translated = {
   "common.close": "关闭",
   "common.remove": "移除",
   "common.all": "全部",
+  "common.toTop": "返回顶部",
   "common.findInList": "在列表中搜索",
   "install.iphone": "iPhone",
   "install.android": "安卓",

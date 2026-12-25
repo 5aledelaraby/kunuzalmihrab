@@ -305,6 +305,7 @@ export const ms: Translated = {
   "common.close": "Tutup",
   "common.remove": "Buang",
   "common.all": "Semua",
+  "common.toTop": "Kembali ke atas",
   "common.findInList": "Cari dalam senarai ini",
   "install.iphone": "iPhone",
   "install.android": "Android",

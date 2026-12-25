@@ -367,6 +367,7 @@ export const en: Record<MessageKey, string> = {
   "common.close": "Close",
   "common.remove": "Remove",
   "common.all": "All",
+  "common.toTop": "Back to the top",
   "common.findInList": "Search this list",
   "install.iphone": "iPhone",
   "install.android": "Android",

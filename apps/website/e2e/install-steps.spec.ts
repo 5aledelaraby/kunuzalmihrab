@@ -40,6 +40,16 @@ for (const d of DEVICES)
       await page.locator("main [data-install-guide] summary").click();
       expect(await seen(page)).toEqual([d.device]);
 
+      if (d.device === "iphone") {
+        // The sign of the Share button stands in the line that names it, not above it.
+        const apart = await page.locator("main .ig-share-ic").evaluate((icon) => {
+          const words = document.createRange();
+          words.selectNodeContents(icon.nextSibling!);
+          return Math.abs(words.getClientRects()[0]!.top - icon.getBoundingClientRect().top);
+        });
+        expect(apart).toBeLessThan(12);
+      }
+
       // Another device's steps are one press away.
       const other = d.device === "android" ? "iphone" : "android";
       await page.locator(`main [data-ig-device="${other}"]`).click();

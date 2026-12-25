@@ -306,6 +306,7 @@ export const nl: Translated = {
   "common.close": "Sluiten",
   "common.remove": "Verwijderen",
   "common.all": "Alles",
+  "common.toTop": "Terug naar boven",
   "common.findInList": "Zoek in deze lijst",
   "install.iphone": "iPhone",
   "install.android": "Android",

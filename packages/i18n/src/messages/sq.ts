@@ -306,6 +306,7 @@ export const sq: Translated = {
   "common.close": "Mbyll",
   "common.remove": "Hiqe",
   "common.all": "Të gjitha",
+  "common.toTop": "Kthehu në krye",
   "common.findInList": "Kërko në listë",
   "install.iphone": "iPhone",
   "install.android": "Android",

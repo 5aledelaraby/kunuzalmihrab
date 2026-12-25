@@ -305,6 +305,7 @@ export const tr: Translated = {
   "common.close": "Kapat",
   "common.remove": "Kaldır",
   "common.all": "Tümü",
+  "common.toTop": "Başa dön",
   "common.findInList": "Listede ara",
   "install.iphone": "iPhone",
   "install.android": "Android",

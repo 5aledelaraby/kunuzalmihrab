@@ -305,6 +305,7 @@ export const sw: Translated = {
   "common.close": "Funga",
   "common.remove": "Ondoa",
   "common.all": "Zote",
+  "common.toTop": "Rudi juu",
   "common.findInList": "Tafuta kwenye orodha hii",
   "install.iphone": "iPhone",
   "install.android": "Android",
