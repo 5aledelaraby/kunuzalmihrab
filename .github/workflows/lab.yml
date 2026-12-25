@@ -136,9 +136,9 @@ jobs:
           cat > apps/website/playwright.webkit.config.ts <<'X'
           import { devices } from "@playwright/test";
           import base from "./playwright.config";
-          export default { ...base, retries: 1, projects: [{ name: "iphone", use: { ...devices["iPhone 15 Pro"] } }] };
+          export default { ...base, retries: 0, repeatEach: 2, projects: [{ name: "iphone", use: { ...devices["iPhone 15 Pro"] } }] };
           X
-          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts 2>&1 | tee /tmp/out/suite/log.txt
+          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts audio.spec site.spec books.spec 2>&1 | tee /tmp/out/suite/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
