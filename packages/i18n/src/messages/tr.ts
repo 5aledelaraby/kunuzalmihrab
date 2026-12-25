@@ -75,7 +75,6 @@ export const tr: Translated = {
   "theme.title": "Görünüm",
   "theme.auto": "Otomatik",
   "theme.light": "Açık",
-  "theme.sepia": "Sepya",
   "theme.dark": "Koyu",
   "quran.listen": "Sureyi dinle",
   "quran.ayahs": "ayet",

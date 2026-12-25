@@ -75,7 +75,6 @@ export const sw: Translated = {
   "theme.title": "Mwonekano",
   "theme.auto": "Otomatiki",
   "theme.light": "Angavu",
-  "theme.sepia": "Sepia",
   "theme.dark": "Giza",
   "quran.listen": "Sikiliza sura",
   "quran.ayahs": "aya",
