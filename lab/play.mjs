@@ -10,7 +10,7 @@ const b = WK ? await webkit.launch() : await chromium.launch({ args: ["--ignore-
 const wav = (() => { const n = 8000 * 30, h = Buffer.alloc(44 + n, 128); h.write("RIFF", 0); h.writeUInt32LE(36 + n, 4); h.write("WAVEfmt ", 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(8000, 24); h.writeUInt32LE(8000, 28); h.writeUInt16LE(1, 32); h.writeUInt16LE(8, 34); h.write("data", 36); h.writeUInt32LE(n, 40); return h; })();
 for (let round = 0; round < 3; round++) for (const [v, name = "", rx] of variants) {
   const c = await b.newContext({ ...devices["iPhone 15 Pro"], ignoreHTTPSErrors: true, serviceWorkers: "block", locale: "ar" }), p = await c.newPage();
-  await p.route(/\.mp3|audio/, (r) => r.request().resourceType() === "document" ? r.continue() : r.fulfill({ body: wav, contentType: "audio/wav", headers: { "accept-ranges": "bytes" } }));
+  await p.route(/\.mp3(\?|$)/, (r) => r.request().resourceType() === "script" ? r.continue() : r.fulfill({ body: wav, contentType: "audio/wav", headers: { "accept-ranges": "bytes" } }));
   await p.goto(V[v] + "/ar/quran/1", { waitUntil: "load" });
   const gone = rx ? await p.evaluate((rx) => { const R = new RegExp(rx); let n = 0; const walk = (o) => { for (let i = o.cssRules.length - 1; i >= 0; i--) { const r = o.cssRules[i]; if (r.cssRules?.length && !r.selectorText) walk(r); else if (R.test(r.cssText)) { o.deleteRule(i); n++; } } }; for (const s of document.styleSheets) try { walk(s); } catch {} return n; }, rx) : 0;
   await p.waitForTimeout(500);
