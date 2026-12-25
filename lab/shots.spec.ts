@@ -79,3 +79,49 @@ test("player sheet with the keyboard open (stand-in)", async ({ page }) => {
   await page.locator(".sl-search").first().fill("ياسر");
   await look(page, "keyboard");
 });
+
+const EAR = () => {
+  const w = window as any;
+  w.SpeechRecognition = w.webkitSpeechRecognition = class {
+    start() { w.live = this; setTimeout(() => { if (w.refuse) { (this as any).onerror?.({ error: "not-allowed" }); (this as any).onend?.(); } else (this as any).onstart?.(); }, 50); }
+    stop() { setTimeout(() => (this as any).onend?.(), 30); }
+    abort() { this.stop(); }
+  };
+  w.sayIt = (t: string, f = true) => w.live.onresult?.({ resultIndex: 0, results: [Object.assign([{ transcript: t }], { isFinal: f })] });
+};
+for (const [l, theme] of [["ar", ""], ["ar", "dark"], ["en", ""], ["ur", ""], ["vi", ""]])
+  test(`voice ${l} ${theme}`, async ({ page }) => {
+    await quiet(page, theme);
+    await page.addInitScript(EAR);
+    await play(page, `/${l}/quran/38`);
+    const n = `voice-${l}${theme}`;
+    await page.locator(".player-who").click();
+    await look(page, `${n}-1list`, ".player-sheet");
+    await page.locator(".player-sheet .sl-mic").click();
+    await page.waitForTimeout(300);
+    await look(page, `${n}-2listening`, ".player-sheet");
+    await page.evaluate((t) => (window as any).sayIt(t), l === "ar" ? "الشيخ الحصاري" : "Sheikh Husari");
+    await look(page, `${n}-3found`, ".player-sheet");
+    await page.evaluate(() => ((window as any).refuse = true));
+    await page.locator(".player-sheet .sl-mic").click();
+    await page.waitForTimeout(300);
+    await look(page, `${n}-4refused`, ".player-sheet");
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => ((window as any).refuse = false));
+    await page.locator("[data-recitation-picker] > summary").click();
+    await look(page, `${n}-5surah`, "[data-recitation-picker]");
+  });
+for (const p of ["hifz", "media"])
+  test(`voice form ${p}`, async ({ page }) => {
+    await quiet(page);
+    await page.addInitScript(EAR);
+    await page.goto(`/ar/${p}`);
+    const f = page.locator("select[data-pick-list] + details:visible, select[data-reciter] + details:visible").first();
+    await f.waitFor();
+    await f.scrollIntoViewIfNeeded();
+    await f.locator("summary").click();
+    await look(page, `voice-${p}-1open`, "details[open].list-pick");
+    await f.locator(".sl-mic").click();
+    await page.waitForTimeout(300);
+    await look(page, `voice-${p}-2listening`, "details[open].list-pick");
+  });
