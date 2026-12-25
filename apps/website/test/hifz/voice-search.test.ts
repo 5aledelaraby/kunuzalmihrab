@@ -236,7 +236,7 @@ describe("a recorded phrase", () => {
   });
   it("is a few seconds long at most", () => {
     expect(heard(() => 0.08)).toEqual({ n: 70, sent: [0, 70] });
-    expect(heard((i) => (i % 7 === 6 ? 0.004 : 0.08)).n).toBe(60);
+    expect(heard((i) => (i % 10 > 6 ? 0.004 : 0.08)).n).toBe(60);
   });
   it("is not sent when nobody spoke", () => {
     expect(heard(() => 0.001)).toEqual({ n: 70, sent: null });
