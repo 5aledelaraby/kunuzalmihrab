@@ -5,6 +5,31 @@ on:
 permissions:
   contents: read
 jobs:
+  sound:
+    if: contains(github.event.head_commit.message, 'sound')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          path: .lab
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @mihrab/website exec playwright install --with-deps webkit > /dev/null
+      - run: |
+          mkdir -p apps/website/mic && cp .lab/lab/mic/mic.spec.ts apps/website/mic/
+          cat > apps/website/mic.config.ts <<'X'
+          import { defineConfig, devices } from "@playwright/test";
+          export default defineConfig({ testDir: "mic", projects: [{ name: "iphone", use: { ...devices["iPhone 15 Pro"] } }] });
+          X
+          cd apps/website && pnpm exec playwright test -c mic.config.ts
   plan:
     runs-on: ubuntu-latest
     outputs:
@@ -59,7 +84,7 @@ jobs:
       - if: always()
         run: cat apps/website/test-results/*/error-context.md 2>/dev/null | head -400
   go:
-    if: "!contains(github.event.head_commit.message, 'webkit')"
+    if: "!contains(github.event.head_commit.message, 'webkit') && !contains(github.event.head_commit.message, 'sound')"
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 25
