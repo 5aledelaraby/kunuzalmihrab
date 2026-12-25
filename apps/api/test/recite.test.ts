@@ -57,6 +57,20 @@ describe("recite (speech to text)", () => {
     ]);
     expect(seen[0]?.language).toBe("ar");
   });
+  it("hears a search in the page's language, and anything else as Arabic", async () => {
+    const heard: unknown[] = [];
+    const env = {
+      AI: {
+        run: async (_m: string, input: Record<string, unknown>) => {
+          heard.push(input.language);
+          return { text: "Husary" };
+        },
+      },
+    };
+    for (const query of ["?lang=en", "?lang=xx", ""])
+      await handleRecite(new Request(`https://kunuzalmihrab.com/recite${query}`, post(wav(20_000))), env);
+    expect(heard).toEqual(["en", "ar", "ar"]);
+  });
   it("leaves out what was heard in silence", async () => {
     const env = {
       AI: {

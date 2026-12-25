@@ -36,6 +36,11 @@ const NOT_SPEECH = [
   /ترجمة نانسي|نانسي قنقر/,
   /subscribe|thanks? (you )?for watching/i,
 ];
+/**
+ * The search by voice in the site's lists (apps/website/src/scripts/voice-search.ts) sends a few
+ * seconds from an iPhone, in the page's language; everything else is recitation, in Arabic.
+ */
+const LANGUAGES = new Set("ar bn en es fa fr id it ms nl pt ru sq sw th tr ur vi zh".split(" "));
 const WINDOW_MS = 60_000;
 const PER_WINDOW = 120;
 const recent = new Map<string, number[]>();
@@ -85,12 +90,14 @@ export async function handleRecite(request: Request, env: ReciteEnv, now = Date.
   if (audio.byteLength > MAX_BYTES) return json({ error: "too long" }, 413);
   if (audio.byteLength < 8_000) return json({ error: "too short" }, 400);
   const b64 = base64(audio);
+  const asked = new URL(request.url).searchParams.get("lang") ?? "";
+  const language = LANGUAGES.has(asked) ? asked : "ar";
   try {
     let out: unknown;
     try {
       out = await env.AI.run(RECITE_MODEL, {
         audio: b64,
-        language: "ar",
+        language,
         task: "transcribe",
         vad_filter: true,
       });
@@ -98,7 +105,7 @@ export async function handleRecite(request: Request, env: ReciteEnv, now = Date.
       if (outOfAllowance(err)) throw err;
       out = await env.AI.run(RECITE_MODEL, {
         audio: { body: b64, contentType: "audio/wav" },
-        language: "ar",
+        language,
         task: "transcribe",
         vad_filter: true,
       });
