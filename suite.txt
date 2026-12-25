@@ -1,0 +1,1457 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 180 tests using 2 workers
+
+  ✓    2 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (4.0s)
+  ✓    3 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (4.5s)
+  ✓    4 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (4.8s)
+  ✓    1 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (16.7s)
+  ✓    5 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (4.4s)
+  ✓    6 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (2.5s)
+  ✓    7 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (3.4s)
+  ✓    8 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (3.8s)
+  ✓   10 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (2.4s)
+  ✓   11 [iphone] › e2e/books.spec.ts:6:1 › a book is found by its name or its author (1.7s)
+  ✓   12 [iphone] › e2e/books.spec.ts:18:1 › a book opens, goes on as one scrolls, and Back leads to its page (2.6s)
+  ✘    9 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (9.8s)
+  ✓   13 [iphone] › e2e/books.spec.ts:37:1 › contents lead to a chapter, and Back closes the sheet or returns to the place before (2.4s)
+  ✓   14 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (retry #1) (3.2s)
+  ✓   15 [iphone] › e2e/books.spec.ts:57:1 › the same button pressed twice, and one sheet after another, never leave the page stuck (5.2s)
+  ✓   16 [iphone] › e2e/books.spec.ts:74:1 › words are found inside a book and highlighted where they stand (2.0s)
+  ✓   18 [iphone] › e2e/books.spec.ts:96:1 › with a recitation open, the book's bar and a paragraph's actions stay in reach (4.5s)
+  ✓   17 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (6.3s)
+  ✓   20 [iphone] › e2e/books.spec.ts:149:1 › a paragraph is bookmarked and found again on the library's front page (2.3s)
+  ✓   19 [iphone] › e2e/books.spec.ts:112:1 › the player's options close at the first press over a book, and the book stays where it was (4.9s)
+  ✓   21 [iphone] › e2e/books.spec.ts:158:1 › the text size and the way of reading are kept (3.2s)
+  ✓   22 [iphone] › e2e/books.spec.ts:174:1 › the library opens in every language, and its books in Arabic and English (3.5s)
+  ✓   23 [iphone] › e2e/books.spec.ts:194:1 › a book's title is worded the way people search for it (1.9s)
+  ✓   24 [iphone] › e2e/csp.spec.ts:16:3 › no script blocked by the CSP on /ar (3.0s)
+  ✓   25 [iphone] › e2e/csp.spec.ts:16:3 › no script blocked by the CSP on /en (2.3s)
+  ✓   27 [iphone] › e2e/csp.spec.ts:16:3 › no script blocked by the CSP on /ar/prayer (1.9s)
+  ✓   26 [iphone] › e2e/csp.spec.ts:16:3 › no script blocked by the CSP on /ar/quran/36 (2.1s)
+  ✓   29 [iphone] › e2e/csp.spec.ts:16:3 › no script blocked by the CSP on /ar/tajweed/check (1.6s)
+  ✓   28 [iphone] › e2e/csp.spec.ts:16:3 › no script blocked by the CSP on /ar/hifz (1.9s)
+  ✓   30 [iphone] › e2e/csp.spec.ts:16:3 › no script blocked by the CSP on /ar/no-such-page (1.3s)
+  ✓   32 [iphone] › e2e/encyclopedia.spec.ts:18:1 › the front page comes back whole when the search is cleared (3.0s)
+  ✓   31 [iphone] › e2e/encyclopedia.spec.ts:3:1 › a topic is found by typing and leads to its chapter in a book (6.6s)
+  ✓   34 [iphone] › e2e/encyclopedia.spec.ts:41:1 › the site's search hands its words to the encyclopedia (2.5s)
+  ✓   35 [iphone] › e2e/encyclopedia.spec.ts:49:1 › a surah's page opens the surah in a book of tafsir (3.4s)
+  ✓   33 [iphone] › e2e/encyclopedia.spec.ts:30:1 › a surah opens in a book of tafsir (8.5s)
+  ✓   37 [iphone] › e2e/hadith-books.spec.ts:19:3 › hadith collections › Nawawi's Forty is one page; the hadith page links the collections (1.7s)
+  ✓   36 [iphone] › e2e/hadith-books.spec.ts:5:3 › hadith collections › Bukhari: books, go to a number, filter by a word (3.0s)
+  ✓   39 [iphone] › e2e/keyboard.spec.ts:5:3 › keyboard › the settings sheet takes the focus, keeps Tab inside, and gives the focus back (3.3s)
+  ✓   38 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (4.6s)
+  ✓   41 [iphone] › e2e/keyboard.spec.ts:41:3 › keyboard › the tabs of the 99 names answer the arrows (2.0s)
+  ✓   40 [iphone] › e2e/keyboard.spec.ts:23:3 › keyboard › the arrows pick a text size, following the page's direction (6.4s)
+  ✓   42 [iphone] › e2e/keyboard.spec.ts:49:1 › the ayah's share sheet speaks the page's language, keeps the focus and copies a link that opens (5.9s)
+  ✓   44 [iphone] › e2e/list-fields.spec.ts:27:1 › Back closes the list and stays on the page (2.7s)
+  ✓   43 [iphone] › e2e/list-fields.spec.ts:6:1 › a surah is found by a part of its name, and its ayahs follow (6.7s)
+  ✓   46 [iphone] › e2e/list-filter.spec.ts:15:3 › /ar/topics: typing leaves what matches (2.1s)
+  ✓   47 [iphone] › e2e/list-filter.spec.ts:15:3 › /ar/hadith/bukhari: typing leaves what matches (1.9s)
+  ✓   45 [iphone] › e2e/list-fields.spec.ts:37:1 › the subject of the books, the riwayah and the month are chosen the same way (8.6s)
+  ✓   48 [iphone] › e2e/list-filter.spec.ts:15:3 › /ar/books/authors: typing leaves what matches (3.2s)
+  ✓   49 [iphone] › e2e/list-filter.spec.ts:15:3 › /ar/books/subject/hadith: typing leaves what matches (2.0s)
+  ✓   50 [iphone] › e2e/list-filter.spec.ts:15:3 › /ar/quran/fahras: typing leaves what matches (2.1s)
+  ✓   51 [iphone] › e2e/list-filter.spec.ts:15:3 › /ar/quran/juz: typing leaves what matches (2.1s)
+  ✓   52 [iphone] › e2e/list-filter.spec.ts:15:3 › /ar/prayer: typing leaves what matches (1.9s)
+  ✓   53 [iphone] › e2e/list-filter.spec.ts:15:3 › /en/stories: typing leaves what matches (1.6s)
+  ✓   54 [iphone] › e2e/list-filter.spec.ts:15:3 › /fr/asmaa: typing leaves what matches (2.2s)
+  ✓   55 [iphone] › e2e/list-filter.spec.ts:32:1 › Enter opens the only entry left (3.6s)
+  ✓   57 [iphone] › e2e/prayer.spec.ts:6:3 › prayer times › shows today's times, the next prayer and the qibla for the approximate city (1.5s)
+  ✓   58 [iphone] › e2e/prayer.spec.ts:21:3 › prayer times › the calculation method is kept (1.3s)
+  ✓   59 [iphone] › e2e/prayer.spec.ts:32:3 › prayer times › a precise place saved with an unknown method still shows the times (1.1s)
+  ✓   60 [iphone] › e2e/prayer.spec.ts:47:3 › prayer times › a city's page shows today's times there, its year and its Ramadan (1.1s)
+  ✘   56 [iphone] › e2e/list-filter.spec.ts:40:1 › the names' tabs and their search work together (7.8s)
+  ✓   61 [iphone] › e2e/prayer.spec.ts:56:3 › prayer times › a Saudi city keeps the clock of Riyadh and the Umm al-Qura calendar (1.4s)
+  ✓   63 [iphone] › e2e/prayer.spec.ts:65:3 › prayer times › the qibla page lists the angle of the language's own cities (1.1s)
+  ✘   64 [iphone] › e2e/prayer.spec.ts:71:3 › prayer times › the Hijri page shows today's date and converts both ways (6.6s)
+  ✘   62 [iphone] › e2e/list-filter.spec.ts:40:1 › the names' tabs and their search work together (retry #1) (8.1s)
+  ✓   66 [iphone] › e2e/quran-id-collections.spec.ts:55:3 › Quran ID collections and theme › an ayah is added to a collection and to a new one (3.0s)
+  ✓   67 [iphone] › e2e/quran-id-collections.spec.ts:77:3 › Quran ID collections and theme › the saved-ayahs page lists the account's collections (995ms)
+  ✓   68 [iphone] › e2e/quran-id-collections.spec.ts:89:3 › Quran ID collections and theme › the theme chosen on Quran.com is applied, and a change here is saved there (1.5s)
+  ✘   65 [iphone] › e2e/prayer.spec.ts:71:3 › prayer times › the Hijri page shows today's date and converts both ways (retry #1) (6.5s)
+  ✓   69 [iphone] › e2e/quran-id-notes.spec.ts:93:3 › Quran ID notes and reflections › a signed-in visitor sees, writes and publishes notes on an ayah (3.9s)
+  ✓   70 [iphone] › e2e/quran-id-notes.spec.ts:111:3 › Quran ID notes and reflections › the «⋯» menu opens notes; an older sign-in is asked to sign in again (2.7s)
+  ✓   72 [iphone] › e2e/quran-id.spec.ts:81:3 › Quran ID › the account row stays hidden while sign-in is off (1.9s)
+  ✓   73 [iphone] › e2e/quran-id.spec.ts:88:3 › Quran ID › signed out: the settings offer sign-in with Quran ID (2.0s)
+  ✓   71 [iphone] › e2e/quran-id-notes.spec.ts:122:3 › Quran ID notes and reflections › a signed-in visitor can like and comment on a reflection (4.7s)
+  ✓   75 [iphone] › e2e/quran-id.spec.ts:144:3 › Quran ID › a bookmark removed while it is being sent is removed on Quran.com too (6.2s)
+  ✓   74 [iphone] › e2e/quran-id.spec.ts:97:3 › Quran ID › signed in: bookmarks and the reading place come from Quran.com, new bookmarks go to it (12.0s)
+  ✓   76 [iphone] › e2e/quran-id.spec.ts:168:3 › Quran ID › signed in: the settings greet by name with the streak, and a khatma becomes a goal (5.0s)
+  ✓   77 [iphone] › e2e/quran-id.spec.ts:189:3 › Quran ID › a device that never signed in asks nothing (3.1s)
+  ✓   78 [iphone] › e2e/reading-tools.spec.ts:4:1 › sharing the surah twice keeps the button's icon and says the link was copied (3.9s)
+  ✓   79 [iphone] › e2e/reading-tools.spec.ts:19:1 › the verse of the day stays in the reader's language (1.7s)
+  ✓   80 [iphone] › e2e/reading-tools.spec.ts:30:1 › the video maker opens on the ayah in the address, and on a real one when that does not exist (2.5s)
+  ✓   82 [iphone] › e2e/reading-tools.spec.ts:63:1 › the ayah menu leads to the ayah's page of the mushaf and to its juz (2.9s)
+  ✓   81 [iphone] › e2e/reading-tools.spec.ts:42:1 › closing a panel, by its button or by Back, leaves the page as it was (6.4s)
+  ✓   83 [iphone] › e2e/reading-tools.spec.ts:80:1 › the ayah menu opens where the whole of it can be seen and tapped (5.0s)
+  ✓   84 [iphone] › e2e/reading-tools.spec.ts:108:1 › the translations open inside the reading settings, and closing these gives the whole page back (5.8s)
+  ✓   85 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (sepia) (11.7s)
+  ✓   86 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (dark) (11.8s)
+  ✓   88 [iphone] › e2e/reciter-list.spec.ts:45:1 › the same list opens from the player's options and from its full view (3.2s)
+  ✘   87 [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah (7.3s)
+  ✘   90 [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah (retry #1) (6.7s)
+  ✘   89 [iphone] › e2e/reciter-list.spec.ts:69:3 › the reciter of a form is found by a part of the name (صفحة التسميع) (30.4s)
+  ✘   91 [iphone] › e2e/reciter-list.spec.ts:69:3 › the reciter of a form is found by a part of the name (صانع الفيديو) (30.3s)
+  ✘   92 [iphone] › e2e/reciter-list.spec.ts:69:3 › the reciter of a form is found by a part of the name (صفحة التسميع) (retry #1) (30.5s)
+  ✓   94 [iphone] › e2e/site.spec.ts:7:3 › layout, language and SEO › root redirects to Arabic, which is RTL (2.9s)
+  ✓   95 [iphone] › e2e/site.spec.ts:15:3 › layout, language and SEO › English is LTR and links to its Arabic alternate (3.9s)
+  ✘   93 [iphone] › e2e/reciter-list.spec.ts:69:3 › the reciter of a form is found by a part of the name (صانع الفيديو) (retry #1) (30.4s)
+  ✓   97 [iphone] › e2e/site.spec.ts:30:3 › layout, language and SEO › sitemaps are generated (169ms)
+  ✓   96 [iphone] › e2e/site.spec.ts:24:3 › layout, language and SEO › non-production builds are not indexable (2.9s)
+  ✓   99 [iphone] › e2e/site.spec.ts:48:3 › layout, language and SEO › unknown pages show the 404 page (1.2s)
+  ✓  100 [iphone] › e2e/site.spec.ts:56:3 › Quran reading › Al-Fatihah renders exactly the verified text (1.5s)
+  ✓   98 [iphone] › e2e/site.spec.ts:38:3 › layout, language and SEO › language switch keeps the page (6.7s)
+  ✓  101 [iphone] › e2e/site.spec.ts:63:3 › Quran reading › bismillah comes from the dataset and is omitted for At-Tawbah (4.4s)
+  ✓  102 [iphone] › e2e/site.spec.ts:70:3 › Quran reading › surah list filters by name without diacritics (4.3s)
+  ✓  103 [iphone] › e2e/site.spec.ts:79:3 › Quran reading › the back button returns to the page before, or goes up a level when there is none (7.5s)
+  ✓  104 [iphone] › e2e/site.spec.ts:95:3 › Quran reading › mushaf page and juz navigation come from the data (9.1s)
+  ✓  105 [iphone] › e2e/site.spec.ts:104:3 › Quran reading › the juz pages are in the reader's language (6.9s)
+  ✓  107 [iphone] › e2e/site.spec.ts:124:3 › Quran reading › reading settings change font size, mode and script (3.5s)
+  ✓  106 [iphone] › e2e/site.spec.ts:113:3 › Quran reading › bookmarks persist and appear in the library (6.5s)
+  ✓  108 [iphone] › e2e/site.spec.ts:145:3 › reciters › directory filters by name and riwayah (2.8s)
+  ✓  109 [iphone] › e2e/site.spec.ts:157:3 › reciters › favourite reciter shows in the library (2.3s)
+  ✓  111 [iphone] › e2e/site.spec.ts:182:3 › search (API) › shows a clear error when the API is unreachable (1.2s)
+  ✓  110 [iphone] › e2e/site.spec.ts:167:3 › search (API) › finds verses without diacritics and links to them (4.8s)
+  ✓  113 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar (2.2s)
+  ✓  112 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar (6.4s)
+  ✓  115 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/quran/1 (1.2s)
+  ✓  114 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/quran/1 (3.7s)
+  ✓  117 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/quran/2 (2.6s)
+  ✓  118 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/reciters (4.9s)
+  ✓  119 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/reciters (1.4s)
+  ✓  120 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/reciters/123 (2.3s)
+  ✓  121 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/reciters/123 (996ms)
+  ✓  122 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/quran/juz (2.7s)
+  ✓  116 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/quran/2 (16.8s)
+  ✓  123 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/quran/juz (1.3s)
+  ✓  125 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/encyclopedia (2.4s)
+  ✓  126 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/sources (2.5s)
+  ✓  124 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/encyclopedia (5.9s)
+  ✓  127 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/sources (980ms)
+  ✓  129 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/hifz (1.8s)
+  ✓  128 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/hifz (4.4s)
+  ✓  131 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/reciters (1.3s)
+  ✓  132 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/search (2.1s)
+  ✓  130 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/reciters (5.7s)
+  ✓  133 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/search (874ms)
+  ✓  135 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/qibla (1.2s)
+  ✓  134 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/qibla (3.8s)
+  ✓  137 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/prayer (1.1s)
+  ✓  136 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/prayer (3.9s)
+  ✓  139 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/hijri (1.2s)
+  ✓  138 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/hijri (2.9s)
+  ✓  141 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/media (1.4s)
+  ✓  140 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/media (3.9s)
+  ✓  143 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ur/adhkar (1.2s)
+  ✓  142 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ur/adhkar (3.6s)
+  ✓  145 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/adhkar/sabah (1.4s)
+  ✓  144 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/adhkar/sabah (3.7s)
+  ✓  147 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/asmaa/ar-razzaq (1.2s)
+  ✓  146 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/asmaa/ar-razzaq (3.1s)
+  ✓  149 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/duas/yunus (1.1s)
+  ✓  148 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/duas/yunus (2.8s)
+  ✓  151 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/topics (1.3s)
+  ✓  150 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/topics (4.1s)
+  ✓  153 [iphone] › e2e/site.spec.ts:273:3 › search suggestions (API) › suggest surahs and reciters despite typos (1.9s)
+  ✓  154 [iphone] › e2e/site.spec.ts:298:3 › follow along and offline audio › highlights the ayah being recited and offers a download (2.9s)
+  ✓  155 [iphone] › e2e/site.spec.ts:330:3 › follow along and offline audio › a download goes on, and says so, after turning to another page and back (5.5s)
+  ✓  156 [iphone] › e2e/site.spec.ts:353:3 › follow along and offline audio › tafsir from the mushaf shows the ayah with its tafsir (2.9s)
+  ✓  157 [iphone] › e2e/site.spec.ts:377:3 › reciter picker and listening from an ayah › lists recitations with follow-along first and remembers the choice (4.3s)
+  ✓  158 [iphone] › e2e/site.spec.ts:398:3 › reciter picker and listening from an ayah › finds a reciter by a part of the name (3.9s)
+  ✓  152 [iphone] › e2e/site.spec.ts:230:3 › the icons of the home page › come in when their section is reached, on every visit, and rest while it is away (25.0s)
+  ✓  159 [iphone] › e2e/site.spec.ts:420:3 › reciter picker and listening from an ayah › the reciter list works from the keyboard, and Back closes only the list (4.3s)
+  ✓  160 [iphone] › e2e/site.spec.ts:450:3 › reciter picker and listening from an ayah › starts the surah at the chosen ayah when timing exists (3.1s)
+  ✓  162 [iphone] › e2e/site.spec.ts:501:1 › an old address of the Quran leads to its place now (418ms)
+  ✓  163 [iphone] › e2e/site.spec.ts:518:1 › ayah video maker opens with its canvas and controls (2.4s)
+  ✓  161 [iphone] › e2e/site.spec.ts:487:3 › daily tools › adhkar counters and the tasbih count and remember (4.6s)
+  ✓  164 [iphone] › e2e/site.spec.ts:527:1 › games hub lists the games, which-surah and ayah-count ask a question (2.9s)
+  ✓  165 [iphone] › e2e/site.spec.ts:541:1 › topics page groups topics and a surah index sorts by ayah count (3.5s)
+  ✓  167 [iphone] › e2e/site.spec.ts:593:1 › memorization: tap to reveal, rate each ayah, and see progress and the daily plan (20.0s)
+  ✘  168 [iphone] › e2e/site.spec.ts:647:3 › without internet › a page opened before opens again, with its pictures; another one says it is not saved (6.1s)
+  ✘  166 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (30.8s)
+  ✘  169 [iphone] › e2e/site.spec.ts:647:3 › without internet › a page opened before opens again, with its pictures; another one says it is not saved (retry #1) (6.6s)
+  ✓  171 [iphone] › e2e/site.spec.ts:683:3 › without internet › only pages are saved: never who is signed in, their notes, or the visitor's place (2.8s)
+  ✓  172 [iphone] › e2e/site.spec.ts:710:3 › without internet › the list of pages to save covers every language of the site (63ms)
+  ✓  173 [iphone] › e2e/tajweed.spec.ts:35:3 › learn tajweed › lessons list, a lesson with examples, and the poems (6.0s)
+  ✓  174 [iphone] › e2e/tajweed.spec.ts:49:3 › learn tajweed › name the rule: an answer is marked and the score kept (2.5s)
+  ✓  175 [iphone] › e2e/tajweed.spec.ts:59:3 › learn tajweed › English page (1.2s)
+  ✘  176 [iphone] › e2e/hifz-live.spec.ts:148:1 › recitation goes on through the silences that end the browser's recognition (3ms)
+  ✘  177 [iphone] › e2e/hifz-live.spec.ts:148:1 › recitation goes on through the silences that end the browser's recognition (retry #1) (3ms)
+  ✘  178 [iphone] › e2e/hifz-live.spec.ts:195:3 › on iPhone › surah after surah without a press, all heard by the one round Safari hears (3ms)
+  ✘  179 [iphone] › e2e/hifz-live.spec.ts:195:3 › on iPhone › surah after surah without a press, all heard by the one round Safari hears (retry #1) (3ms)
+  ✘  180 [iphone] › e2e/hifz-live.spec.ts:228:3 › on iPhone › the AI only when the reader chooses it, and then it stays chosen (2ms)
+  ✘  181 [iphone] › e2e/hifz-live.spec.ts:228:3 › on iPhone › the AI only when the reader chooses it, and then it stays chosen (retry #1) (2ms)
+  ✘  182 [iphone] › e2e/hifz-live.spec.ts:243:1 › the same passage waits, as it was left, behind every tab, button and way of reciting (3ms)
+  ✘  183 [iphone] › e2e/hifz-live.spec.ts:243:1 › the same passage waits, as it was left, behind every tab, button and way of reciting (retry #1) (2ms)
+  ✘  184 [iphone] › e2e/hifz-live.spec.ts:308:1 › the day's free allowance used up: it says so and keeps the recitation (3ms)
+  ✘  185 [iphone] › e2e/hifz-live.spec.ts:308:1 › the day's free allowance used up: it says so and keeps the recitation (retry #1) (2ms)
+  ✘  186 [iphone] › e2e/hifz-live.spec.ts:375:3 › any order of presses leaves the page working (1) (3ms)
+  ✘  187 [iphone] › e2e/hifz-live.spec.ts:375:3 › any order of presses leaves the page working (1) (retry #1) (3ms)
+  ✘  188 [iphone] › e2e/hifz-live.spec.ts:375:3 › any order of presses leaves the page working (2) (3ms)
+  ✘  189 [iphone] › e2e/hifz-live.spec.ts:375:3 › any order of presses leaves the page working (2) (retry #1) (3ms)
+  ✘  190 [iphone] › e2e/hifz-live.spec.ts:375:3 › any order of presses leaves the page working (3) (3ms)
+  ✘  170 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (retry #1) (31.0s)
+  ✘  191 [iphone] › e2e/hifz-live.spec.ts:375:3 › any order of presses leaves the page working (3) (retry #1) (2ms)
+  ✘  192 [iphone] › e2e/hifz-voice.spec.ts:27:1 › recite aloud ayah by ayah: each word marked right or missing, and a report (2ms)
+  ✘  193 [iphone] › e2e/hifz-voice.spec.ts:64:1 › live recitation: hidden words appear as recited, a session with its result, history and badge (2ms)
+  ✘  194 [iphone] › e2e/hifz-voice.spec.ts:27:1 › recite aloud ayah by ayah: each word marked right or missing, and a report (retry #1) (2ms)
+  ✘  195 [iphone] › e2e/hifz-voice.spec.ts:64:1 › live recitation: hidden words appear as recited, a session with its result, history and badge (retry #1) (3ms)
+  ✘  196 [iphone] › e2e/hifz-voice.spec.ts:98:1 › live recitation marks a wrong word and keeps it in the mistakes overview (2ms)
+  ✓  197 [iphone] › e2e/tajweed-check.spec.ts:17:1 › only the checker page may compile WebAssembly (88ms)
+  ✘  198 [iphone] › e2e/tajweed-check.spec.ts:29:1 › record an ayah: the model loads and the words are listed (1ms)
+  ✘  199 [iphone] › e2e/hifz-voice.spec.ts:98:1 › live recitation marks a wrong word and keeps it in the mistakes overview (retry #1) (2ms)
+  ✘  200 [iphone] › e2e/tajweed-check.spec.ts:29:1 › record an ayah: the model loads and the words are listed (retry #1) (2ms)
+
+
+  1) [iphone] › e2e/hifz-live.spec.ts:148:1 › recitation goes on through the silences that end the browser's recognition 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19339
+    [pid=19339][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19339
+      - [pid=19339][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19339] <gracefully close start>
+      - [pid=19339] <kill>
+      - [pid=19339] <will force kill>
+      - [pid=19339] <process did exit: exitCode=1, signal=null>
+      - [pid=19339] starting temporary directories cleanup
+      - [pid=19339] finished temporary directories cleanup
+      - [pid=19339] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-recitation-goes--13f08-d-the-browser-s-recognition-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-recitation-goes--13f08-d-the-browser-s-recognition-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-recitation-goes--13f08-d-the-browser-s-recognition-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19360
+    [pid=19360][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19360
+      - [pid=19360][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19360] <gracefully close start>
+      - [pid=19360] <kill>
+      - [pid=19360] <will force kill>
+      - [pid=19360] <process did exit: exitCode=1, signal=null>
+      - [pid=19360] starting temporary directories cleanup
+      - [pid=19360] finished temporary directories cleanup
+      - [pid=19360] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-recitation-goes--13f08-d-the-browser-s-recognition-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-recitation-goes--13f08-d-the-browser-s-recognition-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-recitation-goes--13f08-d-the-browser-s-recognition-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [iphone] › e2e/hifz-live.spec.ts:195:3 › on iPhone › surah after surah without a press, all heard by the one round Safari hears 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19381
+    [pid=19381][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19381
+      - [pid=19381][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19381] <gracefully close start>
+      - [pid=19381] <kill>
+      - [pid=19381] <will force kill>
+      - [pid=19381] <process did exit: exitCode=1, signal=null>
+      - [pid=19381] starting temporary directories cleanup
+      - [pid=19381] finished temporary directories cleanup
+      - [pid=19381] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-on-iPhone-surah--81147--the-one-round-Safari-hears-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-on-iPhone-surah--81147--the-one-round-Safari-hears-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-on-iPhone-surah--81147--the-one-round-Safari-hears-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19402
+    [pid=19402][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19402
+      - [pid=19402][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19402] <gracefully close start>
+      - [pid=19402] <kill>
+      - [pid=19402] <will force kill>
+      - [pid=19402] <process did exit: exitCode=1, signal=null>
+      - [pid=19402] starting temporary directories cleanup
+      - [pid=19402] finished temporary directories cleanup
+      - [pid=19402] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-on-iPhone-surah--81147--the-one-round-Safari-hears-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-on-iPhone-surah--81147--the-one-round-Safari-hears-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-on-iPhone-surah--81147--the-one-round-Safari-hears-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [iphone] › e2e/hifz-live.spec.ts:228:3 › on iPhone › the AI only when the reader chooses it, and then it stays chosen 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19423
+    [pid=19423][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19423
+      - [pid=19423][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19423] <gracefully close start>
+      - [pid=19423] <kill>
+      - [pid=19423] <will force kill>
+      - [pid=19423] <process did exit: exitCode=1, signal=null>
+      - [pid=19423] starting temporary directories cleanup
+      - [pid=19423] finished temporary directories cleanup
+      - [pid=19423] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-on-iPhone-the-AI-79acd-it-and-then-it-stays-chosen-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-on-iPhone-the-AI-79acd-it-and-then-it-stays-chosen-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-on-iPhone-the-AI-79acd-it-and-then-it-stays-chosen-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19444
+    [pid=19444][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19444
+      - [pid=19444][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19444] <gracefully close start>
+      - [pid=19444] <kill>
+      - [pid=19444] <will force kill>
+      - [pid=19444] <process did exit: exitCode=1, signal=null>
+      - [pid=19444] starting temporary directories cleanup
+      - [pid=19444] finished temporary directories cleanup
+      - [pid=19444] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-on-iPhone-the-AI-79acd-it-and-then-it-stays-chosen-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-on-iPhone-the-AI-79acd-it-and-then-it-stays-chosen-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-on-iPhone-the-AI-79acd-it-and-then-it-stays-chosen-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [iphone] › e2e/hifz-live.spec.ts:243:1 › the same passage waits, as it was left, behind every tab, button and way of reciting 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19465
+    [pid=19465][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19465
+      - [pid=19465][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19465] <gracefully close start>
+      - [pid=19465] <kill>
+      - [pid=19465] <will force kill>
+      - [pid=19465] <process did exit: exitCode=1, signal=null>
+      - [pid=19465] starting temporary directories cleanup
+      - [pid=19465] finished temporary directories cleanup
+      - [pid=19465] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-the-same-passage-47a3b--button-and-way-of-reciting-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-the-same-passage-47a3b--button-and-way-of-reciting-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-the-same-passage-47a3b--button-and-way-of-reciting-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19486
+    [pid=19486][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19486
+      - [pid=19486][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19486] <gracefully close start>
+      - [pid=19486] <kill>
+      - [pid=19486] <will force kill>
+      - [pid=19486] <process did exit: exitCode=1, signal=null>
+      - [pid=19486] starting temporary directories cleanup
+      - [pid=19486] finished temporary directories cleanup
+      - [pid=19486] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-the-same-passage-47a3b--button-and-way-of-reciting-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-the-same-passage-47a3b--button-and-way-of-reciting-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-the-same-passage-47a3b--button-and-way-of-reciting-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [iphone] › e2e/hifz-live.spec.ts:308:1 › the day's free allowance used up: it says so and keeps the recitation 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19507
+    [pid=19507][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19507
+      - [pid=19507][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19507] <gracefully close start>
+      - [pid=19507] <kill>
+      - [pid=19507] <will force kill>
+      - [pid=19507] exception while trying to kill process: Error: kill ESRCH
+      - [pid=19507] <process did exit: exitCode=1, signal=null>
+      - [pid=19507] starting temporary directories cleanup
+      - [pid=19507] finished temporary directories cleanup
+      - [pid=19507] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-the-day-s-free-a-3e835-so-and-keeps-the-recitation-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-the-day-s-free-a-3e835-so-and-keeps-the-recitation-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-the-day-s-free-a-3e835-so-and-keeps-the-recitation-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19529
+    [pid=19529][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19529
+      - [pid=19529][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19529] <gracefully close start>
+      - [pid=19529] <kill>
+      - [pid=19529] <will force kill>
+      - [pid=19529] <process did exit: exitCode=1, signal=null>
+      - [pid=19529] starting temporary directories cleanup
+      - [pid=19529] finished temporary directories cleanup
+      - [pid=19529] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-the-day-s-free-a-3e835-so-and-keeps-the-recitation-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-the-day-s-free-a-3e835-so-and-keeps-the-recitation-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-the-day-s-free-a-3e835-so-and-keeps-the-recitation-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [iphone] › e2e/hifz-live.spec.ts:375:3 › any order of presses leaves the page working (1) ─────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19550
+    [pid=19550][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19550
+      - [pid=19550][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19550] <gracefully close start>
+      - [pid=19550] <kill>
+      - [pid=19550] <will force kill>
+      - [pid=19550] <process did exit: exitCode=1, signal=null>
+      - [pid=19550] starting temporary directories cleanup
+      - [pid=19550] finished temporary directories cleanup
+      - [pid=19550] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-any-order-of-presses-leaves-the-page-working-1--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-any-order-of-presses-leaves-the-page-working-1--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-any-order-of-presses-leaves-the-page-working-1--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19571
+    [pid=19571][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19571
+      - [pid=19571][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19571] <gracefully close start>
+      - [pid=19571] <kill>
+      - [pid=19571] <will force kill>
+      - [pid=19571] <process did exit: exitCode=1, signal=null>
+      - [pid=19571] starting temporary directories cleanup
+      - [pid=19571] finished temporary directories cleanup
+      - [pid=19571] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-any-order-of-presses-leaves-the-page-working-1--iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-any-order-of-presses-leaves-the-page-working-1--iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-any-order-of-presses-leaves-the-page-working-1--iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [iphone] › e2e/hifz-live.spec.ts:375:3 › any order of presses leaves the page working (2) ─────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19592
+    [pid=19592][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19592
+      - [pid=19592][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19592] <gracefully close start>
+      - [pid=19592] <kill>
+      - [pid=19592] <will force kill>
+      - [pid=19592] <process did exit: exitCode=1, signal=null>
+      - [pid=19592] starting temporary directories cleanup
+      - [pid=19592] finished temporary directories cleanup
+      - [pid=19592] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-any-order-of-presses-leaves-the-page-working-2--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-any-order-of-presses-leaves-the-page-working-2--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-any-order-of-presses-leaves-the-page-working-2--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19614
+    [pid=19614][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19614
+      - [pid=19614][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19614] <gracefully close start>
+      - [pid=19614] <kill>
+      - [pid=19614] <will force kill>
+      - [pid=19614] <process did exit: exitCode=1, signal=null>
+      - [pid=19614] starting temporary directories cleanup
+      - [pid=19614] finished temporary directories cleanup
+      - [pid=19614] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-any-order-of-presses-leaves-the-page-working-2--iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-any-order-of-presses-leaves-the-page-working-2--iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-any-order-of-presses-leaves-the-page-working-2--iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [iphone] › e2e/hifz-live.spec.ts:375:3 › any order of presses leaves the page working (3) ─────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19636
+    [pid=19636][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19636
+      - [pid=19636][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19636] <gracefully close start>
+      - [pid=19636] <kill>
+      - [pid=19636] <will force kill>
+      - [pid=19636] <process did exit: exitCode=1, signal=null>
+      - [pid=19636] starting temporary directories cleanup
+      - [pid=19636] finished temporary directories cleanup
+      - [pid=19636] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-any-order-of-presses-leaves-the-page-working-3--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-any-order-of-presses-leaves-the-page-working-3--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-any-order-of-presses-leaves-the-page-working-3--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19668
+    [pid=19668][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19668
+      - [pid=19668][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19668] <gracefully close start>
+      - [pid=19668] <kill>
+      - [pid=19668] <will force kill>
+      - [pid=19668] <process did exit: exitCode=1, signal=null>
+      - [pid=19668] starting temporary directories cleanup
+      - [pid=19668] finished temporary directories cleanup
+      - [pid=19668] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-any-order-of-presses-leaves-the-page-working-3--iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-any-order-of-presses-leaves-the-page-working-3--iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-any-order-of-presses-leaves-the-page-working-3--iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [iphone] › e2e/hifz-voice.spec.ts:27:1 › recite aloud ayah by ayah: each word marked right or missing, and a report 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19690
+    [pid=19690][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19690
+      - [pid=19690][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19690] <gracefully close start>
+      - [pid=19690] <kill>
+      - [pid=19690] <will force kill>
+      - [pid=19690] <process did exit: exitCode=1, signal=null>
+      - [pid=19690] starting temporary directories cleanup
+      - [pid=19690] finished temporary directories cleanup
+      - [pid=19690] <gracefully close end>
+
+
+    Error Context: test-results/hifz-voice-recite-aloud-ay-0fc59-ght-or-missing-and-a-report-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-voice-recite-aloud-ay-0fc59-ght-or-missing-and-a-report-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-voice-recite-aloud-ay-0fc59-ght-or-missing-and-a-report-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19732
+    [pid=19732][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19732
+      - [pid=19732][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19732] <gracefully close start>
+      - [pid=19732] <kill>
+      - [pid=19732] <will force kill>
+      - [pid=19732] <process did exit: exitCode=1, signal=null>
+      - [pid=19732] starting temporary directories cleanup
+      - [pid=19732] finished temporary directories cleanup
+      - [pid=19732] <gracefully close end>
+
+
+    Error Context: test-results/hifz-voice-recite-aloud-ay-0fc59-ght-or-missing-and-a-report-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-voice-recite-aloud-ay-0fc59-ght-or-missing-and-a-report-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-voice-recite-aloud-ay-0fc59-ght-or-missing-and-a-report-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [iphone] › e2e/hifz-voice.spec.ts:64:1 › live recitation: hidden words appear as recited, a session with its result, history and badge 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19711
+    [pid=19711][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19711
+      - [pid=19711][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19711] <gracefully close start>
+      - [pid=19711] <kill>
+      - [pid=19711] <will force kill>
+      - [pid=19711] <process did exit: exitCode=1, signal=null>
+      - [pid=19711] starting temporary directories cleanup
+      - [pid=19711] finished temporary directories cleanup
+      - [pid=19711] <gracefully close end>
+
+
+    Error Context: test-results/hifz-voice-live-recitation-4af96-ts-result-history-and-badge-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-voice-live-recitation-4af96-ts-result-history-and-badge-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-voice-live-recitation-4af96-ts-result-history-and-badge-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19753
+    [pid=19753][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19753
+      - [pid=19753][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19753] <gracefully close start>
+      - [pid=19753] <kill>
+      - [pid=19753] <will force kill>
+      - [pid=19753] <process did exit: exitCode=1, signal=null>
+      - [pid=19753] starting temporary directories cleanup
+      - [pid=19753] finished temporary directories cleanup
+      - [pid=19753] <gracefully close end>
+
+
+    Error Context: test-results/hifz-voice-live-recitation-4af96-ts-result-history-and-badge-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-voice-live-recitation-4af96-ts-result-history-and-badge-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-voice-live-recitation-4af96-ts-result-history-and-badge-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [iphone] › e2e/hifz-voice.spec.ts:98:1 › live recitation marks a wrong word and keeps it in the mistakes overview 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19774
+    [pid=19774][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19774
+      - [pid=19774][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19774] <gracefully close start>
+      - [pid=19774] <kill>
+      - [pid=19774] <will force kill>
+      - [pid=19774] <process did exit: exitCode=1, signal=null>
+      - [pid=19774] starting temporary directories cleanup
+      - [pid=19774] finished temporary directories cleanup
+      - [pid=19774] <gracefully close end>
+
+
+    Error Context: test-results/hifz-voice-live-recitation-f8cb7-it-in-the-mistakes-overview-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-voice-live-recitation-f8cb7-it-in-the-mistakes-overview-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-voice-live-recitation-f8cb7-it-in-the-mistakes-overview-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19817
+    [pid=19817][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19817
+      - [pid=19817][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19817] <gracefully close start>
+      - [pid=19817] <kill>
+      - [pid=19817] <will force kill>
+      - [pid=19817] <process did exit: exitCode=1, signal=null>
+      - [pid=19817] starting temporary directories cleanup
+      - [pid=19817] finished temporary directories cleanup
+      - [pid=19817] <gracefully close end>
+
+
+    Error Context: test-results/hifz-voice-live-recitation-f8cb7-it-in-the-mistakes-overview-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-voice-live-recitation-f8cb7-it-in-the-mistakes-overview-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-voice-live-recitation-f8cb7-it-in-the-mistakes-overview-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [iphone] › e2e/list-filter.spec.ts:40:1 › the names' tabs and their search work together ─────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.nm-list > li').visible()
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.nm-list > li').visible() with timeout 5000ms
+      - waiting for locator('.nm-list > li').visible()
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      47 |   await expect(rows.filter({ visible: true })).toHaveCount(0);
+      48 |   await page.locator('[data-tab="all"]').click();
+    > 49 |   await expect(rows.filter({ visible: true })).toHaveCount(1);
+         |                                                ^
+      50 | });
+      51 |
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/e2e/list-filter.spec.ts:49:48
+
+    Error Context: test-results/list-filter-the-names-tabs-and-their-search-work-together-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/list-filter-the-names-tabs-and-their-search-work-together-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/list-filter-the-names-tabs-and-their-search-work-together-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.nm-list > li').visible()
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.nm-list > li').visible() with timeout 5000ms
+      - waiting for locator('.nm-list > li').visible()
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      47 |   await expect(rows.filter({ visible: true })).toHaveCount(0);
+      48 |   await page.locator('[data-tab="all"]').click();
+    > 49 |   await expect(rows.filter({ visible: true })).toHaveCount(1);
+         |                                                ^
+      50 | });
+      51 |
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/e2e/list-filter.spec.ts:49:48
+
+    Error Context: test-results/list-filter-the-names-tabs-and-their-search-work-together-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/list-filter-the-names-tabs-and-their-search-work-together-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/list-filter-the-names-tabs-and-their-search-work-together-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [iphone] › e2e/prayer.spec.ts:71:3 › prayer times › the Hijri page shows today's date and converts both ways 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-out-greg]')
+    Expected substring: "٩ مارس ٢٠٢٧"
+    Received string:    "الجمعة، ٢٥ ديسمبر ٢٠٢٦"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('[data-out-greg]') with timeout 5000ms
+      - waiting for locator('[data-out-greg]')
+        14 × locator resolved to <strong data-out-greg="" data-astro-cid-2fowtibf="">الجمعة، ٢٥ ديسمبر ٢٠٢٦</strong>
+           - unexpected value "الجمعة، ٢٥ ديسمبر ٢٠٢٦"
+
+
+      79 |     await choose(page, "[data-month]", "10");
+      80 |     await choose(page, "[data-day]", "1");
+    > 81 |     await expect(page.locator("[data-out-greg]")).toContainText("٩ مارس ٢٠٢٧");
+         |                                                   ^
+      82 |   });
+      83 | });
+      84 |
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/e2e/prayer.spec.ts:81:51
+
+    Error Context: test-results/prayer-prayer-times-the-Hi-595a4-date-and-converts-both-ways-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/prayer-prayer-times-the-Hi-595a4-date-and-converts-both-ways-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/prayer-prayer-times-the-Hi-595a4-date-and-converts-both-ways-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-out-greg]')
+    Expected substring: "٩ مارس ٢٠٢٧"
+    Received string:    "الجمعة، ٢٥ ديسمبر ٢٠٢٦"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('[data-out-greg]') with timeout 5000ms
+      - waiting for locator('[data-out-greg]')
+        14 × locator resolved to <strong data-out-greg="" data-astro-cid-2fowtibf="">الجمعة، ٢٥ ديسمبر ٢٠٢٦</strong>
+           - unexpected value "الجمعة، ٢٥ ديسمبر ٢٠٢٦"
+
+
+      79 |     await choose(page, "[data-month]", "10");
+      80 |     await choose(page, "[data-day]", "1");
+    > 81 |     await expect(page.locator("[data-out-greg]")).toContainText("٩ مارس ٢٠٢٧");
+         |                                                   ^
+      82 |   });
+      83 | });
+      84 |
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/e2e/prayer.spec.ts:81:51
+
+    Error Context: test-results/prayer-prayer-times-the-Hi-595a4-date-and-converts-both-ways-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/prayer-prayer-times-the-Hi-595a4-date-and-converts-both-ways-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/prayer-prayer-times-the-Hi-595a4-date-and-converts-both-ways-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah 
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator: getByRole('dialog', { name: 'اختر القارئ' }).locator('[aria-selected=true]')
+    Expected: in viewport
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeInViewport" getByRole('dialog', { name: 'اختر القارئ' }).locator('[aria-selected=true]') with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'اختر القارئ' }).locator('[aria-selected=true]')
+
+
+      20 |   const { width, height } = (await name.boundingBox())!;
+      21 |   await name.click({ position: { x: width / 2, y: height + 3 }, force: true });
+    > 22 |   await expect(sheet.locator("[aria-selected=true]")).toBeInViewport();
+         |                                                       ^
+      23 |   // Opened from the name, there are no options to go back to.
+      24 |   await expect(sheet.getByRole("button")).toHaveCount(1);
+      25 |   await sheet.getByRole("searchbox", { name: "ابحث عن قارئ" }).fill("منشاوى مجود");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/e2e/reciter-list.spec.ts:22:55
+
+    Error Context: test-results/reciter-list-the-reciter-s-47fd1--one-goes-on-with-the-surah-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/reciter-list-the-reciter-s-47fd1--one-goes-on-with-the-surah-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/reciter-list-the-reciter-s-47fd1--one-goes-on-with-the-surah-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator: getByRole('dialog', { name: 'اختر القارئ' }).locator('[aria-selected=true]')
+    Expected: in viewport
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeInViewport" getByRole('dialog', { name: 'اختر القارئ' }).locator('[aria-selected=true]') with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'اختر القارئ' }).locator('[aria-selected=true]')
+
+
+      20 |   const { width, height } = (await name.boundingBox())!;
+      21 |   await name.click({ position: { x: width / 2, y: height + 3 }, force: true });
+    > 22 |   await expect(sheet.locator("[aria-selected=true]")).toBeInViewport();
+         |                                                       ^
+      23 |   // Opened from the name, there are no options to go back to.
+      24 |   await expect(sheet.getByRole("button")).toHaveCount(1);
+      25 |   await sheet.getByRole("searchbox", { name: "ابحث عن قارئ" }).fill("منشاوى مجود");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/e2e/reciter-list.spec.ts:22:55
+
+    Error Context: test-results/reciter-list-the-reciter-s-47fd1--one-goes-on-with-the-surah-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/reciter-list-the-reciter-s-47fd1--one-goes-on-with-the-surah-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/reciter-list-the-reciter-s-47fd1--one-goes-on-with-the-surah-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [iphone] › e2e/reciter-list.spec.ts:69:3 › the reciter of a form is found by a part of the name (صفحة التسميع) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('select[data-reciter] + details').getByRole('dialog', { name: /القارئ/ }).getByRole('searchbox')
+
+
+      83 |     const sheet = field.getByRole("dialog", { name: /القارئ/ });
+      84 |     await expect(rows(sheet)).toHaveCount(3);
+    > 85 |     await sheet.getByRole("searchbox").fill("عبدالباسط");
+         |                                        ^
+      86 |     await expect(rows(sheet)).toHaveCount(1);
+      87 |     await rows(sheet).first().click();
+      88 |     await expect(sheet).toBeHidden();
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/e2e/reciter-list.spec.ts:85:40
+
+    Error Context: test-results/reciter-list-the-reciter-o-bd899-t-of-the-name-صفحة-التسميع--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/reciter-list-the-reciter-o-bd899-t-of-the-name-صفحة-التسميع--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/reciter-list-the-reciter-o-bd899-t-of-the-name-صفحة-التسميع--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('select[data-reciter] + details').getByRole('dialog', { name: /القارئ/ }).getByRole('searchbox')
+
+
+      83 |     const sheet = field.getByRole("dialog", { name: /القارئ/ });
+      84 |     await expect(rows(sheet)).toHaveCount(3);
+    > 85 |     await sheet.getByRole("searchbox").fill("عبدالباسط");
+         |                                        ^
+      86 |     await expect(rows(sheet)).toHaveCount(1);
+      87 |     await rows(sheet).first().click();
+      88 |     await expect(sheet).toBeHidden();
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/e2e/reciter-list.spec.ts:85:40
+
+    Error Context: test-results/reciter-list-the-reciter-o-bd899-t-of-the-name-صفحة-التسميع--iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/reciter-list-the-reciter-o-bd899-t-of-the-name-صفحة-التسميع--iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/reciter-list-the-reciter-o-bd899-t-of-the-name-صفحة-التسميع--iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [iphone] › e2e/reciter-list.spec.ts:69:3 › the reciter of a form is found by a part of the name (صانع الفيديو) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('select[data-reciter] + details').getByRole('dialog', { name: /القارئ/ }).getByRole('searchbox')
+
+
+      83 |     const sheet = field.getByRole("dialog", { name: /القارئ/ });
+      84 |     await expect(rows(sheet)).toHaveCount(3);
+    > 85 |     await sheet.getByRole("searchbox").fill("عبدالباسط");
+         |                                        ^
+      86 |     await expect(rows(sheet)).toHaveCount(1);
+      87 |     await rows(sheet).first().click();
+      88 |     await expect(sheet).toBeHidden();
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/e2e/reciter-list.spec.ts:85:40
+
+    Error Context: test-results/reciter-list-the-reciter-o-3c702-t-of-the-name-صانع-الفيديو--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/reciter-list-the-reciter-o-3c702-t-of-the-name-صانع-الفيديو--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/reciter-list-the-reciter-o-3c702-t-of-the-name-صانع-الفيديو--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('select[data-reciter] + details').getByRole('dialog', { name: /القارئ/ }).getByRole('searchbox')
+
+
+      83 |     const sheet = field.getByRole("dialog", { name: /القارئ/ });
+      84 |     await expect(rows(sheet)).toHaveCount(3);
+    > 85 |     await sheet.getByRole("searchbox").fill("عبدالباسط");
+         |                                        ^
+      86 |     await expect(rows(sheet)).toHaveCount(1);
+      87 |     await rows(sheet).first().click();
+      88 |     await expect(sheet).toBeHidden();
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/e2e/reciter-list.spec.ts:85:40
+
+    Error Context: test-results/reciter-list-the-reciter-o-3c702-t-of-the-name-صانع-الفيديو--iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/reciter-list-the-reciter-o-3c702-t-of-the-name-صانع-الفيديو--iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/reciter-list-the-reciter-o-3c702-t-of-the-name-صانع-الفيديو--iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-quiz-next]')
+        - locator resolved to <button type="button" data-quiz-next="" class="btn btn-primary">التالي</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <a class="tab" href="/ar/quran" data-astro-cid-dlrkusbo="">…</a> from <nav class="tabbar" aria-label="القائمة" data-astro-cid-dlrkusbo="">…</nav> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+
+
+      574 |     } else await opts.first().click();
+      575 |     await expect(page.locator("[data-quiz-feedback]")).toContainText(/أحسنت|الصحيحة/);
+    > 576 |     await page.click("[data-quiz-next]");
+          |                ^
+      577 |   }
+      578 |   await expect(page.locator("[data-result-score]")).toContainText("من ١٠");
+      579 |
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/e2e/site.spec.ts:576:16
+
+    Error Context: test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-quiz-progress]')
+    Expected substring: "سؤال ١ من"
+    Received string:    ""
+
+    Call log:
+      - Expect "toContainText" locator('[data-quiz-progress]') with timeout 5000ms
+      - waiting for locator('[data-quiz-progress]')
+        - locator resolved to <p role="status" data-quiz-progress="" class="muted small hz-center-text"></p>
+        - unexpected value ""
+      - Test timeout of 30000ms exceeded.
+
+
+      580 |   // Three ayahs from a random place, in the way chosen (exercises here).
+      581 |   await page.click("[data-random-test]");
+    > 582 |   await expect(page.locator("[data-quiz-progress]")).toContainText("سؤال ١ من");
+          |                                                      ^
+      583 |
+      584 |   await page.click('[data-tab="progress"]');
+      585 |   await expect(page.locator("[data-hifz-map] button")).toHaveCount(114);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/e2e/site.spec.ts:582:54
+
+    Error Context: test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) [iphone] › e2e/site.spec.ts:647:3 › without internet › a page opened before opens again, with its pictures; another one says it is not saved 
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:4321/ar", waiting until "load"
+
+
+      669 |
+      670 |     await context.setOffline(true);
+    > 671 |     await page.goto("/ar");
+          |                ^
+      672 |     await expect(page.locator("main h1")).toBeVisible();
+      673 |     await tile.scrollIntoViewIfNeeded();
+      674 |     await expect.poll(shown).toBe(true);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/e2e/site.spec.ts:671:16
+
+    Error Context: test-results/site-without-internet-a-pa-0cb3d-er-one-says-it-is-not-saved-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-without-internet-a-pa-0cb3d-er-one-says-it-is-not-saved-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/site-without-internet-a-pa-0cb3d-er-one-says-it-is-not-saved-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:4321/ar", waiting until "load"
+
+
+      669 |
+      670 |     await context.setOffline(true);
+    > 671 |     await page.goto("/ar");
+          |                ^
+      672 |     await expect(page.locator("main h1")).toBeVisible();
+      673 |     await tile.scrollIntoViewIfNeeded();
+      674 |     await expect.poll(shown).toBe(true);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/e2e/site.spec.ts:671:16
+
+    Error Context: test-results/site-without-internet-a-pa-0cb3d-er-one-says-it-is-not-saved-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-without-internet-a-pa-0cb3d-er-one-says-it-is-not-saved-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/site-without-internet-a-pa-0cb3d-er-one-says-it-is-not-saved-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19) [iphone] › e2e/tajweed-check.spec.ts:29:1 › record an ayah: the model loads and the words are listed 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19796
+    [pid=19796][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19796
+      - [pid=19796][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19796] <gracefully close start>
+      - [pid=19796] <kill>
+      - [pid=19796] <will force kill>
+      - [pid=19796] <process did exit: exitCode=1, signal=null>
+      - [pid=19796] starting temporary directories cleanup
+      - [pid=19796] finished temporary directories cleanup
+      - [pid=19796] <gracefully close end>
+
+
+    Error Context: test-results/tajweed-check-record-an-ay-45461-ds-and-the-words-are-listed-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tajweed-check-record-an-ay-45461-ds-and-the-words-are-listed-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/tajweed-check-record-an-ay-45461-ds-and-the-words-are-listed-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=19830
+    [pid=19830][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=19830
+      - [pid=19830][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=19830] <gracefully close start>
+      - [pid=19830] <kill>
+      - [pid=19830] <will force kill>
+      - [pid=19830] <process did exit: exitCode=1, signal=null>
+      - [pid=19830] starting temporary directories cleanup
+      - [pid=19830] finished temporary directories cleanup
+      - [pid=19830] <gracefully close end>
+
+
+    Error Context: test-results/tajweed-check-record-an-ay-45461-ds-and-the-words-are-listed-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tajweed-check-record-an-ay-45461-ds-and-the-words-are-listed-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/tajweed-check-record-an-ay-45461-ds-and-the-words-are-listed-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  20) [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.player')
+    Expected: "paused"
+    Received: "playing"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.player') with timeout 5000ms
+      - waiting for locator('.player')
+        6 × locator resolved to <section class="player" data-status="retrying" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "retrying"
+        7 × locator resolved to <section class="player" data-status="playing" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "playing"
+
+
+      129 |     await page.reload();
+      130 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+    > 131 |     await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
+          |                                           ^
+      132 |   });
+      133 |
+      134 |   test("sleep timer is reachable on phones via the panel", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/e2e/audio.spec.ts:131:43
+
+    Error Context: test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19 failed
+    [iphone] › e2e/hifz-live.spec.ts:148:1 › recitation goes on through the silences that end the browser's recognition 
+    [iphone] › e2e/hifz-live.spec.ts:195:3 › on iPhone › surah after surah without a press, all heard by the one round Safari hears 
+    [iphone] › e2e/hifz-live.spec.ts:228:3 › on iPhone › the AI only when the reader chooses it, and then it stays chosen 
+    [iphone] › e2e/hifz-live.spec.ts:243:1 › the same passage waits, as it was left, behind every tab, button and way of reciting 
+    [iphone] › e2e/hifz-live.spec.ts:308:1 › the day's free allowance used up: it says so and keeps the recitation 
+    [iphone] › e2e/hifz-live.spec.ts:375:3 › any order of presses leaves the page working (1) ──────
+    [iphone] › e2e/hifz-live.spec.ts:375:3 › any order of presses leaves the page working (2) ──────
+    [iphone] › e2e/hifz-live.spec.ts:375:3 › any order of presses leaves the page working (3) ──────
+    [iphone] › e2e/hifz-voice.spec.ts:27:1 › recite aloud ayah by ayah: each word marked right or missing, and a report 
+    [iphone] › e2e/hifz-voice.spec.ts:64:1 › live recitation: hidden words appear as recited, a session with its result, history and badge 
+    [iphone] › e2e/hifz-voice.spec.ts:98:1 › live recitation marks a wrong word and keeps it in the mistakes overview 
+    [iphone] › e2e/list-filter.spec.ts:40:1 › the names' tabs and their search work together ───────
+    [iphone] › e2e/prayer.spec.ts:71:3 › prayer times › the Hijri page shows today's date and converts both ways 
+    [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah 
+    [iphone] › e2e/reciter-list.spec.ts:69:3 › the reciter of a form is found by a part of the name (صفحة التسميع) 
+    [iphone] › e2e/reciter-list.spec.ts:69:3 › the reciter of a form is found by a part of the name (صانع الفيديو) 
+    [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map 
+    [iphone] › e2e/site.spec.ts:647:3 › without internet › a page opened before opens again, with its pictures; another one says it is not saved 
+    [iphone] › e2e/tajweed-check.spec.ts:29:1 › record an ayah: the model loads and the words are listed 
+  1 flaky
+    [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+  160 passed (7.5m)
