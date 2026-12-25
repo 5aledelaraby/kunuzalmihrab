@@ -1,0 +1,25 @@
+$ tsx scripts/og-surahs.ts && astro build && node scripts/books-dist.mjs && node scripts/offline-manifest.mjs
+og: 114 surah images written, 0 reused, 3592ms
+[2m00:07:18[22m [34m[types][39m Generated [2m150ms[22m
+[2m00:07:18[22m [34m[build][39m output: [34m"static"[39m
+[2m00:07:18[22m [34m[build][39m mode: [34m"static"[39m
+[2m00:07:18[22m [34m[build][39m directory: [34m/home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/dist/[39m
+[2m00:07:18[22m [34m[build][39m Collecting build info...
+[2m00:07:18[22m [34m[build][39m [32m✓ Completed in 280ms.[39m
+[2m00:07:18[22m [34m[build][39m Building static entrypoints...
+[31m[1m00:07:18[22m [ERROR] [vite][39m [31m✗[39m Build failed in 572ms
+[MISSING_EXPORT] "FULL_LOCALES" is not exported by "src/lib/site.ts".
+    ╭─[ src/pages/[locale]/duas/[slug].astro:10:10 ]
+    │
+ 10 │ import { FULL_LOCALES, SITE_URL, assertLocale, policy } from "../../../lib/site";
+    │          ──────┬─────  
+    │                ╰─────── Missing export
+────╯
+
+  [1mLocation:[22m
+    [4m/home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/src/pages/[locale]/duas/[slug].astro:10:9[24m
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website
+
