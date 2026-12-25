@@ -141,9 +141,10 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
     position: sticky;
     inset-block-start: 0;
     z-index: 40;
-    background: color-mix(in srgb, var(--color-bg) 78%, transparent);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    /* Solid, not see-through: at 78% the hero's search placeholder showed through behind the
+       brand on a phone, reading as two texts on top of each other. A blur only softens it on
+       devices that support backdrop-filter, so the header now hides what passes under it. */
+    background: var(--color-bg);
     border-block-end: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
     color: var(--color-text);
     /* Installed on iPhone, the page runs under the status bar: keep the header clear of it. */
