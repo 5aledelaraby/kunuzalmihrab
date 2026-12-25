@@ -561,7 +561,9 @@ test.describe("without internet", () => {
     });
     await page.goto("/ar");
     const icon = page.locator("main img.cicon").first();
-    await icon.scrollIntoViewIfNeeded();
+    // Not scrollIntoViewIfNeeded: it waits for the picture to stand still, and these float.
+    const bringIntoView = () => icon.evaluate((img) => img.scrollIntoView({ block: "center" }));
+    await bringIntoView();
     const shown = () => icon.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
     await expect.poll(shown).toBe(true);
     const src = await icon.getAttribute("src");
@@ -570,7 +572,7 @@ test.describe("without internet", () => {
     await context.setOffline(true);
     await page.goto("/ar");
     await expect(page.locator("main h1")).toBeVisible();
-    await icon.scrollIntoViewIfNeeded();
+    await bringIntoView();
     await expect.poll(shown).toBe(true);
     await page.goto("/ar/games");
     await expect(page.locator("main")).toContainText("غير محفوظة على جهازك");
