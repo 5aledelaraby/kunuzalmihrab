@@ -2,6 +2,7 @@
 import { formatNumber, t } from "@mihrab/i18n";
 import { verseAnchor } from "@mihrab/quran";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import ListFilter from "../../../../components/ListFilter.astro";
 import Base from "../../../../layouts/Base.astro";
 import { ayahByKey, juzIndex, openingWords, rubIndex, surah as surahOf } from "../../../../lib/data";
 import { SITE_URL, assertLocale, localePaths, localesFor, policy } from "../../../../lib/site";
@@ -14,6 +15,14 @@ const num = (v: number) => formatNumber(locale, v);
 const name = (s: number) => surahName(surahOf(s), locale);
 const link = (ref: { surah: number; ayah: number }) => `/${locale}/quran/${ref.surah}#${verseAnchor(ref)}`;
 const quarter = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
+/** A juz is found by its number and by the surahs that are in it. */
+const words = (i: number) => {
+  const first = juzIndex[i]!.start.surah;
+  const next = juzIndex[i + 1]?.start;
+  const last = next ? (next.ayah === 1 ? next.surah - 1 : next.surah) : 114;
+  const names = Array.from({ length: last - first + 1 }, (_, k) => surahOf(first + k));
+  return [juzIndex[i]!.number, ...names.map((s) => `${s.nameArabic} ${s.nameSimple} ${surahName(s, locale)}`)].join(" ");
+};
 const title = t(locale, "quran.juzs");
 const { title: seoTitle, description, quarters } = juzListCopy(locale);
 // The hizb pages are in Arabic and English only; elsewhere a hizb links to its first ayah.
@@ -44,10 +53,11 @@ const jsonLd = [{
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: t(locale, "quran.juzs"), href: `/${locale}/quran/juz` }]} />
     <h1>{t(locale, "quran.juzs")}</h1>
     <p class="muted">{description}</p>
+    <ListFilter locale={locale} items=".juz-list > li" label={locale === "ar" ? "رقم الجزء أو سورة فيه" : locale === "en" ? "Juz number, or a surah in it" : undefined} />
     <ol class="grid juz-list">
       {
-        juzIndex.map((j) => (
-          <li>
+        juzIndex.map((j, i) => (
+          <li data-find={words(i)}>
             <a class="card" href={`/${locale}/quran/juz/${j.number}`}>
               <strong>{t(locale, "quran.juz")} {num(j.number)}</strong>
               <span class="muted d">

@@ -1,0 +1,72 @@
+---
+/**
+ * A search box over a long list of the page: typing leaves only the entries that match
+ * (scripts/list-filter.ts).
+ */
+import { t, type Locale } from "@mihrab/i18n";
+import Icon from "./Icon.astro";
+
+interface Props {
+  locale: Locale;
+  /** The entries, as a selector. What an entry is found by is its text, or its data-find. */
+  items: string;
+  /** Groups of entries (with their title), left out when none of their entries is left. */
+  groups?: string;
+  /** What makes no sense while searching, such as jump links. */
+  aside?: string;
+  /** What to type, for this list. */
+  label?: string;
+}
+const { locale, items, groups, aside, label = t(locale, "common.findInList") } = Astro.props;
+---
+
+<div class="lf" data-list-filter data-items={items} data-groups={groups} data-aside={aside}>
+  <Icon name="search" />
+  <input
+    class="input"
+    type="search"
+    placeholder={label}
+    aria-label={label}
+    autocomplete="off"
+    autocorrect="off"
+    autocapitalize="off"
+    spellcheck="false"
+    enterkeyhint="search"
+  />
+  <p class="lf-none muted" role="status" data-none={t(locale, "search.none")}></p>
+</div>
+
+<script>
+  import "../scripts/list-filter";
+</script>
+
+<style is:global>
+  .lf {
+    position: relative;
+    margin-block: var(--space-3) var(--space-4);
+  }
+  .lf > svg {
+    position: absolute;
+    inset-inline-start: 0.9rem;
+    inset-block-start: calc(var(--touch) / 2 - 0.65rem);
+    inline-size: 1.3rem;
+    block-size: 1.3rem;
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+  .lf > .input {
+    inline-size: 100%;
+    min-block-size: var(--touch);
+    padding-inline-start: 2.6rem;
+    border-radius: var(--radius-pill);
+  }
+  .lf-none {
+    margin: 0;
+  }
+  .lf-none:not(:empty) {
+    margin-block-start: var(--space-3);
+  }
+  [data-lf-out] {
+    display: none !important;
+  }
+</style>

@@ -10,6 +10,7 @@ import { t, formatNumber } from "@mihrab/i18n";
 import { ayahWord } from "../../lib/count";
 import AyahList from "../../components/AyahList.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import ListFilter from "../../components/ListFilter.astro";
 import Base from "../../layouts/Base.astro";
 import { ayahs } from "../../lib/data";
 import { QURAN_DUAS } from "../../lib/quran-duas";
@@ -63,6 +64,7 @@ const jsonLd = policy.quranText ? [{
     {full && (
       <nav aria-labelledby="qd-title">
         <h2 id="qd-title">{ar ? "أدعية الأنبياء والصالحين" : "Duas of the prophets and the righteous"}</h2>
+        <ListFilter locale={locale} items=".qd-links > li" label={ar ? "ابحث عن دعاء: يونس، الوالدين…" : "Find a dua: Yunus, parents…"} />
         <ul class="qd-links">
           {QURAN_DUAS.map((d) => (
             <li>
