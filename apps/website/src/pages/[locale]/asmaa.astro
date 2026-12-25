@@ -10,6 +10,7 @@
  */
 import { formatNumber, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import ListFilter from "../../components/ListFilter.astro";
 import Base from "../../layouts/Base.astro";
 import { NAMES } from "../../lib/asmaa";
 import { NAME_SLUGS } from "../../lib/asmaa-pages";
@@ -76,6 +77,8 @@ const jsonLd = [
     <p class="nm-progress muted small"><span>{T.progress}</span> <strong data-progress>{num(0)}</strong> <span>/ {num(NAMES.length)}</span></p>
 
     <p class="muted small" data-empty hidden></p>
+
+    <ListFilter locale={locale} items=".nm-list > li" label={ar ? "ابحث عن اسم من الأسماء الحسنى" : undefined} />
 
     <ol class="nm-list plain">
       {
