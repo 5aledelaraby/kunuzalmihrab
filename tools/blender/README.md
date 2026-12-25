@@ -1,17 +1,18 @@
 # 3D icons with Blender
 
-Icons for the site's sections, in the look of the pack in `apps/website/public/icons/s`: dark green, gold and
-cream, seen a little from above, with a soft shadow. Everything is a script, so there is no `.blend` file and no
-Blender window. It renders with Cycles on the CPU: a finished icon took about 45 seconds on 4 cores.
+Icons for the site's sections, in the look of the pack in `apps/website/public/icons/s`: seen a
+little from above, with a soft shadow. Everything is a script, so there is no `.blend` file and no
+Blender window. It renders with Cycles on the CPU: a finished icon took 33 to 80 seconds on 4 cores.
 
-| File               | What it does                                                                 |
-| ------------------ | ---------------------------------------------------------------------------- |
-| `icon_kit.py`      | the shared studio: camera, light, the three materials, and ready shapes      |
-| `icons/NAME.py`    | one icon: `VIEW`, `CENTER` and `build(m)`, which puts the shapes together    |
-| `make_icon.py`     | makes one icon and its files                                                 |
-| `finish.py`        | the margin, the soft shadow and the sizes (`make_icon.py` calls it)          |
-| `recolor.py`       | gives the green parts of an existing icon another colour                     |
-| `requirements.txt` | Blender itself (`bpy`, the official Python module) and two picture libraries |
+| File               | What it does                                                                                            |
+| ------------------ | ------------------------------------------------------------------------------------------------------- |
+| `icon_kit.py`      | the shared studio: camera, light, the three materials, and ready shapes                                 |
+| `real_kit.py`      | real-looking materials (leather, paper, brass, lacquer, stone, silk, wire mesh) and the light they need |
+| `icons/NAME.py`    | one icon: `VIEW`, `CENTER` and `build(m)`, which puts the shapes together                               |
+| `make_icon.py`     | makes one icon and its files                                                                            |
+| `finish.py`        | the margin, the soft shadow and the sizes (`make_icon.py` calls it)                                     |
+| `recolor.py`       | gives the green parts of an existing icon another colour                                                |
+| `requirements.txt` | Blender itself (`bpy`, the official Python module) and two picture libraries                            |
 
 ## Making an icon with Blender
 
@@ -46,6 +47,7 @@ are under **Artifacts** at the bottom of the run's page for 14 days. GitHub show
 
 1. Copy `icons/hijri_calendar.py` to `icons/new_name.py` and change what `build(m)` puts together. Objects stand
    on `z = 0` and face `-Y`. The materials are `m["main"]`, `m["deep"]`, `m["gold"]`, `m["cream"]`, `m["cream2"]`.
+   For real-looking materials set `REAL = True` and take them from `real_kit.py`.
    `VIEW` is the width of the picture in Blender units and `CENTER` is what the camera looks at.
 2. Add `new_name` to `options` in `.github/workflows/blender-icon.yml`.
 3. Open a pull request. It makes the icons it adds or changes by itself, with the pictures under **Artifacts**.

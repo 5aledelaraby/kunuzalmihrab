@@ -26,7 +26,12 @@ icon = importlib.import_module(f"icons.{a.name}")
 a.out.mkdir(parents=True, exist_ok=True)
 start = time.time()
 size, samples = (512, 32) if a.draft else (1024, 128)
-icon.build(icon_kit.studio(size=size, samples=samples, view=icon.VIEW, center=icon.CENTER))
+materials = icon_kit.studio(size=size, samples=samples, view=icon.VIEW, center=icon.CENTER)
+if getattr(icon, "REAL", False):
+    import real_kit
+
+    real_kit.studio_light()
+icon.build(materials)
 raw = a.out / f"{a.name}-render.png"
 icon_kit.render(raw)
 print(f"{a.name}: rendered in {time.time() - start:.0f} s with Blender {icon_kit.bpy.app.version_string}")

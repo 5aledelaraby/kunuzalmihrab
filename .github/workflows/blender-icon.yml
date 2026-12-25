@@ -11,7 +11,11 @@ on:
         type: choice
         # The scripts in tools/blender/icons. A new script needs its name here too.
         options:
+          - adhkar_beads
+          - hadith_books
           - hijri_calendar
+          - reciters_microphone
+          - surah_index
           - test_shape
       quality:
         description: final = the real picture, draft = small and quick
@@ -31,7 +35,7 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:

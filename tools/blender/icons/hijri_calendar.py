@@ -1,11 +1,20 @@
 """The Hijri calendar: a desk calendar with the new moon that starts each Hijri month, lit low on the
 right as it is seen after sunset. No date, month name or other text on it."""
 import icon_kit as k
+import real_kit as r
 
-VIEW, CENTER = 3.75, (0, 0, 1.38)
+VIEW, CENTER, REAL = 3.75, (0, 0, 1.38), True
 
 
-def build(m):
+def build(_):
+    m = dict(
+        main=r.leather("#07402c", "#0f6a49", 70),
+        deep=r.leather("#052c1f", "#0a4a34", 70),
+        gold=r.brass(),
+        cream=r.paper("#ffe9c0"),
+        cream2=r.paper("#e9cfa0"),
+        star=r.lacquer("#0a5a3d"),
+    )
     W, H = 2.75, 2.45
     o = []
     mid = H / 2
@@ -24,7 +33,7 @@ def build(m):
 
     # a large gold crescent and a star on the page
     o.append(k.crescent_solid(0.72, 0, 0.93, -0.36, m["gold"], 0.36))
-    o.append(k.plate(k.star8(0.25, -0.24, 1.15), 0.2, (0, -0.32, 0), m["main"], 0.04))
+    o.append(k.plate(k.star8(0.25, -0.24, 1.15), 0.2, (0, -0.32, 0), m["star"], 0.04))
     # the stand behind
     back = k.plate(k.rounded_rect(W - 0.1, H - 0.1, 0.3, 0, mid), 0.14, (0, 0, 0), m["deep"], 0.05)
     k.turn(o, 0, -13)
