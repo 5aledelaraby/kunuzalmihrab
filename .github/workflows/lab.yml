@@ -12,11 +12,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: "New, bar and player running, three browsers", ref: "746f7372f81a4310229950c0f8387a18791a9401", specs: "zz-diag reader-bar", args: "--project=iphone --project=chrome --project=android --repeat-each=2" }
-          - { name: "Live site's code, same test", ref: "59e085cf1146b8a73e66dafd32e281fe5112306d", specs: "reader-bar", args: "--project=iphone --project=chrome --project=android" }
-          - { name: "New, Safari player", ref: "746f7372f81a4310229950c0f8387a18791a9401", specs: "player-place audio.spec", args: "--project=iphone" }
-          - { name: "New, Safari reading", ref: "746f7372f81a4310229950c0f8387a18791a9401", specs: "reading-tools keyboard tour reciter-list", args: "--project=iphone" }
-          - { name: "New, Chrome player", ref: "746f7372f81a4310229950c0f8387a18791a9401", specs: "player-place", args: "--project=chrome --project=android" }
+          - { name: "Safari x8 main 1", ref: "59e085cf1146b8a73e66dafd32e281fe5112306d", specs: "audio.spec reading-tools", args: "--project=iphone --repeat-each=8 -g 'next track|keeps playing|translations open'" }
+          - { name: "Safari x8 fix 1", ref: "746f7372f81a4310229950c0f8387a18791a9401", specs: "audio.spec reading-tools", args: "--project=iphone --repeat-each=8 -g 'next track|keeps playing|translations open'" }
+          - { name: "Safari x8 main 2", ref: "59e085cf1146b8a73e66dafd32e281fe5112306d", specs: "audio.spec reading-tools", args: "--project=iphone --repeat-each=8 -g 'next track|keeps playing|translations open'" }
+          - { name: "Safari x8 fix 2", ref: "746f7372f81a4310229950c0f8387a18791a9401", specs: "audio.spec reading-tools", args: "--project=iphone --repeat-each=8 -g 'next track|keeps playing|translations open'" }
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
