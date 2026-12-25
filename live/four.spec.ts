@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-const on = JSON.parse(readFileSync(new URL("./on.json", import.meta.url), "utf8")) as string[];
+const on = JSON.parse(readFileSync("on.json", "utf8")) as string[];
 const shot = (n: string, p: string) => `/tmp/out/${p}-${n}.jpg`;
 test.beforeEach(async ({ page }, info) => {
   await page.addInitScript(() => localStorage.setItem("kunuz:v1:tour", JSON.stringify({ off: true })));
