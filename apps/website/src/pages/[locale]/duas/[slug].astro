@@ -11,13 +11,13 @@ import Base from "../../../layouts/Base.astro";
 import { ayahByKey, surah } from "../../../lib/data";
 import { surahName } from "../../../lib/names";
 import { QURAN_DUAS, duaKeys, type QuranDua } from "../../../lib/quran-duas";
-import { FULL_LOCALES, SITE_URL, assertLocale, policy } from "../../../lib/site";
+import { SITE_URL, assertLocale, policy } from "../../../lib/site";
 import { STORIES } from "../../../lib/stories";
 import { storyTitle } from "../../../lib/story-copy";
 import { hadithByNumber } from "../../../lib/surah-hadith";
 
 export function getStaticPaths() {
-  return FULL_LOCALES.flatMap((locale) =>
+  return (["ar", "en"] as const).flatMap((locale) =>
     QURAN_DUAS.map((dua) => ({ params: { locale, slug: dua.slug }, props: { dua } })),
   );
 }
