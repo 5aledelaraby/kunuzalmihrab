@@ -1,0 +1,99 @@
+
+Running 14 tests using 2 workers
+
+  ✘   1 [iphone] › styles.spec.ts:2:1 › a stylesheet missing for a moment comes back (4.0s)
+  ✓   2 [iphone] › lists.spec.ts:9:3 › hifz (6.8s)
+  ✘   3 [iphone] › styles.spec.ts:2:1 › a stylesheet missing for a moment comes back (retry #1) (2.4s)
+  ✓   4 [iphone] › lists.spec.ts:9:3 › media (4.4s)
+  ✓   6 [iphone] › lists.spec.ts:9:3 › hijri (1.5s)
+  ✓   7 [iphone] › lists.spec.ts:9:3 › check (1.4s)
+  ✓   8 [iphone] › lists.spec.ts:21:1 › tour (3.1s)
+  ✓   9 [laptop] › lists.spec.ts:9:3 › hifz (1.1s)
+  ✓  10 [laptop] › lists.spec.ts:9:3 › media (965ms)
+bubbles 7
+  ✓   5 [iphone] › styles.spec.ts:9:1 › tour goes through the surah page (12.5s)
+  ✓  11 [laptop] › lists.spec.ts:9:3 › hijri (881ms)
+  ✓  12 [laptop] › lists.spec.ts:9:3 › check (949ms)
+  ✘  13 [laptop] › styles.spec.ts:2:1 › a stylesheet missing for a moment comes back (2.2s)
+  ✓  14 [laptop] › lists.spec.ts:21:1 › tour (2.7s)
+  ✘  15 [laptop] › styles.spec.ts:2:1 › a stylesheet missing for a moment comes back (retry #1) (2.1s)
+bubbles 7
+  ✓  16 [laptop] › styles.spec.ts:9:1 › tour goes through the surah page (10.9s)
+
+
+  1) [iphone] › styles.spec.ts:2:1 › a stylesheet missing for a moment comes back ──────────────────
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 2
+    Received:   2
+
+       5 |   await page.goto("/ar/khatma");
+       6 |   await expect(page.locator(".skip-link")).toHaveCSS("position", "absolute", { timeout: 20000 });
+    >  7 |   expect(asked).toBeGreaterThan(2);
+         |                 ^
+       8 | });
+       9 | test("tour goes through the surah page", async ({ page }, info) => {
+      10 |   await page.goto("/ar/quran/36");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/styles.spec.ts:7:17
+
+    Error Context: test-results/styles-a-stylesheet-missing-for-a-moment-comes-back-iphone/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 2
+    Received:   2
+
+       5 |   await page.goto("/ar/khatma");
+       6 |   await expect(page.locator(".skip-link")).toHaveCSS("position", "absolute", { timeout: 20000 });
+    >  7 |   expect(asked).toBeGreaterThan(2);
+         |                 ^
+       8 | });
+       9 | test("tour goes through the surah page", async ({ page }, info) => {
+      10 |   await page.goto("/ar/quran/36");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/styles.spec.ts:7:17
+
+    Error Context: test-results/styles-a-stylesheet-missing-for-a-moment-comes-back-iphone-retry1/error-context.md
+
+  2) [laptop] › styles.spec.ts:2:1 › a stylesheet missing for a moment comes back ──────────────────
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 2
+    Received:   2
+
+       5 |   await page.goto("/ar/khatma");
+       6 |   await expect(page.locator(".skip-link")).toHaveCSS("position", "absolute", { timeout: 20000 });
+    >  7 |   expect(asked).toBeGreaterThan(2);
+         |                 ^
+       8 | });
+       9 | test("tour goes through the surah page", async ({ page }, info) => {
+      10 |   await page.goto("/ar/quran/36");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/styles.spec.ts:7:17
+
+    Error Context: test-results/styles-a-stylesheet-missing-for-a-moment-comes-back-laptop/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 2
+    Received:   2
+
+       5 |   await page.goto("/ar/khatma");
+       6 |   await expect(page.locator(".skip-link")).toHaveCSS("position", "absolute", { timeout: 20000 });
+    >  7 |   expect(asked).toBeGreaterThan(2);
+         |                 ^
+       8 | });
+       9 | test("tour goes through the surah page", async ({ page }, info) => {
+      10 |   await page.goto("/ar/quran/36");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/styles.spec.ts:7:17
+
+    Error Context: test-results/styles-a-stylesheet-missing-for-a-moment-comes-back-laptop-retry1/error-context.md
+
+  2 failed
+    [iphone] › styles.spec.ts:2:1 › a stylesheet missing for a moment comes back ───────────────────
+    [laptop] › styles.spec.ts:2:1 › a stylesheet missing for a moment comes back ───────────────────
+  12 passed (38.8s)
