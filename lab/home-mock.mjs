@@ -15,8 +15,8 @@ const css = `
 main#content{padding:0!important}
 .h{--g:8px;color:var(--color-text)}
 .h *{box-sizing:border-box}
-.h-first{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;justify-items:center;text-align:center;block-size:600px;margin-block-end:32px;padding:0 16px 24px;background:linear-gradient(180deg,#17473A,#0B2A21);color:#F6F2E9;--logo-ink:#F6F2E9}
-.h-pic{position:absolute;z-index:-1;inset-block-start:0;left:0;inline-size:100%;block-size:432px;object-fit:none;object-fit:cover;object-position:0 8%;-webkit-mask-image:linear-gradient(#000 72%,transparent 97%);mask-image:linear-gradient(#000 72%,transparent 97%)}
+.h-first{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;justify-items:center;text-align:center;block-size:clamp(480px,calc(100svh - 112px),680px);margin-block-end:32px;padding:0 16px 24px;background:linear-gradient(180deg,#17473A,#0B2A21);color:#F6F2E9;--logo-ink:#F6F2E9}
+.h-pic{position:absolute;z-index:-1;inset-block-start:0;left:0;inline-size:100%;block-size:calc(100% - 168px);object-fit:cover;object-position:0 0;-webkit-mask-image:linear-gradient(#000 70%,transparent 95%);mask-image:linear-gradient(#000 70%,transparent 95%)}
 .h-words{display:grid;justify-items:center;inline-size:100%}
 .h h1{margin:0;line-height:0}.h h1 .wordmark{block-size:64px;inline-size:auto}
 .h-line{margin:8px 0 0;font-size:16px;line-height:24px;color:#D5E2DB}
@@ -40,7 +40,7 @@ body,main{background:var(--color-bg)!important}
 @media(min-width:56rem){
 .h-first{block-size:560px;align-content:center;justify-items:start;text-align:start;padding:0 max(24px,calc((100% - 1200px)/2));margin-block-end:48px}
 .h-pic{inline-size:auto;block-size:100%;aspect-ratio:16/9;left:max(0px,calc((100% - 1440px)/2));-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}
-.h-words{justify-items:start;inline-size:464px}.h h1 .wordmark{block-size:112px}
+.h-words{justify-items:start;inline-size:464px}.h h1 .wordmark{block-size:112px;margin-inline-start:-8px}
 .h-line{margin-block-start:16px;font-size:20px;line-height:32px}.h-cta{margin-block-start:32px}
 .h-four{max-inline-size:1248px;margin-inline:auto!important}
 .h-four{grid-template-columns:repeat(4,1fr);gap:24px;padding:0 24px 64px}.h-four a{block-size:184px;font-size:20px}.h-four img{inline-size:88px;block-size:88px}
@@ -79,7 +79,7 @@ for (const [n, dev] of [["phone", phone], ["laptop", laptop], ["small", small]])
   const states = [["عادي", "", (k) => (k ? play + "<span>اسمع</span>" : book + "<span>اقرأ</span>")], ["له مكان محفوظ", "", (k) => (k ? play + "<small>كمّل: الضحى</small>" : book + "<small>كمّل: الكهف ٢٤</small>")], ["مضغوط", "press", (k) => (k ? play + "<span>اسمع</span>" : book + "<span>اقرأ</span>")], ["تحميل", "load", (k) => `<i class="sp"></i><small>${k ? "جارٍ التشغيل" : "جارٍ الفتح"}</small>`], ["خطأ", "err", (k) => `<small>${k ? "لم يعمل، أعد المحاولة" : "لم تُفتح، أعد المحاولة"}</small>`], ["فاضي (من غير نت)", "none", () => "<small>غير محفوظ على جهازك</small>"]];
   const table = (theme) => `<div data-x="${theme}" class="st h-first h-st ${theme}">${states.map(([n, cl, f]) => `<p>${n}</p><div class="b ${cl}">${f(0)}</div><div class="b two ${cl}">${f(1)}</div>`).join("")}</div>`;
   const vars = await p.evaluate(() => { const g = (t) => { if (t === "dark") document.documentElement.dataset.theme = "dark"; else document.documentElement.dataset.theme = "light"; const s = getComputedStyle(document.documentElement); return ["bg", "surface", "surface-alt", "text", "text-muted", "primary", "on-primary", "danger"].map((k) => `--color-${k}:${s.getPropertyValue("--color-" + k)}`).join(";"); }; const l = g("light"), d = g("dark"); document.documentElement.dataset.theme = "light"; return [l, d]; });
-  await draw("sheet-states", `<style>.st{display:grid;grid-template-columns:200px 280px 280px;gap:16px 24px;align-items:center;padding:32px;border-radius:24px;block-size:auto!important;margin:0!important;text-align:start!important}.st p{margin:0;font-size:20px;line-height:24px}.st.light{${vars[0]}}.st.dark{${vars[1]}}</style><div class="r">${table("light")}</div>`);
+  await draw("sheet-states", `<style>.st{display:grid;grid-template-columns:200px 280px 280px;gap:16px 24px;align-items:center;padding:32px;border-radius:24px;block-size:auto!important;margin:0!important;text-align:start!important;justify-items:stretch!important}.st p{margin:0;font-size:20px;line-height:24px}.st.light{${vars[0]}}.st.dark{${vars[1]}}</style><div class="r">${table("light")}</div>`);
   const rows = [["البحث", "أيقونة فوق، جنب اللغة"], ["كمّل القراءة وكمّل الاستماع", "جوه زرار «اقرأ» وزرار «اسمع» نفسهم"], ["آية اليوم", "أول صفحة القرآن الكريم"], ["قائمة السور", "صفحة القرآن، بيفتحها زرار «اقرأ»"], ["كل الأقسام", "«المزيد» تحت، وآخر كل صفحة، زي دلوقتي"], ["السور الأكثر قراءة", "صفحة «استكشف»، وموجودة فيها دلوقتي"], ["مواضيع القرآن", "صفحتها، ومن «المزيد»"], ["سطر التثبيت", "«المزيد»، ولينكه في آخر الصفحة"]];
   await draw("sheet-map", `<style>.m{display:grid;grid-template-columns:auto auto;border-radius:24px;overflow:hidden;background:#fff}.m p{margin:0;padding:20px 32px;font-size:24px;line-height:32px;border-block-end:1px solid #D9E6DF}.m p:nth-child(odd){font-weight:600}.m p:nth-child(-n+2){background:#0F6B56;color:#fff;font-weight:600}</style><div class="m"><p>اللي في الرئيسية دلوقتي</p><p>هيروح فين</p>${rows.map(([a, b]) => `<p>${a}</p><p>${b}</p>`).join("")}</div>`);
   await c.close(); }
