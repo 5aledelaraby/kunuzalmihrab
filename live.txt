@@ -1,0 +1,12 @@
+
+Running 1 test using 1 worker
+
+recite lang=ar 200 undefined {"text":"الحسري","speech":1.3599999999999999,"words":[["الحسري",0.02,1.38]]}
+1 5617 ms box: الحصري | first: محمود خليل الحصري حفص عن عاصم — مرتل  | line: ٣ قارئ | player: playing
+recite lang=ar 200 undefined {"text":"الحسري","speech":1.34,"words":[["الحسري",0,1.34]]}
+2 6569 ms box: الحصري | first: محمود خليل الحصري حفص عن عاصم — مرتل  | line: ٣ قارئ | player: playing
+recite lang=ar 200 undefined {"text":"الحسري","speech":1.38,"words":[["الحسري",0,1.38]]}
+3 4053 ms box: الحصري | first: محمود خليل الحصري حفص عن عاصم — مرتل  | line: ٣ قارئ | player: playing
+  ✓  1 live.spec.ts:8:5 › three real searches in one tab, then the recitation page (17.2s)
+
+  1 passed (18.9s)
