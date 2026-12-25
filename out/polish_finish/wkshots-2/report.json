@@ -1,0 +1,131 @@
+{
+ "ar_tajweed_check_w402": {
+  "p": "/ar/tajweed/check",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ar",
+    "HisnLabs Tajweed v2"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "quran-transcript"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "(MIT)."
+   ]
+  ],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 1949
+ },
+ "ar_hadith_bukhari_w402": {
+  "p": "/ar/hadith/bukhari",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 9810
+ },
+ "ar_quran_112_w402": {
+  "p": "/ar/quran/112",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 5329
+ },
+ "ar_hifz_w402": {
+  "p": "/ar/hifz",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ar",
+    "0.75×"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "1×"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "1.25×"
+   ]
+  ],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 5072
+ },
+ "ar_bookmarks_w402": {
+  "p": "/ar/bookmarks",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 1497
+ },
+ "ar_contact_w402": {
+  "p": "/ar/contact",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ar",
+    "Facebook"
+   ]
+  ],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 1968
+ },
+ "ar_media_w402": {
+  "p": "/ar/media",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 2589
+ }
+}
