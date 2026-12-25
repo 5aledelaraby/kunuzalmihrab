@@ -2,33 +2,22 @@
 import { t, type Locale } from "@mihrab/i18n";
 import InstallSteps from "./InstallSteps.astro";
 /**
- * «ثبّت كنوز المحراب»: a short, always-there card at the top of the home page that says how to put
- * the site on the home screen, with the steps for the device the visitor is actually using.
+ * «ثبّت كنوز المحراب»: one collapsed row that opens the steps for the visitor's own device, on every page (on the
+ * home page it stands under the first card).
  *
- * Owner's request, 2026-12-23 (voice note): the steps should be on the page itself and stay there,
- * not only in a strip that can be closed; the bottom strip stays as the reminder. Nothing shows
- * when the site is already open as an installed app.
- *
- * 2026-12-25: the owner chose to open the home page with the site's name, so the home page carries the
- * same one-line row as every other page, right under its first card (pages/[locale]/index.astro).
+ * Owner's requests: 2026-12-23, the steps are on the page itself and stay there, not only in a strip that can be
+ * closed, and every page has the way in without the reader being pushed down; 2026-12-25, the home page opens with
+ * the site's name, so there too it is a row, and the steps are simpler. Nothing about installing shows when the
+ * site is already open as an installed app.
  *
  * No part of this depends on where the visitor came from: it renders the same for a visitor from
  * Google, from a link or from the address bar.
  */
 interface Props {
   locale: Locale;
-  /**
-   * "card": the full explanation, open.
-   * "line": one collapsed line that opens the same steps, for every page. The owner asked for
-   * this on 2026-12-23 so a visitor who lands straight on a surah from Google still finds the way
-   * in, without the reader being pushed down.
-   */
-  variant?: "card" | "line";
 }
-const { locale, variant = "card" } = Astro.props;
+const { locale } = Astro.props;
 
-const title = t(locale, "install.cardTitle");
-const intro = t(locale, "install.cardIntro");
 const lineTitle = t(locale, "install.lineTitle");
 const lineAsk = t(locale, "install.how");
 // Inside the installed app nothing about installing may appear at all (owner's voice note,
@@ -45,7 +34,7 @@ const shareText = t(locale, "install.shareText");
 
 {/* What shows is decided by html[data-install], set in the page head before the first paint
      (layouts/Base.astro), so nothing moves when the scripts arrive. */}
-<section class={variant === "line" ? "ig ig--line" : "ig"} data-install-guide>
+<section class="ig ig--line" data-install-guide>
   <div class="container ig-inner">
     <div class="ig-share" data-ig-share>
       <p class="ig-share-ask">{shareAsk}</p>
@@ -59,34 +48,15 @@ const shareText = t(locale, "install.shareText");
       </button>
       <script type="application/json" data-ig-share-payload set:html={JSON.stringify({ title: shareTitle, text: shareText })} />
     </div>
-    {
-      variant === "line" ? (
-        <details class="ig-fold">
-          <summary>
-            <span class="ig-fold-title">{lineTitle}</span>
-            <span class="ig-fold-ask">{lineAsk}</span>
-          </summary>
-          <div class="ig-body">
-            <InstallSteps locale={locale} />
-          </div>
-        </details>
-      ) : (
-        <>
-          <p class="ig-kicker" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3.5v10"></path>
-              <path d="m8 9.5 4 4 4-4"></path>
-              <path d="M5 15.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3.5"></path>
-            </svg>
-          </p>
-          <div class="ig-body">
-            <h2 id="ig-title">{title}</h2>
-            <p class="ig-intro">{intro}</p>
-            <InstallSteps locale={locale} />
-          </div>
-        </>
-      )
-    }
+    <details class="ig-fold">
+      <summary>
+        <span class="ig-fold-title">{lineTitle}</span>
+        <span class="ig-fold-ask">{lineAsk}</span>
+      </summary>
+      <div class="ig-body">
+        <InstallSteps locale={locale} />
+      </div>
+    </details>
   </div>
 </section>
 
@@ -164,6 +134,7 @@ const shareText = t(locale, "install.shareText");
     display: block;
     padding: var(--space-2) var(--space-3);
     border: 1px solid color-mix(in srgb, var(--color-primary) 30%, transparent);
+    border-radius: var(--radius-md);
     background: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface));
   }
   :global(html[data-install="app"]) .ig .ig-inner > :not(.ig-share) {
@@ -243,46 +214,5 @@ const shareText = t(locale, "install.shareText");
   }
   .ig-fold > .ig-body {
     padding: var(--space-2) var(--space-3) var(--space-3);
-  }
-  .ig {
-    padding-block: var(--space-3) var(--space-1);
-  }
-  .ig-inner {
-    display: flex;
-    gap: var(--space-3);
-    align-items: flex-start;
-    padding: var(--space-3);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface));
-  }
-  .ig-kicker {
-    display: grid;
-    place-items: center;
-    inline-size: 1.75rem;
-    block-size: 1.75rem;
-    flex: 0 0 auto;
-    margin: 0;
-    border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--color-primary) 14%, transparent);
-    color: var(--color-primary);
-  }
-  .ig-body {
-    flex: 1 1 auto;
-    min-inline-size: 0;
-  }
-  .ig h2 {
-    margin: 0 0 var(--space-1);
-    font-size: var(--text-md);
-  }
-  .ig-intro {
-    margin: 0 0 var(--space-2);
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-  }
-  @media (max-width: 48rem) {
-    .ig h2 {
-      font-size: var(--text-sm);
-    }
   }
 </style>
