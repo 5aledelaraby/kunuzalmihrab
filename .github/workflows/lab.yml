@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: ["fix/player-a11y"]
+        ref: ["fix/offline-test-moving-icons"]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,7 +51,7 @@ jobs:
           import base from "./playwright.config";
           export default defineConfig({ ...base, retries: 1, projects: [{ name: "iphone", use: { ...devices["iPhone 15 Pro"] } }] });
           X
-          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts audio books keyboard reading-tools
+          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts
       - if: always()
         run: cat apps/website/test-results/*/error-context.md 2>/dev/null | head -400
   go:
