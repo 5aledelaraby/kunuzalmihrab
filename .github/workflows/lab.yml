@@ -12,13 +12,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: before, ref: "380c498ab9dd57663859fca59cefdf8976b48e6e", specs: "player-place" }
-          - { name: after, ref: "602792fd3049801950cd23e4b42a4b6a636a0933", specs: "player-place audio keyboard reading-tools site books" }
+          - { name: before, ref: "daa3d4b8d73b613ad5cb4df950f9b077a4bad801", specs: "player-place" }
+          - { name: after, ref: "7e9afb56c6393ec070d3bbadc4d5ec93c2901661", specs: "player-place audio.spec keyboard reading-tools site.spec books.spec zz-diag" }
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ matrix.ref }}
+      - uses: actions/checkout@v4
+        with:
+          path: .lab
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -39,10 +42,11 @@ jobs:
           import base from "./playwright.config";
           export default defineConfig({ ...base, retries: 0, projects: [
             { name: "iphone", use: { ...devices["iPhone 15 Pro"] } },
-            { name: "chrome", testMatch: /player-place/, use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } } },
-            { name: "android", testMatch: /player-place/, use: { ...devices["Pixel 7"] } },
+            { name: "chrome", testMatch: /player-place|zz-diag/, use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } } },
+            { name: "android", testMatch: /player-place|zz-diag/, use: { ...devices["Pixel 7"] } },
           ] });
           X
+          cp .lab/diag.ts apps/website/e2e/zz-diag.spec.ts
           cd apps/website && pnpm exec playwright test -c playwright.lab.config.ts ${{ matrix.specs }}
       - if: always()
         run: cat apps/website/test-results/*/error-context.md 2>/dev/null | head -300
