@@ -138,7 +138,7 @@ jobs:
           import base from "./playwright.config";
           export default { ...base, retries: 0, repeatEach: 2, projects: [{ name: "iphone", use: { ...devices["iPhone 15 Pro"] } }] };
           X
-          cp .lab/lab/which.spec.ts apps/website/e2e/which.spec.ts; cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts which.spec --workers=1 2>&1 | tee /tmp/out/suite/log.txt
+          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts audio.spec site.spec books.spec reciter-list.spec reading-tools.spec 2>&1 | tee /tmp/out/suite/log.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
