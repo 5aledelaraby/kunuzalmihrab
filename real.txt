@@ -1,0 +1,17 @@
+server calls of a visit: []
+subscription: 422
+line: تعذّر تفعيل التذكير الآن. حاول مرة أخرى بعد قليل.
+greeting: null
+picture taken
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Cannot read properties of null (reading 'toJSON')
+    at eval (eval at evaluate (:311:30), <anonymous>:3:32)
+    at async <anonymous>:337:30
+    at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/real.mjs:31:22 {
+  log: []
+}
+
+Node.js v24.24.0

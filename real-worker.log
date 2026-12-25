@@ -1,0 +1,91 @@
+
+ ⛅️ wrangler 4.176.0
+────────────────────
+Your Worker has access to the following bindings:
+Binding                                                                   Resource                  Mode
+env.NOTIFY_HUB (NotifyHub)                                                Durable Object            local
+env.WATCH (6cebf9817b03489fa2e7433525d43075)                              KV Namespace              local
+env.DB (kunuz-al-mihrab-production)                                       D1 Database               local
+env.ASSETS                                                                Assets                    local
+env.ENVIRONMENT ("production")                                            Environment Variable      local
+env.ALLOW_UNVERIFIED_LICENSES ("true")                                    Environment Variable      local
+env.PUBLISH_PENDING_IN_PRODUCTION ("true")                                Environment Variable      local
+env.ALLOWED_ORIGINS ("https://kunuzalmihrab.com")                         Environment Variable      local
+env.APP_VERSION ("0.1.0")                                                 Environment Variable      local
+env.TELEGRAM_CHANNEL ("")                                                 Environment Variable      local
+env.QURAN_ID ("on")                                                       Environment Variable      local
+
+⎔ Starting local server...
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mScheduled Workers are not automatically triggered during local development.[0m
+
+  To manually trigger a scheduled event, run:
+    curl "http://localhost:4321/cdn-cgi/local/scheduled"
+  For more details, see [4mhttps://developers.cloudflare.com/workers/configuration/cron-triggers/#test-cron-triggers-locally[0m
+
+
+[wrangler:info] ✨ Parsed 181 valid redirect rules.
+[wrangler:info] ✨ Parsed 7 valid header rules.
+[wrangler:info] Ready on http://localhost:4321
+[wrangler:info] GET /ar/prayer 200 OK (1098ms)
+[wrangler:info] GET /push/key 200 OK (18ms)
+[wrangler:info] GET /ar/prayer 200 OK (7ms)
+[wrangler:info] GET /_astro/plex-arabic-400.D6qBzkdU.woff2 200 OK (11ms)
+[wrangler:info] GET /_astro/plex-arabic-600.Dy52d4nb.woff2 200 OK (17ms)
+[wrangler:info] GET /_astro/Base.GkWBv49Z.css 200 OK (22ms)
+[wrangler:info] GET /_astro/ClientRouter.astro_astro_type_script_index_0_lang.DETu-iIL.js 200 OK (37ms)
+[wrangler:info] GET /_astro/page.CvB3G3kI.js 200 OK (37ms)
+[wrangler:info] GET /_astro/ListFilter.BIX7OMmO.css 200 OK (42ms)
+[wrangler:info] GET /_astro/prayer.DS8O5pd-.css 200 OK (43ms)
+[wrangler:info] GET /_astro/Header.astro_astro_type_script_index_0_lang.B3smYXdT.js 200 OK (34ms)
+[wrangler:info] GET /_astro/QuranIdAccount.astro_astro_type_script_index_0_lang.DC3ptHk2.js 200 OK (9ms)
+[wrangler:info] GET /_astro/ListFilter.astro_astro_type_script_index_0_lang.Dj9F2G7u.js 200 OK (36ms)
+[wrangler:info] GET /_astro/BottomNav.astro_astro_type_script_index_0_lang.C5VQPRV-.js 200 OK (36ms)
+[wrangler:info] GET /_astro/SiteSettings.astro_astro_type_script_index_0_lang.D7Q3uNou.js 200 OK (37ms)
+[wrangler:info] GET /_astro/InstallSteps.astro_astro_type_script_index_0_lang.B0NuirfC.js 200 OK (37ms)
+[wrangler:info] GET /_astro/InstallGuide.astro_astro_type_script_index_0_lang.DzXLNN2-.js 200 OK (37ms)
+[wrangler:info] GET /_astro/InstallPrompt.astro_astro_type_script_index_0_lang.CE6ViSrR.js 200 OK (29ms)
+[wrangler:info] GET /_astro/prayer.astro_astro_type_script_index_0_lang.B9ezTZxW.js 200 OK (17ms)
+[wrangler:info] GET /manifest.webmanifest 200 OK (18ms)
+[wrangler:info] GET /_astro/Base.astro_astro_type_script_index_0_lang.BZThMA0e.js 200 OK (19ms)
+[wrangler:info] GET /_astro/Tour.astro_astro_type_script_index_0_lang._yksJkP4.js 200 OK (20ms)
+[wrangler:info] GET /_astro/Base.astro_astro_type_script_index_1_lang.DxTZtHCv.js 200 OK (21ms)
+[wrangler:info] GET /_astro/ibm-plex-sans-arabic-latin-400-normal.Bo5KPYvw.woff2 200 OK (9ms)
+[wrangler:info] GET /_astro/client.G4Vu_VDf.js 200 OK (12ms)
+[wrangler:info] GET /_astro/prefetch.CbUG_QhQ.js 200 OK (12ms)
+[wrangler:info] GET /_astro/qid.BLoBe9v_.js 200 OK (15ms)
+[wrangler:info] GET /_astro/storage.D6SDbgYA.js 200 OK (12ms)
+[wrangler:info] GET /_astro/arabic.Bn7fJ58F.js 200 OK (13ms)
+[wrangler:info] GET /_astro/AudioPlayer.IREQw5GC.js 200 OK (20ms)
+[wrangler:info] GET /_astro/client.Dq5US3Tk.js 200 OK (19ms)
+[wrangler:info] GET /_astro/ui-text.CpqsY6_I.js 200 OK (26ms)
+[wrangler:info] GET /_astro/panels.DAlmmkmr.js 200 OK (27ms)
+[wrangler:info] GET /_astro/client.ChiJXsfH.js 200 OK (30ms)
+[wrangler:info] GET /_astro/preload-helper.C_TS3VOc.js 200 OK (27ms)
+[wrangler:info] GET /_astro/audio-busy.WXYapxKW.js 200 OK (29ms)
+[wrangler:info] GET /_astro/MathUtils.CcuDUTkc.js 200 OK (24ms)
+[wrangler:info] GET /_astro/compass.DNVQrgT9.js 200 OK (23ms)
+[wrangler:info] GET /_astro/notify.DLslkf9K.js 200 OK (25ms)
+[wrangler:info] GET /_astro/prayer-method.CkLbERZn.js 200 OK (24ms)
+[wrangler:info] GET /_astro/device.BatZhDGx.js 200 OK (19ms)
+[wrangler:info] GET /_astro/react.CKh5T0An.js 200 OK (11ms)
+[wrangler:info] GET /_astro/catalog.C0N24CkI.js 200 OK (6ms)
+[wrangler:info] GET /_astro/focus.DwuzLex9.js 200 OK (10ms)
+[wrangler:info] GET /_astro/offline-audio.C4oSqUvY.js 200 OK (15ms)
+[wrangler:info] GET /_astro/reciter-list.C7AlVjH3.js 200 OK (15ms)
+[wrangler:info] GET /_astro/mushaf-at.wpAd-cJR.js 200 OK (18ms)
+[wrangler:info] GET /_astro/search-list.B99GFUIz.js 200 OK (17ms)
+[wrangler:info] GET /_astro/jsx-runtime.B08O8uWM.js 200 OK (17ms)
+[wrangler:info] GET /_astro/rolldown-runtime.D6EKPMGT.js 200 OK (12ms)
+[wrangler:info] GET /sw.js 200 OK (5ms)
+[wrangler:info] GET /_astro/list-fields.Ok1310Ek.js 200 OK (8ms)
+[wrangler:info] GET /_astro/list-panel.DhdVyDMH.js 200 OK (11ms)
+[wrangler:info] GET /_astro/mic-audio.JF352d1w.js 200 OK (11ms)
+[wrangler:info] GET /ar 200 OK (6ms)
+[wrangler:info] GET /en 200 OK (16ms)
+[wrangler:info] GET /manifest.webmanifest 304 Not Modified (16ms)
+[wrangler:info] GET /favicon.svg 200 OK (10ms)
+[wrangler:info] GET /icon-192.png 200 OK (12ms)
+[wrangler:info] GET /favicon.svg 304 Not Modified (8ms)
+[wrangler:info] GET /favicon.svg 304 Not Modified (5ms)
+[wrangler:info] GET /push/key 200 OK (9ms)
+[wrangler:info] POST /push/subscription 422 Unprocessable Entity (43ms)
