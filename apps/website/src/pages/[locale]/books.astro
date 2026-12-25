@@ -1,7 +1,6 @@
 ---
 /** The library's front page: find a book, search the texts, go on reading, and the subjects. */
 import { formatNumber } from "@mihrab/i18n";
-import "../../styles/books.css";
 import BookCover from "../../components/books/BookCover.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ColorIcon from "../../components/ColorIcon.astro";
@@ -10,6 +9,8 @@ import Base from "../../layouts/Base.astro";
 import { BOOKS, BOOKS_VERSION, PICKS, SUBJECTS, booksIn } from "../../lib/books/catalog";
 import { SHELF, SUBJECT_ORDER, booksCount } from "../../lib/books/shelf-i18n";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
+// After the layout, so that these rules come after the site's own.
+import "../../styles/books.css";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -79,9 +80,9 @@ const jsonLd = [
       <h2>{W.picks}</h2>
       <div class="bk-picks">
         {PICKS.map((b) => (
-          <a class="bk-pick" href={`/${to}/books/${b.slug}`} aria-label={`${ar ? b.ar : b.en} (${ar ? b.author.ar : b.author.en})`}>
+          <a class="bk-pick" href={`/${to}/books/${b.slug}`}>
             <BookCover book={b} size="m" />
-            {!ar && <span class="small">{b.en}</span>}
+            <span class={ar ? "visually-hidden" : "small"}>{ar ? `${b.ar} (${b.author.ar})` : b.en}</span>
           </a>
         ))}
       </div>

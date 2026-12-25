@@ -6,7 +6,13 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { blockHtml, plain, type FormatOptions } from "../../apps/website/src/lib/books/format";
+import {
+  blockHtml,
+  plain,
+  tidy,
+  tidyHeading,
+  type FormatOptions,
+} from "../../apps/website/src/lib/books/format";
 import { matches, shardOf, tokens } from "../../apps/website/src/lib/books/words";
 import { inflateGzip } from "../../apps/website/src/scripts/books/inflate";
 
@@ -112,20 +118,20 @@ describe("the encyclopedia's topics", () => {
 });
 
 describe("the imported files", () => {
-  it("follow one another without a gap", () => {
+  it("follow one another, with every book in its own pages", () => {
     let next = 0;
     for (const s of manifest.segments) {
       expect(s.base).toBe(next);
       expect(s.packStarts).toHaveLength(s.packs.length);
       next += s.parts;
     }
-    const books = Object.values(manifest.books).sort((a, b) => a.base - b.base);
+    // Page numbers between two books are of a copy that a better one replaced: they are not used again.
     let at = 0;
-    for (const b of books) {
-      expect(b.base).toBe(at);
-      at += b.parts;
+    for (const [slug, b] of Object.entries(manifest.books).sort((x, y) => x[1].base - y[1].base)) {
+      expect(b.base, slug).toBeGreaterThanOrEqual(at);
+      at = b.base + b.parts;
     }
-    expect(at).toBe(next);
+    expect(at).toBeLessThanOrEqual(next);
   });
   for (const s of manifest.segments)
     it(`segment ${s.id} holds what its manifest says`, () => {
@@ -171,6 +177,25 @@ describe("a page as HTML", () => {
     const b = "pالحمد لله ⟦2:15⟧ رب العالمين";
     expect(blockHtml(b, 3, o)).toContain('data-v="2" data-p="15"');
     expect(plain(b)).toBe("الحمد لله رب العالمين");
+  });
+  it("leaves out the numbers of notes that are not in the text, and no other number", () => {
+    expect(tidy('كل يسير لما خلق له"1. وقال «2» الشرط2 عند الأكثر3')).toBe(
+      'كل يسير لما خلق له". وقال الشرط عند الأكثر',
+    );
+    for (const kept of [
+      "سنة15 ، ص33 ، سنة187 وقيل 188",
+      "[البقرة: من الآية115]",
+      "(الفرقان29: 28)",
+      "النساء15 - 151",
+      "{يومئذ يصدعون} [الروم43]",
+      "12 - باب",
+      "و442 - عن عبد الله",
+      "وعدتهم 313 رجلا، منهم 77",
+    ])
+      expect(tidy(kept)).toBe(kept);
+    expect(tidyHeading("كتاب الجنائز ) 1")).toBe("كتاب الجنائز");
+    expect(tidyHeading("( 9 كتاب الزكاة )")).toBe("( 9 كتاب الزكاة )");
+    expect(blockHtml("pالحمد لله2 ⟦2:15⟧ رب", 0, o)).toContain('data-v="2" data-p="15"');
   });
   it("never lets a text write markup", () => {
     expect(blockHtml('p<img src=x> & "x"', 0, o)).toContain("&lt;img src=x&gt; &amp; &quot;x&quot;");

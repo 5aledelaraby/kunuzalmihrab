@@ -2,7 +2,7 @@
 import type { BookWords } from "../../lib/books/ui";
 import { fold } from "../../lib/books/words";
 import { catalog, type Catalog, type Listed } from "./catalog";
-import { find, type Hit } from "./find";
+import { find, type Hit, type Range } from "./find";
 import { showHits } from "./results";
 import { pageAt } from "./store";
 
@@ -30,6 +30,17 @@ function start() {
   const chips = $("[data-books]");
   const out = $("[data-results]");
 
+  /** The pages to look in: every book, or a subject's. Page numbers between them are of replaced copies. */
+  const rangesOf = (c: Catalog, subject: string) => {
+    const out: Range[] = [];
+    for (const b of c.books) {
+      if (subject && b.subject !== subject) continue;
+      const last = out[out.length - 1];
+      if (last?.to === b.base) last.to += b.parts;
+      else out.push({ from: b.base, to: b.base + b.parts });
+    }
+    return out;
+  };
   const bookAt = (c: Catalog, gid: number): Listed | undefined => {
     let lo = 0;
     let hi = c.books.length - 1;
@@ -63,12 +74,7 @@ function start() {
     try {
       const c = await catalog(v);
       const packs = c.starts.map((s, i): [number, number] => [i, s]);
-      const ranges = where.value
-        ? c.books
-            .filter((b) => b.subject === where.value)
-            .map((b) => ({ from: b.base, to: b.base + b.parts }))
-        : null;
-      const found = await find(q, ranges, c.stop, v);
+      const found = await find(q, rangesOf(c, where.value), c.stop, v);
       if (!live()) return;
       const by = new Map<string, { book: Listed; hits: Hit[] }>();
       for (const h of found.hits) {

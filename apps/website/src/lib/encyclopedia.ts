@@ -8,9 +8,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ADHKAR_PAGES } from "./adhkar-pages";
 import { BOOKS, SUBJECTS, type Book, type Subject } from "./books/catalog";
+import { tidy } from "./books/format";
 import { fold } from "./books/words";
 import { COLLECTIONS } from "./hadith-books";
 import { STORIES } from "./stories";
+import { topicName } from "./topic-copy";
 import { TOPICS as QURAN_TOPICS } from "./topics";
 import { MORE_TOPICS } from "./topics-more";
 
@@ -101,7 +103,7 @@ const LOOK: Record<string, [string, string]> = {
 };
 /** A chapter's name without the edition's numbering and brackets: "( 9 كتاب الزكاة )" → "كتاب الزكاة". */
 const plain = (title: string) => {
-  const name = title
+  const name = tidy(title)
     .replace(/^[^\p{L}«]+/u, "")
     .replace(/ \) \d+$/, "")
     .replace(/[\s[(:،.*"]+$/u, "");
@@ -129,9 +131,8 @@ const PAGE_NAMES: Record<string, [string, string]> = {
   "/adhkar": ["الأذكار", "Adhkar"],
   "/duas": ["أدعية القرآن", "Supplications of the Quran"],
 };
-/** The topics made in Arabic only have no English name, and are linked from the Arabic pages only. */
 const quranTopics = new Map<string, { ar: string; en: string }>([
-  ...MORE_TOPICS.map((t) => [t.slug, { ar: t.ar, en: "" }] as const),
+  ...MORE_TOPICS.map((t) => [t.slug, { ar: t.ar, en: topicName(t.slug, "en") }] as const),
   ...QURAN_TOPICS.map((t) => [t.slug, { ar: t.ar, en: t.en }] as const),
 ]);
 function linkTo(href: string): Link {
@@ -204,7 +205,7 @@ for (const [section, slug = "", ar = "", en = "", names = "", not = "", links = 
             book: quoted,
             title: chapters.find((c) => c.book === quoted)?.title ?? "",
             href: address(q[0], q[1], q[2]),
-            words: q[3],
+            words: tidy(q[3]),
           }
         : null,
     // Hadith collections are arranged like the books of law; other sections have no chapters there.

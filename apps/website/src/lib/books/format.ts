@@ -50,8 +50,32 @@ function suraNumber(name: string, suras: readonly string[]): number {
   return suraIndex.get(bare(name)) ?? 0;
 }
 
+/** Words that a number written against them belongs to: «سنة15», «ص33». */
+const NUMBERED = new Set("سنة عام ص صفحة ج جزء رقم آية حديث باب و ف".split(" "));
+const VOWELS = /[\u064b-\u0652]/g;
+/**
+ * Leaves out what the digital copy kept of a printed edition's notes when the notes themselves are
+ * not in it: the numbers that pointed to them, as «3» or written against the word (الشرط2) or its
+ * closing quotation mark. Only what is shown changes; the files keep the source's text.
+ */
+export const tidy = (text: string) =>
+  /\d/.test(text)
+    ? text
+        .replace(/\s?«\d{1,2}»/g, "")
+        .replace(/([\u0621-\u0652]+)\d{1,2}(?!\s?[:,-]\s?\d)(?=[\s،.؛:,!؟?»"-]|$)/g, (all, word: string) =>
+          NUMBERED.has(word.replace(VOWELS, "")) ? all : word,
+        )
+        .replace(/([\u0621-\u0652.!؟]\s?["”»])\d{1,2}(?=[\s،.؛:,!؟?-]|$)/g, "$1")
+    : text;
+/** A heading: also without the end of a numbering whose beginning the source lost, "باب الجنائز ) 1". */
+export const tidyHeading = (title: string) => {
+  const name = tidy(title);
+  return name.includes("(") ? name : name.replace(/\s*\)\s?\d*$/, "") || title;
+};
+
 /** Text without page marks, for copying, sharing and searching. */
-export const plain = (block: string) => block.slice(1).replace(PAGE_MARK, " ").replace(/\s+/g, " ").trim();
+export const plain = (block: string) =>
+  tidy(block.slice(1).replace(PAGE_MARK, " ")).replace(/\s+/g, " ").trim();
 
 function inline(text: string, o: FormatOptions): string {
   let out = "";
@@ -90,8 +114,9 @@ function inline(text: string, o: FormatOptions): string {
 
 export function blockHtml(block: string, index: number, o: FormatOptions): string {
   const kind = block[0] ?? "p";
-  const body = inline(block.slice(1).trim(), o);
-  if (kind >= "1" && kind <= "5") {
+  const heading = kind >= "1" && kind <= "5";
+  const body = inline((heading ? tidyHeading : tidy)(block.slice(1).trim()), o);
+  if (heading) {
     const level = Math.min(Number(kind) + 1, 6);
     return `<h${level} class="bk-h bk-h${kind}" data-b="${index}">${body}</h${level}>`;
   }

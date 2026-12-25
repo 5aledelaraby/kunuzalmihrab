@@ -1,7 +1,6 @@
 ---
 /** One topic of the encyclopedia: a book's words on it, and its place in the Quran, the hadith and the books. */
 import { formatNumber } from "@mihrab/i18n";
-import "../../../styles/encyclopedia.css";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import ColorIcon from "../../../components/ColorIcon.astro";
 import Icon from "../../../components/Icon.astro";
@@ -9,6 +8,8 @@ import Base from "../../../layouts/Base.astro";
 import { booksCount } from "../../../lib/books/shelf-i18n";
 import { ENTRIES, bySubject, type Topic } from "../../../lib/encyclopedia";
 import { SITE_URL, assertLocale, fullLocalePaths } from "../../../lib/site";
+// After the layout, so that these rules come after the site's own.
+import "../../../styles/encyclopedia.css";
 
 export const getStaticPaths = () =>
   fullLocalePaths().flatMap(({ params }) => ENTRIES.map((topic) => ({ params: { ...params, topic: topic.slug }, props: { topic } })));

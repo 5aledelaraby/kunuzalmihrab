@@ -6,6 +6,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { brotliDecompressSync } from "node:zlib";
+import { tidyHeading } from "./format";
 
 const root = (() => {
   for (const up of [".", "../..", "..", "../../.."]) {
@@ -231,6 +232,7 @@ export function bookHead(slug: string): BookHead {
     seg = new Map(
       raw.split("\n").map((line) => {
         const head = JSON.parse(line) as BookHead;
+        for (const h of head.toc) h[1] = tidyHeading(h[1]);
         return [head.slug, head];
       }),
     );

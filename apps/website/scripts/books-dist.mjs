@@ -31,7 +31,13 @@ if (!existsSync(join(from, "manifest.json"))) {
 const manifest = JSON.parse(readFileSync(join(from, "manifest.json"), "utf8"));
 for (const d of ["t", "c", "i"]) mkdirSync(join(to, d), { recursive: true });
 
+/** Page numbers and contents files still in use: a replaced copy keeps its place in the numbering only. */
+const live = Object.values(manifest.books);
+const used = new Set(live.map((b) => b.shelf));
+const inUse = (from, to) => live.some((b) => b.base < to && b.base + b.parts > from);
+
 let packs = 0;
+let retired = 0;
 let shelves = 0;
 for (const s of manifest.segments) {
   const dir = join(from, `seg-${s.id}`);
@@ -41,12 +47,15 @@ for (const s of manifest.segments) {
   let k = 0;
   let buf = readFileSync(join(dir, bundles[k]));
   let at = 0;
-  for (const size of s.packs) {
+  for (const [i, size] of s.packs.entries()) {
     if (at === buf.length) {
       buf = readFileSync(join(dir, bundles[++k]));
       at = 0;
     }
-    writeFileSync(join(to, `t/${packs++}.bin`), buf.subarray(at, at + size));
+    if (inUse(s.packStarts[i], s.packStarts[i + 1] ?? s.base + s.parts))
+      writeFileSync(join(to, `t/${packs}.bin`), buf.subarray(at, at + size));
+    else retired++;
+    packs++;
     at += size;
   }
   if (at !== buf.length || k !== bundles.length - 1)
@@ -54,7 +63,8 @@ for (const s of manifest.segments) {
   const contents = readFileSync(join(dir, "contents.bin"));
   at = 0;
   for (const size of s.shelves) {
-    writeFileSync(join(to, `c/${shelves++}.bin`), contents.subarray(at, at + size));
+    if (used.has(shelves)) writeFileSync(join(to, `c/${shelves}.bin`), contents.subarray(at, at + size));
+    shelves++;
     at += size;
   }
 }
@@ -154,5 +164,5 @@ writeFileSync(
   }),
 );
 console.log(
-  `books: ${books.length} books, ${packs} text files, ${shelves} contents files, ${groups} index files (${words} words) in ${((Date.now() - t0) / 1000).toFixed(1)} s`,
+  `books: ${books.length} books, ${packs - retired} text files (${retired} left out), ${used.size} contents files, ${groups} index files (${words} words) in ${((Date.now() - t0) / 1000).toFixed(1)} s`,
 );

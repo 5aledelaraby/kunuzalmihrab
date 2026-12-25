@@ -1,13 +1,14 @@
 ---
 /** The authors of the library, oldest first, each with his books. */
 import { formatNumber } from "@mihrab/i18n";
-import "../../../styles/books.css";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Base from "../../../layouts/Base.astro";
 import { AUTHORS, booksBy } from "../../../lib/books/catalog";
 import { SHELF } from "../../../lib/books/shelf-i18n";
 import { bookWords } from "../../../lib/books/ui";
 import { assertLocale, fullLocalePaths } from "../../../lib/site";
+// After the layout, so that these rules come after the site's own.
+import "../../../styles/books.css";
 
 export const getStaticPaths = fullLocalePaths;
 const locale = assertLocale(Astro.params.locale);
