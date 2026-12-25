@@ -1,0 +1,117 @@
+/* The finishing layer: type, cards and controls, page to page the same (owner request, 25 Dec 2026).
+   It only adds to global.css. The Quran's text and font, and the player, are left as they are: the rules
+   below stay inside the page, its header and its footer. */
+
+/* ----- Type ----- */
+/* Arabic needs more air than Latin: its marks and tails go above and below the line. */
+main,
+.site-footer {
+  --text-xs: 0.8rem;
+  --leading-tight: 1.45;
+}
+html[dir="rtl"] main {
+  line-height: 1.75;
+}
+main :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+/* A line of about 70 letters is the most the eye follows without losing its place. */
+main .lead {
+  max-inline-size: 44rem;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+main h2:where(:not(:first-child)) {
+  margin-block-start: var(--space-5);
+}
+/* The line under a link stays clear of the dots under Arabic letters, and steps back until it is wanted. */
+main a,
+.site-footer a {
+  text-underline-offset: 0.35em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+main a:hover,
+.site-footer a:hover {
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+}
+/* The path at the top of a page is there when it is needed, and quiet until then. */
+.breadcrumbs ol {
+  gap: 0.15rem var(--space-2);
+  color: var(--color-text-muted);
+}
+.breadcrumbs a {
+  color: inherit;
+  text-decoration-color: transparent;
+}
+.breadcrumbs a:hover {
+  color: var(--color-link);
+}
+.breadcrumbs [aria-current] {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* ----- Cards ----- */
+main .card {
+  box-shadow:
+    0 1px 2px rgb(20 33 28 / 0.05),
+    0 10px 24px -18px rgb(20 33 28 / 0.28);
+}
+:root[data-theme="dark"] main .card {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+}
+@media (hover: hover) {
+  main :is(a, button).card:hover {
+    box-shadow:
+      0 2px 4px rgb(20 33 28 / 0.05),
+      0 16px 32px -18px rgb(20 33 28 / 0.38);
+  }
+}
+main :is(a, button).card:active {
+  transform: scale(0.985);
+}
+/* A section's colour on the edge of its card: a short bar, not a line bent around the corners. */
+.side-bar {
+  position: relative;
+}
+.side-bar::before {
+  content: "";
+  position: absolute;
+  inset-block: 24%;
+  inset-inline-start: -1px;
+  inline-size: 4px;
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
+  background: var(--bar, var(--color-primary));
+  transition: inset-block var(--motion-normal) var(--easing);
+}
+@media (hover: hover) {
+  .side-bar:is(a, button):hover::before {
+    inset-block: 16%;
+  }
+}
+
+/* ----- Controls ----- */
+main {
+  accent-color: var(--color-primary);
+}
+main .input {
+  transition:
+    border-color var(--motion-fast),
+    box-shadow var(--motion-fast);
+}
+main ::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.85;
+}
+/* The small up and down arrows of a number box are too small to press. */
+main input[type="number"] {
+  appearance: textfield;
+}
+main input[type="number"]::-webkit-inner-spin-button,
+main input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}

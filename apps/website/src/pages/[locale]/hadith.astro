@@ -40,7 +40,7 @@ const jsonLd = [{
     <p class="lead">{L.intro}</p>
     <nav class="hb-cols" aria-label={t(locale, "hadith.collections")}>
       {COLLECTIONS.map((c) => (
-        <a class="card hb-col" href={`/${locale === "ar" ? "ar" : "en"}/hadith/${c.id}`}>
+        <a class="card hb-col side-bar" href={`/${locale === "ar" ? "ar" : "en"}/hadith/${c.id}`}>
           <strong>{locale === "ar" ? c.ar : c.en}</strong>
           <span class="muted small">
             {locale === "ar" ? hadithCountAr(hadithCount(c), (v) => formatNumber("ar", v)) : t(locale, "hadith.count", { n: formatNumber(locale, hadithCount(c)) })}
@@ -70,7 +70,7 @@ const jsonLd = [{
     display: grid;
     gap: 0.2rem;
     padding: var(--space-3) var(--space-4);
-    border-inline-start: 4px solid #a8473f;
+    --bar: #a8473f;
   }
   .hadith :global(.cats) {
     display: grid;
