@@ -12,11 +12,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: "before", ref: "916c836a38aa658327655b722884d1a54272e272", specs: "player-place", args: "" }
-          - { name: "after", ref: "3b77206b3a65b1fe8d6bd538c7ce8e53ce6a7b28", specs: "player-place", args: "" }
-          - { name: "after, rest on Safari's engine", ref: "3b77206b3a65b1fe8d6bd538c7ce8e53ce6a7b28", specs: "audio.spec keyboard reading-tools site.spec books.spec", args: "--project=iphone" }
-          - { name: "before, audio x8", ref: "916c836a38aa658327655b722884d1a54272e272", specs: "audio.spec", args: "--project=iphone --repeat-each=8" }
-          - { name: "after, audio x8", ref: "3b77206b3a65b1fe8d6bd538c7ce8e53ce6a7b28", specs: "audio.spec", args: "--project=iphone --repeat-each=8" }
+          - { name: "before, end of file x20", ref: "916c836a38aa658327655b722884d1a54272e272", specs: "player-place", args: "--project=iphone --repeat-each=20 -g 'end of the file'" }
+          - { name: "after, end of file x20", ref: "3b77206b3a65b1fe8d6bd538c7ce8e53ce6a7b28", specs: "player-place", args: "--project=iphone --repeat-each=20 -g 'end of the file'" }
+          - { name: "after, memorization x20", ref: "3b77206b3a65b1fe8d6bd538c7ce8e53ce6a7b28", specs: "player-place", args: "--project=iphone --repeat-each=20 -g memorization" }
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
@@ -49,7 +47,7 @@ jobs:
             { name: "android", testMatch: /player-place|zz-diag/, use: { ...devices["Pixel 7"] } },
           ] });
           X
-          cp .lab/diag.ts apps/website/e2e/zz-diag.spec.ts
+          python3 .lab/trace.py apps/website/e2e/player-place.spec.ts
           cd apps/website && pnpm exec playwright test -c playwright.lab.config.ts ${{ matrix.specs }} ${{ matrix.args }}
       - if: always()
         run: cat apps/website/test-results/*/error-context.md 2>/dev/null | head -300
