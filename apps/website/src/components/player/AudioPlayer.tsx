@@ -209,6 +209,26 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
     window.setTimeout(() => setToast(null), 3500);
   };
 
+  /** Ayah timing of a recitation's surah (null when that recitation has none). */
+  const timing = useCallback((recitationId: number, surah: number): Promise<TimedAyah[] | null> => {
+    const key = `${recitationId}:${surah}`;
+    let p = timingCache.current.get(key);
+    if (!p) {
+      p = fetch(`/audio-timing/${recitationId}/${surah}.json`)
+        .then((r) => {
+          if (r.status === 404) return null;
+          if (!r.ok) throw new Error(`HTTP ${r.status}`); // asked again next time
+          return (r.json() as Promise<{ ayahs: TimedAyah[] }>).then((b) => b.ayahs);
+        })
+        .catch(() => {
+          timingCache.current.delete(key);
+          return null;
+        });
+      timingCache.current.set(key, p);
+    }
+    return p;
+  }, []);
+
   /**
    * Start a recitation at a surah (or its first surah), optionally at an ayah when that recitation
    * has ayah timing. Falls back to the default recitation when the surah is missing.
@@ -252,19 +272,11 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
               tracks.findIndex((t) => t.surah === surah),
             );
       let resumeAt = opts.atMs !== undefined ? opts.atMs / 1000 : 0;
-      let untimed = false;
       if (surah !== null && ayah !== undefined && ayah > 1 && opts.atMs === undefined) {
-        try {
-          const r = await fetch(`/audio-timing/${rec.id}/${surah}.json`);
-          const body = r.ok ? ((await r.json()) as { ayahs: { ayah: number; start: number }[] }) : null;
-          const at = body?.ayahs.find((x) => x.ayah === ayah)?.start;
-          if (at !== undefined) resumeAt = at / 1000;
-          else untimed = true;
-        } catch {
-          untimed = true;
-        }
+        const at = (await timing(rec.id, surah))?.find((x) => x.ayah === ayah)?.start;
         if (mine !== choice.current) return;
-        if (untimed) flash(L("player.fromStart"));
+        if (at !== undefined) resumeAt = at / 1000;
+        else flash(L("player.fromStart"));
       }
       recitationRef.current = rec;
       fracRef.current = opts.frac ?? null;
@@ -277,24 +289,8 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
       }
       dispatch({ type: "load", tracks, startIndex: index, autoplay: opts.autoplay ?? true, resumeAt });
     },
-    [buildQueue, catalogUrl, defaultRecitationId],
+    [buildQueue, catalogUrl, defaultRecitationId, timing],
   );
-
-  /** Ayah timing of a recitation's surah (null when that recitation has none). */
-  const timing = useCallback((recitationId: number, surah: number): Promise<TimedAyah[] | null> => {
-    const key = `${recitationId}:${surah}`;
-    let p = timingCache.current.get(key);
-    if (!p) {
-      p = fetch(`/audio-timing/${recitationId}/${surah}.json`)
-        .then((r) => (r.ok ? (r.json() as Promise<{ ayahs: TimedAyah[] }>).then((b) => b.ayahs) : null))
-        .catch(() => {
-          timingCache.current.delete(key);
-          return null;
-        });
-      timingCache.current.set(key, p);
-    }
-    return p;
-  }, []);
 
   /**
    * Another reciter, same place: continues from the same ayah (and the same point inside it) when
@@ -832,8 +828,11 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
           clock.current = at;
           setTime(at);
           // After a move inside the loaded file Safari may say nothing: no "playing", no answer to play().
-          if (ran > 0 && ran < 2 && !a.paused && !a.seeking && stateRef.current.status === "loading")
-            dispatch({ type: "playing" });
+          // Only for the file that is asked for: the one before it may still run for a moment.
+          const s = stateRef.current;
+          const wanted = currentUrl(s);
+          if (s.status === "loading" && wanted && holds(a, wanted) && a.readyState > 0)
+            if (ran > 0 && ran < 2 && !a.paused && !a.seeking) dispatch({ type: "playing" });
           // Lets reading pages follow along with the recitation (scripts/follow-along.ts).
           const t = currentTrack(stateRef.current);
           window.dispatchEvent(

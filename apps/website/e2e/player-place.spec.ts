@@ -114,13 +114,12 @@ test("listen from an ayah while the player is paused starts at that ayah", async
 
 test("of several quick taps the last one counts", async ({ page }) => {
   await open(page);
-  await play(page);
-  // The first answers come late, in the wrong order.
-  const waits = [1200, 600, 0];
+  // The timing of the ayahs is still on its way while the reader taps.
   await page.route(`**/audio-timing/${DEFAULT}/1.json`, async (r) => {
-    await new Promise((done) => setTimeout(done, waits.shift() ?? 0));
+    await new Promise((done) => setTimeout(done, 2500));
     await r.fulfill({ json: timing(4000) }).catch(() => undefined);
   });
+  await play(page);
   await listen(page, 7);
   await listen(page, 5);
   await listen(page, 2);
@@ -186,6 +185,8 @@ test("another reciter from the player's options goes on at the same ayah, and ay
   let src = await audio.evaluate((a: HTMLAudioElement) => a.src);
   await seek(page, 16);
   await playsFrom(page, 16);
+  // The clock ticks at every moment of the change, also while the first file still runs.
+  await audio.evaluate((a) => void setInterval(() => a.dispatchEvent(new Event("timeupdate")), 1));
   for (const reciter of ["محمود خليل الحصري", "ماهر المعيقلي"]) {
     await expect(page.locator(".player .pa-chip")).toHaveText(/[٥٦]/);
     await choose(page, reciter);
