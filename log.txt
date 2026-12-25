@@ -1,0 +1,301 @@
+
+Running 30 tests using 2 workers
+
+  ✓   2 [iphone] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (10.3s)
+  ✓   1 [iphone] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (10.3s)
+  ✓   3 [iphone] › four.spec.ts:27:3 › the account is one line (1.8s)
+  ✓   4 [iphone] › four.spec.ts:27:3 › the account is one line (1.8s)
+  ✓   6 [iphone] › four.spec.ts:39:3 › three looks (1.6s)
+  ✓   5 [iphone] › four.spec.ts:39:3 › three looks (1.7s)
+  ✘   7 [iphone] › four.spec.ts:49:3 › continue reading (11.8s)
+  ✘   8 [iphone] › four.spec.ts:49:3 › continue reading (11.8s)
+  ✘  10 [iphone] › four.spec.ts:49:3 › continue reading (retry #1) (41.3s)
+  ✘   9 [iphone] › four.spec.ts:49:3 › continue reading (retry #1) (41.3s)
+  ✓  11 [iphone] › four.spec.ts:75:3 › the lighter font (846ms)
+  ✓  12 [iphone] › four.spec.ts:75:3 › the lighter font (892ms)
+  ✓  14 [laptop] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (5.4s)
+  ✓  15 [laptop] › four.spec.ts:27:3 › the account is one line (555ms)
+  ✓  13 [iphone] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (6.2s)
+  ✓  16 [laptop] › four.spec.ts:39:3 › three looks (1.1s)
+  ✓  17 [iphone] › four.spec.ts:27:3 › the account is one line (1.4s)
+  ✓  19 [iphone] › four.spec.ts:39:3 › three looks (1.3s)
+  ✘  18 [laptop] › four.spec.ts:49:3 › continue reading (8.6s)
+  ✘  21 [laptop] › four.spec.ts:49:3 › continue reading (retry #1) (8.5s)
+  ✓  22 [laptop] › four.spec.ts:75:3 › the lighter font (377ms)
+  ✓  23 [laptop] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (5.1s)
+  ✓  24 [laptop] › four.spec.ts:27:3 › the account is one line (552ms)
+  ✘  20 [iphone] › four.spec.ts:49:3 › continue reading (22.5s)
+  ✓  25 [laptop] › four.spec.ts:39:3 › three looks (1.0s)
+  ✘  27 [laptop] › four.spec.ts:49:3 › continue reading (8.5s)
+  ✘  26 [iphone] › four.spec.ts:49:3 › continue reading (retry #1) (11.4s)
+  ✓  29 [iphone] › four.spec.ts:75:3 › the lighter font (547ms)
+  ✘  28 [laptop] › four.spec.ts:49:3 › continue reading (retry #1) (8.5s)
+  ✓  30 [laptop] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (5.1s)
+  ✓  32 [laptop] › four.spec.ts:75:3 › the lighter font (435ms)
+  ✓  31 [laptop] › four.spec.ts:27:3 › the account is one line (678ms)
+  ✓  33 [laptop] › four.spec.ts:39:3 › three looks (900ms)
+  ✘  34 [laptop] › four.spec.ts:49:3 › continue reading (8.3s)
+  ✘  35 [laptop] › four.spec.ts:49:3 › continue reading (retry #1) (8.4s)
+  ✓  36 [laptop] › four.spec.ts:75:3 › the lighter font (363ms)
+
+
+  1) [iphone] › four.spec.ts:49:3 › continue reading ───────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "18:24"
+    Received: "18:23"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      62 |       await page.waitForTimeout(200);
+      63 |     }
+    > 64 |     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
+         |                                                                                                                         ^
+      65 |     await page.goto("/ar");
+      66 |     const b = page.locator("[data-hero-read]");
+      67 |     await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:64:121
+
+    Error Context: test-results/four-continue-reading-iphone/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "18:24"
+    Received: "18:23"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      62 |       await page.waitForTimeout(200);
+      63 |     }
+    > 64 |     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
+         |                                                                                                                         ^
+      65 |     await page.goto("/ar");
+      66 |     const b = page.locator("[data-hero-read]");
+      67 |     await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:64:121
+
+    Error Context: test-results/four-continue-reading-iphone-retry1/error-context.md
+
+  2) [iphone] › four.spec.ts:49:3 › continue reading ───────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "18:24"
+    Received: "18:23"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      62 |       await page.waitForTimeout(200);
+      63 |     }
+    > 64 |     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
+         |                                                                                                                         ^
+      65 |     await page.goto("/ar");
+      66 |     const b = page.locator("[data-hero-read]");
+      67 |     await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:64:121
+
+    Error Context: test-results/four-continue-reading-iphone-repeat1/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "18:24"
+    Received: "18:23"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      62 |       await page.waitForTimeout(200);
+      63 |     }
+    > 64 |     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
+         |                                                                                                                         ^
+      65 |     await page.goto("/ar");
+      66 |     const b = page.locator("[data-hero-read]");
+      67 |     await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:64:121
+
+    Error Context: test-results/four-continue-reading-iphone-retry1-repeat1/error-context.md
+
+  3) [iphone] › four.spec.ts:49:3 › continue reading ───────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "18:24"
+    Received: "18:23"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      62 |       await page.waitForTimeout(200);
+      63 |     }
+    > 64 |     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
+         |                                                                                                                         ^
+      65 |     await page.goto("/ar");
+      66 |     const b = page.locator("[data-hero-read]");
+      67 |     await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:64:121
+
+    Error Context: test-results/four-continue-reading-iphone-repeat2/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "18:24"
+    Received: "18:23"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      62 |       await page.waitForTimeout(200);
+      63 |     }
+    > 64 |     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
+         |                                                                                                                         ^
+      65 |     await page.goto("/ar");
+      66 |     const b = page.locator("[data-hero-read]");
+      67 |     await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:64:121
+
+    Error Context: test-results/four-continue-reading-iphone-retry1-repeat2/error-context.md
+
+  4) [laptop] › four.spec.ts:49:3 › continue reading ───────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "18:24"
+    Received: "18:23"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      55 |     await page.waitForTimeout(1500);
+      56 |     await page.locator('[data-verse="18:24"]').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.21, behavior: "instant" }));
+    > 57 |     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
+         |                                                                                                                         ^
+      58 |     await page.waitForTimeout(1500);
+      59 |     // A small move up and down, as when reading, comes back to the same ayah.
+      60 |     for (const by of [120, -120, -160, 160]) {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:57:121
+
+    Error Context: test-results/four-continue-reading-laptop/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "18:24"
+    Received: "18:23"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      55 |     await page.waitForTimeout(1500);
+      56 |     await page.locator('[data-verse="18:24"]').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.21, behavior: "instant" }));
+    > 57 |     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
+         |                                                                                                                         ^
+      58 |     await page.waitForTimeout(1500);
+      59 |     // A small move up and down, as when reading, comes back to the same ayah.
+      60 |     for (const by of [120, -120, -160, 160]) {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:57:121
+
+    Error Context: test-results/four-continue-reading-laptop-retry1/error-context.md
+
+  5) [laptop] › four.spec.ts:49:3 › continue reading ───────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "18:24"
+    Received: "18:23"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      55 |     await page.waitForTimeout(1500);
+      56 |     await page.locator('[data-verse="18:24"]').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.21, behavior: "instant" }));
+    > 57 |     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
+         |                                                                                                                         ^
+      58 |     await page.waitForTimeout(1500);
+      59 |     // A small move up and down, as when reading, comes back to the same ayah.
+      60 |     for (const by of [120, -120, -160, 160]) {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:57:121
+
+    Error Context: test-results/four-continue-reading-laptop-repeat1/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "18:24"
+    Received: "18:23"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      55 |     await page.waitForTimeout(1500);
+      56 |     await page.locator('[data-verse="18:24"]').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.21, behavior: "instant" }));
+    > 57 |     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
+         |                                                                                                                         ^
+      58 |     await page.waitForTimeout(1500);
+      59 |     // A small move up and down, as when reading, comes back to the same ayah.
+      60 |     for (const by of [120, -120, -160, 160]) {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:57:121
+
+    Error Context: test-results/four-continue-reading-laptop-retry1-repeat1/error-context.md
+
+  6) [laptop] › four.spec.ts:49:3 › continue reading ───────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "18:24"
+    Received: "18:23"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      55 |     await page.waitForTimeout(1500);
+      56 |     await page.locator('[data-verse="18:24"]').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.21, behavior: "instant" }));
+    > 57 |     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
+         |                                                                                                                         ^
+      58 |     await page.waitForTimeout(1500);
+      59 |     // A small move up and down, as when reading, comes back to the same ayah.
+      60 |     for (const by of [120, -120, -160, 160]) {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:57:121
+
+    Error Context: test-results/four-continue-reading-laptop-repeat2/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "18:24"
+    Received: "18:23"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      55 |     await page.waitForTimeout(1500);
+      56 |     await page.locator('[data-verse="18:24"]').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.21, behavior: "instant" }));
+    > 57 |     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
+         |                                                                                                                         ^
+      58 |     await page.waitForTimeout(1500);
+      59 |     // A small move up and down, as when reading, comes back to the same ayah.
+      60 |     for (const by of [120, -120, -160, 160]) {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:57:121
+
+    Error Context: test-results/four-continue-reading-laptop-retry1-repeat2/error-context.md
+
+  6 failed
+    [iphone] › four.spec.ts:49:3 › continue reading ────────────────────────────────────────────────
+    [iphone] › four.spec.ts:49:3 › continue reading ────────────────────────────────────────────────
+    [iphone] › four.spec.ts:49:3 › continue reading ────────────────────────────────────────────────
+    [laptop] › four.spec.ts:49:3 › continue reading ────────────────────────────────────────────────
+    [laptop] › four.spec.ts:49:3 › continue reading ────────────────────────────────────────────────
+    [laptop] › four.spec.ts:49:3 › continue reading ────────────────────────────────────────────────
+  24 passed (2.3m)
