@@ -36,6 +36,7 @@ const meanings =
         ]
       : [];
 import QuranIdAccount from "./QuranIdAccount.astro";
+import ReciterPicker from "./ReciterPicker.astro";
 ---
 
 <div class="toolbar" role="toolbar" aria-label={t(locale, "reader.settings")}>
@@ -47,13 +48,7 @@ import QuranIdAccount from "./QuranIdAccount.astro";
           <Icon name="play" />
           <span class="visually-hidden">{t(locale, "quran.listen")}</span>
         </button>
-        <label class="picker" hidden data-recitation-picker data-surah={playSurah} data-default-recitation={defaultRecitation.id}>
-          <span class="picker-label">
-            <Icon name="mic" />
-            <span class="visually-hidden">{t(locale, "audio.reciter")}</span>
-          </span>
-          <select class="input" data-label-words={t(locale, "audio.wordByWord")} data-label-follow={t(locale, "audio.followAlong")} data-label-other={t(locale, "audio.otherRecitations")} data-locale={locale}></select>
-        </label>
+        <ReciterPicker locale={locale} surah={playSurah} />
       </div>
     )
   }
@@ -241,7 +236,6 @@ import QuranIdAccount from "./QuranIdAccount.astro";
 <script>
   import "../scripts/reader";
   import "../scripts/offline-download";
-  import "../scripts/recitation-picker";
   import "../scripts/qcom-reader";
   import "../scripts/memorize";
   import "../scripts/meanings";
@@ -373,12 +367,6 @@ import QuranIdAccount from "./QuranIdAccount.astro";
   .qc-info {
     margin-block: var(--space-3);
   }
-  .picker select {
-    min-block-size: 2.5rem;
-    max-inline-size: 100%;
-    font-size: var(--text-sm);
-  }
-  .picker[hidden],
   .offline[hidden],
   .offline [hidden] {
     display: none;
