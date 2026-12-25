@@ -33,6 +33,21 @@ for (const [locale, typed, theme] of [["ar", "منشا"], ["ar", "عبدالبا
     await look(page, `${id}-3typed`);
     console.log(id, JSON.stringify((await page.locator(".rp-row:not([hidden])").allInnerTexts()).slice(0, 12)));
   });
+test("no page wider than the phone", async ({ page }) => {
+  await quiet(page);
+  for (const l of ["ar", "en", "fr", "ru", "de", "id", "tr", "ur", "fa", "bn", "th", "zh", "es", "vi"]) {
+    await page.goto(`/${l}/quran/112`);
+    if (!(await page.locator("[data-recitation-picker] > summary").isVisible().catch(() => false))) await page.waitForTimeout(800);
+    const w = await page.evaluate(() => {
+      const now = document.querySelector("[data-rp-now]");
+      const over = () => document.documentElement.scrollWidth - document.documentElement.clientWidth;
+      const a = over();
+      if (now) now.textContent = "محمد صديق المنشاوي Abdulbasit Abdulsamad - Rewayat Warsh A'n Nafi' Men Tariq Alazraq";
+      return [a, over(), innerWidth, !!now];
+    });
+    console.log("width", l, JSON.stringify(w));
+  }
+});
 test("with the keyboard open (stand-in)", async ({ page }) => {
   await quiet(page);
   await page.addInitScript(() => {
@@ -45,8 +60,8 @@ test("with the keyboard open (stand-in)", async ({ page }) => {
   await page.locator(".rp-search").click();
   await set(340, 60);
   await page.locator(".rp-search").fill("ياسر");
-  await look(page, "keyboard-1up");
+  await look(page, test.info().project.name + "-keyboard-1up");
   await page.locator(".rp-search").blur();
   await set(659, 0);
-  await look(page, "keyboard-2down");
+  await look(page, test.info().project.name + "-keyboard-2down");
 });
