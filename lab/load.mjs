@@ -1,0 +1,16 @@
+import { readFileSync, readdirSync } from "node:fs";
+const N = 2000;
+const pair = async () => { const k = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]); return Buffer.from(await crypto.subtle.exportKey("raw", k.publicKey)).toString("base64url"); };
+const key = await pair();
+const cpu = () => { let t = 0; for (const p of readdirSync("/proc").filter((x) => /^\d+$/.test(x))) try { if (!readFileSync(`/proc/${p}/cmdline`, "utf8").includes("workerd")) continue; const f = readFileSync(`/proc/${p}/stat`, "utf8").split(") ")[1].split(" "); t += Number(f[11]) + Number(f[12]); } catch {} return t * 10; };
+const at = Math.floor(Date.now() / 60000) + 3;
+const c0 = cpu(), t0 = Date.now(); let ok = 0, next = 0;
+await Promise.all(Array.from({ length: 20 }, async () => { while (next < N) { const i = next++; const r = await fetch("http://127.0.0.1:4321/push/subscription", { method: "POST", headers: { origin: "http://localhost:4321", "content-type": "application/json" }, body: JSON.stringify({ endpoint: `http://127.0.0.1:9100/${i}`, p256dh: key, auth: "BTBZMqHH6r4Tts7J_aSIgg", lang: "ar", times: [at, at + 1440] }) }); if (r.ok) ok++; else if (i < 3) console.log(r.status, await r.text()); } }));
+console.log(`subscribed ${ok} in ${((Date.now() - t0) / 1000).toFixed(1)} s, workerd cpu ${((cpu() - c0) / N).toFixed(2)} ms each; ${((at * 60000 - Date.now()) / 1000).toFixed(0)} s left before the minute`);
+await new Promise((r) => setTimeout(r, at * 60000 - Date.now() - 1000));
+const c1 = cpu();
+const hits = () => readFileSync("/tmp/hits.txt", "utf8").trim().split("\n").map((l) => l.split(" ")).filter((h) => h[1] === "fajr");
+for (let i = 0; i < 240 && hits().length < ok; i++) await new Promise((r) => setTimeout(r, 1000));
+const h = hits(), t = h.map((x) => (Number(x[0]) - at * 60000) / 1000);
+console.log(`reminders ${h.length} of ${ok}; first after ${Math.min(...t).toFixed(2)} s, last after ${Math.max(...t).toFixed(1)} s; ${(h.length / (Math.max(...t) - Math.min(...t))).toFixed(0)} a second; at once at most ${Math.max(...h.map((x) => +x[2]))}; workerd cpu ${((cpu() - c1) / h.length).toFixed(2)} ms each`);
+process.exit(0);
