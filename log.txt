@@ -1,0 +1,15 @@
+
+Running 10 tests using 2 workers
+
+  ✓   2 [laptop] › lists.spec.ts:9:3 › hifz (1.4s)
+  ✓   3 [laptop] › lists.spec.ts:9:3 › media (993ms)
+  ✓   4 [laptop] › lists.spec.ts:9:3 › hijri (828ms)
+  ✓   5 [laptop] › lists.spec.ts:9:3 › check (1.0s)
+  ✓   6 [laptop] › lists.spec.ts:21:1 › tour (2.7s)
+  ✓   1 [iphone] › lists.spec.ts:9:3 › hifz (7.6s)
+  ✓   7 [iphone] › lists.spec.ts:9:3 › media (3.2s)
+  ✓   8 [iphone] › lists.spec.ts:9:3 › hijri (1.2s)
+  ✓   9 [iphone] › lists.spec.ts:9:3 › check (1.1s)
+  ✓  10 [iphone] › lists.spec.ts:21:1 › tour (2.9s)
+
+  10 passed (16.9s)
