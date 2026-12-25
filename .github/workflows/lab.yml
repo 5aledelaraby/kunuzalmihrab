@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: feat/reciter-search
+          ref: feat/reciter-list-everywhere
       - uses: actions/checkout@v4
         with:
           path: .lab
@@ -37,7 +37,9 @@ jobs:
           import base from "./playwright.config";
           export default { ...base, testDir: "shots", retries: 0, projects: [
             { name: "iphone", use: { ...devices["iPhone 15 Pro"] } },
-            { name: "desktop", grep: /desk/, use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } } } ] };
+            { name: "android", use: { ...devices["Pixel 7"] } },
+            { name: "laptop", use: { ...devices["Desktop Chrome"], viewport: { width: 1366, height: 700 } } },
+            { name: "mac", use: { ...devices["Desktop Safari"], viewport: { width: 1366, height: 700 } } } ] };
           X
           mkdir -p /tmp/out
           cd apps/website && OUT=/tmp/out pnpm exec playwright test -c shots.config.ts 2>&1 | tee /tmp/out/shots.txt
@@ -50,7 +52,7 @@ jobs:
           import base from "./playwright.config";
           export default { ...base, retries: 1, projects: [{ name: "iphone", use: { ...devices["iPhone 15 Pro"] } }] };
           X
-          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts site audio keyboard reading-tools books 2>&1 | tee /tmp/out/suite.txt
+          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts e2e/site.spec.ts e2e/audio.spec.ts e2e/keyboard.spec.ts e2e/reading-tools.spec.ts e2e/books.spec.ts e2e/reciter-list.spec.ts 2>&1 | tee /tmp/out/suite.txt
       - name: Hand the results back on their own branch
         if: always()
         run: |

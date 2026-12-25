@@ -1,67 +1,81 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
 const OUT = process.env.OUT!;
 const quiet = (page: Page, theme?: string) =>
   page.addInitScript((t) => {
     localStorage.setItem("kunuz:v2:install", JSON.stringify({ closed: Date.now() }));
     if (t) localStorage.setItem("kunuz:v1:theme2", JSON.stringify(t));
   }, theme);
-async function look(page: Page, id: string) {
+async function look(page: Page, id: string, box?: string) {
+  id = `${test.info().project.name}-${id}`;
   await page.waitForTimeout(400);
   await page.screenshot({ path: `${OUT}/${id}.jpg`, type: "jpeg", quality: 70, scale: "css" });
   const facts = await page.evaluate(() => {
-    const q = (s: string) => document.querySelector<HTMLElement>(s);
-    const r = (s: string) => { const b = q(s)?.getBoundingClientRect(); return b && [b.x, b.y, b.width, b.height].map(Math.round); };
-    return { inner: [innerWidth, innerHeight], over: document.documentElement.scrollWidth - document.documentElement.clientWidth, font: q(".rp-search") && getComputedStyle(q(".rp-search")!).fontSize, sheet: r(".rp-sheet"), search: r(".rp-search"), close: r(".rp-sheet > .sheet-close"), list: r(".rp-list"), rows: document.querySelectorAll(".rp-row:not([hidden])").length, now: q("[data-rp-now]")?.textContent, status: q("[data-rp-status]")?.textContent };
+    const r = (s: string) => { const b = [...document.querySelectorAll<HTMLElement>(s)].find((e) => e.getClientRects().length)?.getBoundingClientRect(); return b && [b.x, b.y, b.width, b.height].map(Math.round); };
+    return { inner: [innerWidth, innerHeight], over: document.documentElement.scrollWidth - document.documentElement.clientWidth, sheet: r(".list-sheet, .player-sheet"), search: r(".sl-search"), list: r(".sl-list"), who: r(".player-who"), player: r(".player"), rows: [...document.querySelectorAll(".sl-row")].filter((e) => e.getClientRects().length).length, focus: document.activeElement?.className };
   });
   console.log(id, JSON.stringify(facts));
-}
-for (const [locale, typed, theme] of [["ar", "منشا"], ["ar", "عبدالباسط", "dark"], ["ar", "حصرى", "sepia"], ["en", "basit"], ["ur", "العفاسی"], ["vi", "sudais"], ["fa", "xqzt"]] as const)
-  test(`${locale} ${theme ?? "auto"} desk`, async ({ page }, info) => {
-    const id = `${info.project.name}-${locale}-${theme ?? "auto"}`;
-    await quiet(page, theme);
-    await page.goto(`/${locale}/quran/38`);
-    const button = page.locator("[data-recitation-picker] > summary");
-    await button.waitFor();
-    await button.scrollIntoViewIfNeeded();
-    await look(page, `${id}-1closed`);
-    await button.click();
-    await look(page, `${id}-2open`);
-    const axe = await new AxeBuilder({ page }).include("[data-recitation-picker]").analyze();
+  if (box) {
+    const axe = await new AxeBuilder({ page }).include(box).analyze();
     console.log(id, "axe", JSON.stringify(axe.violations.map((v) => [v.id, v.nodes.length, v.nodes[0]?.html.slice(0, 160), v.nodes[0]?.failureSummary?.slice(0, 200)])));
-    await page.locator(".rp-search").fill(typed);
-    await look(page, `${id}-3typed`);
-    console.log(id, JSON.stringify((await page.locator(".rp-row:not([hidden])").allInnerTexts()).slice(0, 12)));
-  });
-test("no page wider than the phone", async ({ page }) => {
-  await quiet(page);
-  for (const l of ["ar", "en", "fr", "ru", "de", "id", "tr", "ur", "fa", "bn", "th", "zh", "es", "vi"]) {
-    await page.goto(`/${l}/quran/112`);
-    if (!(await page.locator("[data-recitation-picker] > summary").isVisible().catch(() => false))) await page.waitForTimeout(800);
-    const w = await page.evaluate(() => {
-      const now = document.querySelector("[data-rp-now]");
-      const over = () => document.documentElement.scrollWidth - document.documentElement.clientWidth;
-      const a = over();
-      if (now) now.textContent = "محمد صديق المنشاوي Abdulbasit Abdulsamad - Rewayat Warsh A'n Nafi' Men Tariq Alazraq";
-      return [a, over(), innerWidth, !!now];
-    });
-    console.log("width", l, JSON.stringify(w));
   }
+}
+async function play(page: Page, path: string) {
+  const body = readFileSync("e2e/fixtures/silence.mp3");
+  await page.route("**/*.mp3", (r) => r.fulfill({ body, contentType: "audio/mpeg" }));
+  await page.goto(path);
+  await page.locator("[data-play-surah]").click();
+  await page.locator(".player").waitFor();
+}
+for (const [l, theme] of [["ar", ""], ["ar", "light"], ["ar", "dark"], ["en", ""]])
+  test(`player ${l} ${theme}`, async ({ page }) => {
+    await quiet(page, theme);
+    await play(page, `/${l}/quran/38`);
+    const n = `player-${l}${theme}`;
+    await look(page, `${n}-1bar`, ".player");
+    await page.locator(".player-who").click();
+    await look(page, `${n}-2list`, ".player-sheet");
+    await page.locator(".sl-search").first().fill(l === "ar" ? "منشا" : "basit");
+    await look(page, `${n}-3typed`);
+    await page.keyboard.press("Escape");
+    await page.locator("[data-testid=player-options]").click();
+    await page.locator(".sheet-link").click();
+    await look(page, `${n}-4options`);
+    await page.keyboard.press("Escape");
+    await page.locator("[data-testid=player-expand]").click();
+    await look(page, `${n}-5full`, ".np-who");
+  });
+for (const [l, p] of [["ar", "hifz"], ["ar", "media"], ["en", "hifz"], ["vi", "hifz"], ["en", "media"]])
+  test(`form ${l} ${p}`, async ({ page }) => {
+    await quiet(page);
+    await page.route("**/audio-timing/reads.json", (r) => r.fulfill({ json: { recitations: [900001,900002,900003,900004,900005,900006,900007,900008,900009,900010,900011,900012,123,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] } }));
+    await page.goto(`/${l}/${p}`);
+    const f = page.locator("select[data-reciter] + details");
+    await f.waitFor({ state: "attached" });
+    await f.scrollIntoViewIfNeeded();
+    await look(page, `${p}-${l}-1closed`, "select[data-reciter] + details");
+    await f.locator("summary").click();
+    await look(page, `${p}-${l}-2open`, "select[data-reciter] + details");
+    await f.locator(".sl-search").fill("عبدالباسط");
+    await look(page, `${p}-${l}-3typed`);
+  });
+test("surah page", async ({ page }) => {
+  await quiet(page);
+  await page.goto("/ar/quran/38");
+  await page.locator("[data-recitation-picker] > summary").click();
+  await look(page, "surah-2open", "[data-recitation-picker]");
 });
-test("with the keyboard open (stand-in)", async ({ page }) => {
+test("player sheet with the keyboard open (stand-in)", async ({ page }) => {
   await quiet(page);
   await page.addInitScript(() => {
     const view = Object.assign(new EventTarget(), { height: innerHeight, width: innerWidth, offsetTop: 0, offsetLeft: 0, scale: 1 });
     Object.defineProperty(window, "visualViewport", { value: view, configurable: true });
   });
-  await page.goto("/ar/quran/38");
-  await page.locator("[data-recitation-picker] > summary").click();
-  const set = (h: number, top: number) => page.evaluate(([h, top]) => { const v = visualViewport as any; v.height = h; v.offsetTop = top; v.dispatchEvent(new Event("resize")); }, [h, top]);
-  await page.locator(".rp-search").click();
-  await set(340, 60);
-  await page.locator(".rp-search").fill("ياسر");
-  await look(page, test.info().project.name + "-keyboard-1up");
-  await page.locator(".rp-search").blur();
-  await set(659, 0);
-  await look(page, test.info().project.name + "-keyboard-2down");
+  await play(page, "/ar/quran/38");
+  await page.locator(".player-who").click();
+  await page.locator(".sl-search").first().click();
+  await page.evaluate(() => { const v = visualViewport as any; v.height = 340; v.offsetTop = 60; v.dispatchEvent(new Event("resize")); });
+  await page.locator(".sl-search").first().fill("ياسر");
+  await look(page, "keyboard");
 });
