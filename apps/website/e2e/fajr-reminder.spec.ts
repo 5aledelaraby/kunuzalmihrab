@@ -28,6 +28,8 @@ async function browser(page: Page, permission: NotificationPermission = "granted
     };
     const ready = Promise.resolve({ pushManager });
     Object.assign(window, { Notification, PushManager: class {} });
+    // On an iPhone: opened from the Home Screen, the only place where notifications exist.
+    Object.defineProperty(navigator, "standalone", { get: () => true, configurable: true });
     const target = navigator.serviceWorker ?? new EventTarget();
     Object.defineProperty(target, "ready", { get: () => ready });
     Object.defineProperty(navigator, "serviceWorker", { get: () => target });
@@ -57,6 +59,8 @@ test.describe("the reminder before Fajr", () => {
     await place(page);
     await page.goto("/ar/prayer");
     await expect(toggle(page)).not.toBeChecked();
+    // One line of a card, not a screenful.
+    expect((await page.locator("[data-remind]").boundingBox())!.height).toBeLessThan(160);
     expect(await page.evaluate(() => Notification.permission)).toBe("default");
     expect(sent).toHaveLength(0);
     await toggle(page).click();
