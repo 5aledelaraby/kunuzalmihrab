@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type * as MicAudio from "../../src/lib/mic-audio";
 import type * as Phone from "../../src/scripts/hifz/phone";
+import { hearsOnce } from "../../src/lib/web-speech";
 import { Phrase } from "../../src/scripts/voice-clip";
 import type * as Voice from "../../src/scripts/voice-search";
 import { fakeRecognition, type Kind } from "./fake-recognition";
@@ -212,6 +213,32 @@ describe("on iPhone", () => {
     listener.close();
     expect(heard).toEqual(["قل"]);
     expect(rec.voice.said).toEqual([]);
+  });
+});
+
+describe("which devices hear only once", () => {
+  const says = (userAgent: string, maxTouchPoints: number) => {
+    vi.stubGlobal("navigator", { userAgent, maxTouchPoints });
+    return hearsOnce();
+  };
+  const like = (system: string, end: string) =>
+    `Mozilla/5.0 (${system}) AppleWebKit/605.1.15 (KHTML, like Gecko) ${end}`;
+  const PHONE = "iPhone; CPU iPhone OS 18_7 like Mac OS X";
+  const MAC = "Macintosh; Intel Mac OS X 10_15_7";
+
+  it("an iPhone, also when its browser says it is a computer", () => {
+    expect(says(IPHONE, 5)).toBe(true);
+    expect(says(like(PHONE, "CriOS/143.0.7499.92 Mobile/15E148 Safari/604.1"), 5)).toBe(true);
+    // Chrome with the desktop site asked for, then Safari with it.
+    expect(says(like(MAC, "CriOS/143 Version/11.1.1 Safari/605.1.15"), 5)).toBe(true);
+    expect(says(like(MAC, "Version/27.2 Safari/605.1.15"), 5)).toBe(true);
+  });
+
+  it("not an older iPhone, a Mac or another computer", () => {
+    expect(says(like(PHONE, "Version/26.5 Mobile/15E148 Safari/604.1"), 5)).toBe(false);
+    expect(says(like(MAC, "Version/26.5 Safari/605.1.15"), 5)).toBe(false);
+    expect(says(like(MAC, "Version/27.2 Safari/605.1.15"), 0)).toBe(false);
+    expect(says(CHROME, 10)).toBe(false);
   });
 });
 
