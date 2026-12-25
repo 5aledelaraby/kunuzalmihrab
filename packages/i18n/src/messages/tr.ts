@@ -285,7 +285,6 @@ export const tr: Translated = {
   "search.none": "Sonuç yok.",
   "search.voice": "Sesle ara",
   "search.voiceNow": "Şimdi konuşun…",
-  "search.voiceCue": "Buyurun",
   "search.voiceSilent": "Hiçbir şey duyulmadı. Mikrofona basıp yeniden deneyin.",
   "search.voiceDenied":
     "Tarayıcı ayarlarından bu sitenin mikrofonu kullanmasına izin verin, sonra yeniden deneyin.",

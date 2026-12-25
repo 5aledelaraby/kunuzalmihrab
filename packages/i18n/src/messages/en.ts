@@ -295,7 +295,6 @@ export const en: Record<MessageKey, string> = {
   "search.none": "No results.",
   "search.voice": "Search by voice",
   "search.voiceNow": "Speak now…",
-  "search.voiceCue": "Go ahead",
   "search.voiceSilent": "Nothing was heard. Press the microphone and try again.",
   "search.voiceDenied": "Allow this site to use the microphone in your browser settings, then try again.",
   "search.voiceFailed": "Voice search is not available here now.",

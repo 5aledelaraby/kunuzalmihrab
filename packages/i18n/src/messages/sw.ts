@@ -285,7 +285,6 @@ export const sw: Translated = {
   "search.none": "Hakuna matokeo.",
   "search.voice": "Tafuta kwa sauti",
   "search.voiceNow": "Sema sasa…",
-  "search.voiceCue": "Karibu",
   "search.voiceSilent": "Hakuna kilichosikika. Bonyeza maikrofoni ujaribu tena.",
   "search.voiceDenied":
     "Ruhusu tovuti hii kutumia maikrofoni katika mipangilio ya kivinjari, kisha ujaribu tena.",

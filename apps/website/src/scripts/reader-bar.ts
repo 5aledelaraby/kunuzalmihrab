@@ -4,6 +4,11 @@
  */
 
 const fmt = (n: number) => (document.documentElement.lang === "ar" ? n.toLocaleString("ar-EG") : String(n));
+/** Where the bar folds on the way down, and where it opens again on the way up. Folding makes the page a
+ *  little shorter and the browser moves it back by as much: with one line for both, a page left at that line
+ *  folded and opened for ever. */
+const FOLD = 160;
+const OPEN = 110;
 let raf = 0;
 let last = "";
 
@@ -12,8 +17,9 @@ function update() {
   const bar = document.querySelector<HTMLElement>("[data-reader-bar]");
   if (!bar) return;
   // Full bar (with the view tabs) at the top of the page; compact once reading has started.
-  const compact = window.scrollY > 160;
-  if (bar.classList.contains("is-compact") !== compact) bar.classList.toggle("is-compact", compact);
+  const folded = bar.classList.contains("is-compact");
+  const compact = window.scrollY > (folded ? OPEN : FOLD);
+  if (folded !== compact) bar.classList.toggle("is-compact", compact);
   const top = bar.getBoundingClientRect().bottom + 8;
   // What is shown now: mushaf pages in reading view, ayahs otherwise.
   const items = document.querySelectorAll<HTMLElement>(

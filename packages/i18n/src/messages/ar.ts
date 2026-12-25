@@ -295,7 +295,6 @@ export const ar = {
   "search.none": "لا توجد نتائج.",
   "search.voice": "ابحث بصوتك",
   "search.voiceNow": "تكلّم الآن…",
-  "search.voiceCue": "تفضّل",
   "search.voiceSilent": "لم نسمع شيئًا. اضغط الميكروفون وأعد المحاولة.",
   "search.voiceDenied": "اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح ثم أعد المحاولة.",
   "search.voiceFailed": "البحث بالصوت غير متاح هنا الآن.",

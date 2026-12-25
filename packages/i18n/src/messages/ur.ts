@@ -286,7 +286,6 @@ export const ur: Translated = {
   "search.none": "کوئی نتیجہ نہیں۔",
   "search.voice": "آواز سے تلاش کریں",
   "search.voiceNow": "اب بولیں…",
-  "search.voiceCue": "فرمائیے",
   "search.voiceSilent": "کچھ سنائی نہیں دیا۔ مائیکروفون دبا کر دوبارہ کوشش کریں۔",
   "search.voiceDenied":
     "براؤزر کی ترتیبات میں اس سائٹ کو مائیکروفون استعمال کرنے کی اجازت دیں، پھر دوبارہ کوشش کریں۔",

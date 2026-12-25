@@ -335,7 +335,8 @@ function ended(r: Round) {
 
 /** The search by voice (voice-search.ts) hears with the page's round while there is one, and leaves it open. */
 keepRound((said, failed) => {
-  if (!ear.round || ear.user) return null;
+  // A round that never gave a word may be a deaf one.
+  if (!ear.round?.heard || ear.user) return null;
   const listener = new PhoneListener(
     {
       now: () => 0,
