@@ -1,0 +1,70 @@
+name: Lab ease of use (temporary)
+on:
+  push:
+    branches: ["lab/ease"]
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: .lab
+      - id: r
+        run: echo "ref=$(cat .lab/lab/ref)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.r.outputs.ref }}
+          path: site
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: site/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: site
+      - run: bash scripts/fetch-private-data.sh
+        working-directory: site
+        env:
+          DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
+      - run: pnpm --filter @mihrab/website exec playwright install --with-deps webkit chromium > /dev/null
+        working-directory: site
+      - working-directory: site
+        run: |
+          pnpm db:seed:generate > /dev/null
+          pnpm --filter @mihrab/api db:local:reset > /dev/null
+          pnpm --filter @mihrab/website build > /tmp/build.log 2>&1 || { tail -50 /tmp/build.log; exit 1; }
+      - name: Run
+        working-directory: site/apps/website
+        run: |
+          mkdir -p /tmp/out shots && cp ../../../.lab/lab/*.spec.ts shots/
+          cat > shots.config.ts <<'X'
+          import { devices } from "@playwright/test";
+          import base from "./playwright.config";
+          export default { ...base, testDir: "shots", retries: 0, workers: 4, projects: [
+            { name: "iphone", use: { ...devices["iPhone 15 Pro"], deviceScaleFactor: 1 } },
+            { name: "android", grep: /@pick/, use: { ...devices["Pixel 7"], deviceScaleFactor: 1 } },
+            { name: "laptop", use: { ...devices["Desktop Chrome"], viewport: { width: 1366, height: 768 } } } ] };
+          X
+          OUT=/tmp/out pnpm exec playwright test -c shots.config.ts 2>&1 | tee /tmp/out/log.txt
+      - name: Suite on Safari's engine
+        if: ${{ !cancelled() && hashFiles('.lab/lab/suite') != '' }}
+        working-directory: site/apps/website
+        run: |
+          cat > playwright.webkit.config.ts <<'X'
+          import { devices } from "@playwright/test";
+          import base from "./playwright.config";
+          export default { ...base, retries: 1, projects: [{ name: "iphone", use: { ...devices["iPhone 15 Pro"] } }] };
+          X
+          pnpm exec playwright test -c playwright.webkit.config.ts $(cat ../../../.lab/lab/suite) 2>&1 | tee /tmp/out/suite.txt
+      - name: Hand the results back on their own branch
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cd /tmp/out && git init -q && git config user.name lab && git config user.email lab@users.noreply.github.com
+          git add -A && git commit -qm "lab results"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/lab-results/ease-${{ github.run_number }}
