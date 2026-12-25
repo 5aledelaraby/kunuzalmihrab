@@ -51,11 +51,17 @@ if (on.includes("continue"))
     await expect(page.locator("[data-hero-read]")).toHaveText("ابدأ القراءة");
     await page.goto("/ar/quran/18", { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
-    await page.locator('[data-verse="18:24"]').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.19, behavior: "instant" }));
+    await page.locator('[data-verse="18:24"]').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.21, behavior: "instant" }));
     await page.waitForTimeout(1500);
-    await page.locator('[data-verse="18:24"]').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.19, behavior: "instant" }));
+    await page.locator('[data-verse="18:24"]').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.21, behavior: "instant" }));
     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
     await page.waitForTimeout(1500);
+    // A small move up and down, as when reading, comes back to the same ayah.
+    for (const by of [120, -120, -160, 160]) {
+      await page.evaluate((y) => scrollBy({ top: y, behavior: "instant" }), by);
+      await page.waitForTimeout(200);
+    }
+    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
     await page.goto("/ar");
     const b = page.locator("[data-hero-read]");
     await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤");
