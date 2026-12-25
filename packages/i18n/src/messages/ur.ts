@@ -75,7 +75,6 @@ export const ur: Translated = {
   "theme.title": "انداز",
   "theme.auto": "خودکار",
   "theme.light": "روشن",
-  "theme.sepia": "سیپیا",
   "theme.dark": "تاریک",
   "quran.listen": "سورت سنیں",
   "quran.ayahs": "آیات",
