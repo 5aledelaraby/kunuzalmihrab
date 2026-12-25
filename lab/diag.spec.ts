@@ -1,5 +1,6 @@
-import { test } from "@playwright/test";
-for (const pause of [0, 1500]) test(`is the state kept over a reload, pause ${pause}`, async ({ page }) => {
+import { devices, test, webkit } from "@playwright/test";
+for (const pause of [0, 1500]) test(`is the state kept over a reload, pause ${pause}`, async () => {
+  const c = await webkit.launchPersistentContext("/tmp/w" + pause, { ...devices["iPhone 15 Pro"], defaultBrowserType: undefined, baseURL: "http://localhost:4321" } as never); const page = c.pages()[0] ?? (await c.newPage());
   page.on("console", (m) => console.log("PAGE", m.text().slice(0, 200)));
   await page.addInitScript(() => {
     class Notification { static permission = "granted"; static requestPermission() { return Promise.resolve("granted"); } }
