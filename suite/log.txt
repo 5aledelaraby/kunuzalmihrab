@@ -1,0 +1,122 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 40 tests using 2 workers
+
+  ✘   1 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (9.4s)
+  ✓   3 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (2.5s)
+  ✘   2 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (14.6s)
+  ✓   4 [iphone] › e2e/player-place.spec.ts:98:1 › listen from an ayah while the player is paused starts at that ayah (3.2s)
+  ✓   6 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (3.4s)
+  ✓   7 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (4.2s)
+  ✓   8 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (2.6s)
+  ✓   9 [iphone] › e2e/player-place.spec.ts:98:1 › listen from an ayah while the player is paused starts at that ayah (3.7s)
+  ✓   5 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (26.1s)
+  ✓  11 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (2.9s)
+  ✓  12 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (3.2s)
+  ✓  13 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (2.5s)
+  ✓  10 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (23.9s)
+  ✓  14 [iphone] › e2e/player-place.spec.ts:98:1 › listen from an ayah while the player is paused starts at that ayah (3.4s)
+  ✓  15 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (3.6s)
+  ✓  17 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (3.4s)
+  ✓  18 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (2.4s)
+  ✓  19 [iphone] › e2e/player-place.spec.ts:98:1 › listen from an ayah while the player is paused starts at that ayah (3.3s)
+  ✓  16 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (24.2s)
+  ✓  21 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (3.2s)
+  ✓  22 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (3.2s)
+  ✓  23 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (2.4s)
+  ✓  20 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (23.8s)
+  ✓  24 [iphone] › e2e/player-place.spec.ts:98:1 › listen from an ayah while the player is paused starts at that ayah (3.6s)
+  ✓  26 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (3.3s)
+  ✓  27 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (3.2s)
+  ✓  28 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (2.4s)
+  ✓  29 [iphone] › e2e/player-place.spec.ts:98:1 › listen from an ayah while the player is paused starts at that ayah (3.5s)
+  ✓  25 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (25.6s)
+  ✓  31 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (3.1s)
+  ✓  32 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (3.1s)
+  ✓  33 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (2.4s)
+  ✓  30 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (23.5s)
+  ✓  34 [iphone] › e2e/player-place.spec.ts:98:1 › listen from an ayah while the player is paused starts at that ayah (3.4s)
+  ✓  36 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (3.6s)
+  ✓  37 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (3.2s)
+  ✓  38 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (2.4s)
+  ✓  39 [iphone] › e2e/player-place.spec.ts:98:1 › listen from an ayah while the player is paused starts at that ayah (3.6s)
+  ✓  35 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (25.0s)
+  ✓  40 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (17.5s)
+
+
+  1) [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation ───────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('player-title')
+    Expected substring: "الفاتحة"
+    Received string:    "سورة آل عمران"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('player-title') with timeout 5000ms
+      - waiting for getByTestId('player-title')
+        10 × locator resolved to <strong data-testid="player-title">سورة البقرة</strong>
+           - unexpected value "سورة البقرة"
+        4 × locator resolved to <strong data-testid="player-title">سورة آل عمران</strong>
+          - unexpected value "سورة آل عمران"
+
+
+      62 |     expect(await page.evaluate(() => (window as unknown as { __marker?: boolean }).__marker)).toBe(true);
+      63 |     await expect(page.locator(".player")).toBeVisible();
+    > 64 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+         |                                                    ^
+      65 |   });
+      66 |
+      67 |   test("a reciter page plays a chosen surah from that recitation", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:64:52
+
+    Error Context: test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/ar\/books\/[a-z0-9-]+#\d+/
+    Received string:  "http://localhost:4321/ar/books/search?q=%D8%A5%D9%86%D9%85%D8%A7+%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84+%D8%A8%D8%A7%D9%84%D9%86%D9%8A%D8%A7%D8%AA"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        2 × locator resolved to <html lang="ar" dir="rtl" data-theme="light" data-install="ios-safari" data-astro-transition="forward">…</html>
+          - unexpected value "http://localhost:4321/ar/books/search?q=%D8%A5%D9%86%D9%85%D8%A7+%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84+%D8%A8%D8%A7%D9%84%D9%86%D9%8A%D8%A7%D8%AA"
+        2 × locator resolved to <html lang="ar" dir="rtl" class="is-going" data-theme="light" data-install="ios-safari" data-astro-transition="forward">…</html>
+          - unexpected value "http://localhost:4321/ar/books/search?q=%D8%A5%D9%86%D9%85%D8%A7+%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84+%D8%A8%D8%A7%D9%84%D9%86%D9%8A%D8%A7%D8%AA"
+
+
+      90 |   await expect(page).toHaveURL(/q=/);
+      91 |   await first.click();
+    > 92 |   await expect(page).toHaveURL(/\/ar\/books\/[a-z0-9-]+#\d+/);
+         |                      ^
+      93 |   await expect(text(page).locator("p").first()).toBeVisible();
+      94 | });
+      95 |
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/books.spec.ts:92:22
+
+    Error Context: test-results/books-words-are-found-acro-57ab1-result-opens-its-book-there-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/books-words-are-found-acro-57ab1-result-opens-its-book-there-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/books-words-are-found-acro-57ab1-result-opens-its-book-there-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation ────────
+    [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there 
+  38 passed (2.8m)
