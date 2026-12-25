@@ -3,13 +3,20 @@ on:
   push:
     branches: ["lab/live"]
 permissions:
-  contents: read
+  contents: write
 jobs:
   go:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
       - run: |
-          U=https://kunuzalmihrab.com/_astro/none-$RANDOM.css
-          for q in "" "" "" "?x=1" ""; do curl -s -o /dev/null -D - "$U$q" | grep -iE '^(HTTP|cf-cache|age|cache-control|cf-ray|etag)' | tr -d '\r' | tr '\n' ' '; echo; sleep 3; done
-          curl -s -o /dev/null -D - "https://kunuzalmihrab.com/_astro/Base.DLhoibvz.css?x=1" | grep -iE '^(HTTP|cf-cache|etag)'
+          mkdir -p /tmp/out && cd live && npm init -y >/dev/null && npm i -s @playwright/test && npx playwright install --with-deps webkit chromium >/dev/null
+          npx playwright test -c config.ts 2>&1 | tee /tmp/out/log.txt
+      - if: always()
+        run: |
+          cd /tmp/out && git init -q && git config user.name lab && git config user.email lab@users.noreply.github.com
+          git add -A && git commit -qm "lab results"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/lab-results/live-${{ github.run_number }}
