@@ -39,7 +39,6 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
     organizationJsonLd({ url: SITE_URL, name: t(locale, "brand.name"), alternateName: t(locale === "ar" ? "en" : "ar", "brand.name"), logo: `${SITE_URL.replace(/\/$/, "")}/icon-512.png`, sameAs: [OWNER.facebook] }),
   ]}
 >
-  <InstallGuide locale={locale} />
   <section class="hero">
     <div class="container hero-card">
       <div class="hero-inner">
@@ -131,8 +130,35 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
       </div>
     </div>
   </section>
+  <InstallGuide locale={locale} variant="line" />
 
   <div class="container">
+    {
+      policy.quranText && (
+        <section class="card daily" data-daily data-loading aria-labelledby="daily-title">
+          <div class="daily-head">
+            <h2 id="daily-title">
+              <Icon name="sparkle" />
+              {t(locale, "home.daily")}
+            </h2>
+            <a class="daily-ref" data-daily-ref href={`/${locale}/quran`} />
+          </div>
+          <p class="daily-text" lang="ar" dir="rtl" data-daily-text />
+          <p class="daily-tafsir" data-daily-tafsir />
+          <div class="daily-actions">
+            {policy.reciters && (
+              <button type="button" class="btn btn-primary" data-daily-play>
+                <Icon name="play" />
+                {t(locale, "home.dailyListen")}
+              </button>
+            )}
+            <button type="button" class="btn" data-daily-share>
+              {t(locale, "home.dailyShare")}
+            </button>
+          </div>
+        </section>
+      )
+    }
     <script is:inline>
       // The section's pictures are held back until the section reaches the screen (see the motion
       // block in this page's styles). This runs before the tiles are parsed, so nothing flashes.
@@ -212,32 +238,6 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
         start();
       });
     </script>
-    {
-      policy.quranText && (
-        <section class="card daily" data-daily data-loading aria-labelledby="daily-title">
-          <div class="daily-head">
-            <h2 id="daily-title">
-              <Icon name="sparkle" />
-              {t(locale, "home.daily")}
-            </h2>
-            <a class="daily-ref" data-daily-ref href={`/${locale}/quran`} />
-          </div>
-          <p class="daily-text" lang="ar" dir="rtl" data-daily-text />
-          <p class="daily-tafsir" data-daily-tafsir />
-          <div class="daily-actions">
-            {policy.reciters && (
-              <button type="button" class="btn btn-primary" data-daily-play>
-                <Icon name="play" />
-                {t(locale, "home.dailyListen")}
-              </button>
-            )}
-            <button type="button" class="btn" data-daily-share>
-              {t(locale, "home.dailyShare")}
-            </button>
-          </div>
-        </section>
-      )
-    }
     {
       policy.quranText && (
         <section class="home-quran" id="surahs" aria-labelledby="home-quran-title">
@@ -478,7 +478,7 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
   .daily {
     display: grid;
     gap: var(--space-3);
-    margin-block: var(--space-4);
+    margin-block: 0 var(--space-4);
     border-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
   }
   .daily-head {
