@@ -1,0 +1,630 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 80 tests using 2 workers, shard 1 of 3
+
+  ✓   1 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (8.2s)
+  ✓   3 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (4.3s)
+  ✘   4 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (7.3s)
+  ✘   2 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (23.7s)
+  ✓   6 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (retry #1) (9.0s)
+  ✘   5 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (retry #1) (10.5s)
+  ✓   8 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (2.5s)
+  ✓   7 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (3.7s)
+  ✓   9 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (3.3s)
+  ✓  10 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (4.4s)
+  ✓  12 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (2.7s)
+  ✓  13 [iphone] › e2e/books.spec.ts:6:1 › a book is found by its name or its author (2.0s)
+  ✓  14 [iphone] › e2e/books.spec.ts:18:1 › a book opens, goes on as one scrolls, and Back leads to its page (2.7s)
+  ✘  11 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (9.9s)
+  ✓  15 [iphone] › e2e/books.spec.ts:37:1 › contents lead to a chapter, and Back closes the sheet or returns to the place before (2.9s)
+  ✓  16 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (retry #1) (3.4s)
+  ✓  18 [iphone] › e2e/books.spec.ts:74:1 › words are found inside a book and highlighted where they stand (2.4s)
+  ✓  17 [iphone] › e2e/books.spec.ts:57:1 › the same button pressed twice, and one sheet after another, never leave the page stuck (5.6s)
+  ✓  20 [iphone] › e2e/books.spec.ts:96:1 › with a recitation open, the book's bar and a paragraph's actions stay in reach (5.7s)
+  ✘  19 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (9.7s)
+  ✓  21 [iphone] › e2e/books.spec.ts:112:1 › the player's options close at the first press over a book, and the book stays where it was (5.0s)
+  ✓  23 [iphone] › e2e/books.spec.ts:149:1 › a paragraph is bookmarked and found again on the library's front page (2.8s)
+  ✓  22 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (retry #1) (4.9s)
+  ✓  24 [iphone] › e2e/books.spec.ts:158:1 › the text size and the way of reading are kept (3.3s)
+  ✓  26 [iphone] › e2e/books.spec.ts:194:1 › a book's title is worded the way people search for it (2.2s)
+  ✓  25 [iphone] › e2e/books.spec.ts:174:1 › the library opens in every language, and its books in Arabic and English (3.7s)
+  ✓  28 [iphone] › e2e/continue.spec.ts:48:1 › the saved place is the ayah being read, also after a small move up or down (3.9s)
+  ✓  27 [iphone] › e2e/continue.spec.ts:28:1 › the first visit has the usual words, and a place left in a surah comes back on the button (12.6s)
+  ✓  30 [iphone] › e2e/continue.spec.ts:78:1 › the place is written in the page's language, beside the one of the recitation (2.7s)
+  ✓  31 [iphone] › e2e/continue.spec.ts:92:1 › a saved place that is not one changes nothing (3.3s)
+  ✓  32 [iphone] › e2e/continue.spec.ts:99:1 › coming back to the home page inside a visit brings the newest place (4.6s)
+  ✓  33 [iphone] › e2e/csp.spec.ts:16:3 › no script blocked by the CSP on /ar (2.4s)
+  ✓  34 [iphone] › e2e/csp.spec.ts:16:3 › no script blocked by the CSP on /en (2.5s)
+  ✓  35 [iphone] › e2e/csp.spec.ts:16:3 › no script blocked by the CSP on /ar/quran/36 (2.8s)
+  ✓  36 [iphone] › e2e/csp.spec.ts:16:3 › no script blocked by the CSP on /ar/prayer (2.1s)
+  ✓  37 [iphone] › e2e/csp.spec.ts:16:3 › no script blocked by the CSP on /ar/hifz (2.0s)
+  ✘  29 [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place (30.7s)
+  ✓  38 [iphone] › e2e/csp.spec.ts:16:3 › no script blocked by the CSP on /ar/tajweed/check (1.9s)
+  ✓  40 [iphone] › e2e/csp.spec.ts:16:3 › no script blocked by the CSP on /ar/no-such-page (1.7s)
+  ✓  41 [iphone] › e2e/encyclopedia.spec.ts:3:1 › a topic is found by typing and leads to its chapter in a book (6.2s)
+  ✓  42 [iphone] › e2e/encyclopedia.spec.ts:18:1 › the front page comes back whole when the search is cleared (2.6s)
+  ✓  43 [iphone] › e2e/encyclopedia.spec.ts:30:1 › a surah opens in a book of tafsir (7.8s)
+  ✓  44 [iphone] › e2e/encyclopedia.spec.ts:41:1 › the site's search hands its words to the encyclopedia (3.5s)
+  ✓  45 [iphone] › e2e/encyclopedia.spec.ts:49:1 › a surah's page opens the surah in a book of tafsir (4.2s)
+  ✓  39 [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place (retry #1) (29.5s)
+  ✘  46 [iphone] › e2e/fajr-reminder.spec.ts:53:3 › the reminder before Fajr › asks only after a press, then sends the times of the page less a quarter of an hour (6.4s)
+  ✘  47 [iphone] › e2e/fajr-reminder.spec.ts:88:3 › the reminder before Fajr › stays on, follows another method, and goes off (6.6s)
+  ✘  48 [iphone] › e2e/fajr-reminder.spec.ts:53:3 › the reminder before Fajr › asks only after a press, then sends the times of the page less a quarter of an hour (retry #1) (6.7s)
+  ✘  49 [iphone] › e2e/fajr-reminder.spec.ts:88:3 › the reminder before Fajr › stays on, follows another method, and goes off (retry #1) (6.6s)
+  ✘  50 [iphone] › e2e/fajr-reminder.spec.ts:110:3 › the reminder before Fajr › says why it could not be turned on (6.6s)
+  ✘  51 [iphone] › e2e/fajr-reminder.spec.ts:120:3 › the reminder before Fajr › a server that does not keep it leaves the switch off (6.3s)
+  ✘  52 [iphone] › e2e/fajr-reminder.spec.ts:110:3 › the reminder before Fajr › says why it could not be turned on (retry #1) (6.8s)
+  ✘  53 [iphone] › e2e/fajr-reminder.spec.ts:120:3 › the reminder before Fajr › a server that does not keep it leaves the switch off (retry #1) (6.4s)
+  ✓  54 [iphone] › e2e/fajr-reminder.spec.ts:129:3 › the reminder before Fajr › a guessed city on another clock is not taken for the visitor's (1.8s)
+  ✓  55 [iphone] › e2e/fonts.spec.ts:4:1 › regular and semibold Arabic text use the site's font (1.5s)
+  ✓  56 [iphone] › e2e/fajr-reminder.spec.ts:143:3 › the reminder before Fajr › on an iPhone's browser the switch shows how to put the site on the Home Screen (2.3s)
+  ✓  57 [iphone] › e2e/hadith-books.spec.ts:5:3 › hadith collections › Bukhari: books, go to a number, filter by a word (3.4s)
+  ✓  58 [iphone] › e2e/hadith-books.spec.ts:19:3 › hadith collections › Nawawi's Forty is one page; the hadith page links the collections (2.1s)
+  ✓  60 [iphone] › e2e/home-first-screen.spec.ts:3:1 › the home page opens with the site's name, then one line for installing, then the ayah of the day (5.3s)
+  ✓  61 [iphone] › e2e/home-first-screen.spec.ts:29:1 › the ayah of the day comes with the page, in the same words as its file (4.1s)
+  ✘  59 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (9.0s)
+  ✓  62 [iphone] › e2e/install-steps.spec.ts:34:5 › iPhone, Safari › the install steps are the ones for this device alone (6.2s)
+  ✓  63 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (retry #1) (5.4s)
+  ✓  64 [iphone] › e2e/install-steps.spec.ts:34:5 › iPhone, Chrome that says it is a Mac › the install steps are the ones for this device alone (6.6s)
+  ✓  65 [iphone] › e2e/install-steps.spec.ts:34:5 › a real Mac › the install steps are the ones for this device alone (7.6s)
+  ✓  67 [iphone] › e2e/install-steps.spec.ts:66:3 › a browser that can install by itself › one button takes the place of the steps (2.8s)
+  ✓  66 [iphone] › e2e/install-steps.spec.ts:34:5 › Android › the install steps are the ones for this device alone (7.0s)
+  ✓  68 [iphone] › e2e/keyboard.spec.ts:5:3 › keyboard › the settings sheet takes the focus, keeps Tab inside, and gives the focus back (4.1s)
+  ✓  70 [iphone] › e2e/keyboard.spec.ts:41:3 › keyboard › the tabs of the 99 names answer the arrows (2.0s)
+  ✓  69 [iphone] › e2e/keyboard.spec.ts:23:3 › keyboard › the arrows pick a text size, following the page's direction (6.2s)
+  ✓  71 [iphone] › e2e/keyboard.spec.ts:49:1 › the ayah's share sheet speaks the page's language, keeps the focus and copies a link that opens (6.2s)
+  ✓  72 [iphone] › e2e/list-fields.spec.ts:6:1 › a surah is found by a part of its name, and its ayahs follow (6.3s)
+  ✓  73 [iphone] › e2e/list-fields.spec.ts:27:1 › Back closes the list and stays on the page (3.6s)
+  ✓  75 [iphone] › e2e/list-fields.spec.ts:53:1 › choosing in the list tells the page: the Hijri date is converted (2.6s)
+  ✓  76 [iphone] › e2e/list-filter.spec.ts:15:3 › /ar/topics: typing leaves what matches (2.3s)
+  ✓  77 [iphone] › e2e/list-filter.spec.ts:15:3 › /ar/hadith/bukhari: typing leaves what matches (2.1s)
+  ✓  74 [iphone] › e2e/list-fields.spec.ts:37:1 › the subject of the books, the riwayah and the month are chosen the same way (10.6s)
+  ✓  78 [iphone] › e2e/list-filter.spec.ts:15:3 › /ar/books/authors: typing leaves what matches (3.8s)
+  ✓  79 [iphone] › e2e/list-filter.spec.ts:15:3 › /ar/books/subject/hadith: typing leaves what matches (2.5s)
+  ✓  80 [iphone] › e2e/list-filter.spec.ts:15:3 › /ar/quran/fahras: typing leaves what matches (2.4s)
+  ✓  81 [iphone] › e2e/list-filter.spec.ts:15:3 › /ar/quran/juz: typing leaves what matches (2.5s)
+  ✓  82 [iphone] › e2e/list-filter.spec.ts:15:3 › /ar/prayer: typing leaves what matches (2.4s)
+  ✓  83 [iphone] › e2e/list-filter.spec.ts:15:3 › /en/stories: typing leaves what matches (1.9s)
+  ✓  84 [iphone] › e2e/list-filter.spec.ts:15:3 › /fr/asmaa: typing leaves what matches (2.1s)
+  ✓  85 [iphone] › e2e/list-filter.spec.ts:32:1 › Enter opens the only entry left (4.8s)
+  ✓  86 [iphone] › e2e/list-filter.spec.ts:40:1 › the names' tabs and their search work together (3.6s)
+  ✓  88 [iphone] › e2e/player-place.spec.ts:98:1 › listen from an ayah while the player is paused starts at that ayah (4.8s)
+  ✓  87 [iphone] › e2e/player-place.spec.ts:82:1 › listen from an ayah while the surah plays moves to it: forward, back, the first, the same again (6.0s)
+  ✓  90 [iphone] › e2e/player-place.spec.ts:129:1 › a recitation without ayah timing says so and starts the surah again (3.0s)
+  ✓  89 [iphone] › e2e/player-place.spec.ts:112:1 › of several quick taps the last one counts (6.3s)
+
+
+  1) [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation ───────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/ar\/quran$/
+    Received string:  "http://localhost:4321/ar/quran/1"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        - locator resolved to <html lang="ar" dir="rtl" data-device="iphone" data-install="browser">…</html>
+        - unexpected value "http://localhost:4321/ar/quran/1"
+        - locator resolved to <html lang="ar" dir="rtl" data-device="iphone" data-install="browser" data-astro-transition="forward">…</html>
+        - unexpected value "http://localhost:4321/ar/quran/1"
+
+
+      59 |     // Header menu on wide screens, bottom tab bar on phones.
+      60 |     await page.locator('a[href="/ar/quran"]:visible').first().click();
+    > 61 |     await expect(page).toHaveURL(/\/ar\/quran$/);
+         |                        ^
+      62 |     expect(await page.evaluate(() => (window as unknown as { __marker?: boolean }).__marker)).toBe(true);
+      63 |     await expect(page.locator(".player")).toBeVisible();
+      64 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:61:24
+
+    Error Context: test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('player-title')
+    Expected substring: "الفاتحة"
+    Received string:    "سورة آل عمران"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('player-title') with timeout 5000ms
+      - waiting for getByTestId('player-title')
+        10 × locator resolved to <strong data-testid="player-title">سورة البقرة</strong>
+           - unexpected value "سورة البقرة"
+        4 × locator resolved to <strong data-testid="player-title">سورة آل عمران</strong>
+          - unexpected value "سورة آل عمران"
+
+
+      62 |     expect(await page.evaluate(() => (window as unknown as { __marker?: boolean }).__marker)).toBe(true);
+      63 |     await expect(page.locator(".player")).toBeVisible();
+    > 64 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+         |                                                    ^
+      65 |   });
+      66 |
+      67 |   test("a reciter page plays a chosen surah from that recitation", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:64:52
+
+    Error Context: test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [iphone] › e2e/fajr-reminder.spec.ts:53:3 › the reminder before Fajr › asks only after a press, then sends the times of the page less a quarter of an hour 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-remind-say]')
+    Expected substring: "التذكير القادم"
+    Received string:    "على الآيفون يعمل التذكير بعد إضافة الموقع إلى الشاشة الرئيسية وفتحه منها:"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('[data-remind-say]') with timeout 5000ms
+      - waiting for locator('[data-remind-say]')
+        14 × locator resolved to <p role="status" data-remind-say="" class="muted small" data-astro-cid-altb5jce="">على الآيفون يعمل التذكير بعد إضافة الموقع إلى الش…</p>
+           - unexpected value "على الآيفون يعمل التذكير بعد إضافة الموقع إلى الشاشة الرئيسية وفتحه منها:"
+
+
+      61 |     expect(sent).toHaveLength(0);
+      62 |     await toggle(page).click();
+    > 63 |     await expect(page.locator("[data-remind-say]")).toContainText("التذكير القادم");
+         |                                                     ^
+      64 |     await expect(toggle(page)).toBeChecked();
+      65 |     expect(sent).toHaveLength(1);
+      66 |     expect(sent[0]!.lang).toBe("ar");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/fajr-reminder.spec.ts:63:53
+
+    Error Context: test-results/fajr-reminder-the-reminder-1a5f2-e-less-a-quarter-of-an-hour-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fajr-reminder-the-reminder-1a5f2-e-less-a-quarter-of-an-hour-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/fajr-reminder-the-reminder-1a5f2-e-less-a-quarter-of-an-hour-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-remind-say]')
+    Expected substring: "التذكير القادم"
+    Received string:    "على الآيفون يعمل التذكير بعد إضافة الموقع إلى الشاشة الرئيسية وفتحه منها:"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('[data-remind-say]') with timeout 5000ms
+      - waiting for locator('[data-remind-say]')
+        14 × locator resolved to <p role="status" data-remind-say="" class="muted small" data-astro-cid-altb5jce="">على الآيفون يعمل التذكير بعد إضافة الموقع إلى الش…</p>
+           - unexpected value "على الآيفون يعمل التذكير بعد إضافة الموقع إلى الشاشة الرئيسية وفتحه منها:"
+
+
+      61 |     expect(sent).toHaveLength(0);
+      62 |     await toggle(page).click();
+    > 63 |     await expect(page.locator("[data-remind-say]")).toContainText("التذكير القادم");
+         |                                                     ^
+      64 |     await expect(toggle(page)).toBeChecked();
+      65 |     expect(sent).toHaveLength(1);
+      66 |     expect(sent[0]!.lang).toBe("ar");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/fajr-reminder.spec.ts:63:53
+
+    Error Context: test-results/fajr-reminder-the-reminder-1a5f2-e-less-a-quarter-of-an-hour-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fajr-reminder-the-reminder-1a5f2-e-less-a-quarter-of-an-hour-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/fajr-reminder-the-reminder-1a5f2-e-less-a-quarter-of-an-hour-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [iphone] › e2e/fajr-reminder.spec.ts:88:3 › the reminder before Fajr › stays on, follows another method, and goes off 
+
+    Error: expect(locator).toBeChecked() failed
+
+    Locator:  getByRole('switch')
+    Expected: checked
+    Received: unchecked
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeChecked" getByRole('switch') with timeout 5000ms
+      - waiting for getByRole('switch')
+        14 × locator resolved to <input role="switch" type="checkbox" data-remind-on="" data-astro-cid-altb5jce=""/>
+           - unexpected value "unchecked"
+
+
+      91 |     await page.goto("/ar/prayer");
+      92 |     await toggle(page).click();
+    > 93 |     await expect(toggle(page)).toBeChecked();
+         |                                ^
+      94 |     await page.reload();
+      95 |     await expect(toggle(page)).toBeChecked();
+      96 |     await expect(page.locator("[data-remind-say]")).toContainText("التذكير القادم");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/fajr-reminder.spec.ts:93:32
+
+    Error Context: test-results/fajr-reminder-the-reminder-705fb-another-method-and-goes-off-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fajr-reminder-the-reminder-705fb-another-method-and-goes-off-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/fajr-reminder-the-reminder-705fb-another-method-and-goes-off-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toBeChecked() failed
+
+    Locator:  getByRole('switch')
+    Expected: checked
+    Received: unchecked
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeChecked" getByRole('switch') with timeout 5000ms
+      - waiting for getByRole('switch')
+        14 × locator resolved to <input role="switch" type="checkbox" data-remind-on="" data-astro-cid-altb5jce=""/>
+           - unexpected value "unchecked"
+
+
+      91 |     await page.goto("/ar/prayer");
+      92 |     await toggle(page).click();
+    > 93 |     await expect(toggle(page)).toBeChecked();
+         |                                ^
+      94 |     await page.reload();
+      95 |     await expect(toggle(page)).toBeChecked();
+      96 |     await expect(page.locator("[data-remind-say]")).toContainText("التذكير القادم");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/fajr-reminder.spec.ts:93:32
+
+    Error Context: test-results/fajr-reminder-the-reminder-705fb-another-method-and-goes-off-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fajr-reminder-the-reminder-705fb-another-method-and-goes-off-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/fajr-reminder-the-reminder-705fb-another-method-and-goes-off-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [iphone] › e2e/fajr-reminder.spec.ts:110:3 › the reminder before Fajr › says why it could not be turned on 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-remind-say]')
+    Expected substring: "الإشعارات ممنوعة"
+    Received string:    "على الآيفون يعمل التذكير بعد إضافة الموقع إلى الشاشة الرئيسية وفتحه منها:"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('[data-remind-say]') with timeout 5000ms
+      - waiting for locator('[data-remind-say]')
+        14 × locator resolved to <p role="status" data-remind-say="" class="muted small" data-astro-cid-altb5jce="">على الآيفون يعمل التذكير بعد إضافة الموقع إلى الش…</p>
+           - unexpected value "على الآيفون يعمل التذكير بعد إضافة الموقع إلى الشاشة الرئيسية وفتحه منها:"
+
+
+      113 |     await page.goto("/ar/prayer");
+      114 |     await toggle(page).click();
+    > 115 |     await expect(page.locator("[data-remind-say]")).toContainText("الإشعارات ممنوعة");
+          |                                                     ^
+      116 |     await expect(toggle(page)).not.toBeChecked();
+      117 |     expect(sent).toHaveLength(0);
+      118 |   });
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/fajr-reminder.spec.ts:115:53
+
+    Error Context: test-results/fajr-reminder-the-reminder-a660a-y-it-could-not-be-turned-on-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fajr-reminder-the-reminder-a660a-y-it-could-not-be-turned-on-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/fajr-reminder-the-reminder-a660a-y-it-could-not-be-turned-on-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-remind-say]')
+    Expected substring: "الإشعارات ممنوعة"
+    Received string:    "على الآيفون يعمل التذكير بعد إضافة الموقع إلى الشاشة الرئيسية وفتحه منها:"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('[data-remind-say]') with timeout 5000ms
+      - waiting for locator('[data-remind-say]')
+        14 × locator resolved to <p role="status" data-remind-say="" class="muted small" data-astro-cid-altb5jce="">على الآيفون يعمل التذكير بعد إضافة الموقع إلى الش…</p>
+           - unexpected value "على الآيفون يعمل التذكير بعد إضافة الموقع إلى الشاشة الرئيسية وفتحه منها:"
+
+
+      113 |     await page.goto("/ar/prayer");
+      114 |     await toggle(page).click();
+    > 115 |     await expect(page.locator("[data-remind-say]")).toContainText("الإشعارات ممنوعة");
+          |                                                     ^
+      116 |     await expect(toggle(page)).not.toBeChecked();
+      117 |     expect(sent).toHaveLength(0);
+      118 |   });
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/fajr-reminder.spec.ts:115:53
+
+    Error Context: test-results/fajr-reminder-the-reminder-a660a-y-it-could-not-be-turned-on-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fajr-reminder-the-reminder-a660a-y-it-could-not-be-turned-on-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/fajr-reminder-the-reminder-a660a-y-it-could-not-be-turned-on-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [iphone] › e2e/fajr-reminder.spec.ts:120:3 › the reminder before Fajr › a server that does not keep it leaves the switch off 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-remind-say]')
+    Expected substring: "could not be turned on"
+    Received string:    "On iPhone the reminder works once the site is on your Home Screen and opened from there:"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('[data-remind-say]') with timeout 5000ms
+      - waiting for locator('[data-remind-say]')
+        14 × locator resolved to <p role="status" data-remind-say="" class="muted small" data-astro-cid-altb5jce="">On iPhone the reminder works once the site is on …</p>
+           - unexpected value "On iPhone the reminder works once the site is on your Home Screen and opened from there:"
+
+
+      123 |     await page.goto("/en/prayer");
+      124 |     await toggle(page).click();
+    > 125 |     await expect(page.locator("[data-remind-say]")).toContainText("could not be turned on");
+          |                                                     ^
+      126 |     await expect(toggle(page)).not.toBeChecked();
+      127 |   });
+      128 |
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/fajr-reminder.spec.ts:125:53
+
+    Error Context: test-results/fajr-reminder-the-reminder-369df-ep-it-leaves-the-switch-off-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fajr-reminder-the-reminder-369df-ep-it-leaves-the-switch-off-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/fajr-reminder-the-reminder-369df-ep-it-leaves-the-switch-off-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-remind-say]')
+    Expected substring: "could not be turned on"
+    Received string:    "On iPhone the reminder works once the site is on your Home Screen and opened from there:"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('[data-remind-say]') with timeout 5000ms
+      - waiting for locator('[data-remind-say]')
+        14 × locator resolved to <p role="status" data-remind-say="" class="muted small" data-astro-cid-altb5jce="">On iPhone the reminder works once the site is on …</p>
+           - unexpected value "On iPhone the reminder works once the site is on your Home Screen and opened from there:"
+
+
+      123 |     await page.goto("/en/prayer");
+      124 |     await toggle(page).click();
+    > 125 |     await expect(page.locator("[data-remind-say]")).toContainText("could not be turned on");
+          |                                                     ^
+      126 |     await expect(toggle(page)).not.toBeChecked();
+      127 |   });
+      128 |
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/fajr-reminder.spec.ts:125:53
+
+    Error Context: test-results/fajr-reminder-the-reminder-369df-ep-it-leaves-the-switch-off-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fajr-reminder-the-reminder-369df-ep-it-leaves-the-switch-off-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/fajr-reminder-the-reminder-369df-ep-it-leaves-the-switch-off-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls ──────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('player-title')
+    Expected substring: "البقرة"
+    Received string:    "سورة النساء"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('player-title') with timeout 5000ms
+      - waiting for getByTestId('player-title')
+        7 × locator resolved to <strong data-testid="player-title">سورة النساء</strong>
+          - unexpected value "سورة النساء"
+
+
+      22 |     await expandPlayer(page);
+      23 |     await page.getByRole("button", { name: "السورة التالية" }).click();
+    > 24 |     await expect(page.getByTestId("player-title")).toContainText("البقرة");
+         |                                                    ^
+      25 |     const repeat = page.locator(".chip[data-repeat='all']");
+      26 |     await repeat.click();
+      27 |     await expect(repeat).toHaveAttribute("aria-pressed", "true");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:24:52
+
+    Error Context: test-results/audio-audio-player-next-track-repeat-and-speed-controls-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-next-track-repeat-and-speed-controls-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-next-track-repeat-and-speed-controls-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.player')
+    Expected: "paused"
+    Received: "playing"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.player') with timeout 5000ms
+      - waiting for locator('.player')
+        6 × locator resolved to <section class="player" data-status="retrying" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "retrying"
+        7 × locator resolved to <section class="player" data-status="playing" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "playing"
+
+
+      129 |     await page.reload();
+      130 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+    > 131 |     await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
+          |                                           ^
+      132 |   });
+      133 |
+      134 |   test("sleep timer is reachable on phones via the panel", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:131:43
+
+    Error Context: test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/ar\/books\/[a-z0-9-]+#\d+/
+    Received string:  "http://localhost:4321/ar/books/search?q=%D8%A5%D9%86%D9%85%D8%A7+%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84+%D8%A8%D8%A7%D9%84%D9%86%D9%8A%D8%A7%D8%AA"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        2 × locator resolved to <html lang="ar" dir="rtl" data-theme="light" data-device="iphone" data-install="browser" data-astro-transition="forward">…</html>
+          - unexpected value "http://localhost:4321/ar/books/search?q=%D8%A5%D9%86%D9%85%D8%A7+%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84+%D8%A8%D8%A7%D9%84%D9%86%D9%8A%D8%A7%D8%AA"
+        - locator resolved to <html lang="ar" dir="rtl" class="is-going" data-theme="light" data-device="iphone" data-install="browser" data-astro-transition="forward">…</html>
+        - unexpected value "http://localhost:4321/ar/books/search?q=%D8%A5%D9%86%D9%85%D8%A7+%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84+%D8%A8%D8%A7%D9%84%D9%86%D9%8A%D8%A7%D8%AA"
+
+
+      90 |   await expect(page).toHaveURL(/q=/);
+      91 |   await first.click();
+    > 92 |   await expect(page).toHaveURL(/\/ar\/books\/[a-z0-9-]+#\d+/);
+         |                      ^
+      93 |   await expect(text(page).locator("p").first()).toBeVisible();
+      94 | });
+      95 |
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/books.spec.ts:92:22
+
+    Error Context: test-results/books-words-are-found-acro-57ab1-result-opens-its-book-there-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/books-words-are-found-acro-57ab1-result-opens-its-book-there-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/books-words-are-found-acro-57ab1-result-opens-its-book-there-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForTimeout: Test timeout of 30000ms exceeded.
+
+      68 |     await read(page).click();
+      69 |     await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15_000 });
+    > 70 |     await page.waitForTimeout(3500);
+         |                ^
+      71 |     const top = await page.locator('[data-verse="18:24"]').evaluate((el) => el.getBoundingClientRect().top);
+      72 |     expect(top).toBeGreaterThan(0);
+      73 |     expect(top).toBeLessThan(150);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/continue.spec.ts:70:16
+
+    Error Context: test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/ar\/hadith\/bukhari\/66#h5013$/
+    Received string:  "http://localhost:4321/ar/quran/112"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        - locator resolved to <html lang="ar" dir="rtl" data-device="iphone" data-install="browser">…</html>
+        - unexpected value "http://localhost:4321/ar/quran/112"
+        - locator resolved to <html lang="ar" dir="rtl" class="is-going" data-device="iphone" data-install="browser">…</html>
+        - unexpected value "http://localhost:4321/ar/quran/112"
+        - locator resolved to <html lang="ar" dir="rtl" class="is-going" data-device="iphone" data-install="browser" data-astro-transition="forward">…</html>
+        - unexpected value "http://localhost:4321/ar/quran/112"
+
+
+      30 |     await expect(quoted.locator("figure")).toHaveCount(3);
+      31 |     await quoted.locator("figcaption a").first().click();
+    > 32 |     await expect(page).toHaveURL(/\/ar\/hadith\/bukhari\/66#h5013$/);
+         |                        ^
+      33 |     await expect(page.locator("#h5013")).toBeVisible();
+      34 |   });
+      35 | });
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/hadith-books.spec.ts:32:24
+
+    Error Context: test-results/hadith-books-hadith-collec-338d4-t-it-and-links-to-its-place-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hadith-books-hadith-collec-338d4-t-it-and-links-to-its-place-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hadith-books-hadith-collec-338d4-t-it-and-links-to-its-place-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation ────────
+    [iphone] › e2e/fajr-reminder.spec.ts:53:3 › the reminder before Fajr › asks only after a press, then sends the times of the page less a quarter of an hour 
+    [iphone] › e2e/fajr-reminder.spec.ts:88:3 › the reminder before Fajr › stays on, follows another method, and goes off 
+    [iphone] › e2e/fajr-reminder.spec.ts:110:3 › the reminder before Fajr › says why it could not be turned on 
+    [iphone] › e2e/fajr-reminder.spec.ts:120:3 › the reminder before Fajr › a server that does not keep it leaves the switch off 
+  5 flaky
+    [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls ───────
+    [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+    [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there 
+    [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place 
+    [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place 
+  70 passed (4.4m)
