@@ -193,7 +193,7 @@ test.describe("on iPhone", () => {
 
   test("surah after surah without a press, all heard by the one round Safari hears", async ({ page }) => {
     let sent = 0;
-    page.on("request", (r) => (sent += r.url().includes("/recite") ? 1 : 0));
+    page.on("request", (r) => (sent += new URL(r.url()).pathname === "/recite" ? 1 : 0));
     await install(page, "iphone");
     await open(page);
     await expect(page.locator("[data-group=engine] [data-v=browser]")).toHaveAttribute(

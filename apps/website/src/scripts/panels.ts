@@ -53,7 +53,7 @@ function closeAll(except?: Element | null) {
 }
 
 /** Give each panel a close button (once). */
-function addCloseButtons() {
+export function addCloseButtons() {
   document.querySelectorAll<HTMLElement>(`${PANEL} > .qc-pop`).forEach((pop) => {
     if (pop.querySelector(":scope > .sheet-close")) return;
     // Small menus (the header's «المزيد») close by a tap outside; they need no button.

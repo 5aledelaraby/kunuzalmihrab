@@ -1,17 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { matchReciter, reciterIndex, reciterQuery } from "../src/lib/reciter-search";
+import { matchList, listIndex, listQuery } from "../src/lib/list-search";
 
 const hafs = ["حفص عن عاصم — مرتل", "Rewayat Hafs A'n Assem - Murattal"];
-const minshawi = reciterIndex(["محمد صديق المنشاوي", "Mohammed Siddiq Al-Minshawi"], hafs);
-const basit = reciterIndex(
+const minshawi = listIndex(["محمد صديق المنشاوي", "Mohammed Siddiq Al-Minshawi"], hafs);
+const basit = listIndex(
   ["عبد الباسط عبد الصمد", "Abdulbasit Abdulsamad"],
   ["ورش عن نافع — مجود", "Rewayat Warsh A'n Nafi' - Mojawwad"],
 );
-const ahmad = reciterIndex(["أحمد بن علي العجمي", "Ahmad Al-Ajmy"], hafs);
-const husary = reciterIndex(["محمود خليل الحصري", "Mahmoud Khalil Al-Hussary"], hafs);
-const taha = reciterIndex(["طه الفشني", null], hafs);
+const ahmad = listIndex(["أحمد بن علي العجمي", "Ahmad Al-Ajmy"], hafs);
+const husary = listIndex(["محمود خليل الحصري", "Mahmoud Khalil Al-Hussary"], hafs);
+const taha = listIndex(["طه الفشني", null], hafs);
 
-const match = (index: typeof ahmad, typed: string) => matchReciter(index, reciterQuery(typed));
+const match = (index: typeof ahmad, typed: string) => matchList(index, listQuery(typed));
 
 describe("finding a reciter", () => {
   it.each([
@@ -47,5 +47,13 @@ describe("finding a reciter", () => {
     expect(match(minshawi, "محمد الحصري")).toBe(0);
     expect(match(ahmad, "منشاوي")).toBe(0);
     expect(match(basit, "عبد الباسط مرتل")).toBe(0);
+  });
+
+  it("finds a number from its beginning", () => {
+    const two = listIndex(["٢. البقرة"]);
+    const twelve = listIndex(["١٢. يوسف"]);
+    expect(match(two, "2")).toBe(2);
+    expect(match(twelve, "٢")).toBe(0);
+    expect(match(twelve, "12")).toBe(2);
   });
 });
