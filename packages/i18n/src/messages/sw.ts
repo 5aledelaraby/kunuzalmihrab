@@ -308,6 +308,7 @@ export const sw: Translated = {
   "common.remove": "Ondoa",
   "common.all": "Zote",
   "common.findInList": "Tafuta kwenye orodha hii",
+  "common.toTop": "Rudi juu",
   "install.otherDevices": "Vifaa vingine",
   "install.fullPage": "Ukurasa kamili",
   "install.androidChrome": "Chrome kwenye Android",

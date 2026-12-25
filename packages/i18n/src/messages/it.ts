@@ -311,6 +311,7 @@ export const it: Translated = {
   "common.remove": "Rimuovi",
   "common.all": "Tutti",
   "common.findInList": "Cerca nell'elenco",
+  "common.toTop": "Torna in alto",
   "install.otherDevices": "Altri dispositivi",
   "install.fullPage": "La pagina completa",
   "install.androidChrome": "Chrome su Android",

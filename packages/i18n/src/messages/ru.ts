@@ -308,6 +308,7 @@ export const ru: Translated = {
   "common.remove": "Удалить",
   "common.all": "Все",
   "common.findInList": "Поиск по списку",
+  "common.toTop": "Наверх",
   "install.otherDevices": "Другие устройства",
   "install.fullPage": "Вся страница",
   "install.androidChrome": "Chrome на Android",

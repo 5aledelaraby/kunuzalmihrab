@@ -307,6 +307,7 @@ export const id: Translated = {
   "common.remove": "Hapus",
   "common.all": "Semua",
   "common.findInList": "Cari di daftar ini",
+  "common.toTop": "Kembali ke atas",
   "install.otherDevices": "Perangkat lain",
   "install.fullPage": "Halaman lengkap",
   "install.androidChrome": "Chrome di Android",
