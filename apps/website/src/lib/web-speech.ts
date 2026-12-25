@@ -2,6 +2,8 @@
  * The browser's own speech recognition (Web Speech API), for everything that listens with it: the live
  * recitation (scripts/hifz/speech.ts, phone.ts) and the search by voice (scripts/voice-search.ts).
  */
+import { appleTouch, iosVersion } from "./device";
+
 export interface Result {
   isFinal: boolean;
   length: number;
@@ -32,12 +34,6 @@ export const srClass = (): SRClass | undefined =>
 
 export const speechSupported = () => !!srClass();
 
-/** iPhone and iPad, whatever the browser's name: they all run on Safari's engine. */
-export const appleTouch = () =>
-  typeof navigator !== "undefined" &&
-  (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
-    (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
-
 /*
  * From iOS 27.0 (still in 27.3) only the first round of recognition in a tab hears, unless a short
  * phrase is spoken just before the next one (hifz/phone.ts has the whole story).
@@ -60,11 +56,8 @@ export function markRound() {
   }
 }
 
-/** iPhone and iPad from iOS 27; a browser that doesn't say its version there (Chrome) counts as one. */
-export function hearsOnce(): boolean {
-  const v = /Version\/(\d+)/.exec(navigator.userAgent);
-  return appleTouch() && !(v && Number(v[1]) < 27);
-}
+/** iPhone and iPad from iOS 27; a browser that doesn't say the system's version (Chrome) counts as one. */
+export const hearsOnce = () => appleTouch() && (iosVersion() ?? 27) >= 27;
 
 /** Whether this tab has already had a round: then a new one needs the cue. */
 export function needsCue(): boolean {

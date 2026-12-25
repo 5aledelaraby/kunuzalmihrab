@@ -25,3 +25,20 @@ test("the home page opens with the site's name, then one line for installing, th
   await line.locator("summary").first().click();
   await expect(steps).toHaveCount(1);
 });
+
+test("the ayah of the day comes with the page, in the same words as its file", async ({ page, request }) => {
+  // The file is held back: the words can only be the page's own.
+  let open = () => {};
+  const held = new Promise<void>((done) => (open = done));
+  await page.route("**/data/daily/*.json", async (route) => {
+    await held;
+    await route.continue();
+  });
+  const asked = page.waitForRequest("**/data/daily/*.json");
+  await page.goto("/ar", { waitUntil: "commit" });
+  const file = (await (await request.get((await asked).url())).json()) as { text: string };
+  await expect(page.locator("[data-daily-text]")).toHaveText(file.text);
+  open();
+  await expect(page.locator("[data-daily-play]")).toHaveAttribute("data-play-ayah", /^\d+:\d+$/);
+  await expect(page.locator("[data-daily-text]")).toHaveText(file.text);
+});
