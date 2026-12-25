@@ -1,22 +1,26 @@
-name: Look at the live site (temporary)
+name: Look at the live home page (temporary)
 on:
   push:
-    branches: ["lab/live"]
+    branches: ["lab/home-live"]
 permissions:
   contents: write
 jobs:
   go:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix: { engine: [webkit, chromium] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
-      - run: |
-          mkdir -p /tmp/out && cd live && npm init -y >/dev/null && npm i -s @playwright/test && npx playwright install --with-deps webkit chromium >/dev/null
-          npx playwright test -c config.ts 2>&1 | tee /tmp/out/log.txt
+      - env: { ENGINE: "${{ matrix.engine }}" }
+        run: |
+          mkdir -p /tmp/out && cd live && npm init -y >/dev/null && npm i -s playwright@1.63.0 && npx playwright install --with-deps ${{ matrix.engine }} >/dev/null
+          node still.mjs /tmp/out 2>&1 | tee /tmp/out/log.txt
       - if: always()
         run: |
           cd /tmp/out && git init -q && git config user.name lab && git config user.email lab@users.noreply.github.com
           git add -A && git commit -qm "lab results"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/lab-results/live-${{ github.run_number }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/lab-results/homelive-${{ matrix.engine }}-${{ github.run_number }}
