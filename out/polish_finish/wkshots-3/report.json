@@ -1,0 +1,105 @@
+{
+ "ar_tajweed_practice_w402": {
+  "p": "/ar/tajweed/practice",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 1717
+ },
+ "ar_books_w402": {
+  "p": "/ar/books",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 3475
+ },
+ "ar_prayer_w402": {
+  "p": "/ar/prayer",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 3543
+ },
+ "ar_quran_page_3_w402": {
+  "p": "/ar/quran/page/3",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 5706
+ },
+ "en_search_w402": {
+  "p": "/en/search",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22",
+   "INPUT. 12x12"
+  ],
+  "h": 1662
+ },
+ "ar_games_which_surah_w402": {
+  "p": "/ar/games/which-surah",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 1760
+ },
+ "ar_asmaa_w402": {
+  "p": "/ar/asmaa",
+  "errs": [],
+  "zoom": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ar",
+    "Al-Khafid"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "The Abaser"
+   ]
+  ],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 13603
+ }
+}
