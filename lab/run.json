@@ -1,1 +1,1 @@
-{"a":"main","b":"perf/heavy-pages","speed":["/ar","/ar/reciters","/en"],"jobs":[["speed","chromium",3]]}
+{"a":"lab/seven-base","b":"lab/seven-all","speed":["/ar","/ar/quran/18","/ar/hadith","/fa"],"jobs":[["speed","chromium",4],["seven","webkit",1],["seven","chromium",1]],"suite":"lab/seven-all","specs":""}
