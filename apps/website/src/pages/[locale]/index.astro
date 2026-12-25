@@ -11,6 +11,7 @@ import { topicName } from "../../lib/topic-copy";
 import { TOPICS } from "../../lib/topics";
 import Wordmark from "../../components/Wordmark.astro";
 import Base from "../../layouts/Base.astro";
+import { ayahsNear } from "../../lib/daily";
 import { defaultRecitation, surahs } from "../../lib/data";
 import { PUBLIC_SITE, SITE_URL, assertLocale, localePaths, policy, sectionHref, visibleSections } from "../../lib/site";
 import { surahName } from "../../lib/names";
@@ -39,7 +40,6 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
     organizationJsonLd({ url: SITE_URL, name: t(locale, "brand.name"), alternateName: t(locale === "ar" ? "en" : "ar", "brand.name"), logo: `${SITE_URL.replace(/\/$/, "")}/icon-512.png`, sameAs: [OWNER.facebook] }),
   ]}
 >
-  <InstallGuide locale={locale} />
   <section class="hero">
     <div class="container hero-card">
       <div class="hero-inner">
@@ -84,8 +84,58 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
       </div>
     </div>
   </section>
+  <InstallGuide locale={locale} variant="line" />
 
   <div class="container">
+    {
+      policy.quranText && (
+        <section class="card daily" data-daily data-loading aria-labelledby="daily-title">
+          <div class="daily-head">
+            <h2 id="daily-title">
+              <Icon name="sparkle" />
+              {t(locale, "home.daily")}
+            </h2>
+            <a class="daily-ref" data-daily-ref href={`/${locale}/quran`} />
+          </div>
+          <p class="daily-text" lang="ar" dir="rtl" data-daily-text />
+          <p class="daily-tafsir" data-daily-tafsir />
+          <div class="daily-actions">
+            {policy.reciters && (
+              <button type="button" class="btn btn-primary" data-daily-play>
+                <Icon name="play" />
+                {t(locale, "home.dailyListen")}
+              </button>
+            )}
+            <button type="button" class="btn" data-daily-share>
+              {t(locale, "home.dailyShare")}
+            </button>
+          </div>
+        </section>
+      )
+    }
+    {policy.quranText && <script is:inline type="application/json" id="daily-near" set:html={jsonLdScript(ayahsNear(new Date()))} />}
+    <script is:inline>
+      // The ayah of the day stands on the first screen, so its words are written before the first paint when they
+      // came with the page (lib/daily.ts), and as soon as its file comes otherwise. That file is asked for here,
+      // while the page is still being read; the page's script does the rest (its meaning and its buttons).
+      (function () {
+        var now = new Date();
+        var day = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 0)) / 864e5);
+        var asked = fetch("/data/daily/" + day + ".json").then(function (r) {
+          return r.ok ? r.json() : Promise.reject(r.status);
+        });
+        window.kunuzDaily = asked;
+        var place = document.querySelector("[data-daily-text]");
+        if (!place) return;
+        place.textContent = JSON.parse(document.getElementById("daily-near").textContent)[day] || "";
+        asked.then(
+          function (v) {
+            if (!place.textContent) place.textContent = v.text;
+          },
+          function () {},
+        );
+      })();
+    </script>
     <script is:inline>
       // The section's pictures are held back until the section reaches the screen (see the motion
       // block in this page's styles). This runs before the tiles are parsed, so nothing flashes.
@@ -165,32 +215,6 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
         start();
       });
     </script>
-    {
-      policy.quranText && (
-        <section class="card daily" data-daily data-loading aria-labelledby="daily-title">
-          <div class="daily-head">
-            <h2 id="daily-title">
-              <Icon name="sparkle" />
-              {t(locale, "home.daily")}
-            </h2>
-            <a class="daily-ref" data-daily-ref href={`/${locale}/quran`} />
-          </div>
-          <p class="daily-text" lang="ar" dir="rtl" data-daily-text />
-          <p class="daily-tafsir" data-daily-tafsir />
-          <div class="daily-actions">
-            {policy.reciters && (
-              <button type="button" class="btn btn-primary" data-daily-play>
-                <Icon name="play" />
-                {t(locale, "home.dailyListen")}
-              </button>
-            )}
-            <button type="button" class="btn" data-daily-share>
-              {t(locale, "home.dailyShare")}
-            </button>
-          </div>
-        </section>
-      )
-    }
     {
       policy.quranText && (
         <section class="home-quran" id="surahs" aria-labelledby="home-quran-title">
@@ -362,10 +386,9 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
     const ar = lang === "ar";
     const box = document.querySelector<HTMLElement>("[data-daily]");
     if (!box) return;
-    const now = new Date();
-    const day = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 0)) / 86_400_000);
     try {
-      const v = (await fetch(`/data/daily/${day}.json`).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))) as {
+      // Asked for by the small script right after the card.
+      const v = (await (window as unknown as { kunuzDaily: Promise<unknown> }).kunuzDaily) as {
         key: string;
         surah: number;
         ayah: number;
@@ -431,10 +454,15 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
     border-radius: var(--radius-md);
     background: color-mix(in srgb, var(--color-surface) 70%, transparent);
   }
+  /* On a computer the install line is as wide as the card above it. */
+  .hero + :global(.ig--line) :global(.ig-inner) {
+    max-inline-size: 56rem;
+    margin-inline: auto;
+  }
   .daily {
     display: grid;
     gap: var(--space-3);
-    margin-block: var(--space-4);
+    margin-block: 0 var(--space-4);
     border-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
   }
   .daily-head {
