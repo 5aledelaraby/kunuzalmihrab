@@ -184,7 +184,6 @@ export const en: Record<MessageKey, string> = {
   "theme.title": "Theme",
   "theme.auto": "Auto",
   "theme.light": "Light",
-  "theme.sepia": "Sepia",
   "theme.dark": "Dark",
   "home.surahList": "Surah list",
   "rb.searchSurah": "Search surah",

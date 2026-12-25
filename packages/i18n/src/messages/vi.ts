@@ -75,7 +75,6 @@ export const vi: Translated = {
   "theme.title": "Giao diện",
   "theme.auto": "Tự động",
   "theme.light": "Sáng",
-  "theme.sepia": "Sepia",
   "theme.dark": "Tối",
   "quran.listen": "Nghe chương",
   "quran.ayahs": "câu",

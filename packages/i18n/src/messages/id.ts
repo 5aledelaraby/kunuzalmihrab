@@ -75,7 +75,6 @@ export const id: Translated = {
   "theme.title": "Tampilan",
   "theme.auto": "Otomatis",
   "theme.light": "Terang",
-  "theme.sepia": "Sepia",
   "theme.dark": "Gelap",
   "quran.listen": "Dengarkan surah",
   "quran.ayahs": "ayat",
