@@ -92,6 +92,7 @@ function start() {
           phrase: phrase.checked && !found.some,
           terms: found.terms,
           words: L,
+          closest: true,
           digits,
           page: (gid) => pageAt(gid, packs, tv),
           title: (gid) => {

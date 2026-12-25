@@ -73,6 +73,44 @@ describe("the tables", () => {
   });
 });
 
+describe("the encyclopedia's topics", () => {
+  interface Found {
+    topics: Record<
+      string,
+      { chapters: [string, string, number, number][]; quote: [string, number, number, string] | null }
+    >;
+    surahs: Record<string, [string, number, number][]>;
+  }
+  const found = read<Found>("data/books/topics.json");
+  const topics = table("topics.tsv");
+  it("each have a section, a name in both languages and somewhere to lead", () => {
+    const sections = new Set(table("topic-sections.tsv").map((s) => s.id));
+    expect(new Set(topics.map((t) => t.slug)).size).toBe(topics.length);
+    for (const t of topics) {
+      expect(sections, t.slug).toContain(t.section);
+      expect(t.name_ar && t.name_en, t.slug).toBeTruthy();
+      expect(["tafsir"]).not.toContain(t.slug);
+      const n = found.topics[t.slug ?? ""]?.chapters.length ?? 0;
+      expect(n + (t.links ? 1 : 0), `${t.slug} leads nowhere`).toBeGreaterThan(0);
+    }
+  });
+  it("lead only to places the books have", () => {
+    const places = [
+      ...Object.values(found.topics).flatMap((t) => [
+        ...t.chapters.map((c) => [c[0], c[2]] as const),
+        ...(t.quote ? [[t.quote[0], t.quote[1]] as const] : []),
+      ]),
+      ...Object.values(found.surahs).flatMap((s) => s.map((p) => [p[0], p[1]] as const)),
+    ];
+    for (const [slug, part] of places) {
+      const b = manifest.books[slug];
+      expect(b, slug).toBeDefined();
+      expect(part).toBeLessThan(b?.parts ?? 0);
+    }
+    expect(Object.keys(found.surahs)).toHaveLength(114);
+  });
+});
+
 describe("the imported files", () => {
   it("follow one another without a gap", () => {
     let next = 0;
@@ -126,6 +164,7 @@ describe("a page as HTML", () => {
     volume: "الجزء",
     page: "صفحة",
     suras: ["الفاتحة", "البقرة"],
+    ayas: [7, 286],
     quran: "/ar/quran",
   };
   it("shows printed page numbers without putting them in what is copied", () => {
@@ -139,6 +178,8 @@ describe("a page as HTML", () => {
   it("links a named ayah to its page, and nothing else in brackets", () => {
     expect(blockHtml("p[البقرة: 255]", 0, o)).toContain('href="/ar/quran/2/255"');
     expect(blockHtml("p[الحديث: 255]", 0, o)).not.toContain("href");
+    // An ayah the surah does not have: a slip in the printed book.
+    expect(blockHtml("p[البقرة: 461]", 0, o)).not.toContain("href");
   });
   it("keeps the two halves of a line of verse apart", () => {
     const html = blockHtml("vبدأت ببسم الله في النظم أولا ... تبارك رحمانا رحيما وموئلا", 0, o);

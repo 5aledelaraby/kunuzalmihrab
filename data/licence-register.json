@@ -1868,6 +1868,50 @@
       },
       "status": "compliant",
       "action": "Each book's page names the corpus, its licence and the file it came from. The licence is non-commercial: before the site shows ads or sells anything, take these books out or get permission."
+    },
+    {
+      "path": "data/books/topics.json",
+      "sha256": "0b30fd8e4bfcfc8f69d00fd723f517fa474061776280cb3c72aea6d5cd7aa4c4",
+      "hashed": true,
+      "records": 533,
+      "contains": [
+        "for each topic of the encyclopedia, the chapters on it in the books and the opening words of one"
+      ],
+      "sourceIds": [
+        "openiti-2025.1.9"
+      ],
+      "provider": "OpenITI corpus (Open Islamicate Texts Initiative), release 2025.1.9, https://doi.org/10.5281/zenodo.17767721",
+      "providerVersion": "2025.1.9",
+      "retrievedAt": "2026-12-24T21:00:00Z",
+      "licence": {
+        "document": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "documentDate": "2013-11-25",
+        "readOn": "2026-12-24"
+      },
+      "rights": {
+        "display": {
+          "value": "allowed",
+          "note": "With credit, for non-commercial use (CC BY-NC-SA 4.0)."
+        },
+        "store": {
+          "value": "allowed",
+          "note": "CC BY-NC-SA 4.0."
+        },
+        "redistribute": {
+          "value": "allowed",
+          "note": "Under the same licence, with credit, not for sale."
+        },
+        "modify": {
+          "value": "allowed",
+          "note": "Under the same licence. Here only the layout changed (pages, headings); the words are as in the source."
+        },
+        "aiUse": {
+          "value": "unknown",
+          "note": "The licence says nothing about it; none planned."
+        }
+      },
+      "status": "compliant",
+      "action": "Each book's page names the corpus, its licence and the file it came from. The licence is non-commercial: before the site shows ads or sells anything, take these books out or get permission."
     }
   ]
 }
