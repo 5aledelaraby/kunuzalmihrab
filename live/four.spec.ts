@@ -49,9 +49,13 @@ if (on.includes("continue"))
   test("continue reading", async ({ page }, info) => {
     await page.goto("/ar");
     await expect(page.locator("[data-hero-read]")).toHaveText("ابدأ القراءة");
-    await page.goto("/ar/quran/18");
+    await page.goto("/ar/quran/18", { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('[data-verse="18:24"]').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.19, behavior: "instant" }));
+    await page.waitForTimeout(1500);
     await page.locator('[data-verse="18:24"]').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.19, behavior: "instant" }));
     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
+    await page.waitForTimeout(1500);
     await page.goto("/ar");
     const b = page.locator("[data-hero-read]");
     await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤");
