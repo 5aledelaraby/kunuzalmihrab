@@ -74,6 +74,22 @@ if (on.includes("continue"))
       expect(await key()).toBe("18:24");
     }
   });
+if (on.includes("continue"))
+  test("the listening button too, inside one visit", async ({ page }) => {
+    await page.goto("/ar");
+    await expect(page.locator("[data-hero-play]")).toHaveText(/استمع الآن/);
+    await page.locator("[data-hero-read]").click();
+    await page.waitForURL(/quran$/);
+    await page.locator('a[href="/ar/quran/93"]').first().click();
+    await page.waitForURL(/quran\/93$/);
+    await page.locator("[data-play-surah]").first().click();
+    await expect(page.locator(".player")).toHaveAttribute("data-status", "playing", { timeout: 25000 });
+    await page.waitForTimeout(6000);
+    await page.locator("header .brand").click();
+    await expect(page).toHaveURL(/\/ar$/);
+    await expect(page.locator("[data-hero-play]")).toHaveText(/كمّل الاستماع · الضحى/, { timeout: 15000 });
+    await expect(page.locator(".player")).toHaveAttribute("data-status", "playing");
+  });
 if (on.includes("font"))
   test("the lighter font", async ({ page }, info) => {
     await page.goto("/ar/hadith");
