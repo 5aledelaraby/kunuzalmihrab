@@ -1,0 +1,47 @@
+a-phone-light home shifts []
+a-phone-dark home shifts []
+a-small-light home shifts []
+a-laptop-light home shifts []
+b-phone-light home shifts []
+b-phone-dark home shifts []
+b-small-light home shifts []
+b-laptop-light home shifts [[0.0016,["#text"]]]
+phone-_ar {"ready":0,"none":16,"bad":[],"up":{},"last":{"s":"","y":5826,"h":14186},"after":"","press":["not there",5706]}
+phone-_ar_quran_2 {"ready":16,"none":0,"bad":[],"up":{"67":11,"99":2,"132":3},"after":"","press":["pressed",0]}
+phone-play-_ar_quran_2 {"ready":16,"none":0,"bad":[{"s":"ready","b":213,"bad":["<button type=\"button\" class=\"ab-btn\" data-play-ayah=\"2:12\" title=\"استمع من هنا\" aria-label"],"out":false}],"up":{"181":11,"213":2,"245":3},"after":"","press":["pressed",0]}
+phone-_en_quran_2 {"ready":16,"none":0,"bad":[{"s":"ready","b":67,"bad":["<summary class=\"ab-btn\" title=\"More\" aria-label=\"More\" data-astro-cid-6ndeirva=\"\"><i class"],"out":false},{"s":"ready","b":67,"bad":["<summary class=\"ab-btn\" title=\"More\" aria-label=\"More\" data-astro-cid-6ndeirva=\"\"><i class"],"out":false},{"s":"ready","b":67,"bad":["<summary class=\"ab-btn\" title=\"More\" aria-label=\"More\" data-astro-cid-6ndeirva=\"\"><i class"],"out":false}],"up":{"67":15,"99":1},"after":"","press":["pressed",0]}
+phone-_ar_quran_page_3 {"ready":14,"none":2,"bad":[],"up":{"67":10,"99":2,"132":1,"164":1},"last":{"s":"","y":4003,"h":5127},"after":"","press":["not there",3958]}
+phone-_ar_quran_juz_1 {"ready":16,"none":0,"bad":[],"up":{"67":11,"99":4,"132":1},"after":"","press":["pressed",0]}
+phone-_ar_reciters {"ready":0,"none":16,"bad":[],"up":{},"last":{"s":"","y":5826,"h":25025},"after":"","press":["not there",5706]}
+phone-_ar_quran {"ready":0,"none":16,"bad":[],"up":{},"last":{"s":"","y":5826,"h":11153},"after":"","press":["not there",5706]}
+phone-_ar_hadith_abudawud_1 {"ready":16,"none":0,"bad":[],"up":{"67":11,"99":4,"132":1},"after":"","press":["pressed",0]}
+phone-_ar_encyclopedia_adab_tilawa {"ready":16,"none":0,"bad":[],"up":{"67":15,"99":1},"after":"","press":["not there",2797]}
+phone-_ar_adhkar {"ready":16,"none":0,"bad":[],"up":{"67":16},"after":"","press":["not there",2084]}
+phone-_ar_asmaa {"ready":16,"none":0,"bad":[],"up":{"67":5,"99":5,"132":4,"164":2},"after":"","press":["pressed",0]}
+phone-_ar_books_riyad_salihin {"ready":11,"none":5,"bad":[],"up":{"67":9,"99":2},"last":{"s":"","y":3852,"h":5819},"after":"","press":["not there",4650]}
+small-_ar {"ready":0,"none":16,"bad":[],"up":{},"last":{"s":"","y":5826,"h":14446},"after":"","press":["not there",5706]}
+small-_ar_quran_2 {"ready":16,"none":0,"bad":[{"s":"ready","b":99,"bad":["<button type=\"button\" class=\"ab-btn\" data-play-ayah=\"2:15\" title=\"استمع من هنا\" aria-label"],"out":false}],"up":{"67":11,"99":2,"132":2,"164":1},"after":"","press":["pressed",0]}
+small-play-_ar_quran_2 {"ready":16,"none":0,"bad":[],"up":{"181":13,"213":2,"277":1},"after":"","press":["pressed",0]}
+small-_en_quran_2 {"ready":16,"none":0,"bad":[{"s":"ready","b":67,"bad":["<summary class=\"ab-btn\" title=\"More\" aria-label=\"More\" data-astro-cid-6ndeirva=\"\"><i class"],"out":false},{"s":"ready","b":67,"bad":["<summary class=\"ab-btn\" title=\"More\" aria-label=\"More\" data-astro-cid-6ndeirva=\"\"><i class"],"out":false},{"s":"ready","b":67,"bad":["<summary class=\"ab-btn\" title=\"More\" aria-label=\"More\" data-astro-cid-6ndeirva=\"\"><i class"],"out":false}],"up":{"67":15,"132":1},"after":"","press":["pressed",0]}
+small-_ar_quran_page_3 {"ready":16,"none":0,"bad":[],"up":{"67":12,"99":2,"132":1,"164":1},"after":"","press":["not there",4593]}
+small-_ar_quran_juz_1 {"ready":16,"none":0,"bad":[],"up":{"67":13,"132":3},"after":"","press":["pressed",0]}
+small-_ar_reciters {"ready":0,"none":16,"bad":[],"up":{},"last":{"s":"","y":5826,"h":25256},"after":"","press":["not there",5706]}
+small-_ar_quran {"ready":0,"none":16,"bad":[],"up":{},"last":{"s":"","y":5826,"h":11173},"after":"","press":["not there",5706]}
+small-_ar_hadith_abudawud_1 {"ready":16,"none":0,"bad":[],"up":{"67":15,"99":1},"after":"","press":["pressed",0]}
+small-_ar_encyclopedia_adab_tilawa {"ready":15,"none":1,"bad":[],"up":{"67":13,"99":1,"132":1},"last":{"s":"","y":3318,"h":4249},"after":"","press":["not there",3319]}
+small-_ar_adhkar {"ready":15,"none":1,"bad":[],"up":{"67":15},"last":{"s":"","y":2574,"h":3564},"after":"","press":["not there",2634]}
+small-_ar_asmaa {"ready":16,"none":0,"bad":[],"up":{"67":6,"99":5,"132":2,"164":3},"after":"","press":["pressed",0]}
+small-_ar_books_riyad_salihin {"ready":8,"none":8,"bad":[],"up":{"67":5,"99":2,"164":1},"last":{"s":"","y":5130,"h":5992},"after":"","press":["not there",5062]}
+laptop-_ar {"ready":16,"none":0,"bad":[],"up":{"12":16},"after":"","press":["pressed",0]}
+laptop-_ar_quran_2 {"ready":16,"none":0,"bad":[],"up":{"12":16},"after":"","press":["pressed",0]}
+laptop-play-_ar_quran_2 {"ready":16,"none":0,"bad":[],"up":{"134":16},"after":"","press":["pressed",0]}
+laptop-_en_quran_2 {"ready":16,"none":0,"bad":[],"up":{"12":16},"after":"","press":["pressed",0]}
+laptop-_ar_quran_page_3 {"ready":16,"none":0,"bad":[],"up":{"12":16},"after":"","press":["pressed",0]}
+laptop-_ar_quran_juz_1 {"ready":16,"none":0,"bad":[],"up":{"12":16},"after":"","press":["pressed",0]}
+laptop-_ar_reciters {"ready":16,"none":0,"bad":[],"up":{"12":16},"after":"","press":["pressed",0]}
+laptop-_ar_quran {"ready":16,"none":0,"bad":[],"up":{"12":16},"after":"","press":["pressed",0]}
+laptop-_ar_hadith_abudawud_1 {"ready":16,"none":0,"bad":[],"up":{"12":16},"after":"","press":["pressed",0]}
+laptop-_ar_encyclopedia_adab_tilawa {"ready":16,"none":0,"bad":[],"up":{"12":16},"after":"","press":["pressed",0]}
+laptop-_ar_adhkar {"ready":16,"none":0,"bad":[],"up":{"12":16},"after":"","press":["pressed",0]}
+laptop-_ar_asmaa {"ready":16,"none":0,"bad":[],"up":{"12":16},"after":"","press":["pressed",0]}
+laptop-_ar_books_riyad_salihin {"ready":16,"none":0,"bad":[],"up":{"12":16},"after":"","press":["pressed",0]}
