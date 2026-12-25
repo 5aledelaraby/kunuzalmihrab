@@ -3,6 +3,8 @@ import type { APIRoute } from "astro";
 import { juzIndex, surahs } from "../lib/data";
 import { COLLECTIONS, hadithCount } from "../lib/hadith-books";
 import { ADHKAR_PAGES } from "../lib/adhkar-pages";
+import { NAMES } from "../lib/asmaa";
+import { NAME_SLUGS } from "../lib/asmaa-pages";
 import { EGYPT_CITIES } from "../lib/prayer-cities";
 import { SITE_URL, policy } from "../lib/site";
 import { STORIES } from "../lib/stories";
@@ -89,6 +91,13 @@ export const GET: APIRoute = () => {
     "## Adhkar and duas by occasion, from the hadith — أذكار وأدعية مكتوبة",
     "",
     ...ADHKAR_PAGES.map((p) => `- [${p.name}](${site}/ar/adhkar/${p.slug})`),
+    "",
+    "## The names of Allah — أسماء الله الحسنى",
+    "",
+    ...NAMES.flatMap((x) => {
+      const slug = NAME_SLUGS.get(x.n);
+      return slug ? [`- [${x.ar} — ${x.tr}](${site}/ar/asmaa/${slug})`] : [];
+    }),
     "",
     "## Prayer times in Egypt — مواقيت الصلاة في مصر",
     "",

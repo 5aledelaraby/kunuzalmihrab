@@ -81,6 +81,25 @@ function arabicPlaces(list: number[], one: string, two: string, many: string): s
   return list.length === 2 ? `${two} ${first} و${last}` : `${many} من ${first} إلى ${last}`;
 }
 
+/** «pages 604» reads wrong for a surah on one page: the word for several pages, and for one. */
+const ONE_PAGE: Partial<Record<Locale, [string, string]>> = {
+  en: ["pages", "page"],
+  fr: ["pages", "page"],
+  es: ["páginas", "página"],
+  pt: ["páginas", "página"],
+  it: ["pagine", "pagina"],
+  nl: ["pagina's", "pagina"],
+  sq: ["faqet", "faqja"],
+  sw: ["kurasa", "ukurasa"],
+  ru: ["страницы", "страница"],
+  ur: ["صفحات", "صفحہ"],
+};
+/** Changes the word itself, never the {pages} the number goes into. */
+const singlePage = (text: string, [several, single]: [string, string]) =>
+  text.replace(new RegExp(`(?<!\\{)${several}`, "i"), (word) =>
+    word === several ? single : single.charAt(0).toUpperCase() + single.slice(1),
+  );
+
 export function surahCopy(locale: Locale, n: number): SurahCopy {
   const s = surahOf(n);
   const ayahs = ayahsOfSurah(n);
@@ -152,7 +171,12 @@ export function surahCopy(locale: Locale, n: number): SurahCopy {
     settings: t(locale, "reader.settings"),
     larger: t(locale, "reader.larger"),
   };
-  const fill = (text: string) => text.replace(/\{(\w+)\}/g, (m, key: string) => vars[key] ?? m);
+  const one = s.pages[0] === s.pages[1] ? ONE_PAGE[locale] : undefined;
+  const fill = (text: string) =>
+    (one && text.includes("{pages}") ? singlePage(text, one) : text).replace(
+      /\{(\w+)\}/g,
+      (m, key: string) => vars[key] ?? m,
+    );
   const full = fill(copy.full);
   vars["full"] = full;
   return {
