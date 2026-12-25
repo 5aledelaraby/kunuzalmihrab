@@ -12,13 +12,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: "Safari, paused x30, with type and speed 1", ref: "e611dead9c66485a007a04cdf36fe6c2659557a7", specs: "player-place", args: "--project=iphone --repeat-each=30 -g 'while the player is paused'" }
-          - { name: "Safari, paused x30, with type and speed 2", ref: "e611dead9c66485a007a04cdf36fe6c2659557a7", specs: "player-place", args: "--project=iphone --repeat-each=30 -g 'while the player is paused'" }
-          - { name: "Safari, paused x30, with type and speed 3", ref: "e611dead9c66485a007a04cdf36fe6c2659557a7", specs: "player-place", args: "--project=iphone --repeat-each=30 -g 'while the player is paused'" }
-          - { name: "Safari, paused x30, with type and speed 4", ref: "e611dead9c66485a007a04cdf36fe6c2659557a7", specs: "player-place", args: "--project=iphone --repeat-each=30 -g 'while the player is paused'" }
-          - { name: "Safari, paused x30, fix alone 1", ref: "2f294ba92ed5c7d42d62793680c2189ec09127de", specs: "player-place", args: "--project=iphone --repeat-each=30 -g 'while the player is paused'" }
-          - { name: "Safari, paused x30, fix alone 2", ref: "2f294ba92ed5c7d42d62793680c2189ec09127de", specs: "player-place", args: "--project=iphone --repeat-each=30 -g 'while the player is paused'" }
-          - { name: "Safari, paused x30, fix alone 3", ref: "2f294ba92ed5c7d42d62793680c2189ec09127de", specs: "player-place", args: "--project=iphone --repeat-each=30 -g 'while the player is paused'" }
+          - { name: "Safari, paused x40, with type and speed 1", ref: "e611dead9c66485a007a04cdf36fe6c2659557a7", specs: "player-place", args: "--project=iphone --repeat-each=40 -g 'while the player is paused'" }
+          - { name: "Safari, paused x40, with type and speed 2", ref: "e611dead9c66485a007a04cdf36fe6c2659557a7", specs: "player-place", args: "--project=iphone --repeat-each=40 -g 'while the player is paused'" }
+          - { name: "Safari, paused x40, with type and speed 3", ref: "e611dead9c66485a007a04cdf36fe6c2659557a7", specs: "player-place", args: "--project=iphone --repeat-each=40 -g 'while the player is paused'" }
+          - { name: "Safari, paused x40, with type and speed 4", ref: "e611dead9c66485a007a04cdf36fe6c2659557a7", specs: "player-place", args: "--project=iphone --repeat-each=40 -g 'while the player is paused'" }
+          - { name: "Safari, paused x40, with type and speed 5", ref: "e611dead9c66485a007a04cdf36fe6c2659557a7", specs: "player-place", args: "--project=iphone --repeat-each=40 -g 'while the player is paused'" }
+          - { name: "Safari, paused x40, fix alone 1", ref: "2f294ba92ed5c7d42d62793680c2189ec09127de", specs: "player-place", args: "--project=iphone --repeat-each=40 -g 'while the player is paused'" }
+          - { name: "Safari, paused x40, fix alone 2", ref: "2f294ba92ed5c7d42d62793680c2189ec09127de", specs: "player-place", args: "--project=iphone --repeat-each=40 -g 'while the player is paused'" }
+          - { name: "Safari, paused x40, fix alone 3", ref: "2f294ba92ed5c7d42d62793680c2189ec09127de", specs: "player-place", args: "--project=iphone --repeat-each=40 -g 'while the player is paused'" }
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4

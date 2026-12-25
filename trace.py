@@ -17,10 +17,8 @@ s = s.replace("""async function open(page: Page) {
     for (const e of ["pointerdown","mousedown","pointerup","mouseup","click","pointercancel"])
       window.addEventListener(e, (ev) => {
         const el = ev.target as HTMLElement;
-        say(`## ${e} on ${el.tagName}.${typeof el.className === "string" ? el.className : "svg"} ${el.closest?.("[data-play-ayah]")?.getAttribute("data-play-ayah") ?? "-"} at ${(ev as MouseEvent).clientY} scroll=${scrollY} compact=${document.querySelector(".reader-bar")?.classList.contains("is-compact")}`);
+        say(`## ${e} on ${el.tagName}.${typeof el.className === "string" ? el.className : "svg"} ${el.closest?.("[data-play-ayah]")?.getAttribute("data-play-ayah") ?? "-"} at ${(ev as MouseEvent).clientY}`);
       }, true);
-    let lastY = -1;
-    window.addEventListener("scroll", () => { if (Math.abs(scrollY - lastY) > 4) { lastY = scrollY; say(`## scroll ${scrollY}`); } }, true);
     const f = window.fetch.bind(window);
     window.fetch = async (...a: Parameters<typeof fetch>) => {
       const u = String((a[0] as Request).url ?? a[0]);
