@@ -40,6 +40,8 @@ export interface ListOptions {
 
 const PHONE = "(max-width: 48rem)";
 const WITH_MOUSE = "(hover: hover) and (pointer: fine)";
+/** A list this short is seen whole: it has no search box. */
+const SHORT = 7;
 let made = 0;
 
 interface Row {
@@ -93,6 +95,7 @@ export class SearchList {
       return { el, rows };
     });
     list.append(...this.groups.map((g) => g.el));
+    search.hidden = this.rows().length <= SHORT;
     host.replaceChildren(search, status, list);
     this.show(options.value);
 
@@ -117,7 +120,8 @@ export class SearchList {
     const row = this.list.querySelector<HTMLElement>('[aria-selected="true"]');
     if (row) this.list.scrollTop = row.offsetTop - (this.list.clientHeight - row.offsetHeight) / 2;
     // On a phone this would open the keyboard over the list before anyone asked for it.
-    if (matchMedia(WITH_MOUSE).matches) this.search.focus({ preventScroll: true });
+    if (!matchMedia(WITH_MOUSE).matches) return;
+    (this.search.hidden ? (row ?? this.visible()[0]) : this.search)?.focus({ preventScroll: true });
   }
 
   /** When its sheet has closed: the list is whole again for the next time. */
