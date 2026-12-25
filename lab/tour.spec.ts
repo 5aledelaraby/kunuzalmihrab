@@ -2,8 +2,8 @@ import { test } from "@playwright/test";
 import { appendFileSync } from "node:fs";
 const OUT = process.env.OUT!;
 test.use({ storageState: { cookies: [], origins: [] } });
-const pages = ["","/quran","/quran/juz","/quran/fahras","/quran/36","/quran/page/50","/nothing","/hifz","/duas","/hadith/bukhari"];
-const more = [["/quran/36","fr"],["/media","ru"],["","ur"]];
+const pages = ["/reciters","/tajweed/practice","/tajweed/check","/hijri","/books/search","/games/complete-ayah","/media","/hifz","/quran/2"];
+const more = [["/hifz","en"]];
 async function walk(page: any, info: any, lang: string, p: string) {
   const errs: string[] = []; page.on("pageerror", (e: Error) => errs.push(e.message));
   await page.goto(`/${lang}${p}`);
