@@ -1,0 +1,96 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 16 tests using 2 workers
+
+iphone-ar-auto-1closed {"inner":[393,659],"over":0,"font":"16px","sheet":[0,0,0,0],"search":[0,0,0,0],"close":[0,0,0,0],"list":[0,0,0,0],"rows":0,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":""}
+iphone-ar-dark-1closed {"inner":[393,659],"over":0,"font":"16px","sheet":[0,0,0,0],"search":[0,0,0,0],"close":[0,0,0,0],"list":[0,0,0,0],"rows":0,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":""}
+iphone-ar-auto-2open {"inner":[393,659],"over":0,"font":"16px","sheet":[0,145,393,514],"search":[53,156,329,41],"close":[11,160,34,34],"list":[11,205,371,454],"rows":257,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":""}
+iphone-ar-dark-2open {"inner":[393,659],"over":0,"font":"16px","sheet":[0,145,393,514],"search":[53,156,329,41],"close":[11,160,34,34],"list":[11,205,371,454],"rows":257,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":""}
+iphone-ar-auto axe []
+iphone-ar-dark axe []
+iphone-ar-auto-3typed {"inner":[393,659],"over":0,"font":"16px","sheet":[0,145,393,514],"search":[53,156,329,41],"close":[11,160,34,34],"list":[11,205,371,454],"rows":5,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":"٢ قارئ"}
+iphone-ar-auto ["محمد صديق المنشاوي\nحفص عن عاصم — مرتل","محمد صديق المنشاوي\nحفص عن عاصم - تسجيل عام 1387 هـ - 1967م","محمد صديق المنشاوي\nحفص عن عاصم - المصحف المعلم","محمد صديق المنشاوي\nحفص عن عاصم - المصحف المجود","محمد صديق المنشاوي\nحفص عن عاصم - مرتل"]
+  ✓   2 [iphone] › shots/shots.spec.ts:20:3 › ar auto desk (13.4s)
+iphone-ar-dark-3typed {"inner":[393,659],"over":0,"font":"16px","sheet":[0,145,393,514],"search":[53,156,329,41],"close":[11,160,34,34],"list":[11,205,371,454],"rows":5,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":"٣ قارئ"}
+iphone-ar-dark ["عبد الباسط عبد الصمد\nحفص عن عاصم — مرتل","عبد الباسط عبد الصمد\nحفص عن عاصم — مجود","عبدالباسط عبدالصمد\nحفص عن عاصم - مرتل","عبدالباسط عبدالصمد\nورش عن نافع - مرتل","عبدالباسط عبدالصمد\nحفص عن عاصم - المصحف المجود"]
+  ✓   1 [iphone] › shots/shots.spec.ts:20:3 › ar dark desk (13.8s)
+iphone-ar-sepia-1closed {"inner":[393,659],"over":0,"font":"16px","sheet":[0,0,0,0],"search":[0,0,0,0],"close":[0,0,0,0],"list":[0,0,0,0],"rows":0,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":""}
+iphone-en-auto-1closed {"inner":[393,659],"over":19,"font":"16px","sheet":[0,0,0,0],"search":[0,0,0,0],"close":[0,0,0,0],"list":[0,0,0,0],"rows":0,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":""}
+iphone-ar-sepia-2open {"inner":[393,659],"over":0,"font":"16px","sheet":[0,145,393,514],"search":[53,156,329,41],"close":[11,160,34,34],"list":[11,205,371,454],"rows":257,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":""}
+iphone-en-auto-2open {"inner":[393,659],"over":0,"font":"16px","sheet":[0,145,393,514],"search":[11,156,329,41],"close":[348,160,34,34],"list":[11,205,371,454],"rows":257,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":""}
+iphone-ar-sepia axe []
+iphone-en-auto axe []
+iphone-ar-sepia-3typed {"inner":[393,659],"over":0,"font":"16px","sheet":[0,145,393,514],"search":[53,156,329,41],"close":[11,160,34,34],"list":[11,205,371,454],"rows":8,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":"٣ قارئ"}
+iphone-ar-sepia ["محمود خليل الحصري\nحفص عن عاصم — مرتل","محمود خليل الحصري\nحفص عن عاصم — معلم","محمود خليل الحصري\nحفص عن عاصم - المصحف المعلم","محمود خليل الحصري\nقالون عن نافع - مرتل","محمود خليل الحصري\nالدوري عن أبي عمرو - مرتل","محمود خليل الحصري\nورش عن نافع - مرتل","محمود خليل الحصري\nحفص عن عاصم - المصحف المجود","محمود خليل الحصري\nحفص عن عاصم - مرتل"]
+  ✓   3 [iphone] › shots/shots.spec.ts:20:3 › ar sepia desk (9.0s)
+iphone-en-auto-3typed {"inner":[393,659],"over":0,"font":"16px","sheet":[0,145,393,514],"search":[11,156,329,41],"close":[348,160,34,34],"list":[11,205,371,454],"rows":5,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":"3 reciters"}
+iphone-en-auto ["AbdulBaset AbdulSamad\nHafs from Asim — Murattal","AbdulBaset AbdulSamad\nHafs from Asim — Mujawwad","Abdulbasit Abdulsamad\nRewayat Hafs A'n Assem - Murattal","Abdulbasit Abdulsamad\nRewayat Warsh A'n Nafi' - Murattal","Abdulbasit Abdulsamad\nRewayat Hafs A'n Assem - Almusshaf Al Mojawwad"]
+  ✓   4 [iphone] › shots/shots.spec.ts:20:3 › en auto desk (8.9s)
+iphone-vi-auto-1closed {"inner":[393,659],"over":19,"font":"16px","sheet":[0,0,0,0],"search":[0,0,0,0],"close":[0,0,0,0],"list":[0,0,0,0],"rows":0,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":""}
+iphone-ur-auto-1closed {"inner":[393,659],"over":2,"font":"16px","sheet":[0,0,0,0],"search":[0,0,0,0],"close":[0,0,0,0],"list":[0,0,0,0],"rows":0,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":""}
+iphone-vi-auto-2open {"inner":[393,659],"over":0,"font":"16px","sheet":[0,145,393,514],"search":[11,156,329,41],"close":[348,160,34,34],"list":[11,205,371,454],"rows":257,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":""}
+iphone-ur-auto-2open {"inner":[393,659],"over":0,"font":"16px","sheet":[0,145,393,514],"search":[53,156,329,41],"close":[11,160,34,34],"list":[11,205,371,454],"rows":257,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":""}
+iphone-vi-auto axe []
+iphone-ur-auto axe []
+iphone-vi-auto-3typed {"inner":[393,659],"over":0,"font":"16px","sheet":[0,145,393,514],"search":[11,156,329,41],"close":[348,160,34,34],"list":[11,205,371,454],"rows":2,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":"2 qari"}
+iphone-vi-auto ["Abdur-Rahman as-Sudais\nHafs from Asim — Murattal","Abdulrahman Alsudaes\nRewayat Hafs A'n Assem - Murattal"]
+  ✓   6 [iphone] › shots/shots.spec.ts:20:3 › vi auto desk (8.1s)
+iphone-ur-auto-3typed {"inner":[393,659],"over":0,"font":"16px","sheet":[0,145,393,514],"search":[53,156,329,41],"close":[11,160,34,34],"list":[11,205,371,454],"rows":2,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":"2 قاری"}
+iphone-ur-auto ["Mishari Rashid al-Afasy\nHafs from Asim — Murattal","Mishary Alafasi\nRewayat Hafs A'n Assem - Murattal"]
+  ✓   5 [iphone] › shots/shots.spec.ts:20:3 › ur auto desk (9.0s)
+iphone-fa-auto-1closed {"inner":[393,659],"over":2,"font":"16px","sheet":[0,0,0,0],"search":[0,0,0,0],"close":[0,0,0,0],"list":[0,0,0,0],"rows":0,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":""}
+iphone-fa-auto-2open {"inner":[393,659],"over":0,"font":"16px","sheet":[0,145,393,514],"search":[53,156,329,41],"close":[11,160,34,34],"list":[11,205,371,454],"rows":257,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":""}
+keyboard-1up {"inner":[393,659],"over":0,"font":"16px","sheet":[0,60,393,340],"search":[53,71,329,41],"close":[11,75,34,34],"list":[11,120,371,280],"rows":5,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":"٥ قارئ"}
+keyboard-2down {"inner":[393,659],"over":0,"font":"16px","sheet":[0,145,393,514],"search":[53,156,329,41],"close":[11,160,34,34],"list":[11,205,371,454],"rows":5,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":"٥ قارئ"}
+  ✓   8 [iphone] › shots/shots.spec.ts:36:1 › with the keyboard open (stand-in) (4.2s)
+iphone-fa-auto axe []
+desktop-ar-auto-1closed {"inner":[1280,900],"over":0,"font":"14px","sheet":[0,0,0,0],"search":[0,0,0,0],"close":[0,0,0,0],"list":[0,0,0,0],"rows":0,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":""}
+iphone-fa-auto-3typed {"inner":[393,659],"over":0,"font":"16px","sheet":[0,145,393,514],"search":[53,156,329,41],"close":[11,160,34,34],"list":[11,260,371,399],"rows":0,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":"قاری‌ای پیدا نشد"}
+iphone-fa-auto []
+  ✓   7 [iphone] › shots/shots.spec.ts:20:3 › fa auto desk (7.9s)
+desktop-ar-auto-2open {"inner":[1280,900],"over":0,"font":"14px","sheet":[285,638,416,448],"search":[342,651,346,44],"close":[298,655,36,36],"list":[298,703,390,370],"rows":257,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":""}
+desktop-ar-dark-1closed {"inner":[1280,900],"over":0,"font":"14px","sheet":[0,0,0,0],"search":[0,0,0,0],"close":[0,0,0,0],"list":[0,0,0,0],"rows":0,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":""}
+desktop-ar-dark-2open {"inner":[1280,900],"over":0,"font":"14px","sheet":[285,638,416,448],"search":[342,651,346,44],"close":[298,655,36,36],"list":[298,703,390,370],"rows":257,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":""}
+desktop-ar-auto axe []
+desktop-ar-auto-3typed {"inner":[1280,900],"over":0,"font":"14px","sheet":[285,638,416,448],"search":[342,651,346,44],"close":[298,655,36,36],"list":[298,703,390,370],"rows":5,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":"٢ قارئ"}
+desktop-ar-auto ["محمد صديق المنشاوي\nحفص عن عاصم — مرتل","محمد صديق المنشاوي\nحفص عن عاصم - تسجيل عام 1387 هـ - 1967م","محمد صديق المنشاوي\nحفص عن عاصم - المصحف المعلم","محمد صديق المنشاوي\nحفص عن عاصم - المصحف المجود","محمد صديق المنشاوي\nحفص عن عاصم - مرتل"]
+  ✓   9 [desktop] › shots/shots.spec.ts:20:3 › ar auto desk (7.2s)
+desktop-ar-sepia-1closed {"inner":[1280,900],"over":0,"font":"14px","sheet":[0,0,0,0],"search":[0,0,0,0],"close":[0,0,0,0],"list":[0,0,0,0],"rows":0,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":""}
+desktop-ar-sepia-2open {"inner":[1280,900],"over":0,"font":"14px","sheet":[285,638,416,448],"search":[342,651,346,44],"close":[298,655,36,36],"list":[298,703,390,370],"rows":257,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":""}
+desktop-ar-dark axe []
+desktop-ar-dark-3typed {"inner":[1280,900],"over":0,"font":"14px","sheet":[285,638,416,448],"search":[342,651,346,44],"close":[298,655,36,36],"list":[298,703,390,370],"rows":5,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":"٣ قارئ"}
+desktop-ar-dark ["عبد الباسط عبد الصمد\nحفص عن عاصم — مرتل","عبد الباسط عبد الصمد\nحفص عن عاصم — مجود","عبدالباسط عبدالصمد\nحفص عن عاصم - مرتل","عبدالباسط عبدالصمد\nورش عن نافع - مرتل","عبدالباسط عبدالصمد\nحفص عن عاصم - المصحف المجود"]
+  ✓  10 [desktop] › shots/shots.spec.ts:20:3 › ar dark desk (7.2s)
+desktop-en-auto-1closed {"inner":[1280,900],"over":0,"font":"14px","sheet":[0,0,0,0],"search":[0,0,0,0],"close":[0,0,0,0],"list":[0,0,0,0],"rows":0,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":""}
+desktop-en-auto-2open {"inner":[1280,900],"over":0,"font":"14px","sheet":[579,664,416,448],"search":[592,677,346,44],"close":[946,681,36,36],"list":[592,729,390,370],"rows":257,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":""}
+desktop-ar-sepia axe []
+desktop-ar-sepia-3typed {"inner":[1280,900],"over":0,"font":"14px","sheet":[285,638,416,448],"search":[342,651,346,44],"close":[298,655,36,36],"list":[298,703,390,370],"rows":8,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":"٣ قارئ"}
+desktop-ar-sepia ["محمود خليل الحصري\nحفص عن عاصم — مرتل","محمود خليل الحصري\nحفص عن عاصم — معلم","محمود خليل الحصري\nحفص عن عاصم - المصحف المعلم","محمود خليل الحصري\nقالون عن نافع - مرتل","محمود خليل الحصري\nالدوري عن أبي عمرو - مرتل","محمود خليل الحصري\nورش عن نافع - مرتل","محمود خليل الحصري\nحفص عن عاصم - المصحف المجود","محمود خليل الحصري\nحفص عن عاصم - مرتل"]
+  ✓  11 [desktop] › shots/shots.spec.ts:20:3 › ar sepia desk (7.6s)
+desktop-ur-auto-1closed {"inner":[1280,900],"over":0,"font":"14px","sheet":[0,0,0,0],"search":[0,0,0,0],"close":[0,0,0,0],"list":[0,0,0,0],"rows":0,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":""}
+desktop-ur-auto-2open {"inner":[1280,900],"over":0,"font":"14px","sheet":[285,664,416,448],"search":[342,677,346,44],"close":[298,681,36,36],"list":[298,729,390,370],"rows":257,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":""}
+desktop-en-auto axe []
+desktop-en-auto-3typed {"inner":[1280,900],"over":0,"font":"14px","sheet":[579,664,416,448],"search":[592,677,346,44],"close":[946,681,36,36],"list":[592,729,390,370],"rows":5,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":"3 reciters"}
+desktop-en-auto ["AbdulBaset AbdulSamad\nHafs from Asim — Murattal","AbdulBaset AbdulSamad\nHafs from Asim — Mujawwad","Abdulbasit Abdulsamad\nRewayat Hafs A'n Assem - Murattal","Abdulbasit Abdulsamad\nRewayat Warsh A'n Nafi' - Murattal","Abdulbasit Abdulsamad\nRewayat Hafs A'n Assem - Almusshaf Al Mojawwad"]
+  ✓  12 [desktop] › shots/shots.spec.ts:20:3 › en auto desk (7.6s)
+desktop-vi-auto-1closed {"inner":[1280,900],"over":0,"font":"14px","sheet":[0,0,0,0],"search":[0,0,0,0],"close":[0,0,0,0],"list":[0,0,0,0],"rows":0,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":""}
+desktop-vi-auto-2open {"inner":[1280,900],"over":0,"font":"14px","sheet":[579,664,416,448],"search":[592,677,346,44],"close":[946,681,36,36],"list":[592,729,390,370],"rows":257,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":""}
+desktop-ur-auto axe []
+desktop-ur-auto-3typed {"inner":[1280,900],"over":0,"font":"14px","sheet":[285,664,416,448],"search":[342,677,346,44],"close":[298,681,36,36],"list":[298,729,390,370],"rows":2,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":"2 قاری"}
+desktop-ur-auto ["Mishari Rashid al-Afasy\nHafs from Asim — Murattal","Mishary Alafasi\nRewayat Hafs A'n Assem - Murattal"]
+  ✓  13 [desktop] › shots/shots.spec.ts:20:3 › ur auto desk (7.0s)
+desktop-fa-auto-1closed {"inner":[1280,900],"over":0,"font":"14px","sheet":[0,0,0,0],"search":[0,0,0,0],"close":[0,0,0,0],"list":[0,0,0,0],"rows":0,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":""}
+desktop-fa-auto-2open {"inner":[1280,900],"over":0,"font":"14px","sheet":[285,664,416,448],"search":[342,677,346,44],"close":[298,681,36,36],"list":[298,729,390,370],"rows":257,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":""}
+desktop-vi-auto axe []
+desktop-vi-auto-3typed {"inner":[1280,900],"over":0,"font":"14px","sheet":[579,664,416,448],"search":[592,677,346,44],"close":[946,681,36,36],"list":[592,729,390,370],"rows":2,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":"2 qari"}
+desktop-vi-auto ["Abdur-Rahman as-Sudais\nHafs from Asim — Murattal","Abdulrahman Alsudaes\nRewayat Hafs A'n Assem - Murattal"]
+  ✓  14 [desktop] › shots/shots.spec.ts:20:3 › vi auto desk (6.6s)
+keyboard-1up {"inner":[1280,900],"over":0,"font":"14px","sheet":[285,638,416,448],"search":[342,651,346,44],"close":[298,655,36,36],"list":[298,703,390,370],"rows":5,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":"٥ قارئ"}
+keyboard-2down {"inner":[1280,900],"over":0,"font":"14px","sheet":[285,638,416,448],"search":[342,651,346,44],"close":[298,655,36,36],"list":[298,703,390,370],"rows":5,"now":"مشاري العفاسي — حفص عن عاصم - مرتل","status":"٥ قارئ"}
+  ✓  16 [desktop] › shots/shots.spec.ts:36:1 › with the keyboard open (stand-in) (2.3s)
+desktop-fa-auto axe []
+desktop-fa-auto-3typed {"inner":[1280,900],"over":0,"font":"14px","sheet":[285,664,416,448],"search":[342,677,346,44],"close":[298,681,36,36],"list":[298,788,390,312],"rows":0,"now":"Mishary Alafasi — Rewayat Hafs A'n Assem - Murattal","status":"قاری‌ای پیدا نشد"}
+desktop-fa-auto []
+  ✓  15 [desktop] › shots/shots.spec.ts:20:3 › fa auto desk (6.5s)
+
+  16 passed (1.2m)
