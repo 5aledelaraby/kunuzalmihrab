@@ -147,5 +147,16 @@
       "lat": 5.852,
       "lon": -55.204
     }
-  ]
+  ],
+  "remind": {
+    "label": "Herinner me 15 minuten voor de adhan van Fajr",
+    "next": "Volgende herinnering: {time}",
+    "title": "Nog 15 minuten tot de adhan van Fajr",
+    "at": "Adhan om {time}",
+    "moved": "Je lijkt op een nieuwe plek te zijn. Open de gebedstijden en stel je locatie in, zodat de herinnering op tijd komt.",
+    "welcome": "De herinnering staat aan. Je krijgt haar elke dag 15 minuten voor de adhan van Fajr.",
+    "install": "Op de iPhone werkt de herinnering als de site op je beginscherm staat en je haar daar opent:",
+    "denied": "Meldingen zijn geblokkeerd voor deze site. Sta ze toe in de instellingen van je apparaat of browser en probeer het opnieuw.",
+    "failed": "De herinnering kon nu niet worden aangezet. Probeer het straks opnieuw."
+  }
 }

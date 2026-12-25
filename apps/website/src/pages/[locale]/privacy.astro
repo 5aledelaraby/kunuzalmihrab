@@ -23,7 +23,12 @@ const basePoints = ar
       "The site needs no account and has no advertising.",
       "Signing in with Quran ID is optional: we keep only your first name and sign-in data to sync your data with your Quran.com account, and you can sign out at any time.",
     ];
-const points = WEB_ANALYTICS_ON ? [...basePoints, analytics] : basePoints;
+// 2026-12-26: the reminder before Fajr (lib/fajr-reminder.ts), the first thing the server keeps for a visitor without
+// an account.
+const reminder = ar
+  ? "تذكير الفجر اختياري: نحفظ عنوان الإشعارات في متصفحك ولغتك وأوقات التذكير فقط. مكانك لا يصل إلينا، ويُحذف ما حفظناه عندما توقف التذكير."
+  : "The reminder before Fajr is optional: we keep only your browser's notification address, your language and the reminder times. Your place never reaches us, and what we kept is deleted when you turn the reminder off.";
+const points = WEB_ANALYTICS_ON ? [...basePoints, reminder, analytics] : [...basePoints, reminder];
 // How the site works, kept off the content pages (owner request 2026-12-24): a reader who wants
 // it finds it here; a reader who came for the Quran does not have to read past it.
 const notes = ar

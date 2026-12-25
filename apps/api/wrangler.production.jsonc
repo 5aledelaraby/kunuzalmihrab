@@ -37,6 +37,8 @@
       "/geo",
       "/.well-known/assetlinks.json",
       "/recite",
+      // Notifications for visitors (src/push.ts): only turning them on or off, and new times every few weeks, come here.
+      "/push/*",
       // The Facebook page's one-time introduction post (src/facebook-post.ts).
       "/fb/intro",
       // Sign-in with Quran ID and the signed-in user's sync (src/quran-id.ts).
@@ -68,6 +70,7 @@
   "ratelimits": [
     { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 600, "period": 60 } },
     { "name": "RECITE_LIMITER", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } },
+    { "name": "PUSH_LIMITER", "namespace_id": "1003", "simple": { "limit": 20, "period": 60 } },
   ],
   "vars": {
     "ENVIRONMENT": "production",
@@ -91,7 +94,8 @@
   // Hourly site watch (src/watch.ts), at minute 17; its state is kept in this KV namespace.
   "kv_namespaces": [{ "binding": "WATCH", "id": "6cebf9817b03489fa2e7433525d43075" }],
   // One notification hub for the whole site (src/notify-hub.ts): instant Telegram messages up to a
-  // limit a minute, then summaries; the visit counts. SQLite-backed (available on the free plan).
+  // limit a minute, then summaries; the visit counts. Another instance of the same class sends the
+  // notifications visitors asked for (src/push-hub.ts). SQLite-backed (available on the free plan).
   "durable_objects": { "bindings": [{ "name": "NOTIFY_HUB", "class_name": "NotifyHub" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["NotifyHub"] }],
   "triggers": { "crons": ["17 * * * *"] },

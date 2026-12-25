@@ -8,6 +8,7 @@
  */
 import { t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Icon from "../../components/Icon.astro";
 import ListFilter from "../../components/ListFilter.astro";
 import Base from "../../layouts/Base.astro";
 import { pageSeo } from "../../lib/page-seo";
@@ -88,6 +89,20 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       }
     </ol>
     <p class="muted small" data-status role="status"></p>
+
+    {/* One notification a day, a quarter of an hour before Fajr (owner request 2026-12-26; lib/fajr-reminder.ts). */}
+    <section class="card pr-remind" data-remind>
+      <label class="pr-switch">
+        <Icon name="bell" />
+        <span>{T.remind.label}</span>
+        <input type="checkbox" role="switch" data-remind-on />
+      </label>
+      <p class="muted small" data-remind-say role="status"></p>
+      <ol class="small" data-remind-steps hidden>
+        <li>{t(locale, "install.iphone1")}</li>
+        <li>{t(locale, "install.iphone2")}</li>
+      </ol>
+    </section>
 
     <details class="card pr-settings">
       <summary>{T.method}</summary>
@@ -175,6 +190,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
 <script>
   import { CalculationMethod, Coordinates, Madhab, PrayerTimes, Qibla } from "adhan";
   import { announcer, autoStartAllowed } from "../../lib/compass";
+  import { follow, isOn, nextReminder, supported, turnOff, turnOn } from "../../lib/fajr-reminder";
   import { followCalendar } from "../../lib/prayer-method";
   import { KEYS, read, write } from "../../lib/storage";
 
@@ -210,6 +226,18 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     US: "NorthAmerica", CA: "NorthAmerica",
     GB: "MoonsightingCommittee",
   };
+  /** True when a time zone's clock differs now from the device's. */
+  function otherClock(zone: string | null | undefined): boolean {
+    if (!zone) return false;
+    const clock = (timeZone?: string) =>
+      new Intl.DateTimeFormat("en", { timeZone, weekday: "short", hour: "numeric", minute: "numeric" }).format(now);
+    const now = new Date();
+    try {
+      return clock(zone) !== clock();
+    } catch {
+      return false;
+    }
+  }
   const ORDER = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
   /** The Kaaba, for the distance shown under the dial (the same coordinates the qibla note gives). */
   const KAABA = { lat: 21.4225, lon: 39.8262 };
@@ -244,6 +272,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       left: string;
       aligned: string;
       prayers: Record<string, string>;
+      remind: Record<"next" | "title" | "at" | "moved" | "install" | "denied" | "failed", string>;
     };
     const locale = root.dataset.locale ?? "ar";
     const lang = locale === "ar" ? "ar-EG" : locale;
@@ -252,6 +281,8 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     // The network's guess at the visitor's city. It is shown but never saved by itself: a VPN or mobile data can put
     // the visitor in another country, and a wrong city that sticks is worse than no city.
     let approx: Saved | null = null;
+    /** That guess is in another time zone than the device's clock: a VPN, or a phone just off the plane. */
+    let doubtful = false;
 
     const fmt = new Intl.DateTimeFormat(lang, { hour: "numeric", minute: "2-digit" });
     const num = (n: number) => n.toLocaleString(lang, { minimumIntegerDigits: 2 });
@@ -367,6 +398,41 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       saved = { ...saved, ...patch };
       write(KEYS.prayer, saved);
       render();
+      void showReminder();
+    };
+
+    // The reminder before Fajr: always for the saved place, the one the page shows.
+    const remindOn = $<HTMLInputElement>("[data-remind-on]");
+    const remindSay = $("[data-remind-say]");
+    $("[data-remind]").hidden = !supported();
+    /** The switch and its line as they are now; the server hears of a new place or method. */
+    async function showReminder() {
+      const on = saved !== null && isOn();
+      remindOn.checked = on;
+      const next = on && saved ? nextReminder(saved) : null;
+      remindSay.textContent = next ? T.remind.next.replace("{time}", fmt.format(next)) : "";
+      if (on && saved) await follow(saved, locale, T.remind);
+    }
+    remindOn.onchange = async () => {
+      $("[data-remind-steps]").hidden = true;
+      if (!remindOn.checked) {
+        remindSay.textContent = "";
+        return turnOff();
+      }
+      if (!saved && approx && !doubtful) save({});
+      if (!saved) {
+        // No place, or one that cannot be right: a reminder at another city's time is worse than none.
+        remindOn.checked = false;
+        remindSay.textContent = T.noPlace;
+        return;
+      }
+      remindOn.disabled = true;
+      const answer = await turnOn(saved, locale, T.remind);
+      remindOn.disabled = false;
+      if (answer === "on") return showReminder();
+      remindOn.checked = false;
+      if (answer !== "off") remindSay.textContent = T.remind[answer];
+      $("[data-remind-steps]").hidden = answer !== "install";
     };
 
     $<HTMLSelectElement>("[data-method]").onchange = (e) =>
@@ -391,6 +457,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
           };
           write(KEYS.prayer, saved);
           render();
+          void showReminder();
         },
         () => ($("[data-status]").textContent = T.denied),
         { enableHighAccuracy: false, timeout: 15_000, maximumAge: 600_000 },
@@ -579,13 +646,15 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
 
     showDate();
     render();
+    void showReminder();
     // First visit only: the approximate city from our server, offered for confirmation with the usual method of its
     // country. A visitor who already has a place saved keeps it: the network never replaces a choice.
     if (!saved) {
       fetch("/geo")
         .then((r) => (r.ok ? r.json() : null))
-        .then((g: { lat: number | null; lon: number | null; city: string | null; country: string | null } | null) => {
+        .then((g: { lat: number | null; lon: number | null; city: string | null; country: string | null; timezone?: string | null } | null) => {
           if (!g || g.lat === null || g.lon === null) return;
+          doubtful = otherClock(g.timezone);
           if (saved) return; // the visitor chose a place while the request was in flight
           let country = g.country ?? "";
           try {
@@ -716,6 +785,78 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
   .pr-time {
     font-variant-numeric: tabular-nums;
     font-weight: 600;
+  }
+  .pr-remind[hidden] {
+    display: none;
+  }
+  .pr-remind {
+    margin-block: var(--space-3);
+  }
+  .pr-switch {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-block-size: var(--touch);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pr-switch span {
+    flex: 1;
+  }
+  .pr-switch :global(svg) {
+    flex: none;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    color: color-mix(in srgb, #2f6aa8 var(--tint, 85%), var(--color-text));
+  }
+  .pr-switch input {
+    appearance: none;
+    flex: none;
+    position: relative;
+    inline-size: 3rem;
+    block-size: 1.75rem;
+    margin: 0;
+    border: 1px solid var(--color-text-muted);
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    transition: background var(--motion-fast);
+  }
+  .pr-switch input::before {
+    content: "";
+    position: absolute;
+    inset-block: 0.2rem;
+    inset-inline-start: 0.2rem;
+    inline-size: calc(1.35rem - 2px);
+    border-radius: 50%;
+    background: var(--color-text-muted);
+    transition: inset-inline-start var(--motion-fast);
+  }
+  .pr-switch input:checked {
+    border-color: #2f6aa8;
+    background: #2f6aa8;
+  }
+  .pr-switch input:checked::before {
+    inset-inline-start: 1.4rem;
+    background: #fff;
+  }
+  .pr-switch input:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .pr-switch input:disabled {
+    opacity: 0.6;
+  }
+  .pr-remind p,
+  .pr-remind ol {
+    margin: var(--space-1) 0 0;
+  }
+  .pr-remind p:empty {
+    display: none;
+  }
+  .pr-remind ol {
+    padding-inline-start: 1.3rem;
+    line-height: 1.8;
   }
   .pr-settings {
     margin-block: var(--space-3);

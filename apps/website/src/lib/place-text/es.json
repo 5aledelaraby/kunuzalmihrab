@@ -147,5 +147,16 @@
       "lat": 10.48,
       "lon": -66.904
     }
-  ]
+  ],
+  "remind": {
+    "label": "Recuérdamelo 15 minutos antes del adhan del Fayr",
+    "next": "Próximo recordatorio: {time}",
+    "title": "Faltan 15 minutos para el adhan del Fayr",
+    "at": "Adhan a las {time}",
+    "moved": "Parece que estás en otro lugar. Abre los horarios e indica tu ubicación para recibir el recordatorio a tiempo.",
+    "welcome": "El recordatorio está activado. Te llegará cada día 15 minutos antes del adhan del Fayr.",
+    "install": "En el iPhone, el recordatorio funciona cuando el sitio está en la pantalla de inicio y se abre desde allí:",
+    "denied": "Las notificaciones están bloqueadas para este sitio. Permítelas en los ajustes del dispositivo o del navegador e inténtalo de nuevo.",
+    "failed": "No se pudo activar el recordatorio ahora. Inténtalo de nuevo en un rato."
+  }
 }

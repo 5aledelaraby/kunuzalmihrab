@@ -152,5 +152,16 @@
       "lat": -8.67,
       "lon": 115.213
     }
-  ]
+  ],
+  "remind": {
+    "label": "Ingatkan saya 15 menit sebelum azan Subuh",
+    "next": "Pengingat berikutnya: {time}",
+    "title": "15 menit lagi azan Subuh",
+    "at": "Azan pukul {time}",
+    "moved": "Sepertinya Anda berada di tempat baru. Buka jadwal salat dan tentukan lokasi agar pengingat datang tepat waktu.",
+    "welcome": "Pengingat aktif. Anda akan menerimanya setiap hari 15 menit sebelum azan Subuh.",
+    "install": "Di iPhone, pengingat berfungsi setelah situs ditambahkan ke Layar Utama dan dibuka dari sana:",
+    "denied": "Notifikasi diblokir untuk situs ini. Izinkan di pengaturan perangkat atau browser, lalu coba lagi.",
+    "failed": "Pengingat belum bisa diaktifkan sekarang. Coba lagi sebentar lagi."
+  }
 }

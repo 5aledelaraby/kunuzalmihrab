@@ -167,5 +167,16 @@
       "lat": 30.044,
       "lon": 31.236
     }
-  ]
+  ],
+  "remind": {
+    "label": "Remind me 15 minutes before the Fajr adhan",
+    "next": "Next reminder: {time}",
+    "title": "15 minutes until the Fajr adhan",
+    "at": "Adhan at {time}",
+    "moved": "You seem to be somewhere new. Open the prayer times and set your location to get the reminder on time.",
+    "welcome": "The reminder is on. It will reach you every day 15 minutes before the Fajr adhan.",
+    "install": "On iPhone the reminder works once the site is on your Home Screen and opened from there:",
+    "denied": "Notifications are blocked for this site. Allow them in your device or browser settings, then try again.",
+    "failed": "The reminder could not be turned on just now. Please try again in a little while."
+  }
 }

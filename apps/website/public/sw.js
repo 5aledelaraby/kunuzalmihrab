@@ -1,4 +1,4 @@
-/* global self, caches, fetch, URL, Request, Response, setTimeout */
+/* global self, caches, fetch, URL, Request, Response, setTimeout, MessageChannel, console */
 // Kunuz Al Mihrab web app: makes the site installable and readable offline.
 // - Pages: network first, but a saved copy is shown after a short wait on a slow or broken
 //   connection (and updated in the background). The whole Quran and the main pages are saved in
@@ -7,6 +7,7 @@
 // - The API (/v1/) and streamed audio are never cached here.
 // - Surahs the listener downloaded (/offline-audio/…) are kept in the "kunuz-audio" cache by the
 //   page (src/lib/offline-audio.ts) and played from there, with byte ranges, also offline.
+// - The reminder before Fajr is at the end of this file.
 // Bump VERSION to drop every saved copy on the next visit.
 
 const VERSION = "kunuz-v2"; // cache names; keep in step with src/scripts/offline-warm.ts
@@ -14,6 +15,7 @@ const PAGES = `${VERSION}-pages`;
 const STATIC = `${VERSION}-static`;
 const AUDIO = "kunuz-audio"; // survives VERSION changes: downloads are the listener's
 const BOOKS = "kunuz-books"; // the same for books the reader saved
+const PUSH = "kunuz-push"; // the times of the reminder before Fajr (src/lib/fajr-reminder.ts)
 const START = ["/ar", "/en", "/manifest.webmanifest", "/favicon.svg", "/icon-192.png"];
 const SLOW_MS = 2000; // how long to wait for the network before showing a saved page
 const MATCH = { ignoreSearch: true, ignoreVary: true };
@@ -224,7 +226,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((k) => k !== AUDIO && k !== BOOKS && !k.startsWith(VERSION))
+            .filter((k) => k !== AUDIO && k !== BOOKS && k !== PUSH && !k.startsWith(VERSION))
             .map((k) => caches.delete(k)),
         ),
       )
@@ -373,4 +375,145 @@ self.addEventListener("fetch", (event) => {
       }),
     );
   }
+});
+
+// ---- The reminder before Fajr (src/lib/fajr-reminder.ts, apps/api/src/push-hub.ts) ----
+
+const STATE = "/push/state.json";
+const LEAD = 15; // minutes before the adhan
+const MINUTE = 60000;
+const FEW = 15 * 1440; // the server is told the next weeks when it knows fewer minutes than this
+const AHEAD = 45; // reminders in one go
+
+const reminderState = () =>
+  caches
+    .open(PUSH)
+    .then((c) => c.match(STATE))
+    .then((saved) => (saved ? saved.json() : null))
+    .catch(() => null);
+
+/** Two clocks that show the same now: a new name for the same zone is no journey. */
+function travelled(zone) {
+  const clock = (timeZone) =>
+    new Intl.DateTimeFormat("en", {
+      timeZone,
+      weekday: "short",
+      hour: "numeric",
+      minute: "numeric",
+    }).format();
+  try {
+    return clock(zone) !== clock(undefined);
+  } catch {
+    return false;
+  }
+}
+
+/** The line under the title: when the adhan is, and where. Only this device knows both. */
+function reminderBody(state) {
+  if (!state) return "";
+  if (travelled(state.zone)) return state.words.moved;
+  const now = Date.now() / MINUTE;
+  const adhan = state.times.find((t) => t > now - 60);
+  if (!adhan) return "";
+  const time = new Intl.DateTimeFormat(state.lang === "ar" ? "ar-EG" : state.lang, {
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(adhan * MINUTE);
+  return [state.words.at.replace("{time}", time), state.place].filter(Boolean).join(" · ");
+}
+
+/** Tells the server the next weeks. `was` is the address this browser had before. */
+async function sendTimes(state, sub, was) {
+  const now = Date.now() / MINUTE;
+  const times = state.times
+    .map((t) => t - LEAD)
+    .filter((t) => t > now)
+    .slice(0, AHEAD);
+  if (!times.length) return;
+  const { endpoint, keys } = sub.toJSON();
+  const res = await fetch("/push/subscription", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ endpoint, p256dh: keys.p256dh, auth: keys.auth, lang: state.lang, times, was }),
+  });
+  if (!res.ok) return;
+  const next = { ...state, sent: times[times.length - 1] + LEAD };
+  const cache = await caches.open(PUSH);
+  await cache.put(
+    STATE,
+    new Response(JSON.stringify(next), { headers: { "content-type": "application/json" } }),
+  );
+}
+
+async function onPush(event) {
+  // Safari reads the message itself and hands over the notification it would show; the others give the text.
+  let note = event.notification;
+  if (!note) {
+    try {
+      note = event.data.json().notification;
+    } catch {
+      return; // not one of ours
+    }
+  }
+  const state = await reminderState();
+  const body = (note.tag === "fajr" && reminderBody(state)) || note.body || "";
+  await self.registration.showNotification(note.title, {
+    body,
+    lang: note.lang,
+    dir: note.dir,
+    tag: note.tag,
+    icon: "/icon-192.png",
+    badge: "/badge-96.png",
+    data: { url: note.navigate },
+  });
+  if (note.tag !== "fajr" || !state || state.sent - Date.now() / MINUTE > FEW) return;
+  const sub = await self.registration.pushManager.getSubscription();
+  if (sub) await sendTimes(state, sub);
+}
+self.addEventListener("push", (event) => {
+  event.waitUntil(onPush(event).catch((err) => console.warn("[kunuz-al-mihrab] notification", err)));
+});
+
+/** The browser gave this device a new address. */
+async function onNewAddress(event) {
+  const state = await reminderState();
+  if (!state) return;
+  const old = event.oldSubscription;
+  const key = old?.options?.applicationServerKey;
+  const sub =
+    event.newSubscription ??
+    (await self.registration.pushManager.getSubscription()) ??
+    (key
+      ? await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key })
+      : null);
+  if (sub) await sendTimes(state, sub, old?.endpoint);
+}
+self.addEventListener("pushsubscriptionchange", (event) => {
+  event.waitUntil(onNewAddress(event).catch((err) => console.warn("[kunuz-al-mihrab] notification", err)));
+});
+
+/** The open page answers whether it goes to the address itself. */
+function askPage(client, path) {
+  return new Promise((resolve) => {
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = () => resolve(true);
+    setTimeout(() => resolve(false), 2000);
+    client.postMessage({ kunuzOpen: path }, [port2]);
+  });
+}
+/** Pressed: the page that is open goes there by itself, so the recitation plays on; else a new one opens. */
+async function onPressed(url) {
+  const { pathname, search, hash } = new URL(url, self.location.origin);
+  const path = pathname + search + hash;
+  const open = await self.clients.matchAll({ type: "window" });
+  const page = open.find((c) => c.focused) ?? open.find((c) => c.visibilityState === "visible") ?? open[0];
+  if (page) {
+    const shown = await page.focus().catch(() => page);
+    if (await askPage(shown, path)) return;
+  }
+  await self.clients.openWindow(self.location.origin + path);
+}
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil(onPressed(event.notification.data?.url ?? "/"));
 });

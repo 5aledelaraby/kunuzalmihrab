@@ -147,5 +147,16 @@
       "lat": 11.861,
       "lon": -15.598
     }
-  ]
+  ],
+  "remind": {
+    "label": "Lembrar-me 15 minutos antes do adhan do Fajr",
+    "next": "Próximo lembrete: {time}",
+    "title": "Faltam 15 minutos para o adhan do Fajr",
+    "at": "Adhan às {time}",
+    "moved": "Parece que você está em outro lugar. Abra os horários e defina sua localização para receber o lembrete na hora certa.",
+    "welcome": "O lembrete está ativado. Você o receberá todos os dias 15 minutos antes do adhan do Fajr.",
+    "install": "No iPhone, o lembrete funciona depois que o site é adicionado à Tela de Início e aberto por ela:",
+    "denied": "As notificações estão bloqueadas para este site. Permita-as nos ajustes do aparelho ou do navegador e tente de novo.",
+    "failed": "Não foi possível ativar o lembrete agora. Tente de novo daqui a pouco."
+  }
 }

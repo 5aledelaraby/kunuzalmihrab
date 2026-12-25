@@ -152,5 +152,16 @@
       "lat": -11.702,
       "lon": 43.255
     }
-  ]
+  ],
+  "remind": {
+    "label": "Nikumbushe dakika 15 kabla ya adhana ya Alfajiri",
+    "next": "Kikumbusho kijacho: {time}",
+    "title": "Zimebaki dakika 15 hadi adhana ya Alfajiri",
+    "at": "Adhana saa {time}",
+    "moved": "Inaonekana uko mahali papya. Fungua nyakati za sala uweke mahali ulipo ili kikumbusho kifike kwa wakati.",
+    "welcome": "Kikumbusho kimewashwa. Kitakufikia kila siku dakika 15 kabla ya adhana ya Alfajiri.",
+    "install": "Kwenye iPhone, kikumbusho hufanya kazi baada ya tovuti kuongezwa kwenye Skrini ya Mwanzo na kufunguliwa kutoka hapo:",
+    "denied": "Arifa zimezuiwa kwa tovuti hii. Ziruhusu kwenye mipangilio ya kifaa au kivinjari, kisha jaribu tena.",
+    "failed": "Kikumbusho hakikuweza kuwashwa sasa. Jaribu tena baada ya muda mfupi."
+  }
 }

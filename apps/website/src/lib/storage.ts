@@ -31,6 +31,8 @@ export const KEYS = {
   qidPrefs: "qid-prefs",
   // Prayer times: the place (approximate or precise) and the calculation choices.
   prayer: "prayer",
+  // The reminder before Fajr is on in this browser.
+  fajr: "fajr-reminder",
   // The 99 names: which of them the visitor has marked as learned.
   asmaa: "asmaa",
   // The compass: the visitor already let the browser share the heading.
