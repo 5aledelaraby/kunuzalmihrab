@@ -1,0 +1,66 @@
+/** The two buttons at the top of the home page: someone who has been here before finds his place on them. */
+import { expect, test, type Page } from "@playwright/test";
+
+const read = (page: Page) => page.locator("[data-hero-read]");
+const heroHeight = (page: Page) => page.locator(".hero").evaluate((el) => el.getBoundingClientRect().height);
+
+function save(page: Page, saved: Record<string, unknown>) {
+  return page.addInitScript((all) => {
+    for (const [key, value] of Object.entries(all))
+      localStorage.setItem(`kunuz:v1:${key}`, JSON.stringify(value));
+  }, saved);
+}
+
+test("the first visit has the usual words, and a place left in a surah comes back on the button", async ({
+  page,
+}) => {
+  await page.goto("/ar");
+  await expect(read(page)).toHaveText("ابدأ القراءة");
+  await expect(read(page)).toHaveAttribute("href", "/ar/quran");
+  const before = await heroHeight(page);
+
+  await page.goto("/ar/quran/18");
+  await page.locator('[data-verse="18:24"]').evaluate((el) => {
+    scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.3, behavior: "instant" });
+  });
+  await expect
+    .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key))
+    .toBe("18:24");
+
+  await page.goto("/ar");
+  await expect(read(page)).toHaveText("كمّل القراءة · الكهف ٢٤");
+  // The page under the buttons stays where it was.
+  expect(Math.abs((await heroHeight(page)) - before)).toBeLessThanOrEqual(4);
+  await read(page).click();
+  await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/);
+  await expect(page.locator('[data-verse="18:24"]')).toBeInViewport();
+});
+
+test("the place is written in the page's language, beside the one of the recitation", async ({ page }) => {
+  await save(page, {
+    "last-read": { key: "18:24", url: "/ar/quran/18#v18-24", at: 1 },
+    player: { recitationId: 1, surahs: [93], index: 0, time: 3 },
+  });
+  await page.goto("/en");
+  await expect(read(page)).toHaveText("Continue reading · Al-Kahf 24");
+  await expect(read(page)).toHaveAttribute("href", "/en/quran/18#v18-24");
+  await expect(page.locator("[data-hero-play]")).toHaveText(/^\s*Continue listening · \S+/);
+  await expect(page.locator("[data-hero-play]")).toHaveAttribute("data-play-surah", "93");
+  const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  expect(over).toBeLessThanOrEqual(0);
+});
+
+test("a saved place that is not one changes nothing", async ({ page }) => {
+  await save(page, { "last-read": { key: "999:1", url: "https://example.com/", at: 1 }, player: null });
+  await page.goto("/ar");
+  await expect(read(page)).toHaveText("ابدأ القراءة");
+  await expect(read(page)).toHaveAttribute("href", "/ar/quran");
+});
+
+test("coming back to the home page inside a visit brings the newest place", async ({ page }) => {
+  await save(page, { "last-read": { key: "2:255", url: "/ar/quran/2#v2-255", at: 1 } });
+  await page.goto("/ar/khatma");
+  await page.locator("header .brand").click();
+  await expect(page).toHaveURL(/\/ar$/);
+  await expect(read(page)).toHaveText("كمّل القراءة · البقرة ٢٥٥");
+});

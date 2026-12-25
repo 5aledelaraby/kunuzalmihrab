@@ -52,15 +52,61 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
           policy.reciters && (
             <button type="button" class="btn btn-primary btn-lg" data-play-surah="1" data-hero-play>
               <Icon name="play" />
-              <span data-hero-play-label>{t(locale, "home.listenNow")}</span>
+              <span class="cta-label" data-hero-play-label data-again={t(locale, "home.resumeListening")}>{t(locale, "home.listenNow")}</span>
             </button>
           )
         }
-        <a class="btn btn-lg btn-glass" href={`/${locale}/quran`}>
+        <a class="btn btn-lg btn-glass" href={`/${locale}/quran`} data-hero-read>
           <Icon name="book" />
-          {t(locale, "home.startReading")}
+          <span class="cta-label" data-hero-read-label data-again={t(locale, "home.continue")}>{t(locale, "home.startReading")}</span>
         </a>
       </div>
+      <script is:inline type="application/json" id="home-data" set:html={jsonLdScript({ names, rec: defaultRecitation.id, surah: t(locale, "quran.surah"), ayah: t(locale, "quran.ayah") })} />
+      <script is:inline>
+        // Someone who has been here before finds his place on the two buttons: «continue reading · Al-Kahf 24»,
+        // «continue listening · Ad-Duha». Everything comes from this device. It runs here, before the buttons
+        // are first painted, so nothing on the page moves; without a real place they stay as they are.
+        (function () {
+          function saved(key) {
+            try {
+              return JSON.parse(localStorage.getItem("kunuz:v1:" + key));
+            } catch (e) {
+              return null;
+            }
+          }
+          function say(label, place) {
+            label.textContent = label.dataset.again;
+            var dot = document.createElement("span");
+            dot.className = "cta-dot";
+            dot.textContent = " · ";
+            var where = document.createElement("span");
+            where.className = "cta-place";
+            where.textContent = place;
+            label.append(dot, where);
+          }
+          var names = JSON.parse(document.getElementById("home-data").textContent).names;
+          var lang = document.documentElement.lang || "ar";
+          var last = saved("last-read");
+          var at = /^(\d{1,3}):(\d{1,3})$/.exec((last && last.key) || "");
+          var read = document.querySelector("[data-hero-read]");
+          if (read && at && names[at[1] - 1] && /^\/[a-z]{2}\/quran\//.test(last.url)) {
+            // In this page's language (pages made in fewer languages redirect).
+            read.href = last.url.replace(/^\/[a-z]{2}\//, "/" + lang + "/");
+            say(
+              read.querySelector("[data-hero-read-label]"),
+              names[at[1] - 1] + " " + Number(at[2]).toLocaleString(lang === "ar" ? "ar-EG" : lang),
+            );
+          }
+          var heard = saved("player");
+          var surah = heard && heard.surahs && heard.surahs[heard.index];
+          var play = document.querySelector("[data-hero-play]");
+          if (play && surah && names[surah - 1]) {
+            play.dataset.playSurah = surah;
+            play.dataset.playRecitation = heard.recitationId;
+            say(play.querySelector("[data-hero-play-label]"), names[surah - 1]);
+          }
+        })();
+      </script>
       <div class="popular" role="group" aria-label={t(locale, "home.popular")}>
         {policy.quranText && <a class="chip-link chip-strong" href="#surahs">☰ {t(locale, "home.surahList")}</a>}
         <span class="popular-label">{t(locale, "home.popular")}</span>
@@ -290,7 +336,6 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
       }
     </ul>
   </div>
-  <script is:inline type="application/json" id="home-data" set:html={jsonLdScript({ names, rec: defaultRecitation.id, surah: t(locale, "quran.surah"), ayah: t(locale, "quran.ayah") })} />
 </Base>
 
 <script>
@@ -335,15 +380,13 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
     const s = saved ? saved.surahs[saved.index] : undefined;
     if (!saved || !s) return;
     const name = d.names[s - 1];
-    for (const el of document.querySelectorAll<HTMLElement>("[data-resume],[data-hero-play]")) {
-      el.dataset.playSurah = String(s);
-      el.dataset.playRecitation = String(saved.recitationId);
+    const resume = document.querySelector<HTMLElement>("[data-resume]");
+    if (resume) {
+      resume.dataset.playSurah = String(s);
+      resume.dataset.playRecitation = String(saved.recitationId);
     }
     const label = document.querySelector<HTMLElement>("[data-resume-label]");
     if (label && name) label.textContent = `${d.surah} ${name}`;
-    const hero = document.querySelector<HTMLElement>("[data-hero-play-label]");
-    const resume = document.querySelector<HTMLElement>("[data-resume] strong");
-    if (hero && resume && name) hero.textContent = `${resume.textContent} · ${name}`;
   }
 
   /** The meaning of an ayah in the page's language, as on the surah pages; null when it is not there in time. */
@@ -554,6 +597,36 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
     justify-content: center;
     gap: var(--space-2);
     margin-block-start: var(--space-3);
+  }
+  /* A saved place on a phone: the two buttons share the row and the place sits under the words, so the
+     page below stays where it was. */
+  @media (max-width: 40rem) {
+    .cta:has(:global(.cta-place)) .btn {
+      flex: 1 1 0;
+      min-inline-size: 0;
+      padding-inline: 0.7rem;
+    }
+    .cta:has(:global(.cta-place)) .btn :global(svg) {
+      flex: none;
+    }
+    .cta-label:has(:global(.cta-place)) {
+      display: grid;
+      min-inline-size: 0;
+      font-size: var(--text-sm);
+      line-height: 1.35;
+      text-align: start;
+    }
+    .cta-label :global(.cta-dot) {
+      position: absolute;
+      opacity: 0;
+    }
+    .cta-label :global(.cta-place) {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
   }
   .popular {
     display: flex;
