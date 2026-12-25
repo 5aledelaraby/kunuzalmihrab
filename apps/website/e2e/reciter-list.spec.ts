@@ -16,9 +16,10 @@ test("the reciter's name in the player opens the list, and a found one goes on w
   await playing(page);
   const name = page.getByTestId("player-reciter");
   const sheet = page.getByRole("dialog", { name: "اختر القارئ" });
-  // A finger a little under the name still finds it.
+  // Its whole height is the finger's, down to the play button.
   const { width, height } = (await name.boundingBox())!;
-  await name.click({ position: { x: width / 2, y: height + 3 }, force: true });
+  expect(height).toBeGreaterThan(30);
+  await name.click({ position: { x: width / 2, y: height - 2 } });
   await expect(sheet.locator("[aria-selected=true]")).toBeInViewport();
   // Opened from the name, there are no options to go back to.
   await expect(sheet.getByRole("button")).toHaveCount(1);

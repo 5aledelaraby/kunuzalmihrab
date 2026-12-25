@@ -107,15 +107,16 @@
 .player-who,
 .np-who {
   position: relative;
-  min-block-size: 1.75rem;
+  z-index: 1;
+  min-block-size: 2.1rem;
 }
-/* A finger finds them past their edges too. */
+/* A finger finds them a little past their edges too. */
 .player-read::after,
 .player-who::after,
 .np-who::after {
   content: "";
   position: absolute;
-  inset: -0.25rem 0 -0.4rem;
+  inset: -0.25rem 0;
 }
 .player-who svg,
 .np-who svg {

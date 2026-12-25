@@ -11,7 +11,7 @@ import { listIndex } from "../lib/list-search";
 import { addCloseButtons } from "./panels";
 import { SearchList, type ListGroup, type ListItem, type ListOptions } from "./search-list";
 
-type PanelOptions = Pick<ListOptions, "words" | "onPick"> & {
+type PanelOptions = Pick<ListOptions, "words" | "onPick" | "whole"> & {
   /** Asked for when the button is drawn, and for the list at its first opening. */
   groups: () => ListGroup[];
 };
@@ -77,6 +77,7 @@ export class ListPanel {
   private draw() {
     this.list ??= new SearchList(this.sheet.querySelector<HTMLElement>("[data-list]")!, {
       words: this.options.words,
+      whole: this.options.whole,
       groups: this.options.groups(),
       value: this.value,
       sheet: this.sheet,
@@ -115,15 +116,17 @@ function groupsOf(select: HTMLSelectElement): ListGroup[] {
  * Puts the button and its list in the place of a <select>. Its field must not be a <label> (a press on
  * a row would go to the search box): use a <div> with the same class.
  * `groups`: better ones than the options as they are (a second line, other names to find them by).
+ * `whole`: up to how many rows go without a search box.
  */
 export function searchSelect(
   select: HTMLSelectElement,
-  options: { words: ListOptions["words"]; groups?: () => ListGroup[] },
+  options: Pick<ListOptions, "words" | "whole"> & { groups?: () => ListGroup[] },
 ): ListPanel {
   const box = panelFor(options.words.list);
   let groups: ListGroup[] | null = null;
   const panel = new ListPanel(box, {
     words: options.words,
+    whole: options.whole,
     groups: () => (groups ??= (options.groups ?? (() => groupsOf(select)))()),
     onPick: (value) => {
       select.value = value;

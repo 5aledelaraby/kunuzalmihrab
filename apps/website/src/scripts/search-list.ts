@@ -33,6 +33,8 @@ export interface ListOptions {
   /** What is in the list («القارئ»), the hint in the search box, the words when nothing matches, and
    *  the unit of the number of matches («قارئ»). */
   words: { list: string; search: string; none: string; count: string };
+  /** Up to this many rows are seen whole and need no search box; without it there always is one. */
+  whole?: number;
   /** The panel or sheet that the list is in, the part that fits itself over the keyboard. */
   sheet: HTMLElement;
   onPick: (value: string) => void;
@@ -40,8 +42,6 @@ export interface ListOptions {
 
 const PHONE = "(max-width: 48rem)";
 const WITH_MOUSE = "(hover: hover) and (pointer: fine)";
-/** A list this short is seen whole: it has no search box. */
-const SHORT = 7;
 let made = 0;
 
 interface Row {
@@ -95,7 +95,7 @@ export class SearchList {
       return { el, rows };
     });
     list.append(...this.groups.map((g) => g.el));
-    search.hidden = this.rows().length <= SHORT;
+    search.hidden = this.rows().length <= (options.whole ?? 0);
     host.replaceChildren(search, status, list);
     this.show(options.value);
 
