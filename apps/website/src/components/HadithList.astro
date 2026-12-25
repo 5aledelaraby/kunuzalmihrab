@@ -138,6 +138,10 @@ const num = (s: string) => (ar ? s.split(".").map((p) => formatNumber("ar", Numb
     font-variant-numeric: tabular-nums;
   }
   .hl-copy {
+    /* Room for a finger, without moving the line. */
+    min-block-size: 2.75rem;
+    margin: -0.6rem;
+    padding-inline: 0.75rem;
     border: 0;
     background: none;
     color: var(--color-text-muted);

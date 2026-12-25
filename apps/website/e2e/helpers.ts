@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { Locator, Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
 const root = resolve(import.meta.dirname, "../../..");
 
@@ -31,4 +31,14 @@ export async function expandPlayer(page: Page): Promise<void> {
 export async function openReciters(page: Page): Promise<Locator> {
   await page.locator("[data-recitation-picker] > summary").click();
   return page.locator("[data-recitation-picker] [role=dialog]");
+}
+
+/** Choose in a form's field whose list opens over the page (the <select> under it holds the value). */
+export async function choose(page: Page, selector: string, value: string): Promise<void> {
+  const select = page.locator(selector);
+  await expect(select.locator(`option[value="${value}"]`)).toBeAttached();
+  await select.evaluate((el: HTMLSelectElement, v) => {
+    el.value = v;
+    for (const type of ["input", "change"]) el.dispatchEvent(new Event(type, { bubbles: true }));
+  }, value);
 }

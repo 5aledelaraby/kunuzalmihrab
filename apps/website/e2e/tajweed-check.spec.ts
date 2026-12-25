@@ -4,6 +4,7 @@
  * and analyses it under the page's own CSP, and that only this page may run WebAssembly.
  */
 import { expect, test } from "@playwright/test";
+import { choose } from "./helpers";
 
 test.use({
   permissions: ["microphone"],
@@ -32,7 +33,7 @@ test("record an ayah: the model loads and the words are listed", async ({ page }
     if (/Content Security Policy|wasm-unsafe-eval|WebAssembly/i.test(m.text())) blocked.push(m.text());
   });
   await page.goto("/ar/tajweed/check");
-  await page.selectOption("[data-surah]", "112");
+  await choose(page, "[data-surah]", "112");
   await page.fill("[data-ayah]", "1");
   await page.click("[data-record]");
   await expect(page.locator("[data-record]")).toHaveClass(/is-on/);

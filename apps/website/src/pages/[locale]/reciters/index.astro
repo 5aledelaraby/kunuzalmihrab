@@ -52,8 +52,7 @@ const jsonLd = policy.reciters ? [{
           <div class="filters">
             <label class="visually-hidden" for="rq">{t(locale, "reciters.filter")}</label>
             <input id="rq" class="input" type="search" placeholder={t(locale, "reciters.filter")} autocomplete="off" />
-            <label class="visually-hidden" for="rw">{t(locale, "reciters.riwayah")}</label>
-            <select id="rw" class="input">
+            <select id="rw" class="input" data-pick-list aria-label={t(locale, "reciters.riwayah")}>
               <option value="">{t(locale, "reciters.allRiwayat")}</option>
               {used.map((w) => <option value={w.id}>{locale === "ar" ? w.nameAr : (w.nameEn ?? w.nameAr)}</option>)}
             </select>

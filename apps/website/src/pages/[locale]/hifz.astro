@@ -412,19 +412,19 @@ const learnChips = [
         <button type="button" class="hz-chip" data-v="page" aria-pressed="false">{T.byPage}</button>
       </div>
       <div class="hz-rk" data-rk="ayahs">
-        <label class="hz-field">
+        <div class="hz-field">
           <span>{T.surah}</span>
-          <select data-surah>
+          <select data-surah data-pick-list aria-label={T.surah}>
             {surahList.map((s) => <option value={s.n}>{n(s.n)}. {s.name}</option>)}
           </select>
-        </label>
+        </div>
         <div class="hz-two">
-          <label class="hz-field"><span>{T.from}</span><select data-from></select></label>
-          <label class="hz-field"><span>{T.to}</span><select data-to></select></label>
+          <div class="hz-field"><span>{T.from}</span><select data-from data-pick-list aria-label={T.from}></select></div>
+          <div class="hz-field"><span>{T.to}</span><select data-to data-pick-list aria-label={T.to}></select></div>
         </div>
       </div>
       <div class="hz-rk" data-rk="page" hidden>
-        <label class="hz-field"><span>{T.page}</span><select data-page></select></label>
+        <div class="hz-field"><span>{T.page}</span><select data-page data-pick-list aria-label={T.page}></select></div>
       </div>
       <p class="hz-portion" data-portion hidden><span data-portion-text></span> <button type="button" class="btn" data-portion-clear>{T.cancel}</button></p>
       <div class="hz-field"><span>{T.reciter}</span><select data-reciter aria-label={T.reciter}></select></div>
@@ -682,15 +682,15 @@ const learnChips = [
       <div class="card hz-block">
         <h2>{T.externalTitle}</h2>
         <p class="muted small">{T.externalHelp}</p>
-        <label class="hz-field">
+        <div class="hz-field">
           <span>{T.surah}</span>
-          <select data-ext-surah>
+          <select data-ext-surah data-pick-list aria-label={T.surah}>
             {surahList.map((s) => <option value={s.n}>{n(s.n)}. {s.name}</option>)}
           </select>
-        </label>
+        </div>
         <div class="hz-two">
-          <label class="hz-field"><span>{T.from}</span><select data-ext-from></select></label>
-          <label class="hz-field"><span>{T.to}</span><select data-ext-to></select></label>
+          <div class="hz-field"><span>{T.from}</span><select data-ext-from data-pick-list aria-label={T.from}></select></div>
+          <div class="hz-field"><span>{T.to}</span><select data-ext-to data-pick-list aria-label={T.to}></select></div>
         </div>
         <div class="hz-chips" data-group="ext">
           <button type="button" class="hz-chip" data-v="all" aria-pressed="true">✓ {T.extAll}</button>
@@ -710,9 +710,9 @@ const learnChips = [
       <div class="hz-goals" data-goals></div>
       <details class="card hz-block hz-goal-new" data-goal-new>
         <summary>＋ {T.newGoal}</summary>
-        <label class="hz-field">
+        <div class="hz-field">
           <span>{T.target}</span>
-          <select data-target>
+          <select data-target data-pick-list aria-label={T.target}>
             <optgroup label={L("الأجزاء", "Juz")}>
               {juz.map((j) => <option value={`j${j.n}`} selected={j.n === 30}>{L("الجزء", "Juz")} {n(j.n)}</option>)}
             </optgroup>
@@ -720,7 +720,7 @@ const learnChips = [
               {surahList.map((s) => <option value={`s${s.n}`}>{n(s.n)}. {s.name}</option>)}
             </optgroup>
           </select>
-        </label>
+        </div>
         <div class="hz-field">
           <span>{T.unit}</span>
           <div class="hz-chips" data-group="unit">
