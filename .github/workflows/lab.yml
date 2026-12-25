@@ -29,4 +29,22 @@ jobs:
           echo 'self.addEventListener("push",(e)=>e.waitUntil(self.registration.showNotification("x")))' > apps/website/dist/sw.js
           cp .lab/lab/fresh.mjs apps/website/
           (cd apps/api; pnpm exec wrangler dev --config wrangler.lab.json --port 4321 > /tmp/w.log 2>&1 &)
-          sleep 12; cd apps/website; xvfb-run -a timeout 280 node fresh.mjs; grep -aE "refused|ERROR" /tmp/w.log | head
+          sleep 12; cd apps/website; xvfb-run -a timeout 500 node fresh.mjs; grep -aE "refused|ERROR" /tmp/w.log | head
+  spec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: feat/notifications }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: bash scripts/fetch-private-data.sh
+        env: { DATA_TOKEN: "${{ secrets.DATA_TOKEN }}" }
+      - run: |
+          pnpm --filter @mihrab/website exec playwright install --with-deps chromium > /dev/null
+          pnpm db:seed:generate > /dev/null
+          pnpm --filter @mihrab/api db:local:reset > /dev/null
+          pnpm --filter @mihrab/website build > /tmp/b.log 2>&1 || { tail -50 /tmp/b.log; exit 1; }
+          cd apps/website && pnpm exec playwright test e2e/fajr-reminder.spec.ts e2e/audio.spec.ts --reporter=line
