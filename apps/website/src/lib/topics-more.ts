@@ -1,7 +1,7 @@
 /**
  * Arabic Quran topics built by scripts/topics/build_topics.py from the Quran text (do not edit by hand):
  * each topic is the ayahs in which its words or phrases occur, or a well-known passage given by surah
- * and ayah numbers. Pages are made in Arabic only (pages/[locale]/topics/[slug].astro).
+ * and ayah numbers. Pages are made in Arabic and English (pages/[locale]/topics/[slug].astro).
  */
 import type { TopicCategory } from "./topics";
 

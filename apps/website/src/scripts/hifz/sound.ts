@@ -10,6 +10,8 @@ export class Turn {
   private since = 0;
   private siteMs = -1;
   private siteMoves = 0;
+  /** Called before any sound or recording but the live recitation's own microphone. */
+  onOther: () => void = () => undefined;
 
   take(who: string, stop: () => void) {
     const before = this.holder;
@@ -17,6 +19,7 @@ export class Turn {
     this.since = Date.now();
     this.siteMoves = 0;
     if (before && before.who !== who) before.stop();
+    if (who !== "live") this.onOther();
     if (who !== "site") quietSite();
   }
 
@@ -31,7 +34,7 @@ export class Turn {
     this.siteMs = ms ?? -1;
     // The player's last report comes just after it was paused: only a place that keeps moving counts.
     this.siteMoves = moved && Date.now() - this.since > 1000 ? this.siteMoves + 1 : 0;
-    if (this.siteMoves >= 2 && this.holder && this.holder.who !== "site") this.take("site", () => undefined);
+    if (this.siteMoves >= 2 && this.holder?.who !== "site") this.take("site", () => undefined);
   }
 
   /** Everything stops (leaving the page). */

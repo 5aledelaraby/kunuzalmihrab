@@ -1,0 +1,62 @@
+---
+/** Every surah in the books that go through the Quran: tafsir, occasions of revelation, rare words, readings. */
+import { formatNumber } from "@mihrab/i18n";
+import "../../../styles/encyclopedia.css";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import ColorIcon from "../../../components/ColorIcon.astro";
+import Icon from "../../../components/Icon.astro";
+import Base from "../../../layouts/Base.astro";
+import { booksCount } from "../../../lib/books/shelf-i18n";
+import { surahs } from "../../../lib/data";
+import { surahInBooks } from "../../../lib/encyclopedia";
+import { surahName } from "../../../lib/names";
+import { SITE_URL, assertLocale, fullLocalePaths } from "../../../lib/site";
+
+export const getStaticPaths = fullLocalePaths;
+const locale = assertLocale(Astro.params.locale);
+const ar = locale === "ar";
+const L = (a: string, e: string) => (ar ? a : e);
+const num = (v: number) => formatNumber(locale, v);
+const at = (href: string) => `/${locale}${href}`;
+const list = surahs.map((s) => ({ s, places: surahInBooks(s.number) }));
+const books = new Set(list.flatMap((x) => x.places.map((p) => p.book.slug))).size;
+const count = booksCount(locale, books, num(books));
+const title = L("تفسير كل سورة في كتب التفسير", "Every surah in the books of tafsir");
+const description = L(
+  `اختر السورة واقرأ تفسيرها وأسباب نزولها وغريبها وقراءاتها من ${count}، منها تفسير ابن كثير والبغوي والجلالين.`,
+  `Choose a surah and read its tafsir, occasions of revelation, rare words and readings in ${count}, such as Ibn Kathir, al-Baghawi and al-Jalalayn.`,
+);
+const path = "/encyclopedia/tafsir";
+const root = SITE_URL.replace(/\/$/, "");
+const jsonLd = [{ "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, inLanguage: locale, url: `${root}/${locale}${path}` }];
+---
+
+<Base locale={locale} title={title} description={description} path={path} jsonLd={jsonLd}>
+  <div class="reading en" data-encyclopedia>
+    <Breadcrumbs locale={locale} items={[{ name: L("الموسوعة", "Encyclopedia"), href: at("/encyclopedia") }, { name: title, href: at(path) }]} />
+    <header class="en-head">
+      <div>
+        <h1>{title}</h1>
+        <p class="lead">{description}</p>
+      </div>
+      <ColorIcon name="s/quran" size={84} />
+    </header>
+    <form class="en-find" role="search">
+      <Icon name="search" />
+      <input class="input" type="search" data-en-find dir={ar ? "rtl" : "auto"} autocomplete="off" placeholder={L("اسم السورة…", "Surah name…")} aria-label={L("ابحث عن سورة", "Find a surah")} />
+    </form>
+    {list.map(({ s, places }) => (
+      <details class="en-surah" id={`s${s.number}`} name="surah" data-en-topic={`${s.nameArabic} ${s.nameSimple} ${s.number}`}>
+        <summary><span>{num(s.number)}</span><strong>{surahName(s, locale)}</strong><span class="muted small">{booksCount(locale, places.length, num(places.length))}</span></summary>
+        <ul class="en-topics">
+          <li><a href={at(`/quran/${s.number}`)}>{L("السورة وتفسيرها الميسر", "The surah")}</a></li>
+          {places.map((p) => <li><a href={at(p.href)}>{ar ? p.book.ar : p.book.en}</a></li>)}
+        </ul>
+      </details>
+    ))}
+  </div>
+</Base>
+
+<script>
+  import "../../../scripts/encyclopedia";
+</script>

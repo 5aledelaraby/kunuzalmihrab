@@ -1,6 +1,7 @@
 /**
  * Live recitation that goes on: a stand-in for the browser's speech recognition behaves as the real
- * ones do (a round ends after a silence; on iPhone only the first round hears, WebKit bug 321436),
+ * ones do (a round ends after a silence; on iPhone it does not, and only the first one hears, WebKit
+ * bugs 326069 and 321436),
  * the speech-to-text endpoint is answered by the test, and the microphone is Chromium's fake one.
  * Whatever the order of presses, the buttons agree with each other and one microphone is open at most.
  */
@@ -16,8 +17,16 @@ test.use({
 });
 
 const IPHONE =
-  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1";
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1";
 const IKHLAS = "قل هو الله أحد الله الصمد لم يلد ولم يولد ولم يكن له كفوا أحد".split(" ");
+const FALAQ =
+  "قل أعوذ برب الفلق من شر ما خلق ومن شر غاسق إذا وقب ومن شر النفاثات في العقد ومن شر حاسد إذا حسد".split(
+    " ",
+  );
+const NAS =
+  "قل أعوذ برب الناس ملك الناس إله الناس من شر الوسواس الخناس الذي يوسوس في صدور الناس من الجنة والناس".split(
+    " ",
+  );
 
 interface Lab {
   rounds: number;
@@ -57,7 +66,7 @@ async function install(page: Page, kind: "chrome" | "iphone", silence = 1200) {
       };
       const wait = (r: Rec) => {
         clearTimeout(r.timer);
-        r.timer = window.setTimeout(() => end(r, r.deaf ? "aborted" : ""), silence);
+        if (kind === "chrome") r.timer = window.setTimeout(() => end(r, ""), silence);
       };
       function Recognition(this: Rec) {
         this.on = false;
@@ -138,6 +147,7 @@ async function open(page: Page, engine?: "ai" | "browser") {
 test("recitation goes on through the silences that end the browser's recognition", async ({ page }) => {
   await install(page, "chrome");
   await open(page, "browser");
+  await page.uncheck("[data-auto-next]");
   await page.click("[data-live-mic]");
   await expect(label(page)).toContainText("أسمعك");
   for (const [from, to] of [
@@ -158,6 +168,14 @@ test("recitation goes on through the silences that end the browser's recognition
   await expect(page.locator("[data-result-score]")).toContainText("الصحيح ٤ من ٤", { timeout: 15_000 });
   await expect.poll(async () => (await lab(page)).open).toBe(0);
   expect((await lab(page)).max).toBe(1);
+  // Without going on by itself, the next surah is a press away.
+  await expect(label(page)).toHaveText("سمّع مرة أخرى");
+  await expect(page.locator("[data-next-passage]")).toContainText("الفلق");
+  await page.click("[data-next-passage]");
+  await expect(page.locator("[data-live-text] .hz-w")).toHaveCount(FALAQ.length);
+  await expect(label(page)).toContainText("أسمعك");
+  await say(page, FALAQ.slice(0, 4));
+  await expect(ok(page)).toHaveCount(4);
 });
 
 test.describe("on iPhone", () => {
@@ -173,29 +191,51 @@ test.describe("on iPhone", () => {
     });
   }
 
-  test("listening starts with the AI, not with Safari's own recognition", async ({ page }) => {
+  test("surah after surah without a press, all heard by the one round Safari hears", async ({ page }) => {
+    let sent = 0;
+    page.on("request", (r) => (sent += r.url().includes("/recite") ? 1 : 0));
+    await install(page, "iphone");
+    await open(page);
+    await expect(page.locator("[data-group=engine] [data-v=browser]")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await page.click("[data-live-mic]");
+    for (const [n, words] of [IKHLAS, FALAQ, NAS].entries()) {
+      await expect(page.locator("[data-surah]")).toHaveValue(String(112 + n));
+      await expect(page.locator("[data-live-text] .hz-w")).toHaveCount(words.length);
+      await expect(ok(page)).toHaveCount(0);
+      await expect(label(page)).toContainText("أسمعك");
+      for (let i = 0; i < words.length; i += 5) {
+        await say(page, words.slice(i, i + 5));
+        await page.waitForTimeout(300);
+      }
+      await expect(page.locator("[data-result-score]")).toContainText(["٤ من ٤", "٥ من ٥", "٦ من ٦"][n]!, {
+        timeout: 15_000,
+      });
+    }
+    // The last surah of all: nothing more to go on to.
+    await expect(page.locator("[data-live-mic]")).toHaveAttribute("aria-pressed", "false");
+    expect(await lab(page)).toEqual({ rounds: 1, open: 1, max: 1 });
+    expect(sent).toBe(0);
+    // Another sound takes the microphone's place at once.
+    await press(page, '[data-tab="learn"]');
+    await press(page, "[data-play]");
+    await expect.poll(async () => (await lab(page)).open).toBe(0);
+  });
+
+  test("the AI only when the reader chooses it, and then it stays chosen", async ({ page }) => {
     await install(page, "iphone");
     await answer(page, [...IKHLAS]);
-    await open(page);
-    await expect(page.locator("[data-group=engine] [data-v=ai]")).toHaveAttribute("aria-pressed", "true");
+    await open(page, "ai");
+    await page.uncheck("[data-auto-next]");
     await page.click("[data-live-mic]");
     await expect(page.locator("[data-result-score]")).toContainText("الصحيح ٤ من ٤", { timeout: 40_000 });
     expect((await lab(page)).rounds).toBe(0);
-  });
-
-  test("Safari's recognition chosen by the reader hears once: the AI takes over where it stopped", async ({
-    page,
-  }) => {
-    await install(page, "iphone");
-    await answer(page, IKHLAS.slice(6));
-    await open(page, "browser");
-    await page.click("[data-live-mic]");
-    await say(page, IKHLAS.slice(0, 6));
-    await expect(ok(page)).toHaveCount(6);
-    await expect(page.locator("[data-live-status]")).toContainText("الذكاء الاصطناعي", { timeout: 15_000 });
+    await page.reload();
+    await press(page, '[data-tab="test"]');
     await expect(page.locator("[data-group=engine] [data-v=ai]")).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("[data-result-score]")).toContainText("الصحيح ٤ من ٤", { timeout: 40_000 });
-    expect((await lab(page)).max).toBe(1);
+    await expect(page.locator("[data-auto-next]")).not.toBeChecked();
   });
 });
 
@@ -243,8 +283,12 @@ test("the same passage waits, as it was left, behind every tab, button and way o
   await press(page, "[data-live-pause]");
   await say(page, IKHLAS.slice(8));
   await expect(page.locator("[data-result-score]")).toContainText("الصحيح ٤ من ٤", { timeout: 15_000 });
-  // Once more from the start.
+  // The next surah is listening by now; once more this one, from its start.
+  await expect(page.locator("[data-surah]")).toHaveValue("113");
+  await expect(label(page)).toContainText("أسمعك");
   await page.click("[data-again]");
+  await expect(page.locator("[data-surah]")).toHaveValue("112");
+  await expect(page.locator("[data-live-text] .hz-w")).toHaveCount(15);
   await expect(page.locator("[data-result]")).toBeHidden();
   await expect(ok(page)).toHaveCount(0);
   await expect(start).toHaveText("ارجع إلى التسميع");
@@ -323,6 +367,7 @@ const BUTTONS = [
   "[data-quiz-finish]",
   "[data-identify]",
   "[data-again]",
+  "[data-next-passage]",
 ];
 
 for (const seed of [1, 2, 3])
@@ -374,5 +419,9 @@ for (const seed of [1, 2, 3])
     await expect(page.locator("[data-result-score]"), why).toContainText("الصحيح ٣ من ٣", {
       timeout: 15_000,
     });
+    // It goes on to the next surah by itself; leaving it closes the microphone.
+    await expect(page.locator("[data-surah]"), why).toHaveValue("109");
+    await expect(label(page), why).toContainText("أسمعك");
+    await press(page, '[data-tab="learn"]');
     await expect.poll(async () => (await lab(page)).open).toBe(0);
   });

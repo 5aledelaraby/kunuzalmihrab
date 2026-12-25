@@ -127,3 +127,10 @@ test("the library opens in every language, and its books in Arabic and English",
   const res = await request.get("/en/books/riyad-salihin");
   expect(res.ok()).toBe(true);
 });
+
+test("a book's title is worded the way people search for it", async ({ page }) => {
+  await page.goto("/ar/books/riyad-salihin");
+  await expect(page).toHaveTitle("كتاب رياض الصالحين للإمام النووي · كنوز المحراب");
+  await page.goto("/ar/books/subject/hadith");
+  await expect(page).toHaveTitle(/^كتب الحديث: /);
+});

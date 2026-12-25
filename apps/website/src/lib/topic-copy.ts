@@ -10,6 +10,7 @@ import { ayahCount, ayahWord } from "./count";
 import { ayahByKey, surah as surahOf } from "./data";
 import { surahName } from "./names";
 import en from "./topic-copy/en.json";
+import enMore from "./topic-copy/en-more.json";
 import fr from "./topic-copy/fr.json";
 import es from "./topic-copy/es.json";
 import id from "./topic-copy/id.json";
@@ -88,14 +89,20 @@ const BUILT: TopicEntry[] = MORE_TOPICS.map((x) => ({
   keys: sorted(x.keys),
 }));
 
-/** The topics a language has: Arabic has all of them, the others the hand-picked ones. */
+/** The topics a language has: Arabic and English have all of them, the others the hand-picked ones. */
 export function topicsIn(locale: Locale): TopicEntry[] {
-  return locale === "ar" ? [...PICKED, ...BUILT] : PICKED;
+  return locale === "ar" || locale === "en" ? [...PICKED, ...BUILT] : PICKED;
 }
+
+/** A topic's name on its own and inside a sentence; the built topics' English is in en-more.json. */
+type Names = { name: string; about: string };
+const nameOf = (slug: string, locale: Exclude<Locale, "ar">): Names | undefined =>
+  (COPY[locale].names as Record<string, Names>)[slug] ??
+  (locale === "en" ? (enMore as Record<string, Names>)[slug] : undefined);
 
 export function topicName(slug: string, locale: Locale): string {
   if (locale === "ar") return [...PICKED, ...BUILT].find((x) => x.slug === slug)?.ar ?? slug;
-  return COPY[locale].names[slug as keyof Copy["names"]]?.name ?? slug;
+  return nameOf(slug, locale)?.name ?? slug;
 }
 
 export function topicGroup(id: TopicCategory, locale: Locale): string {
@@ -147,6 +154,9 @@ export function arabicRanges(list: number[]): string {
   if (list.length === 2) return `الآيتان ${num(list[0]!)} و${num(list[1]!)}`;
   return `${list.length === 1 ? "الآية" : "الآيات"} ${text}`;
 }
+
+/** Passages read as a wird: people look for them written out, «خواتيم سورة البقرة مكتوبة». */
+const RECITED = new Set(["khawatim-albaqarah", "almuawwidhat", "awakhir-alhashr"]);
 
 /** Names whose words change after «عن» (the nominative ending of a plural or of «ذو»). */
 const AFTER_AN: [RegExp, string][] = [
@@ -208,13 +218,15 @@ function arabicCopy(tp: TopicEntry, bySurah: Map<number, number[]>): TopicCopy {
     const one = names.length === 1;
     const inSurahs = names.map((x) => `سورة ${x}`).join(" و");
     // A name that already says its surah, or explains itself after a colon, is not lengthened.
-    const title = /سورة|:/.test(tp.ar)
-      ? `${tp.ar}، الآيات مع التفسير`
-      : names.length > 2
-        ? `${about} في القرآن الكريم: الآيات والتفسير`
-        : about.includes("القرآن")
-          ? `${about}: ${inSurahs}، مع التفسير`
-          : `${about} في القرآن الكريم: ${inSurahs}`;
+    const title = RECITED.has(tp.slug)
+      ? `${tp.ar.replace(/(:|$)/, " مكتوبة$1")}، مع التفسير والاستماع`
+      : /سورة|:/.test(tp.ar)
+        ? `${tp.ar}، الآيات مع التفسير`
+        : names.length > 2
+          ? `${about} في القرآن الكريم: الآيات والتفسير`
+          : about.includes("القرآن")
+            ? `${about}: ${inSurahs}، مع التفسير`
+            : `${about} في القرآن الكريم: ${inSurahs}`;
     if (!tp.ar.includes("سورة") && !NOT_ASKED.has(tp.slug))
       answers.push({
         q: `${one ? "ما السورة التي تحدثت" : "ما السور التي تحدثت"} عن ${about}؟`,
@@ -268,6 +280,83 @@ function arabicCopy(tp: TopicEntry, bySurah: Map<number, number[]>): TopicCopy {
   };
 }
 
+/** "9–26", "36–44 and 48": the ayahs of one surah in a topic, runs joined. */
+function englishRanges(list: number[]): string {
+  const runs: [number, number][] = [];
+  for (const a of list) {
+    const run = runs[runs.length - 1];
+    if (run && a === run[1] + 1) run[1] = a;
+    else runs.push([a, a]);
+  }
+  return englishList(runs.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)));
+}
+const englishList = (x: string[]) =>
+  x.length < 2 ? x.join("") : `${x.slice(0, -1).join(", ")} and ${x[x.length - 1]!}`;
+const verses = (n: number) => (n === 1 ? "1 verse" : `${n} verses`);
+
+function englishCopy(tp: TopicEntry, bySurah: Map<number, number[]>): TopicCopy {
+  const { name, about } = nameOf(tp.slug, "en")!;
+  const n = tp.keys.length;
+  const names = [...bySurah.keys()].map((s) => surahName(surahOf(s), "en"));
+  const surahs = `${names.length === 1 ? "Surah" : "Surahs"} ${englishList(names)}`;
+  const some =
+    names.length > 4
+      ? `surahs ${names.slice(0, 4).join(", ")} and others`
+      : surahs.replace(/^Surahs/, "surahs");
+  const tail = "in Arabic with English meaning and audio.";
+  const answers: TopicCopy["answers"] = [];
+  // As in Arabic: a story or a passage is searched by its name, the rest by "verses about…".
+  if (tp.kind === "passage" || tp.ar.startsWith("قصة")) {
+    const places = englishList(
+      [...bySurah].map(([s, list]) => `Surah ${surahName(surahOf(s), "en")} (${englishRanges(list)})`),
+    );
+    const named = name.includes("Surah");
+    if (!named && !NOT_ASKED.has(tp.slug))
+      answers.push({
+        q: names.length === 1 ? `Which surah speaks of ${about}?` : `Which surahs speak of ${about}?`,
+        a: `${places}.`,
+      });
+    const long = `${name} in the Quran: ${surahs}`;
+    return {
+      title: named ? `${name}: ${verses(n)} with meaning` : long.length > 62 ? `${name} in the Quran` : long,
+      description: named
+        ? `${name} (${verses(n)}): ${tail.replace("in Arabic", "read them in Arabic")}`
+        : `Where the Quran speaks of ${about}: ${names.length > 3 ? some : places}, ${verses(n)} ${tail}`,
+      answers,
+    };
+  }
+  const counted = WORD_COUNTS[tp.slug];
+  if (counted)
+    answers.push({
+      q: `How many times does the Quran mention ${about}?`,
+      a: `${counted.times === 1 ? "Once" : `${counted.times} times`} in all forms of the Arabic word, in ${verses(counted.ayahs)}.`,
+    });
+  if (tp.kind === "words")
+    answers.push(
+      {
+        q: `How many verses of the Quran mention ${about}?`,
+        a: `${verses(tp.total)}, counted by the topic's words in the Arabic text of the Quran.`,
+      },
+      {
+        q: `Which surahs mention ${about}?`,
+        a:
+          tp.total === n
+            ? `${names.length === 1 ? "Surah" : `${names.length} surahs:`} ${englishList(names)}.`
+            : `Many surahs, among them ${englishList(names)}.`,
+      },
+    );
+  else
+    answers.push({ q: `Which surahs have verses about ${about}?`, a: `Among them: ${englishList(names)}.` });
+  return {
+    title: `Quran verses about ${about}`,
+    description:
+      tp.kind === "list"
+        ? `${verses(n)} of the Quran about ${about}, from ${some}, ${tail}`
+        : `${tp.total > n ? `${n} of the ${tp.total} verses` : verses(n)} of the Quran that mention ${about}, from ${some}, ${tail}`,
+    answers,
+  };
+}
+
 export function topicCopy(tp: TopicEntry, locale: Locale): TopicCopy {
   const bySurah = new Map<number, number[]>();
   for (const k of tp.keys) {
@@ -275,8 +364,9 @@ export function topicCopy(tp: TopicEntry, locale: Locale): TopicCopy {
     bySurah.set(s, [...(bySurah.get(s) ?? []), a]);
   }
   if (locale === "ar") return arabicCopy(tp, bySurah);
+  if (locale === "en") return englishCopy(tp, bySurah);
   const c = COPY[locale];
-  const about = c.names[tp.slug as keyof Copy["names"]].about;
+  const about = nameOf(tp.slug, locale)!.about;
   const names = [...bySurah.keys()].map((s) => surahName(surahOf(s), locale));
   const comma = locale === "zh" ? "、" : locale === "ur" || locale === "fa" ? "، " : ", ";
   const fill = (text: string) =>

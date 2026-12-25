@@ -1,7 +1,7 @@
 ---
 /**
  * One Quran topic: its ayahs with text, tafsir (Arabic) or translation. See lib/topics.ts (hand-picked,
- * every language) and lib/topics-more.ts (built from the Quran text, Arabic only); the words around
+ * every language) and lib/topics-more.ts (built from the Quran text, Arabic and English); the words around
  * the ayahs are in lib/topic-copy.ts.
  */
 import { LOCALES, t } from "@mihrab/i18n";
@@ -11,6 +11,7 @@ import ReaderToolbar from "../../../components/ReaderToolbar.astro";
 import TajweedLegend from "../../../components/TajweedLegend.astro";
 import Base from "../../../layouts/Base.astro";
 import { ayahByKey } from "../../../lib/data";
+import { entriesFor } from "../../../lib/encyclopedia";
 import { SITE_URL, assertLocale, policy } from "../../../lib/site";
 import { storyTitle } from "../../../lib/story-copy";
 import { storiesOfTopic } from "../../../lib/surah-topics";
@@ -35,6 +36,7 @@ const same = here.filter((x) => x.cat === tp.cat);
 const at = same.indexOf(tp);
 const others = [...same.slice(at + 1), ...same.slice(0, at)].slice(0, 18);
 const stories = ar || locale === "en" ? storiesOfTopic(tp) : [];
+const inBooks = ar || locale === "en" ? entriesFor(`/topics/${tp.slug}`) : [];
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const url = `${siteRoot}/${locale}/topics`;
 const jsonLd = policy.quranText
@@ -109,6 +111,20 @@ const jsonLd = policy.quranText
             {stories.map((st) => (
               <li>
                 <a href={`/${locale}/stories/${st.id}`}>{storyTitle(st, ar ? "ar" : "en")}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+    {
+      inBooks.length > 0 && (
+        <nav class="related" aria-labelledby="topic-books">
+          <h2 id="topic-books" class="section-title">{ar ? "في الموسوعة وكتب العلماء" : "In the encyclopedia and the books"}</h2>
+          <ul>
+            {inBooks.map((e) => (
+              <li>
+                <a href={`/${locale}/encyclopedia/${e.slug}`}>{ar ? e.ar : e.en}</a>
               </li>
             ))}
           </ul>

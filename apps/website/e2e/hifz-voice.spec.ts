@@ -71,6 +71,8 @@ test("live recitation: hidden words appear as recited, a session with its result
   await page.locator("[data-group=engine] [data-v=ai]").dispatchEvent("click");
   await page.click("[data-start-test]");
   await expect(page.locator("[data-live]")).toBeVisible();
+  // Stays on this surah when it ends, also when its last words are heard before «finish» is pressed.
+  await page.uncheck("[data-auto-next]");
   // Hidden, except the first word of each ayah.
   await expect(page.locator("[data-live-text] .hz-w")).toHaveCount(15);
   await expect(page.locator("[data-live-text] .is-masked")).toHaveCount(11);

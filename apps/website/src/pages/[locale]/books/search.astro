@@ -33,7 +33,7 @@ const examples = ["إنما الأعمال بالنيات", "الصبر على �
     <Breadcrumbs locale={locale} items={[{ name: L.books, href: `/${locale}/books` }, { name: L.searchAll, href: `/${locale}/books/search` }]} />
     <h1>{L.searchAll}</h1>
     <form class="bk-search" data-form role="search">
-      <input class="input" type="search" name="q" dir="auto" placeholder={L.searchHint} aria-label={L.searchAll} autocomplete="off" enterkeyhint="search" />
+      <input class="input" type="search" name="q" dir={ar ? "rtl" : "auto"} placeholder={L.searchHint} aria-label={L.searchAll} autocomplete="off" enterkeyhint="search" />
       <div class="bk-search-row">
         <label class="bk-check"><input type="checkbox" name="phrase" />{L.phrase}</label>
         <select class="input" name="in" aria-label={W.subjects}>

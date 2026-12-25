@@ -424,6 +424,9 @@ test("games hub lists the games, which-surah and ayah-count ask a question", asy
 test("topics page groups topics and a surah index sorts by ayah count", async ({ page }) => {
   await page.goto("/ar/topics");
   await expect(page.locator(".t-group").first()).toBeVisible();
+  await page.goto("/en/topics/alma");
+  await expect(page.locator("h1")).toHaveText("Quran verses about water");
+  await expect(page.locator(".topic-answers")).toContainText("Which surahs mention water?");
   await page.goto("/ar/quran/fahras");
   await page.locator("[data-sort]").selectOption("ayahs-desc");
   await expect(page.locator("[data-fx] tbody tr").first()).toHaveAttribute("data-no", "2");

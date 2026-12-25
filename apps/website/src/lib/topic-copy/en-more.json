@@ -1,0 +1,754 @@
+{
+  "ya-ayyuha-alladhina-amanu": {
+    "name": "The call “O you who believe”",
+    "about": "the call “O you who believe”"
+  },
+  "ya-ayyuha-alnas": {
+    "name": "The call “O mankind”",
+    "about": "the call “O mankind”"
+  },
+  "ya-bani-adam": {
+    "name": "The call “O children of Adam”",
+    "about": "the call “O children of Adam”"
+  },
+  "ahl-alkitab": {
+    "name": "The People of the Book",
+    "about": "the People of the Book"
+  },
+  "la-ilaha-illa-allah": {
+    "name": "“There is no god but Allah”",
+    "about": "“there is no god but Allah” (tawhid)"
+  },
+  "tasbih": {
+    "name": "Glorifying Allah (tasbih)",
+    "about": "glorifying Allah (tasbih)"
+  },
+  "istighfar": {
+    "name": "Seeking forgiveness (istighfar)",
+    "about": "seeking forgiveness (istighfar)"
+  },
+  "malaika": {
+    "name": "Angels",
+    "about": "angels"
+  },
+  "jinn": {
+    "name": "The jinn",
+    "about": "the jinn"
+  },
+  "shaytan": {
+    "name": "Satan (Iblis)",
+    "about": "Satan (Iblis)"
+  },
+  "yawm-alqiyamah": {
+    "name": "The Day of Judgement",
+    "about": "the Day of Judgement"
+  },
+  "jahannam": {
+    "name": "Hell and its names",
+    "about": "Hell"
+  },
+  "alsirat-almustaqim": {
+    "name": "The straight path",
+    "about": "the straight path"
+  },
+  "alquran-fi-alquran": {
+    "name": "The Quran about itself",
+    "about": "the Quran itself"
+  },
+  "altafakkur": {
+    "name": "Reflection and reason",
+    "about": "reflection and reason"
+  },
+  "alkutub": {
+    "name": "The Torah, the Gospel and the Psalms",
+    "about": "the Torah, the Gospel and the Psalms"
+  },
+  "alwahy": {
+    "name": "Revelation",
+    "about": "revelation"
+  },
+  "alamthal": {
+    "name": "Parables in the Quran",
+    "about": "parables and examples"
+  },
+  "alshirk": {
+    "name": "Shirk (associating others with Allah)",
+    "about": "shirk"
+  },
+  "alnifaq": {
+    "name": "Hypocrisy and the hypocrites",
+    "about": "hypocrisy and the hypocrites"
+  },
+  "alhidayah": {
+    "name": "Guidance",
+    "about": "guidance"
+  },
+  "alnur": {
+    "name": "Light",
+    "about": "light"
+  },
+  "alsalam": {
+    "name": "Peace",
+    "about": "peace"
+  },
+  "albarakah": {
+    "name": "Blessing (barakah)",
+    "about": "blessing (barakah)"
+  },
+  "alshifa": {
+    "name": "Healing",
+    "about": "healing"
+  },
+  "alruh": {
+    "name": "The spirit (ruh)",
+    "about": "the spirit (ruh)"
+  },
+  "alqalb": {
+    "name": "The heart",
+    "about": "the heart"
+  },
+  "almasajid": {
+    "name": "Mosques",
+    "about": "mosques"
+  },
+  "albayt-alharam": {
+    "name": "The Kaaba and the Sacred House",
+    "about": "the Kaaba and the Sacred House"
+  },
+  "altaharah": {
+    "name": "Purification and wudu",
+    "about": "purification and wudu"
+  },
+  "qiyam-allayl": {
+    "name": "The night prayer",
+    "about": "the night prayer"
+  },
+  "laylat-alqadr": {
+    "name": "The Night of Decree (Laylat al-Qadr)",
+    "about": "Laylat al-Qadr"
+  },
+  "aljumuah": {
+    "name": "The Friday prayer",
+    "about": "the Friday prayer"
+  },
+  "alashhur-alhurum": {
+    "name": "The sacred months",
+    "about": "the sacred months"
+  },
+  "alhady": {
+    "name": "Hady and sacrifice",
+    "about": "hady and sacrifice"
+  },
+  "alsadaqah": {
+    "name": "Charity (sadaqah)",
+    "about": "charity (sadaqah)"
+  },
+  "alinfaq": {
+    "name": "Spending in the way of Allah",
+    "about": "spending in the way of Allah"
+  },
+  "amal-salih": {
+    "name": "Good deeds",
+    "about": "good deeds"
+  },
+  "alamanah": {
+    "name": "Trust (amanah)",
+    "about": "trust (amanah)"
+  },
+  "alwafa-bilahd": {
+    "name": "Keeping promises",
+    "about": "keeping promises"
+  },
+  "alkadhib": {
+    "name": "Lying",
+    "about": "lying"
+  },
+  "alkibr": {
+    "name": "Arrogance",
+    "about": "arrogance"
+  },
+  "alhasad": {
+    "name": "Envy",
+    "about": "envy"
+  },
+  "alzulm": {
+    "name": "Injustice and oppression",
+    "about": "injustice and oppression"
+  },
+  "alfasad": {
+    "name": "Corruption on earth",
+    "about": "corruption on earth"
+  },
+  "alihsan": {
+    "name": "Doing good (ihsan)",
+    "about": "doing good (ihsan)"
+  },
+  "albirr": {
+    "name": "Righteousness (birr)",
+    "about": "righteousness (birr)"
+  },
+  "alislah": {
+    "name": "Making peace and setting things right",
+    "about": "making peace and setting things right"
+  },
+  "altijarah": {
+    "name": "Trade and business",
+    "about": "trade and business"
+  },
+  "alkayl-walmizan": {
+    "name": "Fair measure and weight",
+    "about": "fair measure and weight"
+  },
+  "alriba": {
+    "name": "Riba (usury)",
+    "about": "riba (usury)"
+  },
+  "alkhamr": {
+    "name": "Alcohol and gambling",
+    "about": "alcohol and gambling"
+  },
+  "alghibah": {
+    "name": "Backbiting and mockery",
+    "about": "backbiting and mockery"
+  },
+  "adab-almajalis": {
+    "name": "Asking permission and the manners of gatherings",
+    "about": "asking permission and the manners of gatherings"
+  },
+  "adab-alhujurat": {
+    "name": "The manners taught in Surah Al-Hujurat",
+    "about": "the manners taught in Surah Al-Hujurat"
+  },
+  "ibad-alrahman": {
+    "name": "The servants of the Most Merciful",
+    "about": "the servants of the Most Merciful"
+  },
+  "sifat-almuminin": {
+    "name": "The qualities of the believers",
+    "about": "the qualities of the believers"
+  },
+  "wasaya-alanam": {
+    "name": "The commandments in Surah Al-An'am",
+    "about": "the commandments in Surah Al-An'am"
+  },
+  "wasaya-alisra": {
+    "name": "The commandments in Surah Al-Isra",
+    "about": "the commandments in Surah Al-Isra"
+  },
+  "wasaya-luqman": {
+    "name": "Luqman's advice to his son",
+    "about": "Luqman's advice to his son"
+  },
+  "alzawaj": {
+    "name": "Marriage",
+    "about": "marriage"
+  },
+  "altalaq": {
+    "name": "Divorce and the waiting period",
+    "about": "divorce and the waiting period"
+  },
+  "almawarith": {
+    "name": "Inheritance and wills",
+    "about": "inheritance and wills"
+  },
+  "aldhurriyyah": {
+    "name": "Children and offspring",
+    "about": "children and offspring"
+  },
+  "alfuqara": {
+    "name": "The poor and the needy",
+    "about": "the poor and the needy"
+  },
+  "alhijab": {
+    "name": "Hijab and modesty",
+    "about": "hijab and modesty"
+  },
+  "alhijrah": {
+    "name": "Migration in the way of Allah (hijrah)",
+    "about": "migration in the way of Allah"
+  },
+  "adam": {
+    "name": "Prophet Adam",
+    "about": "Prophet Adam"
+  },
+  "nuh": {
+    "name": "Prophet Nuh (Noah)",
+    "about": "Prophet Nuh (Noah)"
+  },
+  "ibrahim": {
+    "name": "Prophet Ibrahim (Abraham)",
+    "about": "Prophet Ibrahim (Abraham)"
+  },
+  "ismail": {
+    "name": "Prophet Ismail (Ishmael)",
+    "about": "Prophet Ismail (Ishmael)"
+  },
+  "ishaq-yaqub": {
+    "name": "Prophets Ishaq and Yaqub (Isaac and Jacob)",
+    "about": "Prophets Ishaq and Yaqub"
+  },
+  "yusuf": {
+    "name": "Prophet Yusuf (Joseph)",
+    "about": "Prophet Yusuf (Joseph)"
+  },
+  "lut": {
+    "name": "Prophet Lut (Lot)",
+    "about": "Prophet Lut (Lot)"
+  },
+  "hud": {
+    "name": "Prophet Hud",
+    "about": "Prophet Hud"
+  },
+  "salih": {
+    "name": "Prophet Salih",
+    "about": "Prophet Salih"
+  },
+  "shuayb": {
+    "name": "Prophet Shuayb",
+    "about": "Prophet Shuayb"
+  },
+  "musa": {
+    "name": "Prophet Musa (Moses)",
+    "about": "Prophet Musa (Moses)"
+  },
+  "harun": {
+    "name": "Prophet Harun (Aaron)",
+    "about": "Prophet Harun (Aaron)"
+  },
+  "dawud": {
+    "name": "Prophet Dawud (David)",
+    "about": "Prophet Dawud (David)"
+  },
+  "sulayman": {
+    "name": "Prophet Sulayman (Solomon)",
+    "about": "Prophet Sulayman (Solomon)"
+  },
+  "ayyub": {
+    "name": "Prophet Ayyub (Job)",
+    "about": "Prophet Ayyub (Job)"
+  },
+  "yunus": {
+    "name": "Prophet Yunus (Jonah)",
+    "about": "Prophet Yunus (Jonah)"
+  },
+  "zakariyya-yahya": {
+    "name": "Prophets Zakariyya and Yahya (Zechariah and John)",
+    "about": "Prophets Zakariyya and Yahya"
+  },
+  "isa": {
+    "name": "Prophet Isa (Jesus)",
+    "about": "Prophet Isa (Jesus)"
+  },
+  "maryam": {
+    "name": "Maryam (Mary)",
+    "about": "Maryam (Mary)"
+  },
+  "ilyas-idris-alyasa": {
+    "name": "Ilyas, Idris, Al-Yasa and Dhul-Kifl",
+    "about": "Ilyas, Idris, Al-Yasa and Dhul-Kifl"
+  },
+  "muhammad": {
+    "name": "Prophet Muhammad ﷺ by name",
+    "about": "Prophet Muhammad ﷺ by name"
+  },
+  "qissat-yusuf": {
+    "name": "The story of Yusuf (Joseph)",
+    "about": "the story of Yusuf"
+  },
+  "ashab-alkahf": {
+    "name": "The story of the People of the Cave",
+    "about": "the People of the Cave"
+  },
+  "musa-walkhidr": {
+    "name": "The story of Musa and Al-Khidr",
+    "about": "Musa and Al-Khidr"
+  },
+  "dhu-alqarnayn": {
+    "name": "The story of Dhul-Qarnayn",
+    "about": "Dhul-Qarnayn"
+  },
+  "sahib-aljannatayn": {
+    "name": "The story of the man with two gardens",
+    "about": "the man with two gardens"
+  },
+  "malikat-saba": {
+    "name": "The story of Sulayman and the Queen of Sheba",
+    "about": "Sulayman and the Queen of Sheba"
+  },
+  "qarun": {
+    "name": "The story of Qarun (Korah)",
+    "about": "Qarun (Korah)"
+  },
+  "firawn": {
+    "name": "Pharaoh",
+    "about": "Pharaoh"
+  },
+  "ashab-alfil": {
+    "name": "The story of the People of the Elephant",
+    "about": "the People of the Elephant"
+  },
+  "ashab-alukhdud": {
+    "name": "The story of the People of the Ditch",
+    "about": "the People of the Ditch"
+  },
+  "ashab-alsabt": {
+    "name": "The story of the Sabbath-breakers",
+    "about": "the Sabbath-breakers"
+  },
+  "baqarat-bani-israil": {
+    "name": "The story of the cow of the Children of Israel",
+    "about": "the cow of the Children of Israel"
+  },
+  "talut-wajalut": {
+    "name": "The story of Talut and Jalut (Saul and Goliath)",
+    "about": "Talut and Jalut"
+  },
+  "ibnay-adam": {
+    "name": "The story of the two sons of Adam",
+    "about": "the two sons of Adam"
+  },
+  "ashab-alqaryah": {
+    "name": "The story of the People of the Town",
+    "about": "the People of the Town"
+  },
+  "almaidah": {
+    "name": "The story of the table from heaven",
+    "about": "the table from heaven"
+  },
+  "alisra-walmiraj": {
+    "name": "The Night Journey (Al-Isra wal-Miraj)",
+    "about": "the Night Journey (Al-Isra wal-Miraj)"
+  },
+  "ghazwat-badr": {
+    "name": "The Battle of Badr",
+    "about": "the Battle of Badr"
+  },
+  "ghazwat-uhud": {
+    "name": "The Battle of Uhud",
+    "about": "the Battle of Uhud"
+  },
+  "ghazwat-alahzab": {
+    "name": "The Battle of the Trench (Al-Ahzab)",
+    "about": "the Battle of the Trench"
+  },
+  "ghazwat-hunayn": {
+    "name": "The Battle of Hunayn",
+    "about": "the Battle of Hunayn"
+  },
+  "sulh-alhudaybiyah": {
+    "name": "The Treaty of Hudaybiyah",
+    "about": "the Treaty of Hudaybiyah"
+  },
+  "hadith-alifk": {
+    "name": "The false accusation (Al-Ifk)",
+    "about": "the false accusation (Al-Ifk)"
+  },
+  "alma": {
+    "name": "Water",
+    "about": "water"
+  },
+  "almatar": {
+    "name": "Rain",
+    "about": "rain"
+  },
+  "alriyah": {
+    "name": "The winds",
+    "about": "the winds"
+  },
+  "albahr": {
+    "name": "The sea",
+    "about": "the sea"
+  },
+  "aljibal": {
+    "name": "Mountains",
+    "about": "mountains"
+  },
+  "alshams-walqamar": {
+    "name": "The sun and the moon",
+    "about": "the sun and the moon"
+  },
+  "alnujum": {
+    "name": "The stars and planets",
+    "about": "the stars and planets"
+  },
+  "allayl-walnahar": {
+    "name": "Night and day",
+    "about": "night and day"
+  },
+  "khalq-alsamawat": {
+    "name": "The creation of the heavens and the earth",
+    "about": "the creation of the heavens and the earth"
+  },
+  "alnabat": {
+    "name": "Plants and fruits",
+    "about": "plants and fruits"
+  },
+  "alanam": {
+    "name": "Livestock and animals",
+    "about": "livestock and animals"
+  },
+  "altayr": {
+    "name": "Birds",
+    "about": "birds"
+  },
+  "alhasharat": {
+    "name": "Bees, ants and the spider",
+    "about": "bees, ants and the spider"
+  },
+  "almaadin": {
+    "name": "Iron and other metals",
+    "about": "iron and other metals"
+  },
+  "allibas": {
+    "name": "Clothing and adornment",
+    "about": "clothing and adornment"
+  },
+  "altaam": {
+    "name": "Food",
+    "about": "food"
+  },
+  "albasmalah": {
+    "name": "The Basmalah in the Quran",
+    "about": "the Basmalah"
+  },
+  "alhamd": {
+    "name": "Praise be to Allah (al-hamdu lillah)",
+    "about": "praise of Allah (al-hamdu lillah)"
+  },
+  "alistiadhah": {
+    "name": "Seeking refuge in Allah",
+    "about": "seeking refuge in Allah"
+  },
+  "asma-allah-alhusna": {
+    "name": "The Most Beautiful Names of Allah",
+    "about": "the Most Beautiful Names of Allah"
+  },
+  "alrida": {
+    "name": "Contentment and the pleasure of Allah",
+    "about": "contentment and the pleasure of Allah"
+  },
+  "alsakinah": {
+    "name": "Tranquillity (sakinah)",
+    "about": "tranquillity (sakinah)"
+  },
+  "alsihr": {
+    "name": "Magic",
+    "about": "magic"
+  },
+  "yajuj-majuj": {
+    "name": "Gog and Magog (Yajuj and Majuj)",
+    "about": "Gog and Magog (Yajuj and Majuj)"
+  },
+  "alruya": {
+    "name": "Dreams",
+    "about": "dreams"
+  },
+  "alhayat-aldunya": {
+    "name": "The life of this world",
+    "about": "the life of this world"
+  },
+  "almal-walawlad": {
+    "name": "Wealth and children",
+    "about": "wealth and children"
+  },
+  "alsalah-ala-alnabi": {
+    "name": "Sending blessings on the Prophet ﷺ",
+    "about": "sending blessings on the Prophet ﷺ"
+  },
+  "taat-allah-walrasul": {
+    "name": "Obeying Allah and the Messenger",
+    "about": "obeying Allah and the Messenger"
+  },
+  "alkhushu": {
+    "name": "Humility before Allah (khushu)",
+    "about": "humility before Allah (khushu)"
+  },
+  "alikhlas": {
+    "name": "Sincerity in worship (ikhlas)",
+    "about": "sincerity in worship (ikhlas)"
+  },
+  "khawatim-albaqarah": {
+    "name": "The last two verses of Surah Al-Baqarah",
+    "about": "the last two verses of Surah Al-Baqarah"
+  },
+  "almuawwidhat": {
+    "name": "The three protecting surahs (Al-Mu'awwidhat)",
+    "about": "the three protecting surahs"
+  },
+  "awwal-ma-nazal": {
+    "name": "The first verses revealed",
+    "about": "the first verses revealed"
+  },
+  "awakhir-alhashr": {
+    "name": "The last verses of Surah Al-Hashr",
+    "about": "the last verses of Surah Al-Hashr"
+  },
+  "alkaffarat": {
+    "name": "Expiation (kaffarah)",
+    "about": "expiation (kaffarah)"
+  },
+  "almuharramat-mina-altaam": {
+    "name": "Forbidden foods",
+    "about": "forbidden foods"
+  },
+  "tahwil-alqiblah": {
+    "name": "The change of the qibla",
+    "about": "the change of the qibla"
+  },
+  "kazm-alghayz": {
+    "name": "Controlling anger and pardoning people",
+    "about": "controlling anger and pardoning people"
+  },
+  "albukhl": {
+    "name": "Miserliness",
+    "about": "miserliness"
+  },
+  "alisraf": {
+    "name": "Waste and excess",
+    "about": "waste and excess"
+  },
+  "alshura": {
+    "name": "Consultation (shura)",
+    "about": "consultation (shura)"
+  },
+  "ayat-aldayn": {
+    "name": "The verse of debt and writing contracts",
+    "about": "the verse of debt and writing contracts"
+  },
+  "silat-alrahim": {
+    "name": "Family ties and relatives",
+    "about": "family ties and relatives"
+  },
+  "alradaah": {
+    "name": "Breastfeeding",
+    "about": "breastfeeding"
+  },
+  "alqisas": {
+    "name": "Legal retribution (qisas)",
+    "about": "legal retribution (qisas)"
+  },
+  "ad-wathamud": {
+    "name": "The peoples of Ad and Thamud",
+    "about": "the peoples of Ad and Thamud"
+  },
+  "madyan-walaykah": {
+    "name": "The people of Madyan and Al-Aykah",
+    "about": "the people of Madyan and Al-Aykah"
+  },
+  "sulayman-walnamlah": {
+    "name": "The story of Sulayman and the ant",
+    "about": "Sulayman and the ant"
+  },
+  "ibrahim-walasnam": {
+    "name": "The story of Ibrahim and the idols",
+    "about": "Ibrahim and the idols"
+  },
+  "qissat-aldhabih": {
+    "name": "The story of Ibrahim's dream and the sacrifice",
+    "about": "Ibrahim's dream and the sacrifice"
+  },
+  "mumin-al-firawn": {
+    "name": "The believer of Pharaoh's family",
+    "about": "the believer of Pharaoh's family"
+  },
+  "wiladat-isa": {
+    "name": "The story of Maryam and the birth of Isa (Jesus)",
+    "about": "Maryam and the birth of Isa"
+  },
+  "ashab-aljannah": {
+    "name": "The story of the owners of the garden",
+    "about": "the owners of the garden"
+  },
+  "naqat-salih": {
+    "name": "The she-camel of Salih",
+    "about": "the she-camel of Salih"
+  },
+  "alard-almuqaddasah": {
+    "name": "The Holy Land and the wandering in the desert",
+    "about": "the Holy Land and the wandering in the desert"
+  },
+  "harut-marut": {
+    "name": "Harut and Marut",
+    "about": "Harut and Marut"
+  },
+  "safinat-nuh": {
+    "name": "Nuh's ark and the flood",
+    "about": "Nuh's ark and the flood"
+  },
+  "alhijrah-alnabawiyyah": {
+    "name": "The Prophet's migration and the cave",
+    "about": "the Prophet's migration and the cave"
+  },
+  "alshuhada": {
+    "name": "The martyrs, alive with their Lord",
+    "about": "the martyrs"
+  },
+  "albarq-walraad": {
+    "name": "Lightning, thunder and clouds",
+    "about": "lightning, thunder and clouds"
+  },
+  "atwar-khalq-alinsan": {
+    "name": "The stages of human creation",
+    "about": "the stages of human creation"
+  },
+  "alrizq": {
+    "name": "Provision (rizq)",
+    "about": "provision (rizq)"
+  },
+  "alyusr": {
+    "name": "Ease after hardship",
+    "about": "ease after hardship"
+  },
+  "alibtila": {
+    "name": "Trials and tests",
+    "about": "trials and tests"
+  },
+  "alhuzn": {
+    "name": "Sadness and grief",
+    "about": "sadness and grief"
+  },
+  "alyas": {
+    "name": "Despair and losing hope",
+    "about": "despair and losing hope"
+  },
+  "man-yuhibbuhum-allah": {
+    "name": "Whom Allah loves and does not love",
+    "about": "whom Allah loves and does not love"
+  },
+  "alnasr": {
+    "name": "Victory",
+    "about": "victory"
+  },
+  "alfalah": {
+    "name": "Success",
+    "about": "success"
+  },
+  "alqabr": {
+    "name": "The grave and the barzakh",
+    "about": "the grave and the barzakh"
+  },
+  "albaath": {
+    "name": "Resurrection after death",
+    "about": "resurrection after death"
+  },
+  "alhisab": {
+    "name": "The reckoning and the scales",
+    "about": "the reckoning and the scales"
+  },
+  "alnisa": {
+    "name": "Women",
+    "about": "women"
+  },
+  "alamr-bilmaruf": {
+    "name": "Enjoining good and forbidding evil",
+    "about": "enjoining good and forbidding evil"
+  },
+  "aldawah-ila-allah": {
+    "name": "Calling people to Allah (dawah)",
+    "about": "calling people to Allah (dawah)"
+  },
+  "alukhuwwah": {
+    "name": "Brotherhood between believers",
+    "about": "brotherhood between believers"
+  }
+}

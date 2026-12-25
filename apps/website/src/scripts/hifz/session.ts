@@ -1,7 +1,7 @@
 /**
  * A live recitation of one passage. It owns what must not be lost: the reader's place and mistakes,
- * the peeks, the time, the recording. Listening itself is done by a listener (live.ts, speech.ts)
- * that can stop, start again or be changed for the other one at any moment.
+ * the peeks, the time, the recording. Listening itself is done by a listener (live.ts, speech.ts,
+ * phone.ts) that can stop, start again or be changed for the other one at any moment.
  *
  * Every button only says what the reader wants now (listening or not); `settle()` then opens or
  * closes the microphone until things are that way. So any order of presses, however fast, ends in
@@ -19,7 +19,9 @@ import {
   type ListenerEvents,
   type Trouble,
 } from "./listener";
-import { BrowserListener, speechSupported } from "./speech";
+import { PhoneListener } from "./phone";
+import { speechSupported } from "./recognition";
+import { BrowserListener } from "./speech";
 import { Tape } from "./tape";
 import { recognize } from "./voice";
 
@@ -74,19 +76,24 @@ const END_UNSURE_MS = 6000;
 /** Opening the microphone takes a moment; after this long a second press means it is stuck. */
 const STUCK_MS = 3000;
 
-/** The way of listening that suits this device best: not the browser's own on iPhone (see speech.ts). */
-export const defaultEngine = (): Engine => (appleTouch() || !speechSupported() ? "ai" : "browser");
+/**
+ * The way of listening until the reader chooses another, on every device. The AI is only ever the
+ * reader's own choice: the page neither starts with it nor goes over to it by itself (owner's
+ * decision, 2026-12-25).
+ */
+export const DEFAULT_ENGINE: Engine = "browser";
 
 const MICROPHONE = new Set<FailCode>(["denied", "nomic", "start", "deaf"]);
 
 export type MakeListener = (engine: Engine, ev: ListenerEvents, s: LiveSession) => Listener;
-const makeListener: MakeListener = (engine, ev, s) =>
-  engine === "browser"
-    ? new BrowserListener(ev, () => {
-        const a = s.aligner;
-        return { heard: a.heard.slice(a.baseH).map((h) => h.w), words: a.words.slice(a.baseW) };
-      })
-    : new AiListener(ev, s.tape);
+const makeListener: MakeListener = (engine, ev, s) => {
+  if (engine === "ai") return new AiListener(ev, s.tape);
+  const ahead = () => {
+    const a = s.aligner;
+    return { heard: a.heard.slice(a.baseH).map((h) => h.w), words: a.words.slice(a.baseW) };
+  };
+  return appleTouch() ? new PhoneListener(ev, ahead) : new BrowserListener(ev, ahead);
+};
 
 export class LiveSession {
   readonly aligner: LiveAligner;
@@ -123,7 +130,7 @@ export class LiveSession {
     words: string[],
     private ev: LiveEvents,
     /** The way of listening the reader chose. */
-    private chosen: Engine = defaultEngine(),
+    private chosen: Engine = DEFAULT_ENGINE,
     private supports: Record<Engine, boolean> = { ai: liveSupported(), browser: speechSupported() },
     private make: MakeListener = makeListener,
   ) {
@@ -142,10 +149,31 @@ export class LiveSession {
     if (this.over || this.phase === "finishing") return;
     this.error = null;
     this.failed.clear();
-    this.engine = this.usable(this.chosen) ?? this.chosen;
+    const engine = this.usable(this.chosen);
+    if (!engine) {
+      this.want = false;
+      this.reason = "error";
+      this.error = "unavailable";
+      this.show();
+      return;
+    }
+    this.engine = engine;
     // Pressed again while the microphone seems stuck opening: it is asked for afresh.
     if (this.busy && this.listener && Date.now() - this.askedAt > STUCK_MS) this.drop();
     this.go();
+  }
+
+  /** The reader is reciting and is not heard: listens afresh, from the same place. */
+  renew() {
+    if (this.phase !== "listening" || !this.listener?.renew) return;
+    this.trouble = null;
+    this.listener.renew();
+    this.ev.change();
+  }
+
+  /** Words already said of this passage (at the end of the one before it). */
+  begin(words: string[]) {
+    if (words.length) this.hear(words.map((w) => ({ w, t0: 0, t1: 0 })));
   }
 
   /** Lets go of the listener now in use (or being opened). */
@@ -266,10 +294,10 @@ export class LiveSession {
   // ---------- opening and closing the microphone ----------
 
   private usable(engine: Engine): Engine | null {
-    const other: Engine = engine === "ai" ? "browser" : "ai";
-    if (this.supports[engine] && !this.failed.has(engine)) return engine;
-    if (this.supports[other] && !this.failed.has(other)) return other;
-    return null;
+    const can = (e: Engine) => this.supports[e] && !this.failed.has(e);
+    if (can(engine)) return engine;
+    // When the AI cannot go on (its free day is used up), the browser's own does; never the reverse.
+    return engine === "ai" && can("browser") ? "browser" : null;
   }
 
   private show() {
@@ -290,7 +318,8 @@ export class LiveSession {
         const engine = this.engine;
         // The browser's recognition (this session's or an earlier one's) may still be letting go of
         // the microphone.
-        const free = micFree();
+        // The iPhone's waits for that itself: its cue has to be spoken inside the press (phone.ts).
+        const free = engine === "browser" && appleTouch() ? null : micFree();
         if (free) {
           await free;
           if (this.engine !== engine || !this.want) continue;
@@ -320,8 +349,8 @@ export class LiveSession {
     // recognition would fare no better.
     const other = engine === "ai" && MICROPHONE.has(code) ? null : this.usable(this.engine);
     if (other && other !== engine) {
-      // It stays with the one that works, also after a pause; on iPhone only the AI goes on hearing.
-      if (other === "ai" || !appleTouch()) this.chosen = other;
+      // It stays with the one that works, also after a pause.
+      this.chosen = other;
       this.engine = other;
       this.ev.switched?.(other);
       this.show();
