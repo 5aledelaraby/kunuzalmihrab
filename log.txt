@@ -1,0 +1,373 @@
+
+Running 30 tests using 2 workers
+
+  ✓   1 [iphone] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (13.4s)
+  ✓   2 [iphone] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (13.4s)
+  ✓   3 [iphone] › four.spec.ts:27:3 › the account is one line (1.9s)
+  ✓   4 [iphone] › four.spec.ts:27:3 › the account is one line (1.8s)
+  ✓   6 [iphone] › four.spec.ts:39:3 › three looks (1.2s)
+  ✓   5 [iphone] › four.spec.ts:39:3 › three looks (1.4s)
+  ✘   8 [iphone] › four.spec.ts:49:3 › continue reading, round after round (18.8s)
+  ✘   7 [iphone] › four.spec.ts:49:3 › continue reading, round after round (19.1s)
+  ✘  10 [iphone] › four.spec.ts:49:3 › continue reading, round after round (retry #1) (18.3s)
+  ✘   9 [iphone] › four.spec.ts:49:3 › continue reading, round after round (retry #1) (19.2s)
+  ✓  11 [iphone] › four.spec.ts:78:3 › the lighter font (684ms)
+  ✓  12 [iphone] › four.spec.ts:78:3 › the lighter font (758ms)
+  ✓  14 [laptop] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (5.0s)
+  ✓  13 [iphone] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (6.0s)
+  ✓  15 [laptop] › four.spec.ts:27:3 › the account is one line (624ms)
+  ✓  17 [laptop] › four.spec.ts:39:3 › three looks (663ms)
+  ✓  16 [iphone] › four.spec.ts:27:3 › the account is one line (1.3s)
+  ✓  19 [iphone] › four.spec.ts:39:3 › three looks (1.3s)
+  ✘  18 [laptop] › four.spec.ts:49:3 › continue reading, round after round (17.4s)
+  ✘  20 [iphone] › four.spec.ts:49:3 › continue reading, round after round (18.6s)
+  ✘  21 [laptop] › four.spec.ts:49:3 › continue reading, round after round (retry #1) (17.0s)
+  ✓  23 [laptop] › four.spec.ts:78:3 › the lighter font (334ms)
+  ✘  22 [iphone] › four.spec.ts:49:3 › continue reading, round after round (retry #1) (17.9s)
+  ✓  25 [iphone] › four.spec.ts:78:3 › the lighter font (648ms)
+  ✓  24 [laptop] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (4.9s)
+  ✓  27 [laptop] › four.spec.ts:27:3 › the account is one line (509ms)
+  ✓  28 [laptop] › four.spec.ts:39:3 › three looks (538ms)
+  ✓  26 [laptop] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (5.0s)
+  ✓  30 [laptop] › four.spec.ts:27:3 › the account is one line (505ms)
+  ✓  31 [laptop] › four.spec.ts:39:3 › three looks (559ms)
+  ✘  29 [laptop] › four.spec.ts:49:3 › continue reading, round after round (17.1s)
+  ✘  32 [laptop] › four.spec.ts:49:3 › continue reading, round after round (17.0s)
+  ✘  33 [laptop] › four.spec.ts:49:3 › continue reading, round after round (retry #1) (16.9s)
+  ✓  35 [laptop] › four.spec.ts:78:3 › the lighter font (348ms)
+  ✘  34 [laptop] › four.spec.ts:49:3 › continue reading, round after round (retry #1) (17.3s)
+  ✓  36 [laptop] › four.spec.ts:78:3 › the lighter font (319ms)
+
+
+  1) [iphone] › four.spec.ts:49:3 › continue reading, round after round ────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "ابدأ القراءة"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 15000ms
+      - waiting for locator('[data-hero-read]')
+        30 × locator resolved to <a href="/ar/quran" data-hero-read="" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+           - unexpected value "ابدأ القراءة"
+
+
+      64 |       await page.locator("header .brand").click();
+      65 |       const b = page.locator("[data-hero-read]");
+    > 66 |       await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤", { timeout: 15000 });
+         |                       ^
+      67 |       await b.click();
+      68 |       await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15000 });
+      69 |       await page.waitForTimeout(3500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:66:23
+
+    Error Context: test-results/four-continue-reading-round-after-round-iphone/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "ابدأ القراءة"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 15000ms
+      - waiting for locator('[data-hero-read]')
+        30 × locator resolved to <a href="/ar/quran" data-hero-read="" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+           - unexpected value "ابدأ القراءة"
+
+
+      64 |       await page.locator("header .brand").click();
+      65 |       const b = page.locator("[data-hero-read]");
+    > 66 |       await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤", { timeout: 15000 });
+         |                       ^
+      67 |       await b.click();
+      68 |       await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15000 });
+      69 |       await page.waitForTimeout(3500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:66:23
+
+    Error Context: test-results/four-continue-reading-round-after-round-iphone-retry1/error-context.md
+
+  2) [iphone] › four.spec.ts:49:3 › continue reading, round after round ────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "ابدأ القراءة"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 15000ms
+      - waiting for locator('[data-hero-read]')
+        32 × locator resolved to <a href="/ar/quran" data-hero-read="" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+           - unexpected value "ابدأ القراءة"
+
+
+      64 |       await page.locator("header .brand").click();
+      65 |       const b = page.locator("[data-hero-read]");
+    > 66 |       await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤", { timeout: 15000 });
+         |                       ^
+      67 |       await b.click();
+      68 |       await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15000 });
+      69 |       await page.waitForTimeout(3500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:66:23
+
+    Error Context: test-results/four-continue-reading-round-after-round-iphone-repeat1/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "ابدأ القراءة"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 15000ms
+      - waiting for locator('[data-hero-read]')
+        32 × locator resolved to <a href="/ar/quran" data-hero-read="" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+           - unexpected value "ابدأ القراءة"
+
+
+      64 |       await page.locator("header .brand").click();
+      65 |       const b = page.locator("[data-hero-read]");
+    > 66 |       await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤", { timeout: 15000 });
+         |                       ^
+      67 |       await b.click();
+      68 |       await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15000 });
+      69 |       await page.waitForTimeout(3500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:66:23
+
+    Error Context: test-results/four-continue-reading-round-after-round-iphone-retry1-repeat1/error-context.md
+
+  3) [iphone] › four.spec.ts:49:3 › continue reading, round after round ────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "ابدأ القراءة"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 15000ms
+      - waiting for locator('[data-hero-read]')
+        30 × locator resolved to <a href="/ar/quran" data-hero-read="" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+           - unexpected value "ابدأ القراءة"
+
+
+      64 |       await page.locator("header .brand").click();
+      65 |       const b = page.locator("[data-hero-read]");
+    > 66 |       await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤", { timeout: 15000 });
+         |                       ^
+      67 |       await b.click();
+      68 |       await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15000 });
+      69 |       await page.waitForTimeout(3500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:66:23
+
+    Error Context: test-results/four-continue-reading-round-after-round-iphone-repeat2/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "ابدأ القراءة"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 15000ms
+      - waiting for locator('[data-hero-read]')
+        30 × locator resolved to <a href="/ar/quran" data-hero-read="" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+           - unexpected value "ابدأ القراءة"
+
+
+      64 |       await page.locator("header .brand").click();
+      65 |       const b = page.locator("[data-hero-read]");
+    > 66 |       await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤", { timeout: 15000 });
+         |                       ^
+      67 |       await b.click();
+      68 |       await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15000 });
+      69 |       await page.waitForTimeout(3500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:66:23
+
+    Error Context: test-results/four-continue-reading-round-after-round-iphone-retry1-repeat2/error-context.md
+
+  4) [laptop] › four.spec.ts:49:3 › continue reading, round after round ────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "ابدأ القراءة"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 15000ms
+      - waiting for locator('[data-hero-read]')
+        31 × locator resolved to <a href="/ar/quran" data-hero-read="" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+           - unexpected value "ابدأ القراءة"
+
+
+      64 |       await page.locator("header .brand").click();
+      65 |       const b = page.locator("[data-hero-read]");
+    > 66 |       await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤", { timeout: 15000 });
+         |                       ^
+      67 |       await b.click();
+      68 |       await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15000 });
+      69 |       await page.waitForTimeout(3500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:66:23
+
+    Error Context: test-results/four-continue-reading-round-after-round-laptop/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "ابدأ القراءة"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 15000ms
+      - waiting for locator('[data-hero-read]')
+        31 × locator resolved to <a href="/ar/quran" data-hero-read="" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+           - unexpected value "ابدأ القراءة"
+
+
+      64 |       await page.locator("header .brand").click();
+      65 |       const b = page.locator("[data-hero-read]");
+    > 66 |       await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤", { timeout: 15000 });
+         |                       ^
+      67 |       await b.click();
+      68 |       await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15000 });
+      69 |       await page.waitForTimeout(3500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:66:23
+
+    Error Context: test-results/four-continue-reading-round-after-round-laptop-retry1/error-context.md
+
+  5) [laptop] › four.spec.ts:49:3 › continue reading, round after round ────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "ابدأ القراءة"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 15000ms
+      - waiting for locator('[data-hero-read]')
+        31 × locator resolved to <a href="/ar/quran" data-hero-read="" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+           - unexpected value "ابدأ القراءة"
+
+
+      64 |       await page.locator("header .brand").click();
+      65 |       const b = page.locator("[data-hero-read]");
+    > 66 |       await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤", { timeout: 15000 });
+         |                       ^
+      67 |       await b.click();
+      68 |       await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15000 });
+      69 |       await page.waitForTimeout(3500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:66:23
+
+    Error Context: test-results/four-continue-reading-round-after-round-laptop-repeat1/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "ابدأ القراءة"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 15000ms
+      - waiting for locator('[data-hero-read]')
+        31 × locator resolved to <a href="/ar/quran" data-hero-read="" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+           - unexpected value "ابدأ القراءة"
+
+
+      64 |       await page.locator("header .brand").click();
+      65 |       const b = page.locator("[data-hero-read]");
+    > 66 |       await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤", { timeout: 15000 });
+         |                       ^
+      67 |       await b.click();
+      68 |       await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15000 });
+      69 |       await page.waitForTimeout(3500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:66:23
+
+    Error Context: test-results/four-continue-reading-round-after-round-laptop-retry1-repeat1/error-context.md
+
+  6) [laptop] › four.spec.ts:49:3 › continue reading, round after round ────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "ابدأ القراءة"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 15000ms
+      - waiting for locator('[data-hero-read]')
+        31 × locator resolved to <a href="/ar/quran" data-hero-read="" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+           - unexpected value "ابدأ القراءة"
+
+
+      64 |       await page.locator("header .brand").click();
+      65 |       const b = page.locator("[data-hero-read]");
+    > 66 |       await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤", { timeout: 15000 });
+         |                       ^
+      67 |       await b.click();
+      68 |       await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15000 });
+      69 |       await page.waitForTimeout(3500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:66:23
+
+    Error Context: test-results/four-continue-reading-round-after-round-laptop-repeat2/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "ابدأ القراءة"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 15000ms
+      - waiting for locator('[data-hero-read]')
+        31 × locator resolved to <a href="/ar/quran" data-hero-read="" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+           - unexpected value "ابدأ القراءة"
+
+
+      64 |       await page.locator("header .brand").click();
+      65 |       const b = page.locator("[data-hero-read]");
+    > 66 |       await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤", { timeout: 15000 });
+         |                       ^
+      67 |       await b.click();
+      68 |       await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15000 });
+      69 |       await page.waitForTimeout(3500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:66:23
+
+    Error Context: test-results/four-continue-reading-round-after-round-laptop-retry1-repeat2/error-context.md
+
+  6 failed
+    [iphone] › four.spec.ts:49:3 › continue reading, round after round ─────────────────────────────
+    [iphone] › four.spec.ts:49:3 › continue reading, round after round ─────────────────────────────
+    [iphone] › four.spec.ts:49:3 › continue reading, round after round ─────────────────────────────
+    [laptop] › four.spec.ts:49:3 › continue reading, round after round ─────────────────────────────
+    [laptop] › four.spec.ts:49:3 › continue reading, round after round ─────────────────────────────
+    [laptop] › four.spec.ts:49:3 › continue reading, round after round ─────────────────────────────
+  24 passed (2.4m)
