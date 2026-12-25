@@ -225,6 +225,49 @@ test.describe("accessibility and mobile", () => {
   }
 });
 
+test.describe("the icons of the home page", () => {
+  test("come in when their section is reached, on every visit, and rest while it is away", async ({
+    page,
+  }) => {
+    const groups = page.locator("main .tile-group");
+    const shown = () =>
+      groups
+        .first()
+        .locator("li")
+        .first()
+        .evaluate((li) => getComputedStyle(li).opacity);
+    const resting = (n: number) =>
+      groups
+        .nth(n)
+        .locator(".cicon")
+        .first()
+        .evaluate((icon) => getComputedStyle(icon).animationPlayState);
+    // A short screen, so that the section starts below it.
+    await page.setViewportSize({ width: 390, height: 600 });
+    await page.goto("/ar");
+    for (const visit of ["first", "second"]) {
+      await expect.poll(shown, visit).toBe("0");
+      await expect.poll(() => resting(3), visit).toBe("paused");
+      await groups.first().evaluate((group) => group.scrollIntoView());
+      await expect.poll(shown, visit).toBe("1");
+      await expect.poll(() => resting(0), visit).toBe("running");
+      if (visit === "second") break;
+      await page.locator("main .tile", { hasText: "المصحف" }).click();
+      await expect(page).toHaveURL(/quran\/page\/1$/);
+      await page.locator(".site-header a[href='/ar']").first().click();
+      await expect(page).toHaveURL(/\/ar$/);
+    }
+    // Back to the place where the section was: it is there at once, not held back again.
+    await groups.nth(1).locator(".tile").first().click();
+    await expect(page).toHaveURL(/hifz$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/ar$/);
+    await expect(groups.first()).toBeAttached();
+    await expect(page.locator("html")).not.toHaveAttribute("data-tiles", "pending");
+    await expect.poll(shown).toBe("1");
+  });
+});
+
 test.describe("search suggestions (API)", () => {
   test("suggest surahs and reciters despite typos", async ({ page }) => {
     await page.goto("/en/search");

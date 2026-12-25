@@ -129,8 +129,11 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
       // first row has to be well inside it, not just peeking at the bottom edge), and a group's float
       // pauses while that group is away, so a phone is not animating 31 pictures for nothing.
       const html = document.documentElement;
-      const tilesRoot = document.querySelector("[data-tiles-root]");
-      if (tilesRoot) {
+      const calm = matchMedia("(prefers-reduced-motion: reduce)");
+      let watching: IntersectionObserver[] = [];
+      function start() {
+        const root = document.querySelector("[data-tiles-root]");
+        if (!root) return;
         html.dataset.tilesReady = "1";
         const arrive = new IntersectionObserver(
           (entries) => {
@@ -140,15 +143,27 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
           },
           { rootMargin: "0px 0px -40% 0px" },
         );
-        arrive.observe(tilesRoot);
         const away = new IntersectionObserver(
           (entries) => {
             for (const e of entries) e.target.classList.toggle("is-away", !e.isIntersecting);
           },
           { rootMargin: "150px 0px" },
         );
-        for (const group of tilesRoot.querySelectorAll(".tile-group")) away.observe(group);
+        if (html.dataset.tiles === "pending") arrive.observe(root);
+        for (const group of root.querySelectorAll(".tile-group")) away.observe(group);
+        watching = [arrive, away];
       }
+      start();
+      // Pages here change without a full load, and a page's scripts run once in a visit: every return
+      // to this page starts from here. Back to where the section is on the screen shows it at once.
+      document.addEventListener("astro:after-swap", () => {
+        for (const o of watching) o.disconnect();
+        watching = [];
+        const root = document.querySelector("[data-tiles-root]");
+        if (root && !calm.matches && root.getBoundingClientRect().top > innerHeight * 0.6)
+          html.dataset.tiles = "pending";
+        start();
+      });
     </script>
     {
       policy.quranText && (
