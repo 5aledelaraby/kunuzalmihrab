@@ -177,11 +177,10 @@ test.describe("on iPhone, where the browser's own recognition hears once", () =>
   async function microphone(page: Page) {
     await install(page, "allow");
     await page.addInitScript(() => {
-      const w = window as unknown as { mics: number; ear: Ear };
-      w.mics = 0;
+      const w = window as unknown as { mics: MediaStreamTrack[] };
+      w.mics = [];
       // On the prototype: Safari's engine makes navigator.mediaDevices anew.
       MediaDevices.prototype.getUserMedia = async () => {
-        w.mics++;
         const ctx = new AudioContext();
         const voice = ctx.createOscillator();
         const volume = ctx.createGain();
@@ -191,24 +190,25 @@ test.describe("on iPhone, where the browser's own recognition hears once", () =>
         volume.gain.setValueAtTime(0.002, ctx.currentTime + 1.5);
         voice.connect(volume).connect(out);
         voice.start();
-        const track = out.stream.getTracks()[0]!;
-        const stop = track.stop.bind(track);
-        track.stop = () => {
-          if (track.readyState === "live") w.mics--;
-          stop();
-        };
+        w.mics.push(...out.stream.getTracks());
         return out.stream;
       };
     });
   }
-  const open = (page: Page) => page.evaluate(() => (window as unknown as { mics: number }).mics);
+  const open = (page: Page) =>
+    page.evaluate(
+      () =>
+        (window as unknown as { mics: MediaStreamTrack[] }).mics.filter((t) => t.readyState === "live")
+          .length,
+    );
 
   test("three searches in a row are heard, each a short recording", async ({ page }) => {
     await microphone(page);
     const sizes: number[] = [];
     const answers = ["الحصري.", "المنشاوي", "العفاسي"];
     await page.route("**/recite?lang=ar", (r) => {
-      sizes.push(r.request().postDataBuffer()!.length);
+      // Safari's engine does not show the test what was sent.
+      sizes.push(r.request().postDataBuffer()?.length ?? 0);
       return r.fulfill({ json: { text: answers[sizes.length - 1], speech: 1, words: [] } });
     });
     await playing(page);
