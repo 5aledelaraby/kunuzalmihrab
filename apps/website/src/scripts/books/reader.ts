@@ -383,6 +383,8 @@ function start() {
   type SheetName = "contents" | "search" | "settings";
   const sheet = (name: SheetName) => $<HTMLDialogElement>(`dialog[data-sheet="${name}"]`);
   const openSheet = () => root.querySelector<HTMLDialogElement>("dialog[open]");
+  /** The recitation player's own sheet or full view lies over the book: Back and the keys are for it. */
+  const playerOpen = () => document.querySelector(".player-sheet, .np") !== null;
   function showSheet(name: SheetName) {
     openSheet()?.close();
     actions.hidden = true;
@@ -411,7 +413,7 @@ function start() {
   addEventListener(
     "popstate",
     (e) => {
-      if (location.pathname !== path) return;
+      if (location.pathname !== path || playerOpen()) return;
       e.stopImmediatePropagation();
       if (skip) {
         skip = false;
@@ -897,7 +899,8 @@ function start() {
   document.addEventListener(
     "keydown",
     (e) => {
-      if (!reading() || openSheet() || (e.target as Element).closest("input, textarea, select")) return;
+      if (!reading() || openSheet() || playerOpen()) return;
+      if ((e.target as Element).closest("input, textarea, select")) return;
       if (e.key === "ArrowLeft") step(1);
       if (e.key === "ArrowRight") step(-1);
       if (e.key === "Escape" && !actions.hidden) choose(null);

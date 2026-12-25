@@ -917,7 +917,8 @@ html.sheet-open body {
   overflow: hidden;
 }
 /* A dialog panel takes the focus as a whole when it opens; the ring belongs to what is inside it. */
-.qc-pop[role="dialog"]:focus {
+.qc-pop[role="dialog"]:focus,
+.player-sheet:focus {
   outline: none;
 }
 /* Safari lays out what a closed <details> hides: a wide panel made the page slide sideways. */

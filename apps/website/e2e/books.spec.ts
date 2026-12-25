@@ -109,6 +109,43 @@ test("with a recitation open, the book's bar and a paragraph's actions stay in r
   await expect(page.locator("[data-marks] a").first()).toHaveAttribute("href", /riyad-salihin#4/);
 });
 
+test("the player's options close at the first press over a book, and the book stays where it was", async ({
+  page,
+}) => {
+  await stubAudio(page);
+  await page.goto("/ar/quran/112");
+  await page.locator("[data-play-surah]").click();
+  await expect(page.locator(".player")).toBeVisible();
+  await page.goto("/ar/books/riyad-salihin#3");
+  await expect(text(page).locator("p").first()).toBeVisible();
+  await page.evaluate(() => scrollTo({ top: 300, behavior: "instant" }));
+  const sheet = page.locator(".player-sheet");
+  const close = {
+    escape: () => page.keyboard.press("Escape"),
+    button: () => sheet.locator(".sheet-head button").last().click(),
+    back: () => page.evaluate(() => history.back()),
+  };
+  for (const way of ["escape", "button", "back"] as const) {
+    await page.getByTestId("player-options").click();
+    await expect(sheet).toBeFocused();
+    // The arrows turn the book's pages, but not from behind the sheet.
+    await page.keyboard.press("ArrowLeft");
+    await close[way]();
+    await expect(sheet, way).toBeHidden();
+    await expect(page).toHaveURL(/riyad-salihin#3(\.|$)/);
+    expect(await page.evaluate(() => scrollY), way).toBeGreaterThan(200);
+  }
+  // The full view, from the title.
+  await page.locator(".player-read").click();
+  await expect(page.locator(".np")).toBeVisible();
+  await page.evaluate(() => history.back());
+  await expect(page.locator(".np")).toBeHidden();
+  await expect(page).toHaveURL(/riyad-salihin#3(\.|$)/);
+  // And the book's own keys work again.
+  await page.keyboard.press("ArrowLeft");
+  await expect(page).toHaveURL(/#4/);
+});
+
 test("a paragraph is bookmarked and found again on the library's front page", async ({ page }) => {
   await page.goto("/ar/books/riyad-salihin#3");
   await text(page).locator("p[data-b]").nth(1).click();
