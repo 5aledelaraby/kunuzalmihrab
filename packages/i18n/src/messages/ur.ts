@@ -303,6 +303,7 @@ export const ur: Translated = {
   "common.close": "بند کریں",
   "common.remove": "ہٹائیں",
   "common.all": "سب",
+  "common.findInList": "اس فہرست میں تلاش کریں",
   "install.otherDevices": "دوسرے آلات",
   "install.fullPage": "مکمل صفحہ",
   "install.androidChrome": "اینڈرائیڈ پر کروم",

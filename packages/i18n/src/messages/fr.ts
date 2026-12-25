@@ -307,6 +307,7 @@ export const fr: Translated = {
   "common.close": "Fermer",
   "common.remove": "Retirer",
   "common.all": "Tout",
+  "common.findInList": "Rechercher dans la liste",
   "install.otherDevices": "Autres appareils",
   "install.fullPage": "La page complète",
   "install.androidChrome": "Chrome sur Android",

@@ -303,6 +303,7 @@ export const nl: Translated = {
   "common.close": "Sluiten",
   "common.remove": "Verwijderen",
   "common.all": "Alles",
+  "common.findInList": "Zoek in deze lijst",
   "install.otherDevices": "Andere apparaten",
   "install.fullPage": "De volledige pagina",
   "install.androidChrome": "Chrome op Android",
