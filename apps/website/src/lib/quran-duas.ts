@@ -551,3 +551,7 @@ export const duaKeys = (dua: QuranDua): string[] =>
     const [from, to = from] = places.split("-").map(Number) as [number, number?];
     return Array.from({ length: to! - from! + 1 }, (_, i) => `${surah}:${from! + i}`);
   });
+
+/** The duas that have an ayah in this surah. */
+export const duasOfSurah = (surah: number): QuranDua[] =>
+  QURAN_DUAS.filter((dua) => dua.ayahs.some((range) => range.startsWith(`${surah}:`)));

@@ -1,6 +1,6 @@
 /** The duas of the Quran, one page each (src/lib/quran-duas.ts). */
 import { describe, expect, it } from "vitest";
-import { QURAN_DUAS, duaKeys } from "../src/lib/quran-duas";
+import { QURAN_DUAS, duaKeys, duasOfSurah } from "../src/lib/quran-duas";
 import { STORIES } from "../src/lib/stories";
 import { hadithByNumber } from "../src/lib/surah-hadith";
 
@@ -16,6 +16,7 @@ describe("the duas of the Quran", () => {
     const musa = QURAN_DUAS.find((d) => d.slug === "rabbi-ishrah-li-sadri")!;
     expect(duaKeys(musa)).toHaveLength(12);
     expect(duaKeys(musa)[0]).toBe("20:25");
+    expect(duasOfSurah(21).map((d) => d.slug)).toEqual(["yunus", "ayyub", "zakariya"]);
     for (const dua of QURAN_DUAS) {
       for (const key of duaKeys(dua)) expect(key).toMatch(/^\d{1,3}:\d{1,3}$/);
       if (dua.story) expect(STORIES.some((s) => s.id === dua.story && s.published)).toBe(true);

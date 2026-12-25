@@ -11,6 +11,7 @@ import { surah as surahOf } from "../lib/data";
 import { surahInBooks } from "../lib/encyclopedia";
 import { knownReciters } from "../lib/known-reciters";
 import { surahName } from "../lib/names";
+import { duasOfSurah } from "../lib/quran-duas";
 import { policy, sectionHref } from "../lib/site";
 import type { SurahCopy } from "../lib/surah-copy";
 import { hadithOfSurah } from "../lib/surah-hadith";
@@ -30,6 +31,7 @@ const pages = [...new Set(surahOf(n).pages)];
 const topics = topicsOfSurah(n, locale);
 const topicsTitle = topicWords(locale).ofSurah(copy.full, surahName(surahOf(n), locale));
 const hadith = ar ? hadithOfSurah(n, copy.full) : undefined;
+const duas = full ? duasOfSurah(n) : [];
 /** The surah in the best known books of tafsir; the rest are on the page of all the surahs. */
 const tafsir = full ? surahInBooks(n).slice(0, 8) : [];
 const voices =
@@ -84,6 +86,14 @@ const places = full
       <nav aria-labelledby="surah-topics">
         <h2 id="surah-topics">{topicsTitle}</h2>
         <ul>{topics.map((x) => <li><a href={`/${locale}/topics/${x.slug}`}>{x.name}</a></li>)}</ul>
+      </nav>
+    )
+  }
+  {
+    duas.length > 0 && (
+      <nav aria-labelledby="surah-duas">
+        <h2 id="surah-duas">{ar ? `أدعية في ${copy.full}` : `Duas in ${copy.full}`}</h2>
+        <ul>{duas.map((d) => <li><a href={`/${locale}/duas/${d.slug}`}>{ar ? d.ar.name : d.en.name}</a></li>)}</ul>
       </nav>
     )
   }
