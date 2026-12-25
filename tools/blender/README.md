@@ -1,18 +1,22 @@
-# 3D icons with Blender
+# Pictures made with Blender
 
-Icons for the site's sections, in the look of the pack in `apps/website/public/icons/s`: seen a
-little from above, with a soft shadow. Everything is a script, so there is no `.blend` file and no
-Blender window. It renders with Cycles on the CPU: a finished icon took 33 to 80 seconds on 4 cores.
+Icons for the site's sections and the home page's picture. All of them are still pictures; no 3D runs on the site.
+The colours come from `packages/design-system/src/tokens.ts` (`icon_kit.BRAND`). Everything is made by
+scripts, with no Blender window; the `.blend` files in `blend/` are saved by them
+(from 4.2, so that 4.2 and newer open them). It renders with Cycles on the CPU: a finished icon took 33 to 80 seconds on 4 cores.
 
-| File               | What it does                                                                                            |
-| ------------------ | ------------------------------------------------------------------------------------------------------- |
-| `icon_kit.py`      | the shared studio: camera, light, the three materials, and ready shapes                                 |
-| `real_kit.py`      | real-looking materials (leather, paper, brass, lacquer, stone, silk, wire mesh) and the light they need |
-| `icons/NAME.py`    | one icon: `VIEW`, `CENTER` and `build(m)`, which puts the shapes together                               |
-| `make_icon.py`     | makes one icon and its files                                                                            |
-| `finish.py`        | the margin, the soft shadow and the sizes (`make_icon.py` calls it)                                     |
-| `recolor.py`       | gives the green parts of an existing icon another colour                                                |
-| `requirements.txt` | Blender itself (`bpy`, the official Python module) and two picture libraries                            |
+| File                                    | What it does                                                                                            |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `icon_kit.py`                           | the shared studio: camera, light, the three materials, and ready shapes                                 |
+| `real_kit.py`                           | real-looking materials (leather, paper, brass, lacquer, stone, silk, wire mesh) and the light they need |
+| `icons/NAME.py`                         | one icon: `VIEW`, `CENTER` and `build(m)`, which puts the shapes together                               |
+| `make_icon.py`                          | makes one icon and its files                                                                            |
+| `scenes/hero_mihrab.py`, `make_hero.py` | the home page's picture: the scene, and the command that makes its three sizes                          |
+| `mushaf.py`                             | the open mushaf on its stand, used by the icon and the home page's picture                              |
+| `blend/`, `made/`                       | the Blender files, and the finished WebP files with a table of their sizes                              |
+| `finish.py`                             | the margin, the soft shadow and the sizes (`make_icon.py` calls it)                                     |
+| `recolor.py`                            | gives the green parts of an existing icon another colour                                                |
+| `requirements.txt`                      | Blender itself (`bpy`, the official Python module) and two picture libraries                            |
 
 ## Making an icon with Blender
 
@@ -28,14 +32,24 @@ Blender's own Python has no Pillow, so the first command makes the render and th
 the `bpy` module in place of Blender (`pip install -r tools/blender/requirements.txt`, Python 3.13), one command
 does both: `python tools/blender/make_icon.py hijri_calendar out`.
 
-| Picture            | Use                                                                                        |
-| ------------------ | ------------------------------------------------------------------------------------------ |
-| `NAME.png`         | 1024 px, transparent background                                                            |
-| `NAME.webp`        | 160 px, the size the site uses                                                             |
-| `NAME-preview.png` | large, then at the size of the home page, the tajweed page and the menu, on light and dark |
+| Picture                          | Use                                                                                        |
+| -------------------------------- | ------------------------------------------------------------------------------------------ |
+| `NAME.png`                       | 1024 px, transparent background                                                            |
+| `NAME-512.webp`, `NAME-256.webp` | for the site, each under 40 KB                                                             |
+| `NAME.blend`                     | the scene, to open in Blender                                                              |
+| `NAME-preview.png`               | large, then at the size of the home page, the tajweed page and the menu, on light and dark |
 
-Tried with the `bpy` module 4.2.0, 4.2.13 LTS and 5.3.1, and the pictures look the same. Not tried with the
+Tried with the `bpy` module 4.2.0, 4.2.13 LTS and 5.3.1 (the home page's picture and the Quran icon on 4.2.0 and 5.3.1), and the pictures look the same. Not tried with the
 Blender program itself.
+
+## The home page's picture
+
+```bash
+blender -b --python-exit-code 1 -P tools/blender/make_hero.py -- out     # about 3 minutes on 4 cores; --draft for a quick look
+python3 tools/blender/finish.py hero out/hero-mihrab-render.png out/hero-mihrab
+```
+
+1600x900, 800x450 and 400x225, the largest under 120 KB. The right half is calm wall for the text.
 
 ## Making an icon on GitHub
 
@@ -46,11 +60,11 @@ are under **Artifacts** at the bottom of the run's page for 14 days. GitHub show
 ## Adding an icon
 
 1. Copy `icons/hijri_calendar.py` to `icons/new_name.py` and change what `build(m)` puts together. Objects stand
-   on `z = 0` and face `-Y`. The materials are `m["main"]`, `m["deep"]`, `m["gold"]`, `m["cream"]`, `m["cream2"]`.
+   on `z = 0` and face `-Y`; `k.set_angle(parts)` at the end turns them to the angle of the set. The materials are `m["main"]`, `m["deep"]`, `m["gold"]`, `m["cream"]`, `m["cream2"]`.
    For real-looking materials set `REAL = True` and take them from `real_kit.py`.
    `VIEW` is the width of the picture in Blender units and `CENTER` is what the camera looks at.
 2. Add `new_name` to `options` in `.github/workflows/blender-icon.yml`.
-3. Open a pull request. It makes the icons it adds or changes by itself, with the pictures under **Artifacts**.
+3. Open a pull request. It makes drafts of the icons it adds or changes by itself, with the pictures under **Artifacts**.
    **Run workflow** lists a new icon only after its pull request is merged.
 
 A thin line disappears at 48 to 53 px, so look at `NAME-preview.png` and make thin parts thicker.

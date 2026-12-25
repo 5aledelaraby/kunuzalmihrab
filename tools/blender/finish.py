@@ -1,12 +1,34 @@
 """Turns a render into the icon's files: the same margin and soft shadow under the object as the other
-icons, a large PNG, the site's 160 px WebP, and a sheet with the real sizes on light and dark.
-Usage: python3 tools/blender/finish.py NAME-render.png OUT_FOLDER/NAME    (needs numpy and Pillow)"""
+icons, a large PNG, the 512 and 256 px WebP files, and a sheet with the real sizes on light and dark; and
+the home page's render into its three sizes. Every WebP is kept under its limit in bytes.
+Usage: python3 tools/blender/finish.py NAME-render.png OUT_FOLDER/NAME    (needs numpy and Pillow)
+       python3 tools/blender/finish.py hero hero-mihrab-render.png OUT_FOLDER/hero-mihrab"""
 import sys
+from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
-LARGE, SITE = 1024, 160
+LARGE = 1024
+ICON_SIZES, ICON_MAX = (512, 256), 40_000  # bytes; the owner's limits, 26 Dec 2026
+HERO_SIZES, HERO_MAX = ((1600, 900), (800, 450), (400, 225)), 120_000
+
+
+def webp(im, path, limit):
+    """Saves the best quality that stays under the limit, and says what it weighs."""
+    for q in (90, 86, 82, 78, 74, 70, 65, 60, 55, 50):
+        im.save(path, quality=q, method=6)
+        size = Path(path).stat().st_size
+        if size < limit:
+            print(f"{Path(path).name}: {im.width}x{im.height}, {size / 1000:.1f} KB, quality {q}")
+            return
+    raise SystemExit(f"{path} is over {limit} bytes")
+
+
+def hero(render, out):
+    im = Image.open(render).convert("RGB")
+    for w, h in HERO_SIZES:
+        webp(im.resize((w, h), Image.LANCZOS) if im.size != (w, h) else im, f"{out}-{w}.webp", HERO_MAX)
 
 
 def finish(render, out):
@@ -33,7 +55,8 @@ def finish(render, out):
     canvas = Image.fromarray(px, "RGBA")
 
     canvas.save(f"{out}.png")
-    canvas.resize((SITE, SITE), Image.LANCZOS).save(f"{out}.webp", quality=88, method=6)
+    for size in ICON_SIZES:
+        webp(canvas.resize((size, size), Image.LANCZOS), f"{out}-{size}.webp", ICON_MAX)
     _sheet(canvas).save(f"{out}-preview.png")
 
 
@@ -51,4 +74,7 @@ def _sheet(icon):
 
 
 if __name__ == "__main__":
-    finish(sys.argv[1], sys.argv[2])
+    if sys.argv[1] == "hero":
+        hero(sys.argv[2], sys.argv[3])
+    else:
+        finish(sys.argv[1], sys.argv[2])

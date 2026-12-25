@@ -207,3 +207,28 @@ def ball(r, loc, mat, squash=1.0):
     o = bpy.context.object
     o.scale = (1, 1, squash)
     return _finish(o, mat)
+
+
+def plaster(dark, light):
+    """A hand-smoothed wall."""
+    m, nt, b = _mat("Plaster", light, Roughness=0.8, Specular_IOR_Level=0.25)
+    v = _coords(nt)
+    _mix(nt, b, _noise(nt, v, 0.9, 6, 0.55), dark, light, 0.3, 0.7)
+    _bump(nt, b, _noise(nt, v, 7, 8, 0.6), 0.12, 0.02)
+    return m
+
+
+def wood(dark, light):
+    m, nt, b = _mat("Wood", light, Roughness=0.42, Coat_Weight=0.25, Coat_Roughness=0.25)
+    v = _coords(nt, (1.2, 14, 14))
+    n = _noise(nt, v, 1.6, 8, 0.6, 0.8)
+    _mix(nt, b, n, dark, light, 0.35, 0.68)
+    _bump(nt, b, n, 0.15, 0.01)
+    return m
+
+
+def glow(color, strength):
+    """Lit glass."""
+    m, nt, b = _mat("Glow", color, Roughness=0.3, Emission_Strength=strength)
+    b.inputs["Emission Color"].default_value = lin(color)
+    return m

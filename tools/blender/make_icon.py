@@ -1,8 +1,8 @@
 """Makes one icon from its script in icons/.
-With Blender itself:  blender -b --python-exit-code 1 -P tools/blender/make_icon.py -- NAME OUT_FOLDER [--draft]
-With the bpy module:  python tools/blender/make_icon.py NAME OUT_FOLDER [--draft]
-Writes NAME-render.png, then NAME.png (1024 px, transparent), NAME.webp (160 px, the site's size) and
-NAME-preview.png. Blender's own Python has no Pillow: there it stops after the render and prints the
+With Blender itself:  blender -b --python-exit-code 1 -P tools/blender/make_icon.py -- NAME OUT_FOLDER [--draft | --no-render]
+With the bpy module:  python tools/blender/make_icon.py NAME OUT_FOLDER [--draft | --no-render]
+Writes NAME.blend and NAME-render.png, then NAME.png (1024 px, transparent), NAME-512.webp and NAME-256.webp
+(each under 40 KB) and NAME-preview.png. Blender's own Python has no Pillow: there it stops after the render and prints the
 command that finishes it."""
 import argparse
 import importlib
@@ -17,6 +17,7 @@ NAMES = sorted(p.stem for p in (HERE / "icons").glob("*.py"))
 args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 args.add_argument("name", choices=NAMES)
 args.add_argument("out", type=Path)
+args.add_argument("--no-render", action="store_true", help="only save the .blend file")
 args.add_argument("--draft", action="store_true", help="smaller and quicker, to look at a shape")
 a = args.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else None)
 
@@ -33,7 +34,10 @@ if getattr(icon, "REAL", False):
     real_kit.studio_light()
 icon.build(materials)
 raw = a.out / f"{a.name}-render.png"
-icon_kit.render(raw)
+icon_kit.bpy.ops.wm.save_as_mainfile(filepath=str((a.out / f"{a.name}.blend").resolve()), compress=True)
+if a.no_render:
+    sys.exit()
+icon_kit.render(raw.resolve())
 print(f"{a.name}: rendered in {time.time() - start:.0f} s with Blender {icon_kit.bpy.app.version_string}")
 try:
     import PIL  # noqa: F401
