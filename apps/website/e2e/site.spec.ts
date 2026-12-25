@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { ayahs, openReciters } from "./helpers";
+import { ayahs, choose, openReciters } from "./helpers";
 
 test.describe("layout, language and SEO", () => {
   test("root redirects to Arabic, which is RTL", async ({ page }) => {
@@ -591,7 +591,7 @@ test("memorization: similar ayahs, exercises, a random place, and the memorizati
 
 test("memorization: tap to reveal, rate each ayah, and see progress and the daily plan", async ({ page }) => {
   await page.goto("/ar/hifz");
-  await page.selectOption("[data-surah]", "112");
+  await choose(page, "[data-surah]", "112");
   await expect(page.locator("[data-learn-list] li[data-i]")).toHaveCount(4);
   await expect(page.locator("[data-learn-list] .hz-sep")).toHaveText("سورة الإخلاص");
   await page.click('[data-tab="test"]');
