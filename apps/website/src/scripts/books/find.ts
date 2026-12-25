@@ -69,7 +69,8 @@ async function places(term: string, ranges: readonly Range[], v: string): Promis
 }
 
 /**
- * Pages that hold the words of a query, the best first. ranges: only there, in page order. stop: words on almost every page, which find nothing by themselves.
+ * Pages that hold the words of a query, the best first. ranges: only there, in page order.
+ * stop: words on almost every page, which find nothing by themselves.
  */
 export async function find(
   query: string,
