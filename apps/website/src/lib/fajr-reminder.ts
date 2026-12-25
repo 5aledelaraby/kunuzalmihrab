@@ -16,8 +16,8 @@ const MINUTE = 60_000;
 export const LEAD = 15;
 /** Reminders sent to the server at a time. */
 const AHEAD = 45;
-/** How long the browser may take to get an address from its maker. */
-const SUBSCRIBE = 30_000;
+/** How long the browser may take to get an address from its maker: up to 32 s seen in brand new ones. */
+const SUBSCRIBE = 45_000;
 const CACHE = "kunuz-push";
 const STATE = "/push/state.json";
 

@@ -154,7 +154,7 @@ test.describe("the reminder before Fajr", () => {
     await toggle(page).click();
     await asked;
     await expect(toggle(page)).toBeDisabled();
-    await page.clock.runFor(31_000);
+    await page.clock.runFor(46_000);
     await expect(page.locator("[data-remind-say]")).toContainText("could not be turned on");
     await expect(toggle(page)).toBeEnabled();
     await expect(toggle(page)).not.toBeChecked();

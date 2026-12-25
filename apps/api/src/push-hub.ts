@@ -220,8 +220,8 @@ export class PushHub {
       const status = await this.insist(
         () => this.send(a, messageOf(hello, a.lang, w.dir), "hello", 600),
         (s) => passing(s) || s === 404 || s === 410,
-        { left: 4 },
-        [1000, 2000, 4000, 6000],
+        { left: 5 },
+        [1000, 2000, 4000, 6000, 8000],
       );
       if (!arrived(status)) {
         const { host } = new URL(a.endpoint);
