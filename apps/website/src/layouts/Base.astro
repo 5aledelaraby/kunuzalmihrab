@@ -274,7 +274,8 @@ import { sectionStyle } from "../lib/section-style";
       )
     }
     <UiText locale={locale} keys={["tafsir.failed", "tafsir.none", "tafsir.choose", "word.listen", "player.backToAyah", "memo.progress", "quran.ayah", "offline.browsing", "offline.ready", "common.close", "common.copied", "quran.surah", "quran.shareImage", "share.video", "share.download", "share.copyText", "share.preparing"]} />
-    <Tour locale={locale} path={path} />
+    {/* «Page not found» has no path of its own, like the home page. */}
+    {!(noindex && path === "") && <Tour locale={locale} path={path} />}
     <script>
       import { KEYS, write } from "../lib/storage";
       /** Theme buttons anywhere (settings sheets): light, sepia (reading, the default) or dark. */

@@ -94,6 +94,7 @@ const { next, done, skip } = words;
     color: var(--color-text-muted);
     font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
   .tour button {
     min-block-size: 2.75rem;
@@ -115,16 +116,6 @@ const { next, done, skip } = words;
   .tour button:focus-visible {
     outline: 2px solid var(--color-link);
     outline-offset: 2px;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .tour {
-      animation: tour-in 0.2s ease-out;
-    }
-    @keyframes tour-in {
-      from {
-        opacity: 0;
-      }
-    }
   }
   /* The offer to install the site waits until the tour is over. */
   html.is-touring [data-install-bar] {

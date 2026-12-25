@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inList, listQuery, listText } from "../src/lib/list-search";
+import { inList, listQuery, listText } from "../src/lib/list-text";
 
 const finds = (entry: string, typed: string) => inList(listText(entry), listQuery(typed));
 
