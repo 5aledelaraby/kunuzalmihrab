@@ -123,7 +123,7 @@ const jsonLd = [
     }
     {
       story && (
-        <p>
+        <p class="qd-story">
           <a class="btn" href={`/${locale}/stories/${story.id}`}>
             {storyTitle(story, ar ? "ar" : "en")}
           </a>
@@ -157,6 +157,9 @@ const jsonLd = [
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-1) var(--space-4);
+  }
+  .qd-story {
+    margin-block-start: var(--space-4);
   }
   /* A few short ayahs: drawn at once, so that no empty space waits for them. */
   .reading :global(article.ayah) {
