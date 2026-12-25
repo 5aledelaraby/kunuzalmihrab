@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test("sharing the surah twice keeps the button's icon and says the link was copied", async ({ page }) => {
@@ -112,3 +113,27 @@ test("the translations open inside the reading settings, and closing these gives
   await expect(page).toHaveURL(/\/en\/quran$/);
   await expect(page.locator("h1")).toHaveText("The Holy Quran");
 });
+
+for (const theme of ["sepia", "dark"])
+  test(`the panels of a surah page can be read when open (${theme})`, async ({ page }) => {
+    await page.addInitScript((t) => localStorage.setItem("kunuz:v1:theme2", JSON.stringify(t)), theme);
+    await page.goto("/ar/quran/112");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    for (const [open, panel] of [
+      ["[data-memo] > summary", "[data-memo] > .qc-pop"],
+      ["[data-open-settings]", "[data-settings] > .qc-pop"],
+      ["[data-surah-nav] > summary", "[data-surah-nav] > .qc-pop"],
+      ["header [data-open-site-settings]", "[data-site-settings] > .qc-pop"],
+      ["header .lang-pick > summary", "header .lang-pick > .qc-pop"],
+      ["#v112-1 details.ab-more > summary", "#v112-1 .ab-menu"],
+    ]) {
+      await page.locator(open!).click();
+      await expect(page.locator(panel!)).toBeVisible();
+      const found = await new AxeBuilder({ page }).include(panel!).withRules(["color-contrast"]).analyze();
+      expect(found.violations.flatMap((v) => v.nodes.map((n) => `${panel} ${n.html.slice(0, 120)}`))).toEqual(
+        [],
+      );
+      await page.keyboard.press("Escape");
+      await expect(page.locator(panel!)).toBeHidden();
+    }
+  });

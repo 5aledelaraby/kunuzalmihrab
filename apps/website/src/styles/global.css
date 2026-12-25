@@ -1724,7 +1724,7 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
 .tb-meanings {
   flex: 1 1 12rem;
 }
-.surah-intro .tb-second .btn,
+.surah-intro .tb-second .btn:not(.btn-primary),
 .surah-intro .tb-second select {
   background: var(--color-bg);
   border-color: transparent;
@@ -2689,7 +2689,7 @@ main:has(> .reading) > .ig--line .ig-inner {
 
 /* Drop-downs: the browser's own arrow sits on the very edge of the field. This one is drawn in the
    text colour, so it follows every theme, on the side where the line ends. */
-:root:root
+:root:root:root
   :is(select.input, .st-field select, .hz-field select, .fx-sort select, .scope select, .tb-meanings select) {
   appearance: none;
   padding-inline-end: calc(var(--arrow, 0.95rem) + 1.45rem);
@@ -2705,7 +2705,7 @@ main:has(> .reading) > .ig--line .ig-inner {
     calc(100% - var(--arrow, 0.95rem) - 0.35rem) 55%,
     calc(100% - var(--arrow, 0.95rem)) 55%;
 }
-:root:root[dir="rtl"]
+:root:root:root[dir="rtl"]
   :is(
     select.input,
     .st-field select,
