@@ -1,94 +1,144 @@
 ---
 /**
- * The per-device install steps, shared by the home-page card (components/InstallGuide.astro) and
- * the one-line reminder on inner pages. Only the block for the visitor's own device is shown; the
- * rest stay behind «أجهزة أخرى».
+ * How to put the site on the screen of the device in hand: two short lines, for that device alone. Three small
+ * names under them (iPhone, Android, computer) lead to the others' steps, for whoever's browser says it is
+ * something else. Used by the one-line row of every page (components/InstallGuide.astro) and by /install.
+ *
+ * Owner's request, 2026-12-25: simpler; an iPhone shows the iPhone's steps, Android its own, a laptop its own.
+ *
+ * html[data-device] is set in the page head before the first paint (layouts/Base.astro). Where the browser
+ * offers to install by itself (Android and computers), one button takes the place of the steps.
  */
-import { t, type Locale, type MessageKey } from "@mihrab/i18n";
+import { t, type Locale } from "@mihrab/i18n";
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 
-const step = (id: string, name: MessageKey, ...lines: MessageKey[]) => ({ id, name: t(locale, name), lines: lines.map((l) => t(locale, l)) });
-const steps = [
-  step("android-chrome", "install.androidChrome", "install.androidChrome1", "install.androidChrome2"),
-  step("android-other", "install.androidOther", "install.androidOther1"),
-  step("ios-safari", "install.iosSafari", "install.iosSafari1", "install.iosSafari2"),
-  step("ios-other", "install.iosOther", "install.iosOther1"),
-  step("desktop", "install.desktop", "install.desktop1", "install.desktop2"),
-  step("in-app", "install.inApp", "install.inApp1", "install.inApp2"),
+const devices = [
+  { id: "iphone", name: t(locale, "install.iphone"), lines: [t(locale, "install.iphone1"), t(locale, "install.iphone2")] },
+  { id: "android", name: t(locale, "install.android"), lines: [t(locale, "installPage.android1"), t(locale, "installPage.android2")] },
+  { id: "computer", name: t(locale, "install.computer"), lines: [t(locale, "install.promptDesktop")] },
 ];
-const more = t(locale, "install.otherDevices");
-const how = t(locale, "install.fullPage");
 ---
 
-{
-  steps.map((s) => (
-    <div class="ig-step" data-ig-platform={s.id}>
-      <p class="ig-name">{s.name}</p>
-      <ol>
-        {s.lines.map((l) => (
-          <li>{l}</li>
-        ))}
-      </ol>
-    </div>
-  ))
-}
-<p class="ig-fallback" data-ig-fallback>
-  <a href={`/${locale}/install`}>{how}</a>
-</p>
-<details class="ig-more">
-  <summary>{more}</summary>
-  <ul>
-    {steps.map((s) => (
-      <li>
-        <span>{s.name}</span> — {s.lines.join(" ")}
-      </li>
-    ))}
-  </ul>
-</details>
+<div class="ig-steps">
+  {/* Inside Facebook, Instagram and the like nothing can be installed: the browser comes first. */}
+  <p class="ig-inapp">{t(locale, "install.inApp1")}</p>
+  {
+    devices.map((d) => (
+      <section class="ig-step" data-ig-platform={d.id} aria-label={d.name}>
+        {d.id !== "iphone" && (
+          <button type="button" class="btn btn-primary ig-now" data-install-now>
+            {t(locale, "install.lineTitle")}
+          </button>
+        )}
+        <ol class:list={{ "is-one": d.lines.length === 1 }}>
+          {d.lines.map((line, i) => (
+            <li>
+              {d.id === "iphone" && i === 0 && (
+                <svg class="ig-share-ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 14.5V3M8 6.5 12 2.8l4 3.7M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16" />
+                </svg>
+              )}
+              {line}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+  <div class="ig-devices" role="group" aria-label={t(locale, "install.howInstall")}>
+    {devices.map((d) => <button type="button" data-ig-device={d.id}>{d.name}</button>)}
+  </div>
+</div>
+
+<script>
+  /** A press on another device's name shows its steps; the pressed name is told to screen readers as well. */
+  function sync() {
+    const now = document.documentElement.dataset.device;
+    for (const b of document.querySelectorAll<HTMLElement>("[data-ig-device]"))
+      b.setAttribute("aria-pressed", String(b.dataset.igDevice === now));
+  }
+  document.addEventListener("click", (e) => {
+    const pick = (e.target as Element | null)?.closest<HTMLElement>("[data-ig-device]");
+    if (!pick) return;
+    document.documentElement.dataset.device = pick.dataset.igDevice;
+    sync();
+  });
+  document.addEventListener("astro:page-load", sync);
+</script>
 
 <style>
-  /* One block: the visitor's own device (html[data-install], set in the page head). */
-  .ig-step,
-  .ig-fallback {
+  .ig-steps {
+    font-size: var(--text-sm);
+    line-height: 1.8;
+  }
+  /* Without scripts every device's steps are there; with them, only the one in hand. */
+  :global(html[data-device]) .ig-step,
+  .ig-inapp,
+  .ig-now {
     display: none;
   }
-  :global(html[data-install="android-chrome"]) [data-ig-platform="android-chrome"],
-  :global(html[data-install="android-other"]) [data-ig-platform="android-other"],
-  :global(html[data-install="ios-safari"]) [data-ig-platform="ios-safari"],
-  :global(html[data-install="ios-other"]) [data-ig-platform="ios-other"],
-  :global(html[data-install="desktop"]) [data-ig-platform="desktop"],
-  :global(html[data-install="in-app"]) [data-ig-platform="in-app"],
-  :global(html[data-install="other"]) .ig-fallback {
+  :global(html[data-device="iphone"]) [data-ig-platform="iphone"],
+  :global(html[data-device="android"]) [data-ig-platform="android"],
+  :global(html[data-device="computer"]) [data-ig-platform="computer"],
+  :global(html[data-install="in-app"]) .ig-inapp {
     display: block;
+  }
+  .ig-inapp {
+    margin: 0 0 var(--space-2);
+    font-weight: 600;
+  }
+  /* The browser itself offers to install: one press, no steps. */
+  :global(html[data-can-install="android"]) [data-ig-platform="android"] .ig-now,
+  :global(html[data-can-install="computer"]) [data-ig-platform="computer"] .ig-now {
+    display: inline-flex;
+  }
+  :global(html[data-can-install="android"]) [data-ig-platform="android"] ol,
+  :global(html[data-can-install="computer"]) [data-ig-platform="computer"] ol {
+    display: none;
   }
   .ig-step ol {
     margin: 0;
-    padding-inline-start: 1.2rem;
-    font-size: var(--text-sm);
+    padding-inline-start: 1.3rem;
   }
-  .ig-name {
-    margin: 0 0 var(--space-1);
-    font-weight: 600;
-    font-size: var(--text-sm);
+  .ig-step ol.is-one {
+    padding: 0;
+    list-style: none;
   }
-  .ig-fallback {
-    margin: 0;
-    font-size: var(--text-sm);
+  .ig-share-ic {
+    vertical-align: -0.3em;
+    margin-inline-end: 0.15rem;
+    color: var(--color-primary);
   }
-  .ig-more {
-    margin-block-start: var(--space-2);
-    font-size: var(--text-sm);
+  .ig-devices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-block-start: var(--space-3);
+  }
+  .ig-devices button {
+    min-block-size: 2.25rem;
+    padding: 0.2rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: transparent;
     color: var(--color-text-muted);
-  }
-  .ig-more summary {
+    font: inherit;
     cursor: pointer;
   }
-  .ig-more ul {
-    margin: var(--space-1) 0 0;
-    padding-inline-start: 1.2rem;
+  :global(html[data-device="iphone"]) [data-ig-device="iphone"],
+  :global(html[data-device="android"]) [data-ig-device="android"],
+  :global(html[data-device="computer"]) [data-ig-device="computer"] {
+    border-color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+    color: var(--color-text);
+    font-weight: 600;
+  }
+  .ig-devices button:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
   }
 </style>
