@@ -567,6 +567,8 @@
 }
 html[data-bk="read"] {
   scroll-padding-top: 4.5rem;
+  /* The book's own bar stands where the site's tabs do on phones: the player sits above it, everywhere. */
+  --tabbar-h: calc(var(--touch) + 0.65rem + env(safe-area-inset-bottom));
 }
 html[data-bk="read"] :is(.site-header, .site-footer, .tabbar, .ib, .ig, .bk-about) {
   display: none !important;
@@ -746,6 +748,10 @@ html[data-bk-bars="off"] .bk-bottom {
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   box-shadow: var(--shadow-lg);
+}
+/* Above the player, when a recitation is open. */
+html:has(.player) .bk-actions {
+  inset-block-end: calc(var(--tabbar-h) + 6rem);
 }
 .bk-actions[hidden] {
   display: none;
