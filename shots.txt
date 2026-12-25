@@ -1,0 +1,191 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 8 tests using 2 workers
+
+REQ http://localhost:4321/audio-timing/reads.json
+REQ http://localhost:4321/audio-timing/reads.json
+iphone DBG 3262 click 
+iphone DBG 3272 click 
+REQ http://localhost:4321/audio-timing/123/1.json
+REQ http://localhost:4321/audio-timing/123/1.json
+iphone DBG 3354 loading|سورة الفاتحة|مشاري العفاسي|
+iphone DBG 3345 loading|سورة الفاتحة|مشاري العفاسي|
+iphone DBG 3453 playing|سورة الفاتحة|مشاري العفاسي|
+iphone DBG 3451 playing|سورة الفاتحة|مشاري العفاسي|
+REQ http://localhost:4321/audio-timing/123/1.json
+REQ http://localhost:4321/audio-timing/123/1.json
+iphone DBG 3848 click مشاري العفاسي
+iphone DBG 3973 click مشاري العفاسي
+iphone DBG 4492 click 
+iphone DBG 4531 kunuz:voice {}
+iphone DBG 4532 kunuz:control {"action":"pause"}
+iphone DBG 4553 click 
+iphone DBG 4576 paused|سورة الفاتحة|مشاري العفاسي|
+iphone DBG 4604 kunuz:voice {}
+iphone DBG 4604 kunuz:control {"action":"pause"}
+iphone DBG 4659 paused|سورة الفاتحة|مشاري العفاسي|
+iphone DBG 5272 click محمود خليل الحصري
+iphone DBG 5283 click محمود خليل الحصري
+iphone DBG 5306 kunuz:voice {"stop":null}
+iphone DBG 5306 kunuz:control {"action":"play"}
+iphone DBG 5322 kunuz:voice {"stop":null}
+iphone DBG 5323 kunuz:control {"action":"play"}
+iphone DBG 5327 loading|سورة الفاتحة|مشاري العفاسي|
+iphone DBG 5340 playing|سورة الفاتحة|مشاري العفاسي|
+iphone DBG 5357 playing|سورة الفاتحة|مشاري العفاسي|
+iphone DBG 5368 kunuz:recitation 900006
+REQ http://localhost:4321/audio-timing/900006/1.json
+iphone DBG 5386 kunuz:recitation 900006
+REQ http://localhost:4321/audio-timing/900006/1.json
+PAGEERROR Error: Audio server must use https: http://localhost:4321/qf-audio/6/
+PAGEERROR Error: Audio server must use https: http://localhost:4321/qf-audio/6/
+REQ http://localhost:4321/audio-timing/123/2.json
+iphone DBG 7231 loading|سورة البقرة|مشاري العفاسي|
+iphone DBG 7261 playing|سورة البقرة|مشاري العفاسي|
+iphone tone-30s.mp3 مشاري العفاسي
+  ✓  1 [iphone] › shots/shots.spec.ts:130:3 › debug tone-30s.mp3 (12.6s)
+REQ http://localhost:4321/audio-timing/123/2.json
+iphone silence.mp3 مشاري العفاسي
+  ✓  2 [iphone] › shots/shots.spec.ts:130:3 › debug silence.mp3 (13.1s)
+REQ http://localhost:4321/audio-timing/reads.json
+REQ http://localhost:4321/audio-timing/reads.json
+android DBG 767 click 
+REQ http://localhost:4321/audio-timing/123/1.json
+android DBG 800 click 
+android DBG 785 loading|سورة الفاتحة|مشاري العفاسي|
+REQ http://localhost:4321/audio-timing/123/1.json
+android DBG 842 loading|سورة الفاتحة|مشاري العفاسي|
+android DBG 920 playing|سورة الفاتحة|مشاري العفاسي|
+android DBG 1001 playing|سورة الفاتحة|مشاري العفاسي|
+android DBG 1009 click مشاري العفاسي
+android DBG 1082 click مشاري العفاسي
+REQ http://localhost:4321/audio-timing/123/1.json
+android DBG 1119 click 
+REQ http://localhost:4321/audio-timing/123/1.json
+android DBG 1135 kunuz:voice {}
+android DBG 1138 kunuz:control {"action":"pause"}
+android DBG 1154 paused|سورة الفاتحة|مشاري العفاسي|
+android DBG 1196 click 
+android DBG 1208 kunuz:voice {}
+android DBG 1209 kunuz:control {"action":"pause"}
+android DBG 1214 paused|سورة الفاتحة|مشاري العفاسي|
+android DBG 1494 click محمود خليل الحصري
+android DBG 1554 click محمود خليل الحصري
+android DBG 1543 kunuz:voice {"stop":null}
+android DBG 1544 kunuz:control {"action":"play"}
+android DBG 1560 playing|سورة الفاتحة|مشاري العفاسي|
+android DBG 1596 kunuz:voice {"stop":null}
+android DBG 1596 kunuz:control {"action":"play"}
+android DBG 1605 kunuz:recitation 900006
+android DBG 1620 playing|سورة الفاتحة|مشاري العفاسي|
+REQ http://localhost:4321/audio-timing/900006/1.json
+android DBG 1609 popstate
+android DBG 1609 popstate
+PAGEERROR Audio server must use https: http://localhost:4321/qf-audio/6/
+android DBG 1657 kunuz:recitation 900006
+REQ http://localhost:4321/audio-timing/900006/1.json
+android DBG 1660 popstate
+android DBG 1661 popstate
+PAGEERROR Audio server must use https: http://localhost:4321/qf-audio/6/
+REQ http://localhost:4321/audio-timing/123/2.json
+android DBG 4353 loading|سورة البقرة|مشاري العفاسي|
+android DBG 4381 playing|سورة البقرة|مشاري العفاسي|
+REQ http://localhost:4321/audio-timing/123/2.json
+android tone-30s.mp3 مشاري العفاسي
+  ✓  4 [android] › shots/shots.spec.ts:130:3 › debug tone-30s.mp3 (5.8s)
+android silence.mp3 مشاري العفاسي
+  ✓  3 [android] › shots/shots.spec.ts:130:3 › debug silence.mp3 (6.2s)
+REQ http://localhost:4321/audio-timing/reads.json
+laptop DBG 571 click 
+REQ http://localhost:4321/audio-timing/123/1.json
+laptop DBG 590 loading|سورة الفاتحة|مشاري العفاسي|
+laptop DBG 690 playing|سورة الفاتحة|مشاري العفاسي|
+laptop DBG 820 click مشاري العفاسي
+REQ http://localhost:4321/audio-timing/123/1.json
+REQ http://localhost:4321/audio-timing/reads.json
+laptop DBG 1010 click 
+laptop DBG 1022 kunuz:voice {}
+laptop DBG 1022 kunuz:control {"action":"pause"}
+laptop DBG 1029 paused|سورة الفاتحة|مشاري العفاسي|
+laptop DBG 520 click 
+REQ http://localhost:4321/audio-timing/123/1.json
+laptop DBG 541 loading|سورة الفاتحة|مشاري العفاسي|
+laptop DBG 601 playing|سورة الفاتحة|مشاري العفاسي|
+laptop DBG 649 click مشاري العفاسي
+laptop DBG 1361 click محمود خليل الحصري
+laptop DBG 779 click 
+laptop DBG 791 kunuz:voice {}
+laptop DBG 791 kunuz:control {"action":"pause"}
+laptop DBG 1402 kunuz:voice {"stop":null}
+laptop DBG 1402 kunuz:control {"action":"play"}
+laptop DBG 796 paused|سورة الفاتحة|مشاري العفاسي|
+REQ http://localhost:4321/audio-timing/123/1.json
+laptop DBG 1412 playing|سورة الفاتحة|مشاري العفاسي|
+laptop DBG 1471 kunuz:recitation 900006
+REQ http://localhost:4321/audio-timing/900006/1.json
+laptop DBG 1474 popstate
+laptop DBG 1474 popstate
+PAGEERROR Audio server must use https: http://localhost:4321/qf-audio/6/
+laptop DBG 1118 click محمود خليل الحصري
+laptop DBG 1157 kunuz:voice {"stop":null}
+laptop DBG 1157 kunuz:control {"action":"play"}
+laptop DBG 1170 playing|سورة الفاتحة|مشاري العفاسي|
+laptop DBG 1217 kunuz:recitation 900006
+REQ http://localhost:4321/audio-timing/900006/1.json
+laptop DBG 1220 popstate
+laptop DBG 1221 popstate
+PAGEERROR Audio server must use https: http://localhost:4321/qf-audio/6/
+REQ http://localhost:4321/audio-timing/123/2.json
+laptop DBG 4143 loading|سورة البقرة|مشاري العفاسي|
+laptop DBG 4177 playing|سورة البقرة|مشاري العفاسي|
+REQ http://localhost:4321/audio-timing/123/2.json
+laptop tone-30s.mp3 مشاري العفاسي
+  ✓  6 [laptop] › shots/shots.spec.ts:130:3 › debug tone-30s.mp3 (5.4s)
+laptop silence.mp3 مشاري العفاسي
+  ✓  5 [laptop] › shots/shots.spec.ts:130:3 › debug silence.mp3 (6.0s)
+REQ http://localhost:4321/audio-timing/reads.json
+REQ http://localhost:4321/audio-timing/reads.json
+mac DBG 1523 click 
+mac DBG 1384 click 
+REQ http://localhost:4321/audio-timing/123/1.json
+REQ http://localhost:4321/audio-timing/123/1.json
+mac DBG 1398 loading|سورة الفاتحة|مشاري العفاسي|
+mac DBG 1597 loading|سورة الفاتحة|مشاري العفاسي|
+mac DBG 1689 playing|سورة الفاتحة|مشاري العفاسي|
+mac DBG 1612 playing|سورة الفاتحة|مشاري العفاسي|
+mac DBG 1715 click مشاري العفاسي
+mac DBG 1884 click مشاري العفاسي
+REQ http://localhost:4321/audio-timing/123/1.json
+REQ http://localhost:4321/audio-timing/123/1.json
+mac DBG 1995 click 
+mac DBG 2037 kunuz:voice {}
+mac DBG 2037 kunuz:control {"action":"pause"}
+mac DBG 2190 click 
+mac DBG 2229 kunuz:voice {}
+mac DBG 2230 kunuz:control {"action":"pause"}
+mac DBG 2096 paused|سورة الفاتحة|مشاري العفاسي|
+mac DBG 2270 paused|سورة الفاتحة|مشاري العفاسي|
+mac DBG 2647 click محمود خليل الحصري
+mac DBG 2679 kunuz:voice {"stop":null}
+mac DBG 2680 kunuz:control {"action":"play"}
+mac DBG 2702 playing|سورة الفاتحة|مشاري العفاسي|
+mac DBG 2876 click محمود خليل الحصري
+mac DBG 2742 kunuz:recitation 900006
+REQ http://localhost:4321/audio-timing/900006/1.json
+PAGEERROR Error: Audio server must use https: http://localhost:4321/qf-audio/6/
+mac DBG 2922 kunuz:voice {"stop":null}
+mac DBG 2922 kunuz:control {"action":"play"}
+mac DBG 2953 playing|سورة الفاتحة|مشاري العفاسي|
+mac DBG 2989 kunuz:recitation 900006
+REQ http://localhost:4321/audio-timing/900006/1.json
+PAGEERROR Error: Audio server must use https: http://localhost:4321/qf-audio/6/
+REQ http://localhost:4321/audio-timing/123/2.json
+mac DBG 5421 loading|سورة البقرة|مشاري العفاسي|
+mac DBG 5453 playing|سورة البقرة|مشاري العفاسي|
+REQ http://localhost:4321/audio-timing/123/2.json
+mac tone-30s.mp3 مشاري العفاسي
+  ✓  8 [mac] › shots/shots.spec.ts:130:3 › debug tone-30s.mp3 (7.4s)
+mac silence.mp3 مشاري العفاسي
+  ✓  7 [mac] › shots/shots.spec.ts:130:3 › debug silence.mp3 (7.8s)
+
+  8 passed (40.0s)

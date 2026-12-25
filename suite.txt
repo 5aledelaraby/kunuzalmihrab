@@ -1,0 +1,670 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 14 tests using 2 workers
+
+  ✘   2 [iphone] › e2e/hifz-live.spec.ts:148:1 › recitation goes on through the silences that end the browser's recognition (1ms)
+  ✘   1 [iphone] › e2e/hifz-live.spec.ts:195:3 › on iPhone › surah after surah without a press, all heard by the one round Safari hears (1ms)
+  ✘   4 [iphone] › e2e/hifz-live.spec.ts:195:3 › on iPhone › surah after surah without a press, all heard by the one round Safari hears (retry #1) (1ms)
+  ✘   3 [iphone] › e2e/hifz-live.spec.ts:148:1 › recitation goes on through the silences that end the browser's recognition (retry #1) (1ms)
+  ✘   6 [iphone] › e2e/hifz-live.spec.ts:228:3 › on iPhone › a reciter searched for by voice takes nothing from the recitation's one round (1ms)
+  ✘   5 [iphone] › e2e/hifz-live.spec.ts:254:3 › on iPhone › the AI only when the reader chooses it, and then it stays chosen (1ms)
+  ✘   7 [iphone] › e2e/hifz-live.spec.ts:254:3 › on iPhone › the AI only when the reader chooses it, and then it stays chosen (retry #1) (1ms)
+  ✘   8 [iphone] › e2e/hifz-live.spec.ts:228:3 › on iPhone › a reciter searched for by voice takes nothing from the recitation's one round (retry #1) (1ms)
+  ✘   9 [iphone] › e2e/hifz-live.spec.ts:334:1 › the day's free allowance used up: it says so and keeps the recitation (1ms)
+  ✘  10 [iphone] › e2e/hifz-live.spec.ts:269:1 › the same passage waits, as it was left, behind every tab, button and way of reciting (1ms)
+  ✘  11 [iphone] › e2e/hifz-live.spec.ts:269:1 › the same passage waits, as it was left, behind every tab, button and way of reciting (retry #1) (1ms)
+  ✘  12 [iphone] › e2e/hifz-live.spec.ts:334:1 › the day's free allowance used up: it says so and keeps the recitation (retry #1) (1ms)
+  ✘  13 [iphone] › e2e/hifz-live.spec.ts:401:3 › any order of presses leaves the page working (2) (1ms)
+  ✘  14 [iphone] › e2e/hifz-live.spec.ts:401:3 › any order of presses leaves the page working (1) (1ms)
+  ✘  15 [iphone] › e2e/hifz-live.spec.ts:401:3 › any order of presses leaves the page working (1) (retry #1) (1ms)
+  ✘  16 [iphone] › e2e/hifz-live.spec.ts:401:3 › any order of presses leaves the page working (2) (retry #1) (1ms)
+  ✘  17 [iphone] › e2e/hifz-live.spec.ts:401:3 › any order of presses leaves the page working (3) (1ms)
+  ✘  19 [iphone] › e2e/hifz-live.spec.ts:401:3 › any order of presses leaves the page working (3) (retry #1) (3ms)
+  ✓  18 [iphone] › e2e/voice-search.spec.ts:87:1 › a reciter is found by saying the name, and the surah waits meanwhile (7.7s)
+  ✓  21 [iphone] › e2e/voice-search.spec.ts:130:1 › a refused microphone is said in the list, and typing goes on (2.1s)
+  ✘  20 [iphone] › e2e/voice-search.spec.ts:114:1 › a row pressed while it still listens is chosen, and the surah goes on with it (8.4s)
+  ✓  22 [iphone] › e2e/voice-search.spec.ts:144:1 › in the page's language; closing the list ends it (2.5s)
+  ✓  24 [iphone] › e2e/voice-search.spec.ts:160:1 › no button where the browser cannot hear (1.7s)
+  ✘  23 [iphone] › e2e/voice-search.spec.ts:114:1 › a row pressed while it still listens is chosen, and the surah goes on with it (retry #1) (8.5s)
+
+
+  1) [iphone] › e2e/hifz-live.spec.ts:148:1 › recitation goes on through the silences that end the browser's recognition 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=6894
+    [pid=6894][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=6894
+      - [pid=6894][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=6894] <gracefully close start>
+      - [pid=6894] <kill>
+      - [pid=6894] <will force kill>
+      - [pid=6894] <process did exit: exitCode=1, signal=null>
+      - [pid=6894] starting temporary directories cleanup
+      - [pid=6894] finished temporary directories cleanup
+      - [pid=6894] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-recitation-goes--13f08-d-the-browser-s-recognition-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-recitation-goes--13f08-d-the-browser-s-recognition-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-recitation-goes--13f08-d-the-browser-s-recognition-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=6936
+    [pid=6936][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=6936
+      - [pid=6936][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=6936] <gracefully close start>
+      - [pid=6936] <kill>
+      - [pid=6936] <will force kill>
+      - [pid=6936] <process did exit: exitCode=1, signal=null>
+      - [pid=6936] starting temporary directories cleanup
+      - [pid=6936] finished temporary directories cleanup
+      - [pid=6936] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-recitation-goes--13f08-d-the-browser-s-recognition-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-recitation-goes--13f08-d-the-browser-s-recognition-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-recitation-goes--13f08-d-the-browser-s-recognition-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [iphone] › e2e/hifz-live.spec.ts:195:3 › on iPhone › surah after surah without a press, all heard by the one round Safari hears 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=6893
+    [pid=6893][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=6893
+      - [pid=6893][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=6893] <gracefully close start>
+      - [pid=6893] <kill>
+      - [pid=6893] <will force kill>
+      - [pid=6893] <process did exit: exitCode=1, signal=null>
+      - [pid=6893] starting temporary directories cleanup
+      - [pid=6893] finished temporary directories cleanup
+      - [pid=6893] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-on-iPhone-surah--81147--the-one-round-Safari-hears-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-on-iPhone-surah--81147--the-one-round-Safari-hears-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-on-iPhone-surah--81147--the-one-round-Safari-hears-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=6935
+    [pid=6935][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=6935
+      - [pid=6935][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=6935] <gracefully close start>
+      - [pid=6935] <kill>
+      - [pid=6935] <will force kill>
+      - [pid=6935] <process did exit: exitCode=1, signal=null>
+      - [pid=6935] starting temporary directories cleanup
+      - [pid=6935] finished temporary directories cleanup
+      - [pid=6935] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-on-iPhone-surah--81147--the-one-round-Safari-hears-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-on-iPhone-surah--81147--the-one-round-Safari-hears-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-on-iPhone-surah--81147--the-one-round-Safari-hears-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [iphone] › e2e/hifz-live.spec.ts:228:3 › on iPhone › a reciter searched for by voice takes nothing from the recitation's one round 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=6978
+    [pid=6978][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=6978
+      - [pid=6978][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=6978] <gracefully close start>
+      - [pid=6978] <kill>
+      - [pid=6978] <will force kill>
+      - [pid=6978] <process did exit: exitCode=1, signal=null>
+      - [pid=6978] starting temporary directories cleanup
+      - [pid=6978] finished temporary directories cleanup
+      - [pid=6978] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-on-iPhone-a-reci-4dbfd--the-recitation-s-one-round-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-on-iPhone-a-reci-4dbfd--the-recitation-s-one-round-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-on-iPhone-a-reci-4dbfd--the-recitation-s-one-round-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=7024
+    [pid=7024][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=7024
+      - [pid=7024][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=7024] <gracefully close start>
+      - [pid=7024] <kill>
+      - [pid=7024] <will force kill>
+      - [pid=7024] <process did exit: exitCode=1, signal=null>
+      - [pid=7024] starting temporary directories cleanup
+      - [pid=7024] finished temporary directories cleanup
+      - [pid=7024] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-on-iPhone-a-reci-4dbfd--the-recitation-s-one-round-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-on-iPhone-a-reci-4dbfd--the-recitation-s-one-round-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-on-iPhone-a-reci-4dbfd--the-recitation-s-one-round-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [iphone] › e2e/hifz-live.spec.ts:254:3 › on iPhone › the AI only when the reader chooses it, and then it stays chosen 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=6977
+    [pid=6977][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=6977
+      - [pid=6977][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=6977] <gracefully close start>
+      - [pid=6977] <kill>
+      - [pid=6977] <will force kill>
+      - [pid=6977] <process did exit: exitCode=1, signal=null>
+      - [pid=6977] starting temporary directories cleanup
+      - [pid=6977] finished temporary directories cleanup
+      - [pid=6977] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-on-iPhone-the-AI-79acd-it-and-then-it-stays-chosen-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-on-iPhone-the-AI-79acd-it-and-then-it-stays-chosen-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-on-iPhone-the-AI-79acd-it-and-then-it-stays-chosen-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=7019
+    [pid=7019][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=7019
+      - [pid=7019][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=7019] <gracefully close start>
+      - [pid=7019] <kill>
+      - [pid=7019] <will force kill>
+      - [pid=7019] <process did exit: exitCode=1, signal=null>
+      - [pid=7019] starting temporary directories cleanup
+      - [pid=7019] finished temporary directories cleanup
+      - [pid=7019] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-on-iPhone-the-AI-79acd-it-and-then-it-stays-chosen-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-on-iPhone-the-AI-79acd-it-and-then-it-stays-chosen-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-on-iPhone-the-AI-79acd-it-and-then-it-stays-chosen-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [iphone] › e2e/hifz-live.spec.ts:269:1 › the same passage waits, as it was left, behind every tab, button and way of reciting 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=7062
+    [pid=7062][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=7062
+      - [pid=7062][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=7062] <gracefully close start>
+      - [pid=7062] <kill>
+      - [pid=7062] <will force kill>
+      - [pid=7062] <process did exit: exitCode=1, signal=null>
+      - [pid=7062] starting temporary directories cleanup
+      - [pid=7062] finished temporary directories cleanup
+      - [pid=7062] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-the-same-passage-47a3b--button-and-way-of-reciting-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-the-same-passage-47a3b--button-and-way-of-reciting-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-the-same-passage-47a3b--button-and-way-of-reciting-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=7103
+    [pid=7103][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=7103
+      - [pid=7103][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=7103] <gracefully close start>
+      - [pid=7103] <kill>
+      - [pid=7103] <will force kill>
+      - [pid=7103] <process did exit: exitCode=1, signal=null>
+      - [pid=7103] starting temporary directories cleanup
+      - [pid=7103] finished temporary directories cleanup
+      - [pid=7103] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-the-same-passage-47a3b--button-and-way-of-reciting-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-the-same-passage-47a3b--button-and-way-of-reciting-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-the-same-passage-47a3b--button-and-way-of-reciting-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [iphone] › e2e/hifz-live.spec.ts:334:1 › the day's free allowance used up: it says so and keeps the recitation 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=7061
+    [pid=7061][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=7061
+      - [pid=7061][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=7061] <gracefully close start>
+      - [pid=7061] <kill>
+      - [pid=7061] <will force kill>
+      - [pid=7061] <process did exit: exitCode=1, signal=null>
+      - [pid=7061] starting temporary directories cleanup
+      - [pid=7061] finished temporary directories cleanup
+      - [pid=7061] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-the-day-s-free-a-3e835-so-and-keeps-the-recitation-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-the-day-s-free-a-3e835-so-and-keeps-the-recitation-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-the-day-s-free-a-3e835-so-and-keeps-the-recitation-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=7104
+    [pid=7104][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=7104
+      - [pid=7104][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=7104] <gracefully close start>
+      - [pid=7104] <kill>
+      - [pid=7104] <will force kill>
+      - [pid=7104] <process did exit: exitCode=1, signal=null>
+      - [pid=7104] starting temporary directories cleanup
+      - [pid=7104] finished temporary directories cleanup
+      - [pid=7104] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-the-day-s-free-a-3e835-so-and-keeps-the-recitation-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-the-day-s-free-a-3e835-so-and-keeps-the-recitation-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-the-day-s-free-a-3e835-so-and-keeps-the-recitation-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [iphone] › e2e/hifz-live.spec.ts:401:3 › any order of presses leaves the page working (1) ─────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=7148
+    [pid=7148][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=7148
+      - [pid=7148][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=7148] <gracefully close start>
+      - [pid=7148] <kill>
+      - [pid=7148] <will force kill>
+      - [pid=7148] <process did exit: exitCode=1, signal=null>
+      - [pid=7148] starting temporary directories cleanup
+      - [pid=7148] finished temporary directories cleanup
+      - [pid=7148] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-any-order-of-presses-leaves-the-page-working-1--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-any-order-of-presses-leaves-the-page-working-1--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-any-order-of-presses-leaves-the-page-working-1--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=7187
+    [pid=7187][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=7187
+      - [pid=7187][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=7187] <gracefully close start>
+      - [pid=7187] <kill>
+      - [pid=7187] <will force kill>
+      - [pid=7187] <process did exit: exitCode=1, signal=null>
+      - [pid=7187] starting temporary directories cleanup
+      - [pid=7187] finished temporary directories cleanup
+      - [pid=7187] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-any-order-of-presses-leaves-the-page-working-1--iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-any-order-of-presses-leaves-the-page-working-1--iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-any-order-of-presses-leaves-the-page-working-1--iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [iphone] › e2e/hifz-live.spec.ts:401:3 › any order of presses leaves the page working (2) ─────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=7145
+    [pid=7145][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=7145
+      - [pid=7145][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=7145] <gracefully close start>
+      - [pid=7145] <kill>
+      - [pid=7145] <will force kill>
+      - [pid=7145] <process did exit: exitCode=1, signal=null>
+      - [pid=7145] starting temporary directories cleanup
+      - [pid=7145] finished temporary directories cleanup
+      - [pid=7145] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-any-order-of-presses-leaves-the-page-working-2--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-any-order-of-presses-leaves-the-page-working-2--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-any-order-of-presses-leaves-the-page-working-2--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=7196
+    [pid=7196][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=7196
+      - [pid=7196][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=7196] <gracefully close start>
+      - [pid=7196] <kill>
+      - [pid=7196] <will force kill>
+      - [pid=7196] <process did exit: exitCode=1, signal=null>
+      - [pid=7196] starting temporary directories cleanup
+      - [pid=7196] finished temporary directories cleanup
+      - [pid=7196] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-any-order-of-presses-leaves-the-page-working-2--iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-any-order-of-presses-leaves-the-page-working-2--iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-any-order-of-presses-leaves-the-page-working-2--iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [iphone] › e2e/hifz-live.spec.ts:401:3 › any order of presses leaves the page working (3) ─────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=7225
+    [pid=7225][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=7225
+      - [pid=7225][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=7225] <gracefully close start>
+      - [pid=7225] <kill>
+      - [pid=7225] <will force kill>
+      - [pid=7225] <process did exit: exitCode=1, signal=null>
+      - [pid=7225] starting temporary directories cleanup
+      - [pid=7225] finished temporary directories cleanup
+      - [pid=7225] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-any-order-of-presses-leaves-the-page-working-3--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-any-order-of-presses-leaves-the-page-working-3--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-any-order-of-presses-leaves-the-page-working-3--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+    <launched> pid=7334
+    [pid=7334][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+    Call log:
+      - <launching> /home/runner/.cache/ms-playwright/webkit-2359/pw_run.sh --inspector-pipe --headless --no-startup-window --use-fake-ui-for-media-stream --use-fake-device-for-media-stream
+      - <launched> pid=7334
+      - [pid=7334][err] Cannot parse arguments: Unknown option --use-fake-ui-for-media-stream
+      - [pid=7334] <gracefully close start>
+      - [pid=7334] <kill>
+      - [pid=7334] <will force kill>
+      - [pid=7334] <process did exit: exitCode=1, signal=null>
+      - [pid=7334] starting temporary directories cleanup
+      - [pid=7334] finished temporary directories cleanup
+      - [pid=7334] <gracefully close end>
+
+
+    Error Context: test-results/hifz-live-any-order-of-presses-leaves-the-page-working-3--iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hifz-live-any-order-of-presses-leaves-the-page-working-3--iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hifz-live-any-order-of-presses-leaves-the-page-working-3--iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [iphone] › e2e/voice-search.spec.ts:114:1 › a row pressed while it still listens is chosen, and the surah goes on with it 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('player-reciter')
+    Expected substring: "الحصري"
+    Received string:    "مشاري العفاسي"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('player-reciter') with timeout 5000ms
+      - waiting for getByTestId('player-reciter')
+        13 × locator resolved to <button type="button" class="player-who" title="اختر القارئ" aria-expanded="false" aria-haspopup="dialog" data-testid="player-reciter" aria-label="اختر القارئ: مشاري العفاسي">…</button>
+           - unexpected value "مشاري العفاسي"
+
+
+      123 |   await first.click();
+      124 |   await expect(sheet).toBeHidden();
+    > 125 |   await expect(page.getByTestId("player-reciter")).toContainText("الحصري");
+          |                                                    ^
+      126 |   await expect(status(page)).toHaveAttribute("data-status", "playing");
+      127 |   expect((await ear(page)).open).toBe(0);
+      128 | });
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/voice-search.spec.ts:125:52
+
+    Error Context: test-results/voice-search-a-row-pressed-74f4f-d-the-surah-goes-on-with-it-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/voice-search-a-row-pressed-74f4f-d-the-surah-goes-on-with-it-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/voice-search-a-row-pressed-74f4f-d-the-surah-goes-on-with-it-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('player-reciter')
+    Expected substring: "الحصري"
+    Received string:    "مشاري العفاسي"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('player-reciter') with timeout 5000ms
+      - waiting for getByTestId('player-reciter')
+        13 × locator resolved to <button type="button" class="player-who" title="اختر القارئ" aria-expanded="false" aria-haspopup="dialog" data-testid="player-reciter" aria-label="اختر القارئ: مشاري العفاسي">…</button>
+           - unexpected value "مشاري العفاسي"
+
+
+      123 |   await first.click();
+      124 |   await expect(sheet).toBeHidden();
+    > 125 |   await expect(page.getByTestId("player-reciter")).toContainText("الحصري");
+          |                                                    ^
+      126 |   await expect(status(page)).toHaveAttribute("data-status", "playing");
+      127 |   expect((await ear(page)).open).toBe(0);
+      128 | });
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/voice-search.spec.ts:125:52
+
+    Error Context: test-results/voice-search-a-row-pressed-74f4f-d-the-surah-goes-on-with-it-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/voice-search-a-row-pressed-74f4f-d-the-surah-goes-on-with-it-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/voice-search-a-row-pressed-74f4f-d-the-surah-goes-on-with-it-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10 failed
+    [iphone] › e2e/hifz-live.spec.ts:148:1 › recitation goes on through the silences that end the browser's recognition 
+    [iphone] › e2e/hifz-live.spec.ts:195:3 › on iPhone › surah after surah without a press, all heard by the one round Safari hears 
+    [iphone] › e2e/hifz-live.spec.ts:228:3 › on iPhone › a reciter searched for by voice takes nothing from the recitation's one round 
+    [iphone] › e2e/hifz-live.spec.ts:254:3 › on iPhone › the AI only when the reader chooses it, and then it stays chosen 
+    [iphone] › e2e/hifz-live.spec.ts:269:1 › the same passage waits, as it was left, behind every tab, button and way of reciting 
+    [iphone] › e2e/hifz-live.spec.ts:334:1 › the day's free allowance used up: it says so and keeps the recitation 
+    [iphone] › e2e/hifz-live.spec.ts:401:3 › any order of presses leaves the page working (1) ──────
+    [iphone] › e2e/hifz-live.spec.ts:401:3 › any order of presses leaves the page working (2) ──────
+    [iphone] › e2e/hifz-live.spec.ts:401:3 › any order of presses leaves the page working (3) ──────
+    [iphone] › e2e/voice-search.spec.ts:114:1 › a row pressed while it still listens is chosen, and the surah goes on with it 
+  4 passed (27.6s)
