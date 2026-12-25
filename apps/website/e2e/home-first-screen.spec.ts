@@ -20,7 +20,7 @@ test("the home page opens with the site's name, then one line for installing, th
 
   // The line is closed until it is pressed, and then shows the steps for this very device.
   const line = page.locator("main [data-install-guide]");
-  const steps = line.locator(".ig-step:visible");
+  const steps = line.locator("[data-ig-platform]:visible");
   await expect(steps).toHaveCount(0);
   await line.locator("summary").first().click();
   await expect(steps).toHaveCount(1);

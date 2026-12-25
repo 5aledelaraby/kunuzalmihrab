@@ -299,9 +299,6 @@ export const fr: Translated = {
   "search.unavailable": "La recherche n'est pas disponible pour le moment.",
   "error.notFound": "Page introuvable",
   "error.backHome": "Retour à l'accueil",
-  "install.cardTitle": "Ajoutez Kunuz Al Mihrab à votre écran d'accueil",
-  "install.cardIntro":
-    "Comme une application : une icône sur votre écran qui s'ouvre directement sur le Coran.",
   "install.lineTitle": "Ajoutez Kunuz Al Mihrab à votre écran",
   "install.how": "Comment ?",
   "install.shareAsk": "Vous aimez Kunuz Al Mihrab ? Envoyez-le à quelqu'un qui vous est cher",
@@ -314,28 +311,15 @@ export const fr: Translated = {
   "common.remove": "Retirer",
   "common.all": "Tout",
   "common.findInList": "Rechercher dans la liste",
-  "install.otherDevices": "Autres appareils",
-  "install.fullPage": "La page complète",
-  "install.androidChrome": "Chrome sur Android",
-  "install.androidChrome1": "Touchez « Installer » ou « Ajouter à l'écran d'accueil » dans la barre du bas.",
-  "install.androidChrome2": "Ou ouvrez le menu ⋮ et choisissez « Installer l'application ».",
-  "install.androidOther": "Autres navigateurs Android",
-  "install.androidOther1":
-    "Ouvrez le menu du navigateur et choisissez « Ajouter à l'écran d'accueil » ou « Installer ».",
-  "install.iosSafari": "Safari sur iPhone",
-  "install.iosSafari1": "Touchez le bouton Partager (le carré avec une flèche).",
-  "install.iosSafari2": "Choisissez « Sur l'écran d'accueil », puis « Ajouter ».",
-  "install.iosOther": "Autres navigateurs sur iPhone",
-  "install.iosOther1":
-    "Ouvrez le menu du navigateur, choisissez « Partager », puis « Sur l'écran d'accueil ».",
-  "install.desktop": "Chrome ou Edge sur ordinateur",
-  "install.desktop1": "Cliquez sur l'icône d'installation dans la barre d'adresse.",
-  "install.desktop2": "Ou choisissez « Installer Kunuz Al Mihrab » dans le menu du navigateur.",
-  "install.inApp": "Dans une application (Facebook, Instagram, Google)",
+  "install.iphone": "iPhone",
+  "install.android": "Android",
+  "install.computer": "Ordinateur",
+  "install.iphone1":
+    "Touchez le bouton Partager, ou ouvrez le menu à côté de l'adresse et choisissez « Partager ».",
+  "install.iphone2": "Descendez, choisissez « Sur l'écran d'accueil », puis « Ajouter ».",
   "install.inApp1": "Touchez ⋮ ou ⋯ et choisissez « Ouvrir dans le navigateur ».",
-  "install.inApp2": "Suivez ensuite les étapes de ce navigateur.",
   "install.promptTitle": "Ajouter Kunuz Al Mihrab",
-  "install.promptIos": "Dans Safari, touchez Partager, puis « Sur l'écran d'accueil ».",
+  "install.promptIos": "Touchez Partager, puis « Sur l'écran d'accueil ».",
   "install.promptInApp":
     "L'installation ne fonctionne pas dans cette application. Ouvrez le lien dans Chrome, ou ⋮ → « Ouvrir dans le navigateur ».",
   "install.promptDesktop":
@@ -490,17 +474,8 @@ export const fr: Translated = {
   "installPage.intro":
     "Le site fonctionne comme une application, sans magasin : une icône sur votre écran, un affichage plein écran sans barre d'adresse, et le même contenu, mis à jour tout seul.",
   "installPage.steps": "Les étapes",
-  "installPage.android": "Android (Chrome ou Edge)",
   "installPage.android1": "Ouvrez le menu du navigateur (⋮).",
   "installPage.android2": "Choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
-  "installPage.android3": "Confirmez : l'icône de Kunuz Al Mihrab apparaît sur votre écran.",
-  "installPage.ios": "iPhone et iPad (Safari)",
-  "installPage.ios1": "Ouvrez le site dans Safari.",
-  "installPage.ios2": "Touchez Partager (le carré avec une flèche).",
-  "installPage.desktop": "Ordinateur (Chrome ou Edge)",
-  "installPage.desktop1":
-    "Cliquez sur l'icône d'installation dans la barre d'adresse, ou choisissez « Installer » dans le menu.",
-  "installPage.desktop2": "L'application s'ouvre dans sa propre fenêtre.",
   "installPage.noteTitle": "Bon à savoir",
   "installPage.note1":
     "L'application est le site lui-même : aucune mise à jour à télécharger, les nouveautés arrivent à la prochaine ouverture.",
