@@ -124,13 +124,36 @@ function securityHeaders() {
             `/${locale}/reciters/riwayah /${locale}/reciters 301`,
             `/${locale}/tajweed/matn /${locale}/tajweed 301`,
           ]),
-          // The stories are written in Arabic and English. The menus of the other languages link to
-          // them as they do to the other Arabic-and-English pages, which the site worker sends to
-          // English; the stories were missing there and answered 404.
-          ...LOCALES.filter((locale) => !["ar", "en"].includes(locale)).flatMap((locale) => [
-            `/${locale}/stories /en/stories 302`,
-            `/${locale}/stories/* /en/stories/:splat 302`,
-          ]),
+          // Books taken out of the library, because every digital copy of their text has typing errors
+          // in the ayahs it quotes: to the books of their subject.
+          ...["ar", "en"].flatMap((locale) =>
+            Object.entries({
+              "maalim-sunan": "hadith-commentary",
+              "dalil-falihin": "hadith-commentary",
+              "fatawa-hadithiyya": "fiqh-general",
+              "hujjat-allah-baligha": "usul",
+            }).map(([book, subject]) => `/${locale}/books/${book} /${locale}/books/subject/${subject} 302`),
+          ),
+          // Half-made addresses that the menu of each ayah used to carry in its template, and that search
+          // engines noted as pages: to the list of the juzs, and to the first page of the mushaf (the
+          // other languages reach the English one through the site worker).
+          ...LOCALES.map((l) => `/${l}/quran/juz/__JUZ__ /${l}/quran/juz 301`),
+          ...["ar", "en"].map((l) => `/${l}/quran/page/__PAGE__ /${l}/quran/page/1 301`),
+          "/quran /ar/quran 301",
+          // Pages written in Arabic and English only. The menus of the other languages link to them as
+          // they do to the other Arabic-and-English pages, which the site worker sends to English;
+          // these are not on its list (run_worker_first) and answered 404. The rules with a star come
+          // last: every rule after the first of them counts towards the limit of 100 such rules.
+          ...LOCALES.filter((l) => l !== "ar" && l !== "en").map((l) => `/${l}/stories /en/stories 302`),
+          ...LOCALES.filter((l) => l !== "ar" && l !== "en").flatMap((l) =>
+            ["stories", "books", "encyclopedia", "duas"].map(
+              (section) => `/${l}/${section}/* /en/${section}/:splat 302`,
+            ),
+          ),
+          // Addresses of the Quran without a language (/quran/17/10, /quran/17), which search engines
+          // hold and which answered 404: to the same place in Arabic, the only language with a page
+          // for every ayah.
+          "/quran/* /ar/quran/:splat 301",
           "",
         ].join("\n");
         writeFileSync(new URL("_redirects", dir), redirects);

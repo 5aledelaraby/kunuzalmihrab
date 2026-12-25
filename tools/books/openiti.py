@@ -35,7 +35,7 @@ EDITORIAL = re.compile(
 )
 CARD = re.compile(r"^\W*(?:الكتاب|المؤلف|المحقق|الناشر|الطبعة|عدد (?:الأجزاء|الصفحات)|تحقيق|دراسة|تنبيه|أعده|مصدر الكتاب|عام النشر|المترجم|صفحة المؤلف)\s*:")
 NUMBER_ONLY = re.compile(r"^[\W\d_]*\d[\W\d_]*$")
-JK_LEVEL = re.compile(r"^\|*\s*(\d)\s*\(\s*(.+?)\s*\)?\s*$", re.S)
+JK_LEVEL = re.compile(r"^\|*\s*(\d)\s*\(\s*(.+?)\s*(?:\)?|\)\s*\d)\s*$", re.S)
 VERSE = re.compile(r"^(.{8,75}?)\s\.\.\.\s(.{8,75})$")
 
 
@@ -89,19 +89,30 @@ def _strip_note_numbers(body: str) -> tuple[str, int]:
 
 
 def parse(
-    raw: str, volumes: set[int] | None = None, start: str = "", end: str = "", cut: str = ""
+    raw: str,
+    volumes: set[int] | None = None,
+    start: str = "",
+    end: str = "",
+    cut: str = "",
+    label: str = "",
+    heads: str = "",
 ) -> tuple[list[str], dict]:
     """Blocks of one text, and what was set aside (for the import report).
 
     start, end: words of the source where the author's own text begins, and where something that is
     not the author's begins again (an editor's life of the author, a copyist's or printer's note).
     "@3" after them means their third occurrence. cut: a pattern of an editor's inline additions.
+    label: a pattern of the lines a publisher prints before every piece of the commentary (the
+    book's own name, thousands of times). They stay in the text, as lines and not as headings.
+    heads: a pattern of lines that are headings in the book but were not marked in the source.
     """
     i = raw.find(HEADER_END)
     if i < 0:
         raise ValueError("not an OpenITI text")
     body = raw[i + len(HEADER_END) :]
     body = body.replace("PageEndV", "PageV").replace("\xa0", " ")
+    # Two books on one page: under the rule stands the other one, up to the end of that page.
+    body = re.sub(r'<span[^<>]{0,60}hr">[\s~]*</span>[\s~]*Q?(.*?)(?=PageV\d+P\d+)', r"\n# \1\n# ", body, flags=re.S)
     body = re.sub(r"</?[a-zA-Z][^<>\n]{0,80}>", " ", body)
     report: dict = {"dropped": [], "notes": 0}
 
@@ -139,7 +150,7 @@ def parse(
     pipes = body.count("|") - body.count("\n### |") > 60 and body.count(" | ") > 15
     # al-Jami' al-Kabir's texts use a lone star as a printer's sign, never between two half-lines.
     if ":: JK" in raw[:400]:
-        body = re.sub(r"(?<=[\s(])\*(?=[\s)])", " ", body)
+        body = re.sub(r"(?<=[\s(~])\*(?=[\s)])", " ", body)
     body = re.sub(r"\bms\d+\b|\bMilestone\d+\b", " ", body)
     body = re.sub(r"\n+[ \t]*~~ ?", " ", body)
 
@@ -257,6 +268,13 @@ def parse(
         elif text.strip():
             add("p", text)
 
+    if label or heads:
+        bare = [MARK.sub("", b[1:]).strip(" []():") for b in blocks]
+        for i, b in enumerate(blocks):
+            if label and b[0].isdigit() and re.fullmatch(label, bare[i]):
+                blocks[i] = "p" + b[1:]
+            elif heads and b[0] == "p" and re.fullmatch(heads, bare[i]):
+                blocks[i] = "1" + b[1:]
     blocks = _between(blocks, start, end)
     if volumes:
         keep, vol = [], None

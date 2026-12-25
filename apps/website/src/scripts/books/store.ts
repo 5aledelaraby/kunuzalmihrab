@@ -1,4 +1,5 @@
 /** The books' files in the browser: downloading, unpacking and keeping them (see scripts/books-dist.mjs). */
+import { tidyHeading } from "../../lib/books/format";
 import { inflateGzip } from "./inflate";
 
 /** A heading: [level, title, page, block]. */
@@ -78,10 +79,14 @@ function once<T>(url: string, read: (b: ArrayBuffer) => T, keep = 12): Promise<T
 
 const text = new TextDecoder();
 const json = <T>(b: ArrayBuffer) => JSON.parse(text.decode(b)) as T;
+const shelf = (b: ArrayBuffer) => {
+  const all = json<Record<string, Contents>>(b);
+  for (const c of Object.values(all)) for (const h of c.toc) h[1] = tidyHeading(h[1]);
+  return all;
+};
 
 export async function contentsOf(place: Place): Promise<Contents> {
-  const shelf = await once(address.contents(place.shelf, place.v), json<Record<string, Contents>>);
-  const c = shelf[place.slug];
+  const c = (await once(address.contents(place.shelf, place.v), shelf))[place.slug];
   if (!c) throw new Error(`no contents for ${place.slug}`);
   return c;
 }

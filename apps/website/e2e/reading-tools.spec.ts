@@ -60,6 +60,23 @@ test("closing a panel, by its button or by Back, leaves the page as it was", asy
   }
 });
 
+test("the ayah menu leads to the ayah's page of the mushaf and to its juz", async ({ page, request }) => {
+  for (const [locale, mushaf] of [
+    ["ar", "ar"],
+    ["fr", "en"],
+  ]) {
+    const address = `/${locale}/quran/112`;
+    // No half-made address (…/__PAGE__) in the page for a search engine to follow.
+    expect(await (await request.get(address)).text()).not.toMatch(/\/__[A-Z]+__/);
+    await page.goto(address);
+    await page.locator("#v112-3 details.ab-more > summary").click();
+    const menu = page.locator("#v112-3 .ab-menu");
+    await expect(menu.locator(`a[href="/${mushaf}/quran/page/604#v112-3"]`)).toBeVisible();
+    await expect(menu.locator(`a[href="/${locale}/quran/juz/30"]`)).toBeVisible();
+    await expect(menu.locator("a:not([href])")).toHaveCount(0);
+  }
+});
+
 test("the ayah menu opens where the whole of it can be seen and tapped", async ({ page }) => {
   await page.goto("/ar/quran/112");
   const dots = page.locator("#v112-3 details.ab-more > summary");
