@@ -53,3 +53,30 @@ it("without internet, or with the site down, the saved page is shown in any case
   expect(await open(null, bare)).toBe(html("old"));
   expect(await open(5000, bare, 503)).toBe(html("old"));
 });
+
+it("a built file the browser remembers as missing is asked for again, and saved", async () => {
+  const listeners: Record<string, (e: unknown) => void> = {};
+  const self = {
+    location: new URL(SITE),
+    addEventListener: (name: string, run: (e: unknown) => void) => (listeners[name] = run),
+  };
+  const put = vi.fn(() => Promise.resolve());
+  const caches = { match: () => Promise.resolve(undefined), open: () => Promise.resolve({ put }) };
+  const fetch = vi.fn((_: unknown, how?: RequestInit) =>
+    Promise.resolve(how?.cache === "reload" ? new Response("p{}") : new Response("", { status: 404 })),
+  );
+  new Function("self", "caches", "fetch", source)(self, caches, fetch);
+  const ask = async (path: string) => {
+    let answer: Promise<Response> | undefined;
+    listeners.fetch?.({
+      request: new Request(SITE + path),
+      respondWith: (r: Promise<Response>) => (answer = r),
+      waitUntil: () => undefined,
+    });
+    return await answer!;
+  };
+  expect(await (await ask("/_astro/Base.new.css")).text()).toBe("p{}");
+  await vi.advanceTimersByTimeAsync(0);
+  expect(put).toHaveBeenCalledTimes(1);
+  expect((await ask("/brand/none.png")).status).toBe(404);
+});
