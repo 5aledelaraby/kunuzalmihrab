@@ -75,7 +75,6 @@ export const ru: Translated = {
   "theme.title": "Оформление",
   "theme.auto": "Авто",
   "theme.light": "Светлое",
-  "theme.sepia": "Сепия",
   "theme.dark": "Тёмное",
   "quran.listen": "Слушать суру",
   "quran.ayahs": "аятов",

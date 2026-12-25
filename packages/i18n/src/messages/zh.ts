@@ -75,7 +75,6 @@ export const zh: Translated = {
   "theme.title": "外观",
   "theme.auto": "自动",
   "theme.light": "浅色",
-  "theme.sepia": "护眼",
   "theme.dark": "深色",
   "quran.listen": "收听本章",
   "quran.ayahs": "节",

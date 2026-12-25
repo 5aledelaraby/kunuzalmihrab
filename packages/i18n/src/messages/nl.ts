@@ -75,7 +75,6 @@ export const nl: Translated = {
   "theme.title": "Thema",
   "theme.auto": "Automatisch",
   "theme.light": "Licht",
-  "theme.sepia": "Sepia",
   "theme.dark": "Donker",
   "quran.listen": "Luister naar de soera",
   "quran.ayahs": "verzen",

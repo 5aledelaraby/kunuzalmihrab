@@ -75,7 +75,6 @@ export const fa: Translated = {
   "theme.title": "پوسته",
   "theme.auto": "خودکار",
   "theme.light": "روشن",
-  "theme.sepia": "سپیا",
   "theme.dark": "تیره",
   "quran.listen": "گوش دادن به سوره",
   "quran.ayahs": "آیه",

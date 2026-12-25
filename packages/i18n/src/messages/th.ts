@@ -75,7 +75,6 @@ export const th: Translated = {
   "theme.title": "ธีม",
   "theme.auto": "อัตโนมัติ",
   "theme.light": "สว่าง",
-  "theme.sepia": "ซีเปีย",
   "theme.dark": "มืด",
   "quran.listen": "ฟังซูเราะห์",
   "quran.ayahs": "อายะห์",

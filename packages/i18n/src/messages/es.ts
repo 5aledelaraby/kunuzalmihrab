@@ -75,7 +75,6 @@ export const es: Translated = {
   "theme.title": "Tema",
   "theme.auto": "Automático",
   "theme.light": "Claro",
-  "theme.sepia": "Sepia",
   "theme.dark": "Oscuro",
   "quran.listen": "Escuchar la sura",
   "quran.ayahs": "aleyas",

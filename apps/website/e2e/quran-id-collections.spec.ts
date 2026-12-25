@@ -97,4 +97,19 @@ test.describe("Quran ID collections and theme", () => {
       .poll(() => sent.find((s) => s.method === "POST" && s.path === "/v1/preferences")?.body)
       .toEqual({ key: "type", value: "light", group: "theme" });
   });
+
+  test("the reading theme, on Quran.com or left on this device, is «auto» here and stays as it is there", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem("kunuz:v1:theme2", JSON.stringify("sepia"));
+      localStorage.setItem("kunuz:v1:qid-prefs", JSON.stringify({ user: "abc123", theme: "sepia" }));
+    });
+    const sent = await signedIn(page, { theme: { type: "sepia" } });
+    await page.goto("/ar/khatma");
+    await expect.poll(() => sent.some((s) => s.method === "GET" && s.path === "/v1/preferences")).toBe(true);
+    await page.waitForTimeout(500);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    expect(sent.filter((s) => s.method === "POST" && s.path === "/v1/preferences")).toEqual([]);
+  });
 });

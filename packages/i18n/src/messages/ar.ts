@@ -185,7 +185,6 @@ export const ar = {
   "theme.title": "المظهر",
   "theme.auto": "تلقائي",
   "theme.light": "فاتح",
-  "theme.sepia": "القراءة",
   "theme.dark": "داكن",
   "home.surahList": "قائمة السور",
   "rb.searchSurah": "ابحث عن سورة",
