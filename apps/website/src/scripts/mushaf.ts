@@ -53,7 +53,10 @@ const lineWidth = new ResizeObserver((entries) => {
 function fitLastLines(host: HTMLElement) {
   for (const row of host.querySelectorAll<HTMLElement>("[data-last-line]")) {
     row.classList.add("is-short");
-    row.classList.toggle("is-short", row.scrollWidth <= row.clientWidth);
+    // The words' own boxes: what a drawing reaches past its box (Safari counts it as overflow) is not length.
+    const first = row.firstElementChild!.getBoundingClientRect();
+    const last = row.lastElementChild!.getBoundingClientRect();
+    if (first.right - last.left > row.clientWidth) row.classList.remove("is-short");
   }
 }
 
