@@ -9,6 +9,7 @@ import { ayahs, pageIndex, reciters, riwayat, surahs } from "./data";
 import { GUIDES } from "./guides";
 import { HIFZ_ARTICLES } from "./hifz-articles";
 import { PRAYER_CITIES, RAMADAN_COUNTRIES, ramadanPath } from "./prayer-cities";
+import { QURAN_DUAS } from "./quran-duas";
 import { SITE_URL, localesFor, policy } from "./site";
 import { STORIES } from "./stories";
 import { TOPICS } from "./topics";
@@ -51,6 +52,7 @@ export const SITEMAPS = {
       "/hifz",
       "/explore",
       "/duas",
+      ...QURAN_DUAS.map((d) => `/duas/${d.slug}`),
       "/games",
       "/tajweed",
       "/tajweed/practice",

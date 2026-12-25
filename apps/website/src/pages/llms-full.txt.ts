@@ -6,6 +6,7 @@ import { ADHKAR_PAGES } from "../lib/adhkar-pages";
 import { NAMES } from "../lib/asmaa";
 import { NAME_SLUGS } from "../lib/asmaa-pages";
 import { PRAYER_CITIES, RAMADAN_COUNTRIES, ramadanPath } from "../lib/prayer-cities";
+import { QURAN_DUAS } from "../lib/quran-duas";
 import { SITE_URL, policy } from "../lib/site";
 import { STORIES } from "../lib/stories";
 import { storyTitle } from "../lib/story-copy";
@@ -91,6 +92,12 @@ export const GET: APIRoute = () => {
     "## Adhkar and duas by occasion, from the hadith — أذكار وأدعية مكتوبة",
     "",
     ...ADHKAR_PAGES.map((p) => `- [${p.name}](${site}/ar/adhkar/${p.slug})`),
+    "",
+    "## Duas of the Quran — أدعية القرآن",
+    "",
+    ...QURAN_DUAS.map(
+      (d) => `- [${d.ar.name}](${site}/ar/duas/${d.slug}) · [${d.en.name}](${site}/en/duas/${d.slug})`,
+    ),
     "",
     "## The names of Allah — أسماء الله الحسنى",
     "",
