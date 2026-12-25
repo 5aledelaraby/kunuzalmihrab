@@ -1,7 +1,7 @@
 name: Look at the live site (temporary)
 on:
   push:
-    branches: ["lab/live"]
+    branches: ["lab/seven-live"]
 permissions:
   contents: write
 jobs:
@@ -19,4 +19,4 @@ jobs:
         run: |
           cd /tmp/out && git init -q && git config user.name lab && git config user.email lab@users.noreply.github.com
           git add -A && git commit -qm "lab results"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/lab-results/live-${{ github.run_number }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/lab-results/seven-live-${{ github.run_number }}

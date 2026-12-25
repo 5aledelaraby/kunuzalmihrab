@@ -1,0 +1,72 @@
+import { readFileSync } from "node:fs";
+import { expect, test } from "@playwright/test";
+const on = JSON.parse(readFileSync(new URL("./on.json", import.meta.url), "utf8")) as string[];
+const shot = (n: string, p: string) => `/tmp/out/${p}-${n}.jpg`;
+test.beforeEach(async ({ page }, info) => {
+  await page.addInitScript(() => localStorage.setItem("kunuz:v1:tour", JSON.stringify({ off: true })));
+  page.on("pageerror", (e) => console.log("ERR", info.project.name, info.title, String(e).slice(0, 200)));
+});
+test("the player plays, goes on from page to page, and stops", async ({ page }, info) => {
+  await page.goto("/ar/quran/93");
+  await page.locator("[data-play-surah]").first().click();
+  const player = page.locator(".player");
+  await expect(player).toHaveAttribute("data-status", "playing", { timeout: 25000 });
+  const at = () => page.locator("audio").first().evaluate((a: HTMLAudioElement) => a.currentTime);
+  const t0 = await at();
+  await expect.poll(at, { timeout: 15000 }).toBeGreaterThan(t0 + 1.5);
+  await page.locator("header .brand").click();
+  await expect(page).toHaveURL(/\/ar$/);
+  await expect(player).toHaveAttribute("data-status", "playing");
+  const t1 = await at();
+  await expect.poll(at, { timeout: 15000 }).toBeGreaterThan(t1 + 1.5);
+  await page.screenshot({ path: shot("player-home", info.project.name), type: "jpeg", quality: 80 });
+  await page.getByTestId("player-toggle").click();
+  await expect(player).toHaveAttribute("data-status", "paused");
+});
+if (on.includes("account"))
+  test("the account is one line", async ({ page }, info) => {
+    await page.goto("/ar/khatma");
+    await page.locator("[data-open-site-settings]:visible").first().click();
+    const row = page.locator("details[data-site-settings] [data-qid]");
+    await expect(row).toBeVisible({ timeout: 15000 });
+    await row.scrollIntoViewIfNeeded();
+    expect((await row.boundingBox())!.height).toBeLessThan(80);
+    await page.screenshot({ path: shot("account", info.project.name), type: "jpeg", quality: 80 });
+    await row.locator("summary").click();
+    await expect(row.locator("[data-qid-in]")).toBeVisible();
+  });
+if (on.includes("looks"))
+  test("three looks", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("kunuz:v1:theme2", JSON.stringify("sepia")));
+    await page.goto("/ar/khatma");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await page.locator("[data-open-site-settings]:visible").first().click();
+    await expect(page.locator("details[data-site-settings] [data-set-theme]")).toHaveText(["تلقائي", "فاتح", "داكن"]);
+    await page.goto("/ar/quran/112");
+    await expect(page.locator("html")).not.toHaveAttribute("data-theme");
+  });
+if (on.includes("continue"))
+  test("continue reading", async ({ page }, info) => {
+    await page.goto("/ar");
+    await expect(page.locator("[data-hero-read]")).toHaveText("ابدأ القراءة");
+    await page.goto("/ar/quran/18");
+    await page.locator('[data-verse="18:24"]').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.19, behavior: "instant" }));
+    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
+    await page.goto("/ar");
+    const b = page.locator("[data-hero-read]");
+    await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤");
+    await b.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: shot("continue", info.project.name), type: "jpeg", quality: 80 });
+    await b.click();
+    await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15000 });
+    await expect(page.locator('[data-verse="18:24"]')).toBeInViewport();
+  });
+if (on.includes("font"))
+  test("the lighter font", async ({ page }, info) => {
+    await page.goto("/ar/hadith");
+    await page.evaluate(() => document.fonts.ready);
+    const got = await page.evaluate(() => performance.getEntriesByType("resource").filter((r) => /woff2/.test(r.name)).map((r) => r.name.split("/").pop()!));
+    expect(got.filter((f) => f.startsWith("plex-arabic-")).length).toBe(2);
+    expect(got.filter((f) => f.startsWith("ibm-plex-sans-arabic-arabic"))).toEqual([]);
+    await page.screenshot({ path: shot("font", info.project.name), type: "jpeg", quality: 80 });
+  });
