@@ -285,6 +285,13 @@ export const es: Translated = {
   "player.noTiming": "Esta recitación no tiene tiempos por aleya, así que se muestra la sura completa.",
   "player.backToAyah": "Se está recitando la aleya {n}",
   "search.none": "Sin resultados.",
+  "search.voice": "Buscar por voz",
+  "search.voiceNow": "Habla ahora…",
+  "search.voiceCue": "Adelante",
+  "search.voiceSilent": "No se ha oído nada. Pulsa el micrófono e inténtalo de nuevo.",
+  "search.voiceDenied":
+    "Permite que este sitio use el micrófono en los ajustes del navegador e inténtalo de nuevo.",
+  "search.voiceFailed": "La búsqueda por voz no está disponible aquí ahora.",
   "search.error": "No se pudo conectar con la búsqueda. Inténtalo de nuevo.",
   "search.suggestions": "Sugerencias",
   "search.recent": "Búsquedas recientes",

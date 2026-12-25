@@ -106,7 +106,6 @@ export interface Root {
   v: 2;
   current: string;
   students: Record<string, Student>;
-  guideSeen?: boolean;
 }
 
 export const dayNumber = (d = new Date()) =>
@@ -123,7 +122,7 @@ export function loadRoot(defaultName: string): Root {
   };
   if (r && r.v === 2 && r.students && typeof r.students === "object" && Object.keys(r.students).length) {
     const current = r.current && r.students[r.current] ? r.current : Object.keys(r.students)[0]!;
-    return { v: 2, current, students: r.students, guideSeen: r.guideSeen };
+    return { v: 2, current, students: r.students };
   }
   const first: Student =
     r && r.v === 1 && r.cards

@@ -284,6 +284,13 @@ export const pt: Translated = {
   "player.noTiming": "Esta recitação não tem os tempos dos versículos, por isso a surata inteira é mostrada.",
   "player.backToAyah": "O versículo {n} está sendo recitado",
   "search.none": "Nenhum resultado.",
+  "search.voice": "Pesquisar por voz",
+  "search.voiceNow": "Fale agora…",
+  "search.voiceCue": "Pode falar",
+  "search.voiceSilent": "Nada foi ouvido. Toque no microfone e tente de novo.",
+  "search.voiceDenied":
+    "Permita que este site use o microfone nas configurações do navegador e tente de novo.",
+  "search.voiceFailed": "A pesquisa por voz não está disponível aqui agora.",
   "search.error": "Não foi possível acessar a busca. Tente novamente.",
   "search.suggestions": "Sugestões",
   "search.recent": "Buscas recentes",

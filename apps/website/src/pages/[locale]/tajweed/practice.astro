@@ -45,9 +45,9 @@ const surahNames = Object.fromEntries(surahs.map((s) => [s.number, s.nameArabic]
       data-surah-names={JSON.stringify(surahNames)}
     >
       <div class="tl-bar">
-        <label>
+        <div>
           <span class="muted small">{L("الأحكام", "Rules")}</span>
-          <select class="input" data-pick>
+          <select class="input" data-pick data-pick-list aria-label={L("الأحكام", "Rules")}>
             <option value="all">{L("كل الدروس", "All lessons")}</option>
             {
               LESSONS.filter((l) => groups[l.slug]).map((l) => (
@@ -55,7 +55,7 @@ const surahNames = Object.fromEntries(surahs.map((s) => [s.number, s.nameArabic]
               ))
             }
           </select>
-        </label>
+        </div>
         <span class="muted small" data-score aria-live="polite"></span>
         <button type="button" class="btn btn-ghost tl-reset" data-reset>{L("ابدأ من جديد", "Reset score")}</button>
       </div>

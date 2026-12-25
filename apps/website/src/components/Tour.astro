@@ -1,0 +1,128 @@
+---
+/**
+ * The words of this page's first-visit tour, for scripts/tour.ts. The bubbles themselves are made only when a
+ * tour is shown (scripts/tour-show.ts), so a page that was already explained carries nothing but these words.
+ */
+import type { Locale } from "@mihrab/i18n";
+import { jsonLdScript } from "@mihrab/seo";
+import { tourWords } from "../lib/tour";
+import { SHARED, toursFor } from "../lib/tour/tours";
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+const { locale, path } = Astro.props;
+const words = tourWords(locale);
+const tours = toursFor(path).map(({ id, after, steps }) => ({
+  id,
+  after,
+  steps: steps
+    .filter(([, key]) => words[key])
+    .map(([on, key]) => ({ on, say: words[key], once: SHARED.includes(key) ? key : undefined })),
+}));
+const { next, done, skip } = words;
+---
+
+{tours.length > 0 && <script is:inline type="application/json" data-tour set:html={jsonLdScript({ next, done, skip, tours })} />}
+
+<script>
+  import "../scripts/tour";
+</script>
+
+<style is:global>
+  .tour {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    overflow: hidden;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* What the bubble speaks of stays bright; the rest of the page steps back. */
+  .tour-ring {
+    position: absolute;
+    inset: 0 auto auto 0;
+    border: 2px solid #fff;
+    border-radius: 0.9rem;
+    box-shadow:
+      0 0 0 3px var(--color-primary),
+      0 0 0 200vmax rgb(12 22 18 / 0.5);
+  }
+  .tour-bubble {
+    position: absolute;
+    inset: 0 auto auto 0;
+    display: grid;
+    gap: var(--space-3);
+    inline-size: min(20rem, 100vw - 1.5rem);
+    padding: var(--space-4);
+    border-radius: 1.1rem;
+    background: var(--color-bg);
+    color: var(--color-text);
+    box-shadow: 0 14px 44px rgb(0 0 0 / 0.35);
+    font-size: var(--text-md);
+    line-height: 1.7;
+  }
+  .tour-bubble::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -0.45rem;
+    left: calc(var(--at, 50%) - 0.5rem);
+    inline-size: 1rem;
+    block-size: 1rem;
+    border-radius: 0.2rem;
+    background: inherit;
+    transform: rotate(45deg);
+  }
+  .tour-bubble.is-above::before {
+    inset-block: auto -0.45rem;
+  }
+  .tour-bubble > * {
+    position: relative;
+  }
+  .tour-say {
+    margin: 0;
+    font-weight: 600;
+  }
+  .tour-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .tour-at {
+    margin-inline-end: auto;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .tour button {
+    min-block-size: 2.75rem;
+    padding-inline: 1.1rem;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-text-muted);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tour button.tour-next {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 700;
+  }
+  .tour button:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+  /* The offer to install the site waits until the tour is over. */
+  html.is-touring [data-install-bar] {
+    visibility: hidden;
+  }
+  /* «Show me around this page», in the settings sheets. */
+  .tour-again {
+    justify-self: start;
+  }
+</style>

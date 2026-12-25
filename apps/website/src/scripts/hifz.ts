@@ -372,6 +372,16 @@ function init(D: Data) {
     (e) => turn.siteAt((e as CustomEvent<{ ms?: number } | null>).detail?.ms ?? null),
     { signal: bye },
   );
+  // The search by voice in a list (voice-search.ts) needs silence and the microphone.
+  window.addEventListener(
+    "kunuz:voice",
+    (e) => {
+      const { stop } = (e as CustomEvent<{ stop: (() => void) | null }>).detail;
+      if (stop) turn.take("search", stop);
+      else turn.free("search");
+    },
+    { signal: bye },
+  );
   document.addEventListener("visibilitychange", () => void awake.apply(), { signal: bye });
 
   // iPhone lets a page play sound only from a tap, and forgets the tap while something loads: the
@@ -1715,16 +1725,6 @@ function init(D: Data) {
   if (!live.supported && chip("tmode") === "live") setChip("tmode", canVoice ? "voice" : "reveal");
   $("[data-voice-unsupported]").hidden = canVoice || live.supported;
   showModeOptions();
-
-  // ---------- the guide: open on the first visit ----------
-  // (Opened by itself once; it stays one tap away afterwards.)
-  const guide = $<HTMLDetailsElement>("[data-guide]");
-  if (!P.root.guideSeen) {
-    guide.open = true;
-    P.reload();
-    P.root.guideSeen = true;
-    P.save();
-  }
 
   // Leaving the page stops sound and microphones; a recitation under way is kept (hifz/live-ui.ts).
   document.addEventListener(

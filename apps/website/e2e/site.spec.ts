@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { ayahs, openReciters } from "./helpers";
+import { ayahs, choose, openReciters } from "./helpers";
 
 test.describe("layout, language and SEO", () => {
   test("root redirects to Arabic, which is RTL", async ({ page }) => {
@@ -149,7 +149,8 @@ test.describe("reciters", () => {
     await page.fill("#rq", "العفاسي");
     await expect(page.locator("#rlist > li:visible")).toHaveCount(1);
     await page.fill("#rq", "");
-    await page.selectOption("#rw", { index: 2 });
+    const riwayah = page.locator("#rw option").nth(2);
+    await choose(page, "#rw", (await riwayah.getAttribute("value")) ?? "");
     expect(await page.locator("#rlist > li:visible").count()).toBeLessThan(all);
   });
 
@@ -550,9 +551,9 @@ test("topics page groups topics and a surah index sorts by ayah count", async ({
 
 test("memorization: similar ayahs, exercises, a random place, and the memorization map", async ({ page }) => {
   await page.goto("/ar/hifz");
-  await page.selectOption("[data-surah]", "2");
-  await page.selectOption("[data-from]", "47");
-  await page.selectOption("[data-to]", "52");
+  await choose(page, "[data-surah]", "2");
+  await choose(page, "[data-from]", "47");
+  await choose(page, "[data-to]", "52");
   // Al-Baqarah 49 resembles Al-A'raf 141 and Ibrahim 6: the words that differ are coloured.
   const li = page.locator('[data-learn-list] li[data-i="2"]');
   await li.locator(".hz-sim-btn").click();
@@ -591,9 +592,7 @@ test("memorization: similar ayahs, exercises, a random place, and the memorizati
 
 test("memorization: tap to reveal, rate each ayah, and see progress and the daily plan", async ({ page }) => {
   await page.goto("/ar/hifz");
-  // The guide opens by itself on the first visit only.
-  await expect(page.locator("details[data-guide]")).toHaveAttribute("open", "");
-  await page.selectOption("[data-surah]", "112");
+  await choose(page, "[data-surah]", "112");
   await expect(page.locator("[data-learn-list] li[data-i]")).toHaveCount(4);
   await expect(page.locator("[data-learn-list] .hz-sep")).toHaveText("سورة الإخلاص");
   await page.click('[data-tab="test"]');
@@ -637,9 +636,21 @@ test("memorization: tap to reveal, rate each ayah, and see progress and the dail
   await expect(page.locator("[data-sessions] li").first()).toContainText("اكشف بالضغط");
   await expect(page.locator("[data-badges] li.is-earned").first()).toContainText("أول آية");
   await page.reload();
-  await expect(page.locator("details[data-guide]")).not.toHaveAttribute("open", "");
   // The way of reciting chosen last time is kept.
   await expect(page.locator("[data-group=tmode] [data-v=type]")).toHaveAttribute("aria-pressed", "true");
+});
+
+test("a stylesheet that was missing for a moment (a new version going up) is asked for again", async ({
+  page,
+}) => {
+  let asked = 0;
+  await page.route(/\/_astro\/Base\.[^/]*\.css/, (route) =>
+    ++asked <= 2 ? route.fulfill({ status: 404, body: "" }) : route.continue(),
+  );
+  await page.goto("/ar/khatma");
+  // Without the site's styles this link shows as a plain line at the top.
+  await expect(page.locator(".skip-link")).toHaveCSS("position", "absolute");
+  expect(asked).toBeGreaterThan(2);
 });
 
 test.describe("without internet", () => {

@@ -15,7 +15,8 @@
  * closed: that is the one way readers of those reports found to be heard again. If nothing is heard,
  * it says so, and one press tries again.
  */
-import { holdMic, lendMic } from "../../lib/mic-audio";
+import { holdMic, keepRound, lendMic, micFree } from "../../lib/mic-audio";
+import { hushCue, markRound, needsCue, speakCue } from "../../lib/web-speech";
 import type { Heard } from "./follow";
 import { ListenError, type FailCode, type Listener, type ListenerEvents } from "./listener";
 import { FATAL, Phrases, recognizer, srClass, type Ahead, type SR } from "./recognition";
@@ -27,14 +28,10 @@ const CARRY_MS = 15_000;
 /** Nothing heard for this long, since a recitation began to listen and since its last words, is said. */
 const QUIET_NEW_MS = 9_000;
 const QUIET_MS = 12_000;
-/** The round starts this long after the cue has been spoken; the cue itself is waited for at most this long. */
-const CUE_GAP_MS = 400;
-const CUE_MAX_MS = 6_000;
 /** Time a round is given to end once it is asked to. */
 const LET_GO_MS = 1_500;
 /** A round that has not even begun after this long is not coming. */
 const STUCK_MS = 3_000;
-const USED_KEY = "kunuz-ear";
 
 class Round {
   readonly phrases = new Phrases();
@@ -62,11 +59,8 @@ const ear = {
   since: 0,
   /** The next recitation goes on from the last one, with the words said in between. */
   carry: false,
-  used: false,
   idle: undefined as ReturnType<typeof setTimeout> | undefined,
   cue: { text: "", lang: "ar" },
-  /** Kept while it is spoken: Safari forgets an utterance nobody holds, and its end never comes. */
-  saying: null as SpeechSynthesisUtterance | null,
 };
 
 /** What the page says before a new round («Go on»), in its own language. */
@@ -117,39 +111,6 @@ function quiet(r: Round) {
   r.rec.onstart = r.rec.onaudiostart = r.rec.onspeechstart = null;
 }
 
-/** Whether this tab has already had a round: then a new one needs the cue (not before iOS 27). */
-function needsCue(): boolean {
-  const v = /Version\/(\d+)/.exec(navigator.userAgent);
-  if (v && Number(v[1]) < 27) return false;
-  try {
-    return ear.used || !!sessionStorage.getItem(USED_KEY);
-  } catch {
-    return ear.used;
-  }
-}
-
-/** Speaks the cue; false when the browser wants a press first. */
-function speakCue(): Promise<boolean> {
-  const synth = window.speechSynthesis as SpeechSynthesis | undefined;
-  if (!synth || typeof SpeechSynthesisUtterance === "undefined" || !ear.cue.text)
-    return Promise.resolve(true);
-  return new Promise((r) => {
-    const u = new SpeechSynthesisUtterance(ear.cue.text);
-    u.lang = ear.cue.lang;
-    const done = (ok: boolean) => {
-      clearTimeout(timer);
-      if (ear.saying === u) ear.saying = null;
-      r(ok);
-    };
-    const timer = setTimeout(() => done(true), CUE_MAX_MS);
-    u.onend = () => setTimeout(() => done(true), CUE_GAP_MS);
-    u.onerror = (e) => done(e.error !== "not-allowed");
-    ear.saying = u;
-    if (synth.speaking || synth.pending) synth.cancel();
-    synth.speak(u);
-  });
-}
-
 export class PhoneListener implements Listener {
   readonly engine = "browser" as const;
   private on = false;
@@ -192,7 +153,7 @@ export class PhoneListener implements Listener {
     if (ear.user !== this) return;
     ear.user = null;
     // Stopped before its cue was over: no need to say it any more.
-    if (!ear.round && ear.saying) window.speechSynthesis?.cancel();
+    if (!ear.round) hushCue();
     ear.since = Date.now();
     ear.between = [];
     const r = ear.round;
@@ -269,12 +230,13 @@ export class PhoneListener implements Listener {
   private begin() {
     clearTimeout(this.timer);
     const turn = ++this.turn;
-    const cue = needsCue() ? speakCue() : null;
-    if (!cue && !ear.closing) {
+    const searching = micFree();
+    const cue = needsCue() ? speakCue(ear.cue.text, ear.cue.lang) : null;
+    if (!cue && !ear.closing && !searching) {
       this.start();
       return;
     }
-    void Promise.all([cue, ear.closing]).then(([ok]) => {
+    void Promise.all([cue, ear.closing, searching]).then(([ok]) => {
       if (!this.on || turn !== this.turn || ear.round) return;
       if (ok === false) this.fail("deaf");
       else this.start();
@@ -285,13 +247,8 @@ export class PhoneListener implements Listener {
     const rec = recognizer();
     const r = new Round(rec);
     ear.round = r;
-    ear.used = true;
+    markRound();
     this.heard = false;
-    try {
-      sessionStorage.setItem(USED_KEY, "1");
-    } catch {
-      // Only remembered until the page is loaded again.
-    }
     rec.onstart = rec.onaudiostart = () => {
       if (!r.begun) r.last = Date.now();
       r.begun = true;
@@ -375,3 +332,28 @@ function ended(r: Round) {
   if (ear.user) ear.user.over(r);
   else ear.between.push(...r.phrases.rest());
 }
+
+/** The search by voice (voice-search.ts) hears with the page's round while there is one, and leaves it open. */
+keepRound((said, failed) => {
+  if (!ear.round || ear.user) return null;
+  const listener = new PhoneListener(
+    {
+      now: () => 0,
+      passed: () => undefined,
+      heard: (ws) =>
+        said(
+          ws.map((x) => x.w),
+          [],
+        ),
+      interim: (ws) => said([], ws),
+      lost: () => undefined,
+      level: () => undefined,
+      waiting: () => undefined,
+      trouble: () => undefined,
+      failed,
+    },
+    () => ({ heard: [], words: [] }),
+  );
+  listener.open().catch(failed);
+  return () => listener.close();
+});

@@ -1,5 +1,6 @@
 /** Prayer times and qibla (pages/[locale]/prayer.astro), with the approximate place faked. */
 import { expect, test } from "@playwright/test";
+import { choose } from "./helpers";
 
 test.describe("prayer times", () => {
   test("shows today's times, the next prayer and the qibla for the approximate city", async ({ page }) => {
@@ -24,7 +25,7 @@ test.describe("prayer times", () => {
     await page.goto("/en/prayer");
     await expect(page.locator("[data-method]")).toHaveValue("UmmAlQura");
     await page.locator("details.pr-settings > summary").click();
-    await page.locator("[data-method]").selectOption("MuslimWorldLeague");
+    await choose(page, "[data-method]", "MuslimWorldLeague");
     await page.reload();
     await expect(page.locator("[data-method]")).toHaveValue("MuslimWorldLeague");
   });
@@ -75,8 +76,8 @@ test.describe("prayer times", () => {
     await expect(page.locator('[data-event="ramadan"] [data-event-left]')).toContainText("٤٥");
     await page.locator("[data-greg]").fill("2027-02-08");
     await expect(page.locator("[data-out-hijri]")).toHaveText("١ رمضان ١٤٤٨ هـ");
-    await page.locator("[data-month]").selectOption("10");
-    await page.locator("[data-day]").selectOption("1");
+    await choose(page, "[data-month]", "10");
+    await choose(page, "[data-day]", "1");
     await expect(page.locator("[data-out-greg]")).toContainText("٩ مارس ٢٠٢٧");
   });
 });

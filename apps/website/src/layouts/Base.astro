@@ -17,6 +17,7 @@ import AudioPlayer from "../components/player/AudioPlayer";
 import SiteSettings from "../components/SiteSettings.astro";
 import InstallGuide from "../components/InstallGuide.astro";
 import InstallPrompt from "../components/InstallPrompt.astro";
+import Tour from "../components/Tour.astro";
 import UiText from "../components/UiText.astro";
 import { defaultRecitation } from "../lib/data";
 import { ENVIRONMENT, SITE_URL, localesFor, policy } from "../lib/site";
@@ -125,6 +126,40 @@ import { sectionStyle } from "../lib/section-style";
             if (e.state.index !== was.state.index) return;
             e.stopImmediatePropagation();
             dispatchEvent(new PopStateEvent("popstate"));
+          },
+          true,
+        );
+      })();
+    </script>
+    <script is:inline>
+      // A page opened in the seconds a new version is going up can ask for a stylesheet that has not arrived
+      // yet. Browsers keep that "not found" answer for a year, as they do every file under /_astro/, and the
+      // site stays bare. So a stylesheet that fails is asked for again, past the kept answer.
+      (function () {
+        var tries = {};
+        addEventListener(
+          "error",
+          function (e) {
+            var link = e.target;
+            if (!link || link.tagName !== "LINK" || link.rel !== "stylesheet") return;
+            var href = link.href;
+            if (href.indexOf(location.origin + "/_astro/") !== 0) return;
+            (function again() {
+              var n = (tries[href] = (tries[href] || 0) + 1);
+              if (n > 5) return;
+              setTimeout(
+                function () {
+                  fetch(href, { cache: "reload" }).then(
+                    function (res) {
+                      if (!res.ok) return again();
+                      if (link.isConnected) link.replaceWith(link.cloneNode());
+                    },
+                    again,
+                  );
+                },
+                (n - 1) * 1500,
+              );
+            })();
           },
           true,
         );
@@ -273,7 +308,7 @@ import { sectionStyle } from "../lib/section-style";
         />
       )
     }
-    <UiText locale={locale} keys={["tafsir.failed", "tafsir.none", "tafsir.choose", "word.listen", "player.backToAyah", "memo.progress", "quran.ayah", "offline.browsing", "offline.ready", "common.close", "common.copied", "quran.surah", "quran.shareImage", "share.video", "share.download", "share.copyText", "share.preparing", "audio.reciter", "audio.wordByWord", "audio.followAlong", "audio.otherRecitations", "reciters.filter", "reciters.noMatch", "reciters.count"]} />
+    <UiText locale={locale} keys={["tafsir.failed", "tafsir.none", "tafsir.choose", "word.listen", "player.backToAyah", "memo.progress", "quran.ayah", "offline.browsing", "offline.ready", "common.close", "common.copied", "quran.surah", "quran.shareImage", "share.video", "share.download", "share.copyText", "share.preparing", "audio.reciter", "audio.wordByWord", "audio.followAlong", "audio.otherRecitations", "reciters.filter", "reciters.noMatch", "reciters.count", "common.findInList", "search.none", "search.results", "search.voice", "search.voiceNow", "search.voiceCue", "search.voiceSilent", "search.voiceDenied", "search.voiceFailed"]} />
     <script>
       import { KEYS, write } from "../lib/storage";
       /** Theme buttons anywhere (settings sheets): light, sepia (reading, the default) or dark. */
@@ -333,6 +368,8 @@ import { sectionStyle } from "../lib/section-style";
       });
       document.addEventListener("astro:page-load", initTheme);
     </script>
+    {/* «Page not found» has no path of its own, like the home page. */}
+    {!(noindex && path === "") && <Tour locale={locale} path={path} />}
     <script>
       import "../scripts/offline-warm";
       import "../scripts/panels";
@@ -341,6 +378,11 @@ import { sectionStyle } from "../lib/section-style";
       import "../scripts/qid-prefs";
       import { notifyVisit } from "../lib/notify";
       notifyVisit();
+      /** The long pick-lists of the page's forms: a press opens the list with a search box. */
+      document.addEventListener("astro:page-load", () => {
+        if (document.querySelector("select[data-pick-list]"))
+          void import("../scripts/list-fields").then((m) => m.listFields());
+      });
     </script>
   </body>
 </html>

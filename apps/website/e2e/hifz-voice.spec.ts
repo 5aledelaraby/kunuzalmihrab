@@ -3,6 +3,7 @@
  * speech-to-text endpoint (/recite, Workers AI in production) is answered by the test.
  */
 import { expect, test, type Page } from "@playwright/test";
+import { choose } from "./helpers";
 
 test.use({
   permissions: ["microphone"],
@@ -27,8 +28,8 @@ test("recite aloud ayah by ayah: each word marked right or missing, and a report
   const heard = ["قل هو الله احد", "الله"];
   await page.route("**/recite", (route) => route.fulfill({ json: { text: heard.shift() ?? "", speech: 2 } }));
   await page.goto("/ar/hifz");
-  await page.selectOption("[data-surah]", "112");
-  await page.selectOption("[data-to]", "2");
+  await choose(page, "[data-surah]", "112");
+  await choose(page, "[data-to]", "2");
   await page.click('[data-tab="test"]');
   // The AI engine (the instant one needs the browser's speech service, absent here).
   await page.locator("[data-group=engine] [data-v=ai]").dispatchEvent("click");
@@ -65,7 +66,7 @@ test("live recitation: hidden words appear as recited, a session with its result
 }) => {
   await answer(page, "قل هو الله احد الله الصمد لم يلد ولم يولد ولم يكن له كفوا احد");
   await page.goto("/ar/hifz");
-  await page.selectOption("[data-surah]", "112");
+  await choose(page, "[data-surah]", "112");
   await page.click('[data-tab="test"]');
   // The AI engine (the instant one needs the browser's speech service, absent here).
   await page.locator("[data-group=engine] [data-v=ai]").dispatchEvent("click");
@@ -97,7 +98,7 @@ test("live recitation: hidden words appear as recited, a session with its result
 test("live recitation marks a wrong word and keeps it in the mistakes overview", async ({ page }) => {
   await answer(page, "قل هو الله واحد الله الصمد");
   await page.goto("/ar/hifz");
-  await page.selectOption("[data-surah]", "112");
+  await choose(page, "[data-surah]", "112");
   await page.click('[data-tab="test"]');
   // The AI engine (the instant one needs the browser's speech service, absent here).
   await page.locator("[data-group=engine] [data-v=ai]").dispatchEvent("click");

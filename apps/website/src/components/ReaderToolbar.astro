@@ -2,6 +2,7 @@
 import { t, type Locale } from "@mihrab/i18n";
 import { defaultRecitation, muyassar, translation } from "../lib/data";
 import { policy } from "../lib/site";
+import { tourWords } from "../lib/tour";
 import Icon from "./Icon.astro";
 import ThemePicker from "./ThemePicker.astro";
 
@@ -220,6 +221,9 @@ import ReciterPicker from "./ReciterPicker.astro";
     data-loading={t(locale, "reader.extrasLoading")}
     data-failed={t(locale, "reader.extrasFailed")}
     data-word={t(locale, "reader.hearWord")}></span>
+      <div class="set-row">
+        <button type="button" class="btn tour-again" data-tour-again>{tourWords(locale).again}</button>
+      </div>
       <QuranIdAccount locale={locale} />
     </div>
   </details>

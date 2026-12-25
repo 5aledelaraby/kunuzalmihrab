@@ -22,7 +22,7 @@ test("the reciter's name in the player opens the list, and a found one goes on w
   await name.click({ position: { x: width / 2, y: height - 2 } });
   await expect(sheet.locator("[aria-selected=true]")).toBeInViewport();
   // Opened from the name, there are no options to go back to.
-  await expect(sheet.getByRole("button")).toHaveCount(1);
+  await expect(sheet.locator(".back")).toHaveCount(0);
   await sheet.getByRole("searchbox", { name: "ابحث عن قارئ" }).fill("منشاوى مجود");
   await expect(rows(sheet).first()).toContainText("المنشاوي");
   await expect(rows(sheet).first()).toContainText("المجود");

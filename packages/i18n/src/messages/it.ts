@@ -286,6 +286,13 @@ export const it: Translated = {
   "player.noTiming": "Questa recitazione non ha i tempi dei versetti, quindi viene mostrata tutta la sura.",
   "player.backToAyah": "È in ascolto il versetto {n}",
   "search.none": "Nessun risultato.",
+  "search.voice": "Cerca con la voce",
+  "search.voiceNow": "Parla ora…",
+  "search.voiceCue": "Prego",
+  "search.voiceSilent": "Non si è sentito nulla. Premi il microfono e riprova.",
+  "search.voiceDenied":
+    "Consenti a questo sito di usare il microfono nelle impostazioni del browser, poi riprova.",
+  "search.voiceFailed": "La ricerca vocale non è disponibile qui al momento.",
   "search.error": "Il servizio di ricerca non è raggiungibile. Riprova.",
   "search.suggestions": "Suggerimenti",
   "search.recent": "Ricerche recenti",
