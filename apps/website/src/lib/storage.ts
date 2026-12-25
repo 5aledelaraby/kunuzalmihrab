@@ -39,6 +39,8 @@ export const KEYS = {
   books: "books",
   bookMarks: "book-marks",
   bookReader: "book-reader",
+  // The first-visit tours: which were shown, and how many were skipped.
+  tour: "tour",
 } as const;
 type Key = (typeof KEYS)[keyof typeof KEYS];
 

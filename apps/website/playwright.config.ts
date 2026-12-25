@@ -14,6 +14,16 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:4321",
     trace: "retain-on-failure",
+    // The first-visit tours are off, except in their own tests (tour.spec.ts).
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: "http://localhost:4321",
+          localStorage: [{ name: "kunuz:v1:tour", value: JSON.stringify({ off: true }) }],
+        },
+      ],
+    },
     ...(process.env.PW_CHROMIUM_PATH
       ? { launchOptions: { executablePath: process.env.PW_CHROMIUM_PATH } }
       : {}),

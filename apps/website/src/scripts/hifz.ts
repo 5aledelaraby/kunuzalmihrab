@@ -1716,16 +1716,6 @@ function init(D: Data) {
   $("[data-voice-unsupported]").hidden = canVoice || live.supported;
   showModeOptions();
 
-  // ---------- the guide: open on the first visit ----------
-  // (Opened by itself once; it stays one tap away afterwards.)
-  const guide = $<HTMLDetailsElement>("[data-guide]");
-  if (!P.root.guideSeen) {
-    guide.open = true;
-    P.reload();
-    P.root.guideSeen = true;
-    P.save();
-  }
-
   // Leaving the page stops sound and microphones; a recitation under way is kept (hifz/live-ui.ts).
   document.addEventListener(
     "astro:before-swap",

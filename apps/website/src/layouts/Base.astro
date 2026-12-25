@@ -17,6 +17,7 @@ import AudioPlayer from "../components/player/AudioPlayer";
 import SiteSettings from "../components/SiteSettings.astro";
 import InstallGuide from "../components/InstallGuide.astro";
 import InstallPrompt from "../components/InstallPrompt.astro";
+import Tour from "../components/Tour.astro";
 import UiText from "../components/UiText.astro";
 import { defaultRecitation } from "../lib/data";
 import { ENVIRONMENT, SITE_URL, localesFor, policy } from "../lib/site";
@@ -333,6 +334,8 @@ import { sectionStyle } from "../lib/section-style";
       });
       document.addEventListener("astro:page-load", initTheme);
     </script>
+    {/* «Page not found» has no path of its own, like the home page. */}
+    {!(noindex && path === "") && <Tour locale={locale} path={path} />}
     <script>
       import "../scripts/offline-warm";
       import "../scripts/panels";
