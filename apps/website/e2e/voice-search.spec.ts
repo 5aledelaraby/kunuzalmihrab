@@ -177,11 +177,10 @@ test.describe("on iPhone, where the browser's own recognition hears once", () =>
   async function microphone(page: Page) {
     await install(page, "allow");
     await page.addInitScript(() => {
-      const w = window as unknown as { mics: number; ear: Ear };
-      w.mics = 0;
+      const w = window as unknown as { mics: MediaStreamTrack[] };
+      w.mics = [];
       // On the prototype: Safari's engine makes navigator.mediaDevices anew.
       MediaDevices.prototype.getUserMedia = async () => {
-        w.mics++;
         const ctx = new AudioContext();
         const voice = ctx.createOscillator();
         const volume = ctx.createGain();
@@ -191,24 +190,40 @@ test.describe("on iPhone, where the browser's own recognition hears once", () =>
         volume.gain.setValueAtTime(0.002, ctx.currentTime + 1.5);
         voice.connect(volume).connect(out);
         voice.start();
-        const track = out.stream.getTracks()[0]!;
-        const stop = track.stop.bind(track);
-        track.stop = () => {
-          if (track.readyState === "live") w.mics--;
-          stop();
-        };
+        w.mics.push(...out.stream.getTracks());
         return out.stream;
       };
     });
   }
-  const open = (page: Page) => page.evaluate(() => (window as unknown as { mics: number }).mics);
+  const open = (page: Page) =>
+    page.evaluate(
+      () =>
+        (window as unknown as { mics: MediaStreamTrack[] }).mics.filter((t) => t.readyState === "live")
+          .length,
+    );
 
-  test("three searches in a row are heard, each a short recording", async ({ page }) => {
+  test("three searches in a row are heard, each a short recording", ({ page }) => threeInARow(page));
+
+  test.describe("in Chrome with the desktop site, which says it is a Mac", () => {
+    test.use({
+      userAgent:
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/143 Version/11.1.1 Safari/605.1.15",
+    });
+    test("three searches in a row are heard too", async ({ page }) => {
+      await page.addInitScript(() =>
+        Object.defineProperty(Navigator.prototype, "maxTouchPoints", { get: () => 5 }),
+      );
+      await threeInARow(page);
+    });
+  });
+
+  async function threeInARow(page: Page) {
     await microphone(page);
     const sizes: number[] = [];
     const answers = ["الحصري.", "المنشاوي", "العفاسي"];
     await page.route("**/recite?lang=ar", (r) => {
-      sizes.push(r.request().postDataBuffer()!.length);
+      // Safari's engine does not show the test what was sent.
+      sizes.push(r.request().postDataBuffer()?.length ?? 0);
       return r.fulfill({ json: { text: answers[sizes.length - 1], speech: 1, words: [] } });
     });
     await playing(page);
@@ -228,7 +243,7 @@ test.describe("on iPhone, where the browser's own recognition hears once", () =>
     // At most three seconds each (32 KB a second), and never the browser's own recognition.
     for (const size of sizes) expect(size).toBeLessThan(96_044);
     expect((await ear(page)).lang).toBe("");
-  });
+  }
 
   test("the day's allowance used up: it says so, and typing goes on", async ({ page }) => {
     await microphone(page);
