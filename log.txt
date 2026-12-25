@@ -1,0 +1,67 @@
+
+Running 10 tests using 2 workers
+
+  ✓   2 [laptop] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (5.7s)
+  ✓   3 [laptop] › four.spec.ts:27:3 › the account is one line (881ms)
+  ✓   4 [laptop] › four.spec.ts:39:3 › three looks (991ms)
+  ✘   5 [laptop] › four.spec.ts:49:3 › continue reading (6.7s)
+  ✓   1 [iphone] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (16.0s)
+  ✓   7 [iphone] › four.spec.ts:27:3 › the account is one line (2.3s)
+  ✓   8 [iphone] › four.spec.ts:39:3 › three looks (1.2s)
+  ✘   6 [laptop] › four.spec.ts:49:3 › continue reading (retry #1) (6.8s)
+  ✓  10 [laptop] › four.spec.ts:65:3 › the lighter font (766ms)
+  ✓   9 [iphone] › four.spec.ts:49:3 › continue reading (5.0s)
+  ✓  11 [iphone] › four.spec.ts:65:3 › the lighter font (763ms)
+
+
+  1) [laptop] › four.spec.ts:49:3 › continue reading ───────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "18:24"
+    Received: "18:25"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      52 |     await page.goto("/ar/quran/18");
+      53 |     await page.locator('[data-verse="18:24"]').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.19, behavior: "instant" }));
+    > 54 |     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
+         |                                                                                                                         ^
+      55 |     await page.goto("/ar");
+      56 |     const b = page.locator("[data-hero-read]");
+      57 |     await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:54:121
+
+    Error Context: test-results/four-continue-reading-laptop/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "كمّل القراءة · الكهف ٢٣"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 5000ms
+      - waiting for locator('[data-hero-read]')
+        14 × locator resolved to <a data-hero-read="" href="/ar/quran/18#v18-23" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+           - unexpected value "كمّل القراءة · الكهف ٢٣"
+
+
+      55 |     await page.goto("/ar");
+      56 |     const b = page.locator("[data-hero-read]");
+    > 57 |     await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤");
+         |                     ^
+      58 |     await b.scrollIntoViewIfNeeded();
+      59 |     await page.screenshot({ path: shot("continue", info.project.name), type: "jpeg", quality: 80 });
+      60 |     await b.click();
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:57:21
+
+    Error Context: test-results/four-continue-reading-laptop-retry1/error-context.md
+
+  1 failed
+    [laptop] › four.spec.ts:49:3 › continue reading ────────────────────────────────────────────────
+  9 passed (26.9s)
