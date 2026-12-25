@@ -1,0 +1,20 @@
+run a /en 1056 1 section.hero > div.container > div.hero-inner > h1
+run b /en 1071 1 section.hero > div.container > div.hero-inner > h1
+run a /en 3229 0.93 body > div.tour > div.tour-bubble > p#tour-say
+run b /en 1060 1 section.hero > div.container > div.hero-inner > h1
+run a /en 3078 0.94 body > div.tour > div.tour-bubble > p#tour-say
+run b /en 1064 1 section.hero > div.container > div.hero-inner > h1
+run a /en 1069 1 section.hero > div.container > div.hero-inner > h1
+run b /en 1062 1 section.hero > div.container > div.hero-inner > h1
+run a /en 3080 0.94 body > div.tour > div.tour-bubble > p#tour-say
+run b /en 1056 1 section.hero > div.container > div.hero-inner > h1
+run a /en 1050 1 section.hero > div.container > div.hero-inner > h1
+run b /en 1063 1 section.hero > div.container > div.hero-inner > h1
+run a /en 1053 1 section.hero > div.container > div.hero-inner > h1
+run b /en 1053 1 section.hero > div.container > div.hero-inner > h1
+run a /en 3075 0.94 body > div.tour > div.tour-bubble > p#tour-say
+run b /en 1050 1 section.hero > div.container > div.hero-inner > h1
+run a /en 1051 1 section.hero > div.container > div.hero-inner > h1
+run b /en 1050 1 section.hero > div.container > div.hero-inner > h1
+a /en {"score":100,"fcp":1054,"lcp":1070,"tbt":15,"cls":0,"si":2293,"kb":542,"js":106,"css":18,"font":175,"img":216,"el":0,"doc":24,"fetch":1,"req":85}
+b /en {"score":100,"fcp":1060,"lcp":1060,"tbt":9,"cls":0,"si":1063,"kb":542,"js":106,"css":18,"font":175,"img":216,"el":0,"doc":24,"fetch":1,"req":85}

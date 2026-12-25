@@ -1,0 +1,20 @@
+run a /ar/reciters 2265 0.98 body > div.tour > div.tour-bubble > p#tour-say
+run b /ar/reciters 1062 1 body > main#content > div.container > h1
+run a /ar/reciters 1057 1 body > main#content > div.container > h1
+run b /ar/reciters 1056 0.99 body > main#content > div.container > h1
+run a /ar/reciters 2254 0.98 body > div.tour > div.tour-bubble > p#tour-say
+run b /ar/reciters 1053 0.99 body > main#content > div.container > h1
+run a /ar/reciters 1054 1 body > main#content > div.container > h1
+run b /ar/reciters 1051 0.99 body > main#content > div.container > h1
+run a /ar/reciters 1052 1 body > main#content > div.container > h1
+run b /ar/reciters 1057 1 body > main#content > div.container > h1
+run a /ar/reciters 1051 1 body > main#content > div.container > h1
+run b /ar/reciters 1054 1 body > main#content > div.container > h1
+run a /ar/reciters 1052 0.99 body > main#content > div.container > h1
+run b /ar/reciters 1052 1 body > main#content > div.container > h1
+run a /ar/reciters 1052 1 body > main#content > div.container > h1
+run b /ar/reciters 1058 1 body > main#content > div.container > h1
+run a /ar/reciters 2254 0.97 body > div.tour > div.tour-bubble > p#tour-say
+run b /ar/reciters 1054 1 body > main#content > div.container > h1
+a /ar/reciters {"score":100,"fcp":1054,"lcp":1054,"tbt":83,"cls":0,"si":1054,"kb":257,"js":104,"css":16,"font":105,"img":0,"el":0,"doc":30,"fetch":0,"req":47}
+b /ar/reciters {"score":100,"fcp":1054,"lcp":1054,"tbt":75,"cls":0,"si":1054,"kb":257,"js":104,"css":16,"font":105,"img":0,"el":0,"doc":30,"fetch":0,"req":47}
