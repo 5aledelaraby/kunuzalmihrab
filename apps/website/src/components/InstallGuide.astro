@@ -9,14 +9,17 @@ import InstallSteps from "./InstallSteps.astro";
  * not only in a strip that can be closed; the bottom strip stays as the reminder. Nothing shows
  * when the site is already open as an installed app.
  *
+ * 2026-12-25: the owner chose to open the home page with the site's name, so the home page carries the
+ * same one-line row as every other page, right under its first card (pages/[locale]/index.astro).
+ *
  * No part of this depends on where the visitor came from: it renders the same for a visitor from
  * Google, from a link or from the address bar.
  */
 interface Props {
   locale: Locale;
   /**
-   * "card": the full explanation, for the home page.
-   * "line": one collapsed line that opens the same steps, for every other page. The owner asked for
+   * "card": the full explanation, open.
+   * "line": one collapsed line that opens the same steps, for every page. The owner asked for
    * this on 2026-12-23 so a visitor who lands straight on a surah from Google still finds the way
    * in, without the reader being pushed down.
    */
