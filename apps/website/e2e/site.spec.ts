@@ -560,10 +560,10 @@ test.describe("without internet", () => {
         );
     });
     await page.goto("/ar");
-    const icon = page.locator("main img.cicon").first();
-    // Not scrollIntoViewIfNeeded: it waits for the picture to stand still, and these float.
-    const bringIntoView = () => icon.evaluate((img) => img.scrollIntoView({ block: "center" }));
-    await bringIntoView();
+    // The picture floats all the time and never counts as stable: scroll to the tile that holds it.
+    const tile = page.locator("main .tile", { has: page.locator("img.cicon") }).first();
+    const icon = tile.locator("img.cicon");
+    await tile.scrollIntoViewIfNeeded();
     const shown = () => icon.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
     await expect.poll(shown).toBe(true);
     const src = await icon.getAttribute("src");
@@ -572,7 +572,7 @@ test.describe("without internet", () => {
     await context.setOffline(true);
     await page.goto("/ar");
     await expect(page.locator("main h1")).toBeVisible();
-    await bringIntoView();
+    await tile.scrollIntoViewIfNeeded();
     await expect.poll(shown).toBe(true);
     await page.goto("/ar/games");
     await expect(page.locator("main")).toContainText("غير محفوظة على جهازك");
