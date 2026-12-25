@@ -26,11 +26,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: ["fix/offline-test-moving-icons"]
+        ref: ["fix/home-icons-every-visit"]
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ matrix.ref }}
+      - uses: actions/checkout@v4
+        with:
+          path: .lab
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -51,7 +54,8 @@ jobs:
           import base from "./playwright.config";
           export default defineConfig({ ...base, retries: 1, projects: [{ name: "iphone", use: { ...devices["iPhone 15 Pro"] } }] });
           X
-          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts
+          python3 .lab/lab/webkit-mic.py apps/website/e2e
+          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts hifz tajweed-check site keyboard
       - if: always()
         run: cat apps/website/test-results/*/error-context.md 2>/dev/null | head -400
   go:
