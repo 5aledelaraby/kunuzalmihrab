@@ -236,16 +236,18 @@ import { sectionStyle } from "../lib/section-style";
           }
         }
         /**
-         * Which install steps this visitor needs (components/InstallGuide.astro shows them with CSS).
-         * Decided here, before the first paint: when a later script un-hid the card, it pushed the
-         * whole first screen down (layout shift 0.30 on the home page, 24 Dec 2026).
+         * The device in hand and whether installing is possible from here (components/InstallGuide.astro
+         * and InstallSteps.astro show the right lines with CSS). Decided here, before the first paint:
+         * when a later script un-hid the card, it pushed the whole first screen down (24 Dec 2026).
          */
         function install() {
           var d = document.documentElement;
           var ua = navigator.userAgent;
-          var ios = /iPhone|iPad|iPod/.test(ua);
-          var android = /Android/.test(ua);
-          var kind = "other";
+          // The rule of lib/device.ts: with the desktop site asked for, Chrome on an iPhone says it is a
+          // Mac, and only the touch screen gives it away.
+          var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+          d.dataset.device = apple ? "iphone" : /Android/.test(ua) ? "android" : "computer";
+          var kind = "browser";
           if (
             matchMedia("(display-mode: standalone)").matches ||
             matchMedia("(display-mode: fullscreen)").matches ||
@@ -260,10 +262,6 @@ import { sectionStyle } from "../lib/section-style";
               // storage blocked: the line shows
             }
           } else if (/FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|Snapchat|Twitter|GSA\//i.test(ua)) kind = "in-app";
-          else if (ios) kind = /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua) ? "ios-safari" : "ios-other";
-          else if (android)
-            kind = /Chrome\/\d+/.test(ua) && !/EdgA|OPR\/|SamsungBrowser|Firefox/.test(ua) ? "android-chrome" : "android-other";
-          else if (!/Mobile/i.test(ua) && /Windows NT|Macintosh|X11|CrOS|Linux/.test(ua)) kind = "desktop";
           d.dataset.install = kind;
         }
         apply();
@@ -297,7 +295,7 @@ import { sectionStyle } from "../lib/section-style";
       {/* Every page except the home page, which has the same row under its first card: one collapsed row
           that opens the per-device steps, so a visitor landing straight on a surah from Google finds the
           way in without the text being pushed down. */}
-      {path !== "" && <InstallGuide locale={locale} variant="line" />}
+      {path !== "" && <InstallGuide locale={locale} />}
       <slot />
     </main>
     <Footer locale={locale} />

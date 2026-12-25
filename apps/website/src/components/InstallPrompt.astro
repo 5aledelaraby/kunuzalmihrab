@@ -23,8 +23,6 @@ const T = {
   inapp: t(locale, "install.promptInApp"),
   // A desktop browser installs from the address bar; the line says where the icon is.
   desktop: t(locale, "install.promptDesktop"),
-  // Anything else: one clear way to the steps page.
-  howLine: t(locale, "install.howInstall"),
   // Android Chrome can also stay silent for a while: this line still leads to the steps page.
   android: t(locale, "install.promptAndroid"),
   add: t(locale, "install.add"),
@@ -46,7 +44,6 @@ const T = {
   <p class="ib-ios" data-install-inapp hidden>{T.inapp}</p>
   <p class="ib-ios" data-install-android hidden>{T.android}</p>
   <p class="ib-ios" data-install-desktop hidden>{T.desktop}</p>
-  <p class="ib-ios" data-install-howline hidden>{T.howLine}</p>
   <button type="button" class="ib-add" data-install-add hidden>{T.add}</button>
   <a class="ib-how" href={`/${locale}/install`}>{T.how}</a>
   <button type="button" class="ib-close" data-install-close aria-label={T.close}>
@@ -90,25 +87,8 @@ const T = {
     matchMedia("(display-mode: fullscreen)").matches ||
     (navigator as unknown as { standalone?: boolean }).standalone === true;
 
-  /** Facebook, Instagram, TikTok, LINE, Snapchat and X open links in their own web view, where no
-   *  install prompt exists at all: the visitor has to move to a real browser first. */
-  const inApp = () =>
-    /FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|Snapchat|Twitter/i.test(navigator.userAgent);
-
-  /** A desktop browser: it can install the site, but from its own address bar. */
-  const desktop = () =>
-    !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) &&
-    /Windows NT|Macintosh|X11|CrOS|Linux/.test(navigator.userAgent);
-
-  /** Android Chrome, where beforeinstallprompt should arrive but can stay silent. */
-  const androidChrome = () =>
-    /Android/.test(navigator.userAgent) &&
-    /Chrome\/\d+/.test(navigator.userAgent) &&
-    !/EdgA|OPR\/|SamsungBrowser|CriOS|Firefox/i.test(navigator.userAgent);
-
-  /** iPhone/iPad Safari, where no beforeinstallprompt exists and the Share sheet is the way in. */
-  const iosSafari = () =>
-    /iPhone|iPad|iPod/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
+  // The device and the in-app browsers are told apart once, in the page head (layouts/Base.astro).
+  const root = document.documentElement;
 
   const allowed = () => {
     if (installed()) return false;
@@ -123,7 +103,6 @@ const T = {
   /** Room for the strip, so it never sits on top of the page: the body grows by this much. */
   function reserveRoom() {
     const bar = document.querySelector<HTMLElement>("[data-install-bar]");
-    const root = document.documentElement;
     if (!bar || bar.hidden) {
       root.style.removeProperty("--install-bar-space");
       return;
@@ -134,7 +113,7 @@ const T = {
   type InstallEvent = Event & { prompt?: () => Promise<void>; userChoice?: Promise<{ outcome: string }> };
   let deferred: InstallEvent | null = null;
 
-  type Kind = "add" | "ios" | "inapp" | "android" | "desktop" | "how";
+  type Kind = "add" | "ios" | "inapp" | "android" | "desktop";
 
   function paint(kind: Kind) {
     const bar = document.querySelector<HTMLElement>("[data-install-bar]");
@@ -144,7 +123,6 @@ const T = {
     const inapp = bar.querySelector<HTMLElement>("[data-install-inapp]");
     const android = bar.querySelector<HTMLElement>("[data-install-android]");
     const desk = bar.querySelector<HTMLElement>("[data-install-desktop]");
-    const how = bar.querySelector<HTMLElement>("[data-install-howline]");
     const text = bar.querySelector<HTMLElement>("[data-install-text]");
     // One variant at a time: the prompt wins over every fallback line.
     if (text) text.hidden = kind !== "add";
@@ -153,18 +131,43 @@ const T = {
     if (inapp) inapp.hidden = kind !== "inapp";
     if (android) android.hidden = kind !== "android";
     if (desk) desk.hidden = kind !== "desktop";
-    if (how) how.hidden = kind !== "how";
     bar.hidden = false;
     reserveRoom();
     save({ shown: Date.now() });
+  }
+
+  /** The browser can install by itself: the steps (InstallSteps.astro) give way to one button. */
+  function offer() {
+    if (deferred) root.dataset.canInstall = root.dataset.device ?? "";
+    else delete root.dataset.canInstall;
   }
 
   // Chrome/Edge/Android: the browser says the site is installable, and hands over the prompt to open.
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferred = e as InstallEvent;
+    offer();
     paint("add");
   });
+
+  /** Opens the browser's own question, from the strip or from the steps. */
+  async function ask() {
+    if (!deferred?.prompt) return;
+    await deferred.prompt();
+    const choice = await deferred.userChoice?.catch(() => null);
+    deferred = null;
+    offer();
+    const bar = document.querySelector<HTMLElement>("[data-install-bar]");
+    if (bar) bar.hidden = true;
+    reserveRoom();
+    if (choice?.outcome === "accepted") save({ installed: true });
+    else save({ shown: Date.now() });
+  }
+  document.addEventListener("click", (e) => {
+    if ((e.target as Element | null)?.closest("[data-install-now]")) void ask();
+  });
+  // A page that comes without a full load starts with fresh marks on <html>.
+  document.addEventListener("astro:after-swap", offer);
 
   window.addEventListener("appinstalled", () => {
     save({ installed: true });
@@ -184,24 +187,15 @@ const T = {
       reserveRoom();
     });
 
-    bar.querySelector<HTMLElement>("[data-install-add]")?.addEventListener("click", async () => {
-      if (!deferred?.prompt) return;
-      await deferred.prompt();
-      const choice = await deferred.userChoice?.catch(() => null);
-      deferred = null;
-      bar.hidden = true;
-      reserveRoom();
-      if (choice?.outcome === "accepted") save({ installed: true });
-      else save({ shown: Date.now() });
-    });
+    bar.querySelector<HTMLElement>("[data-install-add]")?.addEventListener("click", () => void ask());
 
     // iOS has no install event: one line about the Share sheet, under the same rules.
-    if (iosSafari()) return paint("ios");
+    if (root.dataset.device === "iphone" && root.dataset.install !== "in-app") return paint("ios");
     // In-app browsers never fire the event, so say that instead of showing nothing.
-    if (inApp()) return paint("inapp");
+    if (root.dataset.install === "in-app") return paint("inapp");
     // Everywhere else the event normally arrives within a second. If it never comes, the strip still
     // shows the right way in for this browser, so a visitor is never left with nothing.
-    const fallback: Kind = androidChrome() ? "android" : desktop() ? "desktop" : "how";
+    const fallback: Kind = root.dataset.device === "android" ? "android" : "desktop";
     // 2s, not 5: the strip is the second place the owner wants the way in to be found, and five
     // seconds of an empty bottom edge read as "there is nothing here". If Chrome's event arrives
     // after the fallback line is painted, the listener above still swaps in the "أضف" button.
