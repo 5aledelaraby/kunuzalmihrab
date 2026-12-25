@@ -71,6 +71,8 @@ export function startTour(all: TourStep[], words: Words, told: Told): (() => voi
   let at = 0;
   let el: HTMLElement | null = null;
   let frame = 0;
+  let still = 0;
+  let lastY = scrollY;
   let over = false;
 
   /** Follows the control: pages shift while they load, and the visitor may scroll. */
@@ -85,6 +87,11 @@ export function startTour(all: TourStep[], words: Words, told: Told): (() => voi
     }
     const wide = document.documentElement.clientWidth;
     const high = innerHeight;
+    // Something above it finished loading and pushed it out of the screen: it is brought back.
+    const lost = scrollY === lastY && !stays(el) && (r.bottom < 0 || r.top > high);
+    lastY = scrollY;
+    still = lost ? still + 1 : 0;
+    if (still === 20 && el) bring(el);
     // Of a control as tall as the screen only the first part is framed, so that the bubble has room.
     const top = r.top - 6;
     const left = Math.max(r.left - 6, 4);
@@ -111,7 +118,9 @@ export function startTour(all: TourStep[], words: Words, told: Told): (() => voi
     if (r.top > TOP && Math.min(r.bottom, r.top + innerHeight * 0.45) < innerHeight - FOOT) return;
     const y =
       scrollY + r.top - Math.max(TOP + 20, (innerHeight - FOOT - Math.min(r.height, innerHeight * 0.45)) / 2);
-    scrollTo({ top: Math.max(y, 0), behavior: calm() ? "instant" : "smooth" });
+    // A long way is not glided over: the eye would have to wait for the bubble.
+    const far = Math.abs(y - scrollY) > innerHeight * 1.5;
+    scrollTo({ top: Math.max(y, 0), behavior: far || calm() ? "instant" : "smooth" });
   }
 
   function go(to: number) {
