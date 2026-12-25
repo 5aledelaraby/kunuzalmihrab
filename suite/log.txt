@@ -1,0 +1,260 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 36 tests using 2 workers
+
+  ✓   1 [iphone] › e2e/continue.spec.ts:48:1 › the saved place is the ayah being read, also after a small move up or down (6.4s)
+  ✓   2 [iphone] › e2e/continue.spec.ts:28:1 › the first visit has the usual words, and a place left in a surah comes back on the button (16.5s)
+  ✓   4 [iphone] › e2e/continue.spec.ts:78:1 › the place is written in the page's language, beside the one of the recitation (2.6s)
+  ✓   5 [iphone] › e2e/continue.spec.ts:92:1 › a saved place that is not one changes nothing (2.3s)
+  ✘   3 [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place (19.0s)
+  ✓   6 [iphone] › e2e/continue.spec.ts:99:1 › coming back to the home page inside a visit brings the newest place (4.6s)
+  ✓   8 [iphone] › e2e/continue.spec.ts:48:1 › the saved place is the ayah being read, also after a small move up or down (3.8s)
+  ✓   7 [iphone] › e2e/continue.spec.ts:28:1 › the first visit has the usual words, and a place left in a surah comes back on the button (9.3s)
+  ✓  10 [iphone] › e2e/continue.spec.ts:78:1 › the place is written in the page's language, beside the one of the recitation (3.2s)
+  ✓  11 [iphone] › e2e/continue.spec.ts:92:1 › a saved place that is not one changes nothing (2.0s)
+  ✓  12 [iphone] › e2e/continue.spec.ts:99:1 › coming back to the home page inside a visit brings the newest place (4.0s)
+  ✘   9 [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place (16.1s)
+  ✓  14 [iphone] › e2e/continue.spec.ts:48:1 › the saved place is the ayah being read, also after a small move up or down (3.9s)
+  ✓  13 [iphone] › e2e/continue.spec.ts:28:1 › the first visit has the usual words, and a place left in a surah comes back on the button (8.7s)
+  ✓  16 [iphone] › e2e/continue.spec.ts:78:1 › the place is written in the page's language, beside the one of the recitation (3.5s)
+  ✓  17 [iphone] › e2e/continue.spec.ts:92:1 › a saved place that is not one changes nothing (2.6s)
+  ✓  18 [iphone] › e2e/continue.spec.ts:99:1 › coming back to the home page inside a visit brings the newest place (3.8s)
+  ✘  15 [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place (15.8s)
+  ✓  20 [iphone] › e2e/continue.spec.ts:48:1 › the saved place is the ayah being read, also after a small move up or down (3.9s)
+  ✓  19 [iphone] › e2e/continue.spec.ts:28:1 › the first visit has the usual words, and a place left in a surah comes back on the button (8.1s)
+  ✓  22 [iphone] › e2e/continue.spec.ts:78:1 › the place is written in the page's language, beside the one of the recitation (3.3s)
+  ✓  23 [iphone] › e2e/continue.spec.ts:92:1 › a saved place that is not one changes nothing (2.7s)
+  ✓  24 [iphone] › e2e/continue.spec.ts:99:1 › coming back to the home page inside a visit brings the newest place (3.4s)
+  ✘  21 [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place (16.4s)
+  ✓  25 [iphone] › e2e/continue.spec.ts:28:1 › the first visit has the usual words, and a place left in a surah comes back on the button (7.5s)
+  ✓  26 [iphone] › e2e/continue.spec.ts:48:1 › the saved place is the ayah being read, also after a small move up or down (3.8s)
+  ✓  28 [iphone] › e2e/continue.spec.ts:78:1 › the place is written in the page's language, beside the one of the recitation (3.3s)
+  ✓  29 [iphone] › e2e/continue.spec.ts:92:1 › a saved place that is not one changes nothing (2.6s)
+  ✓  30 [iphone] › e2e/continue.spec.ts:99:1 › coming back to the home page inside a visit brings the newest place (3.4s)
+  ✘  27 [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place (16.1s)
+  ✓  31 [iphone] › e2e/continue.spec.ts:28:1 › the first visit has the usual words, and a place left in a surah comes back on the button (7.5s)
+  ✓  32 [iphone] › e2e/continue.spec.ts:48:1 › the saved place is the ayah being read, also after a small move up or down (3.6s)
+  ✓  34 [iphone] › e2e/continue.spec.ts:78:1 › the place is written in the page's language, beside the one of the recitation (3.2s)
+  ✓  35 [iphone] › e2e/continue.spec.ts:92:1 › a saved place that is not one changes nothing (2.7s)
+  ✓  36 [iphone] › e2e/continue.spec.ts:99:1 › coming back to the home page inside a visit brings the newest place (3.7s)
+  ✘  33 [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place (16.3s)
+
+
+  1) [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "ابدأ القراءة"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 5000ms
+      - waiting for locator('[data-hero-read]')
+        7 × locator resolved to <a href="/ar/quran" data-hero-read="" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+          - unexpected value "ابدأ القراءة"
+
+
+      65 |   for (let i = 0; i < 3; i++) {
+      66 |     await (i === 0 ? page.goto("/ar") : page.locator("header .brand").click());
+    > 67 |     await expect(read(page)).toHaveText("كمّل القراءة · الكهف ٢٤");
+         |                              ^
+      68 |     await read(page).click();
+      69 |     await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15_000 });
+      70 |     await page.waitForTimeout(3500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/continue.spec.ts:67:30
+
+    Error Context: test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "ابدأ القراءة"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 5000ms
+      - waiting for locator('[data-hero-read]')
+        9 × locator resolved to <a href="/ar/quran" data-hero-read="" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+          - unexpected value "ابدأ القراءة"
+
+
+      65 |   for (let i = 0; i < 3; i++) {
+      66 |     await (i === 0 ? page.goto("/ar") : page.locator("header .brand").click());
+    > 67 |     await expect(read(page)).toHaveText("كمّل القراءة · الكهف ٢٤");
+         |                              ^
+      68 |     await read(page).click();
+      69 |     await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15_000 });
+      70 |     await page.waitForTimeout(3500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/continue.spec.ts:67:30
+
+    Error Context: test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone-repeat1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone-repeat1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone-repeat1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "ابدأ القراءة"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 5000ms
+      - waiting for locator('[data-hero-read]')
+        6 × locator resolved to <a href="/ar/quran" data-hero-read="" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+          - unexpected value "ابدأ القراءة"
+
+
+      65 |   for (let i = 0; i < 3; i++) {
+      66 |     await (i === 0 ? page.goto("/ar") : page.locator("header .brand").click());
+    > 67 |     await expect(read(page)).toHaveText("كمّل القراءة · الكهف ٢٤");
+         |                              ^
+      68 |     await read(page).click();
+      69 |     await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15_000 });
+      70 |     await page.waitForTimeout(3500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/continue.spec.ts:67:30
+
+    Error Context: test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone-repeat2/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone-repeat2/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone-repeat2/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "ابدأ القراءة"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 5000ms
+      - waiting for locator('[data-hero-read]')
+        8 × locator resolved to <a href="/ar/quran" data-hero-read="" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+          - unexpected value "ابدأ القراءة"
+
+
+      65 |   for (let i = 0; i < 3; i++) {
+      66 |     await (i === 0 ? page.goto("/ar") : page.locator("header .brand").click());
+    > 67 |     await expect(read(page)).toHaveText("كمّل القراءة · الكهف ٢٤");
+         |                              ^
+      68 |     await read(page).click();
+      69 |     await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15_000 });
+      70 |     await page.waitForTimeout(3500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/continue.spec.ts:67:30
+
+    Error Context: test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone-repeat3/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone-repeat3/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone-repeat3/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "ابدأ القراءة"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 5000ms
+      - waiting for locator('[data-hero-read]')
+        8 × locator resolved to <a href="/ar/quran" data-hero-read="" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+          - unexpected value "ابدأ القراءة"
+
+
+      65 |   for (let i = 0; i < 3; i++) {
+      66 |     await (i === 0 ? page.goto("/ar") : page.locator("header .brand").click());
+    > 67 |     await expect(read(page)).toHaveText("كمّل القراءة · الكهف ٢٤");
+         |                              ^
+      68 |     await read(page).click();
+      69 |     await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15_000 });
+      70 |     await page.waitForTimeout(3500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/continue.spec.ts:67:30
+
+    Error Context: test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone-repeat4/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone-repeat4/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone-repeat4/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-hero-read]')
+    Expected: "كمّل القراءة · الكهف ٢٤"
+    Received: "ابدأ القراءة"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-hero-read]') with timeout 5000ms
+      - waiting for locator('[data-hero-read]')
+        11 × locator resolved to <a href="/ar/quran" data-hero-read="" data-astro-cid-5qqjv3h6="" class="btn btn-lg btn-glass">…</a>
+           - unexpected value "ابدأ القراءة"
+
+
+      65 |   for (let i = 0; i < 3; i++) {
+      66 |     await (i === 0 ? page.goto("/ar") : page.locator("header .brand").click());
+    > 67 |     await expect(read(page)).toHaveText("كمّل القراءة · الكهف ٢٤");
+         |                              ^
+      68 |     await read(page).click();
+      69 |     await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15_000 });
+      70 |     await page.waitForTimeout(3500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/continue.spec.ts:67:30
+
+    Error Context: test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone-repeat5/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone-repeat5/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/continue-coming-back-to-th-2c442-again-never-moves-the-place-iphone-repeat5/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6 failed
+    [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place 
+    [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place 
+    [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place 
+    [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place 
+    [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place 
+    [iphone] › e2e/continue.spec.ts:59:1 › coming back to the ayah again and again never moves the place 
+  30 passed (2.3m)
