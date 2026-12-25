@@ -1,0 +1,48 @@
+name: Lab, player on Chrome and Safari's engine (temporary)
+on:
+  push:
+    branches: ["lab/listen"]
+permissions:
+  contents: read
+jobs:
+  player:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: before, ref: "380c498ab9dd57663859fca59cefdf8976b48e6e", specs: "player-place" }
+          - { name: after, ref: "602792fd3049801950cd23e4b42a4b6a636a0933", specs: "player-place audio keyboard reading-tools site books" }
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: bash scripts/fetch-private-data.sh
+        env:
+          DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
+      - run: pnpm --filter @mihrab/website exec playwright install --with-deps webkit chromium > /dev/null
+      - run: |
+          pnpm db:seed:generate > /dev/null
+          pnpm --filter @mihrab/api db:local:reset > /dev/null
+          pnpm --filter @mihrab/website build > /tmp/build.log 2>&1 || { tail -50 /tmp/build.log; exit 1; }
+      - run: |
+          cat > apps/website/playwright.lab.config.ts <<'X'
+          import { defineConfig, devices } from "@playwright/test";
+          import base from "./playwright.config";
+          export default defineConfig({ ...base, retries: 0, projects: [
+            { name: "iphone", use: { ...devices["iPhone 15 Pro"] } },
+            { name: "chrome", testMatch: /player-place/, use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } } },
+            { name: "android", testMatch: /player-place/, use: { ...devices["Pixel 7"] } },
+          ] });
+          X
+          cd apps/website && pnpm exec playwright test -c playwright.lab.config.ts ${{ matrix.specs }}
+      - if: always()
+        run: cat apps/website/test-results/*/error-context.md 2>/dev/null | head -300
