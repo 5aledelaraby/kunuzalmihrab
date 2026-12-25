@@ -1,11 +1,11 @@
 name: Lab look and speed (temporary)
 on:
   push:
-    branches: ["lab/polish"]
+    branches: ["lab/home"]
 permissions:
   contents: write
 concurrency:
-  group: lab-polish-${{ github.sha }}
+  group: lab-home-${{ github.sha }}
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -158,4 +158,4 @@ jobs:
       - run: |
           cd /tmp/out && git init -q && git config user.name lab && git config user.email lab@users.noreply.github.com
           git add -A && git commit -qm "lab results"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/lab-results/polish-${{ github.run_number }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/lab-results/home-${{ github.run_number }}
