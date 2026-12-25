@@ -34,19 +34,23 @@ function floor(): number {
   return innerHeight - top + GAP;
 }
 
-/** Is there something to press under the button? Looked up at its middle and its four corners. */
+/**
+ * Would the button lie on something small that can be pressed? Looked up at sixteen points, closer together than any
+ * control is wide. A row that fills the screen (a surah, a reciter) does not count: most of it stays free.
+ */
 function covers(button: HTMLElement): boolean {
-  const { left, right, top, bottom } = button.getBoundingClientRect();
-  const points = [
-    [(left + right) / 2, (top + bottom) / 2],
-    [left, top],
-    [right, top],
-    [left, bottom],
-    [right, bottom],
-  ];
-  return points.some(([x, y]) =>
-    document.elementsFromPoint(x!, y!).some((el) => !button.contains(el) && el.closest(PRESSABLE)),
-  );
+  const { left, top, width, height } = button.getBoundingClientRect();
+  const wide = innerWidth * 0.6;
+  const under = new Set<Element>();
+  for (let i = 0; i < 16; i++) {
+    const x = left + (width * (i % 4)) / 3;
+    const y = top + (height * (i >> 2)) / 3;
+    for (const el of document.elementsFromPoint(x, y)) under.add(el);
+  }
+  return [...under].some((el) => {
+    const control = button.contains(el) ? null : el.closest(PRESSABLE);
+    return !!control && control.getBoundingClientRect().width < wide;
+  });
 }
 
 /** The page has stopped: find a clear place, let the button be pressed, and leave after a moment. */
@@ -72,7 +76,7 @@ addEventListener(
   () => {
     const now = performance.now();
     // A page still gliding after the finger has left it goes on moving by hand; the player's own scrolling does not.
-    if (now - hand > 300 && now - moved > 150) return;
+    if (now - hand > 500 && now - moved > 150) return;
     moved = now;
     const button = find();
     if (!button) return;
@@ -107,6 +111,11 @@ document.addEventListener("click", (e) => {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!calm) scrollTo({ top: Math.min(scrollY, innerHeight), behavior: "instant" });
   scrollTo({ top: 0, behavior: calm ? "instant" : "smooth" });
+  // Safari can end a glide early when a bar on the page folds on the way.
+  const from = hand;
+  setTimeout(() => {
+    if (hand === from) scrollTo({ top: 0, behavior: "instant" });
+  }, 900);
   // From the keyboard, the next Tab starts from the top as well.
   if (e.detail === 0) document.getElementById("content")?.focus({ preventScroll: true });
 });

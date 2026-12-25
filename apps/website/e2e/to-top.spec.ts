@@ -35,13 +35,12 @@ test("the button never lies on the player or on an ayah's own buttons", async ({
   await page.locator("[data-play-surah]").first().click();
   await expect(page.locator(".player")).toBeVisible();
   await far(page);
-  let seen = 0;
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 6; i++) {
     await page.mouse.wheel(0, 137);
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(300); // the page moves, and the button with it
+    await expect(button(page)).toHaveAttribute("data-to-top", "ready");
     const under = await page.evaluate(() => {
       const b = document.querySelector<HTMLElement>("[data-to-top]")!;
-      if (b.dataset.toTop !== "ready") return null;
       const r = b.getBoundingClientRect();
       const hit = (el: Element) => {
         const o = el.getBoundingClientRect();
@@ -53,9 +52,6 @@ test("the button never lies on the player or on an ayah's own buttons", async ({
         .filter(hit)
         .map((el) => el.outerHTML.slice(0, 120));
     });
-    if (!under) continue;
-    seen += 1;
     expect(under).toEqual([]);
   }
-  expect(seen).toBeGreaterThan(3);
 });
