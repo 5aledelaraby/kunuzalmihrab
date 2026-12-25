@@ -1,1 +1,1 @@
-{"a":"lab/seven-base","b":"lab/seven-all","speed":["/ar","/ar/quran/18","/ar/quran/36","/fa","/en/quran/18"],"jobs":[["speed","chromium",5],["seven","webkit",1],["seven","chromium",1]],"suite":"lab/seven-all","specs":"continue.spec quran-id reading-tools.spec site.spec audio.spec tour.spec books.spec"}
+{"a":"lab/seven-base","b":"lab/seven-all","speed":["/ar","/ar/quran/36","/fa"],"jobs":[["speed","chromium",3],["seven","webkit",1]],"suite":"lab/seven-all","repeat":10,"specs":"audio.spec.ts:123 continue.spec"}
