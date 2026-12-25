@@ -379,7 +379,7 @@ test.describe("reciter picker and listening from an ayah", () => {
     const picker = page.locator("[data-recitation-picker]");
     const groups = (await openReciters(page)).locator("[role=group]");
     // Quran.com recitations (word by word) first, then ayah follow-along, then the rest.
-    await expect(groups.locator(".rp-title")).toHaveText([
+    await expect(groups.locator(".sl-title")).toHaveText([
       "مع تتبّع كلمة بكلمة (Quran.com)",
       "مع تتبّع الآيات",
       "تلاوات أخرى",
@@ -387,7 +387,7 @@ test.describe("reciter picker and listening from an ayah", () => {
     await expect(groups.nth(1).locator("[role=option]")).toHaveCount(1);
     expect(await groups.locator("[role=option]").count()).toBeGreaterThan(50);
     const other = groups.nth(2).locator("[role=option]").first();
-    const id = await other.getAttribute("data-recitation");
+    const id = await other.getAttribute("data-value");
     await other.click();
     await expect(picker).toHaveAttribute("data-value", id ?? "");
     await page.reload();
@@ -431,7 +431,7 @@ test.describe("reciter picker and listening from an ayah", () => {
     await page.keyboard.press("ArrowDown");
     const row = sheet.locator("[role=option]:focus");
     await expect(row).toContainText(/abdul ?bas[ei]t/i);
-    const id = await row.getAttribute("data-recitation");
+    const id = await row.getAttribute("data-value");
     await page.keyboard.press("Enter");
     await expect(sheet).toBeHidden();
     await expect(picker).toHaveAttribute("data-value", id ?? "");

@@ -40,6 +40,7 @@ import {
 } from "./hifz/ui";
 import { voiceSupported } from "./hifz/voice";
 import { tx } from "./hifz/tx";
+import { reciterField } from "./reciter-field";
 
 type Timed = { ayah: number; start: number; end: number; words?: [number, number, number][] };
 
@@ -348,6 +349,7 @@ function init(D: Data) {
         const want =
           P.me.reciter && recs.some((r) => String(r.id) === P.me.reciter) ? P.me.reciter : "900007";
         sel.reciter.value = recs.some((r) => String(r.id) === want) ? want : String(recs[0]?.id ?? "");
+        return reciterField(sel.reciter, (r) => ok.has(r.id));
       })
       .catch((e) => console.warn("[kunuz-al-mihrab] reciters unavailable", e));
   let ready = loadReciters();

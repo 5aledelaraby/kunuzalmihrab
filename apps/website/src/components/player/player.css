@@ -79,13 +79,18 @@
   font-variant-numeric: tabular-nums;
   flex: none;
 }
-/* The title: tapping it opens the full "now playing" view. */
-.player-read {
+/* The title opens the full "now playing" view; the reciter's name opens the list of reciters. */
+.player-now {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+}
+.player-read,
+.player-who {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   min-inline-size: 0;
-  overflow: hidden;
   white-space: nowrap;
   padding: 0.15rem 0.4rem;
   border: 0;
@@ -95,6 +100,33 @@
   font: inherit;
   cursor: pointer;
 }
+.player-read {
+  flex: none;
+}
+.player-read,
+.player-who,
+.np-who {
+  position: relative;
+  z-index: 1;
+  min-block-size: 2.1rem;
+}
+/* A finger finds them a little past their edges too. */
+.player-read::after,
+.player-who::after,
+.np-who::after {
+  content: "";
+  position: absolute;
+  inset: -0.25rem 0;
+}
+.player-who svg,
+.np-who svg {
+  flex: none;
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  color: var(--color-link);
+}
+.player-who:hover,
+.np-who:hover,
 .player-read:hover {
   background: color-mix(in srgb, var(--color-text) 6%, transparent);
 }
@@ -316,43 +348,31 @@
   color: var(--color-link);
   font-weight: 700;
 }
-.rec-group h3 {
-  margin: var(--space-3) 0 var(--space-1);
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-}
-.rec-group ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.rec {
+/* The reciters: the head stays, the list under it scrolls (styles/search-list.css). */
+.player-sheet.is-list {
+  --sl-bg: var(--color-surface);
+  --sl-tint: var(--color-surface-alt);
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: var(--space-2);
-  inline-size: 100%;
-  min-block-size: 3rem;
-  padding: var(--space-2);
-  border: 0;
-  border-radius: var(--radius-md);
-  background: none;
-  color: inherit;
-  text-align: start;
-  cursor: pointer;
-  font-size: var(--text-md);
+  block-size: 78vh;
+  overflow: hidden;
+  padding-block-end: env(safe-area-inset-bottom);
 }
-.rec:hover,
-.rec[aria-current="true"] {
-  background: var(--color-surface-alt);
-}
-.rec .check {
-  inline-size: 1.25rem;
+.player-sheet.is-list .sheet-head {
+  position: static;
   flex: none;
-  color: var(--color-link);
-  font-weight: 700;
+  margin: 0;
+  border: 0;
 }
-.rec .muted {
-  color: var(--color-text-muted);
+.player-sheet.is-list .list-body[hidden] {
+  display: none;
+}
+@media (min-width: 48.01rem) {
+  .player-sheet.is-list {
+    block-size: min(36rem, 100vh - 9rem);
+    padding-block-end: var(--space-2);
+  }
 }
 .player-toast {
   position: fixed;
@@ -449,6 +469,19 @@
   margin: 0;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
+}
+.np-who {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-inline-size: 100%;
+  padding: 0.2rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-text) 5%, transparent);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 .np-ayah {
   display: grid;
