@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { stubAudio } from "./helpers";
 
 const text = (page: Page) => page.locator("[data-text]");
 
@@ -90,6 +91,22 @@ test("words are found across the books, and a result opens its book there", asyn
   await first.click();
   await expect(page).toHaveURL(/\/ar\/books\/[a-z0-9-]+#\d+/);
   await expect(text(page).locator("p").first()).toBeVisible();
+});
+
+test("with a recitation open, the book's bar and a paragraph's actions stay in reach", async ({ page }) => {
+  await stubAudio(page);
+  await page.goto("/ar/quran/112");
+  await page.locator("[data-play-surah]").click();
+  await expect(page.locator(".player")).toBeVisible();
+  await page.goto("/ar/books/riyad-salihin#3");
+  await expect(page.locator(".player")).toBeVisible();
+  // Real clicks: they fail when the player lies over the button.
+  await page.locator("[data-bottom] [data-next]").click();
+  await expect(page).toHaveURL(/#4/);
+  await text(page).locator("p[data-b]").nth(1).click();
+  await page.locator("[data-do=mark]").click();
+  await page.goto("/ar/books");
+  await expect(page.locator("[data-marks] a").first()).toHaveAttribute("href", /riyad-salihin#4/);
 });
 
 test("a paragraph is bookmarked and found again on the library's front page", async ({ page }) => {
