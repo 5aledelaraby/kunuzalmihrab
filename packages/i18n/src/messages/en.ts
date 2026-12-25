@@ -200,7 +200,7 @@ export const en: Record<MessageKey, string> = {
   "quran.prevHizb": "Previous hizb",
   "quran.nextHizb": "Next hizb",
   "nav.bookmarks": "Saved ayahs",
-  "nav.duas": "“Our Lord” in the Quran",
+  "nav.duas": "Duas of the Quran",
   "nav.game": "Test your memorization",
   "nav.tajweed": "Learn tajweed",
   "group.quran": "The Quran",

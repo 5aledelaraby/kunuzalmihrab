@@ -12,6 +12,7 @@ import AyahList from "../../components/AyahList.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { ayahs } from "../../lib/data";
+import { QURAN_DUAS } from "../../lib/quran-duas";
 import { SITE_URL, assertLocale, localePaths, policy } from "../../lib/site";
 import { pageSeo } from "../../lib/page-seo";
 
@@ -21,7 +22,9 @@ const ar = locale === "ar";
 const VOCATIVE = /رَب(?:َّ|َّ)نَا/;
 const NOT_A_CALL = new Set(["25:21"]);
 const list = ayahs.filter((a) => VOCATIVE.test(a.textUthmani) && !NOT_A_CALL.has(a.key));
-const title = ar ? "«ربّنا» في القرآن الكريم" : locale === "en" ? "“Our Lord” in the Quran" : t(locale, "nav.duas");
+/** Arabic and English also have a page per dua (lib/quran-duas.ts): the calls «ربّنا» come after them. */
+const full = ar || locale === "en";
+const title = ar ? "أدعية القرآن الكريم" : full ? "Duas of the Quran" : t(locale, "nav.duas");
 const intro = t(locale, "duas.intro", { n: ar ? `${formatNumber(locale, list.length)} ${ayahWord(list.length)}` : formatNumber(locale, list.length) });
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = policy.quranText ? [{
@@ -55,13 +58,46 @@ const jsonLd = policy.quranText ? [{
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/duas` }]} />
     <header class="surah-head">
       <h1>{title}</h1>
-      <p class="muted">{intro}</p>
+      {!full && <p class="muted">{intro}</p>}
     </header>
+    {full && (
+      <nav aria-labelledby="qd-title">
+        <h2 id="qd-title">{ar ? "أدعية الأنبياء والصالحين" : "Duas of the prophets and the righteous"}</h2>
+        <ul class="qd-links">
+          {QURAN_DUAS.map((d) => (
+            <li>
+              <a class="btn" href={`/${locale}/duas/${d.slug}`}>{ar ? d.ar.name : d.en.name}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
     {ar && (
       <p>
         <a href="/ar/adhkar#adhkar-pages">أذكار وأدعية مكتوبة من الحديث</a>
       </p>
     )}
+    {full && (
+      <>
+        <h2 id="rabbana">{ar ? "«ربّنا» في القرآن الكريم" : "“Our Lord” in the Quran"}</h2>
+        <p class="muted">{intro}</p>
+      </>
+    )}
     {policy.quranText && <AyahList locale={locale} ayahs={list} surahHeaders />}
   </div>
 </Base>
+
+<style>
+  h2 {
+    margin-block: var(--space-4) var(--space-3);
+    font-size: var(--text-lg);
+  }
+  .qd-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+</style>

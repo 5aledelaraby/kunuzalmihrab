@@ -12,6 +12,7 @@ import { ayahs, surah as surahOf } from "../../../lib/data";
 import { entriesFor } from "../../../lib/encyclopedia";
 import { SITE_URL, assertLocale, policy } from "../../../lib/site";
 import { STORIES, STORY_CATEGORIES } from "../../../lib/stories";
+import { QURAN_DUAS } from "../../../lib/quran-duas";
 import { otherStories, storyCopy, storyTitle, topicOfStory } from "../../../lib/story-copy";
 
 export function getStaticPaths() {
@@ -49,6 +50,7 @@ const cat = STORY_CATEGORIES.find((c) => c.id === story.cat);
 const { title, heading, description, answers } = storyCopy(story, ar ? "ar" : "en");
 const topic = ar ? topicOfStory(story) : undefined;
 const others = otherStories(story);
+const duas = QURAN_DUAS.filter((d) => d.story === story.id);
 const inBooks = entriesFor(`/stories/${story.id}`);
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = policy.quranText
@@ -134,6 +136,20 @@ const jsonLd = policy.quranText
         )
       }
     </section>
+    {
+      duas.length > 0 && (
+        <nav class="story-more" aria-labelledby="story-duas">
+          <h2 id="story-duas">{ar ? "الدعاء في هذه القصة" : "The dua in this story"}</h2>
+          <ul>
+            {duas.map((d) => (
+              <li>
+                <a href={`/${locale}/duas/${d.slug}`}>{ar ? d.ar.name : d.en.name}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
     {
       inBooks.length > 0 && (
         <nav class="story-more" aria-labelledby="story-books">

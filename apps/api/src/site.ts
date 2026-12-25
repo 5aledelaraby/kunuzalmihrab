@@ -41,7 +41,7 @@ interface SiteEnv extends Env, QfEnv, ReciteEnv, QidEnv {
 const CANONICAL_HOST = "kunuzalmihrab.com";
 /** /{lang}/{path} for pages made only in Arabic and English (FULL_LOCALES in @mihrab/i18n). */
 const FULL_ONLY_PATH =
-  /^\/([a-z]{2})\/(quran\/(?:page|hizb)(?:\/.*)?|reciters\/.+|hadith\/.+|tajweed(?:\/.+)?|books\/.+|stories(?:\/.+)?|library|encyclopedia(?:\/.+)?|sources)$/;
+  /^\/([a-z]{2})\/(quran\/(?:page|hizb)(?:\/.*)?|reciters\/.+|hadith\/.+|tajweed(?:\/.+)?|books\/.+|stories(?:\/.+)?|duas\/.+|library|encyclopedia(?:\/.+)?|sources)$/;
 /** Books taken out of the library because no clean copy of their text was found → their subject. */
 const RETIRED_BOOKS: Record<string, string> = {
   "maalim-sunan": "hadith-commentary",

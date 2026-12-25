@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { brotliDecompressSync } from "node:zlib";
 import { tidyHeading } from "./format";
 
-const root = (() => {
+export const BOOKS_ROOT = (() => {
   for (const up of [".", "../..", "..", "../../.."]) {
     const dir = join(process.cwd(), up);
     if (existsSync(join(dir, "tools/books/books.tsv"))) return dir;
@@ -41,13 +41,13 @@ interface Manifest {
 }
 
 const table = (name: string): Record<string, string>[] => {
-  const [head = "", ...rows] = readFileSync(join(root, "tools/books", name), "utf8")
+  const [head = "", ...rows] = readFileSync(join(BOOKS_ROOT, "tools/books", name), "utf8")
     .trimEnd()
     .split("\n");
   const keys = head.split("\t");
   return rows.map((r) => Object.fromEntries(r.split("\t").map((v, i) => [keys[i] ?? "", v])));
 };
-const manifestFile = join(root, "data/books/manifest.json");
+const manifestFile = join(BOOKS_ROOT, "data/books/manifest.json");
 const manifest: Manifest = existsSync(manifestFile)
   ? (JSON.parse(readFileSync(manifestFile, "utf8")) as Manifest)
   : { segments: [], books: {} };
@@ -226,9 +226,9 @@ export function bookHead(slug: string): BookHead {
   const segment = manifest.books[slug]?.segment ?? "";
   let seg = heads.get(segment);
   if (!seg) {
-    const raw = brotliDecompressSync(readFileSync(join(root, `data/books/seg-${segment}/books.br`))).toString(
-      "utf8",
-    );
+    const raw = brotliDecompressSync(
+      readFileSync(join(BOOKS_ROOT, `data/books/seg-${segment}/books.br`)),
+    ).toString("utf8");
     seg = new Map(
       raw.split("\n").map((line) => {
         const head = JSON.parse(line) as BookHead;

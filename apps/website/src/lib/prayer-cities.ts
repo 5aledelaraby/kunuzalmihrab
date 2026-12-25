@@ -1,9 +1,10 @@
 /**
- * The Egyptian cities that have a prayer-times page of their own (Arabic): people search "اذان الفجر
- * في الضبعة" and "مواقيت الصلاة الرحاب", not only the capital. Times are worked out from each city's
- * place with the Egyptian General Authority of Survey's angles, the method of the /prayer page in Egypt.
+ * The cities that have a prayer-times page of their own (Arabic): people search "اذان الفجر في الضبعة"
+ * and "مواقيت الصلاة في حائل", not only the capital. Times are worked out from each city's place by its
+ * country's own method (lib/prayer-method.ts). Kuwait and Qatar publish one timetable for the country.
  */
-import { CalculationMethod, Coordinates, PrayerTimes } from "adhan";
+import type { PrayerTimes } from "adhan";
+import { timesAt, type PrayerMethod } from "./prayer-method";
 import { distanceKm } from "./qibla";
 
 export interface PrayerCity {
@@ -13,7 +14,7 @@ export interface PrayerCity {
   lon: number;
 }
 
-export const EGYPT_CITIES: PrayerCity[] = [
+const EGYPT: PrayerCity[] = [
   { slug: "cairo", name: "القاهرة", lat: 30.044, lon: 31.236 },
   { slug: "giza", name: "الجيزة", lat: 30.013, lon: 31.209 },
   { slug: "new-cairo", name: "القاهرة الجديدة والتجمع الخامس", lat: 30.008, lon: 31.428 },
@@ -89,6 +90,170 @@ export const EGYPT_CITIES: PrayerCity[] = [
   { slug: "bahariya", name: "الواحات البحرية", lat: 28.349, lon: 28.866 },
 ];
 
+const SAUDI: PrayerCity[] = [
+  { slug: "makkah", name: "مكة المكرمة", lat: 21.423, lon: 39.826 },
+  { slug: "madinah", name: "المدينة المنورة", lat: 24.468, lon: 39.611 },
+  { slug: "riyadh", name: "الرياض", lat: 24.69, lon: 46.72 },
+  { slug: "jeddah", name: "جدة", lat: 21.543, lon: 39.198 },
+  { slug: "taif", name: "الطائف", lat: 21.27, lon: 40.416 },
+  { slug: "dammam", name: "الدمام", lat: 26.434, lon: 50.103 },
+  { slug: "khobar", name: "الخبر", lat: 26.279, lon: 50.208 },
+  { slug: "dhahran", name: "الظهران", lat: 26.288, lon: 50.114 },
+  { slug: "qatif", name: "القطيف", lat: 26.565, lon: 50.009 },
+  { slug: "sayhat", name: "سيهات", lat: 26.485, lon: 50.04 },
+  { slug: "safwa", name: "صفوى", lat: 26.65, lon: 49.955 },
+  { slug: "ras-tanura", name: "رأس تنورة", lat: 26.64, lon: 50.16 },
+  { slug: "jubail", name: "الجبيل", lat: 27.011, lon: 49.658 },
+  { slug: "ahsa", name: "الأحساء", lat: 25.383, lon: 49.587 },
+  { slug: "abqaiq", name: "بقيق", lat: 25.934, lon: 49.669 },
+  { slug: "nairyah", name: "النعيرية", lat: 27.476, lon: 48.488 },
+  { slug: "khafji", name: "الخفجي", lat: 28.439, lon: 48.491 },
+  { slug: "hafar-albatin", name: "حفر الباطن", lat: 28.434, lon: 45.97 },
+  { slug: "kharj", name: "الخرج", lat: 24.155, lon: 47.32 },
+  { slug: "diriyah", name: "الدرعية", lat: 24.75, lon: 46.57 },
+  { slug: "muzahimiyah", name: "المزاحمية", lat: 24.48, lon: 46.26 },
+  { slug: "quwayiyah", name: "القويعية", lat: 24.05, lon: 45.27 },
+  { slug: "hotat-bani-tamim", name: "حوطة بني تميم", lat: 23.52, lon: 46.84 },
+  { slug: "aflaj", name: "الأفلاج", lat: 22.28, lon: 46.73 },
+  { slug: "wadi-aldawasir", name: "وادي الدواسر", lat: 20.49, lon: 44.8 },
+  { slug: "dawadmi", name: "الدوادمي", lat: 24.507, lon: 44.392 },
+  { slug: "afif", name: "عفيف", lat: 23.91, lon: 42.919 },
+  { slug: "shaqra", name: "شقراء", lat: 25.241, lon: 45.254 },
+  { slug: "majmaah", name: "المجمعة", lat: 25.906, lon: 45.342 },
+  { slug: "zulfi", name: "الزلفي", lat: 26.3, lon: 44.815 },
+  { slug: "buraydah", name: "بريدة", lat: 26.326, lon: 43.975 },
+  { slug: "unaizah", name: "عنيزة", lat: 26.084, lon: 43.994 },
+  { slug: "arrass", name: "الرس", lat: 25.869, lon: 43.497 },
+  { slug: "bukayriyah", name: "البكيرية", lat: 26.14, lon: 43.66 },
+  { slug: "mithnab", name: "المذنب", lat: 25.86, lon: 44.222 },
+  { slug: "hail", name: "حائل", lat: 27.522, lon: 41.691 },
+  { slug: "tabuk", name: "تبوك", lat: 28.391, lon: 36.568 },
+  { slug: "tayma", name: "تيماء", lat: 27.632, lon: 38.546 },
+  { slug: "duba", name: "ضباء", lat: 27.351, lon: 35.69 },
+  { slug: "alwajh", name: "الوجه", lat: 26.243, lon: 36.462 },
+  { slug: "umluj", name: "أملج", lat: 25.03, lon: 37.265 },
+  { slug: "haql", name: "حقل", lat: 29.296, lon: 34.944 },
+  { slug: "alula", name: "العلا", lat: 26.622, lon: 37.915 },
+  { slug: "khaybar", name: "خيبر", lat: 25.708, lon: 39.285 },
+  { slug: "yanbu", name: "ينبع", lat: 24.089, lon: 38.062 },
+  { slug: "badr-hunayn", name: "بدر حنين", lat: 23.78, lon: 38.79 },
+  { slug: "rabigh", name: "رابغ", lat: 22.797, lon: 39.032 },
+  { slug: "khulais", name: "خليص", lat: 22.155, lon: 39.335 },
+  { slug: "allith", name: "الليث", lat: 20.15, lon: 40.27 },
+  { slug: "qunfudhah", name: "القنفذة", lat: 19.126, lon: 41.079 },
+  { slug: "turabah", name: "تربة", lat: 21.21, lon: 41.63 },
+  { slug: "khurmah", name: "الخرمة", lat: 21.91, lon: 42.05 },
+  { slug: "ranyah", name: "رنية", lat: 21.26, lon: 42.85 },
+  { slug: "albaha", name: "الباحة", lat: 20.013, lon: 41.468 },
+  { slug: "baljurashi", name: "بلجرشي", lat: 19.86, lon: 41.56 },
+  { slug: "bisha", name: "بيشة", lat: 20.0, lon: 42.605 },
+  { slug: "namas", name: "النماص", lat: 19.12, lon: 42.13 },
+  { slug: "abha", name: "أبها", lat: 18.216, lon: 42.505 },
+  { slug: "khamis-mushait", name: "خميس مشيط", lat: 18.303, lon: 42.729 },
+  { slug: "ahad-rafidah", name: "أحد رفيدة", lat: 18.2, lon: 42.84 },
+  { slug: "muhayil", name: "محايل عسير", lat: 18.548, lon: 42.053 },
+  { slug: "dhahran-aljanub", name: "ظهران الجنوب", lat: 17.66, lon: 43.51 },
+  { slug: "najran", name: "نجران", lat: 17.493, lon: 44.13 },
+  { slug: "sharurah", name: "شرورة", lat: 17.485, lon: 47.12 },
+  { slug: "jazan", name: "جازان", lat: 16.889, lon: 42.551 },
+  { slug: "sabya", name: "صبيا", lat: 17.15, lon: 42.625 },
+  { slug: "abu-arish", name: "أبو عريش", lat: 16.969, lon: 42.832 },
+  { slug: "samtah", name: "صامطة", lat: 16.596, lon: 42.944 },
+  { slug: "arar", name: "عرعر", lat: 30.975, lon: 41.038 },
+  { slug: "rafha", name: "رفحاء", lat: 29.62, lon: 43.49 },
+  { slug: "turaif", name: "طريف", lat: 31.673, lon: 38.664 },
+  { slug: "sakaka", name: "سكاكا", lat: 29.97, lon: 40.206 },
+  { slug: "dumat-aljandal", name: "دومة الجندل", lat: 29.811, lon: 39.87 },
+  { slug: "qurayyat", name: "القريات", lat: 31.332, lon: 37.343 },
+  { slug: "tabarjal", name: "طبرجل", lat: 30.5, lon: 38.216 },
+];
+
+const UAE: PrayerCity[] = [
+  { slug: "abu-dhabi", name: "أبوظبي", lat: 24.454, lon: 54.377 },
+  { slug: "dubai", name: "دبي", lat: 25.205, lon: 55.271 },
+  { slug: "sharjah", name: "الشارقة", lat: 25.346, lon: 55.421 },
+  { slug: "ajman", name: "عجمان", lat: 25.405, lon: 55.514 },
+  { slug: "umm-alquwain", name: "أم القيوين", lat: 25.565, lon: 55.555 },
+  { slug: "ras-alkhaimah", name: "رأس الخيمة", lat: 25.79, lon: 55.943 },
+  { slug: "fujairah", name: "الفجيرة", lat: 25.129, lon: 56.326 },
+  { slug: "al-ain", name: "العين", lat: 24.207, lon: 55.745 },
+  { slug: "khor-fakkan", name: "خورفكان", lat: 25.331, lon: 56.342 },
+  { slug: "kalba", name: "كلباء", lat: 25.074, lon: 56.355 },
+  { slug: "dibba-alfujairah", name: "دبا الفجيرة", lat: 25.592, lon: 56.262 },
+  { slug: "dhaid", name: "الذيد", lat: 25.288, lon: 55.881 },
+  { slug: "hatta", name: "حتا", lat: 24.8, lon: 56.125 },
+  { slug: "madinat-zayed", name: "مدينة زايد", lat: 23.656, lon: 53.705 },
+  { slug: "ruwais", name: "الرويس", lat: 24.11, lon: 52.73 },
+];
+
+export interface PrayerCountry {
+  slug: string;
+  name: string;
+  /** The people's clock there. */
+  zone: string;
+  method: PrayerMethod;
+  /** The city whose Ramadan is shown in full on the country's page. */
+  main: string;
+  /** How its times are worked out, for the reader. */
+  how: string;
+  cities: PrayerCity[];
+}
+
+export const PRAYER_COUNTRIES: PrayerCountry[] = [
+  {
+    slug: "egypt",
+    name: "مصر",
+    zone: "Africa/Cairo",
+    main: "cairo",
+    method: "Egyptian",
+    how: "بطريقة الهيئة المصرية العامة للمساحة، وبالتوقيت المحلي شاملًا التوقيت الصيفي",
+    cities: EGYPT,
+  },
+  {
+    slug: "saudi",
+    name: "السعودية",
+    zone: "Asia/Riyadh",
+    main: "riyadh",
+    method: "UmmAlQura",
+    how: "بطريقة تقويم أم القرى: الفجر حين تكون الشمس تحت الأفق بـ١٨٫٥ درجة، والعشاء بعد المغرب بساعة ونصف، وفي رمضان بساعتين",
+    cities: SAUDI,
+  },
+  {
+    slug: "uae",
+    name: "الإمارات",
+    zone: "Asia/Dubai",
+    main: "dubai",
+    method: "Dubai",
+    how: "بالطريقة المعمول بها في الإمارات: الفجر والعشاء حين تكون الشمس تحت الأفق بـ١٨٫٢ درجة",
+    cities: UAE,
+  },
+  {
+    slug: "kuwait",
+    name: "الكويت",
+    zone: "Asia/Kuwait",
+    main: "kuwait",
+    method: "Kuwait",
+    how: "بالطريقة المعمول بها في الكويت: الفجر حين تكون الشمس تحت الأفق بـ١٨ درجة، والعشاء بـ١٧٫٥ درجة",
+    cities: [{ slug: "kuwait", name: "الكويت", lat: 29.376, lon: 47.977 }],
+  },
+  {
+    slug: "qatar",
+    name: "قطر",
+    zone: "Asia/Qatar",
+    main: "doha",
+    method: "Qatar",
+    how: "بالطريقة المعمول بها في قطر: الفجر حين تكون الشمس تحت الأفق بـ١٨ درجة، والعشاء بعد المغرب بساعة ونصف",
+    cities: [{ slug: "doha", name: "الدوحة", lat: 25.286, lon: 51.533 }],
+  },
+];
+export const PRAYER_CITIES: PrayerCity[] = PRAYER_COUNTRIES.flatMap((c) => c.cities);
+const COUNTRY_OF = new Map(PRAYER_COUNTRIES.flatMap((c) => c.cities.map((x) => [x.slug, c] as const)));
+/** The page with the Ramadan timetable of a country with several cities; one city's page has its own. */
+export const ramadanPath = (country: PrayerCountry): string =>
+  country.slug === "egypt" ? "/ar/prayer/ramadan" : `/ar/prayer/ramadan-${country.slug}`;
+export const RAMADAN_COUNTRIES = PRAYER_COUNTRIES.filter((c) => c.cities.length > 1);
+export const countryOf = (city: PrayerCity): PrayerCountry => COUNTRY_OF.get(city.slug)!;
+
 export const PRAYERS = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
 export type Prayer = (typeof PRAYERS)[number];
 export const PRAYER_NAMES: Record<Prayer, string> = {
@@ -100,9 +265,17 @@ export const PRAYER_NAMES: Record<Prayer, string> = {
   isha: "العشاء",
 };
 
-const ZONE = "Africa/Cairo";
-const CLOCK = new Intl.DateTimeFormat("ar-EG", { hour: "numeric", minute: "2-digit", timeZone: ZONE });
-const MINUTES = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: ZONE });
+/** The clock of each country, as people read it and as minutes to compare. */
+const CLOCKS = new Map(
+  PRAYER_COUNTRIES.map((c) => [
+    c.slug,
+    {
+      read: new Intl.DateTimeFormat("ar-EG", { hour: "numeric", minute: "2-digit", timeZone: c.zone }),
+      minutes: new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: c.zone }),
+    },
+  ]),
+);
+const clockOf = (city: PrayerCity) => CLOCKS.get(countryOf(city).slug)!;
 const HIJRI = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
   day: "numeric",
   month: "numeric",
@@ -121,26 +294,27 @@ function timesOn(city: PrayerCity, date: Date): PrayerTimes {
   // adhan reads the local date of the Date it is given; the parts are passed so that the build
   // machine's time zone does not matter.
   const local = new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
-  return new PrayerTimes(new Coordinates(city.lat, city.lon), local, CalculationMethod.Egyptian());
+  return timesAt(city, countryOf(city).method, local);
 }
 
 export function dayTimes(city: PrayerCity, date: Date): DayTimes {
   const t = timesOn(city, date);
-  return Object.fromEntries(PRAYERS.map((p) => [p, CLOCK.format(t[p])])) as DayTimes;
+  return Object.fromEntries(PRAYERS.map((p) => [p, clockOf(city).read.format(t[p])])) as DayTimes;
 }
 
 /** The earliest and the latest a prayer comes in the year, on the clock people use (summer time included). */
 export function yearRange(city: PrayerCity, prayer: Prayer, year: number): { first: string; last: string } {
+  const clock = clockOf(city);
   let first: { m: number; at: Date } | null = null;
   let last: { m: number; at: Date } | null = null;
   for (let d = day(year, 1, 1); d.getUTCFullYear() === year; d = addDays(d, 1)) {
     const at = timesOn(city, d)[prayer];
-    const [h, min] = MINUTES.format(at).split(":").map(Number) as [number, number];
+    const [h, min] = clock.minutes.format(at).split(":").map(Number) as [number, number];
     const m = h * 60 + min;
     if (!first || m < first.m) first = { m, at };
     if (!last || m > last.m) last = { m, at };
   }
-  return { first: CLOCK.format(first!.at), last: CLOCK.format(last!.at) };
+  return { first: clock.read.format(first!.at), last: clock.read.format(last!.at) };
 }
 
 const hijri = (d: Date) => {
@@ -165,7 +339,7 @@ export function nextRamadan(from: Date): { hijriYear: number; days: Date[]; leng
 }
 
 export function nearestCities(city: PrayerCity, count: number): PrayerCity[] {
-  return EGYPT_CITIES.filter((c) => c.slug !== city.slug)
+  return PRAYER_CITIES.filter((c) => c.slug !== city.slug)
     .map((c) => ({ c, d: distanceKm(city.lat, city.lon, c.lat, c.lon) }))
     .sort((a, b) => a.d - b.d)
     .slice(0, count)
