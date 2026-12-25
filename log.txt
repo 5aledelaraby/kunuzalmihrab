@@ -1,0 +1,9 @@
+
+Running 4 tests using 2 workers
+
+  ✓  1 [laptop] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (5.4s)
+  ✓  3 [laptop] › four.spec.ts:27:3 › the account is one line (645ms)
+  ✓  2 [iphone] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (8.1s)
+  ✓  4 [iphone] › four.spec.ts:27:3 › the account is one line (1.2s)
+
+  4 passed (10.0s)
