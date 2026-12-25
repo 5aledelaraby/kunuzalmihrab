@@ -1,0 +1,14 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 8 tests using 2 workers
+
+  ✓  1 [iphone] › e2e/voice-search.spec.ts:87:1 › a reciter is found by saying the name, and the surah waits meanwhile (9.9s)
+  ✓  2 [iphone] › e2e/voice-search.spec.ts:114:1 › a row pressed while it still listens is chosen, and the surah goes on with it (10.3s)
+  ✓  3 [iphone] › e2e/voice-search.spec.ts:131:1 › a refused microphone is said in the list, and typing goes on (3.3s)
+  ✓  4 [iphone] › e2e/voice-search.spec.ts:145:1 › in the page's language; closing the list ends it (3.0s)
+  ✓  5 [iphone] › e2e/voice-search.spec.ts:161:1 › no button where the browser cannot hear (2.1s)
+  ✓  7 [iphone] › e2e/voice-search.spec.ts:233:3 › on iPhone, where the browser's own recognition hears once › the day's allowance used up: it says so, and typing goes on (5.7s)
+  ✓  6 [iphone] › e2e/voice-search.spec.ts:205:3 › on iPhone, where the browser's own recognition hears once › three searches in a row are heard, each a short recording (11.5s)
+  ✓  8 [iphone] › e2e/voice-search.spec.ts:245:3 › on iPhone, where the browser's own recognition hears once › closing the list while it listens sends nothing (4.2s)
+
+  8 passed (31.9s)
