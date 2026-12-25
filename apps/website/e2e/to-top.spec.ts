@@ -33,7 +33,10 @@ test("the button never lies on the player or on an ayah's own buttons", async ({
   await stubAudio(page);
   await page.goto("/ar/quran/2");
   await page.locator("[data-play-surah]").first().click();
-  await expect(page.locator(".player")).toBeVisible();
+  await expect(page.locator(".player")).toHaveAttribute("data-status", "playing");
+  // Paused, so that the page does not follow the recitation while the button is looked at.
+  await page.locator(".pbtn.play").click();
+  await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
   await far(page);
   for (let i = 0; i < 6; i++) {
     await page.mouse.wheel(0, 137);

@@ -6,6 +6,7 @@
  */
 const FAR = 2; // screens
 const STAYS = 2500; // ms after the page stops
+const TICK = 100;
 const GAP = 12; // px above the bars
 const BARS = ".tabbar, .player, .ib, .follow-pill, .mushaf-bar, .hz-live-bar, .bk-actions";
 const PRESSABLE = "a, button, summary, input, select, textarea, label, [role=button], [role=slider]";
@@ -15,11 +16,11 @@ const find = () => document.querySelector<HTMLButtonElement>("[data-to-top]");
 let hand = 0; // the last time a finger, a wheel or a key moved the page
 let moved = 0; // the last time the page moved because of it
 let settle = 0;
-let leave = 0;
+let watch = 0;
 
 function hide() {
   clearTimeout(settle);
-  clearTimeout(leave);
+  clearInterval(watch);
   const button = find();
   if (button) button.dataset.toTop = "";
 }
@@ -53,22 +54,32 @@ function covers(button: HTMLElement): boolean {
   });
 }
 
-/** The page has stopped: find a clear place, let the button be pressed, and leave after a moment. */
+/** Puts the button just above the bars, or a little higher where that place is taken; false when all are. */
+function place(button: HTMLElement): boolean {
+  const base = floor();
+  for (let up = 0; up < 5; up++) {
+    button.style.insetBlockEnd = `${base + up * (button.offsetHeight * 0.75)}px`;
+    if (!covers(button)) return true;
+  }
+  return false;
+}
+
+/** The page has stopped: the button can be pressed for a moment, and then leaves. */
 function stop() {
   const button = find();
   if (!button || button.dataset.toTop !== "moving") return;
-  const base = floor();
-  for (let up = 0; ; up += 1) {
-    if (up === 5) return hide();
-    button.style.insetBlockEnd = `${base + up * (button.offsetHeight * 0.75)}px`;
-    if (!covers(button)) break;
-  }
+  let base = floor();
+  let left = STAYS;
+  if (!place(button)) return hide();
   button.dataset.toTop = "ready";
-  const done = () => {
-    if (button.matches(":hover, :focus-visible")) leave = window.setTimeout(done, STAYS);
-    else hide();
-  };
-  leave = window.setTimeout(done, STAYS);
+  watch = window.setInterval(() => {
+    left = button.matches(":hover, :focus-visible") ? STAYS : left - TICK;
+    if (left <= 0) return hide();
+    // The player grows by a line while a recitation loads, and it may move the page to the next ayah.
+    if (floor() === base && !covers(button)) return;
+    base = floor();
+    if (!place(button)) hide();
+  }, TICK);
 }
 
 addEventListener(
@@ -82,7 +93,7 @@ addEventListener(
     if (!button) return;
     if (scrollY < innerHeight * FAR) return hide();
     clearTimeout(settle);
-    clearTimeout(leave);
+    clearInterval(watch);
     if (!button.dataset.toTop) button.style.insetBlockEnd = `${floor()}px`;
     button.dataset.toTop = "moving";
     settle = window.setTimeout(stop, 160);
