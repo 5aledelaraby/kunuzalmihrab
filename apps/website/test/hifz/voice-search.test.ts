@@ -1,7 +1,8 @@
-/** The search by voice: one phrase, the surah that was playing, and the iPhone's one good round. */
+/** The search by voice: one phrase, the surah that was playing, and the iPhone's own way of listening. */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type * as MicAudio from "../../src/lib/mic-audio";
 import type * as Phone from "../../src/scripts/hifz/phone";
+import { Phrase } from "../../src/scripts/voice-clip";
 import type * as Voice from "../../src/scripts/voice-search";
 import { fakeRecognition, type Kind } from "./fake-recognition";
 
@@ -69,14 +70,12 @@ function press() {
     final: "",
     problem: undefined as string | null | undefined,
   };
-  const search = new voice.VoiceSearch(
-    {
-      listening: () => (got.listening = true),
-      heard: (guesses, final) => (final ? (got.final = guesses[0]!) : got.words.push(guesses[0]!)),
-      done: (problem) => (got.problem = problem),
-    },
-    "تفضّل",
-  );
+  const search = new voice.VoiceSearch({
+    listening: () => (got.listening = true),
+    heard: (guesses, final) => (final ? (got.final = guesses[0]!) : got.words.push(guesses[0]!)),
+    done: (problem) => (got.problem = problem),
+    thinking() {},
+  });
   return { got, search };
 }
 /** A recitation on the live recitation's page; `heard` fills as it is read. */
@@ -185,43 +184,6 @@ describe("in Chrome", () => {
 describe("on iPhone", () => {
   beforeEach(() => load("iphone"));
 
-  it("is heard a second time, after a short spoken cue", async () => {
-    const first = press();
-    await pass(50);
-    rec.say("الحصري");
-    await pass(1900);
-    expect(first.got.final).toBe("الحصري");
-    await pass(6000);
-    expect([rec.open, rec.voice.said]).toEqual([0, []]);
-    const second = press();
-    await pass(1800);
-    expect(second.got.listening).toBe(false);
-    await pass(300);
-    expect(second.got.listening).toBe(true);
-    rec.say("المنشاوي");
-    await pass(1900);
-    expect(second.got.final).toBe("المنشاوي");
-    expect(rec.voice.said).toEqual(["تفضّل"]);
-    expect(rec.maxOpen).toBe(1);
-  });
-
-  it("the live recitation is heard after a search by voice", async () => {
-    const { search } = press();
-    await pass(50);
-    rec.say("الحصري");
-    await pass(1900);
-    // At once, while the search's round has not ended yet: the recitation takes the turn.
-    search.cancel();
-    const { heard, listener } = await recite();
-    for (const x of ["قل", "هو", "الله"]) {
-      rec.say(x);
-      await pass(300);
-    }
-    listener.close();
-    expect(heard).toEqual(["قل", "هو", "الله"]);
-    expect(rec.maxOpen).toBe(1);
-  });
-
   it("shares the round that the live recitation keeps open, and gives it back", async () => {
     const first = await recite();
     rec.say("قل");
@@ -239,14 +201,44 @@ describe("on iPhone", () => {
     expect([rec.rounds, rec.voice.said]).toEqual([1, []]);
   });
 
-  it("says when nothing is heard", async () => {
-    rec.cueHeals = false;
-    press().search.cancel();
-    await pass(2000);
+  it("leaves the browser's one good round to the recitation", async () => {
     const { got } = press();
-    await pass(11_000);
-    expect(got.problem).toBe("silent");
-    await pass(2000);
-    expect(rec.open).toBe(0);
+    await pass(100);
+    // No Web Audio here to record with: it says so, and has not touched the recognition.
+    expect(got.problem).toBe("unavailable");
+    expect(rec.rounds).toBe(0);
+    const { heard, listener } = await recite();
+    rec.say("قل");
+    listener.close();
+    expect(heard).toEqual(["قل"]);
+    expect(rec.voice.said).toEqual([]);
+  });
+});
+
+describe("a recorded phrase", () => {
+  /** How long it listens (blocks of 100 ms), and the blocks it sends. */
+  function heard(level: (block: number) => number) {
+    const phrase = new Phrase();
+    let n = 0;
+    while (!phrase.add(level(n++)));
+    return { n, sent: phrase.range() };
+  }
+  const between = (a: number, b: number, voice: number, room: number) => (i: number) =>
+    i >= a && i < b ? voice : room;
+
+  it("ends at the pause after the words, and only the words are sent", () => {
+    expect(heard(between(8, 20, 0.08, 0.003))).toEqual({ n: 29, sent: [5, 23] });
+    expect(heard(between(8, 20, 0.012, 0.002)).sent).toEqual([5, 23]);
+    expect(heard(between(8, 20, 0.09, 0.03)).sent).toEqual([5, 23]);
+  });
+  it("is found when it begins at once", () => {
+    expect(heard(between(0, 12, 0.08, 0.003)).sent).toEqual([0, 15]);
+  });
+  it("is a few seconds long at most", () => {
+    expect(heard(() => 0.08)).toEqual({ n: 70, sent: [0, 70] });
+    expect(heard((i) => (i % 7 === 6 ? 0.004 : 0.08)).n).toBe(60);
+  });
+  it("is not sent when nobody spoke", () => {
+    expect(heard(() => 0.001)).toEqual({ n: 70, sent: null });
   });
 });
