@@ -12,6 +12,13 @@ main,
 html[dir="rtl"] main {
   line-height: 1.75;
 }
+/* A surah's opening keeps its old height, so that "listen" and the reciters stay above the player on a phone. */
+main .breadcrumbs,
+main .surah-intro {
+  --text-xs: 0.75rem;
+  --leading-tight: 1.3;
+  line-height: var(--leading-normal);
+}
 main :is(h1, h2, h3) {
   text-wrap: balance;
 }
