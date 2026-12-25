@@ -205,6 +205,9 @@ import { sectionStyle } from "../lib/section-style";
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {/* The surah names and the mushaf's fonts come from Quran Foundation: the connection is opened with the
+        page, not when the first of them is needed. */}
+    {/^\/(quran|explore|radio)(\/|$)/.test(path) && <link rel="preconnect" href="https://verses.quran.foundation" crossorigin />}
     {firstFonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <style is:inline set:html={tokensToCss()}></style>
     <script is:inline>
@@ -378,6 +381,7 @@ import { sectionStyle } from "../lib/section-style";
       import "../scripts/qid-sync";
       import "../scripts/qid-prefs";
       import "../scripts/page-progress";
+      import "../scripts/hover-prefetch";
       import { notifyVisit } from "../lib/notify";
       notifyVisit();
       /** The long pick-lists of the page's forms: a press opens the list with a search box. */
