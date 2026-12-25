@@ -65,7 +65,7 @@ const L = ar
         no: t(locale, "quran.mushafPosition"),
         name: t(locale, "quran.surah"),
         place: `${t(locale, "quran.makkah")} / ${t(locale, "quran.madinah")}`,
-        ayahs: t(locale, "quran.ayahCount"),
+        ayahs: t(locale, "quran.ayahs").replace(/^\p{L}/u, (x) => x.toLocaleUpperCase(locale)),
         order: t(locale, "quran.revelationOrder"),
         juz: t(locale, "quran.juz"),
         pages: t(locale, "quran.pages"),

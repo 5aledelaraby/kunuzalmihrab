@@ -187,8 +187,9 @@ const jsonLd = [{
   }
   .station .sn-c {
     font-size: 2rem;
-    color: color-mix(in srgb, var(--c) 78%, var(--color-text));
-    min-inline-size: 3.2rem;
+    color: color-mix(in srgb, var(--c) var(--tint, 78%), var(--color-text));
+    flex: none;
+    inline-size: 4.5rem;
     text-align: center;
   }
 </style>

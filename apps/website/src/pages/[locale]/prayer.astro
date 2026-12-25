@@ -748,7 +748,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
   .pr-turn {
     margin: 0;
     font-weight: 700;
-    color: color-mix(in srgb, #1f7a5a 78%, var(--color-text));
+    color: color-mix(in srgb, #1f7a5a var(--tint, 78%), var(--color-text));
   }
   .pr-dist {
     display: flex;
@@ -787,16 +787,19 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     border-radius: 50%;
     background:
       radial-gradient(circle, var(--color-bg) 55%, transparent 56%),
-      conic-gradient(from var(--north), #c9a24f 0 2deg, var(--color-border) 2deg 88deg, #c9a24f 88deg 92deg, var(--color-border) 92deg 178deg, #c9a24f 178deg 182deg, var(--color-border) 182deg 268deg, #c9a24f 268deg 272deg, var(--color-border) 272deg 358deg, #c9a24f 358deg);
+      conic-gradient(from var(--north), var(--color-border) 0 88deg, #c9a24f 88deg 92deg, var(--color-border) 92deg 178deg, #c9a24f 178deg 182deg, var(--color-border) 182deg 268deg, #c9a24f 268deg 272deg, var(--color-border) 272deg);
     box-shadow: inset 0 0 0 1px var(--color-border), 0 10px 30px -14px rgb(0 0 0 / 0.3);
   }
+  /* North is the letter itself, in the middle of the ring. */
   .pr-n {
+    --in: calc(var(--dial) * 0.055 - 0.5em);
     position: absolute;
-    inset-block-start: 0.4rem;
+    inset-block-start: var(--in);
     inset-inline: 0;
     font-weight: 700;
-    color: #a8473f;
-    transform-origin: 50% calc(var(--dial) / 2 - 0.4rem);
+    line-height: 1;
+    color: color-mix(in srgb, #a8473f var(--tint, 85%), var(--color-text));
+    transform-origin: 50% calc(var(--dial) / 2 - var(--in));
     transform: rotate(var(--north));
   }
   .pr-needle {
