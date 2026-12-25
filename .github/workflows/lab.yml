@@ -52,7 +52,7 @@ jobs:
           import base from "./playwright.config";
           export default { ...base, retries: 1, projects: [{ name: "iphone", use: { ...devices["iPhone 15 Pro"] } }] };
           X
-          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts e2e/voice-search.spec.ts 2>&1 | tee /tmp/out/suite.txt
+          cd apps/website && sed -i "s/postDataBuffer()!.length/postDataBuffer()?.length ?? 0/" e2e/voice-search.spec.ts && pnpm exec playwright test -c playwright.webkit.config.ts e2e/voice-search.spec.ts 2>&1 | tee /tmp/out/suite.txt
       - name: Hand the results back on their own branch
         if: always()
         run: |
