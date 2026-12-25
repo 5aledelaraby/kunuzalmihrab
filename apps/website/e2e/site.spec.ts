@@ -400,13 +400,15 @@ test.describe("daily tools", () => {
   });
 });
 
-test("an address of the Quran without a language leads to the same place in Arabic", async ({ request }) => {
+test("an old address of the Quran leads to its place now", async ({ request }) => {
   for (const [from, to] of [
     ["/quran", "/ar/quran"],
     ["/quran/17", "/ar/quran/17"],
     ["/quran/17/10", "/ar/quran/17/10"],
     ["/quran/2/286", "/ar/quran/2/286"],
     ["/quran/page/604", "/ar/quran/page/604"],
+    ["/zh/quran/juz/__JUZ__", "/zh/quran/juz"],
+    ["/en/quran/page/__PAGE__", "/en/quran/page/1"],
   ] as const) {
     const moved = await request.get(from, { maxRedirects: 0 });
     expect(moved.status(), from).toBe(301);
