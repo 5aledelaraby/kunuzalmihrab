@@ -147,6 +147,51 @@ async function shareVerse(btn: HTMLButtonElement) {
 
 let observer: IntersectionObserver | null = null;
 
+/** An ayah that ends higher than this (px from the top) has been read. */
+const PAST = 150;
+
+// A link opened now lands on its ayah; going back or reloading keeps the scroll the browser restores.
+let arrived = (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)
+  ?.type;
+document.addEventListener("astro:before-preparation", (e) => {
+  arrived =
+    (e as Event & { navigationType?: string }).navigationType === "traverse" ? "back_forward" : "navigate";
+});
+
+/**
+ * The page opened at an ayah (#v18-24): the ayahs above it are drawn as they come near the screen and
+ * change height, and Safari does not make up for it, so the ayah would slide away. Keeps it in its place
+ * for a moment, until the reader touches the page. Returns that ayah, and whether it is still held.
+ */
+function holdArrival(): { key: string; held: () => boolean } | null {
+  const ayah = /^#v\d{1,3}-\d{1,3}$/.test(location.hash)
+    ? document.getElementById(location.hash.slice(1))
+    : null;
+  const key = ayah?.dataset.verse;
+  if (!ayah || !key || !ayah.offsetParent || arrived !== "navigate" || audioPlaying()) return null;
+  const px = (v: string) => parseFloat(v) || 0;
+  const place =
+    px(getComputedStyle(document.documentElement).scrollPaddingTop) +
+    px(getComputedStyle(ayah).scrollMarginTop);
+  const hands = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+  let held = true;
+  const free = () => {
+    held = false;
+    for (const h of hands) removeEventListener(h, free);
+  };
+  for (const h of hands) addEventListener(h, free, { passive: true });
+  void (async () => {
+    for (let i = 0; i < 12; i++) {
+      await new Promise((r) => setTimeout(r, 250));
+      if (!held || !ayah.isConnected || audioPlaying()) break;
+      if (Math.abs(ayah.getBoundingClientRect().top - place) > 4)
+        ayah.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+    free();
+  })();
+  return { key, held: () => held };
+}
+
 function trackReading() {
   observer?.disconnect();
   const verses = [...document.querySelectorAll<HTMLElement>("[data-verse]")];
@@ -170,6 +215,8 @@ function trackReading() {
       50,
     );
   };
+  const arrival = holdArrival();
+  if (arrival) save(arrival.key);
   // The ayahs now in the reading band. The place is the first of them, not the last one that came in:
   // the next ayah comes in from below while the reader is still on this one.
   const inBand = new Set<HTMLElement>();
@@ -179,7 +226,12 @@ function trackReading() {
         if (e.isIntersecting) inBand.add(e.target as HTMLElement);
         else inBand.delete(e.target as HTMLElement);
       }
-      const top = verses.find((v) => inBand.has(v));
+      if (arrival?.held()) return;
+      // On a short screen the band begins above the place where a link puts its ayah: the last line of the
+      // ayah before it does not count.
+      const top =
+        verses.find((v) => inBand.has(v) && v.getBoundingClientRect().bottom > PAST) ??
+        verses.find((v) => inBand.has(v));
       const key = top?.dataset.verse;
       if (!key) return;
       if (key === lastSaved) {

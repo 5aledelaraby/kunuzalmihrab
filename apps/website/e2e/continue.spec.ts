@@ -56,6 +56,25 @@ test("the saved place is the ayah being read, also after a small move up or down
   await expect.poll(() => place(page)).toBe("18:24");
 });
 
+test("coming back to the ayah again and again never moves the place", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 553 });
+  await save(page, {
+    tour: { off: true },
+    "last-read": { key: "18:24", url: "/ar/quran/18#v18-24", at: 1 },
+  });
+  for (let i = 0; i < 3; i++) {
+    await (i === 0 ? page.goto("/ar") : page.locator("header .brand").click());
+    await expect(read(page)).toHaveText("كمّل القراءة · الكهف ٢٤");
+    await read(page).click();
+    await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15_000 });
+    await page.waitForTimeout(3500);
+    const top = await page.locator('[data-verse="18:24"]').evaluate((el) => el.getBoundingClientRect().top);
+    expect(top).toBeGreaterThan(0);
+    expect(top).toBeLessThan(150);
+    expect(await place(page)).toBe("18:24");
+  }
+});
+
 test("the place is written in the page's language, beside the one of the recitation", async ({ page }) => {
   await save(page, {
     "last-read": { key: "18:24", url: "/ar/quran/18#v18-24", at: 1 },

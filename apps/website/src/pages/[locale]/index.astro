@@ -62,10 +62,11 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
         </a>
       </div>
       <script is:inline type="application/json" id="home-data" set:html={jsonLdScript({ names, rec: defaultRecitation.id, surah: t(locale, "quran.surah"), ayah: t(locale, "quran.ayah") })} />
-      <script is:inline>
+      <script is:inline data-astro-rerun>
         // Someone who has been here before finds his place on the two buttons: «continue reading · Al-Kahf 24»,
         // «continue listening · Ad-Duha». Everything comes from this device. It runs here, before the buttons
         // are first painted, so nothing on the page moves; without a real place they stay as they are.
+        // data-astro-rerun: also when the visitor comes back to this page inside the same visit.
         (function () {
           function saved(key) {
             try {
