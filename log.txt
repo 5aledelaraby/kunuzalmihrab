@@ -1,0 +1,125 @@
+
+Running 6 tests using 2 workers
+
+  ✓  2 [laptop] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (5.1s)
+  ✓  3 [laptop] › four.spec.ts:27:3 › the account is one line (662ms)
+  ✘  4 [laptop] › four.spec.ts:39:3 › three looks (5.3s)
+  ✓  1 [iphone] › four.spec.ts:9:1 › the player plays, goes on from page to page, and stops (12.8s)
+  ✓  6 [iphone] › four.spec.ts:27:3 › the account is one line (1.9s)
+  ✘  5 [laptop] › four.spec.ts:39:3 › three looks (retry #1) (5.4s)
+  ✘  7 [iphone] › four.spec.ts:39:3 › three looks (5.5s)
+  ✘  8 [iphone] › four.spec.ts:39:3 › three looks (retry #1) (5.6s)
+
+
+  1) [iphone] › four.spec.ts:39:3 › three looks ────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('html')
+    Expected: "light"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('html') with timeout 5000ms
+      - waiting for locator('html')
+        14 × locator resolved to <html lang="ar" dir="rtl" data-install="ios-safari">…</html>
+           - unexpected value "null"
+
+
+      40 |     await page.addInitScript(() => localStorage.setItem("kunuz:v1:theme2", JSON.stringify("sepia")));
+      41 |     await page.goto("/ar/khatma");
+    > 42 |     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+         |                                        ^
+      43 |     await page.locator("[data-open-site-settings]:visible").first().click();
+      44 |     await expect(page.locator("details[data-site-settings] [data-set-theme]")).toHaveText(["تلقائي", "فاتح", "داكن"]);
+      45 |     await page.goto("/ar/quran/112");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:42:40
+
+    Error Context: test-results/four-three-looks-iphone/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('html')
+    Expected: "light"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('html') with timeout 5000ms
+      - waiting for locator('html')
+        14 × locator resolved to <html lang="ar" dir="rtl" data-install="ios-safari">…</html>
+           - unexpected value "null"
+
+
+      40 |     await page.addInitScript(() => localStorage.setItem("kunuz:v1:theme2", JSON.stringify("sepia")));
+      41 |     await page.goto("/ar/khatma");
+    > 42 |     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+         |                                        ^
+      43 |     await page.locator("[data-open-site-settings]:visible").first().click();
+      44 |     await expect(page.locator("details[data-site-settings] [data-set-theme]")).toHaveText(["تلقائي", "فاتح", "داكن"]);
+      45 |     await page.goto("/ar/quran/112");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:42:40
+
+    Error Context: test-results/four-three-looks-iphone-retry1/error-context.md
+
+  2) [laptop] › four.spec.ts:39:3 › three looks ────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('html')
+    Expected: "light"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('html') with timeout 5000ms
+      - waiting for locator('html')
+        14 × locator resolved to <html lang="ar" dir="rtl" data-install="desktop">…</html>
+           - unexpected value "null"
+
+
+      40 |     await page.addInitScript(() => localStorage.setItem("kunuz:v1:theme2", JSON.stringify("sepia")));
+      41 |     await page.goto("/ar/khatma");
+    > 42 |     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+         |                                        ^
+      43 |     await page.locator("[data-open-site-settings]:visible").first().click();
+      44 |     await expect(page.locator("details[data-site-settings] [data-set-theme]")).toHaveText(["تلقائي", "فاتح", "داكن"]);
+      45 |     await page.goto("/ar/quran/112");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:42:40
+
+    Error Context: test-results/four-three-looks-laptop/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('html')
+    Expected: "light"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('html') with timeout 5000ms
+      - waiting for locator('html')
+        14 × locator resolved to <html lang="ar" dir="rtl" data-install="desktop">…</html>
+           - unexpected value "null"
+
+
+      40 |     await page.addInitScript(() => localStorage.setItem("kunuz:v1:theme2", JSON.stringify("sepia")));
+      41 |     await page.goto("/ar/khatma");
+    > 42 |     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+         |                                        ^
+      43 |     await page.locator("[data-open-site-settings]:visible").first().click();
+      44 |     await expect(page.locator("details[data-site-settings] [data-set-theme]")).toHaveText(["تلقائي", "فاتح", "داكن"]);
+      45 |     await page.goto("/ar/quran/112");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/live/four.spec.ts:42:40
+
+    Error Context: test-results/four-three-looks-laptop-retry1/error-context.md
+
+  2 failed
+    [iphone] › four.spec.ts:39:3 › three looks ─────────────────────────────────────────────────────
+    [laptop] › four.spec.ts:39:3 › three looks ─────────────────────────────────────────────────────
+  4 passed (27.8s)
