@@ -2,6 +2,8 @@
  * The «⋯» menu under each ayah is built when it is opened, from one template on the page
  * (components/AyahList.astro): long surahs then carry one menu instead of hundreds.
  */
+import { fullLocale } from "../lib/ayah-link";
+
 document.addEventListener(
   "toggle",
   (e) => {
@@ -18,16 +20,23 @@ document.addEventListener(
       __S__: s,
       __A__: a,
       __KEY__: `${s}:${a}`,
-      __PAGE__: art.dataset.page ?? "",
-      __JUZ__: art.dataset.juz ?? "",
       __PAGEN__: n(art.dataset.page),
       __JUZN__: n(art.dataset.juz),
       __REF__: (art.dataset.ref ?? "").replace(/[<>"&]/g, ""),
     };
+    /** The addresses of the menu's links, by the name each carries in the template (data-to). */
+    const places: Record<string, string> = {
+      media: `/${lang}/media?s=${Number(s)}&a=${Number(a)}`,
+      page: `/${fullLocale(lang)}/quran/page/${Number(art.dataset.page)}#v${Number(s)}-${Number(a)}`,
+      juz: `/${lang}/quran/juz/${Number(art.dataset.juz)}`,
+    };
     // The template is the site's own markup; the values are numbers from the page.
-    menu.innerHTML = tpl.innerHTML
-      .replace(/__[A-Z]+__/g, (m) => values[m] ?? m)
-      .replace(/ data-to="/g, ' href="');
+    menu.innerHTML = tpl.innerHTML.replace(/__[A-Z]+__/g, (m) => values[m] ?? m);
+    for (const link of menu.querySelectorAll<HTMLAnchorElement>("a[data-to]")) {
+      const place = places[link.dataset.to ?? ""];
+      if (place) link.href = place;
+      link.removeAttribute("data-to");
+    }
   },
   true,
 );

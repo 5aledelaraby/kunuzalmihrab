@@ -70,7 +70,8 @@ const jsonLd = policy.quranText
             "@type": "ListItem",
             position: i + 1,
             name: `${surahOf(a.surah).nameArabic} ${a.ayah}`,
-            url: `${siteRoot}/${locale}/quran/${a.surah}/${a.ayah}`,
+            // The page of the ayah itself is made in Arabic only, as in the topics.
+            url: `${siteRoot}/ar/quran/${a.surah}/${a.ayah}`,
           })),
         },
       },

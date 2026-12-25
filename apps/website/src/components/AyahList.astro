@@ -3,7 +3,7 @@ import AyahToolWords from "./AyahToolWords.astro";
 import { formatNumber, t, type Locale } from "@mihrab/i18n";
 import { divisionMarkers, groupBySurah, verseAnchor, type Ayah } from "@mihrab/quran";
 import { ayahs as allAyahs, bismillah, muyassar, surah as surahOf, translation } from "../lib/data";
-import { PUBLIC_SITE, policy, sectionHref } from "../lib/site";
+import { PUBLIC_SITE, policy } from "../lib/site";
 import { stripTashkeel } from "../lib/text";
 import { surahName } from "../lib/names";
 
@@ -139,8 +139,9 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
       );
     })
   }
-  {/* The «⋯» menu of every ayah, filled in only when opened (scripts/ayah-menu.ts). Its links are
-      data-to until then: crawlers read an href in a template as a link, to a page that is not there. */}
+  {/* The «⋯» menu of every ayah, filled in only when opened (scripts/ayah-menu.ts). Its links name
+      their place (data-to) and get their address then: search engines read an address in a template,
+      placeholders and all, as a link to a page that is not there. */}
   <template id="ab-menu-tpl">
     {policy.quranText && (
       <button type="button" data-tafsir="__KEY__" aria-expanded="false">
@@ -159,17 +160,17 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
       </button>
     )}
     {policy.quranText && (
-      <a data-to={`/${locale}/media?s=__S__&a=__A__`}>
+      <a data-to="media">
         {t(locale, "nav.media")}
       </a>
     )}
     <button type="button" data-copy-link="__KEY__" data-done={t(locale, "quran.linkCopied")}>
       {t(locale, "quran.copyLink")}
     </button>
-    <a data-to={sectionHref(locale, "/quran/page/__PAGE__") + "#v__S__-__A__"}>
+    <a data-to="page">
       {t(locale, "quran.openInMushaf")} (__PAGEN__)
     </a>
-    <a data-to={`/${locale}/quran/juz/__JUZ__`}>
+    <a data-to="juz">
       {t(locale, "quran.juz")} __JUZN__
     </a>
   </template>
