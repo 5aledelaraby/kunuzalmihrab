@@ -70,4 +70,4 @@ export interface Listener {
   renew?(): void;
 }
 
-export { appleTouch } from "../../lib/web-speech";
+export { appleTouch } from "../../lib/device";
