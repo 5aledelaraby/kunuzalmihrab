@@ -1,0 +1,33 @@
+name: Lab voice live (temporary)
+on:
+  push:
+    branches: ["lab/voice-live"]
+permissions:
+  contents: write
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq; sudo apt-get install -y -qq espeak-ng ffmpeg > /dev/null
+      - run: |
+          mkdir -p /tmp/out /tmp/w; cd /tmp/w; n=0
+          while IFS='|' read -r voice lang text; do
+            n=$((n+1)); espeak-ng -v "$voice" -s 125 -w a.wav "$text"
+            ffmpeg -loglevel error -y -i a.wav -ar 16000 -ac 1 -c:a pcm_s16le $n.wav
+            printf '%s | %s bytes | ' "$text" "$(stat -c %s $n.wav)"
+            curl -sS -m 25 -X POST -H 'content-type: audio/wav' -H 'origin: https://kunuzalmihrab.com' --data-binary @$n.wav "https://kunuzalmihrab.com/recite?lang=$lang"; echo
+          done > /tmp/out/api.txt < $GITHUB_WORKSPACE/names.txt
+          cat /tmp/out/api.txt
+      - if: hashFiles('live.spec.ts') != ''
+        run: |
+          npm init -y > /dev/null; npm i -s @playwright/test@1.63.0; npx playwright install --with-deps chromium > /dev/null
+          espeak-ng -v ar -s 125 -w /tmp/w/s.wav "الحصري"
+          ffmpeg -loglevel error -y -f lavfi -i "anoisesrc=a=0.002:r=48000:d=4" -i /tmp/w/s.wav -filter_complex "[1]aresample=48000,adelay=1200:all=1[v];[0][v]amix=inputs=2:duration=first:normalize=0" -ac 1 -c:a pcm_s16le /tmp/w/mic.wav
+          OUT=/tmp/out npx playwright test live.spec.ts --reporter=list 2>&1 | tee /tmp/out/live.txt
+      - if: always()
+        run: |
+          cd /tmp/out && git init -q && git config user.name lab && git config user.email lab@users.noreply.github.com
+          git add -A && git commit -qm "lab results"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/lab-results/voice-${{ github.run_number }}
