@@ -283,7 +283,6 @@ export const th: Translated = {
   "search.none": "ไม่พบผลลัพธ์",
   "search.voice": "ค้นหาด้วยเสียง",
   "search.voiceNow": "พูดได้เลย…",
-  "search.voiceCue": "เชิญพูดได้เลย",
   "search.voiceSilent": "ไม่ได้ยินเสียงใด ๆ กดไมโครโฟนแล้วลองอีกครั้ง",
   "search.voiceDenied": "อนุญาตให้เว็บไซต์นี้ใช้ไมโครโฟนในการตั้งค่าเบราว์เซอร์ แล้วลองอีกครั้ง",
   "search.voiceFailed": "ขณะนี้ยังค้นหาด้วยเสียงที่นี่ไม่ได้",

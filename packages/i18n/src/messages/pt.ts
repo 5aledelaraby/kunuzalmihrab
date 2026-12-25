@@ -285,7 +285,6 @@ export const pt: Translated = {
   "search.none": "Nenhum resultado.",
   "search.voice": "Pesquisar por voz",
   "search.voiceNow": "Fale agora…",
-  "search.voiceCue": "Pode falar",
   "search.voiceSilent": "Nada foi ouvido. Toque no microfone e tente de novo.",
   "search.voiceDenied":
     "Permita que este site use o microfone nas configurações do navegador e tente de novo.",

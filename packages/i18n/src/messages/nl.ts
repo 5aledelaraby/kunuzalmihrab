@@ -285,7 +285,6 @@ export const nl: Translated = {
   "search.none": "Geen resultaten.",
   "search.voice": "Zoeken met je stem",
   "search.voiceNow": "Spreek nu…",
-  "search.voiceCue": "Ga je gang",
   "search.voiceSilent": "Er is niets gehoord. Druk op de microfoon en probeer het opnieuw.",
   "search.voiceDenied":
     "Sta deze site toe de microfoon te gebruiken in de browserinstellingen en probeer het opnieuw.",

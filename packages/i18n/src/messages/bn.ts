@@ -283,7 +283,6 @@ export const bn: Translated = {
   "search.none": "কোনো ফলাফল নেই।",
   "search.voice": "কণ্ঠে খুঁজুন",
   "search.voiceNow": "এখন বলুন…",
-  "search.voiceCue": "বলুন",
   "search.voiceSilent": "কিছু শোনা যায়নি। মাইক্রোফোনে চাপ দিয়ে আবার চেষ্টা করুন।",
   "search.voiceDenied": "ব্রাউজারের সেটিংসে এই সাইটকে মাইক্রোফোন ব্যবহারের অনুমতি দিন, তারপর আবার চেষ্টা করুন।",
   "search.voiceFailed": "কণ্ঠে খোঁজা এখন এখানে পাওয়া যাচ্ছে না।",

@@ -284,7 +284,6 @@ export const vi: Translated = {
   "search.none": "Không có kết quả.",
   "search.voice": "Tìm bằng giọng nói",
   "search.voiceNow": "Hãy nói…",
-  "search.voiceCue": "Xin mời",
   "search.voiceSilent": "Không nghe thấy gì. Nhấn micrô rồi thử lại.",
   "search.voiceDenied": "Hãy cho phép trang này dùng micrô trong cài đặt trình duyệt rồi thử lại.",
   "search.voiceFailed": "Hiện không tìm bằng giọng nói được ở đây.",

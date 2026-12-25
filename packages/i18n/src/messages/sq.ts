@@ -285,7 +285,6 @@ export const sq: Translated = {
   "search.none": "Asnjë rezultat.",
   "search.voice": "Kërko me zë",
   "search.voiceNow": "Fol tani…",
-  "search.voiceCue": "Urdhëro",
   "search.voiceSilent": "Nuk u dëgjua asgjë. Shtyp mikrofonin dhe provo përsëri.",
   "search.voiceDenied":
     "Lejoje këtë faqe të përdorë mikrofonin te cilësimet e shfletuesit, pastaj provo përsëri.",
