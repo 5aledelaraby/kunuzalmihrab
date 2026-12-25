@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 const root = resolve(import.meta.dirname, "../../..");
 
@@ -25,4 +25,10 @@ export async function stubAudio(page: Page, opts: { failPattern?: RegExp } = {})
 /** Open the player's options sheet (reciter, speed, repeat, sleep timer, surahs). */
 export async function expandPlayer(page: Page): Promise<void> {
   if (!(await page.locator(".player-sheet").isVisible())) await page.getByTestId("player-options").click();
+}
+
+/** Open the list of reciters beside «play» on a surah page; gives back the open sheet. */
+export async function openReciters(page: Page): Promise<Locator> {
+  await page.locator("[data-recitation-picker] > summary").click();
+  return page.locator("[data-recitation-picker] [role=dialog]");
 }

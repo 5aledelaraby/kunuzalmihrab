@@ -1,0 +1,242 @@
+---
+/**
+ * The reciter button beside «play» and its list, with a search box (scripts/recitation-picker.ts
+ * fills it). A sheet from the bottom on phones, a list under the button on wide screens.
+ */
+import { t, type Locale } from "@mihrab/i18n";
+import { defaultRecitation } from "../lib/data";
+import Icon from "./Icon.astro";
+
+interface Props {
+  locale: Locale;
+  surah: number;
+}
+const { locale, surah } = Astro.props;
+---
+
+<details
+  class="qc-panel reciter-pick"
+  hidden
+  data-recitation-picker
+  data-locale={locale}
+  data-surah={surah}
+  data-default-recitation={defaultRecitation.id}
+>
+  <summary>
+    <Icon name="mic" />
+    <span class="visually-hidden">{t(locale, "audio.reciter")}:</span>
+    <span class="rp-now" data-rp-now></span>
+    <svg class="rp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z" fill="currentColor"></path></svg>
+  </summary>
+  <div class="qc-pop rp-sheet" role="dialog" aria-label={t(locale, "audio.reciter")}>
+    <input
+      class="rp-search"
+      type="search"
+      data-rp-search
+      placeholder={t(locale, "reciters.filter")}
+      aria-label={t(locale, "reciters.filter")}
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+      spellcheck="false"
+      enterkeyhint="search"
+    />
+    <p class="rp-status visually-hidden" role="status" data-rp-status data-none={t(locale, "reciters.noMatch")} data-count={t(locale, "reciters.count")}></p>
+    <div
+      class="rp-list"
+      role="listbox"
+      aria-label={t(locale, "audio.reciter")}
+      data-rp-list
+      data-label-words={t(locale, "audio.wordByWord")}
+      data-label-follow={t(locale, "audio.followAlong")}
+      data-label-other={t(locale, "audio.otherRecitations")}
+    >
+    </div>
+  </div>
+</details>
+
+<script>
+  import "../scripts/recitation-picker";
+</script>
+
+<style is:global>
+  .reciter-pick {
+    position: relative;
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .reciter-pick[hidden] {
+    display: none;
+  }
+  .reciter-pick > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-block-size: 3rem;
+    border-radius: var(--radius-pill);
+    list-style: none;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .reciter-pick > summary::-webkit-details-marker {
+    display: none;
+  }
+  .reciter-pick > summary:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+  .reciter-pick > summary svg {
+    flex: none;
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+    color: var(--color-link);
+  }
+  .reciter-pick > summary .rp-arrow {
+    inline-size: 1.4rem;
+    block-size: 1.4rem;
+  }
+  .rp-now {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .rp-sheet {
+    position: absolute;
+    z-index: 60;
+    inset-block-start: calc(100% + 0.5rem);
+    inset-inline-end: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    inline-size: min(26rem, 90vw);
+    block-size: min(28rem, 65vh);
+    /* Room for the player at the foot of the window. */
+    scroll-margin-block-end: 6rem;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+    color: var(--color-text);
+    box-shadow: 0 16px 50px rgb(30 20 10 / 0.2);
+  }
+  /* In line with the search box. */
+  .rp-sheet > .sheet-close {
+    inset-block-start: 1rem;
+  }
+  .rp-search {
+    flex: none;
+    min-block-size: 2.75rem;
+    /* Room for the ✕ in the corner. */
+    margin-inline-end: 2.75rem;
+    padding-inline: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+  }
+  .rp-status:not(.visually-hidden) {
+    margin: 0;
+    padding: var(--space-3);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+  .rp-list {
+    position: relative;
+    flex: 1;
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .rp-title {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    padding: 0.4rem var(--space-3);
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+  .rp-row {
+    position: relative;
+    display: grid;
+    align-content: center;
+    min-block-size: 3rem;
+    padding-block: 0.45rem;
+    padding-inline: var(--space-3) 2.5rem;
+    border-radius: var(--radius-sm);
+    /* Sticky titles do not cover the row that the arrow keys reach. */
+    scroll-margin-block: 2.2rem 0.25rem;
+    cursor: pointer;
+  }
+  .rp-row[hidden] {
+    display: none;
+  }
+  .rp-row[aria-selected="true"] {
+    background: var(--color-surface);
+  }
+  /* A finger leaves «hover» behind on the last row it touched. */
+  @media (hover: hover) {
+    .rp-row:hover {
+      background: var(--color-surface);
+    }
+  }
+  .rp-row:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: -2px;
+  }
+  .rp-name {
+    font-weight: 600;
+  }
+  .rp-style {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  .rp-row[aria-selected="true"] .rp-name {
+    color: var(--color-link);
+  }
+  .rp-row[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 1rem;
+    inset-block-start: calc(50% - 0.55rem);
+    inline-size: 0.4rem;
+    block-size: 0.8rem;
+    border: solid var(--color-link);
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+  }
+  @media (max-width: 48rem) {
+    .rp-sheet {
+      position: fixed;
+      inset-inline: 0;
+      inset-block: auto 0;
+      inline-size: auto;
+      block-size: 78vh;
+      border: 0;
+      border-radius: 1.4rem 1.4rem 0 0;
+      padding-block-end: env(safe-area-inset-bottom);
+    }
+    /* While the keyboard is open the sheet takes the part of the screen above it. */
+    .rp-sheet.is-typing {
+      inset-block: var(--rp-top, 0) auto;
+      block-size: var(--rp-height, 78vh);
+      border-radius: 0;
+      padding-block: calc(0.75rem + env(safe-area-inset-top)) 0;
+    }
+    .rp-sheet.is-typing > .sheet-close {
+      inset-block-start: calc(1rem + env(safe-area-inset-top));
+    }
+    .reciter-pick[open] > summary::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgb(0 0 0 / 0.5);
+    }
+  }
+</style>
