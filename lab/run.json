@@ -1,1 +1,1 @@
-{"a":"main","jobs":[],"suite":"feat/type-and-cards"}
+{"a": "main", "b": "lab/three", "jobs": [["three", "chromium", 1], ["three", "webkit", 1], ["speed", "chromium", 2]], "suite": "lab/three"}
