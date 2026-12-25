@@ -211,10 +211,11 @@ import { sectionStyle } from "../lib/section-style";
         function apply() {
           var d = document.documentElement;
           try {
-            // «auto» (the default): light, and the calm reading colours on Quran and book pages.
+            // «auto» (the default): light, and the calm reading colours on Quran and book pages. The reading
+            // colours were a choice of their own until 25 Dec 2026: whoever had it is on «auto» now.
             var theme = JSON.parse(localStorage.getItem("kunuz:v1:theme2") || "null");
             var reading = /^\/[a-z]{2}\/(quran\/|books\/(?!subject|authors|search))./.test(location.pathname);
-            var eff = theme === "dark" || theme === "light" || theme === "sepia" ? theme : reading ? "sepia" : "light";
+            var eff = theme === "dark" || theme === "light" ? theme : reading ? "sepia" : "light";
             if (eff === "sepia") delete d.dataset.theme;
             else d.dataset.theme = eff;
             var r = JSON.parse(localStorage.getItem("kunuz:v1:reader") || "{}") || {};
@@ -311,11 +312,11 @@ import { sectionStyle } from "../lib/section-style";
     <UiText locale={locale} keys={["tafsir.failed", "tafsir.none", "tafsir.choose", "word.listen", "player.backToAyah", "memo.progress", "quran.ayah", "offline.browsing", "offline.ready", "common.close", "common.copied", "quran.surah", "quran.shareImage", "share.video", "share.download", "share.copyText", "share.preparing", "audio.reciter", "audio.wordByWord", "audio.followAlong", "audio.otherRecitations", "reciters.filter", "reciters.noMatch", "reciters.count", "common.findInList", "search.none", "search.results", "search.voice", "search.voiceNow", "search.voiceCue", "search.voiceSilent", "search.voiceDenied", "search.voiceFailed"]} />
     <script>
       import { KEYS, write } from "../lib/storage";
-      /** Theme buttons anywhere (settings sheets): light, sepia (reading, the default) or dark. */
+      /** Theme buttons anywhere (settings sheets): auto (the default), light or dark. */
       const storedTheme = () => {
         try {
           const v = JSON.parse(localStorage.getItem("kunuz:v1:theme2") ?? "null");
-          return v === "light" || v === "dark" || v === "sepia" ? v : "auto";
+          return v === "light" || v === "dark" ? v : "auto";
         } catch {
           return "auto";
         }

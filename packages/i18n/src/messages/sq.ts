@@ -75,7 +75,6 @@ export const sq: Translated = {
   "theme.title": "Pamja",
   "theme.auto": "Automatik",
   "theme.light": "E çelët",
-  "theme.sepia": "Sepia",
   "theme.dark": "E errët",
   "quran.listen": "Dëgjo suren",
   "quran.ayahs": "ajete",
