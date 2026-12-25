@@ -110,9 +110,10 @@ export function startTour(all: TourStep[], words: Words, told: Told): (() => voi
 
   function go(to: number) {
     const way = to < at ? -1 : 1;
-    while (steps[to] && !target(steps[to])) to += way;
+    let step = steps[to];
+    // A control may have gone since the tour began.
+    while (step && !target(step)) step = steps[(to += way)];
     if (to < 0) return;
-    const step = steps[to];
     if (!step) return end(false);
     at = to;
     el = target(step)!;
