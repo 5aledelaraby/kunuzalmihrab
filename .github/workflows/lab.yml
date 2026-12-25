@@ -13,8 +13,6 @@ jobs:
       matrix:
         include:
           - { name: "Card now", ref: "c39d9195f19ee862477a674de9697930abb05fe9", specs: "zz-diag", args: "--project=iphone --project=chrome" }
-          - { name: "Card this afternoon", ref: "773c7514a01069bf25a3334d397f34acc4bff40d", specs: "zz-diag", args: "--project=iphone --project=chrome" }
-          - { name: "Card yesterday", ref: "eaf2a344a7b385eb4daee18e9fc612059ebff95c", specs: "zz-diag", args: "--project=iphone --project=chrome" }
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4

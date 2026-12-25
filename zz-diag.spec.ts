@@ -40,10 +40,11 @@ for (const [kind, ua] of [["own", undefined], ["taken for a computer", DESKTOP]]
         const n = document.querySelector<HTMLElement>('[data-play-surah]')!.cloneNode(true) as HTMLElement;
         n.dataset.playSurah = "2"; n.id = "zz"; document.body.append(n); n.click();
       });
+      await page.waitForTimeout(4000);
       await say("another surah");
       await page.evaluate(() => {
-        const n = document.querySelector<HTMLElement>('#zz')!;
-        n.dataset.playRecitation = "118"; n.click();
+        const n = document.createElement("button");
+        n.dataset.playRecitation = "118"; n.dataset.playSurah = "2"; document.body.append(n); n.click();
       });
       await say("another reciter");
       await page.locator('a[href="/ar/quran"]').first().evaluate((a: HTMLElement) => a.click());
