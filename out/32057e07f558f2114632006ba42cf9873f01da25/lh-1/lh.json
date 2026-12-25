@@ -1,0 +1,262 @@
+{
+ "/ar": {
+  "median": {
+   "score": 100,
+   "fcp": 1054,
+   "lcp": 1054,
+   "tbt": 33,
+   "cls": 0,
+   "si": 1054,
+   "kb": 506
+  },
+  "runs": [
+   {
+    "score": 100,
+    "fcp": 1069,
+    "lcp": 1069,
+    "tbt": 33,
+    "cls": 0,
+    "si": 1069,
+    "kb": 506
+   },
+   {
+    "score": 100,
+    "fcp": 1050,
+    "lcp": 1050,
+    "tbt": 50,
+    "cls": 0,
+    "si": 1050,
+    "kb": 506
+   },
+   {
+    "score": 100,
+    "fcp": 1050,
+    "lcp": 1050,
+    "tbt": 39,
+    "cls": 0,
+    "si": 1050,
+    "kb": 506
+   },
+   {
+    "score": 100,
+    "fcp": 1054,
+    "lcp": 1054,
+    "tbt": 1,
+    "cls": 0,
+    "si": 1054,
+    "kb": 506
+   },
+   {
+    "score": 100,
+    "fcp": 1057,
+    "lcp": 1057,
+    "tbt": 0,
+    "cls": 0,
+    "si": 1057,
+    "kb": 506
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "kb": 24
+   },
+   "Font": {
+    "n": 4,
+    "kb": 150
+   },
+   "Script": {
+    "n": 34,
+    "kb": 96
+   },
+   "Stylesheet": {
+    "n": 2,
+    "kb": 17
+   },
+   "Manifest": {
+    "n": 1,
+    "kb": 1
+   },
+   "Image": {
+    "n": 33,
+    "kb": 216
+   },
+   "Fetch": {
+    "n": 1,
+    "kb": 1
+   },
+   "Other": {
+    "n": 2,
+    "kb": 1
+   }
+  },
+  "lcpEl": "اضغط زر «تثبيت» أو «أضف إلى الشاشة الرئيسية» في الشريط السفلي.",
+  "lcpSel": "div.ig-body > div.ig-step > ol > li",
+  "shifts": "[]",
+  "longTasks": [
+   {
+    "url": "https://localhost:4443/ar",
+    "duration": 110.00000000000011,
+    "startTime": 997.061
+   }
+  ],
+  "fonts": [
+   [
+    "ibm-plex-sans-arabic-arabic-400-normal.CyU-ddYS.woff2",
+    42,
+    19
+   ],
+   [
+    "ibm-plex-sans-arabic-arabic-600-normal.0pRdybE_.woff2",
+    45,
+    19
+   ],
+   [
+    "ibm-plex-sans-arabic-latin-400-normal.Bo5KPYvw.woff2",
+    19,
+    127
+   ],
+   [
+    "amiri-quran-arabic-400-normal.wRcqfVJx.woff2",
+    45,
+    279
+   ]
+  ],
+  "imgs": 33
+ },
+ "/ar/quran/36": {
+  "median": {
+   "score": 100,
+   "fcp": 1054,
+   "lcp": 1054,
+   "tbt": 16,
+   "cls": 0.005,
+   "si": 1055,
+   "kb": 433
+  },
+  "runs": [
+   {
+    "score": 100,
+    "fcp": 1061,
+    "lcp": 1061,
+    "tbt": 21,
+    "cls": 0.005,
+    "si": 1256,
+    "kb": 433
+   },
+   {
+    "score": 100,
+    "fcp": 1055,
+    "lcp": 1055,
+    "tbt": 16,
+    "cls": 0.005,
+    "si": 1055,
+    "kb": 433
+   },
+   {
+    "score": 100,
+    "fcp": 1053,
+    "lcp": 1053,
+    "tbt": 31,
+    "cls": 0.005,
+    "si": 1066,
+    "kb": 433
+   },
+   {
+    "score": 100,
+    "fcp": 1054,
+    "lcp": 1054,
+    "tbt": 0,
+    "cls": 0.005,
+    "si": 1054,
+    "kb": 433
+   },
+   {
+    "score": 100,
+    "fcp": 1053,
+    "lcp": 1053,
+    "tbt": 0,
+    "cls": 0.005,
+    "si": 1053,
+    "kb": 433
+   }
+  ],
+  "byType": {
+   "Document": {
+    "n": 1,
+    "kb": 42
+   },
+   "Font": {
+    "n": 5,
+    "kb": 238
+   },
+   "Script": {
+    "n": 41,
+    "kb": 122
+   },
+   "Stylesheet": {
+    "n": 5,
+    "kb": 16
+   },
+   "Manifest": {
+    "n": 1,
+    "kb": 1
+   },
+   "Image": {
+    "n": 3,
+    "kb": 0
+   },
+   "Fetch": {
+    "n": 7,
+    "kb": 14
+   },
+   "Other": {
+    "n": 2,
+    "kb": 1
+   }
+  },
+  "lcpEl": "اقرأ واستمع إلى سورة يس كاملة (السورة ٣٦)، وعدد آياتها ٨٣. نزلت في مكة المكرمة،…",
+  "lcpSel": "main#content > div.reading > section.surah-intro > p.intro-desc",
+  "shifts": "[{\"type\":\"table\",\"headings\":[{\"key\":\"node\",\"valueType\":\"node\",\"subItemsHeading\":{\"key\":\"extra\"},\"label\":\"Element\"},{\"key\":\"score\",\"valueType\":\"numeric\",\"subItemsHeading\":{\"key\":\"cause\",\"valueType\":\"text\"},\"granularity\":0.001,\"label\":\"Layout shift score\"}],\"items\":[{\"node\":{\"type\":\"text\",\"value\":\"Total\"},\"score\":0.004666333796254841},{\"node\":{\"type\":\"node\",\"lhId\":\"page-1-SPAN\",\"path\":\"1,HTML,1,BODY,5,MAIN,4,DIV,2,SECTION,0,DIV,0,SPAN\",\"selector\":\"div.reading > section.surah-intro > div.intro-head > span.surah-callig\",\"boundingRect\":{\"top\":260,\"bottom\":340,\"left\":128,\"right\":284,\"width\":155,\"height\":81},\"snippet\":\"<span class=\\\"surah-callig\\\" aria-hidden=\\\"true\\\" data-astro-cid-ayddi54y=\\\"\\\">\",\"nodeLabel\":\"036 surah\"},\"score\":0.004666333796254841}]}]",
+  "longTasks": [
+   {
+    "url": "https://localhost:4443/ar/quran/36",
+    "duration": 89.99999999999989,
+    "startTime": 1006.39
+   },
+   {
+    "url": "Unattributable",
+    "duration": 60,
+    "startTime": 904.39
+   }
+  ],
+  "fonts": [
+   [
+    "ibm-plex-sans-arabic-arabic-400-normal.CyU-ddYS.woff2",
+    42,
+    20
+   ],
+   [
+    "ibm-plex-sans-arabic-arabic-600-normal.0pRdybE_.woff2",
+    45,
+    20
+   ],
+   [
+    "amiri-quran-arabic-400-normal.wRcqfVJx.woff2",
+    45,
+    20
+   ],
+   [
+    "ibm-plex-sans-arabic-latin-400-normal.Bo5KPYvw.woff2",
+    19,
+    111
+   ],
+   [
+    "sura_names.woff2",
+    88,
+    112
+   ]
+  ],
+  "imgs": 3
+ }
+}
