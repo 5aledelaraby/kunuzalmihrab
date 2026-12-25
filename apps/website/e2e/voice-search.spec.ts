@@ -118,9 +118,10 @@ test("a row pressed while it still listens is chosen, and the surah goes on with
   const sheet = page.getByRole("dialog", { name: "اختر القارئ" });
   await sheet.locator(".sl-mic").click();
   await say(page, ["الحصري"], false);
-  const first = sheet.locator("[role=option]:visible").first();
-  await expect(first).toContainText("الحصري");
-  await first.click();
+  // The first ones come through Quran.com, whose sound a test without https cannot ask for.
+  const last = sheet.locator("[role=option]:visible").last();
+  await expect(last).toContainText("الحصري");
+  await last.click();
   await expect(sheet).toBeHidden();
   await expect(page.getByTestId("player-reciter")).toContainText("الحصري");
   await expect(status(page)).toHaveAttribute("data-status", "playing");
