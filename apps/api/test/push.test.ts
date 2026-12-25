@@ -244,13 +244,13 @@ describe("the reminder", () => {
 
   it("tries again after a passing fault, and never more calls in one step than the free plan allows", async () => {
     const s = setup();
-    const answers = [503, 0, 201];
+    const answers = [410, 503, 0, 410, 201]; // a new address may be unknown for some seconds
     s.answer = () => answers.shift() ?? 201;
     expect(await s.hub().save(ask(1, [at(30), at(1470)]))).toBe("on");
-    expect(s.calls).toHaveLength(3);
+    expect(s.calls).toHaveLength(5);
     answers.push(429, 201);
     await s.ring(at(31));
-    expect(s.calls).toHaveLength(5);
+    expect(s.calls).toHaveLength(7);
     expect(s.rows()[0]!.next).toBe(at(1470));
     const many = setup();
     await many.hub().wake();

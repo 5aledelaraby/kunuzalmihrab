@@ -215,11 +215,13 @@ export class PushHub {
       }
       const w = await this.wordsOf(a.lang);
       const hello = { title: w.brand, body: w.welcome, path: `/${a.lang}/prayer`, tag: "hello" };
-      // An address made a moment ago is not always known to every server of the push service yet.
+      // An address made a moment ago is not always known to every server of the push service yet: Google said
+      // «gone» (410) to five of nine new ones, and took most of them some seconds later (measured 2026-12-26).
       const status = await this.insist(
         () => this.send(a, messageOf(hello, a.lang, w.dir), "hello", 600),
         (s) => passing(s) || s === 404 || s === 410,
-        { left: 3 },
+        { left: 4 },
+        [1000, 2000, 4000, 6000],
       );
       if (!arrived(status)) {
         const { host } = new URL(a.endpoint);
@@ -323,14 +325,15 @@ export class PushHub {
     send: () => Promise<number>,
     again: (status: Status) => boolean,
     spare: { left: number },
+    pauses = [1000, 3000],
   ): Promise<Status> {
-    for (const pause of [1000, 3000, 0]) {
+    for (let i = 0; ; i++) {
       const status = await send().catch((err: unknown) => String(err));
-      if (!pause || !again(status) || spare.left <= 0) return status;
+      const pause = pauses[i];
+      if (pause === undefined || !again(status) || spare.left <= 0) return status;
       spare.left--;
       await (this.parts.pause ?? wait)(pause);
     }
-    return 0;
   }
 
   private wordsOf(lang: string): Promise<Words> {
