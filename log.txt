@@ -1,0 +1,8 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 2 tests using 2 workers
+
+  ✓  1 [laptop] › shots/styles.spec.ts:3:1 › a stylesheet that was missing for a moment (a new version going up) is asked for again (2.3s)
+  ✓  2 [iphone] › shots/styles.spec.ts:3:1 › a stylesheet that was missing for a moment (a new version going up) is asked for again (5.8s)
+
+  2 passed (14.4s)
