@@ -21,7 +21,7 @@ test("the first visit has the usual words, and a place left in a surah comes bac
 
   await page.goto("/ar/quran/18");
   await page.locator('[data-verse="18:24"]').evaluate((el) => {
-    scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.3, behavior: "instant" });
+    scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.19, behavior: "instant" });
   });
   await expect
     .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key))

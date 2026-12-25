@@ -602,6 +602,9 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
   /* A saved place on a phone: the two buttons share the row and the place sits under the words, so the
      page below stays where it was. */
   @media (max-width: 40rem) {
+    .cta.is-back {
+      align-self: stretch;
+    }
     .cta.is-back .btn {
       flex: 1 1 0;
       min-inline-size: 0;
