@@ -1,0 +1,14 @@
+server calls of a visit: []
+subscription: 200
+line: التذكير القادم: ٤:٥٧ ص
+greeting: {"title":"كنوز المحراب","body":"تم تفعيل التذكير. سيصلك كل يوم قبل أذان الفجر بربع ساعة.","tag":"hello","lang":"ar","dir":"rtl"}
+picture taken
+asked for {"status":200,"at":29970569,"host":"fcm.googleapis.com"}
+playing: {"at":5.7,"paused":false,"same":true,"status":"playing","url":"/ar/quran/2"}
+reminder: {"title":"باقي ربع ساعة على أذان الفجر","body":"الأذان ٤:٤٤ ص · هانوي، فيتنام","tag":"fajr","lang":"ar","dir":"rtl"} seconds after its minute: 1.0
+before the press: {"at":95.3,"paused":false,"same":true,"status":"playing","url":"/ar/quran/2"}
+pressed at 840
+after the press: {"at":97.9,"paused":false,"same":true,"status":"playing","url":"/ar/prayer?utm_source=notification&utm_medium=fajr"} {"at":100.9,"paused":false,"same":true,"status":"playing","url":"/ar/prayer?utm_source=notification&utm_medium=fajr"} tabs: 1
+the next weeks were sent: 44 days ahead
+new addresses: 200 in 1106 ms, 200 in 62 ms, 200 in 62 ms, 200 in 1078 ms, 422 in 4085 ms, 200 in 4115 ms
+stopped: too long

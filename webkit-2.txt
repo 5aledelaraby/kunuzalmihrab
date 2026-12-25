@@ -1,0 +1,120 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 80 tests using 2 workers, shard 2 of 3
+
+  ✓   1 [iphone] › e2e/player-place.spec.ts:139:1 › listen from an ayah of the mushaf while the surah plays (10.4s)
+  ✓   2 [iphone] › e2e/player-place.spec.ts:174:1 › another reciter from the player's options goes on at the same ayah, and ayahs still answer (13.0s)
+  ✓   3 [iphone] › e2e/player-place.spec.ts:199:1 › a second reciter chosen before the first one's file arrives keeps the place (5.2s)
+  ✓   4 [iphone] › e2e/player-place.spec.ts:217:1 › «listen» on the surah that already plays lets it go on (4.2s)
+  ✓   5 [iphone] › e2e/player-place.spec.ts:226:1 › after a reload: an ayah starts at its place, and play goes on from the saved one (5.6s)
+  ✓   6 [iphone] › e2e/player-place.spec.ts:243:1 › a surah saved on the device: pause and play go on from the same point, and ayahs answer (4.9s)
+  ✘   7 [iphone] › e2e/player-place.spec.ts:267:1 › the memorization repeat starts at its ayah while the surah plays, and repeats it (9.2s)
+  ✓   8 [iphone] › e2e/player-place.spec.ts:282:1 › at the end of the file: repeat plays it again, otherwise the next surah begins (10.1s)
+  ✓  10 [iphone] › e2e/prayer.spec.ts:6:3 › prayer times › shows today's times, the next prayer and the qibla for the approximate city (1.9s)
+  ✓  11 [iphone] › e2e/prayer.spec.ts:21:3 › prayer times › the calculation method is kept (2.5s)
+  ✓   9 [iphone] › e2e/player-place.spec.ts:267:1 › the memorization repeat starts at its ayah while the surah plays, and repeats it (retry #1) (6.5s)
+  ✓  12 [iphone] › e2e/prayer.spec.ts:32:3 › prayer times › a precise place saved with an unknown method still shows the times (2.1s)
+  ✓  13 [iphone] › e2e/prayer.spec.ts:47:3 › prayer times › a city's page shows today's times there, its year and its Ramadan (2.3s)
+  ✓  14 [iphone] › e2e/prayer.spec.ts:56:3 › prayer times › a Saudi city keeps the clock of Riyadh and the Umm al-Qura calendar (2.1s)
+  ✓  15 [iphone] › e2e/prayer.spec.ts:65:3 › prayer times › the qibla page lists the angle of the language's own cities (1.3s)
+  ✓  16 [iphone] › e2e/prayer.spec.ts:71:3 › prayer times › the Hijri page shows today's date and converts both ways (1.6s)
+  ✓  18 [iphone] › e2e/quran-id-collections.spec.ts:77:3 › Quran ID collections and theme › the saved-ayahs page lists the account's collections (1.8s)
+  ✓  17 [iphone] › e2e/quran-id-collections.spec.ts:55:3 › Quran ID collections and theme › an ayah is added to a collection and to a new one (3.5s)
+  ✓  19 [iphone] › e2e/quran-id-collections.spec.ts:89:3 › Quran ID collections and theme › the theme chosen on Quran.com is applied, and a change here is saved there (2.1s)
+  ✓  20 [iphone] › e2e/quran-id-collections.spec.ts:101:3 › Quran ID collections and theme › the reading theme, on Quran.com or left on this device, is «auto» here and stays as it is there (1.8s)
+  ✓  22 [iphone] › e2e/quran-id-notes.spec.ts:111:3 › Quran ID notes and reflections › the «⋯» menu opens notes; an older sign-in is asked to sign in again (2.6s)
+  ✓  21 [iphone] › e2e/quran-id-notes.spec.ts:93:3 › Quran ID notes and reflections › a signed-in visitor sees, writes and publishes notes on an ayah (3.6s)
+  ✓  24 [iphone] › e2e/quran-id.spec.ts:81:3 › Quran ID › the account row stays hidden while sign-in is off (2.0s)
+  ✓  23 [iphone] › e2e/quran-id-notes.spec.ts:122:3 › Quran ID notes and reflections › a signed-in visitor can like and comment on a reflection (4.0s)
+  ✓  25 [iphone] › e2e/quran-id.spec.ts:88:3 › Quran ID › signed out: the settings offer sign-in with Quran ID (2.9s)
+  ✓  27 [iphone] › e2e/quran-id.spec.ts:149:3 › Quran ID › a bookmark removed while it is being sent is removed on Quran.com too (6.0s)
+  ✓  26 [iphone] › e2e/quran-id.spec.ts:102:3 › Quran ID › signed in: bookmarks and the reading place come from Quran.com, new bookmarks go to it (12.0s)
+  ✓  28 [iphone] › e2e/quran-id.spec.ts:173:3 › Quran ID › signed in: the settings greet by name with the streak, and a khatma becomes a goal (5.1s)
+  ✓  29 [iphone] › e2e/quran-id.spec.ts:195:3 › Quran ID › a device that never signed in asks nothing (2.8s)
+  ✓  30 [iphone] › e2e/reader-bar.spec.ts:33:3 › the reading bar rests wherever the reader stops: a surah (16.0s)
+  ✓  31 [iphone] › e2e/reader-bar.spec.ts:33:3 › the reading bar rests wherever the reader stops: a page of the mushaf (15.7s)
+  ✓  33 [iphone] › e2e/reading-tools.spec.ts:19:1 › the verse of the day stays in the reader's language (1.6s)
+  ✓  32 [iphone] › e2e/reading-tools.spec.ts:4:1 › sharing the surah twice keeps the button's icon and says the link was copied (3.8s)
+  ✓  34 [iphone] › e2e/reading-tools.spec.ts:30:1 › the video maker opens on the ayah in the address, and on a real one when that does not exist (3.9s)
+  ✓  35 [iphone] › e2e/reading-tools.spec.ts:42:1 › closing a panel, by its button or by Back, leaves the page as it was (5.8s)
+  ✓  36 [iphone] › e2e/reading-tools.spec.ts:63:1 › the ayah menu leads to the ayah's page of the mushaf and to its juz (2.8s)
+  ✓  37 [iphone] › e2e/reading-tools.spec.ts:80:1 › the ayah menu opens where the whole of it can be seen and tapped (4.0s)
+  ✓  38 [iphone] › e2e/reading-tools.spec.ts:108:1 › the translations open inside the reading settings, and closing these gives the whole page back (9.0s)
+  ✓  39 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (auto) (10.3s)
+  ✓  41 [iphone] › e2e/reading-tools.spec.ts:160:1 › the settings have three looks, and whoever chose the reading one is on «auto» (2.5s)
+  ✓  40 [iphone] › e2e/reading-tools.spec.ts:135:3 › the panels of a surah page can be read when open (dark) (11.2s)
+  ✓  42 [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah (3.8s)
+  ✓  44 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صفحة التسميع) (4.0s)
+  ✓  43 [iphone] › e2e/reciter-list.spec.ts:46:1 › the same list opens from the player's options and from its full view (4.9s)
+  ✓  46 [iphone] › e2e/share-art.spec.ts:5:1 › the art that shared pictures and videos draw is on the site (115ms)
+  ✓  47 [iphone] › e2e/site.spec.ts:7:3 › layout, language and SEO › root redirects to Arabic, which is RTL (2.5s)
+  ✓  45 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صانع الفيديو) (4.3s)
+  ✓  49 [iphone] › e2e/site.spec.ts:24:3 › layout, language and SEO › non-production builds are not indexable (2.8s)
+  ✓  48 [iphone] › e2e/site.spec.ts:15:3 › layout, language and SEO › English is LTR and links to its Arabic alternate (3.8s)
+  ✓  50 [iphone] › e2e/site.spec.ts:30:3 › layout, language and SEO › sitemaps are generated (111ms)
+  ✓  52 [iphone] › e2e/site.spec.ts:48:3 › layout, language and SEO › unknown pages show the 404 page (1.2s)
+  ✓  53 [iphone] › e2e/site.spec.ts:56:3 › Quran reading › Al-Fatihah renders exactly the verified text (1.7s)
+  ✓  51 [iphone] › e2e/site.spec.ts:38:3 › layout, language and SEO › language switch keeps the page (6.3s)
+  ✓  54 [iphone] › e2e/site.spec.ts:63:3 › Quran reading › bismillah comes from the dataset and is omitted for At-Tawbah (4.2s)
+  ✓  55 [iphone] › e2e/site.spec.ts:70:3 › Quran reading › surah list filters by name without diacritics (4.6s)
+  ✓  56 [iphone] › e2e/site.spec.ts:79:3 › Quran reading › the back button returns to the page before, or goes up a level when there is none (8.4s)
+  ✓  57 [iphone] › e2e/site.spec.ts:95:3 › Quran reading › mushaf page and juz navigation come from the data (7.9s)
+  ✓  58 [iphone] › e2e/site.spec.ts:104:3 › Quran reading › the juz pages are in the reader's language (7.4s)
+  ✓  59 [iphone] › e2e/site.spec.ts:113:3 › Quran reading › bookmarks persist and appear in the library (5.4s)
+  ✓  60 [iphone] › e2e/site.spec.ts:124:3 › Quran reading › reading settings change font size, mode and script (3.7s)
+  ✓  61 [iphone] › e2e/site.spec.ts:145:3 › reciters › directory filters by name and riwayah (3.4s)
+  ✓  62 [iphone] › e2e/site.spec.ts:157:3 › reciters › favourite reciter shows in the library (2.2s)
+  ✓  64 [iphone] › e2e/site.spec.ts:182:3 › search (API) › shows a clear error when the API is unreachable (1.4s)
+  ✓  63 [iphone] › e2e/site.spec.ts:167:3 › search (API) › finds verses without diacritics and links to them (5.3s)
+  ✓  65 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar (5.0s)
+  ✓  66 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar (2.4s)
+  ✓  68 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/quran/1 (1.7s)
+  ✓  67 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/quran/1 (3.6s)
+  ✓  70 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/quran/2 (2.7s)
+  ✓  71 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/reciters (4.5s)
+  ✓  72 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/reciters (1.7s)
+  ✓  73 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/reciters/123 (2.5s)
+  ✓  74 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/reciters/123 (1.0s)
+  ✓  69 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/quran/2 (14.5s)
+  ✓  76 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/quran/juz (1.5s)
+  ✓  75 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/quran/juz (3.4s)
+  ✓  78 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/encyclopedia (1.5s)
+  ✓  77 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/encyclopedia (4.3s)
+  ✓  80 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/sources (1.2s)
+  ✓  79 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/sources (2.8s)
+  ✓  81 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/hifz (2.8s)
+
+
+  1) [iphone] › e2e/player-place.spec.ts:267:1 › the memorization repeat starts at its ayah while the surah plays, and repeats it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      50 |       return t >= from - 0.1 && t < from + within;
+      51 |     })
+    > 52 |     .toBe(true);
+         |      ^
+      53 |   await expect(page.locator(".player")).toHaveAttribute("data-status", "playing");
+      54 |   await expect(page.locator(".player-status")).toHaveCount(0);
+      55 |   const before = await at(page);
+        at playsFrom (/home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/player-place.spec.ts:52:6)
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/player-place.spec.ts:279:9
+
+    Error Context: test-results/player-place-the-memorizat-fdf86--surah-plays-and-repeats-it-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/player-place-the-memorizat-fdf86--surah-plays-and-repeats-it-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/player-place-the-memorizat-fdf86--surah-plays-and-repeats-it-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 flaky
+    [iphone] › e2e/player-place.spec.ts:267:1 › the memorization repeat starts at its ayah while the surah plays, and repeats it 
+  79 passed (3.2m)
