@@ -1,0 +1,9 @@
+iphone-ar_quran_page_50: no target: reader .tb-play | reader [data-recitation-picker] > summary
+iphone-ar_hifz: no target: hifz [data-identify]
+iphone-ar_nothing: NO TOUR
+laptop-ar_home: no target: home .tab-more > summary
+laptop-ar_quran_36: no target: reader [data-recitation-picker] > summary
+laptop-ar_quran_page_50: no target: reader .tb-play | reader [data-recitation-picker] > summary
+laptop-ar_nothing: NO TOUR
+laptop-fr_quran_36: no target: reader [data-recitation-picker] > summary
+laptop-ur_home: no target: home .tab-more > summary

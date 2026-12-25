@@ -1,0 +1,11 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 5 tests using 2 workers
+
+  ✓  1 [iphone] › e2e/tour.spec.ts:11:1 › the first visit to a section explains it; a press anywhere goes on, and it is not said twice (6.3s)
+  ✓  2 [iphone] › e2e/tour.spec.ts:32:1 › the bubble stays inside the screen and beside what it speaks of (7.9s)
+  ✓  3 [iphone] › e2e/tour.spec.ts:52:1 › the keyboard goes through the tour, and Escape ends it (2.7s)
+  ✓  5 [iphone] › e2e/tour.spec.ts:81:1 › a link to one ayah is read in peace (3.3s)
+  ✓  4 [iphone] › e2e/tour.spec.ts:66:1 › the settings show the tour again; someone who skips three is left alone (8.5s)
+
+  5 passed (22.5s)
