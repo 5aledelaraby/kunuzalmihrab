@@ -170,12 +170,22 @@ function trackReading() {
       50,
     );
   };
+  // The ayahs now in the reading band. The place is the first of them, not the last one that came in:
+  // the next ayah comes in from below while the reader is still on this one.
+  const inBand = new Set<HTMLElement>();
   observer = new IntersectionObserver(
     (entries) => {
-      const visible = entries.filter((e) => e.isIntersecting).map((e) => e.target as HTMLElement);
-      const top = visible.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
+      for (const e of entries) {
+        if (e.isIntersecting) inBand.add(e.target as HTMLElement);
+        else inBand.delete(e.target as HTMLElement);
+      }
+      const top = verses.find((v) => inBand.has(v));
       const key = top?.dataset.verse;
-      if (!top || !key || key === lastSaved) return;
+      if (!key) return;
+      if (key === lastSaved) {
+        pending = "";
+        return;
+      }
       // While the recitation plays, the page scrolls with it: keep the place every 15 seconds at
       // most instead of at every ayah, and the last place once the recitation stops.
       if (audioPlaying() && Date.now() - savedAt < 15_000) {

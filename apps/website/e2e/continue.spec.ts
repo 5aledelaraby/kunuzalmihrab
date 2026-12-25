@@ -11,6 +11,20 @@ function save(page: Page, saved: Record<string, unknown>) {
   }, saved);
 }
 
+const place = (page: Page) =>
+  page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key as string);
+
+/** Puts an ayah where the eye reads. Again while the page still settles (the Quran font comes in). */
+async function stopAt(page: Page, key: string) {
+  await page.evaluate(() => document.fonts.ready);
+  await expect(async () => {
+    await page.locator(`[data-verse="${key}"]`).evaluate((el) => {
+      scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.21, behavior: "instant" });
+    });
+    await expect.poll(() => place(page), { timeout: 1000 }).toBe(key);
+  }).toPass({ timeout: 15_000 });
+}
+
 test("the first visit has the usual words, and a place left in a surah comes back on the button", async ({
   page,
 }) => {
@@ -20,12 +34,7 @@ test("the first visit has the usual words, and a place left in a surah comes bac
   const before = await heroHeight(page);
 
   await page.goto("/ar/quran/18");
-  await page.locator('[data-verse="18:24"]').evaluate((el) => {
-    scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.19, behavior: "instant" });
-  });
-  await expect
-    .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key))
-    .toBe("18:24");
+  await stopAt(page, "18:24");
 
   await page.goto("/ar");
   await expect(read(page)).toHaveText("كمّل القراءة · الكهف ٢٤");
@@ -34,6 +43,17 @@ test("the first visit has the usual words, and a place left in a surah comes bac
   await read(page).click();
   await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15_000 });
   await expect(page.locator('[data-verse="18:24"]')).toBeInViewport();
+});
+
+test("the saved place is the ayah being read, also after a small move up or down", async ({ page }) => {
+  await page.goto("/ar/quran/18");
+  await stopAt(page, "18:24");
+  // The next ayah comes in from below, then this one goes back to its place.
+  for (const by of [120, -120, -160, 160]) {
+    await page.evaluate((y) => scrollBy({ top: y, behavior: "instant" }), by);
+    await page.waitForTimeout(150);
+  }
+  await expect.poll(() => place(page)).toBe("18:24");
 });
 
 test("the place is written in the page's language, beside the one of the recitation", async ({ page }) => {
