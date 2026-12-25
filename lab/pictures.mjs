@@ -11,7 +11,7 @@ const stand = () => {
   Object.defineProperty(t, "ready", { get: () => ready }); Object.defineProperty(navigator, "serviceWorker", { get: () => t });
 };
 async function shot(engine, name, { lang = "ar", theme, app = true, press = true, dev, path = "/prayer", at = "[data-remind]" }) {
-  const b = await engine.launch(); const c = await b.newContext({ ...dev, timezoneId: "Asia/Ho_Chi_Minh" });
+  const b = await engine.launch(); const c = await b.newContext({ ...dev, timezoneId: "Asia/Ho_Chi_Minh", serviceWorkers: "block" });
   const p = await c.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(String(e))); p.on("console", (m) => { if (m.type() === "warning" || m.type() === "error") errs.push(m.text().slice(0, 300)); });
   await p.addInitScript(({ theme, app }) => { localStorage.setItem("kunuz:v1:tour", JSON.stringify({ off: true })); localStorage.setItem("kunuz:v1:prayer", JSON.stringify({ lat: 21.03, lon: 105.85, label: "هانوي، فيتنام", precise: false, method: "MuslimWorldLeague" })); if (theme) localStorage.setItem("kunuz:v1:theme2", JSON.stringify(theme)); if (app) Object.defineProperty(navigator, "standalone", { get: () => true }); }, { theme, app });
   await p.addInitScript(stand);
