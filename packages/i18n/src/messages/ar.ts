@@ -367,6 +367,7 @@ export const ar = {
   "common.remove": "إزالة",
   "common.all": "الكل",
   "common.findInList": "ابحث في القائمة",
+  "common.toTop": "ارجع لأول الصفحة",
   "install.otherDevices": "أجهزة أخرى",
   "install.fullPage": "الصفحة الكاملة",
   "install.androidChrome": "كروم على أندرويد",

@@ -372,6 +372,7 @@ export const en: Record<MessageKey, string> = {
   "common.remove": "Remove",
   "common.all": "All",
   "common.findInList": "Search this list",
+  "common.toTop": "Back to the top",
   "install.otherDevices": "Other devices",
   "install.fullPage": "The full page",
   "install.androidChrome": "Chrome on Android",

@@ -310,6 +310,7 @@ export const tr: Translated = {
   "common.remove": "Kaldır",
   "common.all": "Tümü",
   "common.findInList": "Listede ara",
+  "common.toTop": "Başa dön",
   "install.otherDevices": "Diğer cihazlar",
   "install.fullPage": "Tam sayfa",
   "install.androidChrome": "Android'de Chrome",

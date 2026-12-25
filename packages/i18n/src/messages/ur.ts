@@ -311,6 +311,7 @@ export const ur: Translated = {
   "common.remove": "ہٹائیں",
   "common.all": "سب",
   "common.findInList": "اس فہرست میں تلاش کریں",
+  "common.toTop": "صفحے کے شروع پر واپس",
   "install.otherDevices": "دوسرے آلات",
   "install.fullPage": "مکمل صفحہ",
   "install.androidChrome": "اینڈرائیڈ پر کروم",

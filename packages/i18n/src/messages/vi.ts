@@ -309,6 +309,7 @@ export const vi: Translated = {
   "common.remove": "Xóa",
   "common.all": "Tất cả",
   "common.findInList": "Tìm trong danh sách này",
+  "common.toTop": "Về đầu trang",
   "install.otherDevices": "Thiết bị khác",
   "install.fullPage": "Trang đầy đủ",
   "install.androidChrome": "Chrome trên Android",

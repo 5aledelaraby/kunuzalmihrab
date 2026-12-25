@@ -311,6 +311,7 @@ export const nl: Translated = {
   "common.remove": "Verwijderen",
   "common.all": "Alles",
   "common.findInList": "Zoek in deze lijst",
+  "common.toTop": "Terug naar boven",
   "install.otherDevices": "Andere apparaten",
   "install.fullPage": "De volledige pagina",
   "install.androidChrome": "Chrome op Android",

@@ -311,6 +311,7 @@ export const sq: Translated = {
   "common.remove": "Hiqe",
   "common.all": "Të gjitha",
   "common.findInList": "Kërko në listë",
+  "common.toTop": "Kthehu në krye",
   "install.otherDevices": "Pajisje të tjera",
   "install.fullPage": "Faqja e plotë",
   "install.androidChrome": "Chrome në Android",

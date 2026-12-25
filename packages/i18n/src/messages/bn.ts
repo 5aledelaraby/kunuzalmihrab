@@ -307,6 +307,7 @@ export const bn: Translated = {
   "common.remove": "সরান",
   "common.all": "সব",
   "common.findInList": "এই তালিকায় খুঁজুন",
+  "common.toTop": "পৃষ্ঠার শুরুতে ফিরুন",
   "install.otherDevices": "অন্যান্য ডিভাইস",
   "install.fullPage": "সম্পূর্ণ পৃষ্ঠা",
   "install.androidChrome": "অ্যান্ড্রয়েডে ক্রোম",

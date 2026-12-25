@@ -307,6 +307,7 @@ export const th: Translated = {
   "common.remove": "ลบออก",
   "common.all": "ทั้งหมด",
   "common.findInList": "ค้นหาในรายการนี้",
+  "common.toTop": "กลับขึ้นด้านบน",
   "install.otherDevices": "อุปกรณ์อื่น",
   "install.fullPage": "หน้าฉบับเต็ม",
   "install.androidChrome": "Chrome บน Android",
