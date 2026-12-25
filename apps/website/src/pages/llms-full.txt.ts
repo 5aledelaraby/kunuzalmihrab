@@ -5,7 +5,7 @@ import { COLLECTIONS, hadithCount } from "../lib/hadith-books";
 import { ADHKAR_PAGES } from "../lib/adhkar-pages";
 import { NAMES } from "../lib/asmaa";
 import { NAME_SLUGS } from "../lib/asmaa-pages";
-import { EGYPT_CITIES } from "../lib/prayer-cities";
+import { PRAYER_CITIES, RAMADAN_COUNTRIES, ramadanPath } from "../lib/prayer-cities";
 import { SITE_URL, policy } from "../lib/site";
 import { STORIES } from "../lib/stories";
 import { storyTitle } from "../lib/story-copy";
@@ -101,8 +101,8 @@ export const GET: APIRoute = () => {
     "",
     "## Prayer times in Egypt — مواقيت الصلاة في مصر",
     "",
-    `- [إمساكية رمضان — Ramadan timetable](${site}/ar/prayer/ramadan)`,
-    ...EGYPT_CITIES.map((c) => `- [${c.name}](${site}/ar/prayer/${c.slug})`),
+    ...RAMADAN_COUNTRIES.map((c) => `- [إمساكية رمضان في ${c.name}](${site}${ramadanPath(c)})`),
+    ...PRAYER_CITIES.map((c) => `- [${c.name}](${site}/ar/prayer/${c.slug})`),
     "",
     "## Other sections",
     "",
