@@ -42,11 +42,10 @@ interface Props {
 }
 const { locale, title, description, path, jsonLd = [], noindex = false, keywords = [], ogType = "website", articleDate, ogImage: ogImagePath, quranText = false } = Astro.props;
 const info = LOCALE_INFO[locale];
-const surahNames = "https://verses.quran.foundation/fonts/quran/surah-names/v1/sura_names.woff2"; // as in global.css
 /** The fonts of the first screen, asked for with the page instead of after its style sheet. Both weights
  * of the Arabic face: with the semibold left for later the home page moved while it opened (layout shift 0.10
- * in Persian) and was no faster. On a surah's page also its name as calligraphy, the largest thing there. */
-const firstFonts = [...(info.dir === "rtl" ? [arabicText, arabicBold] : [latinText]), ...(quranText ? [quranFont] : []), ...(/^\/quran\/\d+$/.test(path) ? [surahNames] : [])];
+ * in Persian) and was no faster. */
+const firstFonts = [...(info.dir === "rtl" ? [arabicText, arabicBold] : [latinText]), ...(quranText ? [quranFont] : [])];
 const fullTitle = `${title} · ${t(locale, "brand.name")}`;
 /**
  * Search results show about 155-160 characters and cut the rest mid-word: on 2026-12-23 the Arabic
