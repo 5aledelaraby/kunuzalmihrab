@@ -1,0 +1,20 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 14 tests using 4 workers
+
+  ✓   1 [iphone] › shots/book.spec.ts:5:104 › tajweed/nun-sakinah (10.4s)
+  ✓   3 [iphone] › shots/book.spec.ts:5:104 › tajweed/madd (10.4s)
+  ✓   2 [iphone] › shots/book.spec.ts:5:104 › adhkar (14.0s)
+  ✓   4 [iphone] › shots/book.spec.ts:5:104 › asmaa (15.4s)
+  ✓   7 [iphone] › shots/book.spec.ts:5:104 › topics/sabr (5.0s)
+  ✓   5 [iphone] › shots/book.spec.ts:5:104 › prayer (8.9s)
+  ✓   8 [laptop] › shots/book.spec.ts:5:104 › tajweed/nun-sakinah (3.8s)
+  ✓   6 [iphone] › shots/book.spec.ts:5:104 › hifz (11.4s)
+  ✓   9 [laptop] › shots/book.spec.ts:5:104 › tajweed/madd (4.9s)
+  ✓  11 [laptop] › shots/book.spec.ts:5:104 › adhkar (8.1s)
+  ✓  10 [laptop] › shots/book.spec.ts:5:104 › asmaa (8.4s)
+  ✓  12 [laptop] › shots/book.spec.ts:5:104 › prayer (9.8s)
+  ✓  14 [laptop] › shots/book.spec.ts:5:104 › topics/sabr (3.7s)
+  ✓  13 [laptop] › shots/book.spec.ts:5:104 › hifz (9.4s)
+
+  14 passed (43.1s)
