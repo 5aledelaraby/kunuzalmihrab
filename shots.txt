@@ -1,0 +1,76 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 4 tests using 2 workers
+
+android-voice-ar-1list {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[133,700,97,32],"player":[0,691,412,94],"rows":257,"focus":"player-sheet is-list"}
+android-voice-ar-1list axe []
+android-voice-ar-2listening {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[133,700,97,32],"player":[0,691,412,94],"rows":257,"focus":"sl-mic is-listening"}
+android-voice-ar-2listening axe []
+android-voice-ar-3found {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,307,382,532],"who":[130,700,97,32],"player":[0,691,412,94],"rows":8,"focus":"sl-mic"}
+android-voice-ar-3found axe []
+android-voice-ar-4refused {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[15,259,382,41],"list":[15,387,382,452],"who":[130,700,97,32],"player":[0,691,412,94],"rows":257,"focus":"sl-mic"}
+iphone-voice-ar-1list {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[121,520,99,32],"player":[0,511,393,94],"rows":257,"focus":"player-sheet is-list"}
+android-voice-ar-4refused axe []
+android-voice-ar-5surah {"inner":[412,839],"over":0,"sheet":[0,185,412,654],"search":[53,196,348,41],"list":[11,245,390,594],"who":[131,700,97,32],"player":[0,691,412,94],"rows":262,"focus":"qc-pop list-sheet"}
+android-voice-ar-5surah axe []
+  ✓  1 [android] › shots/shots.spec.ts:93:3 › voice ar  (15.9s)
+iphone-voice-ar-1list axe []
+laptop-voice-ar-1list {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[603,610,105,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-search"}
+iphone-voice-ar-2listening {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[119,520,99,32],"player":[0,511,393,94],"rows":257,"focus":"sl-mic is-listening"}
+laptop-voice-ar-1list axe []
+laptop-voice-ar-2listening {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[601,610,105,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic is-listening"}
+iphone-voice-ar-2listening axe []
+iphone-voice-ar-3found {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,268,363,391],"who":[119,520,99,32],"player":[0,511,393,94],"rows":8,"focus":"sl-mic"}
+iphone-voice-ar-3found axe []
+laptop-voice-ar-2listening axe []
+laptop-voice-ar-3found {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[601,610,105,34],"player":[0,600,1366,100],"rows":8,"focus":"sl-mic"}
+iphone-voice-ar-4refused {"inner":[393,659],"over":0,"sheet":[0,145,393,514],"search":[15,219,363,41],"list":[15,347,363,312],"who":[119,520,99,32],"player":[0,511,393,94],"rows":257,"focus":"sl-mic"}
+laptop-voice-ar-3found axe []
+laptop-voice-ar-4refused {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,253,448,335],"who":[601,610,105,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic"}
+iphone-voice-ar-4refused axe []
+  ✘  2 [iphone] › shots/shots.spec.ts:93:3 › voice ar  (31.9s)
+laptop-voice-ar-4refused axe []
+laptop-voice-ar-5surah {"inner":[1366,700],"over":0,"sheet":[328,156,416,448],"search":[385,169,346,44],"list":[341,221,390,370],"who":[601,610,105,34],"player":[0,600,1366,100],"rows":262,"focus":"sl-search"}
+mac-voice-ar-1list {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[603,610,105,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-search"}
+laptop-voice-ar-5surah axe []
+  ✓  3 [laptop] › shots/shots.spec.ts:93:3 › voice ar  (19.3s)
+mac-voice-ar-1list axe []
+mac-voice-ar-2listening {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[600,610,105,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic is-listening"}
+mac-voice-ar-2listening axe []
+mac-voice-ar-3found {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,168,448,420],"who":[600,610,105,34],"player":[0,600,1366,100],"rows":8,"focus":"sl-mic"}
+mac-voice-ar-3found axe []
+mac-voice-ar-4refused {"inner":[1366,700],"over":0,"sheet":[443,40,480,556],"search":[459,116,448,44],"list":[459,253,448,335],"who":[601,610,105,34],"player":[0,600,1366,100],"rows":257,"focus":"sl-mic"}
+mac-voice-ar-4refused axe []
+mac-voice-ar-5surah {"inner":[1366,700],"over":0,"sheet":[328,156,416,448],"search":[385,169,346,44],"list":[341,221,390,370],"who":[601,610,105,34],"player":[0,600,1366,100],"rows":262,"focus":"sl-search"}
+mac-voice-ar-5surah axe []
+  ✓  4 [mac] › shots/shots.spec.ts:93:3 › voice ar  (20.5s)
+
+
+  1) [iphone] › shots/shots.spec.ts:93:3 › voice ar  ───────────────────────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: keyboard.press: Test timeout of 30000ms exceeded.
+
+      107 |     await page.waitForTimeout(300);
+      108 |     await look(page, `${n}-4refused`, ".player-sheet");
+    > 109 |     await page.keyboard.press("Escape");
+          |                         ^
+      110 |     await page.evaluate(() => ((window as any).refuse = false));
+      111 |     await page.locator("[data-recitation-picker] > summary").click();
+      112 |     await look(page, `${n}-5surah`, "[data-recitation-picker]");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/shots/shots.spec.ts:109:25
+
+    Error Context: test-results/shots-voice-ar--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/shots-voice-ar--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/shots-voice-ar--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [iphone] › shots/shots.spec.ts:93:3 › voice ar  ────────────────────────────────────────────────
+  3 passed (59.8s)

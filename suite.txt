@@ -1,0 +1,236 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 12 tests using 2 workers
+
+  ✓   1 [iphone] › e2e/reciter-list.spec.ts:13:1 › the reciter's name in the player opens the list, and a found one goes on with the surah (3.0s)
+  ✓   2 [iphone] › e2e/reciter-list.spec.ts:46:1 › the same list opens from the player's options and from its full view (4.2s)
+  ✓   3 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صفحة التسميع) (3.2s)
+  ✓   5 [iphone] › e2e/voice-search.spec.ts:87:1 › a reciter is found by saying the name, and the surah waits meanwhile (2.8s)
+  ✓   4 [iphone] › e2e/reciter-list.spec.ts:70:3 › the reciter of a form is found by a part of the name (صانع الفيديو) (5.4s)
+  ✓   6 [iphone] › e2e/voice-search.spec.ts:114:1 › a row pressed while it still listens is chosen, and the surah goes on with it (3.1s)
+  ✓   7 [iphone] › e2e/voice-search.spec.ts:131:1 › a refused microphone is said in the list, and typing goes on (2.6s)
+  ✓   9 [iphone] › e2e/voice-search.spec.ts:161:1 › no button where the browser cannot hear (1.7s)
+  ✓   8 [iphone] › e2e/voice-search.spec.ts:145:1 › in the page's language; closing the list ends it (2.5s)
+  ✘  10 [iphone] › e2e/voice-search.spec.ts:205:3 › on iPhone, where the browser's own recognition hears once › three searches in a row are heard, each a short recording (7.7s)
+  ✘  11 [iphone] › e2e/voice-search.spec.ts:232:3 › on iPhone, where the browser's own recognition hears once › the day's allowance used up: it says so, and typing goes on (7.6s)
+  ✘  12 [iphone] › e2e/voice-search.spec.ts:205:3 › on iPhone, where the browser's own recognition hears once › three searches in a row are heard, each a short recording (retry #1) (7.8s)
+  ✘  13 [iphone] › e2e/voice-search.spec.ts:232:3 › on iPhone, where the browser's own recognition hears once › the day's allowance used up: it says so, and typing goes on (retry #1) (7.7s)
+  ✘  14 [iphone] › e2e/voice-search.spec.ts:244:3 › on iPhone, where the browser's own recognition hears once › closing the list while it listens sends nothing (6.7s)
+  ✘  15 [iphone] › e2e/voice-search.spec.ts:244:3 › on iPhone, where the browser's own recognition hears once › closing the list while it listens sends nothing (retry #1) (6.5s)
+
+
+  1) [iphone] › e2e/voice-search.spec.ts:205:3 › on iPhone, where the browser's own recognition hears once › three searches in a row are heard, each a short recording 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: getByRole('dialog', { name: 'اختر القارئ' }).locator('.sl-mic')
+    Expected pattern: /is-listening/
+    Received string:  "sl-mic"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" getByRole('dialog', { name: 'اختر القارئ' }).locator('.sl-mic') with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'اختر القارئ' }).locator('.sl-mic')
+        12 × locator resolved to <button type="button" class="sl-mic" title="ابحث بصوتك" aria-pressed="false" aria-label="ابحث بصوتك">…</button>
+           - unexpected value "sl-mic"
+
+
+      217 |     for (const name of ["الحصري", "المنشاوي", "العفاسي"]) {
+      218 |       await mic.click();
+    > 219 |       await expect(mic).toHaveClass(/is-listening/);
+          |                         ^
+      220 |       await expect(status(page)).toHaveAttribute("data-status", "paused");
+      221 |       await expect(sheet.getByRole("searchbox")).toHaveValue(name);
+      222 |       await expect(mic).toHaveAttribute("aria-pressed", "false");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/voice-search.spec.ts:219:25
+
+    Error Context: test-results/voice-search-on-iPhone-whe-144dc-eard-each-a-short-recording-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/voice-search-on-iPhone-whe-144dc-eard-each-a-short-recording-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/voice-search-on-iPhone-whe-144dc-eard-each-a-short-recording-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: getByRole('dialog', { name: 'اختر القارئ' }).locator('.sl-mic')
+    Expected pattern: /is-listening/
+    Received string:  "sl-mic"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" getByRole('dialog', { name: 'اختر القارئ' }).locator('.sl-mic') with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'اختر القارئ' }).locator('.sl-mic')
+        12 × locator resolved to <button type="button" class="sl-mic" title="ابحث بصوتك" aria-pressed="false" aria-label="ابحث بصوتك">…</button>
+           - unexpected value "sl-mic"
+
+
+      217 |     for (const name of ["الحصري", "المنشاوي", "العفاسي"]) {
+      218 |       await mic.click();
+    > 219 |       await expect(mic).toHaveClass(/is-listening/);
+          |                         ^
+      220 |       await expect(status(page)).toHaveAttribute("data-status", "paused");
+      221 |       await expect(sheet.getByRole("searchbox")).toHaveValue(name);
+      222 |       await expect(mic).toHaveAttribute("aria-pressed", "false");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/voice-search.spec.ts:219:25
+
+    Error Context: test-results/voice-search-on-iPhone-whe-144dc-eard-each-a-short-recording-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/voice-search-on-iPhone-whe-144dc-eard-each-a-short-recording-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/voice-search-on-iPhone-whe-144dc-eard-each-a-short-recording-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [iphone] › e2e/voice-search.spec.ts:232:3 › on iPhone, where the browser's own recognition hears once › the day's allowance used up: it says so, and typing goes on 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('dialog', { name: 'اختر القارئ' }).locator('.sl-status')
+    Expected substring: "البحث بالصوت غير متاح هنا الآن"
+    Received string:    "اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح ثم أعد المحاولة."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('dialog', { name: 'اختر القارئ' }).locator('.sl-status') with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'اختر القارئ' }).locator('.sl-status')
+        13 × locator resolved to <p role="status" class="sl-status">اسمح للموقع باستخدام الميكروفون من إعدادات المتصف…</p>
+           - unexpected value "اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح ثم أعد المحاولة."
+
+
+      237 |     const sheet = page.getByRole("dialog", { name: "اختر القارئ" });
+      238 |     await sheet.locator(".sl-mic").click();
+    > 239 |     await expect(sheet.locator(".sl-status")).toContainText("البحث بالصوت غير متاح هنا الآن");
+          |                                               ^
+      240 |     await sheet.getByRole("searchbox").fill("العفاسي");
+      241 |     await expect(sheet.locator("[role=option]:visible").first()).toContainText("العفاسي");
+      242 |   });
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/voice-search.spec.ts:239:47
+
+    Error Context: test-results/voice-search-on-iPhone-whe-63eb8--says-so-and-typing-goes-on-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/voice-search-on-iPhone-whe-63eb8--says-so-and-typing-goes-on-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/voice-search-on-iPhone-whe-63eb8--says-so-and-typing-goes-on-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('dialog', { name: 'اختر القارئ' }).locator('.sl-status')
+    Expected substring: "البحث بالصوت غير متاح هنا الآن"
+    Received string:    "اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح ثم أعد المحاولة."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('dialog', { name: 'اختر القارئ' }).locator('.sl-status') with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'اختر القارئ' }).locator('.sl-status')
+        12 × locator resolved to <p role="status" class="sl-status">اسمح للموقع باستخدام الميكروفون من إعدادات المتصف…</p>
+           - unexpected value "اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح ثم أعد المحاولة."
+
+
+      237 |     const sheet = page.getByRole("dialog", { name: "اختر القارئ" });
+      238 |     await sheet.locator(".sl-mic").click();
+    > 239 |     await expect(sheet.locator(".sl-status")).toContainText("البحث بالصوت غير متاح هنا الآن");
+          |                                               ^
+      240 |     await sheet.getByRole("searchbox").fill("العفاسي");
+      241 |     await expect(sheet.locator("[role=option]:visible").first()).toContainText("العفاسي");
+      242 |   });
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/voice-search.spec.ts:239:47
+
+    Error Context: test-results/voice-search-on-iPhone-whe-63eb8--says-so-and-typing-goes-on-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/voice-search-on-iPhone-whe-63eb8--says-so-and-typing-goes-on-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/voice-search-on-iPhone-whe-63eb8--says-so-and-typing-goes-on-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [iphone] › e2e/voice-search.spec.ts:244:3 › on iPhone, where the browser's own recognition hears once › closing the list while it listens sends nothing 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('[data-recitation-picker] [role=dialog]').locator('.sl-mic')
+    Expected pattern: /is-listening/
+    Received string:  "sl-mic"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" locator('[data-recitation-picker] [role=dialog]').locator('.sl-mic') with timeout 5000ms
+      - waiting for locator('[data-recitation-picker] [role=dialog]').locator('.sl-mic')
+        14 × locator resolved to <button type="button" class="sl-mic" title="ابحث بصوتك" aria-pressed="false" aria-label="ابحث بصوتك">…</button>
+           - unexpected value "sl-mic"
+
+
+      253 |     const sheet = page.locator("[data-recitation-picker] [role=dialog]");
+      254 |     await sheet.locator(".sl-mic").click();
+    > 255 |     await expect(sheet.locator(".sl-mic")).toHaveClass(/is-listening/);
+          |                                            ^
+      256 |     await page.keyboard.press("Escape");
+      257 |     await expect.poll(() => open(page)).toBe(0);
+      258 |     await page.waitForTimeout(1500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/voice-search.spec.ts:255:44
+
+    Error Context: test-results/voice-search-on-iPhone-whe-24f34-le-it-listens-sends-nothing-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/voice-search-on-iPhone-whe-24f34-le-it-listens-sends-nothing-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/voice-search-on-iPhone-whe-24f34-le-it-listens-sends-nothing-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('[data-recitation-picker] [role=dialog]').locator('.sl-mic')
+    Expected pattern: /is-listening/
+    Received string:  "sl-mic"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" locator('[data-recitation-picker] [role=dialog]').locator('.sl-mic') with timeout 5000ms
+      - waiting for locator('[data-recitation-picker] [role=dialog]').locator('.sl-mic')
+        14 × locator resolved to <button type="button" class="sl-mic" title="ابحث بصوتك" aria-pressed="false" aria-label="ابحث بصوتك">…</button>
+           - unexpected value "sl-mic"
+
+
+      253 |     const sheet = page.locator("[data-recitation-picker] [role=dialog]");
+      254 |     await sheet.locator(".sl-mic").click();
+    > 255 |     await expect(sheet.locator(".sl-mic")).toHaveClass(/is-listening/);
+          |                                            ^
+      256 |     await page.keyboard.press("Escape");
+      257 |     await expect.poll(() => open(page)).toBe(0);
+      258 |     await page.waitForTimeout(1500);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/voice-search.spec.ts:255:44
+
+    Error Context: test-results/voice-search-on-iPhone-whe-24f34-le-it-listens-sends-nothing-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/voice-search-on-iPhone-whe-24f34-le-it-listens-sends-nothing-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/voice-search-on-iPhone-whe-24f34-le-it-listens-sends-nothing-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [iphone] › e2e/voice-search.spec.ts:205:3 › on iPhone, where the browser's own recognition hears once › three searches in a row are heard, each a short recording 
+    [iphone] › e2e/voice-search.spec.ts:232:3 › on iPhone, where the browser's own recognition hears once › the day's allowance used up: it says so, and typing goes on 
+    [iphone] › e2e/voice-search.spec.ts:244:3 › on iPhone, where the browser's own recognition hears once › closing the list while it listens sends nothing 
+  9 passed (49.2s)
