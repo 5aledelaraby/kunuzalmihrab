@@ -93,8 +93,8 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
         <div class="tile-group">
           <h3 class="tile-group-title">{t(locale, g.title)}</h3>
           <ul class="tiles plain">
-            {g.items.map((it) => (
-              <li>
+            {g.items.map((it, i) => (
+              <li style={`--i:${i}`}>
                 <a class="tile" href={sectionHref(locale, it.href)} style={`--c:${sectionStyle(it.href).c}`}>
                   <span class="tile-icon cl">
                     <ColorIcon href={it.href} size={34} />
@@ -837,6 +837,62 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
   }
   .tile:hover .tile-icon.cl {
     transform: translateY(-3px) scale(1.06);
+  }
+  /* Icon motion (owner request 2026-12-25): the section pictures come in one after another when
+     the page opens, then each one floats, tilts a little and its shadow shifts under it. CSS only,
+     no script and no new files. --i is the tile's place in its group, set on the <li>. */
+  @keyframes tile-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+    }
+  }
+  .tiles > li {
+    animation: tile-in 520ms var(--easing) both;
+    animation-delay: calc(var(--i, 0) * 55ms);
+    /* A different rhythm per tile, so a row never beats in time. */
+    --float-dur: calc(3.4s + var(--i, 0) * 0.21s);
+    --float-delay: calc(var(--i, 0) * -0.37s);
+  }
+  @keyframes icon-float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-6px) rotate(-3.5deg) scale(1.02);
+    }
+  }
+  @keyframes icon-shadow {
+    0%,
+    100% {
+      opacity: 0.75;
+      transform: scale(1.05);
+    }
+    50% {
+      opacity: 0.15;
+      transform: scale(0.7);
+    }
+  }
+  .tile-icon.cl {
+    position: relative;
+  }
+  .tile-icon.cl :global(.cicon) {
+    position: relative;
+    z-index: 1;
+    animation: icon-float var(--float-dur, 3.6s) ease-in-out var(--float-delay, 0s) infinite;
+  }
+  /* The picture's own soft shadow on the card: it shrinks and fades as the picture rises. */
+  .tile-icon.cl::after {
+    content: "";
+    position: absolute;
+    inset-inline: 14%;
+    inset-block-end: -0.15rem;
+    block-size: 0.45rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(60 40 20 / 0.34), transparent);
+    z-index: 0;
+    animation: icon-shadow var(--float-dur, 3.6s) ease-in-out var(--float-delay, 0s) infinite;
   }
   .pillar-ic.cl {
     background: none;
