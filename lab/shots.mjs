@@ -47,7 +47,8 @@ async function worker() {
           if (mixed.length > 40) break;
         }
         const small = [...document.querySelectorAll("a,button,summary,input,select")].filter((e) => { const b = e.getBoundingClientRect(); return b.width && b.height && (b.height < 24 || b.width < 24) && getComputedStyle(e).display !== "inline"; }).slice(0, 12).map((e) => `${e.tagName}.${String(e.className).slice(0, 40)} ${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`);
-        return { over, off, mixed, small, h: document.documentElement.scrollHeight };
+        const zoom = [...document.querySelectorAll('input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=file],[type=color]),select,textarea')].map((e) => [parseFloat(getComputedStyle(e).fontSize), `${e.tagName}#${e.id}.${String(e.className).slice(0, 30)} ${e.name || Object.keys(e.dataset).join(',')}`]).filter((x) => x[0] < 16);
+        return { zoom, over, off, mixed, small, h: document.documentElement.scrollHeight };
       });
       if (j.axe !== false) { const a = await new AxeBuilder({ page }).analyze(); r.axe = a.violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, ex: v.nodes.slice(0, 3).map((x) => `${x.target.join(" ")} :: ${(x.any[0]?.message ?? x.none[0]?.message ?? x.all[0]?.message ?? "").slice(0, 140)}`) })); }
       report[id] = { p: j.p, errs, ...r };
