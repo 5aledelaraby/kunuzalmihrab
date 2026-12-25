@@ -146,3 +146,31 @@ test.describe("encyclopedia wide", () => {
     await shot(page, "47-topic-dark");
   });
 });
+
+test("great books", async ({ page }) => {
+  test.setTimeout(120000);
+  for (const [i, s] of ["majma-zawaid", "kamil-tarikh", "nur-yaqin"].entries()) {
+    const r = await page.goto(`/ar/books/${s}`);
+    console.log("BOOK", s, r?.status());
+    await shot(page, `60-${i}-${s}`, true);
+  }
+  for (const [i, s] of ["nur-yaqin#12", "tahdhib-kamal#500", "lisan-arab#40", "kawkab-munir#30", "durr-masun#3", "mabsut-sarakhsi#3", "irshad-aql-salim#5", "sayd-khatir#9", "radd-muhtar#900", "ayn#20"].entries()) {
+    const t = Date.now();
+    await page.goto("/ar/books");
+    await page.goto(`/ar/books/${s}`);
+    await page.locator("[data-text] [data-b]").first().waitFor();
+    console.log("READER", s, Date.now() - t, "ms");
+    await shot(page, `61-${i}-${s.split("#")[0]}`);
+  }
+  await page.locator("[data-top] [data-show=contents]").last().click();
+  await shot(page, "62-contents");
+  for (const [i, q] of ["الحياء من الإيمان", "حكم المسح على الخفين", "عمر بن عبد العزيز"].entries()) {
+    const t = Date.now();
+    await page.goto("/ar/books/search?q=" + encodeURIComponent(q));
+    await page.locator(".bk-hit").first().waitFor({ timeout: 30000 });
+    console.log("SEARCH", q, Date.now() - t, "ms", await page.locator("[data-count]").textContent());
+    await wait(page, 2500);
+    await shot(page, `63-${i}-search`);
+  }
+  console.log("CHIPS", (await page.locator("[data-books] button").allTextContents()).join(" | "));
+});
