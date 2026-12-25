@@ -300,6 +300,7 @@ export const bn: Translated = {
   "common.close": "বন্ধ করুন",
   "common.remove": "সরান",
   "common.all": "সব",
+  "common.findInList": "এই তালিকায় খুঁজুন",
   "install.otherDevices": "অন্যান্য ডিভাইস",
   "install.fullPage": "সম্পূর্ণ পৃষ্ঠা",
   "install.androidChrome": "অ্যান্ড্রয়েডে ক্রোম",

@@ -8,6 +8,7 @@
  */
 import { t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import ListFilter from "../../components/ListFilter.astro";
 import Base from "../../layouts/Base.astro";
 import { pageSeo } from "../../lib/page-seo";
 import { placeText } from "../../lib/place-text";
@@ -134,10 +135,11 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     {
       countries.length > 0 && (
         <nav class="pr-cities" aria-label="مواقيت الصلاة في المدن">
+          <ListFilter locale={locale} items=".pr-cities li" groups=".pr-country" label="ابحث عن مدينتك" />
           {countries
             .filter((c) => c.cities.length > 1)
             .map((c) => (
-              <>
+              <section class="pr-country">
                 <h2 class="h3">مواقيت الصلاة في مدن {c.name}</h2>
                 <ul>
                   <li>
@@ -149,19 +151,21 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
                     </li>
                   ))}
                 </ul>
-              </>
+              </section>
             ))}
-          <h2 class="h3">مواقيت الصلاة في الكويت وقطر</h2>
-          <ul>
-            {countries
-              .filter((c) => c.cities.length === 1)
-              .flatMap((c) => c.cities)
-              .map((city) => (
-                <li>
-                  <a href={`/ar/prayer/${city.slug}`}>{city.name}</a>
-                </li>
-              ))}
-          </ul>
+          <section class="pr-country">
+            <h2 class="h3">مواقيت الصلاة في الكويت وقطر</h2>
+            <ul>
+              {countries
+                .filter((c) => c.cities.length === 1)
+                .flatMap((c) => c.cities)
+                .map((city) => (
+                  <li>
+                    <a href={`/ar/prayer/${city.slug}`}>{city.name}</a>
+                  </li>
+                ))}
+            </ul>
+          </section>
         </nav>
       )
     }
@@ -623,10 +627,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
   .pr-cities {
     margin-block-start: var(--space-6);
   }
-  .pr-cities h2 + ul + h2 {
-    margin-block-start: var(--space-6);
-  }
-  .pr-cities ul + h2 {
+  .pr-country + .pr-country {
     margin-block-start: var(--space-6);
   }
   .pr-cities ul {

@@ -303,6 +303,7 @@ export const ms: Translated = {
   "common.close": "Tutup",
   "common.remove": "Buang",
   "common.all": "Semua",
+  "common.findInList": "Cari dalam senarai ini",
   "install.otherDevices": "Peranti lain",
   "install.fullPage": "Halaman penuh",
   "install.androidChrome": "Chrome di Android",

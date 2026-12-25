@@ -5,6 +5,7 @@
  */
 import { formatNumber, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import ListFilter from "../../../components/ListFilter.astro";
 import Base from "../../../layouts/Base.astro";
 import { articleWords } from "../../../lib/articles-i18n";
 import { pageSeo } from "../../../lib/page-seo";
@@ -77,6 +78,7 @@ const COLORS: Record<string, string> = {
       <a href={`/${locale}/quran`}>{t(locale, "nav.quran")}</a>
       {hasGuides && <a href={`/${locale}/guides`}>{L("أدلة القراءة والحفظ", "Reading and memorization guides")}</a>}
     </nav>
+    <ListFilter locale={locale} items=".t-grid > li" groups=".t-group" aside=".t-jump" label={ar ? "ابحث عن موضوع: الصبر، الوالدين…" : undefined} />
     {
       groups.length > 1 && (
         <nav class="t-jump" aria-label={title}>
