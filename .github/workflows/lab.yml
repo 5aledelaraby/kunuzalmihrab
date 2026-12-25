@@ -12,13 +12,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: "previous fix, reciter tests x5", ref: "7871464a3fb5e67a9a33754c04b70f2db876afbd", specs: "player-place", args: "--repeat-each=5 -g reciter" }
-          - { name: "after, x12 part 1", ref: "cbe439f42ac7b15a76f419216afccda03cd9d689", specs: "player-place", args: "--project=iphone --repeat-each=12 --shard=1/4" }
-          - { name: "after, x12 part 2", ref: "cbe439f42ac7b15a76f419216afccda03cd9d689", specs: "player-place", args: "--project=iphone --repeat-each=12 --shard=2/4" }
-          - { name: "after, x12 part 3", ref: "cbe439f42ac7b15a76f419216afccda03cd9d689", specs: "player-place", args: "--project=iphone --repeat-each=12 --shard=3/4" }
-          - { name: "after, x12 part 4", ref: "cbe439f42ac7b15a76f419216afccda03cd9d689", specs: "player-place", args: "--project=iphone --repeat-each=12 --shard=4/4" }
-          - { name: "after, Chrome x6", ref: "cbe439f42ac7b15a76f419216afccda03cd9d689", specs: "player-place", args: "--project=chrome --project=android --repeat-each=6" }
-          - { name: "after, audio x4", ref: "cbe439f42ac7b15a76f419216afccda03cd9d689", specs: "audio.spec", args: "--project=iphone --repeat-each=4" }
+          - { name: "after, x6 part 1", ref: "c68396312dfa875659ecdd632551ca28efc1642a", specs: "player-place", args: "--project=iphone --repeat-each=6 --shard=1/2" }
+          - { name: "after, x6 part 2", ref: "c68396312dfa875659ecdd632551ca28efc1642a", specs: "player-place", args: "--project=iphone --repeat-each=6 --shard=2/2" }
+          - { name: "after, audio and lists", ref: "c68396312dfa875659ecdd632551ca28efc1642a", specs: "audio.spec reciter-list", args: "--project=iphone --repeat-each=2" }
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
