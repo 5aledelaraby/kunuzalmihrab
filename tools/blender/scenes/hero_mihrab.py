@@ -94,7 +94,8 @@ def lamp(gold):
     r.tube([(CX, 0.3, z + 1.1), (CX, 0.3, 4.6)], 0.011, gold)
 
 
-def build(width=1600, height=900, samples=128):
+def build(width=1600, height=900, samples=128, middle=False):
+    """middle: the mihrab stands in the middle, for a page that puts its words beside the picture."""
     k.studio(size=64, samples=samples)
     r.studio_light()
     s = bpy.context.scene
@@ -143,7 +144,7 @@ def build(width=1600, height=900, samples=128):
     k._area("Wash", (2.2, -6, 7.5), 6, 520, (1, 0.96, 0.88), (1.6, 0, 2.2))
 
     cam = s.camera
-    cam.location = (0, -15, 3.7)
+    cam.location = (CX if middle else 0, -15, 3.7)
     cam.rotation_euler = (math.pi / 2, 0, 0)
     cam.data.lens = 36 * 15 / 9.9
     cam.data.shift_y = -0.135

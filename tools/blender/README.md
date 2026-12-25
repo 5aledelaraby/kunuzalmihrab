@@ -49,7 +49,8 @@ blender -b --python-exit-code 1 -P tools/blender/make_hero.py -- out     # about
 python3 tools/blender/finish.py hero out/hero-mihrab-render.png out/hero-mihrab
 ```
 
-1600x900, 800x450 and 400x225, the largest under 120 KB. The right half is calm wall for the text.
+1600x900, 800x450 and 400x225, the largest under 120 KB. The right half is calm wall for the text;
+`--middle` puts the mihrab in the middle, for words beside the picture (`hero-mihrab-middle`).
 
 ## Making an icon on GitHub
 
