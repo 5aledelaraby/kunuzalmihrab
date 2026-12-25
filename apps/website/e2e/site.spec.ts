@@ -400,6 +400,23 @@ test.describe("daily tools", () => {
   });
 });
 
+test("an old address of the Quran leads to its place now", async ({ request }) => {
+  for (const [from, to] of [
+    ["/quran", "/ar/quran"],
+    ["/quran/17", "/ar/quran/17"],
+    ["/quran/17/10", "/ar/quran/17/10"],
+    ["/quran/2/286", "/ar/quran/2/286"],
+    ["/quran/page/604", "/ar/quran/page/604"],
+    ["/zh/quran/juz/__JUZ__", "/zh/quran/juz"],
+    ["/en/quran/page/__PAGE__", "/en/quran/page/1"],
+  ] as const) {
+    const moved = await request.get(from, { maxRedirects: 0 });
+    expect(moved.status(), from).toBe(301);
+    expect(new URL(moved.headers()["location"]!, "http://localhost").pathname, from).toBe(to);
+    expect((await request.get(to)).status(), to).toBe(200);
+  }
+});
+
 test("ayah video maker opens with its canvas and controls", async ({ page }) => {
   await page.goto("/ar/media");
   await expect(page.locator("h1")).toContainText("فيديو");

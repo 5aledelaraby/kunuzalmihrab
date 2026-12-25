@@ -134,6 +134,12 @@ function securityHeaders() {
               "hujjat-allah-baligha": "usul",
             }).map(([book, subject]) => `/${locale}/books/${book} /${locale}/books/subject/${subject} 302`),
           ),
+          // Half-made addresses that the menu of each ayah used to carry in its template, and that search
+          // engines noted as pages: to the list of the juzs, and to the first page of the mushaf (the
+          // other languages reach the English one through the site worker).
+          ...LOCALES.map((l) => `/${l}/quran/juz/__JUZ__ /${l}/quran/juz 301`),
+          ...["ar", "en"].map((l) => `/${l}/quran/page/__PAGE__ /${l}/quran/page/1 301`),
+          "/quran /ar/quran 301",
           // Pages written in Arabic and English only. The menus of the other languages link to them as
           // they do to the other Arabic-and-English pages, which the site worker sends to English;
           // these are not on its list (run_worker_first) and answered 404. The rules with a star come
@@ -144,6 +150,10 @@ function securityHeaders() {
               (section) => `/${l}/${section}/* /en/${section}/:splat 302`,
             ),
           ),
+          // Addresses of the Quran without a language (/quran/17/10, /quran/17), which search engines
+          // hold and which answered 404: to the same place in Arabic, the only language with a page
+          // for every ayah.
+          "/quran/* /ar/quran/:splat 301",
           "",
         ].join("\n");
         writeFileSync(new URL("_redirects", dir), redirects);
