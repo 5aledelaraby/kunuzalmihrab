@@ -52,7 +52,7 @@ jobs:
           export default defineConfig({ ...base, retries: 1, projects: [{ name: "iphone", use: { ...devices["iPhone 15 Pro"] } }] });
           X
           git fetch -q --depth 1 origin lab/measure && git show FETCH_HEAD:lab/wk/wk-debug.spec.ts > apps/website/e2e/wk-debug.spec.ts
-          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts wk-debug
+          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts --grep-invert 'recit|any order|the same passage|on iPhone|free allowance|record an ayah|without internet'
       - if: always()
         run: cat apps/website/test-results/*/error-context.md 2>/dev/null | head -400
   go:
