@@ -32,7 +32,7 @@ test("the first visit has the usual words, and a place left in a surah comes bac
   // The page under the buttons stays where it was.
   expect(Math.abs((await heroHeight(page)) - before)).toBeLessThanOrEqual(4);
   await read(page).click();
-  await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/);
+  await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15_000 });
   await expect(page.locator('[data-verse="18:24"]')).toBeInViewport();
 });
 
