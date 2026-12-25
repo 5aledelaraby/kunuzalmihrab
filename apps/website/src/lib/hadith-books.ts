@@ -11,6 +11,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import RESTORED from "./hadith-restored.json";
 
 export interface HadithBook {
   n: number;
@@ -77,6 +78,19 @@ const ORDER: CollectionId[] = [
 const raw = JSON.parse(
   readFileSync(join(repoRoot(), "data", "hadith", "collections.json"), "utf8"),
 ) as Record<CollectionId, { books: HadithBook[] }>;
+
+/**
+ * The file came with one character broken (shown as a question mark in a box) in 76 hadith.
+ * hadith-restored.json gives, for each, the words as they came and as they read, and where the letter
+ * was found; the file of the collections itself stays as received.
+ */
+for (const r of RESTORED) {
+  const hits = raw[r.collection as CollectionId].books.flatMap((b) =>
+    b.h.filter((h) => h[0] === r.number && h[1].includes(r.broken)),
+  );
+  if (hits.length !== 1) throw new Error(`Restored letter: ${r.collection} ${r.number} not found once`);
+  hits[0]![1] = hits[0]![1].replace(r.broken, () => r.restored);
+}
 
 export const COLLECTIONS: HadithCollection[] = ORDER.map((id) => ({
   id,
