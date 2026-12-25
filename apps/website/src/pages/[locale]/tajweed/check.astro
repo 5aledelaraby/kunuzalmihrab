@@ -55,12 +55,12 @@ const surahList = surahs.map((s) => ({ n: s.number, name: ar ? s.nameArabic : s.
     <p class="lead">{description}</p>
 
     <div class="card tc-pick">
-      <label>
+      <div>
         <span class="muted small">{T.surah}</span>
-        <select class="input" data-surah>
-          {surahList.map((s) => <option value={s.n}>{`${s.n}. ${s.name}`}</option>)}
+        <select class="input" data-surah data-pick-list aria-label={T.surah}>
+          {surahList.map((s) => <option value={s.n}>{`${formatNumber(locale, s.n)}. ${s.name}`}</option>)}
         </select>
-      </label>
+      </div>
       <label>
         <span class="muted small">{T.ayah}</span>
         <input class="input" type="number" min="1" value="1" inputmode="numeric" data-ayah />

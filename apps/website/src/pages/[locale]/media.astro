@@ -131,15 +131,15 @@ const jsonLd = [{
         </div>
 
         <section data-pane="ayahs">
-          <label class="st-field">
+          <div class="st-field">
             <span>{T.surah}</span>
-            <select data-surah>
-              {surahList.map((s) => <option value={s.n}>{s.n}. {s.name}</option>)}
+            <select data-surah data-pick-list aria-label={T.surah}>
+              {surahList.map((s) => <option value={s.n}>{formatNumber(locale, s.n)}. {s.name}</option>)}
             </select>
-          </label>
+          </div>
           <div class="st-two">
-            <label class="st-field"><span>{T.from}</span><select data-from></select></label>
-            <label class="st-field"><span>{T.to}</span><select data-to></select></label>
+            <div class="st-field"><span>{T.from}</span><select data-from data-pick-list aria-label={T.from}></select></div>
+            <div class="st-field"><span>{T.to}</span><select data-to data-pick-list aria-label={T.to}></select></div>
           </div>
           <p class="muted small">{T.max}</p>
           <div class="st-field"><span>{T.reciter}</span><select data-reciter aria-label={T.reciter}></select></div>
@@ -171,12 +171,12 @@ const jsonLd = [{
             <span>{T.quranSize}</span>
             <div class="st-step"><button type="button" data-step="quran:-1" aria-label={`${T.quranSize} −`}>−</button><output data-out-quran>5</output><button type="button" data-step="quran:1" aria-label={`${T.quranSize} +`}>+</button></div>
           </div>
-          <label class="st-field">
+          <div class="st-field">
             <span>{T.translation}</span>
-            <select data-translation>
+            <select data-translation data-pick-list aria-label={T.translation}>
               <option value="0">{T.none}</option>
             </select>
-          </label>
+          </div>
           <div class="st-field">
             <span>{T.transSize}</span>
             <div class="st-step"><button type="button" data-step="trans:-1" aria-label={`${T.transSize} −`}>−</button><output data-out-trans>3</output><button type="button" data-step="trans:1" aria-label={`${T.transSize} +`}>+</button></div>
