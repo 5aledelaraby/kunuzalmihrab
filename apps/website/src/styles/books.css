@@ -285,7 +285,8 @@
 }
 .bk-chips[data-books] button {
   flex: none;
-  max-inline-size: 16rem;
+  max-inline-size: 85vw;
+  white-space: nowrap;
 }
 .bk-chips:empty {
   display: none;
