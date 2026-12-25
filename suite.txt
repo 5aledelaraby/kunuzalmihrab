@@ -1,0 +1,114 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 8 tests using 2 workers
+
+  ✓  1 [iphone] › e2e/voice-search.spec.ts:87:1 › a reciter is found by saying the name, and the surah waits meanwhile (10.2s)
+  ✓  2 [iphone] › e2e/voice-search.spec.ts:114:1 › a row pressed while it still listens is chosen, and the surah goes on with it (10.5s)
+  ✓  4 [iphone] › e2e/voice-search.spec.ts:145:1 › in the page's language; closing the list ends it (3.4s)
+  ✓  3 [iphone] › e2e/voice-search.spec.ts:131:1 › a refused microphone is said in the list, and typing goes on (4.0s)
+  ✓  5 [iphone] › e2e/voice-search.spec.ts:161:1 › no button where the browser cannot hear (2.6s)
+  ✘  6 [iphone] › e2e/voice-search.spec.ts:206:3 › on iPhone, where the browser's own recognition hears once › three searches in a row are heard, each a short recording (6.3s)
+  ✓  7 [iphone] › e2e/voice-search.spec.ts:233:3 › on iPhone, where the browser's own recognition hears once › the day's allowance used up: it says so, and typing goes on (6.5s)
+  ✘  8 [iphone] › e2e/voice-search.spec.ts:206:3 › on iPhone, where the browser's own recognition hears once › three searches in a row are heard, each a short recording (retry #1) (5.9s)
+  ✓  9 [iphone] › e2e/voice-search.spec.ts:245:3 › on iPhone, where the browser's own recognition hears once › closing the list while it listens sends nothing (4.7s)
+
+
+  1) [iphone] › e2e/voice-search.spec.ts:206:3 › on iPhone, where the browser's own recognition hears once › three searches in a row are heard, each a short recording 
+
+    TypeError: Cannot read properties of null (reading 'length')
+
+      209 |     const answers = ["الحصري.", "المنشاوي", "العفاسي"];
+      210 |     await page.route("**/recite?lang=ar", (r) => {
+    > 211 |       sizes.push(r.request().postDataBuffer()!.length);
+          |                                              ^
+      212 |       return r.fulfill({ json: { text: answers[sizes.length - 1], speech: 1, words: [] } });
+      213 |     });
+      214 |     await playing(page);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/voice-search.spec.ts:211:46
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByRole('dialog', { name: 'اختر القارئ' }).getByRole('searchbox')
+    Expected: "الحصري"
+    Received: ""
+
+    Call log:
+      - Expect "toHaveValue" getByRole('dialog', { name: 'اختر القارئ' }).getByRole('searchbox') with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'اختر القارئ' }).getByRole('searchbox')
+        7 × locator resolved to <input type="search" class="sl-search" autocorrect="off" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="تكلّم الآن…" aria-label="ابحث عن قارئ"/>
+          - unexpected value ""
+        - locator resolved to <input type="search" placeholder="…" class="sl-search" autocorrect="off" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="ابحث عن قارئ"/>
+        - unexpected value ""
+      - Test ended.
+
+
+      220 |       await expect(mic).toHaveClass(/is-listening/);
+      221 |       await expect(status(page)).toHaveAttribute("data-status", "paused");
+    > 222 |       await expect(sheet.getByRole("searchbox")).toHaveValue(name);
+          |                                                  ^
+      223 |       await expect(mic).toHaveAttribute("aria-pressed", "false");
+      224 |       await expect(sheet.locator("[role=option]:visible").first()).toContainText(name);
+      225 |       await expect(status(page)).toHaveAttribute("data-status", "playing");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/voice-search.spec.ts:222:50
+
+    Error Context: test-results/voice-search-on-iPhone-whe-144dc-eard-each-a-short-recording-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/voice-search-on-iPhone-whe-144dc-eard-each-a-short-recording-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/voice-search-on-iPhone-whe-144dc-eard-each-a-short-recording-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TypeError: Cannot read properties of null (reading 'length')
+
+      209 |     const answers = ["الحصري.", "المنشاوي", "العفاسي"];
+      210 |     await page.route("**/recite?lang=ar", (r) => {
+    > 211 |       sizes.push(r.request().postDataBuffer()!.length);
+          |                                              ^
+      212 |       return r.fulfill({ json: { text: answers[sizes.length - 1], speech: 1, words: [] } });
+      213 |     });
+      214 |     await playing(page);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/voice-search.spec.ts:211:46
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByRole('dialog', { name: 'اختر القارئ' }).getByRole('searchbox')
+    Expected: "الحصري"
+    Received: ""
+
+    Call log:
+      - Expect "toHaveValue" getByRole('dialog', { name: 'اختر القارئ' }).getByRole('searchbox') with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'اختر القارئ' }).getByRole('searchbox')
+        8 × locator resolved to <input type="search" class="sl-search" autocorrect="off" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="تكلّم الآن…" aria-label="ابحث عن قارئ"/>
+          - unexpected value ""
+        - locator resolved to <input type="search" placeholder="…" class="sl-search" autocorrect="off" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="ابحث عن قارئ"/>
+        - unexpected value ""
+      - Test ended.
+
+
+      220 |       await expect(mic).toHaveClass(/is-listening/);
+      221 |       await expect(status(page)).toHaveAttribute("data-status", "paused");
+    > 222 |       await expect(sheet.getByRole("searchbox")).toHaveValue(name);
+          |                                                  ^
+      223 |       await expect(mic).toHaveAttribute("aria-pressed", "false");
+      224 |       await expect(sheet.locator("[role=option]:visible").first()).toContainText(name);
+      225 |       await expect(status(page)).toHaveAttribute("data-status", "playing");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/voice-search.spec.ts:222:50
+
+    Error Context: test-results/voice-search-on-iPhone-whe-144dc-eard-each-a-short-recording-iphone-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/voice-search-on-iPhone-whe-144dc-eard-each-a-short-recording-iphone-retry1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/voice-search-on-iPhone-whe-144dc-eard-each-a-short-recording-iphone-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [iphone] › e2e/voice-search.spec.ts:206:3 › on iPhone, where the browser's own recognition hears once › three searches in a row are heard, each a short recording 
+  7 passed (35.2s)
