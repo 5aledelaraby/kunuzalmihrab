@@ -1,0 +1,103 @@
+{
+ "ar_tajweed_check_w402": {
+  "p": "/ar/tajweed/check",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "latin-in-rtl",
+    "ar",
+    "HisnLabs Tajweed v2"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "quran-transcript"
+   ],
+   [
+    "latin-in-rtl",
+    "ar",
+    "(MIT)."
+   ]
+  ],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 1947
+ },
+ "fr_quran_fahras_w402": {
+  "p": "/fr/quran/fahras",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 6103
+ },
+ "th_quran_112_w402": {
+  "p": "/th/quran/112",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 3793
+ },
+ "fr_quran_112_w402": {
+  "p": "/fr/quran/112",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 3995
+ },
+ "en_encyclopedia_w402": {
+  "p": "/en/encyclopedia",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [
+   [
+    "arabic-in-ltr",
+    "en",
+    "Sending blessings on the Prophet ﷺ"
+   ],
+   [
+    "arabic-in-ltr",
+    "en",
+    "Prophet Muhammad ﷺ by name"
+   ]
+  ],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 11031
+ },
+ "wk_set_tr": {
+  "p": "/fr/quran/112",
+  "errs": [
+   "Unhandled Promise Rejection: Error: quran content 404"
+  ],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 3995
+ }
+}
