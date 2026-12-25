@@ -1,5 +1,8 @@
 """Turns a render into the icon's files: the same margin and soft shadow under the object as the other
-icons, a large PNG, the site's 160 px WebP, and a sheet with the real sizes on light and dark."""
+icons, a large PNG, the site's 160 px WebP, and a sheet with the real sizes on light and dark.
+Usage: python3 tools/blender/finish.py NAME-render.png OUT_FOLDER/NAME    (needs numpy and Pillow)"""
+import sys
+
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -41,3 +44,7 @@ def _sheet(icon):
             w.paste(i, (x, top + (500 - size) // 2), i)
             x += size + 40
     return w
+
+
+if __name__ == "__main__":
+    finish(sys.argv[1], sys.argv[2])

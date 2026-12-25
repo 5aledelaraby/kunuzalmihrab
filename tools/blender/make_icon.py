@@ -1,6 +1,9 @@
 """Makes one icon from its script in icons/.
-Usage: python tools/blender/make_icon.py NAME OUT_FOLDER [--draft]
-Writes NAME.png (1024 px, transparent), NAME.webp (160 px, the site's size) and NAME-preview.png."""
+With Blender itself:  blender -b --python-exit-code 1 -P tools/blender/make_icon.py -- NAME OUT_FOLDER [--draft]
+With the bpy module:  python tools/blender/make_icon.py NAME OUT_FOLDER [--draft]
+Writes NAME-render.png, then NAME.png (1024 px, transparent), NAME.webp (160 px, the site's size) and
+NAME-preview.png. Blender's own Python has no Pillow: there it stops after the render and prints the
+command that finishes it."""
 import argparse
 import importlib
 import sys
@@ -15,10 +18,9 @@ args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.Raw
 args.add_argument("name", choices=NAMES)
 args.add_argument("out", type=Path)
 args.add_argument("--draft", action="store_true", help="smaller and quicker, to look at a shape")
-a = args.parse_args()
+a = args.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else None)
 
-import finish  # noqa: E402  (after the arguments, because Blender takes a moment to load)
-import icon_kit  # noqa: E402
+import icon_kit  # noqa: E402  (after the arguments, because Blender takes a moment to load)
 
 icon = importlib.import_module(f"icons.{a.name}")
 a.out.mkdir(parents=True, exist_ok=True)
@@ -27,6 +29,12 @@ size, samples = (512, 32) if a.draft else (1024, 128)
 icon.build(icon_kit.studio(size=size, samples=samples, view=icon.VIEW, center=icon.CENTER))
 raw = a.out / f"{a.name}-render.png"
 icon_kit.render(raw)
-finish.finish(raw, a.out / a.name)
-raw.unlink()
-print(f"{a.name}: made in {time.time() - start:.0f} s -> {a.out}")
+print(f"{a.name}: rendered in {time.time() - start:.0f} s with Blender {icon_kit.bpy.app.version_string}")
+try:
+    import PIL  # noqa: F401
+except ImportError:
+    print(f"To finish it: python3 {HERE / 'finish.py'} {raw} {a.out / a.name}")
+else:
+    from finish import finish
+
+    finish(raw, a.out / a.name)
