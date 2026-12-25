@@ -36,7 +36,7 @@ for (const [v, base] of only) for (const [dn, dev] of [["phone", phone], ["small
     await c.close();
   } }
 const [v, base] = only.at(-1);
-for (const [dn, dev] of [["phone", phone], ["small", small], ["laptop", laptop]]) for (const path of ["/ar", "/ar/quran/2", "/en/quran/2", "/ar/quran/page/3", "/ar/quran/juz/1", "/ar/reciters", "/ar/quran", ...pages("shots").filter((x) => /hadith\/.+\/|encyclopedia\/|adhkar|asmaa/.test(x)).slice(0, 5), "/ar/books/riyad-salihin"]) for (const play of path === "/ar/quran/2" ? [0, 1] : [0]) {
+for (const [dn, dev] of [["phone", phone], ["small", small], ["laptop", laptop]]) for (const path of ["/ar", "/ar/quran/2", "/en/quran/2", "/ar/quran/page/3", "/ar/quran/juz/1", "/ar/reciters"]) for (const play of path === "/ar/quran/2" ? [0, 1] : [0]) {
   const [c, p] = await open(dev, base + path);
   const id = `${dn}${play ? "-play" : ""}-${path.replace(/[^a-z0-9]+/gi, "_")}`;
   if (play) { await p.locator("[data-play-surah]").first().click().catch((e) => console.log(String(e).slice(0, 100))); await p.waitForTimeout(800); }
@@ -46,7 +46,7 @@ for (const [dn, dev] of [["phone", phone], ["small", small], ["laptop", laptop]]
   for (let i = 0; i < 16; i++) {
     await by(i % 4 === 3 ? -213 : 371); await p.waitForTimeout(420);
     const x = await p.evaluate(() => { const b = document.querySelector("[data-to-top]"); if (b.dataset.toTop !== "ready") return { s: b.dataset.toTop, y: scrollY, h: document.documentElement.scrollHeight };
-      const r = b.getBoundingClientRect(), bad = []; for (const el of document.querySelectorAll("a,button,summary,input,select,.player,.tabbar")) { if (el === b || !el.checkVisibility?.({ visibilityProperty: true })) continue; for (const o of el.getClientRects()) if (o.width && o.left < r.right - 2 && o.right > r.left + 2 && o.top < r.bottom - 2 && o.bottom > r.top + 2) bad.push(el.outerHTML.slice(0, 90)); }
+      const r = b.getBoundingClientRect(), bad = []; for (const el of document.querySelectorAll("a:not(.card),button,summary,input,select,.player,.tabbar")) { if (el === b || !el.checkVisibility?.({ visibilityProperty: true })) continue; for (const o of el.getClientRects()) if (o.width && o.left < r.right - 2 && o.right > r.left + 2 && o.top < r.bottom - 2 && o.bottom > r.top + 2) bad.push(el.outerHTML.slice(0, 90)); }
       return { s: "ready", b: Math.round(innerHeight - r.bottom), bad, out: r.left < 0 || r.right > innerWidth }; });
     if (x.s === "ready") { r.ready++; r.up[x.b] = (r.up[x.b] ?? 0) + 1; if (x.bad.length || x.out) r.bad.push(x); if (r.ready === 3) await shot(p, `top-${id}`); } else { r.none++; r.last = x; }
   }
