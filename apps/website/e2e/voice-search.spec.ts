@@ -27,6 +27,7 @@ async function install(page: Page, answer: "allow" | "refuse" | "none") {
       return;
     }
     let live: Rec | null = null;
+    const hearing = (r: Rec) => (live = r);
     const ear: Ear = { lang: "", open: 0, say: () => false };
     class Rec {
       lang = "";
@@ -43,7 +44,7 @@ async function install(page: Page, answer: "allow" | "refuse" | "none") {
             this.end();
             return;
           }
-          live = this;
+          hearing(this);
           this.onstart?.();
         }, 50);
       }

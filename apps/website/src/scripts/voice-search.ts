@@ -67,6 +67,11 @@ const announce = (stop: (() => void) | null) =>
   window.dispatchEvent(new CustomEvent("kunuz:voice", { detail: { stop } }));
 
 let current: VoiceSearch | null = null;
+/** One at a time. */
+const takeOver = (next: VoiceSearch) => {
+  current?.cancel();
+  current = next;
+};
 
 export class VoiceSearch {
   /** It still wants to hear. */
@@ -86,8 +91,7 @@ export class VoiceSearch {
     private readonly ev: VoiceEvents,
     private readonly cue: string,
   ) {
-    current?.cancel();
-    current = this;
+    takeOver(this);
     const page = document.documentElement.lang || "ar";
     const status = document.querySelector<HTMLElement>(".player")?.dataset.status ?? "";
     this.wasPlaying = status === "playing" || status === "loading";
