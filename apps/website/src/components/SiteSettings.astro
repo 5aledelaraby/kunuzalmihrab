@@ -5,6 +5,8 @@
  */
 import { LOCALE_INFO, LOCALES, t, type Locale } from "@mihrab/i18n";
 import { localesFor } from "../lib/site";
+import { tourWords } from "../lib/tour";
+import { toursFor } from "../lib/tour/tours";
 import QuranIdAccount from "./QuranIdAccount.astro";
 import ThemePicker from "./ThemePicker.astro";
 
@@ -64,6 +66,13 @@ const sizes = [
         }
       </ul>
     </div>
+    {
+      toursFor(path).length > 0 && (
+        <div class="set-row">
+          <button type="button" class="btn tour-again" data-tour-again>{tourWords(locale).again}</button>
+        </div>
+      )
+    }
     <QuranIdAccount locale={locale} />
   </div>
 </details>
