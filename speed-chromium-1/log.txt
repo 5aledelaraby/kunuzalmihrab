@@ -1,0 +1,20 @@
+run a /ar/quran/18 3756 0.89 div.reading > section.surah-intro > div.intro-head > span.surah-callig
+run b /ar/quran/18 3610 0.9 div.reading > section.surah-intro > div.intro-head > span.surah-callig
+run a /ar/quran/18 3758 0.89 div.reading > section.surah-intro > div.intro-head > span.surah-callig
+run b /ar/quran/18 3603 0.9 div.reading > section.surah-intro > div.intro-head > span.surah-callig
+run a /ar/quran/18 3756 0.89 div.reading > section.surah-intro > div.intro-head > span.surah-callig
+run b /ar/quran/18 3606 0.9 div.reading > section.surah-intro > div.intro-head > span.surah-callig
+run a /ar/quran/18 3780 0.88 div.reading > section.surah-intro > div.intro-head > span.surah-callig
+run b /ar/quran/18 3604 0.9 div.reading > section.surah-intro > div.intro-head > span.surah-callig
+run a /ar/quran/18 3754 0.89 div.reading > section.surah-intro > div.intro-head > span.surah-callig
+run b /ar/quran/18 3601 0.9 div.reading > section.surah-intro > div.intro-head > span.surah-callig
+run a /ar/quran/18 3752 0.89 div.reading > section.surah-intro > div.intro-head > span.surah-callig
+run b /ar/quran/18 3601 0.9 div.reading > section.surah-intro > div.intro-head > span.surah-callig
+run a /ar/quran/18 3757 0.89 div.reading > section.surah-intro > div.intro-head > span.surah-callig
+run b /ar/quran/18 3602 0.9 div.reading > section.surah-intro > div.intro-head > span.surah-callig
+run a /ar/quran/18 3811 0.89 div.reading > section.surah-intro > div.intro-head > span.surah-callig
+run b /ar/quran/18 3750 0.89 div.reading > section.surah-intro > div.intro-head > span.surah-callig
+run a /ar/quran/18 3799 0.87 div.reading > section.surah-intro > div.intro-head > span.surah-callig
+run b /ar/quran/18 3600 0.9 div.reading > section.surah-intro > div.intro-head > span.surah-callig
+a /ar/quran/18 {"score":89,"fcp":1208,"lcp":3757,"tbt":63,"cls":0.001,"si":2309,"kb":458,"js":132,"css":17,"font":238,"img":0,"el":0,"doc":56,"fetch":14,"req":73}
+b /ar/quran/18 {"score":90,"fcp":1203,"lcp":3603,"tbt":26,"cls":0.001,"si":2637,"kb":433,"js":132,"css":17,"font":212,"img":0,"el":0,"doc":56,"fetch":14,"req":73}

@@ -1,0 +1,20 @@
+run a /ar/quran/36 1225 1 main#content > div.reading > section.surah-intro > p.intro-desc
+run b /ar/quran/36 1214 1 main#content > div.reading > section.surah-intro > p.intro-desc
+run a /ar/quran/36 1239 1 main#content > div.reading > section.surah-intro > p.intro-desc
+run b /ar/quran/36 1204 1 main#content > div.reading > section.surah-intro > p.intro-desc
+run a /ar/quran/36 1207 1 main#content > div.reading > section.surah-intro > p.intro-desc
+run b /ar/quran/36 1207 1 main#content > div.reading > section.surah-intro > p.intro-desc
+run a /ar/quran/36 1205 1 main#content > div.reading > section.surah-intro > p.intro-desc
+run b /ar/quran/36 1205 0.99 main#content > div.reading > section.surah-intro > p.intro-desc
+run a /ar/quran/36 1204 1 main#content > div.reading > section.surah-intro > p.intro-desc
+run b /ar/quran/36 1200 1 main#content > div.reading > section.surah-intro > p.intro-desc
+run a /ar/quran/36 1206 0.99 main#content > div.reading > section.surah-intro > p.intro-desc
+run b /ar/quran/36 1200 1 main#content > div.reading > section.surah-intro > p.intro-desc
+run a /ar/quran/36 1201 1 main#content > div.reading > section.surah-intro > p.intro-desc
+run b /ar/quran/36 1203 1 main#content > div.reading > section.surah-intro > p.intro-desc
+run a /ar/quran/36 1204 1 main#content > div.reading > section.surah-intro > p.intro-desc
+run b /ar/quran/36 1200 0.99 main#content > div.reading > section.surah-intro > p.intro-desc
+run a /ar/quran/36 1211 0.98 main#content > div.reading > section.surah-intro > p.intro-desc
+run b /ar/quran/36 1205 0.99 main#content > div.reading > section.surah-intro > p.intro-desc
+a /ar/quran/36 {"score":100,"fcp":1206,"lcp":1206,"tbt":47,"cls":0.005,"si":2636,"kb":445,"js":132,"css":17,"font":238,"img":0,"el":0,"doc":43,"fetch":14,"req":73}
+b /ar/quran/36 {"score":100,"fcp":1204,"lcp":1204,"tbt":56,"cls":0,"si":2637,"kb":420,"js":132,"css":17,"font":212,"img":0,"el":0,"doc":43,"fetch":14,"req":73}
