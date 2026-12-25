@@ -1,7 +1,6 @@
 ---
 import "../styles/fonts.css";
-import arabicText from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url";
-import arabicBold from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2?url";
+import arabicText from "../assets/fonts/plex-arabic-400.woff2?url";
 import latinText from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import quranFont from "@fontsource/amiri-quran/files/amiri-quran-arabic-400-normal.woff2?url";
 import "../styles/global.css";
@@ -42,8 +41,9 @@ interface Props {
 }
 const { locale, title, description, path, jsonLd = [], noindex = false, keywords = [], ogType = "website", articleDate, ogImage: ogImagePath, quranText = false } = Astro.props;
 const info = LOCALE_INFO[locale];
-/** The fonts of the first screen, asked for with the page instead of after its style sheet. */
-const firstFonts = [...(info.dir === "rtl" ? [arabicText, arabicBold] : [latinText]), ...(quranText ? [quranFont] : [])];
+/** The fonts of the first screen, asked for with the page instead of after its style sheet. One weight: the
+ * semibold of the Arabic face follows by itself, and until then its words are in the device's own font. */
+const firstFonts = [...(info.dir === "rtl" ? [arabicText] : [latinText]), ...(quranText ? [quranFont] : [])];
 const fullTitle = `${title} · ${t(locale, "brand.name")}`;
 /**
  * Search results show about 155-160 characters and cut the rest mid-word: on 2026-12-23 the Arabic
