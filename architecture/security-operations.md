@@ -1,5 +1,7 @@
 # Security and operations
 
+> Written on 2026-12-09, before the site opened. The names of environments below were plans: in Cloudflare there is one Worker, `kunuz-al-mihrab`, and one database, `kunuz-al-mihrab-production` ([docs/cloudflare.md](../docs/cloudflare.md)).
+
 ## Environments and configuration
 
 |              | development                           | staging                                                     | production                                                                          |

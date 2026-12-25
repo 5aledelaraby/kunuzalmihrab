@@ -1,5 +1,7 @@
 # Visual identity for MIHRAB Reels
 
+> **Old plan (December 2026), kept as a record.** The Reels are made and posted by the repository [Kunuz-almihrab-reels](https://github.com/5aledelaraby/Kunuz-almihrab-reels), and its README is the one that holds. Nothing on this page is a task.
+
 > Update 2026-12-19: the studio is a **multi-template library** (see TEMPLATE-LIBRARY). Identity is what stays constant across all worlds: the type system, the band, the reference and reciter lines, the gold-light language and the calm motion. Everything else may change from video to video.
 
 Status: **proposal for Phase B.** Nothing here has been approved or rendered yet. Phase B produces stills and 10-second motion tests of the directions below.

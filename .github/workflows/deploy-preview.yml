@@ -1,5 +1,6 @@
 name: Deploy private preview
 
+# Not set up: the staging address, its Worker and its database don't exist in Cloudflare.
 # Manual only: each run is the owner's decision. Deploys everything (licence-pending content
 # included) to https://staging.kunuzalmihrab.com behind Cloudflare Access. It refuses to deploy
 # unless an Access application protects that hostname, and takes the preview down if it ever

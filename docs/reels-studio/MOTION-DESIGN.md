@@ -1,5 +1,7 @@
 # Motion design and rendering technology
 
+> **Old plan (December 2026), kept as a record.** The Reels are made and posted by the repository [Kunuz-almihrab-reels](https://github.com/5aledelaraby/Kunuz-almihrab-reels), and its README is the one that holds. Nothing on this page is a task.
+
 ## 1. Decision
 
 **Default engine: a headless Chrome page per template, stepped on a fixed clock, encoded by FFmpeg.** Layers: canvas 2D for painted worlds, DOM for Arabic text (real browser shaping, tashkeel and fonts), and optional WebGL/Three.js layers for effects. This is what the demo uses; all 8 templates render this way.

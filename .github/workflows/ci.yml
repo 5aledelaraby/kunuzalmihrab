@@ -113,6 +113,6 @@ jobs:
           path: apps/website/test-results
           retention-days: 7
 
-  # Deployment is intentionally not automated yet: staging and production deploys
-  # require the owner's approval (MIHRAB rule 20). Add a manual-approval environment
-  # ("staging", "production") with Cloudflare API token secrets when ready.
+  # These jobs don't publish. Cloudflare Workers Builds publishes every commit of main by itself
+  # (since 2026-12-24, #60) and doesn't wait for them, so the owner's approval and green checks
+  # come before the merge. See AGENTS.md.

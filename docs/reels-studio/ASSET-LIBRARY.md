@@ -1,5 +1,7 @@
 # Asset library
 
+> **Old plan (December 2026), kept as a record.** The Reels are made and posted by the repository [Kunuz-almihrab-reels](https://github.com/5aledelaraby/Kunuz-almihrab-reels), and its README is the one that holds. Nothing on this page is a task.
+
 Principle: nothing is used unless it has a record. Procedural and original assets come first; third-party assets are the exception and need evidence.
 
 ## 1. Asset classes and order of preference

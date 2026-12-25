@@ -1,6 +1,6 @@
 # Product requirements
 
-Status key: ✅ implemented and tested · 🟡 partial · ⏳ planned · ⛔ blocked (see [status.md](status.md)).
+Status key: ✅ implemented and tested · 🟡 partial · ⏳ planned · ⛔ blocked. Written on 9 December 2026: many ⏳ rows are live since then, see [STATUS.md](../STATUS.md).
 
 ## Quran (brief §4.1)
 

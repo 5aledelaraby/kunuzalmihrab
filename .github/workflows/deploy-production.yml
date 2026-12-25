@@ -1,5 +1,7 @@
 name: Deploy production
 
+# The older way to publish, by hand. Not needed for a normal change: since 2026-12-24 (#60)
+# Cloudflare Workers Builds publishes every merge to main by itself (AGENTS.md).
 # Manual only: each run is the owner's decision (Master prompt rule 20).
 # Deploys https://kunuzalmihrab.com (www redirects to it): one Worker serves the website and the
 # API under /v1 (apps/api/src/site.ts) with the production D1 database.
