@@ -1,11 +1,12 @@
 ---
 /**
- * The Quran.com account row in the settings sheets: sign in with Quran ID, or who is signed in,
- * the streak on Quran.com and sign out. Hidden until the server says sign-in is on
+ * The Quran.com account in the settings sheets: one line, which opens on sign-in with Quran ID, or on
+ * who is signed in, the streak on Quran.com and sign out. Hidden until the server says sign-in is on
  * (apps/api/src/quran-id.ts); the server is asked only when a settings sheet opens, or on pages
  * of a device that has signed in.
  */
 import { t, type Locale } from "@mihrab/i18n";
+import Icon from "./Icon.astro";
 
 interface Props {
   locale: Locale;
@@ -23,10 +24,14 @@ const { locale } = Astro.props;
   data-failed={t(locale, "account.failed")}
   data-welcome={t(locale, "account.welcome")}
 >
-  <span class="set-label">{t(locale, "account.title")}</span>
-  <div class="qid-box">
+  <details class="qid-more">
+    <summary>
+      <span class="set-label">{t(locale, "account.title")}</span>
+      <strong class="qid-name" data-qid-name></strong>
+      <Icon name="chevron" />
+    </summary>
+    <p class="qid-note">{t(locale, "account.note")}</p>
     <div data-qid-out>
-      <p class="qid-note">{t(locale, "account.note")}</p>
       <button type="button" class="btn btn-primary qid-btn" data-qid-in>
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
           ><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5z"></path></svg
@@ -34,12 +39,11 @@ const { locale } = Astro.props;
         {t(locale, "account.signIn")}
       </button>
     </div>
-    <div data-qid-on hidden>
-      <p class="qid-name"><strong data-qid-name></strong> <span class="qid-streak" data-qid-streak></span></p>
-      <p class="qid-note">{t(locale, "account.note")}</p>
+    <div class="qid-on" data-qid-on hidden>
       <button type="button" class="btn qid-btn" data-qid-out-btn>{t(locale, "account.signOut")}</button>
+      <span class="qid-streak" data-qid-streak></span>
     </div>
-  </div>
+  </details>
 </div>
 
 <script>
@@ -54,9 +58,11 @@ const { locale } = Astro.props;
       row.hidden = !m.enabled;
       row.querySelector<HTMLElement>("[data-qid-out]")!.hidden = m.signedIn;
       row.querySelector<HTMLElement>("[data-qid-on]")!.hidden = !m.signedIn;
-      row.querySelector<HTMLElement>("[data-qid-name]")!.textContent = m.name
-        ? (row.dataset.hello ?? "").replace("{name}", m.name)
-        : (row.dataset.signed ?? "");
+      row.querySelector<HTMLElement>("[data-qid-name]")!.textContent = !m.signedIn
+        ? ""
+        : m.name
+          ? (row.dataset.hello ?? "").replace("{name}", m.name)
+          : (row.dataset.signed ?? "");
     }
     if (m.signedIn && !streakAsked) {
       streakAsked = true;
@@ -66,7 +72,7 @@ const { locale } = Astro.props;
         if (typeof days === "number" && days > 0) {
           const lang = document.documentElement.lang;
           for (const row of rows)
-            row.querySelector<HTMLElement>("[data-qid-streak]")!.textContent = `· ${(row.dataset.streak ?? "").replace(
+            row.querySelector<HTMLElement>("[data-qid-streak]")!.textContent = `${(row.dataset.streak ?? "").replace(
               "{n}",
               days.toLocaleString(lang === "ar" ? "ar-EG" : lang),
             )}`;
@@ -123,17 +129,49 @@ const { locale } = Astro.props;
 </script>
 
 <style>
-  .qid-box {
-    display: grid;
+  .qid-more > summary {
+    display: flex;
+    align-items: center;
     gap: var(--space-2);
+    min-block-size: var(--touch);
+    cursor: pointer;
+    list-style: none;
+  }
+  .qid-more > summary::-webkit-details-marker {
+    display: none;
+  }
+  .qid-more > summary :global(svg) {
+    inline-size: 1.2em;
+    block-size: 1.2em;
+    flex: none;
+    color: var(--color-text-muted);
+    transition: rotate var(--motion-fast) var(--easing);
+  }
+  :global(html[dir="ltr"]) .qid-more:not([open]) > summary :global(svg) {
+    rotate: 180deg;
+  }
+  .qid-more[open] > summary :global(svg) {
+    rotate: -90deg;
+  }
+  .qid-name {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-align: end;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-sm);
   }
   .qid-note {
-    margin: 0 0 var(--space-2);
+    margin: 0 0 var(--space-3);
     color: var(--color-text-muted, var(--color-text));
     font-size: var(--text-sm);
   }
-  .qid-name {
-    margin: 0;
+  .qid-on:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
   }
   .qid-streak {
     font-size: var(--text-sm);
