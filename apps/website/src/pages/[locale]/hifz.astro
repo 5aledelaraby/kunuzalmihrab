@@ -427,7 +427,7 @@ const learnChips = [
         <label class="hz-field"><span>{T.page}</span><select data-page></select></label>
       </div>
       <p class="hz-portion" data-portion hidden><span data-portion-text></span> <button type="button" class="btn" data-portion-clear>{T.cancel}</button></p>
-      <label class="hz-field"><span>{T.reciter}</span><select data-reciter></select></label>
+      <div class="hz-field"><span>{T.reciter}</span><select data-reciter aria-label={T.reciter}></select></div>
       <div class="hz-identify" data-identify-box>
         <button type="button" class="btn" data-identify aria-pressed="false">🎙 <span data-identify-label>{T.identify}</span></button>
         <p class="hz-status" data-identify-status role="status"></p>
