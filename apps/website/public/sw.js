@@ -349,8 +349,14 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (isStatic(url.pathname)) {
+    // A page opened while a new version is going up can ask for a file that has not arrived yet, and the
+    // browser keeps that "not found" for a year: ask again past it.
+    const get = () =>
+      fetch(req).then((res) =>
+        res.status === 404 && url.pathname.startsWith("/_astro/") ? fetch(req.url, { cache: "reload" }) : res,
+      );
     const load = () =>
-      fetch(req).then((res) => {
+      get().then((res) => {
         if (res.ok) {
           const copy = res.clone();
           event.waitUntil(caches.open(STATIC).then((c) => c.put(req, copy)));

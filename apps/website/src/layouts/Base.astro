@@ -131,6 +131,40 @@ import { sectionStyle } from "../lib/section-style";
         );
       })();
     </script>
+    <script is:inline>
+      // A page opened in the seconds a new version is going up can ask for a stylesheet that has not arrived
+      // yet. Browsers keep that "not found" answer for a year, as they do every file under /_astro/, and the
+      // site stays bare. So a stylesheet that fails is asked for again, past the kept answer.
+      (function () {
+        var tries = {};
+        addEventListener(
+          "error",
+          function (e) {
+            var link = e.target;
+            if (!link || link.tagName !== "LINK" || link.rel !== "stylesheet") return;
+            var href = link.href;
+            if (href.indexOf(location.origin + "/_astro/") !== 0) return;
+            (function again() {
+              var n = (tries[href] = (tries[href] || 0) + 1);
+              if (n > 5) return;
+              setTimeout(
+                function () {
+                  fetch(href, { cache: "reload" }).then(
+                    function (res) {
+                      if (!res.ok) return again();
+                      if (link.isConnected) link.replaceWith(link.cloneNode());
+                    },
+                    again,
+                  );
+                },
+                (n - 1) * 1500,
+              );
+            })();
+          },
+          true,
+        );
+      })();
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
