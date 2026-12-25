@@ -1,0 +1,22 @@
+0 play without a press: allowed
+facts {"recitations":316,"reciters":260,"timedList":1,"timed":0,"qcom":14,"reads":"{\"recitations\":[1,2,164,232,178,204,10911,3,291,205,6,252,201,199,259,5,256,309,301,285,280,279,276,265,7,8,137,203,289,","def":{"id":123,"reciterId":123,"reciterAr":"مشاري العفاسي","reciterEn":"Mishary Alafasi","nameAr":"حفص عن عاصم - مرتل","nameEn":"Rewayat Hafs A'n Assem - Murattal","riwayahAr":"حفص عن عاصم","riwayahEn":"Rewayat Hafs A'n Assem","server":"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/","surahs":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114]}}
+sizes {"1":{"min":0.9,"len":"TypeError: Failed to fetch"},"18":{"min":33.3,"len":"TypeError: Failed to fetch"},"36":{"min":17.6,"len":"TypeError: Failed to fetch"},"67":{"min":7.6,"len":"TypeError: Failed to fetch"},"93":{"min":1.1,"len":"TypeError: Failed to fetch"}}
+head 1 837734
+head 18 31938492
+head 67 7293947
+1 first visit, surah 18 {"path":"/ar/quran/18","status":"playing","title":"سورة الكهف","t":6.8,"paused":false,"src":"shary-alafasy/r1/018.mp3","lit":"v18-1","y":223,"pageAt":113,"soundAt":291,"sameVisit":true}
+  stopped by one press {"path":"/ar/quran/18","status":"paused","title":"سورة الكهف","t":7,"paused":true,"src":"shary-alafasy/r1/018.mp3","lit":"v18-1","y":223,"pageAt":113,"soundAt":291}
+  page moved while stopped 0
+  started again {"path":"/ar/quran/18","status":"playing","title":"سورة الكهف","t":9.5,"paused":false,"src":"shary-alafasy/r1/018.mp3","lit":"v18-1","y":223,"pageAt":113,"soundAt":291}
+  stopped, read to ayah 20, pressed play in the bar {"path":"/ar/quran/18","status":"playing","title":"سورة الكهف","t":12.1,"paused":false,"src":"shary-alafasy/r1/018.mp3","lit":"v18-1","y":-7375,"pageAt":113,"soundAt":291}
+2 back, last ayah 18-24 {"path":"/ar/quran/18#v18-24","status":"playing","title":"سورة الكهف","t":470.3,"paused":false,"src":"shary-alafasy/r1/018.mp3","lit":"v18-24","y":394,"pageAt":115,"soundAt":186,"sameVisit":true}
+3 back, last heard 93 at 10 s {"path":"/ar/quran/93","status":"playing","title":"سورة الضحى","t":16.9,"paused":false,"src":"shary-alafasy/r1/093.mp3","lit":"v93-4","y":278,"pageAt":147,"soundAt":147,"sameVisit":true}
+4 slow answers, 3 s each {"path":"/ar/quran/67","status":"playing","title":"سورة الملك","t":7.9,"paused":false,"src":"shary-alafasy/r1/067.mp3","pageAt":143,"soundAt":3238,"sameVisit":true}
+5 slow answers, ayah {"path":"/ar/quran/18#v18-24","status":"playing","title":"سورة الكهف","t":471.4,"paused":false,"src":"shary-alafasy/r1/018.mp3","lit":"v18-24","y":209,"pageAt":119,"soundAt":3093,"sameVisit":true}
+6 from Google {"path":"/ar/quran/67","status":"paused","title":"سورة الضحى","t":10,"paused":true,"src":"shary-alafasy/r1/093.mp3"}
+  pressed play in the bar {"path":"/ar/quran/67","status":"playing","title":"سورة الضحى","t":13.4,"paused":false,"src":"shary-alafasy/r1/093.mp3"}
+6b from Google, first time {"path":"/ar/quran/67","t":0,"paused":true,"src":""}
+7 page alone KB 804
+  after 10 s: sound KB 4929 other KB 1
+  after 30 s: sound KB 4929 other KB 1
+  after 60 s: sound KB 4929 other KB 1
