@@ -66,7 +66,7 @@ test("the keyboard goes through the tour, and Escape ends it", async ({ page }) 
 test("the settings show the tour again; someone who skips three is left alone", async ({ page }) => {
   for (const section of ["khatma", "hijri", "games"]) {
     await page.goto(`/ar/${section}`);
-    await page.locator(".tour-skip, .tour-next").first().waitFor();
+    await page.locator(".tour-next").waitFor();
     await page.keyboard.press("Escape");
     await expect(tour(page)).toHaveCount(0);
   }

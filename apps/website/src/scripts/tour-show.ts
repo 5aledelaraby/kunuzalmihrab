@@ -75,15 +75,20 @@ export function startTour(all: TourStep[], words: Words, told: Told): (() => voi
   /** Follows the control: pages shift while they load, and the visitor may scroll. */
   function place() {
     frame = requestAnimationFrame(place);
-    if (!el?.isConnected) return;
-    const r = el.getBoundingClientRect();
+    let r = el?.getBoundingClientRect();
+    if (!r?.width) {
+      // The page has put another in its place (the reader's bar, when it sticks to the top).
+      el = steps[at] ? target(steps[at]) : null;
+      r = el?.getBoundingClientRect();
+      if (!r) return;
+    }
     const wide = document.documentElement.clientWidth;
     const high = innerHeight;
     // Of a control as tall as the screen only the first part is framed, so that the bubble has room.
     const top = r.top - 6;
     const left = Math.max(r.left - 6, 4);
     const width = Math.min(r.right + 6, wide - 4) - left;
-    const height = Math.min(r.height + 12, high * 0.45);
+    const height = Math.min(r.height + 12, high * 0.45, Math.max(high - 4 - top, 0));
     Object.assign(ring.style, {
       transform: `translate(${left}px, ${top}px)`,
       width: `${width}px`,

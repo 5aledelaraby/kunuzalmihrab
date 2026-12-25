@@ -51,11 +51,11 @@ export const TOURS: readonly Tour[] = [
     path: /^\/quran\/(\d+(\/\d+)?|(page|juz|hizb)\/\d+|sajdah)$/,
     steps: [
       [".rb-surah-btn", "reader.surah"],
+      [".rb-tabs, .rb-views", "reader.view"],
+      ["[data-open-settings]", "reader.settings"],
       [".tb-play", "reader.play"],
       ["[data-recitation-picker] > summary", "reader.reciter"],
       [".tb-meanings", "reader.tafsir"],
-      [".rb-tabs, .rb-views", "reader.view"],
-      ["[data-open-settings]", "reader.settings"],
       AYAH,
     ],
   },
@@ -64,7 +64,7 @@ export const TOURS: readonly Tour[] = [
     path: /^\/reciters$/,
     steps: [
       ["#rq", "find"],
-      ["#rw", "reciters.riwayah"],
+      ["#rw, #rw + .list-pick", "reciters.riwayah"],
       ["#rlist > li", "reciters.open"],
     ],
   },
@@ -151,7 +151,7 @@ export const TOURS: readonly Tour[] = [
     id: "tajweed-practice",
     path: /^\/tajweed\/practice$/,
     steps: [
-      [".tl-bar label", "practice.pick"],
+      [".tl-bar > :has([data-pick])", "practice.pick"],
       ["[data-tl-practice] [data-q]", "practice.answer"],
     ],
   },
@@ -159,7 +159,7 @@ export const TOURS: readonly Tour[] = [
     id: "tajweed-check",
     path: /^\/tajweed\/check$/,
     steps: [
-      [".tc-pick label", "check.pick"],
+      [".tc-pick > :first-child", "check.pick"],
       [".tc-pick [data-listen]", "check.listen"],
       ["[data-record]", "check.record"],
     ],
@@ -232,7 +232,7 @@ export const TOURS: readonly Tour[] = [
     path: /^\/books\/search$/,
     steps: [
       ['[data-form] input[type="search"]', "books.words"],
-      ["[data-form] label:has(select), [data-form] select", "books.where"],
+      ["[name=in], [name=in] + .list-pick", "books.where"],
     ],
   },
   { id: "books-list", path: /^\/books\/(authors|subject\/.+)$/, steps: [FIND] },
