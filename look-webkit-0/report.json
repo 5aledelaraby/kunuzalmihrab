@@ -1,0 +1,258 @@
+{
+ "a-phone-dark-ar_quran_2_255": {
+  "errs": [],
+  "over": 0,
+  "h": 2910,
+  "fonts": [
+   "IBM Plex Sans Arabic 400 500",
+   "IBM Plex Sans Arabic 600 800",
+   "IBM Plex Sans Arabic 400 800",
+   "Amiri Quran 400"
+  ],
+  "axe": []
+ },
+ "a-phone-ar_quran_2_255": {
+  "errs": [],
+  "over": 0,
+  "h": 2910,
+  "fonts": [
+   "IBM Plex Sans Arabic 400 500",
+   "IBM Plex Sans Arabic 600 800",
+   "IBM Plex Sans Arabic 400 800",
+   "Amiri Quran 400"
+  ],
+  "axe": []
+ },
+ "a-phone-dark-ar": {
+  "errs": [],
+  "over": 0,
+  "h": 7232,
+  "fonts": [
+   "IBM Plex Sans Arabic 400 500",
+   "IBM Plex Sans Arabic 600 800",
+   "IBM Plex Sans Arabic 400 800",
+   "Amiri Quran 400",
+   "SurahNames normal"
+  ],
+  "axe": []
+ },
+ "a-phone-ar": {
+  "errs": [],
+  "over": 0,
+  "h": 7232,
+  "fonts": [
+   "IBM Plex Sans Arabic 400 500",
+   "IBM Plex Sans Arabic 600 800",
+   "IBM Plex Sans Arabic 400 800",
+   "Amiri Quran 400",
+   "SurahNames normal"
+  ],
+  "axe": []
+ },
+ "a-phone-dark-ar_hadith_abudawud": {
+  "errs": [],
+  "over": 0,
+  "h": 5310,
+  "fonts": [
+   "IBM Plex Sans Arabic 400 500",
+   "IBM Plex Sans Arabic 600 800",
+   "IBM Plex Sans Arabic 400 800"
+  ],
+  "axe": []
+ },
+ "a-phone-ar_hadith_abudawud": {
+  "errs": [],
+  "over": 0,
+  "h": 5310,
+  "fonts": [
+   "IBM Plex Sans Arabic 400 500",
+   "IBM Plex Sans Arabic 600 800",
+   "IBM Plex Sans Arabic 400 800"
+  ],
+  "axe": []
+ },
+ "a-phone-ar_encyclopedia": {
+  "errs": [],
+  "over": 0,
+  "h": 9551,
+  "fonts": [
+   "IBM Plex Sans Arabic 400 500",
+   "IBM Plex Sans Arabic 600 800",
+   "IBM Plex Sans Arabic 400 800"
+  ],
+  "axe": []
+ },
+ "a-phone-dark-ar_encyclopedia": {
+  "errs": [],
+  "over": 0,
+  "h": 9551,
+  "fonts": [
+   "IBM Plex Sans Arabic 400 500",
+   "IBM Plex Sans Arabic 600 800",
+   "IBM Plex Sans Arabic 400 800"
+  ],
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 3,
+    "ex": [
+     "li:nth-child(3) > a[href$=\"hadith\"] > strong :: Element has insufficient color contrast of 4.26 (foreground color: #bb756f, background color: #2a2427, font size: 12.7pt (16.875px), font we",
+     "li:nth-child(4) > a[href$=\"books\"] > strong :: Element has insufficient color contrast of 4.31 (foreground color: #a58361, background color: #282625, font size: 12.7pt (16.875px), font we",
+     "li:nth-child(6) > a[href$=\"reciters\"] > strong :: Element has insufficient color contrast of 4.4 (foreground color: #648ebb, background color: #20272f, font size: 12.7pt (16.875px), font wei"
+    ]
+   }
+  ]
+ },
+ "a-phone-dark-ar_hifz": {
+  "errs": [],
+  "over": 0,
+  "h": 4482,
+  "fonts": [
+   "IBM Plex Sans Arabic 400 500",
+   "IBM Plex Sans Arabic 600 800",
+   "IBM Plex Sans Arabic 400 800",
+   "Amiri Quran 400"
+  ],
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 3,
+    "ex": [
+     "button[data-v=\"ayahs\"] :: Element has insufficient color contrast of 2.8 (foreground color: #ffffff, background color: #1fae8a, font size: 9.8pt (13.125px), font weig",
+     "div[data-group=\"speed\"] > .hz-chip[data-v=\"1\"] :: Element has insufficient color contrast of 2.8 (foreground color: #ffffff, background color: #1fae8a, font size: 9.8pt (13.125px), font weig",
+     "button[data-v=\"show\"] :: Element has insufficient color contrast of 2.8 (foreground color: #ffffff, background color: #1fae8a, font size: 9.8pt (13.125px), font weig"
+    ]
+   }
+  ]
+ },
+ "a-phone-ar_hifz": {
+  "errs": [],
+  "over": 0,
+  "h": 4482,
+  "fonts": [
+   "IBM Plex Sans Arabic 400 500",
+   "IBM Plex Sans Arabic 600 800",
+   "IBM Plex Sans Arabic 400 800",
+   "Amiri Quran 400"
+  ],
+  "axe": []
+ },
+ "a-phone-ar_stories": {
+  "errs": [],
+  "over": 0,
+  "h": 3321,
+  "fonts": [
+   "IBM Plex Sans Arabic 400 500",
+   "IBM Plex Sans Arabic 600 800",
+   "IBM Plex Sans Arabic 400 800"
+  ],
+  "axe": []
+ },
+ "a-phone-ar_prayer": {
+  "errs": [],
+  "over": 0,
+  "h": 4600,
+  "fonts": [
+   "IBM Plex Sans Arabic 400 500",
+   "IBM Plex Sans Arabic 600 800",
+   "IBM Plex Sans Arabic 400 800"
+  ],
+  "axe": []
+ },
+ "a-phone-dark-ar_prayer": {
+  "errs": [],
+  "over": 0,
+  "h": 4600,
+  "fonts": [
+   "IBM Plex Sans Arabic 400 500",
+   "IBM Plex Sans Arabic 600 800",
+   "IBM Plex Sans Arabic 400 800"
+  ],
+  "axe": []
+ },
+ "a-phone-dark-ar_stories": {
+  "errs": [],
+  "over": 0,
+  "h": 3321,
+  "fonts": [
+   "IBM Plex Sans Arabic 400 500",
+   "IBM Plex Sans Arabic 600 800",
+   "IBM Plex Sans Arabic 400 800"
+  ],
+  "axe": []
+ },
+ "a-phone-dark-ar_radio": {
+  "errs": [],
+  "over": 0,
+  "h": 3045,
+  "fonts": [
+   "IBM Plex Sans Arabic 400 500",
+   "IBM Plex Sans Arabic 600 800",
+   "IBM Plex Sans Arabic 400 800",
+   "SurahNames normal"
+  ],
+  "axe": []
+ },
+ "a-phone-ar_radio": {
+  "errs": [],
+  "over": 0,
+  "h": 3045,
+  "fonts": [
+   "IBM Plex Sans Arabic 400 500",
+   "IBM Plex Sans Arabic 600 800",
+   "IBM Plex Sans Arabic 400 800",
+   "SurahNames normal"
+  ],
+  "axe": []
+ },
+ "a-phone-dark-ar_hijri": {
+  "errs": [],
+  "over": 0,
+  "h": 2878,
+  "fonts": [
+   "IBM Plex Sans Arabic 400 500",
+   "IBM Plex Sans Arabic 600 800",
+   "IBM Plex Sans Arabic 400 800"
+  ],
+  "axe": []
+ },
+ "a-phone-ar_hijri": {
+  "errs": [],
+  "over": 0,
+  "h": 2878,
+  "fonts": [
+   "IBM Plex Sans Arabic 400 500",
+   "IBM Plex Sans Arabic 600 800",
+   "IBM Plex Sans Arabic 400 800"
+  ],
+  "axe": []
+ },
+ "a-phone-en": {
+  "errs": [],
+  "over": 0,
+  "h": 14236,
+  "fonts": [
+   "Amiri Quran 400",
+   "Inter Variable 100 900",
+   "Inter Variable 100 900",
+   "Inter Fallback normal",
+   "SurahNames normal"
+  ],
+  "axe": []
+ },
+ "a-phone-dark-en": {
+  "errs": [],
+  "over": 0,
+  "h": 14236,
+  "fonts": [
+   "Amiri Quran 400",
+   "Inter Variable 100 900",
+   "Inter Variable 100 900",
+   "Inter Fallback normal",
+   "SurahNames normal"
+  ],
+  "axe": []
+ }
+}
