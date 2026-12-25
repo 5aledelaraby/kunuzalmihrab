@@ -211,6 +211,7 @@ class Picker {
     this.draw();
     const row = this.list.querySelector<HTMLElement>('[aria-selected="true"]');
     if (row) this.list.scrollTop = row.offsetTop - (this.list.clientHeight - row.offsetHeight) / 2;
+    if (!matchMedia(PHONE).matches) this.sheet.scrollIntoView({ block: "nearest" });
     // On a phone this would open the keyboard over the list before anyone asked for it.
     if (matchMedia(WITH_MOUSE).matches) this.search.focus({ preventScroll: true });
   }

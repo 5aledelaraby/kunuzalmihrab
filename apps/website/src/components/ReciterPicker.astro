@@ -113,6 +113,8 @@ const { locale, surah } = Astro.props;
     gap: var(--space-2);
     inline-size: min(26rem, 90vw);
     block-size: min(28rem, 65vh);
+    /* Room for the player at the foot of the window. */
+    scroll-margin-block-end: 6rem;
     padding: 0.75rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -174,9 +176,14 @@ const { locale, surah } = Astro.props;
   .rp-row[hidden] {
     display: none;
   }
-  .rp-row:hover,
   .rp-row[aria-selected="true"] {
     background: var(--color-surface);
+  }
+  /* A finger leaves «hover» behind on the last row it touched. */
+  @media (hover: hover) {
+    .rp-row:hover {
+      background: var(--color-surface);
+    }
   }
   .rp-row:focus-visible {
     outline: 2px solid var(--color-link);

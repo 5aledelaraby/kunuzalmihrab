@@ -430,7 +430,7 @@ test.describe("reciter picker and listening from an ayah", () => {
     await search.fill("basit");
     await page.keyboard.press("ArrowDown");
     const row = sheet.locator("[role=option]:focus");
-    await expect(row).toContainText(/basit/i);
+    await expect(row).toContainText(/abdul ?bas[ei]t/i);
     const id = await row.getAttribute("data-recitation");
     await page.keyboard.press("Enter");
     await expect(sheet).toBeHidden();

@@ -1349,6 +1349,8 @@ html:has(.reader-bar) {
    (owner request 2026-12-18: fewer icons, listening first). */
 .tb-listen {
   display: flex;
+  /* A long reciter's name is cut short instead of widening the page. */
+  min-inline-size: 0;
   align-items: center;
   gap: var(--space-2);
   padding: 0.35rem;
