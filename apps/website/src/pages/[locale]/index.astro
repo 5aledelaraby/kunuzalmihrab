@@ -184,22 +184,6 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
         );
       })();
     </script>
-    <script is:inline>
-      // The section's pictures are held back until the section reaches the screen (see the motion
-      // block in this page's styles). This runs before the tiles are parsed, so nothing flashes.
-      // Without JavaScript, or with reduced motion, nothing is held back and nothing moves.
-      (function () {
-        var html = document.documentElement;
-        if (!("IntersectionObserver" in window)) return;
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        html.dataset.tiles = "pending";
-        // If the observer below never runs, the pictures must not stay invisible. It marks itself
-        // ready, so this only steps in when the script after the section did not run at all.
-        setTimeout(function () {
-          if (!html.dataset.tilesReady && html.dataset.tiles === "pending") html.dataset.tiles = "in";
-        }, 4000);
-      })();
-    </script>
     <nav aria-label={t(locale, "home.sections")} data-tiles-root>
     <h2 class="section-title sections-title">{t(locale, "home.sections")}</h2>
     {
@@ -207,8 +191,8 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
         <div class="tile-group">
           <h3 class="tile-group-title">{t(locale, g.title)}</h3>
           <ul class="tiles plain">
-            {g.items.map((it, i) => (
-              <li style={`--i:${i}`}>
+            {g.items.map((it) => (
+              <li>
                 <a class="tile" href={sectionHref(locale, it.href)} style={`--c:${sectionStyle(it.href).c}`}>
                   <span class="tile-icon cl">
                     <ColorIcon href={it.href} size={34} />
@@ -222,47 +206,6 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
       ))
     }
     </nav>
-    <script>
-      // The section's icons: the entrance runs when the section actually reaches the screen (the
-      // first row has to be well inside it, not just peeking at the bottom edge), and a group's float
-      // pauses while that group is away, so a phone is not animating 31 pictures for nothing.
-      const html = document.documentElement;
-      const calm = matchMedia("(prefers-reduced-motion: reduce)");
-      let watching: IntersectionObserver[] = [];
-      function start() {
-        const root = document.querySelector("[data-tiles-root]");
-        if (!root) return;
-        html.dataset.tilesReady = "1";
-        const arrive = new IntersectionObserver(
-          (entries) => {
-            if (!entries.some((e) => e.isIntersecting)) return;
-            html.dataset.tiles = "in";
-            arrive.disconnect();
-          },
-          { rootMargin: "0px 0px -40% 0px" },
-        );
-        const away = new IntersectionObserver(
-          (entries) => {
-            for (const e of entries) e.target.classList.toggle("is-away", !e.isIntersecting);
-          },
-          { rootMargin: "150px 0px" },
-        );
-        if (html.dataset.tiles === "pending") arrive.observe(root);
-        for (const group of root.querySelectorAll(".tile-group")) away.observe(group);
-        watching = [arrive, away];
-      }
-      start();
-      // Pages here change without a full load, and a page's scripts run once in a visit: every return
-      // to this page starts from here. Back to where the section is on the screen shows it at once.
-      document.addEventListener("astro:after-swap", () => {
-        for (const o of watching) o.disconnect();
-        watching = [];
-        const root = document.querySelector("[data-tiles-root]");
-        if (root && !calm.matches && root.getBoundingClientRect().top > innerHeight * 0.6)
-          html.dataset.tiles = "pending";
-        start();
-      });
-    </script>
     {
       policy.quranText && (
         <section class="home-quran" id="surahs" aria-labelledby="home-quran-title">
@@ -716,12 +659,8 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
   .now-card {
     --bar: var(--c, var(--color-border));
   }
-  .tile:hover .tile-icon {
-    transform: translateY(-2px) scale(1.04);
-  }
   .tile .tile-icon {
     border-radius: 30%;
-    transition: transform var(--motion-normal, 0.2s) var(--easing, ease);
   }
   .daily {
     background:
@@ -932,10 +871,6 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
     text-align: center;
     transition: transform var(--motion-normal) var(--easing), background var(--motion-normal);
   }
-  .tile:hover {
-    background: color-mix(in srgb, var(--color-surface) 80%, transparent);
-    transform: translateY(-2px);
-  }
   .tile-icon {
     inline-size: 3.4rem;
     block-size: 3.4rem;
@@ -998,82 +933,15 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
     block-size: 3.3rem;
     filter: drop-shadow(0 6px 8px rgb(60 40 20 / 0.18));
   }
-  .tile:hover .tile-icon.cl {
-    transform: translateY(-3px) scale(1.06);
+  /* The pictures stand still (owner request 2026-12-26: their float read as a tremble). A tile only answers a
+     press, and lifts a little under a mouse; a finger leaves no hover behind on a phone. */
+  .tile:active {
+    transform: scale(0.97);
   }
-  /* Icon motion (owner request 2026-12-25): the section pictures come in one after another when
-     the section reaches the screen, then each one floats, tilts a little and its shadow shifts
-     under it. A small script in this page sets data-tiles; without it nothing is hidden and
-     nothing moves. --i is the tile's place in its group, set on the <li>. */
-  @keyframes tile-in {
-    from {
-      opacity: 0;
-      transform: translateY(10px) scale(0.96);
+  @media (hover: hover) and (pointer: fine) {
+    .tile:hover:not(:active) {
+      transform: translateY(-2px);
     }
-  }
-  /* Held back until the section arrives (the script sets "in"). The script's 4 second guard and the
-     reduced-motion rule below keep the pictures from ever being left invisible. */
-  html[data-tiles="pending"] .tiles > li {
-    opacity: 0;
-  }
-  html[data-tiles="in"] .tiles > li {
-    animation: tile-in 520ms var(--easing) both;
-    animation-delay: calc(var(--i, 0) * 55ms);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html[data-tiles="pending"] .tiles > li {
-      opacity: 1;
-    }
-  }
-  .tiles > li {
-    /* A different rhythm per tile, so a row never beats in time. */
-    --float-dur: calc(3.4s + var(--i, 0) * 0.21s);
-    --float-delay: calc(var(--i, 0) * -0.37s);
-  }
-  @keyframes icon-float {
-    0%,
-    100% {
-      transform: translateY(0) rotate(0deg);
-    }
-    50% {
-      transform: translateY(-6px) rotate(-3.5deg) scale(1.02);
-    }
-  }
-  @keyframes icon-shadow {
-    0%,
-    100% {
-      opacity: 0.75;
-      transform: scale(1.05);
-    }
-    50% {
-      opacity: 0.15;
-      transform: scale(0.7);
-    }
-  }
-  .tile-icon.cl {
-    position: relative;
-  }
-  .tile-icon.cl :global(.cicon) {
-    position: relative;
-    z-index: 1;
-    animation: icon-float var(--float-dur, 3.6s) ease-in-out var(--float-delay, 0s) infinite;
-  }
-  /* The picture's own soft shadow on the card: it shrinks and fades as the picture rises. */
-  .tile-icon.cl::after {
-    content: "";
-    position: absolute;
-    inset-inline: 14%;
-    inset-block-end: -0.15rem;
-    block-size: 0.45rem;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(60 40 20 / 0.34), transparent);
-    z-index: 0;
-    animation: icon-shadow var(--float-dur, 3.6s) ease-in-out var(--float-delay, 0s) infinite;
-  }
-  /* Off screen a group's float waits: 31 pictures should not animate for a section nobody sees. */
-  .tile-group.is-away .tile-icon.cl :global(.cicon),
-  .tile-group.is-away .tile-icon.cl::after {
-    animation-play-state: paused;
   }
   .pillar-ic.cl {
     background: none;
