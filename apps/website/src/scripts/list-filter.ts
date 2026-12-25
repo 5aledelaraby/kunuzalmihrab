@@ -1,5 +1,5 @@
 /** The search box over a long list (components/ListFilter.astro). */
-import { inList, listQuery, listText } from "../lib/list-search";
+import { inList, listQuery, listText } from "../lib/list-text";
 
 const OUT = "data-lf-out";
 
