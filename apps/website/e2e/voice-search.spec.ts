@@ -179,7 +179,8 @@ test.describe("on iPhone, where the browser's own recognition hears once", () =>
     await page.addInitScript(() => {
       const w = window as unknown as { mics: number; ear: Ear };
       w.mics = 0;
-      navigator.mediaDevices.getUserMedia = async () => {
+      // On the prototype: Safari's engine makes navigator.mediaDevices anew.
+      MediaDevices.prototype.getUserMedia = async () => {
         w.mics++;
         const ctx = new AudioContext();
         const voice = ctx.createOscillator();
