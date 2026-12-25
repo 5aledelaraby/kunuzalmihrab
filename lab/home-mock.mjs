@@ -17,7 +17,7 @@ main#content{padding:0!important}
 .h{--g:8px;color:var(--color-text)}
 .h *{box-sizing:border-box}
 .h-first{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;justify-items:center;text-align:center;block-size:clamp(400px,calc(100svh - 264px),480px);margin-block-end:16px;padding:0 16px 24px;background:linear-gradient(180deg,#17473A,#0B2A21);color:#F6F2E9;--logo-ink:#F6F2E9}
-.h-pic{position:absolute;z-index:-1;inset-block-start:0;left:50%;translate:-50% 0;block-size:calc(100% - 176px);inline-size:auto;max-inline-size:none;aspect-ratio:16/9;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.h-pic{position:absolute;z-index:-1;inset-block-start:0;left:50%;translate:-50% 0;block-size:calc(100% - 192px);inline-size:auto;max-inline-size:none;aspect-ratio:16/9;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
 .h-more{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0;padding:8px 16px 48px}
 .h-more a{display:flex;align-items:center;justify-content:center;gap:8px;block-size:48px;font-size:16px;line-height:24px;font-weight:600;color:var(--color-primary);text-decoration:none}
 .h-more svg{inline-size:16px;block-size:16px;flex:none}
