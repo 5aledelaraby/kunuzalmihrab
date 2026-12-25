@@ -1,0 +1,76 @@
+{
+ "ar_prayer_w402": {
+  "p": "/ar/prayer",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 3530
+ },
+ "ar_topics_creation_w402": {
+  "p": "/ar/topics/creation",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 9877
+ },
+ "ar_quran_fahras_w402": {
+  "p": "/ar/quran/fahras",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 5987
+ },
+ "fr_quran_2_w402": {
+  "p": "/fr/quran/2",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 108396
+ },
+ "ar_encyclopedia_w402": {
+  "p": "/ar/encyclopedia",
+  "errs": [],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 9600
+ },
+ "wk_set": {
+  "p": "/ar/quran/112",
+  "errs": [
+   "Unhandled Promise Rejection: Error: quran content 404"
+  ],
+  "over": 0,
+  "off": [],
+  "mixed": [],
+  "small": [
+   "SUMMARY.visually-hidden 1x1",
+   "SUMMARY. 348x22"
+  ],
+  "h": 5317
+ }
+}
