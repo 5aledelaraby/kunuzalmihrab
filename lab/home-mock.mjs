@@ -13,36 +13,37 @@ const W = {
 };
 const css = `
 main#content{padding:0!important}
-.h{--g:8px;max-inline-size:1200px;margin-inline:auto;color:var(--color-text)}
+.h{--g:8px;color:var(--color-text)}
 .h *{box-sizing:border-box}
-.h-first{display:grid;justify-items:center;text-align:center;padding-block-end:calc(var(--g)*4)}
-.h-pic{inline-size:100%;block-size:304px;object-fit:cover;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-.h-words{display:grid;justify-items:center;inline-size:100%;padding-inline:16px}
+.h-first{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;justify-items:center;text-align:center;block-size:600px;margin-block-end:32px;padding:0 16px 24px;background:linear-gradient(180deg,#17473A,#0B2A21);color:#F6F2E9;--logo-ink:#F6F2E9}
+.h-pic{position:absolute;z-index:-1;inset-block-start:0;left:0;inline-size:100%;block-size:432px;object-fit:none;object-fit:cover;object-position:0 8%;-webkit-mask-image:linear-gradient(#000 72%,transparent 97%);mask-image:linear-gradient(#000 72%,transparent 97%)}
+.h-words{display:grid;justify-items:center;inline-size:100%}
 .h h1{margin:0;line-height:0}.h h1 .wordmark{block-size:64px;inline-size:auto}
-.h-line{margin:8px 0 0;font-size:16px;line-height:24px;color:var(--color-text-muted)}
+.h-line{margin:8px 0 0;font-size:16px;line-height:24px;color:#D5E2DB}
 .h-cta{display:grid;grid-template-columns:1fr 1fr;gap:16px;inline-size:100%;max-inline-size:400px;margin-block-start:24px}
 .b{display:flex;align-items:center;justify-content:center;gap:8px;block-size:56px;padding-inline:16px;border:1px solid transparent;border-radius:16px;font-family:inherit;font-weight:600;font-size:20px;line-height:24px;text-decoration:none;background:var(--color-primary);color:var(--color-on-primary)}
 .b svg{inline-size:24px;block-size:24px;flex:none}
 .b.two{background:transparent;color:var(--color-text);border-color:color-mix(in srgb,var(--color-text) 32%,transparent)}
-.b.press{transform:scale(.97);background:color-mix(in srgb,var(--color-primary) 84%,#000)}.b.two.press{background:var(--color-surface-alt);border-color:var(--color-text)}
+.h-first .b{background:#F6F2E9;color:#123F35}.h-first .b.two{background:transparent;color:#F6F2E9;border-color:rgb(246 242 233/.5)}
+.b.b.press{transform:scale(.97);background:#D9D3C4}.b.b.two.press{background:rgb(246 242 233/.18);border-color:#F6F2E9}
 .b.load{opacity:.92}.b .sp{inline-size:20px;block-size:20px;border-radius:50%;border:2px solid currentColor;border-inline-start-color:transparent}
-.b.err{background:transparent;color:var(--color-danger);border-color:var(--color-danger)}
-.b.none{background:var(--color-surface);color:var(--color-text-muted);border-color:transparent}
+.b.b.b.err{background:transparent;color:#FFB4AB;border-color:#FFB4AB}
+.b.b.b.none{background:rgb(255 255 255/.08);color:#B9CBC2;border-color:transparent}
 .b small{font-size:16px;font-weight:600}
 .h-four{display:grid;grid-template-columns:1fr 1fr;gap:16px;list-style:none;margin:0;padding:0 16px 64px}
 .h-four a{display:grid;justify-items:center;align-content:center;gap:16px;block-size:160px;border-radius:16px;background:var(--color-surface);color:var(--color-text);text-decoration:none;font-size:16px;line-height:24px;font-weight:600}
 .h-four img{inline-size:72px;block-size:72px}
-.site-header .brand .wordmark{display:none}.site-header .brand .star svg{block-size:40px;inline-size:40px;display:block}
+.site-header.site-header{background:#17473A!important;border-color:transparent!important;box-shadow:none!important;animation:none!important;color:#F6F2E9;--logo-ink:#F6F2E9;--logo-paper:#17473A}.site-header.site-header nav a,.site-header.site-header nav summary{color:#D5E2DB!important}.site-header .btn-icon.btn-icon{background:rgb(255 255 255/.1)!important;color:#F6F2E9!important}.site-header .brand .wordmark{display:none}.site-header .brand .star svg{block-size:40px;inline-size:40px;display:block}
 .tabbar .tab svg{color:var(--color-text-muted)!important}.tabbar .tab[aria-current] ,.tabbar .tab[aria-current] svg{color:var(--color-primary)!important}
 body,main{background:var(--color-bg)!important}
-.site-footer{margin-block-start:0!important}.site-footer .foot-title{color:var(--color-text)!important}.site-header nav a::before,.site-header nav summary::before,.site-header nav a .dot{background:var(--color-border)!important}.site-header .btn-icon{border-color:transparent!important}
+.site-footer{margin-block-start:0!important}.site-footer .foot-title{color:var(--color-text)!important}.site-header nav a::before,.site-header nav summary::before,.site-header nav a .dot{background:rgb(255 255 255/.25)!important}.site-header .btn-icon{border-color:transparent!important}
 @media(min-width:56rem){
-.h{padding-inline:24px}
-.h-first{grid-template-columns:5fr 7fr;align-items:center;gap:64px;text-align:start;padding-block:48px;justify-items:start}
-.h-pic{order:2;block-size:auto;aspect-ratio:16/9;border-radius:24px;-webkit-mask-image:none;mask-image:none}
-.h-words{justify-items:start;padding:0}.h h1 .wordmark{block-size:96px}
+.h-first{block-size:560px;align-content:center;justify-items:start;text-align:start;padding:0 max(24px,calc((100% - 1200px)/2));margin-block-end:48px}
+.h-pic{inline-size:auto;block-size:100%;aspect-ratio:16/9;left:max(0px,calc((100% - 1440px)/2));-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}
+.h-words{justify-items:start;inline-size:464px}.h h1 .wordmark{block-size:112px}
 .h-line{margin-block-start:16px;font-size:20px;line-height:32px}.h-cta{margin-block-start:32px}
-.h-four{grid-template-columns:repeat(4,1fr);gap:24px;padding:0 0 64px}.h-four a{block-size:184px;font-size:20px}.h-four img{inline-size:88px;block-size:88px}
+.h-four{max-inline-size:1248px;margin-inline:auto!important}
+.h-four{grid-template-columns:repeat(4,1fr);gap:24px;padding:0 24px 64px}.h-four a{block-size:184px;font-size:20px}.h-four img{inline-size:88px;block-size:88px}
 }`;
 const book = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.4-4.700-2-8-2v14c3.300 0 6 .6 8 2 2-1.400 4.700-2 8-2V4c-3.300 0-6 .6-8 2Zm0 0v14"/></svg>';
 const play = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.200v13.600c0 .8.900 1.300 1.600.8l10-6.800c.6-.4.6-1.200 0-1.600l-10-6.800C8.900 3.900 8 4.400 8 5.200Z"/></svg>';
@@ -76,9 +77,9 @@ for (const [n, dev] of [["phone", phone], ["laptop", laptop], ["small", small]])
   await draw("sheet-phone", `<div class="r">${fig("أول شاشة", "m-phone-light-first", 402)}${fig("الصفحة لتحت", "m-phone-light-tall", 402)}${fig("أول شاشة، غامق", "m-phone-dark-first", 402)}${fig("الصفحة لتحت، غامق", "m-phone-dark-tall", 402)}</div>`);
   await draw("sheet-laptop", `<div class="col">${fig("لابتوب", "m-laptop-light-tall", 1100)}${fig("لابتوب، غامق", "m-laptop-dark-tall", 1100)}</div>`);
   const states = [["عادي", "", (k) => (k ? play + "<span>اسمع</span>" : book + "<span>اقرأ</span>")], ["له مكان محفوظ", "", (k) => (k ? play + "<small>كمّل: الضحى</small>" : book + "<small>كمّل: الكهف ٢٤</small>")], ["مضغوط", "press", (k) => (k ? play + "<span>اسمع</span>" : book + "<span>اقرأ</span>")], ["تحميل", "load", (k) => `<i class="sp"></i><small>${k ? "جارٍ التشغيل" : "جارٍ الفتح"}</small>`], ["خطأ", "err", (k) => `<small>${k ? "لم يعمل، أعد المحاولة" : "لم تُفتح، أعد المحاولة"}</small>`], ["فاضي (من غير نت)", "none", () => "<small>غير محفوظ على جهازك</small>"]];
-  const table = (theme) => `<div data-x="${theme}" class="st ${theme}">${states.map(([n, cl, f]) => `<p>${n}</p><div class="b ${cl}">${f(0)}</div><div class="b two ${cl}">${f(1)}</div>`).join("")}</div>`;
+  const table = (theme) => `<div data-x="${theme}" class="st h-first h-st ${theme}">${states.map(([n, cl, f]) => `<p>${n}</p><div class="b ${cl}">${f(0)}</div><div class="b two ${cl}">${f(1)}</div>`).join("")}</div>`;
   const vars = await p.evaluate(() => { const g = (t) => { if (t === "dark") document.documentElement.dataset.theme = "dark"; else document.documentElement.dataset.theme = "light"; const s = getComputedStyle(document.documentElement); return ["bg", "surface", "surface-alt", "text", "text-muted", "primary", "on-primary", "danger"].map((k) => `--color-${k}:${s.getPropertyValue("--color-" + k)}`).join(";"); }; const l = g("light"), d = g("dark"); document.documentElement.dataset.theme = "light"; return [l, d]; });
-  await draw("sheet-states", `<style>.st{display:grid;grid-template-columns:200px 280px 280px;gap:16px 24px;align-items:center;padding:32px;border-radius:24px;background:var(--color-bg);color:var(--color-text)}.st p{margin:0;font-size:20px;line-height:24px}.st.light{${vars[0]}}.st.dark{${vars[1]}}</style><div class="r">${table("light")}${table("dark")}</div>`);
+  await draw("sheet-states", `<style>.st{display:grid;grid-template-columns:200px 280px 280px;gap:16px 24px;align-items:center;padding:32px;border-radius:24px;block-size:auto!important;margin:0!important;text-align:start!important}.st p{margin:0;font-size:20px;line-height:24px}.st.light{${vars[0]}}.st.dark{${vars[1]}}</style><div class="r">${table("light")}</div>`);
   const rows = [["البحث", "أيقونة فوق، جنب اللغة"], ["كمّل القراءة وكمّل الاستماع", "جوه زرار «اقرأ» وزرار «اسمع» نفسهم"], ["آية اليوم", "أول صفحة القرآن الكريم"], ["قائمة السور", "صفحة القرآن، بيفتحها زرار «اقرأ»"], ["كل الأقسام", "«المزيد» تحت، وآخر كل صفحة، زي دلوقتي"], ["السور الأكثر قراءة", "صفحة «استكشف»، وموجودة فيها دلوقتي"], ["مواضيع القرآن", "صفحتها، ومن «المزيد»"], ["سطر التثبيت", "«المزيد»، ولينكه في آخر الصفحة"]];
   await draw("sheet-map", `<style>.m{display:grid;grid-template-columns:auto auto;border-radius:24px;overflow:hidden;background:#fff}.m p{margin:0;padding:20px 32px;font-size:24px;line-height:32px;border-block-end:1px solid #D9E6DF}.m p:nth-child(odd){font-weight:600}.m p:nth-child(-n+2){background:#0F6B56;color:#fff;font-weight:600}</style><div class="m"><p>اللي في الرئيسية دلوقتي</p><p>هيروح فين</p>${rows.map(([a, b]) => `<p>${a}</p><p>${b}</p>`).join("")}</div>`);
   await c.close(); }
