@@ -202,7 +202,22 @@ test.describe("on iPhone, where the browser's own recognition hears once", () =>
           .length,
     );
 
-  test("three searches in a row are heard, each a short recording", async ({ page }) => {
+  test("three searches in a row are heard, each a short recording", ({ page }) => threeInARow(page));
+
+  test.describe("in Chrome with the desktop site, which says it is a Mac", () => {
+    test.use({
+      userAgent:
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/143 Version/11.1.1 Safari/605.1.15",
+    });
+    test("three searches in a row are heard too", async ({ page }) => {
+      await page.addInitScript(() =>
+        Object.defineProperty(Navigator.prototype, "maxTouchPoints", { get: () => 5 }),
+      );
+      await threeInARow(page);
+    });
+  });
+
+  async function threeInARow(page: Page) {
     await microphone(page);
     const sizes: number[] = [];
     const answers = ["الحصري.", "المنشاوي", "العفاسي"];
@@ -228,7 +243,7 @@ test.describe("on iPhone, where the browser's own recognition hears once", () =>
     // At most three seconds each (32 KB a second), and never the browser's own recognition.
     for (const size of sizes) expect(size).toBeLessThan(96_044);
     expect((await ear(page)).lang).toBe("");
-  });
+  }
 
   test("the day's allowance used up: it says so, and typing goes on", async ({ page }) => {
     await microphone(page);
