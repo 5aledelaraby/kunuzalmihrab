@@ -1,0 +1,412 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 24 tests using 2 workers
+
+  ✓   2 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (11.3s)
+  ✘   1 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (17.8s)
+  ✘   3 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (9.1s)
+  ✓   4 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.4s)
+  ✓   5 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.7s)
+  ✓   6 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.8s)
+  ✘   7 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (9.9s)
+  ✘   8 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (9.4s)
+  ✓   9 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.3s)
+  ✓  10 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.8s)
+  ✓  12 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.2s)
+  ✓  13 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.1s)
+  ✘  11 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (10.3s)
+  ✓  15 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.6s)
+  ✓  16 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (2.8s)
+  ✘  14 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (9.9s)
+  ✓  18 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.3s)
+  ✓  19 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.1s)
+  ✘  17 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (9.8s)
+  ✓  20 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.8s)
+  ✓  21 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (3.8s)
+  ✘  22 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (9.6s)
+  ✘  23 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (9.8s)
+  ✘  24 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (8.1s)
+
+
+  1) [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.player')
+    Expected: "paused"
+    Received: "playing"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.player') with timeout 5000ms
+      - waiting for locator('.player')
+        6 × locator resolved to <section class="player" data-status="retrying" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "retrying"
+        6 × locator resolved to <section class="player" data-status="playing" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "playing"
+
+
+      129 |     await page.reload();
+      130 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+    > 131 |     await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
+          |                                           ^
+      132 |   });
+      133 |
+      134 |   test("sleep timer is reachable on phones via the panel", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:131:43
+
+    Error Context: test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.player')
+    Expected: "paused"
+    Received: "playing"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.player') with timeout 5000ms
+      - waiting for locator('.player')
+        6 × locator resolved to <section class="player" data-status="retrying" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "retrying"
+        7 × locator resolved to <section class="player" data-status="playing" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "playing"
+
+
+      129 |     await page.reload();
+      130 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+    > 131 |     await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
+          |                                           ^
+      132 |   });
+      133 |
+      134 |   test("sleep timer is reachable on phones via the panel", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:131:43
+
+    Error Context: test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat2/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat2/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat2/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.player')
+    Expected: "paused"
+    Received: "playing"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.player') with timeout 5000ms
+      - waiting for locator('.player')
+        6 × locator resolved to <section class="player" data-status="retrying" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "retrying"
+        6 × locator resolved to <section class="player" data-status="playing" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "playing"
+
+
+      129 |     await page.reload();
+      130 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+    > 131 |     await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
+          |                                           ^
+      132 |   });
+      133 |
+      134 |   test("sleep timer is reachable on phones via the panel", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:131:43
+
+    Error Context: test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat6/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat6/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat6/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.player')
+    Expected: "paused"
+    Received: "playing"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.player') with timeout 5000ms
+      - waiting for locator('.player')
+        6 × locator resolved to <section class="player" data-status="retrying" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "retrying"
+        7 × locator resolved to <section class="player" data-status="playing" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "playing"
+
+
+      129 |     await page.reload();
+      130 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+    > 131 |     await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
+          |                                           ^
+      132 |   });
+      133 |
+      134 |   test("sleep timer is reachable on phones via the panel", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:131:43
+
+    Error Context: test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat7/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat7/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat7/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.player')
+    Expected: "paused"
+    Received: "playing"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.player') with timeout 5000ms
+      - waiting for locator('.player')
+        6 × locator resolved to <section class="player" data-status="retrying" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "retrying"
+        7 × locator resolved to <section class="player" data-status="playing" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "playing"
+
+
+      129 |     await page.reload();
+      130 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+    > 131 |     await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
+          |                                           ^
+      132 |   });
+      133 |
+      134 |   test("sleep timer is reachable on phones via the panel", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:131:43
+
+    Error Context: test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat10/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat10/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat10/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.player')
+    Expected: "paused"
+    Received: "playing"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.player') with timeout 5000ms
+      - waiting for locator('.player')
+        6 × locator resolved to <section class="player" data-status="retrying" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "retrying"
+        7 × locator resolved to <section class="player" data-status="playing" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "playing"
+
+
+      129 |     await page.reload();
+      130 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+    > 131 |     await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
+          |                                           ^
+      132 |   });
+      133 |
+      134 |   test("sleep timer is reachable on phones via the panel", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:131:43
+
+    Error Context: test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat13/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat13/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat13/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.player')
+    Expected: "paused"
+    Received: "playing"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.player') with timeout 5000ms
+      - waiting for locator('.player')
+        6 × locator resolved to <section class="player" data-status="retrying" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "retrying"
+        7 × locator resolved to <section class="player" data-status="playing" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "playing"
+
+
+      129 |     await page.reload();
+      130 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+    > 131 |     await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
+          |                                           ^
+      132 |   });
+      133 |
+      134 |   test("sleep timer is reachable on phones via the panel", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:131:43
+
+    Error Context: test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat16/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat16/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat16/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.player')
+    Expected: "paused"
+    Received: "playing"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.player') with timeout 5000ms
+      - waiting for locator('.player')
+        6 × locator resolved to <section class="player" data-status="retrying" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "retrying"
+        7 × locator resolved to <section class="player" data-status="playing" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "playing"
+
+
+      129 |     await page.reload();
+      130 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+    > 131 |     await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
+          |                                           ^
+      132 |   });
+      133 |
+      134 |   test("sleep timer is reachable on phones via the panel", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:131:43
+
+    Error Context: test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat21/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat21/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat21/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.player')
+    Expected: "paused"
+    Received: "playing"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.player') with timeout 5000ms
+      - waiting for locator('.player')
+        6 × locator resolved to <section class="player" data-status="retrying" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "retrying"
+        7 × locator resolved to <section class="player" data-status="playing" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "playing"
+
+
+      129 |     await page.reload();
+      130 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+    > 131 |     await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
+          |                                           ^
+      132 |   });
+      133 |
+      134 |   test("sleep timer is reachable on phones via the panel", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:131:43
+
+    Error Context: test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat22/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat22/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat22/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.player')
+    Expected: "paused"
+    Received: "playing"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.player') with timeout 5000ms
+      - waiting for locator('.player')
+        6 × locator resolved to <section class="player" data-status="retrying" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "retrying"
+        7 × locator resolved to <section class="player" data-status="playing" aria-label="مشغّل التلاوة">…</section>
+          - unexpected value "playing"
+
+
+      129 |     await page.reload();
+      130 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+    > 131 |     await expect(page.locator(".player")).toHaveAttribute("data-status", "paused");
+          |                                           ^
+      132 |   });
+      133 |
+      134 |   test("sleep timer is reachable on phones via the panel", async ({ page }) => {
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:131:43
+
+    Error Context: test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat23/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat23/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-resumes-2ab74-ession-after-reload-paused--iphone-repeat23/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10 failed
+    [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+    [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+    [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+    [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+    [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+    [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+    [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+    [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+    [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+    [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) 
+  14 passed (1.7m)
