@@ -16,6 +16,8 @@ const MINUTE = 60_000;
 export const LEAD = 15;
 /** Reminders sent to the server at a time. */
 const AHEAD = 45;
+/** How long the browser may take to get an address from its maker. */
+const SUBSCRIBE = 30_000;
 const CACHE = "kunuz-push";
 const STATE = "/push/state.json";
 
@@ -86,12 +88,15 @@ export function nextReminder(place: Place, now = Date.now()): Date | null {
   return next === undefined ? null : new Date(next * MINUTE);
 }
 
-async function worker(): Promise<ServiceWorkerRegistration> {
-  const late = new Promise<never>((_, no) =>
-    window.setTimeout(() => no(new Error("no service worker")), 10_000),
-  );
-  return Promise.race([navigator.serviceWorker.ready, late]);
+/** Gives up on what the browser never answers, so the visitor hears something. */
+function within<T>(promise: Promise<T>, ms: number, what: string): Promise<T> {
+  let timer = 0;
+  const late = new Promise<never>((_, no) => {
+    timer = window.setTimeout(() => no(new Error(`${what}: no answer`)), ms);
+  });
+  return Promise.race([promise, late]).finally(() => window.clearTimeout(timer));
 }
+const worker = () => within(navigator.serviceWorker.ready, 10_000, "service worker");
 
 const bytes = (b64: string) =>
   Uint8Array.from(atob(b64.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
@@ -103,7 +108,10 @@ async function subscription(): Promise<PushSubscription> {
   const res = await fetch("/push/key");
   if (!res.ok) throw new Error(`key ${res.status}`);
   const { key } = (await res.json()) as { key: string };
-  return pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) });
+  // A browser that was just installed has to sign up with its maker first; that can take very long. What comes
+  // in after we gave up is found by the next press.
+  const made = pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) });
+  return within(made, SUBSCRIBE, "push service");
 }
 
 async function tell(sub: PushSubscription, lang: string, times: number[]): Promise<boolean> {

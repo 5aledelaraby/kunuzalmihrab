@@ -32,7 +32,7 @@ async function browser(page: Page, permission: NotificationPermission = "granted
     Object.defineProperty(navigator, "standalone", { get: () => true, configurable: true });
     const target = navigator.serviceWorker ?? new EventTarget();
     Object.defineProperty(target, "ready", { get: () => ready });
-    Object.defineProperty(navigator, "serviceWorker", { get: () => target });
+    Object.defineProperty(navigator, "serviceWorker", { get: () => target, configurable: true });
   }, permission);
   await page.route("**/push/key", (r) => r.fulfill({ json: { key: "BAAA" } }));
   await page.route("**/push/subscription", (r) => {
@@ -128,6 +128,37 @@ test.describe("the reminder before Fajr", () => {
     await toggle(page).click();
     await expect(page.locator("[data-remind-say]")).toContainText("could not be turned on");
     await expect(toggle(page)).not.toBeChecked();
+  });
+
+  test("a browser that never gets its address says so, and the switch can be pressed again", async ({
+    page,
+  }) => {
+    await page.clock.install();
+    const sent = await browser(page);
+    await page.addInitScript(() => {
+      const target = navigator.serviceWorker;
+      const pushManager = { getSubscription: async () => null, subscribe: () => new Promise(() => {}) };
+      Object.defineProperty(navigator, "serviceWorker", {
+        get: () => ({
+          ready: Promise.resolve({ pushManager }),
+          register: async () => ({}),
+          addEventListener: () => {},
+          controller: target?.controller ?? null,
+        }),
+        configurable: true,
+      });
+    });
+    await place(page);
+    await page.goto("/en/prayer");
+    const asked = page.waitForResponse("**/push/key");
+    await toggle(page).click();
+    await asked;
+    await expect(toggle(page)).toBeDisabled();
+    await page.clock.runFor(31_000);
+    await expect(page.locator("[data-remind-say]")).toContainText("could not be turned on");
+    await expect(toggle(page)).toBeEnabled();
+    await expect(toggle(page)).not.toBeChecked();
+    expect(sent).toHaveLength(0);
   });
 
   test("a guessed city on another clock is not taken for the visitor's", async ({ page }) => {
