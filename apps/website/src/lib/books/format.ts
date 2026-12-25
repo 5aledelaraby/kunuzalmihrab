@@ -50,8 +50,8 @@ function suraNumber(name: string, suras: readonly string[]): number {
   return suraIndex.get(bare(name)) ?? 0;
 }
 
-/** Words that a number written against them belongs to: «سنة15», «ص33». */
-const NUMBERED = new Set("سنة عام ص صفحة ج جزء رقم آية حديث باب و ف".split(" "));
+/** Words that a number written against them belongs to («سنة15», «ص33»), or completes (1 typed for ا). */
+const NUMBERED = /^(?:(?:ال)?(?:سنة|عام|صفحة|جزء|مجلد|رقم|آية|باب|مسألة)|[صجوف]|حديث|.*(?:هذ|إذ|أعو))$/;
 const VOWELS = /[\u064b-\u0652]/g;
 /**
  * Leaves out what the digital copy kept of a printed edition's notes when the notes themselves are
@@ -61,11 +61,16 @@ const VOWELS = /[\u064b-\u0652]/g;
 export const tidy = (text: string) =>
   /\d/.test(text)
     ? text
-        .replace(/\s?«\d{1,2}»/g, "")
-        .replace(/([\u0621-\u0652]+)\d{1,2}(?!\s?[:,-]\s?\d)(?=[\s،.؛:,!؟?»"-]|$)/g, (all, word: string) =>
-          NUMBERED.has(word.replace(VOWELS, "")) ? all : word,
+        .replace(/\s?«[1-9]\d?»/g, "")
+        .replace(
+          /([\u0621-\u0652]+)[1-9]\d?(?!\s?[:,-]\s?\d)(?=[\s،.؛:,!؟?»"-]|$)/g,
+          (all, word: string, at: number) =>
+            // After an ayah it is the ayah's: {…} الإسراء36.
+            NUMBERED.test(word.replace(VOWELS, "")) || /[}﴾]\s*$/.test(text.slice(Math.max(0, at - 3), at))
+              ? all
+              : word,
         )
-        .replace(/([\u0621-\u0652.!؟]\s?["”»])\d{1,2}(?=[\s،.؛:,!؟?-]|$)/g, "$1")
+        .replace(/([\u0621-\u0652.!؟]\s?["”»])[1-9]\d?(?=[\s،.؛:,!؟?-]|$)/g, "$1")
     : text;
 /** A heading: also without the end of a numbering whose beginning the source lost, "باب الجنائز ) 1". */
 export const tidyHeading = (title: string) => {

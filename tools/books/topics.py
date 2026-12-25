@@ -224,6 +224,11 @@ def surahs(lib: Library) -> dict[int, list]:
                 if n:
                     found.setdefault(n, [b["slug"], h[2], h[3]])
                     break
+        # Some copies head a surah with its name alone, or every ayah with "الفاتحة : ( 1 ) ...".
+        for h in toc:
+            n = usual.get(fold(re.sub(r" ?: ?\( ?\d.*$", "", h[1])))
+            if n:
+                found.setdefault(n, [b["slug"], h[2], h[3]])
         # A book that goes through the surahs, not one that names a few.
         if len(found) >= 60:
             for n, place in found.items():
