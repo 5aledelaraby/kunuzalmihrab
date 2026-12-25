@@ -302,6 +302,7 @@ export const th: Translated = {
   "common.close": "ปิด",
   "common.remove": "ลบออก",
   "common.all": "ทั้งหมด",
+  "common.toTop": "กลับขึ้นด้านบน",
   "common.findInList": "ค้นหาในรายการนี้",
   "install.iphone": "iPhone",
   "install.android": "แอนดรอยด์",

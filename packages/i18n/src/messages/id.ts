@@ -304,6 +304,7 @@ export const id: Translated = {
   "common.close": "Tutup",
   "common.remove": "Hapus",
   "common.all": "Semua",
+  "common.toTop": "Kembali ke atas",
   "common.findInList": "Cari di daftar ini",
   "install.iphone": "iPhone",
   "install.android": "Android",

@@ -307,6 +307,7 @@ export const es: Translated = {
   "common.close": "Cerrar",
   "common.remove": "Quitar",
   "common.all": "Todo",
+  "common.toTop": "Volver arriba",
   "common.findInList": "Buscar en la lista",
   "install.iphone": "iPhone",
   "install.android": "Android",

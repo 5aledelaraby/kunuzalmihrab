@@ -143,6 +143,49 @@ main .btn-primary {
   box-shadow: 0 10px 20px -14px var(--color-primary);
 }
 
+/* «Back to the top» on long pages (scripts/to-top.ts says when, and how high). */
+.to-top {
+  position: fixed;
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  inline-size: 2.875rem;
+  block-size: 2.875rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-primary, #fff);
+  box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.5);
+  cursor: pointer;
+  transition:
+    opacity 180ms var(--easing),
+    visibility 180ms;
+}
+.to-top[data-to-top=""] {
+  visibility: hidden;
+  opacity: 0;
+}
+/* While the page moves the button is only seen; a press reaches what is under it. */
+.to-top[data-to-top="moving"] {
+  pointer-events: none;
+}
+.to-top:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+/* Not over an open sheet, the first-visit bubbles, a live recitation, or a book, which has its own bars. */
+:is(html.sheet-open, html.is-touring, html[data-bk="read"]) .to-top,
+:root:has(.hz-live:not([hidden])) .to-top {
+  display: none;
+}
+@media print {
+  .to-top {
+    display: none;
+  }
+}
+
 /* ----- Movement: small, once, and only for visitors whose device does not ask for less of it ----- */
 /* The next page is on its way (scripts/page-progress.ts). */
 html.is-going::before {
