@@ -1,0 +1,46 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 20 tests using 1 worker
+
+WHICH none gone 0 click/playing/picker 1469/1533/8954 maxframe 2122 ["1017  ","1406 loading سورة الفاتحة","1497 playing سورة الفاتحة","2507 playing سورة الفاتحة","3512 playing سورة الفاتحة","4524 playing سورة الفاتحة"]
+  ✓   1 [iphone] › e2e/which.spec.ts:8:3 › which none (11.9s)
+WHICH wrap gone 3 click/playing/picker 280/342/5053 maxframe 552 ["232 loading سورة الفاتحة","308 playing سورة الفاتحة","1308 playing سورة الفاتحة","2315 playing سورة الفاتحة","3325 playing سورة الفاتحة","3370 paused سورة الفاتحة"]
+  ✓   2 [iphone] › e2e/which.spec.ts:8:3 › which wrap (7.0s)
+WHICH place gone 1 click/playing/picker 285/390/5277 maxframe 480 ["220 loading سورة الفاتحة","308 playing سورة الفاتحة","1314 playing سورة الفاتحة","2319 playing سورة الفاتحة","3330 playing سورة الفاتحة","3367 paused سورة الفاتحة"]
+  ✓   3 [iphone] › e2e/which.spec.ts:8:3 › which place (7.1s)
+WHICH links gone 1 click/playing/picker 248/328/4926 maxframe 437 ["188 loading سورة الفاتحة","284 playing سورة الفاتحة","1282 playing سورة الفاتحة","2291 playing سورة الفاتحة","3308 playing سورة الفاتحة","3353 paused سورة الفاتحة"]
+  ✓   4 [iphone] › e2e/which.spec.ts:8:3 › which links (7.1s)
+WHICH shadow gone 4 click/playing/picker 260/347/4947 maxframe 439 ["203 loading سورة الفاتحة","296 playing سورة الفاتحة","1303 playing سورة الفاتحة","2305 playing سورة الفاتحة","3316 playing سورة الفاتحة","3354 paused سورة الفاتحة"]
+  ✓   5 [iphone] › e2e/which.spec.ts:8:3 › which shadow (6.7s)
+WHICH type gone 8 click/playing/picker 234/311/421 maxframe 109 ["183 loading سورة الفاتحة","270 playing سورة الفاتحة","372 playing سورة الفاتحة"]
+  ✓   6 [iphone] › e2e/which.spec.ts:8:3 › which type (2.3s)
+WHICH crumbs gone 7 click/playing/picker 236/351/442 maxframe 108 ["187 loading سورة الفاتحة","280 playing سورة الفاتحة","401 playing سورة الفاتحة"]
+  ✓   7 [iphone] › e2e/which.spec.ts:8:3 › which crumbs (2.1s)
+WHICH bar gone 3 click/playing/picker 250/375/5112 maxframe 433 ["200 loading سورة الفاتحة","290 playing سورة الفاتحة","1296 playing سورة الفاتحة","2303 playing سورة الفاتحة","3305 playing سورة الفاتحة","3348 paused سورة الفاتحة"]
+  ✓   8 [iphone] › e2e/which.spec.ts:8:3 › which bar (6.8s)
+WHICH input gone 4 click/playing/picker 242/319/5024 maxframe 436 ["187 loading سورة الفاتحة","283 playing سورة الفاتحة","1295 playing سورة الفاتحة","2295 playing سورة الفاتحة","3296 playing سورة الفاتحة","3341 paused سورة الفاتحة"]
+  ✓   9 [iphone] › e2e/which.spec.ts:8:3 › which input (6.8s)
+WHICH all gone 30 click/playing/picker 272/338/483 maxframe 152 ["234 loading سورة الفاتحة","297 playing سورة الفاتحة","435 playing سورة الفاتحة"]
+  ✓  10 [iphone] › e2e/which.spec.ts:8:3 › which all (2.1s)
+WHICH none gone 0 click/playing/picker 278/426/5028 maxframe 426 ["217 loading سورة الفاتحة","347 playing سورة الفاتحة","1348 playing سورة الفاتحة","2350 playing سورة الفاتحة","3352 playing سورة الفاتحة","3405 paused سورة الفاتحة"]
+  ✓  11 [iphone] › e2e/which.spec.ts:8:3 › which none (6.6s)
+WHICH wrap gone 3 click/playing/picker 268/351/4969 maxframe 431 ["220 loading سورة الفاتحة","301 playing سورة الفاتحة","1299 playing سورة الفاتحة","2308 playing سورة الفاتحة","3309 playing سورة الفاتحة","3361 paused سورة الفاتحة"]
+  ✓  12 [iphone] › e2e/which.spec.ts:8:3 › which wrap (6.7s)
+WHICH place gone 1 click/playing/picker 274/367/5014 maxframe 441 ["217 loading سورة الفاتحة","310 playing سورة الفاتحة","1303 playing سورة الفاتحة","2306 playing سورة الفاتحة","3318 playing سورة الفاتحة","3365 paused سورة الفاتحة"]
+  ✓  13 [iphone] › e2e/which.spec.ts:8:3 › which place (6.7s)
+WHICH links gone 1 click/playing/picker 242/306/5070 maxframe 449 ["187 loading سورة الفاتحة","280 playing سورة الفاتحة","1285 playing سورة الفاتحة","2296 playing سورة الفاتحة","3320 playing سورة الفاتحة","3343 paused سورة الفاتحة"]
+  ✓  14 [iphone] › e2e/which.spec.ts:8:3 › which links (6.9s)
+WHICH shadow gone 4 click/playing/picker 256/329/5010 maxframe 446 ["202 loading سورة الفاتحة","294 playing سورة الفاتحة","1292 playing سورة الفاتحة","2298 playing سورة الفاتحة","3300 playing سورة الفاتحة","3355 paused سورة الفاتحة"]
+  ✓  15 [iphone] › e2e/which.spec.ts:8:3 › which shadow (6.8s)
+WHICH type gone 8 click/playing/picker 258/339/432 maxframe 132 ["201 loading سورة الفاتحة","304 playing سورة الفاتحة","389 playing سورة الفاتحة"]
+  ✓  16 [iphone] › e2e/which.spec.ts:8:3 › which type (2.1s)
+WHICH crumbs gone 7 click/playing/picker 256/366/460 maxframe 116 ["204 loading سورة الفاتحة","299 playing سورة الفاتحة","417 playing سورة الفاتحة"]
+  ✓  17 [iphone] › e2e/which.spec.ts:8:3 › which crumbs (2.1s)
+WHICH bar gone 3 click/playing/picker 257/394/4950 maxframe 445 ["202 loading سورة الفاتحة","316 playing سورة الفاتحة","1283 playing سورة الفاتحة","2295 playing سورة الفاتحة","3312 playing سورة الفاتحة","3341 paused سورة الفاتحة"]
+  ✓  18 [iphone] › e2e/which.spec.ts:8:3 › which bar (6.7s)
+WHICH input gone 4 click/playing/picker 253/326/5068 maxframe 443 ["199 loading سورة الفاتحة","288 playing سورة الفاتحة","1298 playing سورة الفاتحة","2309 playing سورة الفاتحة","3309 playing سورة الفاتحة","3353 paused سورة الفاتحة"]
+  ✓  19 [iphone] › e2e/which.spec.ts:8:3 › which input (6.8s)
+WHICH all gone 30 click/playing/picker 256/378/468 maxframe 112 ["204 loading سورة الفاتحة","305 playing سورة الفاتحة","420 playing سورة الفاتحة"]
+  ✓  20 [iphone] › e2e/which.spec.ts:8:3 › which all (2.2s)
+
+  20 passed (2.0m)
