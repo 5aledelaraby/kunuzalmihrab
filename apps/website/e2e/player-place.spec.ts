@@ -71,7 +71,7 @@ const toggle = (page: Page) => page.getByTestId("player-toggle").click();
 /** Another reciter from the player's own options. */
 async function choose(page: Page, reciter: string) {
   await expandPlayer(page);
-  await page.locator(".player-sheet .sheet-row").first().click();
+  await page.locator(".player-sheet .sheet-link").click();
   await page
     .locator(".player-sheet .rec", { hasText: reciter })
     .and(page.locator(":not([aria-current])"))
@@ -243,10 +243,12 @@ test("after a reload: an ayah starts at its place, and play goes on from the sav
 test("a surah saved on the device: pause and play go on from the same point, and ayahs answer", async ({
   page,
 }) => {
-  await page.addInitScript((id) => {
+  await open(page);
+  await page.evaluate(async (id) => {
+    const cache = await caches.open("kunuz-audio");
+    await cache.put(`/offline-audio/${id}/1.mp3`, new Response("saved"));
     localStorage.setItem("kunuz:v1:downloads", JSON.stringify([`${id}:1`]));
   }, DEFAULT);
-  await open(page);
   await play(page);
   expect(await page.getByTestId("audio").evaluate((a: HTMLAudioElement) => a.src)).toContain(
     "/offline-audio/",

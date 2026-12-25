@@ -90,6 +90,8 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
   /** Counts the listener's choices of a place or a reciter: an answer that comes late gives way to a newer one. */
   const choice = useRef(0);
   const timingCache = useRef(new Map<string, Promise<TimedAyah[] | null>>());
+  /** The second heard last: a clock that runs shows that the file plays. */
+  const clock = useRef(0);
   const [time, setTime] = useState(0);
   const [muted, setMuted] = useState(false);
   const [menu, setMenu] = useState<null | "main" | "reciters">(null);
@@ -824,8 +826,14 @@ export default function AudioPlayer({ locale, labels, catalogUrl, defaultRecitat
         onEnded={onEnded}
         onError={onError}
         onTimeUpdate={(e) => {
-          const at = e.currentTarget.currentTime;
+          const a = e.currentTarget;
+          const at = a.currentTime;
+          const ran = at - clock.current;
+          clock.current = at;
           setTime(at);
+          // After a move inside the loaded file Safari may say nothing: no "playing", no answer to play().
+          if (ran > 0 && ran < 2 && !a.paused && !a.seeking && stateRef.current.status === "loading")
+            dispatch({ type: "playing" });
           // Lets reading pages follow along with the recitation (scripts/follow-along.ts).
           const t = currentTrack(stateRef.current);
           window.dispatchEvent(
