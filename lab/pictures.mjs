@@ -12,7 +12,7 @@ const stand = () => {
 };
 async function shot(engine, name, { lang = "ar", theme, app = true, press = true, dev, path = "/prayer", at = "[data-remind]" }) {
   const b = await engine.launch(); const c = await b.newContext({ ...dev, timezoneId: "Asia/Ho_Chi_Minh" });
-  const p = await c.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(String(e)));
+  const p = await c.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(String(e))); p.on("console", (m) => { if (m.type() === "warning" || m.type() === "error") errs.push(m.text().slice(0, 300)); });
   await p.addInitScript(({ theme, app }) => { localStorage.setItem("kunuz:v1:tour", JSON.stringify({ off: true })); localStorage.setItem("kunuz:v1:prayer", JSON.stringify({ lat: 21.03, lon: 105.85, label: "هانوي، فيتنام", precise: false, method: "MuslimWorldLeague" })); if (theme) localStorage.setItem("kunuz:v1:theme2", JSON.stringify(theme)); if (app) Object.defineProperty(navigator, "standalone", { get: () => true }); }, { theme, app });
   await p.addInitScript(stand);
   await p.route("**/push/subscription", (r) => r.fulfill({ json: {} }));
@@ -37,3 +37,5 @@ await shot(webkit, "iphone-ur", { dev: phone, lang: "ur" });
 await shot(chromium, "android-on", { dev: pixel });
 await shot(chromium, "laptop-on", { dev: laptop });
 await shot(webkit, "iphone-privacy", { dev: phone, path: "/privacy", at: ".reading ul" });
+
+{ const b = await webkit.launch(); const p = await b.newPage({ viewport: { width: 393, height: 640 }, deviceScaleFactor: 3 }); await p.route("**/lock.html", (r) => r.fulfill({ path: "lock.html", contentType: "text/html" })); await p.goto("http://localhost:4321/lock.html"); await p.waitForTimeout(500); await p.screenshot({ path: O + "iphone-lock-drawing.png" }); await b.close(); }
