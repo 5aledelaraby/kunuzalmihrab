@@ -21,7 +21,7 @@ import { articleText } from "../../lib/articles-i18n";
 import { HIFZ_ARTICLES } from "../../lib/hifz-articles";
 import { HIFZ_TR } from "../../lib/hifz-tr";
 import { pageSeo } from "../../lib/page-seo";
-import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
+import { SITE_URL, assertLocale, localePaths, sectionHref } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -378,9 +378,9 @@ const learnChips = [
         <div><strong data-stat="streak">{n(0)}</strong><span>{L("أيام متتالية", "day streak")}</span></div>
       </div>
       <nav class="hz-learn" aria-label={L("تعلّم وتدرّب", "Learn and practise")}>
-        <a class="chip" href={`/${locale}/tajweed`}><ColorIcon href="/tajweed" size={20} />{L("تعلّم أحكام التجويد", "Learn the tajweed rules")}</a>
-        <a class="chip" href={`/${locale}/tajweed/check`}><ColorIcon href="/tajweed/check" size={20} />{L("صحّح تلاوتك", "Correct your recitation")}</a>
-        <a class="chip" href={`/${locale}/tajweed/practice`}><ColorIcon href="/tajweed/practice" size={20} />{L("اعرف الحكم", "Name the rule")}</a>
+        <a class="chip" href={sectionHref(locale, "/tajweed")}><ColorIcon href="/tajweed" size={20} />{L("تعلّم أحكام التجويد", "Learn the tajweed rules")}</a>
+        <a class="chip" href={sectionHref(locale, "/tajweed/check")}><ColorIcon href="/tajweed/check" size={20} />{L("صحّح تلاوتك", "Correct your recitation")}</a>
+        <a class="chip" href={sectionHref(locale, "/tajweed/practice")}><ColorIcon href="/tajweed/practice" size={20} />{L("اعرف الحكم", "Name the rule")}</a>
         <a class="chip" href={`/${locale}/games`}><ColorIcon href="/games" size={20} />{L("اختبر حفظك", "Test your memorization")}</a>
       </nav>
     </header>
