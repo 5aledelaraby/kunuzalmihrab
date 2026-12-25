@@ -12,8 +12,10 @@ on:
         # The scripts in tools/blender/icons. A new script needs its name here too.
         options:
           - adhkar_beads
+          - books_encyclopedia
           - hadith_books
           - hijri_calendar
+          - prayer_times
           - quran
           - reciters_microphone
           - surah_index

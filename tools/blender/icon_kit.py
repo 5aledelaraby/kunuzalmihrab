@@ -218,7 +218,7 @@ def turn(objs, yaw=0, lean=0, pivot=(0, 0, 0)):
         o.matrix_world = m @ o.matrix_world
 
 
-SET_ANGLE = 18  # every icon of the set is turned by the same angle, in degrees
+SET_ANGLE = 20  # every icon of the set is turned by the same angle, in degrees
 
 
 def set_angle(objs):

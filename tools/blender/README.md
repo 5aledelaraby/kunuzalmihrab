@@ -12,7 +12,7 @@ scripts, with no Blender window; the `.blend` files in `blend/` are saved by the
 | `icons/NAME.py`                         | one icon: `VIEW`, `CENTER` and `build(m)`, which puts the shapes together                               |
 | `make_icon.py`                          | makes one icon and its files                                                                            |
 | `scenes/hero_mihrab.py`, `make_hero.py` | the home page's picture: the scene, and the command that makes its three sizes                          |
-| `mushaf.py`                             | the open mushaf on its stand, used by the icon and the home page's picture                              |
+| `mushaf.py`, `books.py`                 | the open mushaf on its stand, and a leather volume, shared by several pictures                          |
 | `blend/`, `made/`                       | the Blender files, and the finished WebP files with a table of their sizes                              |
 | `finish.py`                             | the margin, the soft shadow and the sizes (`make_icon.py` calls it)                                     |
 | `recolor.py`                            | gives the green parts of an existing icon another colour                                                |
@@ -60,9 +60,12 @@ are under **Artifacts** at the bottom of the run's page for 14 days. GitHub show
 
 ## Adding an icon
 
+In the look of the set so far: `quran`, `prayer_times`, `adhkar_beads`, `hadith_books`, `books_encyclopedia`. The older
+`reciters_microphone`, `surah_index` and `hijri_calendar` still have their own angles and colours.
+
 1. Copy `icons/hijri_calendar.py` to `icons/new_name.py` and change what `build(m)` puts together. Objects stand
-   on `z = 0` and face `-Y`; `k.set_angle(parts)` at the end turns them to the angle of the set. The materials are `m["main"]`, `m["deep"]`, `m["gold"]`, `m["cream"]`, `m["cream2"]`.
-   For real-looking materials set `REAL = True` and take them from `real_kit.py`.
+   on `z = 0` and face `-Y`; `k.set_angle(parts)` at the end turns them to the angle of the set. Set `REAL = True` and take the materials
+   from `real_kit.set_materials()`: emerald, jade, ivory, gold and paper.
    `VIEW` is the width of the picture in Blender units and `CENTER` is what the camera looks at.
 2. Add `new_name` to `options` in `.github/workflows/blender-icon.yml`.
 3. Open a pull request. It makes drafts of the icons it adds or changes by itself, with the pictures under **Artifacts**.

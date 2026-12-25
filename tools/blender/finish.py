@@ -34,10 +34,10 @@ def hero(render, out):
 def finish(render, out):
     im = Image.open(render).convert("RGBA")
     im = im.crop(im.getchannel("A").point(lambda v: 255 * (v > 8)).getbbox())
-    k = LARGE * 0.85 / max(im.size)
+    k = LARGE * 0.93 / max(im.size)
     im = ImageEnhance.Color(im).enhance(1.15)  # a little more colour, for the small sizes
     im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
-    x, y = (LARGE - im.width) // 2, round((LARGE - im.height) * 0.45)
+    x, y = (LARGE - im.width) // 2, min(round((LARGE - im.height) * 0.45), LARGE - im.height - 50)  # room for the shadow
 
     # the shadow follows the object's own lower edge, so a turned object doesn't seem to float
     solid = np.array(im.getchannel("A")) > 128
