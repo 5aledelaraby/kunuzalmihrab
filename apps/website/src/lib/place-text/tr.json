@@ -152,5 +152,16 @@
       "lat": 50.938,
       "lon": 6.96
     }
-  ]
+  ],
+  "remind": {
+    "label": "Sabah ezanından 15 dakika önce hatırlat",
+    "next": "Sonraki hatırlatma: {time}",
+    "title": "Sabah ezanına 15 dakika kaldı",
+    "at": "İmsak vakti {time}",
+    "moved": "Yeni bir yerde görünüyorsunuz. Hatırlatmanın vaktinde gelmesi için namaz vakitlerini açıp konumunuzu belirleyin.",
+    "welcome": "Hatırlatma açıldı. Her gün sabah ezanından 15 dakika önce gelecek.",
+    "install": "iPhone'da hatırlatma, site Ana Ekrana eklenip oradan açıldığında çalışır:",
+    "denied": "Bu site için bildirimler engellenmiş. Cihazınızın veya tarayıcınızın ayarlarından izin verip tekrar deneyin.",
+    "failed": "Hatırlatma şu anda açılamadı. Biraz sonra tekrar deneyin."
+  }
 }

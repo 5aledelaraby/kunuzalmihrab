@@ -7,6 +7,7 @@
  *   /audio-timing/…, /offline-audio/… → follow-along timing and offline audio (src/audio-proxy.ts)
  *   /qf/…                    → Quran Foundation Content API with our credentials (src/qf-proxy.ts)
  *   POST /t               → visit notifications to the owner's Telegram (src/notify.ts)
+ *   /push/…               → notifications for visitors: the Fajr reminder (src/push.ts)
  *   POST /recite          → speech to text for reciting from memory (src/recite.ts)
  *   /auth/quran/…, /qf-user/… → sign-in with Quran ID and the signed-in user's sync (src/quran-id.ts)
  * In production only these addresses reach this code (run_worker_first in wrangler.production.jsonc);
@@ -17,6 +18,7 @@ import { handleQf, handleQfAudio, isQfAudioRoute, isQfRoute, type QfEnv } from "
 import { handleAudioRoute, isAudioRoute } from "./audio-proxy";
 import api, { type Env } from "./index";
 import { handleNotify } from "./notify";
+import { handlePush, isPushRoute, wakePush, type PushEnv } from "./push";
 import { handleRecite, type ReciteEnv } from "./recite";
 import { cleanQuranIdSessions, handleQuranId, isQidRoute, type QidEnv } from "./quran-id";
 import { runWatch } from "./watch";
@@ -24,7 +26,7 @@ import { postIntro, postToFacebook } from "./facebook-post";
 
 export { NotifyHub } from "./notify-hub-do";
 
-interface SiteEnv extends Env, QfEnv, ReciteEnv, QidEnv {
+interface SiteEnv extends Env, QfEnv, ReciteEnv, QidEnv, PushEnv {
   ASSETS: Fetcher;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
@@ -34,8 +36,6 @@ interface SiteEnv extends Env, QfEnv, ReciteEnv, QidEnv {
   FB_PAGE_TOKEN?: string;
   /** Site watch state (production only). */
   WATCH?: KVNamespace;
-  /** Notification hub (production only, src/notify-hub.ts). */
-  NOTIFY_HUB?: DurableObjectNamespace;
 }
 
 const CANONICAL_HOST = "kunuzalmihrab.com";
@@ -126,6 +126,7 @@ export default {
     if (url.pathname === "/fb/intro" && request.method === "POST") return postIntro(env);
     if (url.pathname === "/.well-known/assetlinks.json") return assetLinks();
     if (url.pathname === "/t") return handleNotify(request, env, ctx);
+    if (isPushRoute(url.pathname)) return handlePush(request, env);
     if (url.pathname === "/recite") return handleRecite(request, env);
     if (isQfRoute(url.pathname)) return handleQf(request, env, ctx);
     if (isQidRoute(url.pathname)) return handleQuranId(request, env, ctx);
@@ -146,6 +147,11 @@ export default {
     ctx.waitUntil(
       cleanQuranIdSessions(env, new Date()).catch((err: unknown) =>
         console.error(JSON.stringify({ level: "error", route: "quran-id-clean", error: String(err) })),
+      ),
+    );
+    ctx.waitUntil(
+      wakePush(env).catch((err: unknown) =>
+        console.error(JSON.stringify({ level: "error", route: "push-wake", error: String(err) })),
       ),
     );
     ctx.waitUntil(

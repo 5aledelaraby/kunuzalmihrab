@@ -162,5 +162,16 @@
       "lat": 12.639,
       "lon": -8.003
     }
-  ]
+  ],
+  "remind": {
+    "label": "Me rappeler 15 minutes avant l'adhan du Fajr",
+    "next": "Prochain rappel : {time}",
+    "title": "Encore 15 minutes avant l'adhan du Fajr",
+    "at": "Adhan à {time}",
+    "moved": "Vous semblez être dans un nouvel endroit. Ouvrez les horaires et indiquez votre position pour recevoir le rappel à l'heure.",
+    "welcome": "Le rappel est activé. Vous le recevrez chaque jour 15 minutes avant l'adhan du Fajr.",
+    "install": "Sur iPhone, le rappel fonctionne une fois le site ajouté à l'écran d'accueil et ouvert depuis celui-ci :",
+    "denied": "Les notifications sont bloquées pour ce site. Autorisez-les dans les réglages de l'appareil ou du navigateur, puis réessayez.",
+    "failed": "Impossible d'activer le rappel pour le moment. Réessayez un peu plus tard."
+  }
 }

@@ -152,5 +152,16 @@
       "lat": 41.929,
       "lon": 19.224
     }
-  ]
+  ],
+  "remind": {
+    "label": "Më kujto 15 minuta para ezanit të sabahut",
+    "next": "Kujtesa e radhës: {time}",
+    "title": "15 minuta deri në ezanin e sabahut",
+    "at": "Ezani në {time}",
+    "moved": "Duket se jeni në një vend të ri. Hapni kohët e namazit dhe caktoni vendndodhjen që kujtesa të vijë në kohë.",
+    "welcome": "Kujtesa u aktivizua. Do t'ju vijë çdo ditë 15 minuta para ezanit të sabahut.",
+    "install": "Në iPhone, kujtesa punon pasi faqja të shtohet në ekranin kryesor dhe të hapet prej andej:",
+    "denied": "Njoftimet janë të bllokuara për këtë faqe. Lejojini te cilësimet e pajisjes ose të shfletuesit, pastaj provoni përsëri.",
+    "failed": "Kujtesa nuk u aktivizua dot tani. Provoni përsëri pas pak."
+  }
 }

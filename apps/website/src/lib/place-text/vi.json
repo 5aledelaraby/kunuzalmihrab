@@ -147,5 +147,16 @@
       "lat": 20.845,
       "lon": 106.688
     }
-  ]
+  ],
+  "remind": {
+    "label": "Nhắc tôi 15 phút trước adhan Fajr",
+    "next": "Lần nhắc tiếp theo: {time}",
+    "title": "Còn 15 phút nữa đến adhan Fajr",
+    "at": "Adhan lúc {time}",
+    "moved": "Có vẻ bạn đang ở nơi mới. Hãy mở giờ lễ nguyện và đặt vị trí để được nhắc đúng giờ.",
+    "welcome": "Đã bật nhắc nhở. Bạn sẽ nhận được mỗi ngày 15 phút trước adhan Fajr.",
+    "install": "Trên iPhone, nhắc nhở hoạt động sau khi thêm trang vào Màn hình chính và mở từ đó:",
+    "denied": "Thông báo của trang này đang bị chặn. Hãy cho phép trong cài đặt thiết bị hoặc trình duyệt rồi thử lại.",
+    "failed": "Hiện chưa bật được nhắc nhở. Vui lòng thử lại sau ít phút."
+  }
 }

@@ -147,5 +147,16 @@
       "lat": 4.903,
       "lon": 114.94
     }
-  ]
+  ],
+  "remind": {
+    "label": "Ingatkan saya 15 minit sebelum azan Subuh",
+    "next": "Peringatan seterusnya: {time}",
+    "title": "15 minit lagi azan Subuh",
+    "at": "Azan pada {time}",
+    "moved": "Nampaknya anda berada di tempat baharu. Buka waktu solat dan tetapkan lokasi supaya peringatan sampai tepat pada masanya.",
+    "welcome": "Peringatan dihidupkan. Anda akan menerimanya setiap hari 15 minit sebelum azan Subuh.",
+    "install": "Pada iPhone, peringatan berfungsi selepas laman ditambah ke Skrin Utama dan dibuka dari situ:",
+    "denied": "Pemberitahuan disekat untuk laman ini. Benarkannya dalam tetapan peranti atau pelayar, kemudian cuba lagi.",
+    "failed": "Peringatan tidak dapat dihidupkan sekarang. Cuba lagi sebentar lagi."
+  }
 }

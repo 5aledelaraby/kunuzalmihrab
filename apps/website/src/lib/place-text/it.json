@@ -147,5 +147,16 @@
       "lat": 46.004,
       "lon": 8.951
     }
-  ]
+  ],
+  "remind": {
+    "label": "Ricordamelo 15 minuti prima dell'adhan del Fajr",
+    "next": "Prossimo promemoria: {time}",
+    "title": "Mancano 15 minuti all'adhan del Fajr",
+    "at": "Adhan alle {time}",
+    "moved": "Sembra che tu sia in un posto nuovo. Apri gli orari e imposta la posizione per ricevere il promemoria in tempo.",
+    "welcome": "Il promemoria è attivo. Ti arriverà ogni giorno 15 minuti prima dell'adhan del Fajr.",
+    "install": "Su iPhone il promemoria funziona dopo aver aggiunto il sito alla schermata Home e averlo aperto da lì:",
+    "denied": "Le notifiche sono bloccate per questo sito. Consentile nelle impostazioni del dispositivo o del browser, poi riprova.",
+    "failed": "Non è stato possibile attivare il promemoria ora. Riprova tra poco."
+  }
 }
