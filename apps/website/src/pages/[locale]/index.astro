@@ -113,6 +113,25 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
       )
     }
     <script is:inline>
+      // The ayah of the day stands on the first screen: it is asked for here, while the page is still being
+      // read, and written as soon as it comes. The page's script does the rest (its meaning and its buttons).
+      (function () {
+        var now = new Date();
+        var day = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 0)) / 864e5);
+        var asked = fetch("/data/daily/" + day + ".json").then(function (r) {
+          return r.ok ? r.json() : Promise.reject(r.status);
+        });
+        window.kunuzDaily = asked;
+        asked.then(
+          function (v) {
+            var place = document.querySelector("[data-daily-text]");
+            if (place && !place.textContent) place.textContent = v.text;
+          },
+          function () {},
+        );
+      })();
+    </script>
+    <script is:inline>
       // The section's pictures are held back until the section reaches the screen (see the motion
       // block in this page's styles). This runs before the tiles are parsed, so nothing flashes.
       // Without JavaScript, or with reduced motion, nothing is held back and nothing moves.
@@ -362,10 +381,9 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
     const ar = lang === "ar";
     const box = document.querySelector<HTMLElement>("[data-daily]");
     if (!box) return;
-    const now = new Date();
-    const day = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 0)) / 86_400_000);
     try {
-      const v = (await fetch(`/data/daily/${day}.json`).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))) as {
+      // Asked for by the small script right after the card.
+      const v = (await (window as unknown as { kunuzDaily: Promise<unknown> }).kunuzDaily) as {
         key: string;
         surah: number;
         ayah: number;
@@ -430,6 +448,11 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
   .daily[data-loading] .daily-tafsir {
     border-radius: var(--radius-md);
     background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  }
+  /* On a computer the install line is as wide as the card above it. */
+  .hero + :global(.ig--line) :global(.ig-inner) {
+    max-inline-size: 56rem;
+    margin-inline: auto;
   }
   .daily {
     display: grid;
