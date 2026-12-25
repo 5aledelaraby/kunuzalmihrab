@@ -1,0 +1,372 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 40 tests using 2 workers
+
+  ✘   2 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (17.3s)
+  ✘   1 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (16.9s)
+  ✓   4 [iphone] › e2e/player-place.spec.ts:98:1 › listen from an ayah while the player is paused starts at that ayah (6.4s)
+  ✘   3 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (8.3s)
+  ✓   6 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (4.6s)
+  ✓   7 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (6.0s)
+  ✓   8 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (5.2s)
+  ✓   9 [iphone] › e2e/player-place.spec.ts:98:1 › listen from an ayah while the player is paused starts at that ayah (5.2s)
+  ✘   5 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (30.8s)
+  ✓  11 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (5.2s)
+  ✓  12 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (4.5s)
+  ✓  13 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (5.0s)
+  ✓  14 [iphone] › e2e/player-place.spec.ts:98:1 › listen from an ayah while the player is paused starts at that ayah (4.9s)
+  ✘  10 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (30.9s)
+  ✓  16 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (5.2s)
+  ✓  17 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (4.4s)
+  ✓  18 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (4.8s)
+  ✓  19 [iphone] › e2e/player-place.spec.ts:98:1 › listen from an ayah while the player is paused starts at that ayah (5.1s)
+  ✘  15 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (30.7s)
+  ✓  21 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (4.6s)
+  ✓  22 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (4.5s)
+  ✓  23 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (5.1s)
+  ✓  24 [iphone] › e2e/player-place.spec.ts:98:1 › listen from an ayah while the player is paused starts at that ayah (4.9s)
+  ✘  20 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (30.8s)
+  ✓  26 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (5.2s)
+  ✓  27 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (4.4s)
+  ✓  28 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (4.7s)
+  ✓  29 [iphone] › e2e/player-place.spec.ts:98:1 › listen from an ayah while the player is paused starts at that ayah (5.1s)
+  ✘  25 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (30.8s)
+  ✓  31 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (5.1s)
+  ✓  32 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (4.2s)
+  ✓  33 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (4.7s)
+  ✓  34 [iphone] › e2e/player-place.spec.ts:98:1 › listen from an ayah while the player is paused starts at that ayah (5.6s)
+  ✘  30 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (30.8s)
+  ✓  36 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (5.3s)
+  ✓  37 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (4.2s)
+  ✓  38 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (4.8s)
+  ✓  39 [iphone] › e2e/player-place.spec.ts:98:1 › listen from an ayah while the player is paused starts at that ayah (5.2s)
+  ✘  35 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (30.8s)
+  ✓  40 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (24.4s)
+
+
+  1) [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation ───────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/ar\/quran$/
+    Received string:  "http://localhost:4321/ar/quran/1"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        - locator resolved to <html lang="ar" dir="rtl" data-install="ios-safari">…</html>
+        - unexpected value "http://localhost:4321/ar/quran/1"
+        - locator resolved to <html lang="ar" dir="rtl" data-install="ios-safari" data-astro-transition="forward">…</html>
+        - unexpected value "http://localhost:4321/ar/quran/1"
+        - locator resolved to <html lang="ar" dir="rtl" class="is-going" data-install="ios-safari" data-astro-transition="forward">…</html>
+        - unexpected value "http://localhost:4321/ar/quran/1"
+
+
+      59 |     // Header menu on wide screens, bottom tab bar on phones.
+      60 |     await page.locator('a[href="/ar/quran"]:visible').first().click();
+    > 61 |     await expect(page).toHaveURL(/\/ar\/quran$/);
+         |                        ^
+      62 |     expect(await page.evaluate(() => (window as unknown as { __marker?: boolean }).__marker)).toBe(true);
+      63 |     await expect(page.locator(".player")).toBeVisible();
+      64 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:61:24
+
+    Error Context: test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/ar\/books\/[a-z0-9-]+#\d+/
+    Received string:  "http://localhost:4321/ar/books/search?q=%D8%A5%D9%86%D9%85%D8%A7+%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84+%D8%A8%D8%A7%D9%84%D9%86%D9%8A%D8%A7%D8%AA"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        2 × locator resolved to <html lang="ar" dir="rtl" data-theme="light" data-install="ios-safari" data-astro-transition="forward">…</html>
+          - unexpected value "http://localhost:4321/ar/books/search?q=%D8%A5%D9%86%D9%85%D8%A7+%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84+%D8%A8%D8%A7%D9%84%D9%86%D9%8A%D8%A7%D8%AA"
+        2 × locator resolved to <html lang="ar" dir="rtl" class="is-going" data-theme="light" data-install="ios-safari" data-astro-transition="forward">…</html>
+          - unexpected value "http://localhost:4321/ar/books/search?q=%D8%A5%D9%86%D9%85%D8%A7+%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84+%D8%A8%D8%A7%D9%84%D9%86%D9%8A%D8%A7%D8%AA"
+
+
+      90 |   await expect(page).toHaveURL(/q=/);
+      91 |   await first.click();
+    > 92 |   await expect(page).toHaveURL(/\/ar\/books\/[a-z0-9-]+#\d+/);
+         |                      ^
+      93 |   await expect(text(page).locator("p").first()).toBeVisible();
+      94 | });
+      95 |
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/books.spec.ts:92:22
+
+    Error Context: test-results/books-words-are-found-acro-57ab1-result-opens-its-book-there-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/books-words-are-found-acro-57ab1-result-opens-its-book-there-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/books-words-are-found-acro-57ab1-result-opens-its-book-there-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/ar\/hadith\/bukhari\/66#h5013$/
+    Received string:  "http://localhost:4321/ar/quran/112"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        2 × locator resolved to <html lang="ar" dir="rtl" data-install="ios-safari" data-astro-transition="forward">…</html>
+          - unexpected value "http://localhost:4321/ar/quran/112"
+        - locator resolved to <html lang="ar" dir="rtl" class="is-going" data-install="ios-safari" data-astro-transition="forward">…</html>
+        - unexpected value "http://localhost:4321/ar/quran/112"
+
+
+      30 |     await expect(quoted.locator("figure")).toHaveCount(3);
+      31 |     await quoted.locator("figcaption a").first().click();
+    > 32 |     await expect(page).toHaveURL(/\/ar\/hadith\/bukhari\/66#h5013$/);
+         |                        ^
+      33 |     await expect(page.locator("#h5013")).toBeVisible();
+      34 |   });
+      35 | });
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/hadith-books.spec.ts:32:24
+
+    Error Context: test-results/hadith-books-hadith-collec-338d4-t-it-and-links-to-its-place-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hadith-books-hadith-collec-338d4-t-it-and-links-to-its-place-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/hadith-books-hadith-collec-338d4-t-it-and-links-to-its-place-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-quiz-options] button').first()
+        - locator resolved to <button type="button" class="btn hz-quiz-option">عَلَى</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+
+
+      572 |       for (let k = 0; k < n; k++) await opts.nth(k).click();
+      573 |       await page.click("[data-quiz-check]");
+    > 574 |     } else await opts.first().click();
+          |                               ^
+      575 |     await expect(page.locator("[data-quiz-feedback]")).toContainText(/أحسنت|الصحيحة/);
+      576 |     await page.click("[data-quiz-next]");
+      577 |   }
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/site.spec.ts:574:31
+
+    Error Context: test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-quiz-next]')
+        - locator resolved to <button type="button" data-quiz-next="" class="btn btn-primary">التالي</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+
+
+      574 |     } else await opts.first().click();
+      575 |     await expect(page.locator("[data-quiz-feedback]")).toContainText(/أحسنت|الصحيحة/);
+    > 576 |     await page.click("[data-quiz-next]");
+          |                ^
+      577 |   }
+      578 |   await expect(page.locator("[data-result-score]")).toContainText("من ١٠");
+      579 |
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/site.spec.ts:576:16
+
+    Error Context: test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-repeat1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-repeat1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-repeat1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-quiz-options] button').nth(5)
+        - locator resolved to <button type="button" class="btn hz-quiz-option">وَلَا</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+
+
+      570 |     if ((await page.locator("[data-quiz-kind]").textContent())?.includes("رتّب")) {
+      571 |       const n = await opts.count();
+    > 572 |       for (let k = 0; k < n; k++) await opts.nth(k).click();
+          |                                                     ^
+      573 |       await page.click("[data-quiz-check]");
+      574 |     } else await opts.first().click();
+      575 |     await expect(page.locator("[data-quiz-feedback]")).toContainText(/أحسنت|الصحيحة/);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/site.spec.ts:572:53
+
+    Error Context: test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-repeat2/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-repeat2/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-repeat2/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-quiz-options] button').first()
+        - locator resolved to <button type="button" class="btn hz-quiz-option">يَسُومُونَكُمْ</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+
+
+      572 |       for (let k = 0; k < n; k++) await opts.nth(k).click();
+      573 |       await page.click("[data-quiz-check]");
+    > 574 |     } else await opts.first().click();
+          |                               ^
+      575 |     await expect(page.locator("[data-quiz-feedback]")).toContainText(/أحسنت|الصحيحة/);
+      576 |     await page.click("[data-quiz-next]");
+      577 |   }
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/site.spec.ts:574:31
+
+    Error Context: test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-repeat3/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-repeat3/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-repeat3/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-quiz-options] button').nth(1)
+        - locator resolved to <button type="button" class="btn hz-quiz-option">أَبْنَآءَكُمْ</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+
+
+      570 |     if ((await page.locator("[data-quiz-kind]").textContent())?.includes("رتّب")) {
+      571 |       const n = await opts.count();
+    > 572 |       for (let k = 0; k < n; k++) await opts.nth(k).click();
+          |                                                     ^
+      573 |       await page.click("[data-quiz-check]");
+      574 |     } else await opts.first().click();
+      575 |     await expect(page.locator("[data-quiz-feedback]")).toContainText(/أحسنت|الصحيحة/);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/site.spec.ts:572:53
+
+    Error Context: test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-repeat4/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-repeat4/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-repeat4/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Target page, context or browser has been closed
+
+      570 |     if ((await page.locator("[data-quiz-kind]").textContent())?.includes("رتّب")) {
+      571 |       const n = await opts.count();
+    > 572 |       for (let k = 0; k < n; k++) await opts.nth(k).click();
+          |                                                     ^
+      573 |       await page.click("[data-quiz-check]");
+      574 |     } else await opts.first().click();
+      575 |     await expect(page.locator("[data-quiz-feedback]")).toContainText(/أحسنت|الصحيحة/);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/site.spec.ts:572:53
+
+    Error Context: test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-repeat5/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-repeat5/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-repeat5/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.click: Target page, context or browser has been closed
+
+      574 |     } else await opts.first().click();
+      575 |     await expect(page.locator("[data-quiz-feedback]")).toContainText(/أحسنت|الصحيحة/);
+    > 576 |     await page.click("[data-quiz-next]");
+          |                ^
+      577 |   }
+      578 |   await expect(page.locator("[data-result-score]")).toContainText("من ١٠");
+      579 |
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/site.spec.ts:576:16
+
+    Error Context: test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-repeat6/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-repeat6/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/site-memorization-similar--f06ab-ce-and-the-memorization-map-iphone-repeat6/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10 failed
+    [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation ────────
+    [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there 
+    [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place 
+    [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map 
+    [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map 
+    [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map 
+    [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map 
+    [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map 
+    [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map 
+    [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map 
+  30 passed (4.0m)
