@@ -1,0 +1,1295 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 69 tests using 4 workers
+
+  ✘   3 [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/hifz [data-surah] (30.7s)
+  ✘   1 [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/hifz [data-to] (30.7s)
+  ✘   2 [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/media [data-surah] (30.8s)
+  ✘   4 [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/media [data-from] (30.9s)
+  ✘   6 [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/hijri [data-month] (30.1s)
+  ✘   5 [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/reciters #rw (30.2s)
+  ✘   7 [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/hijri [data-day] (30.2s)
+  ✘   8 [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/prayer [data-method] (30.3s)
+  ✘  10 [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/books/search [name=in] (30.1s)
+  ✘   9 [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/tajweed/check [data-surah] (30.2s)
+  ✘  11 [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/tajweed/practice [data-pick] (30.1s)
+  ✘  12 [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/games/complete-ayah [data-scope] (30.1s)
+  ✓  16 [iphone] › shots/tour.spec.ts:25:24 › /ar/tajweed/practice (4.5s)
+  ✓  15 [iphone] › shots/tour.spec.ts:25:24 › /ar/reciters (6.5s)
+  ✓  17 [iphone] › shots/tour.spec.ts:25:24 › /ar/tajweed/check (4.4s)
+  ✓  18 [iphone] › shots/tour.spec.ts:25:24 › /ar/hijri (3.5s)
+  ✓  19 [iphone] › shots/tour.spec.ts:25:24 › /ar/books/search (3.4s)
+  ✓  20 [iphone] › shots/tour.spec.ts:25:24 › /ar/games/complete-ayah (3.5s)
+  ✓  21 [iphone] › shots/tour.spec.ts:25:24 › @pick /ar/media (6.4s)
+  ✓  22 [iphone] › shots/tour.spec.ts:25:24 › @pick /ar/hifz (8.2s)
+  ✓  24 [iphone] › shots/tour.spec.ts:26:28 › /en/hifz (7.2s)
+  ✘  14 [iphone] › shots/selects.spec.ts:8:38 › @pick /zh/hijri [data-month] (30.2s)
+  ✘  13 [iphone] › shots/selects.spec.ts:8:38 › @pick /en/hifz [data-surah] (30.3s)
+  ✓  23 [iphone] › shots/tour.spec.ts:25:24 › /ar/quran/2 (12.5s)
+  ✓  26 [iphone] › shots/tour.spec.ts:32:1 › @pick again (4.7s)
+  ✓  25 [iphone] › shots/tour.spec.ts:27:1 › /ar/hifz recite (9.5s)
+  ✘  27 [android] › shots/selects.spec.ts:8:38 › @pick /ar/hifz [data-surah] (30.2s)
+  ✘  28 [android] › shots/selects.spec.ts:8:38 › @pick /ar/hifz [data-to] (30.3s)
+  ✘  29 [android] › shots/selects.spec.ts:8:38 › @pick /ar/media [data-surah] (30.5s)
+  ✘  30 [android] › shots/selects.spec.ts:8:38 › @pick /ar/media [data-from] (30.4s)
+  ✘  31 [android] › shots/selects.spec.ts:8:38 › @pick /ar/reciters #rw (30.1s)
+  ✘  32 [android] › shots/selects.spec.ts:8:38 › @pick /ar/hijri [data-month] (30.1s)
+  ✘  33 [android] › shots/selects.spec.ts:8:38 › @pick /ar/hijri [data-day] (30.1s)
+  ✘  34 [android] › shots/selects.spec.ts:8:38 › @pick /ar/prayer [data-method] (30.1s)
+  ✘  35 [android] › shots/selects.spec.ts:8:38 › @pick /ar/books/search [name=in] (30.1s)
+  ✘  36 [android] › shots/selects.spec.ts:8:38 › @pick /ar/tajweed/check [data-surah] (30.1s)
+  ✘  37 [android] › shots/selects.spec.ts:8:38 › @pick /ar/tajweed/practice [data-pick] (30.1s)
+  ✘  38 [android] › shots/selects.spec.ts:8:38 › @pick /ar/games/complete-ayah [data-scope] (30.1s)
+  ✓  41 [android] › shots/tour.spec.ts:25:24 › @pick /ar/media (5.1s)
+  ✓  43 [android] › shots/tour.spec.ts:32:1 › @pick again (3.3s)
+  ✓  42 [android] › shots/tour.spec.ts:25:24 › @pick /ar/hifz (7.8s)
+  ✘  39 [android] › shots/selects.spec.ts:8:38 › @pick /en/hifz [data-surah] (30.1s)
+  ✘  40 [android] › shots/selects.spec.ts:8:38 › @pick /zh/hijri [data-month] (30.2s)
+  ✘  44 [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/hifz [data-surah] (30.2s)
+  ✘  45 [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/hifz [data-to] (30.2s)
+  ✘  46 [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/media [data-surah] (30.5s)
+  ✘  47 [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/media [data-from] (30.5s)
+  ✘  48 [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/reciters #rw (30.1s)
+  ✘  49 [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/hijri [data-month] (30.1s)
+  ✘  50 [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/hijri [data-day] (30.1s)
+  ✘  51 [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/prayer [data-method] (30.1s)
+  ✘  52 [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/books/search [name=in] (30.1s)
+  ✘  53 [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/tajweed/check [data-surah] (30.1s)
+  ✘  54 [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/tajweed/practice [data-pick] (30.1s)
+  ✘  55 [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/games/complete-ayah [data-scope] (30.1s)
+  ✓  58 [laptop] › shots/tour.spec.ts:25:24 › /ar/reciters (4.2s)
+  ✓  59 [laptop] › shots/tour.spec.ts:25:24 › /ar/tajweed/practice (3.3s)
+  ✓  61 [laptop] › shots/tour.spec.ts:25:24 › /ar/hijri (3.4s)
+  ✓  60 [laptop] › shots/tour.spec.ts:25:24 › /ar/tajweed/check (4.2s)
+  ✓  62 [laptop] › shots/tour.spec.ts:25:24 › /ar/books/search (3.3s)
+  ✓  63 [laptop] › shots/tour.spec.ts:25:24 › /ar/games/complete-ayah (3.2s)
+  ✘  56 [laptop] › shots/selects.spec.ts:8:38 › @pick /en/hifz [data-surah] (30.3s)
+  ✘  57 [laptop] › shots/selects.spec.ts:8:38 › @pick /zh/hijri [data-month] (30.1s)
+  ✓  64 [laptop] › shots/tour.spec.ts:25:24 › @pick /ar/media (5.8s)
+  ✓  65 [laptop] › shots/tour.spec.ts:25:24 › @pick /ar/hifz (8.2s)
+  ✓  66 [laptop] › shots/tour.spec.ts:25:24 › /ar/quran/2 (9.1s)
+  ✓  67 [laptop] › shots/tour.spec.ts:26:28 › /en/hifz (8.3s)
+  ✓  69 [laptop] › shots/tour.spec.ts:32:1 › @pick again (3.5s)
+  ✓  68 [laptop] › shots/tour.spec.ts:27:1 › /ar/hifz recite (8.4s)
+
+
+  1) [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/hifz [data-surah] ───────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-surah] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-hifz-data-surah--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-hifz-data-surah--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-hifz-data-surah--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/hifz [data-to] ──────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-to] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-hifz-data-to--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-hifz-data-to--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-hifz-data-to--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/media [data-surah] ──────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-surah] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-media-data-surah--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-media-data-surah--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-media-data-surah--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/media [data-from] ───────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-from] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-media-data-from--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-media-data-from--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-media-data-from--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/reciters #rw ────────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('#rw + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-reciters-rw-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-reciters-rw-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-reciters-rw-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/hijri [data-month] ──────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-month] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-hijri-data-month--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-hijri-data-month--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-hijri-data-month--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/hijri [data-day] ────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-day] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-hijri-data-day--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-hijri-data-day--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-hijri-data-day--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/prayer [data-method] ────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-method] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-prayer-data-method--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-prayer-data-method--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-prayer-data-method--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/books/search [name=in] ──────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[name=in] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-books-search-name-in--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-books-search-name-in--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-books-search-name-in--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/tajweed/check [data-surah] ─────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-surah] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-tajweed-check-data-surah--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-tajweed-check-data-surah--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-tajweed-check-data-surah--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/tajweed/practice [data-pick] ───────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-pick] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-tajweed-practice-data-pick--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-tajweed-practice-data-pick--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-tajweed-practice-data-pick--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/games/complete-ayah [data-scope] ───────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-scope] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-games-complete-ayah-data-scope--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-games-complete-ayah-data-scope--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-games-complete-ayah-data-scope--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [iphone] › shots/selects.spec.ts:8:38 › @pick /en/hifz [data-surah] ──────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-surah] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-en-hifz-data-surah--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-en-hifz-data-surah--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-en-hifz-data-surah--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [iphone] › shots/selects.spec.ts:8:38 › @pick /zh/hijri [data-month] ─────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-month] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-zh-hijri-data-month--iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-zh-hijri-data-month--iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-zh-hijri-data-month--iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [android] › shots/selects.spec.ts:8:38 › @pick /ar/hifz [data-surah] ─────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-surah] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-hifz-data-surah--android/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-hifz-data-surah--android/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-hifz-data-surah--android/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [android] › shots/selects.spec.ts:8:38 › @pick /ar/hifz [data-to] ────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-to] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-hifz-data-to--android/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-hifz-data-to--android/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-hifz-data-to--android/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) [android] › shots/selects.spec.ts:8:38 › @pick /ar/media [data-surah] ────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-surah] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-media-data-surah--android/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-media-data-surah--android/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-media-data-surah--android/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) [android] › shots/selects.spec.ts:8:38 › @pick /ar/media [data-from] ─────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-from] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-media-data-from--android/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-media-data-from--android/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-media-data-from--android/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19) [android] › shots/selects.spec.ts:8:38 › @pick /ar/reciters #rw ──────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('#rw + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-reciters-rw-android/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-reciters-rw-android/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-reciters-rw-android/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  20) [android] › shots/selects.spec.ts:8:38 › @pick /ar/hijri [data-month] ────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-month] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-hijri-data-month--android/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-hijri-data-month--android/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-hijri-data-month--android/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  21) [android] › shots/selects.spec.ts:8:38 › @pick /ar/hijri [data-day] ──────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-day] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-hijri-data-day--android/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-hijri-data-day--android/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-hijri-data-day--android/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  22) [android] › shots/selects.spec.ts:8:38 › @pick /ar/prayer [data-method] ──────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-method] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-prayer-data-method--android/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-prayer-data-method--android/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-prayer-data-method--android/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  23) [android] › shots/selects.spec.ts:8:38 › @pick /ar/books/search [name=in] ────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[name=in] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-books-search-name-in--android/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-books-search-name-in--android/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-books-search-name-in--android/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  24) [android] › shots/selects.spec.ts:8:38 › @pick /ar/tajweed/check [data-surah] ────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-surah] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-tajweed-check-data-surah--android/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-tajweed-check-data-surah--android/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-tajweed-check-data-surah--android/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  25) [android] › shots/selects.spec.ts:8:38 › @pick /ar/tajweed/practice [data-pick] ──────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-pick] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-tajweed-practice-data-pick--android/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-tajweed-practice-data-pick--android/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-tajweed-practice-data-pick--android/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  26) [android] › shots/selects.spec.ts:8:38 › @pick /ar/games/complete-ayah [data-scope] ──────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-scope] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-games-complete-ayah-data-scope--android/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-games-complete-ayah-data-scope--android/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-games-complete-ayah-data-scope--android/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  27) [android] › shots/selects.spec.ts:8:38 › @pick /en/hifz [data-surah] ─────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-surah] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-en-hifz-data-surah--android/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-en-hifz-data-surah--android/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-en-hifz-data-surah--android/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  28) [android] › shots/selects.spec.ts:8:38 › @pick /zh/hijri [data-month] ────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-month] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-zh-hijri-data-month--android/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-zh-hijri-data-month--android/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-zh-hijri-data-month--android/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  29) [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/hifz [data-surah] ──────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-surah] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-hifz-data-surah--laptop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-hifz-data-surah--laptop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-hifz-data-surah--laptop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  30) [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/hifz [data-to] ─────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-to] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-hifz-data-to--laptop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-hifz-data-to--laptop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-hifz-data-to--laptop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  31) [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/media [data-surah] ─────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-surah] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-media-data-surah--laptop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-media-data-surah--laptop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-media-data-surah--laptop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  32) [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/media [data-from] ──────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-from] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-media-data-from--laptop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-media-data-from--laptop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-media-data-from--laptop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  33) [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/reciters #rw ───────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('#rw + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-reciters-rw-laptop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-reciters-rw-laptop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-reciters-rw-laptop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  34) [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/hijri [data-month] ─────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-month] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-hijri-data-month--laptop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-hijri-data-month--laptop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-hijri-data-month--laptop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  35) [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/hijri [data-day] ───────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-day] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-hijri-data-day--laptop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-hijri-data-day--laptop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-hijri-data-day--laptop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  36) [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/prayer [data-method] ───────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-method] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-prayer-data-method--laptop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-prayer-data-method--laptop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-prayer-data-method--laptop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  37) [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/books/search [name=in] ─────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[name=in] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-books-search-name-in--laptop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-books-search-name-in--laptop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-books-search-name-in--laptop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  38) [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/tajweed/check [data-surah] ─────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-surah] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-tajweed-check-data-surah--laptop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-tajweed-check-data-surah--laptop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-tajweed-check-data-surah--laptop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  39) [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/tajweed/practice [data-pick] ───────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-pick] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-tajweed-practice-data-pick--laptop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-tajweed-practice-data-pick--laptop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-tajweed-practice-data-pick--laptop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  40) [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/games/complete-ayah [data-scope] ───────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-scope] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-ar-games-complete-ayah-data-scope--laptop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-ar-games-complete-ayah-data-scope--laptop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-ar-games-complete-ayah-data-scope--laptop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  41) [laptop] › shots/selects.spec.ts:8:38 › @pick /en/hifz [data-surah] ──────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-surah] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-en-hifz-data-surah--laptop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-en-hifz-data-surah--laptop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-en-hifz-data-surah--laptop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  42) [laptop] › shots/selects.spec.ts:8:38 › @pick /zh/hijri [data-month] ─────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-month] + .list-pick').first()
+
+
+      11 |   if (pr) await page.locator(".pr-settings > summary").click();
+      12 |   const box = page.locator(`${sel} + .list-pick`).first();
+    > 13 |   await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+         |             ^
+      14 |   await page.screenshot({ path: `${OUT}/${name}-1.jpg`, type: "jpeg", quality: 50 });
+      15 |   await box.locator("summary").click(); await page.waitForTimeout(500);
+      16 |   if (typed) await box.locator("input").fill(typed);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/site/apps/website/shots/selects.spec.ts:13:13
+
+    Error Context: test-results/selects--pick-zh-hijri-data-month--laptop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/selects--pick-zh-hijri-data-month--laptop/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/selects--pick-zh-hijri-data-month--laptop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  42 failed
+    [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/hifz [data-surah] ────────────────────────────
+    [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/hifz [data-to] ───────────────────────────────
+    [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/media [data-surah] ───────────────────────────
+    [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/media [data-from] ────────────────────────────
+    [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/reciters #rw ─────────────────────────────────
+    [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/hijri [data-month] ───────────────────────────
+    [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/hijri [data-day] ─────────────────────────────
+    [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/prayer [data-method] ─────────────────────────
+    [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/books/search [name=in] ───────────────────────
+    [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/tajweed/check [data-surah] ───────────────────
+    [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/tajweed/practice [data-pick] ─────────────────
+    [iphone] › shots/selects.spec.ts:8:38 › @pick /ar/games/complete-ayah [data-scope] ─────────────
+    [iphone] › shots/selects.spec.ts:8:38 › @pick /en/hifz [data-surah] ────────────────────────────
+    [iphone] › shots/selects.spec.ts:8:38 › @pick /zh/hijri [data-month] ───────────────────────────
+    [android] › shots/selects.spec.ts:8:38 › @pick /ar/hifz [data-surah] ───────────────────────────
+    [android] › shots/selects.spec.ts:8:38 › @pick /ar/hifz [data-to] ──────────────────────────────
+    [android] › shots/selects.spec.ts:8:38 › @pick /ar/media [data-surah] ──────────────────────────
+    [android] › shots/selects.spec.ts:8:38 › @pick /ar/media [data-from] ───────────────────────────
+    [android] › shots/selects.spec.ts:8:38 › @pick /ar/reciters #rw ────────────────────────────────
+    [android] › shots/selects.spec.ts:8:38 › @pick /ar/hijri [data-month] ──────────────────────────
+    [android] › shots/selects.spec.ts:8:38 › @pick /ar/hijri [data-day] ────────────────────────────
+    [android] › shots/selects.spec.ts:8:38 › @pick /ar/prayer [data-method] ────────────────────────
+    [android] › shots/selects.spec.ts:8:38 › @pick /ar/books/search [name=in] ──────────────────────
+    [android] › shots/selects.spec.ts:8:38 › @pick /ar/tajweed/check [data-surah] ──────────────────
+    [android] › shots/selects.spec.ts:8:38 › @pick /ar/tajweed/practice [data-pick] ────────────────
+    [android] › shots/selects.spec.ts:8:38 › @pick /ar/games/complete-ayah [data-scope] ────────────
+    [android] › shots/selects.spec.ts:8:38 › @pick /en/hifz [data-surah] ───────────────────────────
+    [android] › shots/selects.spec.ts:8:38 › @pick /zh/hijri [data-month] ──────────────────────────
+    [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/hifz [data-surah] ────────────────────────────
+    [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/hifz [data-to] ───────────────────────────────
+    [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/media [data-surah] ───────────────────────────
+    [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/media [data-from] ────────────────────────────
+    [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/reciters #rw ─────────────────────────────────
+    [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/hijri [data-month] ───────────────────────────
+    [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/hijri [data-day] ─────────────────────────────
+    [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/prayer [data-method] ─────────────────────────
+    [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/books/search [name=in] ───────────────────────
+    [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/tajweed/check [data-surah] ───────────────────
+    [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/tajweed/practice [data-pick] ─────────────────
+    [laptop] › shots/selects.spec.ts:8:38 › @pick /ar/games/complete-ayah [data-scope] ─────────────
+    [laptop] › shots/selects.spec.ts:8:38 › @pick /en/hifz [data-surah] ────────────────────────────
+    [laptop] › shots/selects.spec.ts:8:38 › @pick /zh/hijri [data-month] ───────────────────────────
+  27 passed (6.2m)
