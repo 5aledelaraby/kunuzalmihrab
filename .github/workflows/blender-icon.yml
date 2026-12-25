@@ -1,0 +1,68 @@
+name: Blender icon
+
+# Makes one of the site's 3D icons with Blender from its script in tools/blender/icons, and gives the
+# pictures as a download on the run's page. It reads the repository and changes nothing in it.
+# How to use it and how to add an icon: tools/blender/README.md
+on:
+  workflow_dispatch:
+    inputs:
+      icon:
+        description: The icon to make
+        type: choice
+        # The scripts in tools/blender/icons. A new script needs its name here too.
+        options:
+          - hijri_calendar
+          - test_shape
+      quality:
+        description: final = the real picture, draft = small and quick
+        type: choice
+        options: [final, draft]
+  # A pull request that touches the tool makes the icons it changed, so they can be seen before a merge.
+  pull_request:
+    paths: ["tools/blender/**", ".github/workflows/blender-icon.yml", "!**/*.md"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blender-icon-${{ github.ref }}-${{ inputs.icon }}
+  cancel-in-progress: true
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Libraries Blender needs without a screen
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libegl1 libgl1 libsm6 libxi6 libxkbcommon0 libxrender1 libxxf86vm1 libxfixes3
+      - name: Blender
+        run: pip install --disable-pip-version-check -q -r tools/blender/requirements.txt
+      - name: Make the pictures
+        env:
+          ICON: ${{ inputs.icon }}
+          QUALITY: ${{ inputs.quality }}
+        run: |
+          names="$ICON"
+          if [ -z "$names" ]; then
+            names=$(git diff --name-only --diff-filter=AM HEAD^1 HEAD -- 'tools/blender/icons/*.py' | xargs -r -n1 basename -s .py)
+            names="${names:-test_shape}"
+          fi
+          for name in $names; do
+            python tools/blender/make_icon.py "$name" out $([ "$QUALITY" = draft ] && echo --draft)
+          done
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: icon-${{ inputs.icon || 'pull-request' }}
+          path: out
+          if-no-files-found: error
+          retention-days: 14

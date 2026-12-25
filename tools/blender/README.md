@@ -1,0 +1,53 @@
+# 3D icons with Blender
+
+Icons for the site's sections, in the look of the pack in `apps/website/public/icons/s`: dark green, gold and
+cream, seen a little from above, with a soft shadow. Blender runs on GitHub, so nothing has to be installed.
+
+| File               | What it does                                                                       |
+| ------------------ | ---------------------------------------------------------------------------------- |
+| `icon_kit.py`      | the shared studio: camera, light, the three materials, and ready shapes            |
+| `icons/NAME.py`    | one icon: `VIEW`, `CENTER` and `build(m)`, which puts the shapes together          |
+| `make_icon.py`     | makes one icon and its files                                                       |
+| `finish.py`        | the margin, the soft shadow and the sizes (`make_icon.py` calls it)                |
+| `recolor.py`       | gives the green parts of an existing icon another colour (it doesn't need Blender) |
+| `requirements.txt` | Blender itself (`bpy`, the official Python module) and two picture libraries       |
+
+## Making an icon on GitHub
+
+1. **Actions** > **Blender icon** > **Run workflow**, choose the icon, and run it.
+2. When the run is done, the pictures are under **Artifacts** at the bottom of its page, for 14 days.
+
+| Picture            | Use                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------ |
+| `NAME.png`         | 1024 px, transparent background                                                            |
+| `NAME.webp`        | 160 px, the size the site uses                                                             |
+| `NAME-preview.png` | large, then at the size of the home page, the tajweed page and the menu, on light and dark |
+
+With the command line: `gh workflow run blender-icon.yml -f icon=hijri_calendar`, then `gh run download RUN_ID`.
+
+## Adding an icon
+
+1. Copy `icons/hijri_calendar.py` to `icons/new_name.py` and change what `build(m)` puts together. Objects stand
+   on `z = 0` and face `-Y`. The materials are `m["main"]`, `m["deep"]`, `m["gold"]`, `m["cream"]`, `m["cream2"]`.
+   `VIEW` is the width of the picture in Blender units and `CENTER` is what the camera looks at.
+2. Add `new_name` to `options` in `.github/workflows/blender-icon.yml`.
+3. Open a pull request. It makes the icons it adds or changes by itself, with the pictures under **Artifacts**.
+   **Run workflow** lists a new icon only after its pull request is merged.
+
+A thin line disappears at 48 to 53 px, so look at `NAME-preview.png` and make thin parts thicker.
+
+## Putting an icon on the site
+
+The workflow only makes pictures. An icon reaches the site when its `.webp` is added to
+`apps/website/public/icons/s` and its section in `apps/website/src/lib/section-style.ts` points to it
+(`img: "s/name"`), in a pull request that the owner approves.
+
+## On a computer
+
+Python 3.13, no graphics card needed:
+
+```bash
+pip install -r tools/blender/requirements.txt
+python tools/blender/make_icon.py hijri_calendar out          # --draft for a quick look
+python tools/blender/recolor.py apps/website/public/icons/s/juz.webp juz-light 176b50
+```
