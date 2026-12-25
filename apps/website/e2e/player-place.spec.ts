@@ -68,15 +68,12 @@ async function play(page: Page) {
 }
 const toggle = (page: Page) => page.getByTestId("player-toggle").click();
 
-/** Another reciter from the player's own options (the last group: the Quran.com ones need https). */
+/** Another reciter from the player's own options (not the Quran.com ones, 900…: they need https). */
 async function choose(page: Page, reciter: string) {
   await expandPlayer(page);
   await page.locator(".player-sheet .sheet-link").click();
   await page
-    .locator(".player-sheet .rec-group")
-    .last()
-    .locator(".rec", { hasText: reciter })
-    .and(page.locator(":not([aria-current])"))
+    .locator('.player-sheet .sl-row[aria-selected="false"]:not([data-value^="900"])', { hasText: reciter })
     .first()
     .click();
   await expect(page.locator(".player-sheet")).toBeHidden();
