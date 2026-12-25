@@ -22,6 +22,8 @@ import { authorization, encrypt, fromB64url, newSiteKey, type SiteKey } from "./
 const MINUTE = 60_000;
 /** Calls out in one wake-up: the free plan's 50, with room to spare. */
 export const BATCH = 40;
+/** What is left of the 50 for a second try, when the push service answers with a passing fault. */
+const SPARE = 8;
 /** Connections a Worker may have open at once. */
 const AT_ONCE = 6;
 /** The reminder comes this many minutes before the adhan (the page sends the minutes with this taken off). */
@@ -85,6 +87,7 @@ export interface PushParts {
   /** A line to the owner's Telegram. */
   tell?(text: string): Promise<unknown>;
   now?: () => number;
+  pause?: (ms: number) => Promise<unknown>;
 }
 
 export function allowedService(endpoint: string): boolean {
@@ -136,6 +139,12 @@ export const messageOf = (n: Note, lang: string, dir: string) =>
     mutable: true,
     notification: { title: n.title, body: n.body, navigate: SITE + n.path, lang, dir, tag: n.tag },
   });
+
+/** The push service's answer, or the fault that kept the message from reaching it. */
+type Status = number | string;
+const arrived = (s: Status) => typeof s === "number" && s >= 200 && s < 300;
+const passing = (s: Status) => typeof s === "string" || s === 429 || s >= 500;
+const wait = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
 
 export class PushHub {
   private key: Promise<SiteKey> | null = null;
@@ -206,8 +215,17 @@ export class PushHub {
       }
       const w = await this.wordsOf(a.lang);
       const hello = { title: w.brand, body: w.welcome, path: `/${a.lang}/prayer`, tag: "hello" };
-      const status = await this.send(a, messageOf(hello, a.lang, w.dir), "hello", 600);
-      if (status < 200 || status >= 300) return "refused";
+      // An address made a moment ago is not always known to every server of the push service yet.
+      const status = await this.insist(
+        () => this.send(a, messageOf(hello, a.lang, w.dir), "hello", 600),
+        (s) => passing(s) || s === 404 || s === 410,
+        { left: 3 },
+      );
+      if (!arrived(status)) {
+        const { host } = new URL(a.endpoint);
+        console.error(JSON.stringify({ level: "error", route: "push", refused: status, host }));
+        return "refused";
+      }
     }
     const size = this.size();
     const isNew = !known(a.endpoint);
@@ -260,14 +278,14 @@ export class PushHub {
     );
     const wrong: Record<string, number> = {};
     const queue = [...due];
+    const spare = { left: SPARE };
     const worker = async () => {
       for (let row = queue.shift(); row; row = queue.shift()) {
-        const status = await this.remind(row).catch((err: unknown) => String(err));
+        const status = await this.insist(() => this.remind(row), passing, spare);
         this.next(row, now);
         // Gone for good: the visitor turned notifications off, or removed the site from the phone.
         if (status === 404 || status === 410) this.remove(row.endpoint);
-        else if (typeof status !== "number" || status < 200 || status >= 300)
-          wrong[status] = (wrong[status] ?? 0) + 1;
+        else if (!arrived(status)) wrong[status] = (wrong[status] ?? 0) + 1;
       }
     };
     await Promise.all(Array.from({ length: Math.min(AT_ONCE, due.length) }, worker));
@@ -298,6 +316,21 @@ export class PushHub {
     // A phone that is off or without internet until the adhan gets nothing.
     const left = Math.max(60, Math.round(((row.next + LEAD) * MINUTE - this.now()) / 1000));
     return this.send(row, messageOf(note, row.lang, w.dir), "fajr", left);
+  }
+
+  /** What passes by itself is tried again a moment later, as long as `spare` has calls left. */
+  private async insist(
+    send: () => Promise<number>,
+    again: (status: Status) => boolean,
+    spare: { left: number },
+  ): Promise<Status> {
+    for (const pause of [1000, 3000, 0]) {
+      const status = await send().catch((err: unknown) => String(err));
+      if (!pause || !again(status) || spare.left <= 0) return status;
+      spare.left--;
+      await (this.parts.pause ?? wait)(pause);
+    }
+    return 0;
   }
 
   private wordsOf(lang: string): Promise<Words> {

@@ -74,6 +74,7 @@ function setup() {
           },
           tell: async (t) => s.told.push(t),
           now: () => s.now,
+          pause: async () => {},
         },
       ),
   };
@@ -241,6 +242,25 @@ describe("the reminder", () => {
     expect(s.rows()).toHaveLength(0);
   });
 
+  it("tries again after a passing fault, and never more calls in one step than the free plan allows", async () => {
+    const s = setup();
+    const answers = [503, 0, 201];
+    s.answer = () => answers.shift() ?? 201;
+    expect(await s.hub().save(ask(1, [at(30), at(1470)]))).toBe("on");
+    expect(s.calls).toHaveLength(3);
+    answers.push(429, 201);
+    await s.ring(at(31));
+    expect(s.calls).toHaveLength(5);
+    expect(s.rows()[0]!.next).toBe(at(1470));
+    const many = setup();
+    await many.hub().wake();
+    many.fill(BATCH, at(0));
+    many.answer = () => 500;
+    many.alarm = START;
+    await many.hub().alarm(0);
+    expect(many.calls.length).toBeLessThanOrEqual(50);
+  });
+
   it("reaches many browsers that wait for one minute, each once, in steps the free plan allows", async () => {
     const s = setup();
     await s.hub().save(ask("first", [at(30), at(1470)]));
@@ -270,9 +290,11 @@ describe("the reminder", () => {
     s.now = at(30) * MINUTE;
     s.alarm = null;
     await s.hub().alarm(2); // the third try takes a smaller step
-    expect(s.calls).toHaveLength(BATCH / 4);
+    const reached = () => new Set(s.calls.map((c) => c.url)).size;
+    expect(reached()).toBe(BATCH / 4);
     await s.ring(at(31));
-    expect(s.calls).toHaveLength(61);
+    expect(reached()).toBe(61);
+    expect(s.calls).toHaveLength(61 + 4); // the two that failed were tried three times
     expect(s.rows()).toHaveLength(61);
     quiet.mockRestore();
   });
