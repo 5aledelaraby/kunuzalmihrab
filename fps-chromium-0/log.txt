@@ -1,0 +1,42 @@
+0 /ar/quran/2 a            load 402 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 71
+0 /ar/quran/2 b            load 319 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 54
+0 /ar/quran/2 b -header    load 306 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 26 | click 54
+0 /ar/quran/2 b -settle    load 291 | idle 110f p50 17 max 17 | scroll 106f p50 17 max 70 | click 54
+0 /ar/quran/2 b -shadows   load 401 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 18 | click 54
+0 /ar/quran/2 b -wrap      load 298 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 54
+0 /ar/quran/2 b -cv        load 290 | idle 109f p50 17 max 17 | scroll 109f p50 17 max 17 | click 54
+0 /ar a            load 167 | idle 109f p50 17 max 17 | scroll 109f p50 17 max 24 | click 54
+0 /ar b            load 153 | idle 109f p50 17 max 17 | scroll 109f p50 17 max 29 | click 54
+0 /ar b -header    load 167 | idle 109f p50 17 max 17 | scroll 109f p50 17 max 26 | click 53
+0 /ar b -settle    load 161 | idle 109f p50 17 max 17 | scroll 109f p50 17 max 28 | click 54
+0 /ar b -shadows   load 201 | idle 109f p50 17 max 17 | scroll 109f p50 17 max 28 | click 52
+0 /ar b -wrap      load 160 | idle 109f p50 17 max 17 | scroll 109f p50 17 max 23 | click 53
+0 /ar b -cv        load 152 | idle 109f p50 17 max 17 | scroll 109f p50 17 max 23 | click 52
+0 /ar/quran/1 a            load 277 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 54
+0 /ar/quran/1 b            load 313 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 54
+0 /ar/quran/1 b -header    load 261 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 54
+0 /ar/quran/1 b -settle    load 263 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 54
+0 /ar/quran/1 b -shadows   load 265 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 22 | click 53
+0 /ar/quran/1 b -wrap      load 252 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 53
+0 /ar/quran/1 b -cv        load 259 | idle 109f p50 17 max 18 | scroll 109f p50 17 max 17 | click 54
+1 /ar/quran/2 a            load 303 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 54
+1 /ar/quran/2 b            load 290 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 55
+1 /ar/quran/2 b -header    load 598 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 55
+1 /ar/quran/2 b -settle    load 306 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 55
+1 /ar/quran/2 b -shadows   load 307 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 55
+1 /ar/quran/2 b -wrap      load 293 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 54
+1 /ar/quran/2 b -cv        load 296 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 54
+1 /ar a            load 131 | idle 109f p50 17 max 17 | scroll 109f p50 17 max 26 | click 54
+1 /ar b            load 133 | idle 109f p50 17 max 17 | scroll 109f p50 17 max 23 | click 53
+1 /ar b -header    load 150 | idle 109f p50 17 max 17 | scroll 109f p50 17 max 23 | click 53
+1 /ar b -settle    load 161 | idle 109f p50 17 max 17 | scroll 109f p50 17 max 24 | click 53
+1 /ar b -shadows   load 151 | idle 109f p50 17 max 17 | scroll 109f p50 17 max 23 | click 53
+1 /ar b -wrap      load 158 | idle 109f p50 17 max 17 | scroll 109f p50 17 max 25 | click 53
+1 /ar b -cv        load 152 | idle 109f p50 17 max 17 | scroll 109f p50 17 max 23 | click 53
+1 /ar/quran/1 a            load 253 | idle 109f p50 17 max 17 | scroll 109f p50 17 max 17 | click 54
+1 /ar/quran/1 b            load 257 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 54
+1 /ar/quran/1 b -header    load 260 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 53
+1 /ar/quran/1 b -settle    load 757 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 54
+1 /ar/quran/1 b -shadows   load 269 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 55
+1 /ar/quran/1 b -wrap      load 252 | idle 110f p50 17 max 17 | scroll 109f p50 17 max 17 | click 54
+1 /ar/quran/1 b -cv        load 256 | idle 109f p50 17 max 17 | scroll 109f p50 17 max 17 | click 54
