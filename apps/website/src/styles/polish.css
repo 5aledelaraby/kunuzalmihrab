@@ -115,3 +115,91 @@ main input[type="number"]::-webkit-outer-spin-button {
   appearance: none;
   margin: 0;
 }
+
+main .btn-primary {
+  box-shadow: 0 10px 20px -14px var(--color-primary);
+}
+
+/* ----- Movement: small, once, and only for visitors whose device does not ask for less of it ----- */
+/* The next page is on its way (scripts/page-progress.ts). */
+html.is-going::before {
+  content: "";
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 95;
+  block-size: 3px;
+  background: linear-gradient(90deg, #c9a24f, var(--color-primary));
+  transform: scaleX(0.7);
+  transform-origin: left;
+  pointer-events: none;
+  animation: going 6s cubic-bezier(0.1, 0.7, 0.2, 1) both;
+}
+html[dir="rtl"].is-going::before {
+  transform-origin: right;
+}
+@keyframes going {
+  from {
+    transform: scaleX(0.04);
+  }
+  to {
+    transform: scaleX(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Panels that rise from the foot of a phone, as in an app. */
+  @media (max-width: 48rem) {
+    .tab-more[open] > .qc-pop,
+    .lang-pick[open] > .lang-sheet,
+    .site-settings[open] > .qc-pop {
+      animation: sheet-up 260ms var(--easing);
+    }
+  }
+  .tab-more[open] > summary::after,
+  .lang-pick[open] > summary::after,
+  .site-settings[open]::before {
+    animation: shade-in 260ms ease-out;
+  }
+  /* The header lifts off the page once the page moves under it. */
+  @supports (animation-timeline: scroll()) {
+    .site-header {
+      animation: head-lift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 5rem;
+    }
+  }
+  /* Cards settle into place as they come up the screen. They are never faded, so nothing waits to be read. */
+  @supports (animation-timeline: view()) {
+    main :is(.daily, .home-topics, .now > li, .pillars > li, .hb-col, .guide-list > li, .en-section) {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}
+@keyframes shade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes head-lift {
+  from {
+    box-shadow: 0 0 0 transparent;
+  }
+  to {
+    box-shadow: 0 12px 28px -22px rgb(20 33 28 / 0.55);
+  }
+}
+@keyframes settle {
+  from {
+    translate: 0 1.5rem;
+    scale: 0.985;
+  }
+}
