@@ -1,16 +1,10 @@
 """Shared studio for the site's 3D icons: one camera, one light set, one set of materials,
 so every icon made with it matches the others. The icons themselves are in icons/."""
 import math
-import re
-from pathlib import Path
 
 import bpy
 import bmesh  # comes with bpy, so after it
 from mathutils import Matrix, Vector
-
-# the site's own colours, read from the design system: emerald, jade, gold, ivory
-_TOKENS = (Path(__file__).resolve().parents[2] / "packages/design-system/src/tokens.ts").read_text("utf-8")
-BRAND = dict(re.findall(r'(\w+): "(#[0-9A-Fa-f]{6})"', _TOKENS[_TOKENS.index("export const brand") : _TOKENS.index("export interface")]))
 
 THEMES = {
     # main, main-dark, gold, cream, cream-dark (sRGB hex)

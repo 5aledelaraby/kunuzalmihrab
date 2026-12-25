@@ -7,18 +7,19 @@ from mathutils import Matrix
 import icon_kit as k
 import real_kit as r
 from mushaf import open_mushaf
+from palette import COLOR as C
 
 VIEW, CENTER, REAL = 3.3, (0, 0, 1.05), True
 
 
 def build(_):
     group = open_mushaf(
-        r.paper("#fff6e2"),
-        r.paper("#f3dfb4", "z"),
-        r.plain(k.BRAND["emerald"], 0.8),
-        r.brass("#ecc987", 0.26),
-        r.leather("#0b5948", k.BRAND["jade"], 40),
-        r.wood("#3F2D0C", "#94672f"),
+        r.paper(C["page"]),
+        r.paper(C["pages_z"], "z"),
+        r.plain(C["emerald"], 0.8),
+        r.brass(C["metal"], 0.26),
+        r.leather(C["jade_deep"], C["jade"], 40),
+        r.wood(C["wood_dark"], C["wood_light"]),
         bold=True,
     )
     bpy.context.view_layer.update()

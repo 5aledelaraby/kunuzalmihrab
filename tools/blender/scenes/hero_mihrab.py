@@ -9,6 +9,7 @@ from mathutils import Matrix
 import icon_kit as k
 import real_kit as r
 from mushaf import open_mushaf
+from palette import COLOR as C
 
 CX = -2.55  # the middle of the mihrab
 W0, SPRING, APEX, DEPTH = 1.42, 2.35, 4.3, 1.15
@@ -82,7 +83,7 @@ def lattice(mat, base):
 def lamp(gold):
     """A mosque lamp on a chain: the light the niche seems to have."""
     z = 2.72
-    glass = r.glow("#ffc46b", 1.5)
+    glass = r.glow(C["lamp"], 1.5)
     body = r.soft([(0.1, 0.0), (0.13, 0.06), (0.25, 0.17), (0.29, 0.3), (0.24, 0.42), (0.14, 0.5), (0.17, 0.6), (0.25, 0.74)], 8)
     r.lathe(body, glass, 96, (CX, 0.3, z))
     for ring_r, ring_z, h in ((0.125, 0.03, 0.05), (0.297, 0.3, 0.03), (0.15, 0.51, 0.04), (0.255, 0.74, 0.03)):
@@ -107,10 +108,10 @@ def build(width=1600, height=900, samples=128, middle=False):
             bpy.data.objects.remove(o)
     s.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.16
 
-    wall = r.plaster("#0e3d34", "#114338")
-    ivory = r.plaster("#e2d3b4", "#f0e4cb")
-    gold, wood = r.brass("#e2bd74", 0.3), r.wood("#3a2012", "#6b4023")
-    floor = r.lacquer("#0c2c25")
+    wall = r.plaster(C["wall_dark"], C["wall_light"])
+    ivory = r.plaster(C["niche_dark"], C["niche_light"])
+    gold, wood = r.brass(C["hero_metal"], 0.3), r.wood(C["hero_wood_dark"], C["hero_wood_light"])
+    floor = r.lacquer(C["floor"])
     base = 0.3
 
     hole = arch_outline(0.0, -0.5)
@@ -119,15 +120,15 @@ def build(width=1600, height=900, samples=128, middle=False):
     lattice(ivory, base)
     lamp(gold)
     band(0.0, 0.1, 0.16, -0.05, gold, 0.03)
-    band(0.1, 0.36, 0.1, -0.03, r.plaster("#0f5a4a", "#12735d"), 0.02)
+    band(0.1, 0.36, 0.1, -0.03, r.plaster(C["band_dark"], C["band_light"]), 0.02)
     band(0.36, 0.43, 0.14, -0.05, gold, 0.025)
     # the step in front, and the floor
     k.box((4.3, 3.2, base), (CX, -0.3, base / 2), ivory, 0.03)
     k.box((4.34, 3.24, 0.035), (CX, -0.3, base - 0.06), gold, 0.012)
     k.box((40, 20, 0.1), (0, -8, -0.05), floor, 0.01)
 
-    paper, edge = r.paper("#fff0cf"), r.paper("#f6e3b8", "z")
-    group = open_mushaf(paper, edge, r.plain("#4a3a22", 0.8), r.brass("#e2bd74", 0.35), r.leather("#0b3b30", "#125b49", 40), wood)
+    paper, edge = r.paper(C["hero_page"]), r.paper(C["hero_pages"], "z")
+    group = open_mushaf(paper, edge, r.plain(C["hero_ink"], 0.8), r.brass(C["hero_metal"], 0.35), r.leather(C["hero_cover_dark"], C["hero_cover_light"], 40), wood)
     bpy.context.view_layer.update()
     place = Matrix.Translation((CX, -0.95, base + 0.86)) @ Matrix.Rotation(math.radians(17), 4, "X") @ Matrix.Scale(1.12, 4)
     for o in group:

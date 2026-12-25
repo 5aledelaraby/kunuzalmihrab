@@ -7,12 +7,13 @@ from mathutils import Matrix, Vector
 
 import icon_kit as k
 import real_kit as r
+from palette import COLOR as C
 
 
 def open_mushaf(paper, edge, ink, gold, cover, wood, bold=False):
     """All its parts; the hinge of the stand is at (0, 0, 0) and runs away from the reader.
     bold: for small sizes, with fewer and thicker lines, a wider cover and a heavier stand."""
-    parts, tilt, pw, ph = _book(paper, edge, ink, gold, cover, r.plain(k.BRAND["emerald"], 0.75), bold)
+    parts, tilt, pw, ph = _book(paper, edge, ink, gold, cover, r.plain(C["emerald"], 0.75), bold)
     return parts + _stand(tilt, ph, wood, bold)
 
 

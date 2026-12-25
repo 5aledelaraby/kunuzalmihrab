@@ -4,7 +4,8 @@ import math
 
 import bpy
 
-from icon_kit import BRAND, _finish, lin
+from icon_kit import _finish, lin
+from palette import COLOR as C
 
 
 def studio_light():
@@ -237,13 +238,13 @@ def glow(color, strength):
 def set_materials():
     """The materials of the icon set: only the four colours of the design system, and paper."""
     return dict(
-        emerald=leather(BRAND["emerald"], "#1b5e50", 34),
-        jade=leather("#0b5948", BRAND["jade"], 34),
-        ivory=leather("#e6dac0", BRAND["ivory"], 34),
-        gold=brass("#ecc987", 0.26),
-        page=paper("#fff6e2"),
-        pages=paper("#f7e8c6", "x"),
-        emerald_line=plain(BRAND["emerald"], 0.6),
-        jade_stone=stone("#084537", "#1b9277"),
-        silk=silk("#0f6a55"),
+        emerald=leather(C["emerald"], C["emerald_worn"], 34),
+        jade=leather(C["jade_deep"], C["jade"], 34),
+        ivory=leather(C["ivory_worn"], C["ivory"], 34),
+        gold=brass(C["metal"], 0.26),
+        page=paper(C["page"]),
+        pages=paper(C["pages_x"], "x"),
+        emerald_line=plain(C["emerald"], 0.6),
+        jade_stone=stone(C["stone_dark"], C["stone_light"]),
+        silk=silk(C["silk"]),
     )

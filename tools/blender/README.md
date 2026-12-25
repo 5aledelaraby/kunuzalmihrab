@@ -1,7 +1,7 @@
 # Pictures made with Blender
 
 Icons for the site's sections and the home page's picture. All of them are still pictures; no 3D runs on the site.
-The colours come from `packages/design-system/src/tokens.ts` (`icon_kit.BRAND`). Everything is made by
+The colours come from `packages/design-system/src/tokens.ts` through `palette.py`. Everything is made by
 scripts, with no Blender window; the `.blend` files in `blend/` are saved by them
 (from 4.2, so that 4.2 and newer open them). It renders with Cycles on the CPU: a finished icon took 33 to 80 seconds on 4 cores.
 
@@ -12,6 +12,7 @@ scripts, with no Blender window; the `.blend` files in `blend/` are saved by the
 | `icons/NAME.py`                         | one icon: `VIEW`, `CENTER` and `build(m)`, which puts the shapes together                               |
 | `make_icon.py`                          | makes one icon and its files                                                                            |
 | `scenes/hero_mihrab.py`, `make_hero.py` | the home page's picture: the scene, and the command that makes its three sizes                          |
+| `palette.py`                            | every colour, taken from the design system's four                                                       |
 | `mushaf.py`, `books.py`                 | the open mushaf on its stand, and a leather volume, shared by several pictures                          |
 | `blend/`, `made/`                       | the Blender files, and the finished WebP files with a table of their sizes                              |
 | `finish.py`                             | the margin, the soft shadow and the sizes (`make_icon.py` calls it)                                     |
@@ -57,6 +58,12 @@ python3 tools/blender/finish.py hero out/hero-mihrab-render.png out/hero-mihrab
 **Actions** > **Blender icon** > **Run workflow** makes the same pictures, for a session that can't run Blender. They
 are under **Artifacts** at the bottom of the run's page for 14 days. GitHub shows this button once the workflow is on
 `main`.
+
+## Changing the colours
+
+`palette.py` holds every colour of the five icons of the set and of the home page's picture. When the brand colours
+change in the design system, the shades follow them: run `make_icon.py`, `make_hero.py` and `finish.py` again. To try
+colours first, put them in `TRY` at the top of that file.
 
 ## Adding an icon
 
