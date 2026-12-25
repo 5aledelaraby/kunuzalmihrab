@@ -73,7 +73,7 @@ const jsonLd = [
       {
         games.map((g) => (
           <li>
-            <a class="card game-card" href={`/${locale}${g.href}`} style={`--c:${g.c}`}>
+            <a class="card game-card side-bar" href={`/${locale}${g.href}`} style={`--c:${g.c}`}>
               <span class="g-icon">
                 <Icon name={g.icon} />
               </span>
@@ -105,7 +105,7 @@ const jsonLd = [
     padding: var(--space-4);
     color: var(--color-text);
     text-decoration: none;
-    border-inline-start: 4px solid var(--c);
+    --bar: var(--c);
   }
   .g-icon {
     display: grid;

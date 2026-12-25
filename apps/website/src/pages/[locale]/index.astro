@@ -283,7 +283,7 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
     <h2 class="section-title">{t(locale, "home.forYou")}</h2>
     <ul class="now plain">
       <li>
-        <a class="card now-card" href={`/${locale}/quran/1`} data-continue style="--c:#1f7a5a">
+        <a class="card now-card side-bar" href={`/${locale}/quran/1`} data-continue style="--c:#1f7a5a">
           <span class="now-icon"><Icon name="book" /></span>
           <span class="now-text">
             <strong>{t(locale, "home.continue")}</strong>
@@ -295,7 +295,7 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
       {
         policy.reciters && (
           <li>
-            <button type="button" class="card now-card" data-play-surah="1" data-resume style="--c:#2f6aa8">
+            <button type="button" class="card now-card side-bar" data-play-surah="1" data-resume style="--c:#2f6aa8">
               <span class="now-icon"><Icon name="headphones" /></span>
               <span class="now-text">
                 <strong>{t(locale, "home.resumeListening")}</strong>
@@ -315,7 +315,7 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
         visibleSections(taxonomy.pillars).map((p, i) => (
           <li style={`--c:${p.href ? sectionStyle(p.href).c : PALETTE[i % PALETTE.length]}`}>
             {p.href ? (
-              <a class="card pillar" href={sectionHref(locale, p.href)}>
+              <a class="card pillar side-bar" href={sectionHref(locale, p.href)}>
                 <span class="pillar-name">
                   <span class="pillar-ic cl"><ColorIcon href={p.href} size={22} /></span>
                   {pillarName(p)}
@@ -324,7 +324,7 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
                 <span class="go"><Icon name="chevron" /></span>
               </a>
             ) : (
-              <div class="card pillar">
+              <div class="card pillar side-bar">
                 <span class="pillar-name">
                   <span class="pillar-ic"><Icon name="sparkle" /></span>
                   {pillarName(p)}
@@ -685,7 +685,7 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
       inset 0 1px 0 rgb(255 255 255 / 0.35);
   }
   .now-card {
-    border-inline-start: 3px solid var(--c, var(--color-border));
+    --bar: var(--c, var(--color-border));
   }
   .tile:hover .tile-icon {
     transform: translateY(-2px) scale(1.04);
@@ -942,7 +942,7 @@ const pillarName = (p: (typeof taxonomy.pillars)[number]) => {
     block-size: 1.05rem;
   }
   .pillar {
-    border-inline-start: 3px solid color-mix(in srgb, var(--c) 55%, transparent);
+    --bar: color-mix(in srgb, var(--c) 70%, transparent);
   }
   div.pillar {
     color: var(--color-text-muted);

@@ -657,6 +657,9 @@ body {
 }
 h1 {
   font-weight: 800;
+}
+/* Only for Latin letters: any spacing between letters pulls joined Arabic letters apart. */
+html[dir="ltr"] h1 {
   letter-spacing: -0.01em;
 }
 h2,
