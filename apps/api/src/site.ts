@@ -41,7 +41,14 @@ interface SiteEnv extends Env, QfEnv, ReciteEnv, QidEnv {
 const CANONICAL_HOST = "kunuzalmihrab.com";
 /** /{lang}/{path} for pages made only in Arabic and English (FULL_LOCALES in @mihrab/i18n). */
 const FULL_ONLY_PATH =
-  /^\/([a-z]{2})\/(quran\/(?:page|hizb)(?:\/.*)?|reciters\/.+|hadith\/.+|tajweed(?:\/.+)?|books\/.+|stories(?:\/.+)?|library|encyclopedia(?:\/.+)?|sources)$/;
+  /^\/([a-z]{2})\/(quran\/(?:page|hizb)(?:\/.*)?|reciters\/.+|hadith\/.+|tajweed(?:\/.+)?|books\/.+|stories(?:\/.+)?|duas\/.+|library|encyclopedia(?:\/.+)?|sources)$/;
+/** Books taken out of the library because no clean copy of their text was found → their subject. */
+const RETIRED_BOOKS: Record<string, string> = {
+  "maalim-sunan": "hadith-commentary",
+  "dalil-falihin": "hadith-commentary",
+  "fatawa-hadithiyya": "fiqh-general",
+  "hujjat-allah-baligha": "usul",
+};
 /** /{lang}/{path} for the memorization articles and the guides, written in a few more languages. */
 const ARTICLE_PATH = /^\/([a-z]{2})\/(hifz\/.+|guides(?:\/.+)?)$/;
 const ARTICLE_LANGS = new Set([
@@ -99,6 +106,12 @@ export default {
     }
     if (url.pathname === "/") {
       url.pathname = "/ar";
+      return Response.redirect(url.toString(), 301);
+    }
+    const book = /^\/(ar|en)\/books\/([a-z-]+)$/.exec(url.pathname);
+    const subject = RETIRED_BOOKS[book?.[2] ?? ""];
+    if (book && subject) {
+      url.pathname = `/${book[1]}/books/subject/${subject}`;
       return Response.redirect(url.toString(), 301);
     }
     // Pages that exist only in Arabic and English: other languages go to the English page.

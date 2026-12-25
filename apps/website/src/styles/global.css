@@ -775,6 +775,8 @@ button.card:hover {
 :root[data-theme="dark"] {
   --logo-ink: #efe7da;
   --logo-paper: #2b2219;
+  /* How much of a card's own colour its words keep: less in the dark, so they stay readable. */
+  --tint: 55%;
 }
 .toolbar [role="group"] {
   flex-wrap: wrap;
@@ -917,6 +919,10 @@ html.sheet-open body {
 /* A dialog panel takes the focus as a whole when it opens; the ring belongs to what is inside it. */
 .qc-pop[role="dialog"]:focus {
   outline: none;
+}
+/* Safari lays out what a closed <details> hides: a wide panel made the page slide sideways. */
+details:not([open]) > :is(.qc-pop, .ab-menu) {
+  display: none !important;
 }
 .qc-pop {
   overscroll-behavior: contain;
@@ -1326,6 +1332,7 @@ html:has(.reader-bar) {
   display: grid;
   gap: var(--space-2);
   padding: 0;
+  margin-block-end: 0;
   justify-content: stretch;
 }
 .tb-main,
@@ -1717,7 +1724,7 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
 .tb-meanings {
   flex: 1 1 12rem;
 }
-.surah-intro .tb-second .btn,
+.surah-intro .tb-second .btn:not(.btn-primary),
 .surah-intro .tb-second select {
   background: var(--color-bg);
   border-color: transparent;
@@ -1814,6 +1821,10 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
   border-radius: var(--radius-md);
   box-shadow: 0 12px 32px rgb(60 40 20 / 0.16);
   direction: rtl;
+}
+/* Near the bottom of the screen (scripts/ayah-menu.ts). */
+.ab-menu.is-up {
+  inset-block: auto calc(100% + 4px);
 }
 :root[dir="ltr"] .ab-menu {
   direction: ltr;
@@ -2619,6 +2630,7 @@ body:has(.reader-bar) .surah-intro .settings-panel {
   font-size: var(--text-sm);
 }
 .surah-intro .tb-main > .tb-share {
+  position: relative;
   display: grid;
   place-items: center;
   inline-size: 2.4rem;
@@ -2677,24 +2689,38 @@ main:has(> .reading) > .ig--line .ig-inner {
 
 /* Drop-downs: the browser's own arrow sits on the very edge of the field. This one is drawn in the
    text colour, so it follows every theme, on the side where the line ends. */
-select.input,
-.st-field select {
+:root:root:root
+  :is(select.input, .st-field select, .hz-field select, .fx-sort select, .scope select, .tb-meanings select) {
   appearance: none;
-  padding-inline-end: 2.4rem;
+  padding-inline-end: calc(var(--arrow, 0.95rem) + 1.45rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   background-image:
     linear-gradient(45deg, transparent 50%, currentcolor 50%),
     linear-gradient(135deg, currentcolor 50%, transparent 50%);
   background-repeat: no-repeat;
   background-size: 0.36rem 0.36rem;
   background-position:
-    calc(100% - 1.3rem) 55%,
-    calc(100% - 0.95rem) 55%;
+    calc(100% - var(--arrow, 0.95rem) - 0.35rem) 55%,
+    calc(100% - var(--arrow, 0.95rem)) 55%;
 }
-[dir="rtl"] select.input:not([dir="ltr"]),
-[dir="rtl"] .st-field select {
+:root:root:root[dir="rtl"]
+  :is(
+    select.input,
+    .st-field select,
+    .hz-field select,
+    .fx-sort select,
+    .scope select,
+    .tb-meanings select
+  ):not([dir="ltr"]) {
   background-position:
-    0.95rem 55%,
-    1.3rem 55%;
+    var(--arrow, 0.95rem) 55%,
+    calc(var(--arrow, 0.95rem) + 0.35rem) 55%;
+}
+/* In its pill, the field needs no room of its own at the edge. */
+.tb-meanings select {
+  --arrow: 0.1rem;
 }
 
 /* A hint longer than its field ends in «…» instead of being cut through a letter. */

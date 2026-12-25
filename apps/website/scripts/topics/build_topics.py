@@ -319,7 +319,7 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         f.write("/**\n * Arabic Quran topics built by scripts/topics/build_topics.py from the Quran text (do not edit by hand):\n")
         f.write(" * each topic is the ayahs in which its words or phrases occur, or a well-known passage given by surah\n")
-        f.write(" * and ayah numbers. Pages are made in Arabic only (pages/[locale]/topics/[slug].astro).\n */\n")
+        f.write(" * and ayah numbers. Pages are made in Arabic and English (pages/[locale]/topics/[slug].astro).\n */\n")
         f.write('import type { TopicCategory } from "./topics";\n\n')
         f.write("export interface WordTopic {\n  slug: string;\n  ar: string;\n  cat: TopicCategory;\n  kind: \"words\" | \"passage\";\n  /** All the ayahs that match; keys holds at most 40 of them, spread over the Quran. */\n  total: number;\n  keys: string[];\n}\n\n")
         f.write("export const MORE_TOPICS: WordTopic[] = [\n")

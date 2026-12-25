@@ -4,7 +4,6 @@
  * Topics and their chapters: lib/encyclopedia.ts.
  */
 import { formatNumber, t } from "@mihrab/i18n";
-import "../../styles/encyclopedia.css";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ColorIcon from "../../components/ColorIcon.astro";
 import Icon from "../../components/Icon.astro";
@@ -20,6 +19,8 @@ import { SITE_URL, assertLocale, fullLocalePaths, policy } from "../../lib/site"
 import { STORIES, STORY_CATEGORIES } from "../../lib/stories";
 import { TOPIC_CATEGORIES } from "../../lib/topics";
 import { topicName, topicsIn } from "../../lib/topic-copy";
+// After the layout, so that these rules come after the site's own.
+import "../../styles/encyclopedia.css";
 
 export const getStaticPaths = fullLocalePaths;
 const locale = assertLocale(Astro.params.locale);

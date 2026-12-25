@@ -127,7 +127,7 @@ export const localePaths = () => LOCALES.map((locale) => ({ params: { locale } }
 export const fullLocalePaths = () => FULL_LOCALES.map((locale) => ({ params: { locale } }));
 /** Paths that exist only in the full languages (other languages are redirected by the site worker). */
 export const FULL_ONLY =
-  /^\/(quran\/(page|hizb)(\/|$)|reciters\/|hadith\/|tajweed(\/|$)|stories(\/|$)|books\/|library$|encyclopedia(\/|$)|sources$)/;
+  /^\/(quran\/(page|hizb)(\/|$)|reciters\/|hadith\/|tajweed(\/|$)|stories(\/|$)|duas\/|books\/|library$|encyclopedia(\/|$)|sources$)/;
 /** The languages the memorization articles and the guides are written in (lib/articles-i18n.ts). */
 export const ARTICLE_LOCALES = [
   "ar",
@@ -154,20 +154,21 @@ export const ARTICLE_LOCALES = [
 export const ARTICLE_PATH = /^\/(hifz\/|guides(\/|$))/;
 /** The languages a path (such as "/quran/page/5") exists in. */
 export const localesFor = (path: string): readonly Locale[] =>
-  AR_ONLY.test(path) || AR_TOPICS.has(path)
+  AR_ONLY.test(path)
     ? ["ar"]
-    : FULL_ONLY.test(path)
+    : FULL_ONLY.test(path) || FULL_TOPICS.has(path)
       ? FULL_LOCALES
       : ARTICLE_PATH.test(path)
         ? ARTICLE_LOCALES
         : LOCALES;
-/** Topics made in Arabic only (lib/topics-more.ts). */
-const AR_TOPICS = new Set(MORE_TOPICS.map((t) => `/topics/${t.slug}`));
+/** Topics made in Arabic and English only (lib/topics-more.ts). */
+const FULL_TOPICS = new Set(MORE_TOPICS.map((t) => `/topics/${t.slug}`));
 /**
  * Paths made in Arabic only: one page per ayah (pages/[locale]/quran/[surah]/[ayah].astro), the prayer
- * times of Egypt's cities (pages/[locale]/prayer/) and the adhkar by occasion (pages/[locale]/adhkar/).
+ * times of Egypt's cities (pages/[locale]/prayer/), the adhkar by occasion (pages/[locale]/adhkar/) and
+ * the names of Allah one by one (pages/[locale]/asmaa/).
  */
-export const AR_ONLY = /^\/(quran\/\d{1,3}\/\d{1,3}|(prayer|adhkar)\/[a-z-]+)$/;
+export const AR_ONLY = /^\/(quran\/\d{1,3}\/\d{1,3}|(prayer|adhkar|asmaa)\/[a-z-]+)$/;
 
 export function assertLocale(value: string | undefined): Locale {
   if (!isLocale(value)) throw new Error(`Unknown locale ${value}`);
@@ -186,6 +187,7 @@ const FOLDERS: Record<string, string> = {
   "/quran/page": "/quran",
   "/quran/hizb": "/quran/juz",
   "/reciters/riwayah": "/reciters",
+  "/books/subject": "/books",
   "/tajweed/matn": "/tajweed",
 };
 /** One level up from a path such as "/quran/page/5" (the back button's address). */

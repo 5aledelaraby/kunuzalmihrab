@@ -47,12 +47,28 @@ const names = surahs.map((s) => (ar ? s.nameArabic : s.nameSimple));
     const ar = locale === "ar";
     const names = JSON.parse(list.dataset.names ?? "[]") as string[];
     const items = [...read<Bookmark[]>(KEYS.bookmarks, [])].sort((a, b) => b.at - a.at);
-    document.querySelector<HTMLElement>("[data-bm-empty]")!.hidden = items.length > 0;
+    const empty = document.querySelector<HTMLElement>("[data-bm-empty]")!;
+    empty.hidden = items.length > 0;
     list.replaceChildren();
+    // An ayah's words are asked for as it comes near, not all at once: a long list would be refused.
+    const near = new IntersectionObserver(
+      (seen) => {
+        for (const e of seen) {
+          if (!e.isIntersecting) continue;
+          near.unobserve(e.target);
+          const box = e.target as HTMLElement;
+          qget<{ verse: { text_uthmani: string } }>(`/verses/by_key/${box.dataset.key}?fields=text_uthmani`)
+            .then((r) => (box.querySelector(".bm-text")!.textContent = r.verse.text_uthmani))
+            .catch(() => undefined);
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
     for (const b of items) {
       const [s, a] = b.key.split(":").map(Number) as [number, number];
       const li = document.createElement("li");
       li.className = "card bm";
+      li.dataset.key = b.key;
       const head = document.createElement("div");
       head.className = "bm-head";
       const link = document.createElement("a");
@@ -62,12 +78,17 @@ const names = surahs.map((s) => (ar ? s.nameArabic : s.nameSimple));
       rm.type = "button";
       rm.className = "btn";
       rm.textContent = list.dataset.remove ?? "";
+      rm.setAttribute("aria-label", `${list.dataset.remove ?? ""}: ${link.textContent}`);
       rm.addEventListener("click", () => {
         write(
           KEYS.bookmarks,
           read<Bookmark[]>(KEYS.bookmarks, []).filter((x) => x.key !== b.key),
         );
-        init();
+        // The next ayah's button takes the focus, so that a keyboard goes on from where it was.
+        const next = li.nextElementSibling ?? li.previousElementSibling;
+        li.remove();
+        next?.querySelector("button")?.focus();
+        empty.hidden = list.childElementCount > 0;
       });
       head.append(link, rm);
       const text = document.createElement("p");
@@ -76,9 +97,7 @@ const names = surahs.map((s) => (ar ? s.nameArabic : s.nameSimple));
       text.dir = "rtl";
       li.append(head, text);
       list.append(li);
-      qget<{ verse: { text_uthmani: string } }>(`/verses/by_key/${b.key}?fields=text_uthmani`)
-        .then((r) => (text.textContent = r.verse.text_uthmani))
-        .catch(() => undefined);
+      near.observe(li);
     }
   }
   document.addEventListener("astro:page-load", init);

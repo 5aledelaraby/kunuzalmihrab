@@ -313,6 +313,7 @@ const mutationIndex = (e: SyncError): number | undefined =>
 /** Queued bookmark and reading changes, sent as one batch. */
 async function push() {
   const s = st!;
+  const drop = (sent: Queued[]) => (s.outbox = s.outbox.filter((m) => !sent.includes(m)));
   for (let tries = 0; tries < 4 && s.outbox.length; tries++) {
     const batch = s.outbox.slice(0, 50);
     const r = await api<
@@ -323,12 +324,24 @@ async function push() {
       mutations: batch.map(({ k: _k, ...m }) => m),
     });
     if (r.status === 200 && r.data.data) {
+      drop(batch);
+      // The visitor may have saved or removed an ayah while the batch was on its way.
+      const here = new Set(localBookmarks().map((b) => b.key));
+      let savedAgain = false;
       batch.forEach((m, i) => {
         const id = r.data.data!.mutations?.[i]?.resourceId;
-        if (m.resource === "BOOKMARK" && m.type === "CREATE" && m.k && id) s.bm[m.k] = id;
         if (m.resource === "READING_SESSION" && id) s.readingId = id;
+        if (m.resource !== "BOOKMARK" || !m.k) return;
+        if (m.type === "CREATE" && id) {
+          if (here.has(m.k)) s.bm[m.k] = id;
+          else s.outbox.push({ type: "DELETE", resource: "BOOKMARK", resourceId: id, k: m.k });
+        }
+        if (m.type === "DELETE" && s.bm[m.k] === m.resourceId) {
+          delete s.bm[m.k];
+          savedAgain ||= here.has(m.k);
+        }
       });
-      s.outbox = s.outbox.slice(batch.length);
+      if (savedAgain) reconcile(here);
       if (r.data.data.lastMutationAt) s.cursor = r.data.data.lastMutationAt;
       continue;
     }
@@ -339,7 +352,7 @@ async function push() {
     }
     if ((r.status === 404 || r.status === 409 || r.status === 422 || r.status === 400) && idx !== undefined) {
       const bad = batch[idx];
-      s.outbox.splice(idx, 1);
+      drop(bad ? [bad] : batch);
       if (bad?.resource === "READING_SESSION" && r.status === 404) {
         s.readingId = null;
         s.readAt = 0;
@@ -350,7 +363,7 @@ async function push() {
     }
     if (r.status >= 400 && r.status < 500 && r.status !== 429) {
       console.warn("[kunuz-al-mihrab] Quran.com sync refused the batch", r.status, r.data.message);
-      s.outbox = s.outbox.slice(batch.length);
+      drop(batch);
       continue;
     }
     break; // the server is busy or down: try later

@@ -64,6 +64,8 @@ export interface SessionData {
   note?: string;
   /** Grade each ayah for the reviews (default true). */
   grade?: boolean;
+  /** Recited to its last word, so the next surah may follow; `after`: what was said of it already. */
+  through?: { after: string[] };
 }
 
 /** The ways of reciting in «سمّع»; each has its own panel. */

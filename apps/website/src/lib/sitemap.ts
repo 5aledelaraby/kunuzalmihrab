@@ -1,5 +1,6 @@
 import { ADHKAR_PAGES } from "./adhkar-pages";
 import { ENTRIES } from "./encyclopedia";
+import { NAME_SLUGS } from "./asmaa-pages";
 import { COLLECTIONS } from "./hadith-books";
 import { LESSONS } from "./tajweed-lessons";
 import { AUTHORS, BOOKS, SUBJECTS, booksIn } from "./books/catalog";
@@ -7,7 +8,8 @@ import { alternates, localizedUrl, type SitemapUrl } from "@mihrab/seo";
 import { ayahs, pageIndex, reciters, riwayat, surahs } from "./data";
 import { GUIDES } from "./guides";
 import { HIFZ_ARTICLES } from "./hifz-articles";
-import { EGYPT_CITIES } from "./prayer-cities";
+import { PRAYER_CITIES, RAMADAN_COUNTRIES, ramadanPath } from "./prayer-cities";
+import { QURAN_DUAS } from "./quran-duas";
 import { SITE_URL, localesFor, policy } from "./site";
 import { STORIES } from "./stories";
 import { TOPICS } from "./topics";
@@ -35,20 +37,22 @@ export const SITEMAPS = {
       "/contact",
       "/hadith",
       "/asmaa",
+      ...[...NAME_SLUGS.values()].map((slug) => `/asmaa/${slug}`),
       "/qibla",
       "/adhkar",
       ...ADHKAR_PAGES.map((p) => `/adhkar/${p.slug}`),
       "/radio",
       "/khatma",
       "/prayer",
-      "/prayer/ramadan",
+      ...RAMADAN_COUNTRIES.map((c) => ramadanPath(c).replace("/ar", "")),
       "/hijri",
-      ...EGYPT_CITIES.map((c) => `/prayer/${c.slug}`),
+      ...PRAYER_CITIES.map((c) => `/prayer/${c.slug}`),
       "/install",
       "/media",
       "/hifz",
       "/explore",
       "/duas",
+      ...QURAN_DUAS.map((d) => `/duas/${d.slug}`),
       "/games",
       "/tajweed",
       "/tajweed/practice",

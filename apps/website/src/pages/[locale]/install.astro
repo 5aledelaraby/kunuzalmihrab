@@ -97,11 +97,14 @@ const steps = [
       </ul>
     </section>
 
-    <p><a class="btn" href={`/${locale}`}>{T.back}</a></p>
+    <p class="install-back"><a class="btn" href={`/${locale}`}>{T.back}</a></p>
   </div>
 </Base>
 
 <style>
+  .install-back {
+    margin-block-start: var(--space-4);
+  }
   .install-page h1 {
     margin-block-end: var(--space-3);
   }

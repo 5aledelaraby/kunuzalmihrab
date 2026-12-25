@@ -52,6 +52,15 @@ test.describe("prayer times", () => {
     await expect(page.locator('a[href="/ar/prayer/dabaa#ramadan"]')).toBeVisible();
   });
 
+  test("a Saudi city keeps the clock of Riyadh and the Umm al-Qura calendar", async ({ page }) => {
+    await page.goto("/ar/prayer/makkah");
+    await expect(page.locator("[data-city-prayer]")).toHaveAttribute("data-zone", "Asia/Riyadh");
+    await expect(page.locator('[data-time="isha"]')).toHaveText(/[٠-٩]+:[٠-٩]+/);
+    await expect(page.getByText("تقويم أم القرى: الفجر")).toBeVisible();
+    await page.goto("/ar/prayer/ramadan-saudi");
+    await expect(page.locator('a[href="/ar/prayer/jeddah#ramadan"]')).toBeVisible();
+  });
+
   test("the qibla page lists the angle of the language's own cities", async ({ page }) => {
     await page.goto("/id/qibla");
     // Jakarta's qibla is about 295° from north.

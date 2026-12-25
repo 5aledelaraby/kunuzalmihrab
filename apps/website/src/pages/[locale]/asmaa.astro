@@ -12,6 +12,7 @@ import { formatNumber, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { NAMES } from "../../lib/asmaa";
+import { NAME_SLUGS } from "../../lib/asmaa-pages";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 import { pageSeo } from "../../lib/page-seo";
 
@@ -81,7 +82,11 @@ const jsonLd = [
         NAMES.map((x) => (
           <li class="nm-row" data-name={x.n} data-learned="0">
             <span class="nm-n" aria-hidden="true">{num(x.n)}</span>
-            <span class="nm-ar" dir="rtl" lang="ar">{x.ar}</span>
+            {ar && NAME_SLUGS.has(x.n) ? (
+              <a class="nm-ar" href={`/ar/asmaa/${NAME_SLUGS.get(x.n)}`}>{x.ar}</a>
+            ) : (
+              <span class="nm-ar" dir="rtl" lang="ar">{x.ar}</span>
+            )}
             <span class="nm-meta">
               <span class="nm-tr" lang="en" dir="ltr">{x.tr}</span>
               <span class="nm-en" lang="en" dir="ltr">{x.en}</span>
@@ -200,7 +205,7 @@ const jsonLd = [
     font-family: var(--font-quran, inherit);
     font-size: 2.4rem;
     line-height: 1.6;
-    color: color-mix(in srgb, #7a4fb0 72%, var(--color-text));
+    color: color-mix(in srgb, #7a4fb0 var(--tint, 72%), var(--color-text));
   }
   .nm-day-tr {
     margin: 0;
@@ -266,7 +271,7 @@ const jsonLd = [
     block-size: 2.2rem;
     border: 1px solid #c9a24f;
     border-radius: 50%;
-    color: color-mix(in srgb, #a5822f 70%, var(--color-text));
+    color: color-mix(in srgb, #a5822f var(--tint, 70%), var(--color-text));
     font-size: 0.85rem;
     font-variant-numeric: tabular-nums;
   }
@@ -280,7 +285,7 @@ const jsonLd = [
     font-family: var(--font-quran, inherit);
     font-size: 1.7rem;
     line-height: 1.6;
-    color: color-mix(in srgb, #1f7a5a 78%, var(--color-text));
+    color: color-mix(in srgb, #1f7a5a var(--tint, 78%), var(--color-text));
   }
   .nm-meta {
     grid-area: meta;

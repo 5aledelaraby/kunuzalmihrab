@@ -11,7 +11,7 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Base from "../../layouts/Base.astro";
 import { pageSeo } from "../../lib/page-seo";
 import { placeText } from "../../lib/place-text";
-import { EGYPT_CITIES } from "../../lib/prayer-cities";
+import { PRAYER_COUNTRIES, ramadanPath } from "../../lib/prayer-cities";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
@@ -27,7 +27,7 @@ const T = {
 };
 // What the script on this page needs; the cities and the guide stay in the HTML.
 const { cities: _cities, methods: _methods, ...scriptText } = T;
-const nearCities = ar ? EGYPT_CITIES : [];
+const countries = ar ? PRAYER_COUNTRIES : [];
 
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const jsonLd = [
@@ -132,18 +132,35 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       <a class="btn" href={`/${locale}/hijri`}>{t(locale, "nav.hijri")}</a>
     </section>
     {
-      nearCities.length > 0 && (
-        <nav class="pr-cities" aria-labelledby="pr-cities-title">
-          <h2 id="pr-cities-title" class="h3">مواقيت الصلاة في مدن مصر</h2>
-          <ul>
-            <li>
-              <a href="/ar/prayer/ramadan">إمساكية رمضان</a>
-            </li>
-            {nearCities.map((c) => (
-              <li>
-                <a href={`/ar/prayer/${c.slug}`}>{c.name}</a>
-              </li>
+      countries.length > 0 && (
+        <nav class="pr-cities" aria-label="مواقيت الصلاة في المدن">
+          {countries
+            .filter((c) => c.cities.length > 1)
+            .map((c) => (
+              <>
+                <h2 class="h3">مواقيت الصلاة في مدن {c.name}</h2>
+                <ul>
+                  <li>
+                    <a href={ramadanPath(c)}>إمساكية رمضان في {c.name}</a>
+                  </li>
+                  {c.cities.map((city) => (
+                    <li>
+                      <a href={`/ar/prayer/${city.slug}`}>{city.name}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
             ))}
+          <h2 class="h3">مواقيت الصلاة في الكويت وقطر</h2>
+          <ul>
+            {countries
+              .filter((c) => c.cities.length === 1)
+              .flatMap((c) => c.cities)
+              .map((city) => (
+                <li>
+                  <a href={`/ar/prayer/${city.slug}`}>{city.name}</a>
+                </li>
+              ))}
           </ul>
         </nav>
       )
@@ -154,6 +171,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
 <script>
   import { CalculationMethod, Coordinates, Madhab, PrayerTimes, Qibla } from "adhan";
   import { announcer, autoStartAllowed } from "../../lib/compass";
+  import { followCalendar } from "../../lib/prayer-method";
   import { KEYS, read, write } from "../../lib/storage";
 
   type MethodName =
@@ -273,6 +291,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
       $<HTMLSelectElement>("[data-madhab]").value = s.madhab ?? "shafi";
       const coords = new Coordinates(lat, lon);
       const params = CalculationMethod[method]();
+      followCalendar(params, method, new Date());
       params.madhab = s.madhab === "hanafi" ? Madhab.Hanafi : Madhab.Shafi;
       const today = new PrayerTimes(coords, new Date(), params);
       const show = (d: Date) => {
@@ -604,6 +623,12 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
   .pr-cities {
     margin-block-start: var(--space-6);
   }
+  .pr-cities h2 + ul + h2 {
+    margin-block-start: var(--space-6);
+  }
+  .pr-cities ul + h2 {
+    margin-block-start: var(--space-6);
+  }
   .pr-cities ul {
     display: flex;
     flex-wrap: wrap;
@@ -723,7 +748,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
   .pr-turn {
     margin: 0;
     font-weight: 700;
-    color: color-mix(in srgb, #1f7a5a 78%, var(--color-text));
+    color: color-mix(in srgb, #1f7a5a var(--tint, 78%), var(--color-text));
   }
   .pr-dist {
     display: flex;
@@ -762,16 +787,19 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     border-radius: 50%;
     background:
       radial-gradient(circle, var(--color-bg) 55%, transparent 56%),
-      conic-gradient(from var(--north), #c9a24f 0 2deg, var(--color-border) 2deg 88deg, #c9a24f 88deg 92deg, var(--color-border) 92deg 178deg, #c9a24f 178deg 182deg, var(--color-border) 182deg 268deg, #c9a24f 268deg 272deg, var(--color-border) 272deg 358deg, #c9a24f 358deg);
+      conic-gradient(from var(--north), var(--color-border) 0 88deg, #c9a24f 88deg 92deg, var(--color-border) 92deg 178deg, #c9a24f 178deg 182deg, var(--color-border) 182deg 268deg, #c9a24f 268deg 272deg, var(--color-border) 272deg);
     box-shadow: inset 0 0 0 1px var(--color-border), 0 10px 30px -14px rgb(0 0 0 / 0.3);
   }
+  /* North is the letter itself, in the middle of the ring. */
   .pr-n {
+    --in: calc(var(--dial) * 0.055 - 0.5em);
     position: absolute;
-    inset-block-start: 0.4rem;
+    inset-block-start: var(--in);
     inset-inline: 0;
     font-weight: 700;
-    color: #a8473f;
-    transform-origin: 50% calc(var(--dial) / 2 - 0.4rem);
+    line-height: 1;
+    color: color-mix(in srgb, #a8473f var(--tint, 85%), var(--color-text));
+    transform-origin: 50% calc(var(--dial) / 2 - var(--in));
     transform: rotate(var(--north));
   }
   .pr-needle {

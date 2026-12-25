@@ -118,7 +118,7 @@ test.describe("Quran reading", () => {
     await page.reload();
     await expect(page.locator('[data-bookmark="2:255"]')).toHaveAttribute("aria-pressed", "true");
     await page.goto("/ar/library");
-    await expect(page.locator(".library")).toContainText("2:255");
+    await expect(page.locator(".library")).toContainText("٢:٢٥٥");
   });
 
   test("reading settings change font size, mode and script", async ({ page }) => {
@@ -172,6 +172,10 @@ test.describe("search (API)", () => {
     await expect(first).toContainText("١١٢:١");
     await first.locator("a").click();
     await expect(page).toHaveURL(/\/ar\/quran\/112\/1$/);
+    // «Back» shows the search again, not the ayah under the search's address.
+    await page.goBack();
+    await expect(page).toHaveURL(/\/ar\/search\?q=/);
+    await expect(page.locator(".results li").first()).toContainText("١١٢:١");
   });
 
   test("shows a clear error when the API is unreachable", async ({ page }) => {
@@ -200,6 +204,8 @@ test.describe("accessibility and mobile", () => {
     "/ar/media",
     "/ur/adhkar",
     "/ar/adhkar/sabah",
+    "/ar/asmaa/ar-razzaq",
+    "/en/duas/yunus",
     "/ar/topics",
   ]) {
     test(`no serious axe violations on ${path}`, async ({ page }) => {
@@ -275,6 +281,51 @@ test.describe("follow along and offline audio", () => {
     await expect(download).toContainText("متاحة بدون إنترنت");
     await page.locator("[data-offline-remove]").click();
     await expect(page.locator("[data-offline-remove]")).toBeHidden();
+  });
+
+  test("a download goes on, and says so, after turning to another page and back", async ({ page }) => {
+    let finish = () => {};
+    const held = new Promise<void>((done) => (finish = done));
+    await page.route("**/offline-audio/**", async (r) => {
+      await held;
+      await r.fulfill({ body: tone, contentType: "audio/mpeg" });
+    });
+    await page.goto("/ar/quran/112");
+    const download = page.locator("[data-offline-download]");
+    await page.locator("[data-open-settings]").click();
+    await download.click();
+    await expect(download).toBeDisabled();
+    await page.keyboard.press("Escape");
+    await page.locator(".site-footer a[href='/ar/asmaa']").click();
+    await expect(page).toHaveURL(/\/ar\/asmaa$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/ar\/quran\/112$/);
+    await expect(download).toContainText("جارٍ التحميل");
+    await expect(download).toBeDisabled();
+    finish();
+    await expect(download).toContainText("متاحة بدون إنترنت");
+  });
+
+  test("tafsir from the mushaf shows the ayah with its tafsir", async ({ page }) => {
+    const word = (verse: number) => ({
+      page_number: 604,
+      line_number: 2 + verse,
+      position: 1,
+      char_type_name: "word",
+      code_v2: "ا",
+      text_qpc_hafs: "ا",
+    });
+    await page.route("**/qf/verses/by_page/604**", (r) =>
+      r.fulfill({ json: { verses: [1, 2, 3, 4].map((v) => ({ verse_key: `112:${v}`, words: [word(v)] })) } }),
+    );
+    await page.goto("/ar/quran/112");
+    await page.locator("[data-view-switch] [data-view=mushaf]:visible").first().click();
+    await expect(page.locator("#v112-3")).toBeHidden();
+    await page.locator(".mw[data-key='112:3']").click();
+    await page.locator("[data-bar-tafsir]").click();
+    await expect(page.locator("#v112-3")).toBeInViewport();
+    await expect(page.locator("[data-mushaf-bar]")).toBeHidden();
+    await expect(page).toHaveURL(/\/ar\/quran\/112$/);
   });
 });
 
@@ -375,6 +426,9 @@ test("games hub lists the games, which-surah and ayah-count ask a question", asy
 test("topics page groups topics and a surah index sorts by ayah count", async ({ page }) => {
   await page.goto("/ar/topics");
   await expect(page.locator(".t-group").first()).toBeVisible();
+  await page.goto("/en/topics/alma");
+  await expect(page.locator("h1")).toHaveText("Quran verses about water");
+  await expect(page.locator(".topic-answers")).toContainText("Which surahs mention water?");
   await page.goto("/ar/quran/fahras");
   await page.locator("[data-sort]").selectOption("ayahs-desc");
   await expect(page.locator("[data-fx] tbody tr").first()).toHaveAttribute("data-no", "2");

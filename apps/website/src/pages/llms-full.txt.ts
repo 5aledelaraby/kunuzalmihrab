@@ -3,11 +3,15 @@ import type { APIRoute } from "astro";
 import { juzIndex, surahs } from "../lib/data";
 import { COLLECTIONS, hadithCount } from "../lib/hadith-books";
 import { ADHKAR_PAGES } from "../lib/adhkar-pages";
-import { EGYPT_CITIES } from "../lib/prayer-cities";
+import { NAMES } from "../lib/asmaa";
+import { NAME_SLUGS } from "../lib/asmaa-pages";
+import { PRAYER_CITIES, RAMADAN_COUNTRIES, ramadanPath } from "../lib/prayer-cities";
+import { QURAN_DUAS } from "../lib/quran-duas";
 import { SITE_URL, policy } from "../lib/site";
 import { STORIES } from "../lib/stories";
 import { storyTitle } from "../lib/story-copy";
 import { TOPICS, TOPIC_CATEGORIES, TOPIC_CATEGORY } from "../lib/topics";
+import { topicName } from "../lib/topic-copy";
 import { MORE_TOPICS } from "../lib/topics-more";
 
 /**
@@ -18,8 +22,7 @@ export const GET: APIRoute = () => {
   const site = SITE_URL.replace(/\/$/, "");
   const place = (p: string) => (p === "makkah" ? "Makki / مكية" : "Madani / مدنية");
   const topics = [
-    ...TOPICS.map((x) => ({ slug: x.slug, ar: x.ar, en: x.en })),
-    ...MORE_TOPICS.map((x) => ({ slug: x.slug, ar: x.ar, en: "" })),
+    ...[...TOPICS, ...MORE_TOPICS].map((x) => ({ slug: x.slug, ar: x.ar, en: topicName(x.slug, "en") })),
   ];
   const lines = [
     `# ${t("ar", "brand.name")} — ${t("en", "brand.name")} (full map)`,
@@ -65,7 +68,10 @@ export const GET: APIRoute = () => {
               ? [
                   `### ${c.ar} — ${c.en}`,
                   "",
-                  ...list.map((x) => `- [${x.ar}${x.en ? ` — ${x.en}` : ""}](${site}/ar/topics/${x.slug})`),
+                  ...list.map(
+                    (x) =>
+                      `- [${x.ar}](${site}/ar/topics/${x.slug}) · [${x.en}](${site}/en/topics/${x.slug})`,
+                  ),
                   "",
                 ]
               : [];
@@ -87,10 +93,23 @@ export const GET: APIRoute = () => {
     "",
     ...ADHKAR_PAGES.map((p) => `- [${p.name}](${site}/ar/adhkar/${p.slug})`),
     "",
+    "## Duas of the Quran — أدعية القرآن",
+    "",
+    ...QURAN_DUAS.map(
+      (d) => `- [${d.ar.name}](${site}/ar/duas/${d.slug}) · [${d.en.name}](${site}/en/duas/${d.slug})`,
+    ),
+    "",
+    "## The names of Allah — أسماء الله الحسنى",
+    "",
+    ...NAMES.flatMap((x) => {
+      const slug = NAME_SLUGS.get(x.n);
+      return slug ? [`- [${x.ar} — ${x.tr}](${site}/ar/asmaa/${slug})`] : [];
+    }),
+    "",
     "## Prayer times in Egypt — مواقيت الصلاة في مصر",
     "",
-    `- [إمساكية رمضان — Ramadan timetable](${site}/ar/prayer/ramadan)`,
-    ...EGYPT_CITIES.map((c) => `- [${c.name}](${site}/ar/prayer/${c.slug})`),
+    ...RAMADAN_COUNTRIES.map((c) => `- [إمساكية رمضان في ${c.name}](${site}${ramadanPath(c)})`),
+    ...PRAYER_CITIES.map((c) => `- [${c.name}](${site}/ar/prayer/${c.slug})`),
     "",
     "## Other sections",
     "",

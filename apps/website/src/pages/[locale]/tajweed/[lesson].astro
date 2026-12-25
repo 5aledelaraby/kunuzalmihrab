@@ -4,7 +4,6 @@
  * of letters, each rule with live examples from the Quran (scripts/tajweed-learn.ts), and the lines
  * of the classic poems on the subject. Arabic and English pages (FULL_ONLY); the text is Arabic.
  */
-import "../../../styles/tajweed.css";
 import { type Locale } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Base from "../../../layouts/Base.astro";
@@ -21,6 +20,8 @@ import {
   type Lesson,
 } from "../../../lib/tajweed-lessons";
 import { lessonSeo } from "../../../lib/tajweed-seo";
+// After Base: these rules come last, so they win over the shared .card and .btn.
+import "../../../styles/tajweed.css";
 
 export function getStaticPaths() {
   return (["ar", "en"] as const).flatMap((locale) => LESSONS.map((lesson) => ({ params: { locale, lesson: lesson.slug }, props: { locale, lesson } })));

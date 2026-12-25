@@ -64,7 +64,7 @@ const sections: { href: string; icon: Parameters<typeof Icon>[0]["name"]; key: M
   { href: "/media", icon: "film", key: "nav.media", ar: "صانع فيديو الآيات", en: "Ayah video maker", c: "#9a3f6d" },
   { href: "/radio", icon: "radio", key: "nav.radio", ar: "إذاعة القرآن", en: "Quran radio", c: "#8a6a1f" },
   { href: "/reciters", icon: "micVintage", key: "nav.reciters", ar: "القرّاء", en: "Reciters", c: "#2f6aa8" },
-  { href: "/duas", icon: "handHeart", key: "nav.duas", ar: "«ربّنا» في القرآن", en: "“Our Lord” in the Quran", c: "#7a4fb0" },
+  { href: "/duas", icon: "handHeart", key: "nav.duas", ar: "أدعية القرآن", en: "Duas of the Quran", c: "#7a4fb0" },
   { href: "/tajweed", icon: "school", key: "nav.tajweed", ar: "تعليم القرآن بالتجويد", en: "Learn the Quran with tajweed", c: "#b0476b" },
   { href: "/games", icon: "quiz", key: "nav.game", ar: "اختبر حفظك", en: "Test your memorization", c: "#1f7a5a" },
   { href: "/bookmarks", icon: "bookmark", key: "nav.bookmarks", ar: "الآيات المحفوظة", en: "Saved ayahs", c: "#a8473f" },
@@ -78,9 +78,26 @@ const sections: { href: string; icon: Parameters<typeof Icon>[0]["name"]; key: M
 ];
 // Arabic and English have their own longer names here; the other languages use the site's shared names.
 const sectionName = (s: (typeof sections)[number]) => (ar ? s.ar : locale === "en" ? s.en : w(s.key));
+/** The verse's own name in each language, as the page's description has it. */
+const KURSI: Partial<Record<string, string>> = {
+  ur: "آیت الکرسی",
+  fa: "آیة‌الکرسی",
+  tr: "Ayetel Kürsi",
+  id: "Ayat Kursi",
+  ms: "Ayat Kursi",
+  bn: "আয়াতুল কুরসি",
+  fr: "Verset du Trône",
+  es: "Aleya del Trono",
+  it: "Versetto del Trono",
+  ru: "Аят «аль-Курси»",
+  zh: "库尔西经文",
+  sq: "Ajetul-Kursi",
+  th: "อายะตุลกุรซี",
+  sw: "Ayatul Kursi",
+};
 const passageName = (p: (typeof passages)[number]) => {
   if (ar || locale === "en") return ar ? p.ar : p.en;
-  if (p.at === 255) return locale === "ur" ? "آیت الکرسی" : locale === "fa" ? "آیة‌الکرسی" : p.en;
+  if (p.at === 255) return KURSI[locale] ?? p.en;
   if (p.at === 285) return w("explore.lastTwo");
   return `${w("quran.surah")} ${surahName(surahs[p.n - 1]!, locale)}`;
 };
@@ -194,6 +211,9 @@ const jsonLd = [{
     gap: var(--space-3);
     margin-block-end: var(--space-6);
   }
+  .ex-grid > li {
+    display: grid;
+  }
   .ex-pass,
   .ex-sec {
     display: flex;
@@ -210,8 +230,9 @@ const jsonLd = [{
     border-color: var(--c, var(--color-accent));
   }
   .ex-pass .sn-c {
+    flex: none;
     font-size: 2rem;
-    min-inline-size: 3.5rem;
+    inline-size: 4.5rem;
     text-align: center;
   }
   .d {
@@ -226,7 +247,7 @@ const jsonLd = [{
     flex: none;
     border-radius: var(--radius-md);
     background: none;
-    color: color-mix(in srgb, var(--c) 78%, var(--color-text));
+    color: color-mix(in srgb, var(--c) var(--tint, 78%), var(--color-text));
   }
   .ex-icon :global(.cicon) {
     inline-size: 2.2rem;
@@ -245,7 +266,7 @@ const jsonLd = [{
     border-radius: var(--radius-pill);
     background: color-mix(in srgb, var(--c) 11%, var(--color-bg));
     border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
-    color: color-mix(in srgb, var(--c) 85%, var(--color-text));
+    color: color-mix(in srgb, var(--c) var(--tint, 78%), var(--color-text));
     font-weight: 700;
     text-decoration: none;
   }

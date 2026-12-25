@@ -173,7 +173,7 @@ import QuranIdAccount from "./QuranIdAccount.astro";
   {
     policy.quranText && (
       <span class="group qc" role="group">
-        <details class="qc-panel" data-qc-translations open>
+        <details class="qc-panel" data-qc-translations>
           <summary class="btn">{t(locale, "reader.translations")}</summary>
           <div class="qc-pop card">
             <p class="muted small">{t(locale, "reader.pickTranslations")}</p>
@@ -285,6 +285,10 @@ import QuranIdAccount from "./QuranIdAccount.astro";
     box-shadow: none;
     margin-block-start: var(--space-2);
     backdrop-filter: none;
+  }
+  /* The dimmed page belongs to the sheet itself: from this section in it, it would cover the sheet. */
+  .settings-sheet .qc-panel[open] > summary::after {
+    content: none;
   }
   .settings-sheet .offline {
     display: flex;

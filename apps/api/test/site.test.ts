@@ -25,6 +25,13 @@ describe("site worker", () => {
     expect(res.headers.get("location")).toBe("https://kunuzalmihrab.com/ar");
   });
 
+  it("leads the address of a book that was taken out to its subject", async () => {
+    const res = await get("https://kunuzalmihrab.com/ar/books/hujjat-allah-baligha");
+    expect(res.status).toBe(301);
+    expect(res.headers.get("location")).toBe("https://kunuzalmihrab.com/ar/books/subject/usul");
+    expect((await get("https://kunuzalmihrab.com/ar/books/riyad-salihin")).status).toBe(200);
+  });
+
   it("never lets a missing page be cached", async () => {
     const res = await get("https://kunuzalmihrab.com/nope");
     expect(res.status).toBe(404);
@@ -66,6 +73,7 @@ describe("pages made only in Arabic and English", () => {
       "hadith/bukhari/2",
       "stories",
       "stories/yusuf",
+      "duas/yunus",
     ]) {
       const r = await site.fetch(new Request(`https://kunuzalmihrab.com/tr/${path}`), env, ctx);
       expect(r.headers.get("location")).toBe(`https://kunuzalmihrab.com/en/${path}`);

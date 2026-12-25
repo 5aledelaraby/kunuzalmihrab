@@ -1,7 +1,7 @@
 /**
  * What the two ways of listening have in common: the AI (live.ts) and the browser's own speech
- * recognition (speech.ts). A session (session.ts) holds the reader's place and can change from one
- * to the other without losing it.
+ * recognition (speech.ts; phone.ts on iPhone). A session (session.ts) holds the reader's place and
+ * can change from one to the other without losing it.
  */
 import type { Heard } from "./follow";
 
@@ -30,8 +30,11 @@ export class ListenError extends Error {
   }
 }
 
-/** Something in the way for now; the listener is trying to come back by itself. */
-export type Trouble = "reconnecting" | "interrupted" | "offline" | null;
+/**
+ * Something in the way for now; the listener is trying to come back by itself. «quiet»: nothing has
+ * been heard for a while, and only the reader knows whether they are reciting.
+ */
+export type Trouble = "reconnecting" | "interrupted" | "offline" | "quiet" | null;
 
 export interface ListenerEvents {
   /** Seconds listened to so far in the session. */
@@ -63,6 +66,8 @@ export interface Listener {
   settled(ms: number): Promise<void>;
   /** Stops everything at once and reports nothing more. */
   destroy(): void;
+  /** The reader is reciting and not heard: listens afresh. Call it from the press. */
+  renew?(): void;
 }
 
 /** iPhone and iPad, whatever the browser's name: they all run on Safari's engine. */

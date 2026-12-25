@@ -19,7 +19,8 @@ afterEach(async () => {
 function setup(kind: Kind, userAgent = "test") {
   const mic = installMic();
   const rec = fakeRecognition(kind);
-  Object.assign(window as object, { webkitSpeechRecognition: rec.Rec });
+  Object.assign(window as object, { webkitSpeechRecognition: rec.Rec, speechSynthesis: rec.voice });
+  vi.stubGlobal("SpeechSynthesisUtterance", rec.Utterance);
   Object.assign(navigator as object, { userAgent });
   // The AI hears what the reader says into the microphone.
   const answers: string[] = [];
@@ -71,55 +72,30 @@ describe("the browser's own recognition", () => {
     expect(rec.maxOpen).toBe(1);
   });
 
-  it("on iPhone, where only the first round hears, the AI takes over and nothing is lost", async () => {
-    const { mic, rec, answers } = setup("iphone", "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X)");
-    const s = new LiveSession(passage, ev, "browser");
-    s.start();
-    await pass(100);
-    // Safari shows the words but never marks them final.
-    rec.say("قل هو الله احد");
-    expect(right(s)).toBe(4);
-    await pass(5200);
-    expect(s.engine).toBe("ai");
-    expect(right(s)).toBe(4);
-    expect(rec.rounds).toBe(1);
-    answers.push("الله الصمد لم يلد", "ولم يولد");
-    mic.mode = "voice";
-    await pass(3000);
-    mic.mode = "quiet";
-    await pass(1000);
-    mic.mode = "voice";
-    await pass(3000);
-    mic.mode = "quiet";
-    await pass(1500);
-    expect(right(s)).toBe(10);
-    expect(s.phase).toBe("listening");
-    s.cancel();
-    expect(mic.live).toBe(0);
-  });
-
   it.each(["blocked", "offline"] as const)(
-    "when every start is refused (%s) it does not insist",
+    "when every start is refused (%s) it does not insist, and does not go over to the AI",
     async (kind) => {
       const { rec, mic } = setup(kind);
       const s = new LiveSession(passage, ev, "browser");
       s.start();
       await pass(5000);
-      expect(s.engine).toBe("ai");
-      expect(s.phase).toBe("listening");
+      expect(s.engine).toBe("browser");
+      expect(s.phase).toBe("paused");
+      expect(s.error).toBe(kind === "blocked" ? "unavailable" : "network");
       expect(rec.rounds).toBeLessThanOrEqual(3);
-      expect(mic.live).toBe(1);
+      expect(mic.live).toBe(0);
       s.cancel();
     },
   );
 
-  it("when it freezes without a word, the AI takes over", async () => {
+  it("when it freezes without a word, it says so and keeps the place", async () => {
     setup("frozen");
     const s = new LiveSession(passage, ev, "browser");
     s.start();
     await pass(60_000);
-    expect(s.engine).toBe("ai");
-    expect(s.phase).toBe("listening");
+    expect(s.engine).toBe("browser");
+    expect(s.error).toBe("deaf");
+    expect(s.phase).toBe("paused");
     s.cancel();
   });
 

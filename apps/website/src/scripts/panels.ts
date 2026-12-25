@@ -12,7 +12,12 @@ import { ui } from "../lib/ui-text";
 const PANEL = "details.qc-panel";
 let closingByCode = false;
 
-const openPanels = () => [...document.querySelectorAll<HTMLDetailsElement>(`${PANEL}[open]`)];
+/** Open panels, without the sections that open inside one: those are part of it. Counted as panels, one
+ *  left open kept the page from scrolling after its sheet closed, and took the next Back for itself. */
+const openPanels = () =>
+  [...document.querySelectorAll<HTMLDetailsElement>(`${PANEL}[open]`)].filter(
+    (d) => !d.parentElement?.closest(PANEL),
+  );
 const label = () => ui("common.close");
 const dialogOf = (d: Element) => d.querySelector<HTMLElement>(":scope > .qc-pop[role=dialog]");
 /** What had the focus when a dialog panel opened, to give it back when the panel closes. */

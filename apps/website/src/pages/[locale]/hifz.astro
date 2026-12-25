@@ -21,7 +21,7 @@ import { articleText } from "../../lib/articles-i18n";
 import { HIFZ_ARTICLES } from "../../lib/hifz-articles";
 import { HIFZ_TR } from "../../lib/hifz-tr";
 import { pageSeo } from "../../lib/page-seo";
-import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
+import { SITE_URL, assertLocale, localePaths, sectionHref } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
@@ -200,10 +200,12 @@ const T = {
   engineAi: L("ذكاء اصطناعي (أدق وأبطأ)", "AI (more accurate, slower)"),
   engineBrowser: L("فوري ⚡", "Instant ⚡"),
   engineUnsupported: L(
-    "متصفحك لا يتيح التعرّف على الصوت؛ سيُستخدم الذكاء الاصطناعي.",
-    "Your browser has no speech recognition; the AI will be used.",
+    "متصفحك لا يتيح «فوري»؛ اختر «ذكاء اصطناعي» أو «اكشف بالضغط».",
+    "Your browser has no instant recognition; choose the AI, or «Tap to reveal».",
   ),
   strict: L("توقّف عند أول خطأ حتى أصحّحه", "Stop at the first mistake until I put it right"),
+  autoNext: L("بعد نهاية السورة ابدأ التي تليها", "When a surah ends, begin the next one"),
+  nextUp: L("التالي:", "Next:"),
   rateAgain: L("نسيتها", "Forgot it"),
   rateHard: L("صعبة", "Hard"),
   rateGood: L("جيدة", "Good"),
@@ -231,13 +233,18 @@ const T = {
   tInterrupted: L("الميكروفون مشغول بمكالمة أو تطبيق آخر؛ سنكمل حين يعود.", "A call or another app is using the microphone; we will go on when it is back."),
   tOffline: L("انقطع الإنترنت؛ أكمل القراءة وسنراجعها حين يعود.", "You are offline; keep reciting and we will check it when the connection is back."),
   tBack: L("نستعيد الصوت…", "Getting the sound back…"),
-  toAi: L("نتابعك الآن بالذكاء الاصطناعي؛ أكمل من حيث وقفت.", "The AI is following you now; go on from where you stopped."),
+  tQuiet: L("لا نسمعك الآن. إن كنت تقرأ فاضغط «أعد الاستماع».", "We do not hear you now. If you are reciting, press «Listen again»."),
+  liveAgain: L("أعد الاستماع", "Listen again"),
+  // Spoken on iPhone before the microphone opens again (scripts/hifz/phone.ts).
+  cue: L("تفضّل، تابع القراءة", "Go on, please"),
   toBrowser: L("نتابعك الآن بالتعرّف الفوري؛ أكمل من حيث وقفت.", "Instant recognition is following you now; go on from where you stopped."),
   // Why listening stopped, and what to do.
   eDenied: L("اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح ثم أعد المحاولة.", "Allow this site to use the microphone in your browser settings, then try again."),
   eInApp: L("الميكروفون لا يُفتح داخل هذا التطبيق؛ افتح الصفحة في سفاري أو كروم.", "The microphone does not open inside this app; open the page in Safari or Chrome."),
   eNoMic: L("لم نجد ميكروفونًا في هذا الجهاز.", "No microphone was found on this device."),
   eDeaf: L("الميكروفون مفتوح لكن صوتك لا يصلنا. اضغط «متابعة»، وإن تكرّر ذلك فأعد تحميل الصفحة؛ تسميعك محفوظ.", "The microphone is open but your voice does not reach us. Press «Resume», and if it happens again reload the page; your recitation is kept."),
+  eDeafPhone: L("توقّف الآيفون عن سماعك. اضغط «متابعة» لتكمل من مكانك. وإن تكرّر ذلك فأغلق المتصفح تمامًا وافتحه من جديد، أو اختر «ذكاء اصطناعي»؛ تسميعك محفوظ.", "The iPhone stopped hearing you. Press «Resume» to go on from your place. If it happens again, close the browser completely and open it again, or choose the AI; your recitation is kept."),
+  eNoInstant: L("«فوري» غير متاح هنا الآن. تسميعك محفوظ؛ اختر «ذكاء اصطناعي» أو أكمل بـ«اكشف بالضغط».", "Instant recognition is not available here now. Your recitation is kept; choose the AI, or go on with «Tap to reveal»."),
   eUnavailable: L("التعرّف على الصوت غير متاح الآن. تسميعك محفوظ، ويمكنك الإكمال بـ«اكشف بالضغط».", "Speech recognition is unavailable now. Your recitation is kept, and you can go on with «Tap to reveal»."),
   eQuota: L("انتهى حد اليوم المجاني للذكاء الاصطناعي، ويعود غدًا. تسميعك محفوظ، ويمكنك الإكمال بـ«اكشف بالضغط».", "Today's free AI allowance is used up, and comes back tomorrow. Your recitation is kept, and you can go on with «Tap to reveal»."),
   eBusy: L("الخدمة مشغولة الآن. تسميعك محفوظ؛ انتظر دقيقة ثم اضغط «متابعة».", "The service is busy now. Your recitation is kept; wait a minute, then press «Resume»."),
@@ -371,9 +378,9 @@ const learnChips = [
         <div><strong data-stat="streak">{n(0)}</strong><span>{L("أيام متتالية", "day streak")}</span></div>
       </div>
       <nav class="hz-learn" aria-label={L("تعلّم وتدرّب", "Learn and practise")}>
-        <a class="chip" href={`/${locale}/tajweed`}><ColorIcon href="/tajweed" size={20} />{L("تعلّم أحكام التجويد", "Learn the tajweed rules")}</a>
-        <a class="chip" href={`/${locale}/tajweed/check`}><ColorIcon href="/tajweed/check" size={20} />{L("صحّح تلاوتك", "Correct your recitation")}</a>
-        <a class="chip" href={`/${locale}/tajweed/practice`}><ColorIcon href="/tajweed/practice" size={20} />{L("اعرف الحكم", "Name the rule")}</a>
+        <a class="chip" href={sectionHref(locale, "/tajweed")}><ColorIcon href="/tajweed" size={20} />{L("تعلّم أحكام التجويد", "Learn the tajweed rules")}</a>
+        <a class="chip" href={sectionHref(locale, "/tajweed/check")}><ColorIcon href="/tajweed/check" size={20} />{L("صحّح تلاوتك", "Correct your recitation")}</a>
+        <a class="chip" href={sectionHref(locale, "/tajweed/practice")}><ColorIcon href="/tajweed/practice" size={20} />{L("اعرف الحكم", "Name the rule")}</a>
         <a class="chip" href={`/${locale}/games`}><ColorIcon href="/games" size={20} />{L("اختبر حفظك", "Test your memorization")}</a>
       </nav>
     </header>
@@ -484,6 +491,7 @@ const learnChips = [
         <p class="hz-warn" data-engine-unsupported hidden>{T.engineUnsupported}</p>
         <label class="hz-check" data-hide-opts><input type="checkbox" data-hide-numbers /> {T.hideNumbers}</label>
         <label class="hz-check" data-live-opts><input type="checkbox" data-strict /> {T.strict}</label>
+        <label class="hz-check" data-live-opts><input type="checkbox" data-auto-next checked /> {T.autoNext}</label>
         <label class="hz-check" data-hint-opt><input type="checkbox" data-hint-first checked /> {T.hintFirst}</label>
         <label class="hz-check" data-tajweed-opt hidden><input type="checkbox" data-show-tajweed /> {T.showTajweed}</label>
         <p class="hz-warn" data-voice-unsupported hidden>{L("متصفحك لا يتيح التسجيل هنا؛ افتح الصفحة في سفاري أو كروم، أو اختر «اكشف بالضغط».", "Your browser cannot record here; open the page in Safari or Chrome, or choose «Tap to reveal».")}</p>
@@ -608,6 +616,7 @@ const learnChips = [
         <div class="hz-badges-new" data-result-badges hidden></div>
         <ul data-result-wrong class="hz-wrong-list"></ul>
         <div class="hz-actions hz-center">
+          <button type="button" class="btn btn-primary" data-next-passage hidden></button>
           <button type="button" class="btn" data-play-session hidden>▶ {T.playSession}</button>
           <button type="button" class="btn btn-primary" data-send-report>📤 {T.sendReport}</button>
           <button type="button" class="btn" data-share-recordings hidden>🎙 {T.shareRecordings}</button>

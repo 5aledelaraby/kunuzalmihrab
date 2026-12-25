@@ -28,6 +28,7 @@ const T = {
   right: w("games.right"),
   answer: w("games.answer"),
   question: w("games.question"),
+  ayahs: w("quran.ayahs"),
 };
 // [surah name, number of ayahs] for the 114 surahs, in order
 const data = surahs.map((s) => [surahName(s, locale), s.versesCount]);
@@ -162,7 +163,9 @@ const jsonLd = [
           else sc.no++;
           write(KEYS.gameCount, sc);
           showScore(root);
-          const unit = lang === "ar" ? (count >= 3 && count <= 10 ? "آيات" : "آية") : "ayahs";
+          // Arabic: «٧ آيات»، «١١٠ آيات»، «٢٨٦ آية».
+          const few = new Intl.PluralRules("ar").select(count) === "few";
+          const unit = lang === "ar" ? (few ? "آيات" : "آية") : L.ayahs;
           const said = `${name}: ${fmt(count)} ${unit}`;
           result.textContent = ok ? `${L.right ?? ""} ${said}` : `${L.answer ?? ""} ${said}`;
           next.hidden = false;

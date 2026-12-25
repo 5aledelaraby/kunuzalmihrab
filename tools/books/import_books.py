@@ -43,7 +43,7 @@ BARE = re.compile(r"^\W*(?:\d+\W*)?(?:فصل|باب|مسألة|فرع|فائدة
 
 def rows(name: str) -> list[dict[str, str]]:
     with open(HERE / name, encoding="utf8", newline="") as f:
-        return list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE))
+        return list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE, restval=""))
 
 
 def split_long(block: str) -> list[str]:
@@ -118,7 +118,7 @@ def build(job: tuple[dict[str, str], str]) -> dict:
     raw = path.read_text(encoding="utf8")
     meta = dict(re.findall(r"^#META# \d+\.(\w+)\s*:: (.*)$", raw[: raw.find("#META#Header#End#")], re.M))
     volumes = {int(v) for v in book["volumes"].split(",")} if book.get("volumes") else None
-    blocks, report = parse(raw, volumes, book["start"], book["end"], book["cut"])
+    blocks, report = parse(raw, volumes, book["start"], book["end"], book["cut"], book["label"], book["heads"])
     # The title page repeated as the first line says nothing the page does not already say.
     parts = split_parts([x for b in blocks for x in split_long(b)])
     toc, pages, page, vols = [], [], None, set()
