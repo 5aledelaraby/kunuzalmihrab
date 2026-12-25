@@ -274,7 +274,7 @@ test("the memorization repeat starts at its ayah while the surah plays, and repe
   const form = page.locator("[data-memo-form]");
   await form.locator("[name=from]").fill("2");
   await form.locator("[name=to]").fill("2");
-  await form.locator("[name=each]").selectOption("2");
+  await form.locator("[name=each]").selectOption("5");
   await form.locator("[type=submit]").click();
   await playsFrom(page, 4, 4);
   await seek(page, 7.5);
@@ -294,5 +294,5 @@ test("at the end of the file: repeat plays it again, otherwise the next surah be
   await expect(page.locator(".player-sheet")).toBeHidden();
   await seek(page, 29);
   await expect(page.getByTestId("player-title")).toContainText("البقرة");
-  await playsFrom(page, 0);
+  await playsFrom(page, 0, 12);
 });
