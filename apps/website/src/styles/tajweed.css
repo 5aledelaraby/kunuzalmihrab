@@ -224,7 +224,7 @@
   align-items: end;
   gap: var(--space-3);
 }
-.tl-bar label {
+.tl-bar :is(label, div:has(> select)) {
   display: grid;
   gap: 0.2rem;
 }
@@ -265,7 +265,7 @@
   align-items: end;
   gap: var(--space-3);
 }
-.tc-pick label {
+.tc-pick > :is(label, div) {
   display: grid;
   gap: 0.35rem;
 }
