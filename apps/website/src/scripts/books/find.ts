@@ -32,11 +32,7 @@ function varint(b: Uint8Array, p: number): [number, number] {
 }
 
 /** Page → weight for one word, inside the wanted ranges. */
-async function places(
-  term: string,
-  ranges: readonly Range[] | null,
-  v: string,
-): Promise<Map<number, number>> {
+async function places(term: string, ranges: readonly Range[], v: string): Promise<Map<number, number>> {
   const b = await wordFile(shardOf(term), v);
   // The index names words by their UTF-8 bytes.
   const name = new TextEncoder().encode(term);
@@ -61,12 +57,10 @@ async function places(
       let n: number;
       [n, p] = varint(b, p);
       gid += Math.floor(n / 4);
-      if (ranges) {
-        while (r < ranges.length && (ranges[r]?.to ?? 0) <= gid) r++;
-        const range = ranges[r];
-        if (!range) break;
-        if (gid < range.from) continue;
-      }
+      while (r < ranges.length && (ranges[r]?.to ?? 0) <= gid) r++;
+      const range = ranges[r];
+      if (!range) break;
+      if (gid < range.from) continue;
       out.set(gid, 1 + (n % 4) * 0.6);
     }
     break;
@@ -75,12 +69,12 @@ async function places(
 }
 
 /**
- * Pages that hold the words of a query, the best first. ranges: only there (in page order), or
- * everywhere when null. stop: words on almost every page, which find nothing by themselves.
+ * Pages that hold the words of a query, the best first. ranges: only there, in page order.
+ * stop: words on almost every page, which find nothing by themselves.
  */
 export async function find(
   query: string,
-  ranges: readonly Range[] | null,
+  ranges: readonly Range[],
   stop: ReadonlySet<string>,
   v: string,
 ): Promise<Found> {

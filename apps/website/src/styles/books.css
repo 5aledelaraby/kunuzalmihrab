@@ -285,7 +285,8 @@
 }
 .bk-chips[data-books] button {
   flex: none;
-  max-inline-size: 16rem;
+  max-inline-size: 85vw;
+  white-space: nowrap;
 }
 .bk-chips:empty {
   display: none;
@@ -584,8 +585,7 @@ html[data-bk="read"] .bk-reader {
   align-items: center;
   gap: var(--space-1);
   padding-inline: max(var(--space-2), calc((100vw - var(--reading-max)) / 2));
-  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--color-bg);
   transition: transform var(--motion-normal) var(--easing);
 }
 .bk-top {

@@ -1,7 +1,6 @@
 ---
 /** All the books of one subject. */
 import { formatNumber } from "@mihrab/i18n";
-import "../../../../styles/books.css";
 import BookRow from "../../../../components/books/BookRow.astro";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
 import ColorIcon from "../../../../components/ColorIcon.astro";
@@ -10,6 +9,8 @@ import { SUBJECTS, booksIn, type Subject } from "../../../../lib/books/catalog";
 import { SHELF, booksCount } from "../../../../lib/books/shelf-i18n";
 import { bookWords } from "../../../../lib/books/ui";
 import { SITE_URL, assertLocale, fullLocalePaths } from "../../../../lib/site";
+// After the layout, so that these rules come after the site's own.
+import "../../../../styles/books.css";
 
 export const getStaticPaths = () =>
   fullLocalePaths().flatMap(({ params }) =>

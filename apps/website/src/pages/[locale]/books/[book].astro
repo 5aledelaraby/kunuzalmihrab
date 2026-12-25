@@ -1,7 +1,6 @@
 ---
 /** One book: what it is, its contents, its first page, and the reader (scripts/books/reader.ts). */
 import { formatNumber } from "@mihrab/i18n";
-import "../../../styles/books.css";
 import BookCover from "../../../components/books/BookCover.astro";
 import BookRow from "../../../components/books/BookRow.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
@@ -13,6 +12,8 @@ import { partHtml } from "../../../lib/books/format";
 import { bookWords } from "../../../lib/books/ui";
 import { surahs } from "../../../lib/data";
 import { SITE_URL, assertLocale, fullLocalePaths } from "../../../lib/site";
+// After the layout, so that these rules come after the site's own.
+import "../../../styles/books.css";
 
 export const getStaticPaths = () =>
   fullLocalePaths().flatMap(({ params }) => BOOKS.map((book) => ({ params: { ...params, book: book.slug }, props: { book } })));
