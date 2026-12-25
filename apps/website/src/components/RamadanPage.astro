@@ -1,0 +1,145 @@
+---
+/**
+ * The Ramadan timetable (إمساكية) of a country, Arabic only: the thirty days of its main city in full,
+ * then every city with the first day's fajr and maghrib and a link to its own table.
+ */
+import { formatNumber, t } from "@mihrab/i18n";
+import Breadcrumbs from "./Breadcrumbs.astro";
+import RamadanTable from "./RamadanTable.astro";
+import Base from "../layouts/Base.astro";
+import {
+  RAMADAN_COUNTRIES,
+  dayTimes,
+  nextRamadan,
+  ramadanPath,
+  type PrayerCountry,
+} from "../lib/prayer-cities";
+import { SITE_URL } from "../lib/site";
+
+interface Props {
+  country: PrayerCountry;
+}
+const { country } = Astro.props;
+const locale = "ar";
+const main = country.cities.find((c) => c.slug === country.main)!;
+const path = ramadanPath(country);
+const egypt = country.slug === "egypt";
+const ramadan = nextRamadan(new Date());
+const hijriYear = formatNumber("ar", ramadan.hijriYear);
+const YEAR = new Intl.DateTimeFormat("ar-EG", { year: "numeric", timeZone: "UTC" });
+const year = YEAR.format(ramadan.days[0]!);
+const title = `إمساكية رمضان ${year} في ${country.name} (${hijriYear} هـ) ${egypt ? "لكل المحافظات" : "لكل المدن"}`;
+const description = `إمساكية رمضان ${hijriYear} هـ / ${year} م في ${main.name} و${egypt ? "كل محافظات مصر" : `مدن ${country.name}`}: مواعيد الفجر والمغرب وباقي الصلوات لكل يوم من أيام الشهر في ${formatNumber("ar", country.cities.length)} مدينة.`;
+const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: t(locale, "nav.home"), item: `${siteRoot}/ar` },
+      { "@type": "ListItem", position: 2, name: "مواقيت الصلاة", item: `${siteRoot}/ar/prayer` },
+      { "@type": "ListItem", position: 3, name: `إمساكية رمضان في ${country.name}`, item: `${siteRoot}${path}` },
+    ],
+  },
+];
+---
+
+<Base locale={locale} title={title} description={description} path={path.replace("/ar", "")} jsonLd={jsonLd}>
+  <div class="container narrow">
+    <Breadcrumbs
+      locale={locale}
+      items={[
+        { name: "مواقيت الصلاة", href: "/ar/prayer" },
+        { name: `إمساكية رمضان في ${country.name}`, href: path },
+      ]}
+    />
+    <h1>إمساكية رمضان {hijriYear} هـ / {year} م في {country.name}</h1>
+
+    <section>
+      <h2>إمساكية رمضان في {main.name}</h2>
+      <RamadanTable city={main} ramadan={ramadan} />
+      <p>حُسبت المواقيت {country.how}.</p>
+      <p>
+        <a href="/ar/hijri">التاريخ الهجري اليوم وتحويل هجري ميلادي</a>
+      </p>
+    </section>
+
+    <section>
+      <h2>أدعية رمضان</h2>
+      <ul>
+        <li><a href="/ar/adhkar/laylat-alqadr">دعاء ليلة القدر</a></li>
+        <li><a href="/ar/adhkar/qunut">دعاء القنوت في الوتر</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="cities">إمساكية رمضان في {egypt ? "محافظات مصر ومدنها" : `مدن ${country.name}`}</h2>
+      <p>الفجر والمغرب في أول أيام الشهر. اضغط على المدينة لإمساكية الشهر كله.</p>
+      <table aria-labelledby="cities">
+        <thead>
+          <tr>
+            <th scope="col">المدينة</th>
+            <th scope="col">الفجر</th>
+            <th scope="col">المغرب</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            country.cities.map((c) => {
+              const first = dayTimes(c, ramadan.days[0]!);
+              return (
+                <tr>
+                  <th scope="row">
+                    <a href={`/ar/prayer/${c.slug}#ramadan`}>{c.name}</a>
+                  </th>
+                  <td>{first.fajr}</td>
+                  <td>{first.maghrib}</td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <nav aria-labelledby="countries">
+      <h2 id="countries">إمساكية رمضان في دول أخرى</h2>
+      <ul class="rc-list">
+        {
+          RAMADAN_COUNTRIES.filter((c) => c.slug !== country.slug).map((c) => (
+            <li>
+              <a href={ramadanPath(c)}>{c.name}</a>
+            </li>
+          ))
+        }
+        <li><a href="/ar/prayer/kuwait#ramadan">الكويت</a></li>
+        <li><a href="/ar/prayer/doha#ramadan">قطر</a></li>
+      </ul>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  h2 {
+    margin-block: var(--space-6) var(--space-3);
+    font-size: var(--text-lg);
+  }
+  table {
+    inline-size: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    padding: var(--space-2) var(--space-3);
+    border-block-end: 1px solid var(--color-border);
+    text-align: start;
+  }
+  .rc-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

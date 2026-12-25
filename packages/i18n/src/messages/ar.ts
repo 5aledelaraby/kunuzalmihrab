@@ -201,7 +201,7 @@ export const ar = {
   "quran.prevHizb": "الحزب السابق",
   "quran.nextHizb": "الحزب التالي",
   "nav.bookmarks": "الآيات المحفوظة",
-  "nav.duas": "«ربّنا» في القرآن",
+  "nav.duas": "أدعية القرآن",
   "nav.game": "اختبر حفظك",
   "nav.tajweed": "تعليم التجويد",
   "group.quran": "القرآن الكريم",

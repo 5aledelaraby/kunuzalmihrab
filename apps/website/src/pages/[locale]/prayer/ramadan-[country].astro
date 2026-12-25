@@ -1,0 +1,15 @@
+---
+/** The Ramadan timetable of the other countries whose cities have pages (components/RamadanPage.astro). */
+import RamadanPage from "../../../components/RamadanPage.astro";
+import { RAMADAN_COUNTRIES } from "../../../lib/prayer-cities";
+
+export function getStaticPaths() {
+  return RAMADAN_COUNTRIES.filter((c) => c.slug !== "egypt").map((country) => ({
+    params: { locale: "ar", country: country.slug },
+    props: { country },
+  }));
+}
+const { country } = Astro.props;
+---
+
+<RamadanPage country={country} />

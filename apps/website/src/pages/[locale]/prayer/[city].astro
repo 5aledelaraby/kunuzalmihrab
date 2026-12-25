@@ -1,6 +1,6 @@
 ---
 /**
- * Prayer times of one Egyptian city, Arabic only (lib/prayer-cities.ts). Today's times and the time
+ * Prayer times of one city, Arabic only (lib/prayer-cities.ts). Today's times and the time
  * left are worked out in the browser, so the page is right on the day it is read; the tables of the
  * year and of Ramadan are written when the site is built.
  */
@@ -9,9 +9,10 @@ import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import RamadanTable from "../../../components/RamadanTable.astro";
 import Base from "../../../layouts/Base.astro";
 import {
-  EGYPT_CITIES,
   PRAYERS,
+  PRAYER_CITIES,
   PRAYER_NAMES,
+  countryOf,
   day,
   dayTimes,
   nearestCities,
@@ -22,11 +23,12 @@ import { distanceToMakkah, qiblaAngle } from "../../../lib/qibla";
 import { SITE_URL, assertLocale } from "../../../lib/site";
 
 export function getStaticPaths() {
-  return EGYPT_CITIES.map((c) => ({ params: { locale: "ar", city: c.slug } }));
+  return PRAYER_CITIES.map((c) => ({ params: { locale: "ar", city: c.slug } }));
 }
 
 const locale = assertLocale(Astro.params.locale);
-const city = EGYPT_CITIES.find((c) => c.slug === Astro.params.city)!;
+const city = PRAYER_CITIES.find((c) => c.slug === Astro.params.city)!;
+const country = countryOf(city);
 const num = (v: number) => formatNumber("ar", Math.round(v));
 const now = new Date();
 const year = now.getUTCFullYear();
@@ -54,13 +56,18 @@ const answers = [
     q: `متى أذان المغرب في ${city.name}؟`,
     a: `موعد مغرب اليوم في أعلى الصفحة. وعلى مدار السنة يكون أذان المغرب في ${city.name} بين ${maghrib.first} و${maghrib.last}، والعشاء بين ${isha.first} و${isha.last}.`,
   },
-  {
-    q: `ما اتجاه القبلة في ${city.name}؟`,
-    a: `اتجاه القبلة في ${city.name} على زاوية ${num(angle)} درجة من الشمال الجغرافي، في اتجاه عقارب الساعة. والمسافة إلى مكة ${num(km)} كم.`,
-  },
+  // In Makkah itself one angle for the whole city would be wrong.
+  ...(km < 20
+    ? []
+    : [
+        {
+          q: `ما اتجاه القبلة في ${city.name}؟`,
+          a: `اتجاه القبلة في ${city.name} على زاوية ${num(angle)} درجة من الشمال الجغرافي، في اتجاه عقارب الساعة. والمسافة إلى مكة ${num(km)} كم.`,
+        },
+      ]),
   {
     q: `كيف حُسبت مواقيت الصلاة في ${city.name}؟`,
-    a: "من موقع المدينة والتاريخ، بطريقة الهيئة المصرية العامة للمساحة، وبالتوقيت المحلي شاملًا التوقيت الصيفي.",
+    a: `من موقع المدينة والتاريخ، ${country.how}.`,
   },
 ];
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
@@ -83,6 +90,8 @@ const jsonLd = [
     data-city-prayer
     data-lat={city.lat}
     data-lon={city.lon}
+    data-zone={country.zone}
+    data-method={country.method}
     data-names={JSON.stringify(PRAYER_NAMES)}
   >
     <Breadcrumbs
@@ -172,10 +181,10 @@ const jsonLd = [
 </Base>
 
 <script>
-  import { CalculationMethod, Coordinates, PrayerTimes } from "adhan";
+  import type { PrayerTimes } from "adhan";
+  import { timesAt, type PrayerMethod } from "../../../lib/prayer-method";
 
   const ORDER = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
-  const ZONE = "Africa/Cairo";
   let timer = 0;
 
   function init() {
@@ -183,14 +192,15 @@ const jsonLd = [
     const root = document.querySelector<HTMLElement>("[data-city-prayer]");
     if (!root) return;
     const names = JSON.parse(root.dataset.names ?? "{}") as Record<string, string>;
-    const coords = new Coordinates(Number(root.dataset.lat), Number(root.dataset.lon));
-    const params = CalculationMethod.Egyptian();
+    const place = { lat: Number(root.dataset.lat), lon: Number(root.dataset.lon) };
+    const method = root.dataset.method as PrayerMethod;
+    const timeZone = root.dataset.zone;
     const $ = (s: string) => root.querySelector<HTMLElement>(s)!;
-    const clock = new Intl.DateTimeFormat("ar-EG", { hour: "numeric", minute: "2-digit", timeZone: ZONE });
+    const clock = new Intl.DateTimeFormat("ar-EG", { hour: "numeric", minute: "2-digit", timeZone });
     const two = (n: number) => n.toLocaleString("ar-EG", { minimumIntegerDigits: 2 });
-    // The day in Egypt, wherever the reader is.
-    const dayInEgypt = (at: Date) => {
-      const p = new Intl.DateTimeFormat("en-CA", { timeZone: ZONE }).format(at).split("-").map(Number);
+    // The day in the city, wherever the reader is.
+    const dayThere = (at: Date) => {
+      const p = new Intl.DateTimeFormat("en-CA", { timeZone }).format(at).split("-").map(Number);
       return new Date(p[0]!, p[1]! - 1, p[2]!);
     };
     let shown = "";
@@ -198,23 +208,23 @@ const jsonLd = [
     let tomorrow: PrayerTimes;
 
     function draw(now: Date) {
-      const d = dayInEgypt(now);
+      const d = dayThere(now);
       shown = d.toDateString();
-      today = new PrayerTimes(coords, d, params);
-      tomorrow = new PrayerTimes(coords, new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1), params);
+      today = timesAt(place, method, d);
+      tomorrow = timesAt(place, method, new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1));
       for (const k of ORDER) $(`[data-time="${k}"]`).textContent = clock.format(today[k]);
-      const full = { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: ZONE } as const;
+      const full = { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone } as const;
       const hijri = new Intl.DateTimeFormat("ar-EG-u-ca-islamic-umalqura", {
         day: "numeric",
         month: "long",
         year: "numeric",
-        timeZone: ZONE,
+        timeZone,
       });
       $("[data-date]").textContent = `${new Intl.DateTimeFormat("ar-EG", full).format(now)} · ${hijri.format(now)}`;
     }
     function tick() {
       const now = new Date();
-      if (dayInEgypt(now).toDateString() !== shown) draw(now);
+      if (dayThere(now).toDateString() !== shown) draw(now);
       const k = ORDER.find((x) => x !== "sunrise" && today[x] > now);
       const at = k ? today[k] : tomorrow.fajr;
       const left = Math.max(0, Math.round((at.getTime() - now.getTime()) / 1000));

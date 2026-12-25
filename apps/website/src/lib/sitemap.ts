@@ -8,7 +8,8 @@ import { alternates, localizedUrl, type SitemapUrl } from "@mihrab/seo";
 import { ayahs, pageIndex, reciters, riwayat, surahs } from "./data";
 import { GUIDES } from "./guides";
 import { HIFZ_ARTICLES } from "./hifz-articles";
-import { EGYPT_CITIES } from "./prayer-cities";
+import { PRAYER_CITIES, RAMADAN_COUNTRIES, ramadanPath } from "./prayer-cities";
+import { QURAN_DUAS } from "./quran-duas";
 import { SITE_URL, localesFor, policy } from "./site";
 import { STORIES } from "./stories";
 import { TOPICS } from "./topics";
@@ -43,14 +44,15 @@ export const SITEMAPS = {
       "/radio",
       "/khatma",
       "/prayer",
-      "/prayer/ramadan",
+      ...RAMADAN_COUNTRIES.map((c) => ramadanPath(c).replace("/ar", "")),
       "/hijri",
-      ...EGYPT_CITIES.map((c) => `/prayer/${c.slug}`),
+      ...PRAYER_CITIES.map((c) => `/prayer/${c.slug}`),
       "/install",
       "/media",
       "/hifz",
       "/explore",
       "/duas",
+      ...QURAN_DUAS.map((d) => `/duas/${d.slug}`),
       "/games",
       "/tajweed",
       "/tajweed/practice",

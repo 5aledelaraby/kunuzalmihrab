@@ -66,6 +66,7 @@ describe("pages made only in Arabic and English", () => {
       "hadith/bukhari/2",
       "stories",
       "stories/yusuf",
+      "duas/yunus",
     ]) {
       const r = await site.fetch(new Request(`https://kunuzalmihrab.com/tr/${path}`), env, ctx);
       expect(r.headers.get("location")).toBe(`https://kunuzalmihrab.com/en/${path}`);
