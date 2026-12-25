@@ -60,10 +60,15 @@ export function markRound() {
   }
 }
 
-/** Whether this tab has already had a round: then a new one needs the cue (not before iOS 27). */
-export function needsCue(): boolean {
+/** iPhone and iPad from iOS 27; a browser that doesn't say its version there (Chrome) counts as one. */
+export function hearsOnce(): boolean {
   const v = /Version\/(\d+)/.exec(navigator.userAgent);
-  if (v && Number(v[1]) < 27) return false;
+  return appleTouch() && !(v && Number(v[1]) < 27);
+}
+
+/** Whether this tab has already had a round: then a new one needs the cue. */
+export function needsCue(): boolean {
+  if (!hearsOnce()) return false;
   try {
     return used || !!sessionStorage.getItem(USED_KEY);
   } catch {

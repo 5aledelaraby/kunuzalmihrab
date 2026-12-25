@@ -166,3 +166,97 @@ test("no button where the browser cannot hear", async ({ page }) => {
   await expect(sheet.getByRole("searchbox")).toBeVisible();
   await expect(sheet.locator(".sl-mic")).toBeHidden();
 });
+
+test.describe("on iPhone, where the browser's own recognition hears once", () => {
+  test.use({
+    userAgent:
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+  });
+
+  /** A microphone in which a short phrase is said each time it is opened. */
+  async function microphone(page: Page) {
+    await install(page, "allow");
+    await page.addInitScript(() => {
+      const w = window as unknown as { mics: number; ear: Ear };
+      w.mics = 0;
+      // On the prototype: Safari's engine makes navigator.mediaDevices anew.
+      MediaDevices.prototype.getUserMedia = async () => {
+        w.mics++;
+        const ctx = new AudioContext();
+        const voice = ctx.createOscillator();
+        const volume = ctx.createGain();
+        const out = ctx.createMediaStreamDestination();
+        volume.gain.value = 0.002;
+        volume.gain.setValueAtTime(0.3, ctx.currentTime + 0.5);
+        volume.gain.setValueAtTime(0.002, ctx.currentTime + 1.5);
+        voice.connect(volume).connect(out);
+        voice.start();
+        const track = out.stream.getTracks()[0]!;
+        const stop = track.stop.bind(track);
+        track.stop = () => {
+          if (track.readyState === "live") w.mics--;
+          stop();
+        };
+        return out.stream;
+      };
+    });
+  }
+  const open = (page: Page) => page.evaluate(() => (window as unknown as { mics: number }).mics);
+
+  test("three searches in a row are heard, each a short recording", async ({ page }) => {
+    await microphone(page);
+    const sizes: number[] = [];
+    const answers = ["الحصري.", "المنشاوي", "العفاسي"];
+    await page.route("**/recite?lang=ar", (r) => {
+      sizes.push(r.request().postDataBuffer()!.length);
+      return r.fulfill({ json: { text: answers[sizes.length - 1], speech: 1, words: [] } });
+    });
+    await playing(page);
+    await page.getByTestId("player-reciter").click();
+    const sheet = page.getByRole("dialog", { name: "اختر القارئ" });
+    const mic = sheet.locator(".sl-mic");
+    for (const name of ["الحصري", "المنشاوي", "العفاسي"]) {
+      await mic.click();
+      await expect(mic).toHaveClass(/is-listening/);
+      await expect(status(page)).toHaveAttribute("data-status", "paused");
+      await expect(sheet.getByRole("searchbox")).toHaveValue(name);
+      await expect(mic).toHaveAttribute("aria-pressed", "false");
+      await expect(sheet.locator("[role=option]:visible").first()).toContainText(name);
+      await expect(status(page)).toHaveAttribute("data-status", "playing");
+      expect(await open(page)).toBe(0);
+    }
+    // At most three seconds each (32 KB a second), and never the browser's own recognition.
+    for (const size of sizes) expect(size).toBeLessThan(96_044);
+    expect((await ear(page)).lang).toBe("");
+  });
+
+  test("the day's allowance used up: it says so, and typing goes on", async ({ page }) => {
+    await microphone(page);
+    await page.route("**/recite?lang=ar", (r) => r.fulfill({ status: 503, json: { error: "quota" } }));
+    await playing(page);
+    await page.getByTestId("player-reciter").click();
+    const sheet = page.getByRole("dialog", { name: "اختر القارئ" });
+    await sheet.locator(".sl-mic").click();
+    await expect(sheet.locator(".sl-status")).toContainText("البحث بالصوت غير متاح هنا الآن");
+    await sheet.getByRole("searchbox").fill("العفاسي");
+    await expect(sheet.locator("[role=option]:visible").first()).toContainText("العفاسي");
+  });
+
+  test("closing the list while it listens sends nothing", async ({ page }) => {
+    await microphone(page);
+    let sent = 0;
+    await page.route("**/recite?lang=ar", (r) => {
+      sent++;
+      return r.fulfill({ json: { text: "", words: [] } });
+    });
+    await page.goto("/ar/quran/1");
+    await page.locator("[data-recitation-picker] > summary").click();
+    const sheet = page.locator("[data-recitation-picker] [role=dialog]");
+    await sheet.locator(".sl-mic").click();
+    await expect(sheet.locator(".sl-mic")).toHaveClass(/is-listening/);
+    await page.keyboard.press("Escape");
+    await expect.poll(() => open(page)).toBe(0);
+    await page.waitForTimeout(1500);
+    expect(sent).toBe(0);
+  });
+});

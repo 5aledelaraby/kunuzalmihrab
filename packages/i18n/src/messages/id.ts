@@ -285,7 +285,6 @@ export const id: Translated = {
   "search.none": "Tidak ada hasil.",
   "search.voice": "Cari dengan suara",
   "search.voiceNow": "Bicaralah sekarang…",
-  "search.voiceCue": "Silakan",
   "search.voiceSilent": "Tidak ada yang terdengar. Tekan mikrofon dan coba lagi.",
   "search.voiceDenied": "Izinkan situs ini memakai mikrofon di pengaturan browser, lalu coba lagi.",
   "search.voiceFailed": "Pencarian suara tidak tersedia di sini saat ini.",

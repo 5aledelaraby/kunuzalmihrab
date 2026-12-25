@@ -285,7 +285,6 @@ export const ru: Translated = {
   "search.none": "Ничего не найдено.",
   "search.voice": "Голосовой поиск",
   "search.voiceNow": "Говорите…",
-  "search.voiceCue": "Говорите",
   "search.voiceSilent": "Ничего не слышно. Нажмите на микрофон и попробуйте ещё раз.",
   "search.voiceDenied":
     "Разрешите этому сайту использовать микрофон в настройках браузера и попробуйте ещё раз.",
