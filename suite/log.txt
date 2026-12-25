@@ -1,0 +1,416 @@
+[WebServer] $ wrangler dev --port 8787
+
+Running 206 tests using 2 workers
+
+  ✓    1 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (9.1s)
+  ✓    2 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (12.8s)
+  ✓    3 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (4.0s)
+  ✓    5 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (3.1s)
+  ✓    6 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (2.0s)
+  ✓    7 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (2.4s)
+  ✘    4 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (12.1s)
+  ✓    9 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (2.8s)
+  ✓   10 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (2.1s)
+  ✓   11 [iphone] › e2e/books.spec.ts:6:1 › a book is found by its name or its author (1.4s)
+  ✓   12 [iphone] › e2e/books.spec.ts:18:1 › a book opens, goes on as one scrolls, and Back leads to its page (1.7s)
+  ✘    8 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (13.2s)
+  ✓   13 [iphone] › e2e/books.spec.ts:37:1 › contents lead to a chapter, and Back closes the sheet or returns to the place before (2.0s)
+  ✓   14 [iphone] › e2e/books.spec.ts:57:1 › the same button pressed twice, and one sheet after another, never leave the page stuck (3.0s)
+  ✓   15 [iphone] › e2e/books.spec.ts:74:1 › words are found inside a book and highlighted where they stand (2.2s)
+  ✓   17 [iphone] › e2e/books.spec.ts:96:1 › with a recitation open, the book's bar and a paragraph's actions stay in reach (3.4s)
+  ✓   16 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (4.8s)
+  ✓   19 [iphone] › e2e/books.spec.ts:149:1 › a paragraph is bookmarked and found again on the library's front page (1.9s)
+  ✓   18 [iphone] › e2e/books.spec.ts:112:1 › the player's options close at the first press over a book, and the book stays where it was (3.8s)
+  ✓   20 [iphone] › e2e/books.spec.ts:158:1 › the text size and the way of reading are kept (2.3s)
+  ✓   21 [iphone] › e2e/books.spec.ts:174:1 › the library opens in every language, and its books in Arabic and English (2.4s)
+  ✓   22 [iphone] › e2e/books.spec.ts:194:1 › a book's title is worded the way people search for it (1.4s)
+  ✓   24 [iphone] › e2e/hadith-books.spec.ts:19:3 › hadith collections › Nawawi's Forty is one page; the hadith page links the collections (1.3s)
+  ✓   23 [iphone] › e2e/hadith-books.spec.ts:5:3 › hadith collections › Bukhari: books, go to a number, filter by a word (2.0s)
+  ✓   26 [iphone] › e2e/site.spec.ts:7:3 › layout, language and SEO › root redirects to Arabic, which is RTL (1.3s)
+  ✓   25 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (3.3s)
+  ✓   27 [iphone] › e2e/site.spec.ts:15:3 › layout, language and SEO › English is LTR and links to its Arabic alternate (2.6s)
+  ✓   29 [iphone] › e2e/site.spec.ts:30:3 › layout, language and SEO › sitemaps are generated (97ms)
+  ✓   28 [iphone] › e2e/site.spec.ts:24:3 › layout, language and SEO › non-production builds are not indexable (2.1s)
+  ✓   31 [iphone] › e2e/site.spec.ts:48:3 › layout, language and SEO › unknown pages show the 404 page (863ms)
+  ✓   32 [iphone] › e2e/site.spec.ts:56:3 › Quran reading › Al-Fatihah renders exactly the verified text (1.4s)
+  ✓   30 [iphone] › e2e/site.spec.ts:38:3 › layout, language and SEO › language switch keeps the page (4.5s)
+  ✓   33 [iphone] › e2e/site.spec.ts:63:3 › Quran reading › bismillah comes from the dataset and is omitted for At-Tawbah (2.8s)
+  ✓   34 [iphone] › e2e/site.spec.ts:70:3 › Quran reading › surah list filters by name without diacritics (3.3s)
+  ✓   35 [iphone] › e2e/site.spec.ts:79:3 › Quran reading › the back button returns to the page before, or goes up a level when there is none (5.7s)
+  ✓   36 [iphone] › e2e/site.spec.ts:95:3 › Quran reading › mushaf page and juz navigation come from the data (5.3s)
+  ✓   37 [iphone] › e2e/site.spec.ts:104:3 › Quran reading › the juz pages are in the reader's language (5.0s)
+  ✓   38 [iphone] › e2e/site.spec.ts:113:3 › Quran reading › bookmarks persist and appear in the library (4.3s)
+  ✓   40 [iphone] › e2e/site.spec.ts:145:3 › reciters › directory filters by name and riwayah (1.8s)
+  ✓   39 [iphone] › e2e/site.spec.ts:124:3 › Quran reading › reading settings change font size, mode and script (3.3s)
+  ✓   41 [iphone] › e2e/site.spec.ts:157:3 › reciters › favourite reciter shows in the library (1.9s)
+  ✓   43 [iphone] › e2e/site.spec.ts:182:3 › search (API) › shows a clear error when the API is unreachable (995ms)
+  ✓   42 [iphone] › e2e/site.spec.ts:167:3 › search (API) › finds verses without diacritics and links to them (3.6s)
+  ✓   45 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar (1.7s)
+  ✓   44 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar (4.1s)
+  ✓   47 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/quran/1 (1.4s)
+  ✓   46 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/quran/1 (2.7s)
+  ✓   49 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/quran/2 (2.1s)
+  ✓   50 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/reciters (3.5s)
+  ✓   51 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/reciters (1.1s)
+  ✓   52 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/reciters/123 (1.9s)
+  ✓   53 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/reciters/123 (840ms)
+  ✓   48 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/quran/2 (10.3s)
+  ✓   55 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/quran/juz (1.2s)
+  ✓   54 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/quran/juz (2.8s)
+  ✓   57 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/encyclopedia (1.2s)
+  ✓   56 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/encyclopedia (3.1s)
+  ✓   59 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/sources (1.0s)
+  ✓   58 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/sources (2.2s)
+  ✓   61 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/hifz (1.6s)
+  ✓   60 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/hifz (3.5s)
+  ✓   63 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/reciters (1.3s)
+  ✓   64 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/search (1.9s)
+  ✓   62 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/reciters (4.4s)
+  ✓   65 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/search (891ms)
+  ✓   67 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/qibla (1.3s)
+  ✓   66 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/qibla (2.4s)
+  ✓   69 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/prayer (1.3s)
+  ✓   68 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/prayer (2.9s)
+  ✓   71 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/hijri (1.0s)
+  ✓   70 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/hijri (2.3s)
+  ✓   73 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/media (1.8s)
+  ✓   72 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/media (3.7s)
+  ✓   74 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ur/adhkar (2.7s)
+  ✓   75 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ur/adhkar (1.1s)
+  ✓   77 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/adhkar/sabah (1.3s)
+  ✓   76 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/adhkar/sabah (2.8s)
+  ✓   78 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/asmaa/ar-razzaq (2.2s)
+  ✓   79 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/asmaa/ar-razzaq (1.1s)
+  ✓   81 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/duas/yunus (1.1s)
+  ✓   80 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/duas/yunus (2.2s)
+  ✓   83 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/topics (1.1s)
+  ✓   82 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/topics (2.5s)
+  ✓   85 [iphone] › e2e/site.spec.ts:273:3 › search suggestions (API) › suggest surahs and reciters despite typos (1.7s)
+  ✓   86 [iphone] › e2e/site.spec.ts:298:3 › follow along and offline audio › highlights the ayah being recited and offers a download (2.5s)
+  ✓   87 [iphone] › e2e/site.spec.ts:330:3 › follow along and offline audio › a download goes on, and says so, after turning to another page and back (4.1s)
+  ✓   88 [iphone] › e2e/site.spec.ts:353:3 › follow along and offline audio › tafsir from the mushaf shows the ayah with its tafsir (3.0s)
+  ✓   84 [iphone] › e2e/site.spec.ts:230:3 › the icons of the home page › come in when their section is reached, on every visit, and rest while it is away (14.0s)
+  ✓   89 [iphone] › e2e/site.spec.ts:377:3 › reciter picker and listening from an ayah › lists recitations with follow-along first and remembers the choice (3.9s)
+  ✓   90 [iphone] › e2e/site.spec.ts:398:3 › reciter picker and listening from an ayah › finds a reciter by a part of the name (3.2s)
+  ✓   91 [iphone] › e2e/site.spec.ts:420:3 › reciter picker and listening from an ayah › the reciter list works from the keyboard, and Back closes only the list (3.1s)
+  ✓   92 [iphone] › e2e/site.spec.ts:450:3 › reciter picker and listening from an ayah › starts the surah at the chosen ayah when timing exists (2.2s)
+  ✓   94 [iphone] › e2e/site.spec.ts:501:1 › an old address of the Quran leads to its place now (204ms)
+  ✓   95 [iphone] › e2e/site.spec.ts:518:1 › ayah video maker opens with its canvas and controls (1.8s)
+  ✓   93 [iphone] › e2e/site.spec.ts:487:3 › daily tools › adhkar counters and the tasbih count and remember (3.3s)
+  ✓   96 [iphone] › e2e/site.spec.ts:527:1 › games hub lists the games, which-surah and ayah-count ask a question (2.0s)
+  ✓   97 [iphone] › e2e/site.spec.ts:541:1 › topics page groups topics and a surah index sorts by ayah count (2.4s)
+  ✓   99 [iphone] › e2e/site.spec.ts:593:1 › memorization: tap to reveal, rate each ayah, and see progress and the daily plan (12.1s)
+  ✓  100 [iphone] › e2e/site.spec.ts:643:1 › a stylesheet that was missing for a moment (a new version going up) is asked for again (2.3s)
+  ✘  101 [iphone] › e2e/site.spec.ts:657:3 › without internet › a page opened before opens again, with its pictures; another one says it is not saved (4.3s)
+  ✓   98 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (22.0s)
+  ✓  103 [iphone] › e2e/site.spec.ts:720:3 › without internet › the list of pages to save covers every language of the site (72ms)
+  ✓  102 [iphone] › e2e/site.spec.ts:693:3 › without internet › only pages are saved: never who is signed in, their notes, or the visitor's place (2.1s)
+  ✓  104 [iphone] › e2e/audio.spec.ts:5:3 › audio player › listen plays the surah from the default recitation (2.0s)
+  ✓  106 [iphone] › e2e/audio.spec.ts:33:3 › audio player › the options sheet takes the focus, keeps it, and gives it back (4.3s)
+  ✓  105 [iphone] › e2e/audio.spec.ts:17:3 › audio player › next track, repeat and speed controls (6.1s)
+  ✓  108 [iphone] › e2e/audio.spec.ts:67:3 › audio player › a reciter page plays a chosen surah from that recitation (2.3s)
+  ✓  109 [iphone] › e2e/audio.spec.ts:78:3 › audio player › a missing file ends in a clear error with a retry button (2.1s)
+  ✓  110 [iphone] › e2e/audio.spec.ts:87:3 › audio player › play after pause continues from the same point (2.5s)
+  ✘  107 [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation (12.4s)
+  ✓  112 [iphone] › e2e/audio.spec.ts:123:3 › audio player › resumes the last session after reload (paused) (2.8s)
+  ✓  113 [iphone] › e2e/audio.spec.ts:134:3 › audio player › sleep timer is reachable on phones via the panel (2.0s)
+  ✓  114 [iphone] › e2e/books.spec.ts:6:1 › a book is found by its name or its author (1.3s)
+  ✓  115 [iphone] › e2e/books.spec.ts:18:1 › a book opens, goes on as one scrolls, and Back leads to its page (1.6s)
+  ✘  111 [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah (13.2s)
+  ✓  116 [iphone] › e2e/books.spec.ts:37:1 › contents lead to a chapter, and Back closes the sheet or returns to the place before (2.0s)
+  ✓  117 [iphone] › e2e/books.spec.ts:57:1 › the same button pressed twice, and one sheet after another, never leave the page stuck (3.0s)
+  ✓  118 [iphone] › e2e/books.spec.ts:74:1 › words are found inside a book and highlighted where they stand (2.3s)
+  ✓  119 [iphone] › e2e/books.spec.ts:84:1 › words are found across the books, and a result opens its book there (2.8s)
+  ✓  120 [iphone] › e2e/books.spec.ts:96:1 › with a recitation open, the book's bar and a paragraph's actions stay in reach (3.7s)
+  ✓  122 [iphone] › e2e/books.spec.ts:149:1 › a paragraph is bookmarked and found again on the library's front page (1.7s)
+  ✓  121 [iphone] › e2e/books.spec.ts:112:1 › the player's options close at the first press over a book, and the book stays where it was (3.8s)
+  ✓  123 [iphone] › e2e/books.spec.ts:158:1 › the text size and the way of reading are kept (2.5s)
+  ✓  124 [iphone] › e2e/books.spec.ts:174:1 › the library opens in every language, and its books in Arabic and English (2.5s)
+  ✓  125 [iphone] › e2e/books.spec.ts:194:1 › a book's title is worded the way people search for it (1.5s)
+  ✓  126 [iphone] › e2e/hadith-books.spec.ts:5:3 › hadith collections › Bukhari: books, go to a number, filter by a word (2.0s)
+  ✓  127 [iphone] › e2e/hadith-books.spec.ts:19:3 › hadith collections › Nawawi's Forty is one page; the hadith page links the collections (1.7s)
+  ✓  129 [iphone] › e2e/site.spec.ts:7:3 › layout, language and SEO › root redirects to Arabic, which is RTL (1.9s)
+  ✓  128 [iphone] › e2e/hadith-books.spec.ts:26:3 › hadith collections › a surah page quotes the hadith about it and links to its place (3.3s)
+  ✓  130 [iphone] › e2e/site.spec.ts:15:3 › layout, language and SEO › English is LTR and links to its Arabic alternate (2.8s)
+  ✓  132 [iphone] › e2e/site.spec.ts:30:3 › layout, language and SEO › sitemaps are generated (111ms)
+  ✓  131 [iphone] › e2e/site.spec.ts:24:3 › layout, language and SEO › non-production builds are not indexable (2.2s)
+  ✓  134 [iphone] › e2e/site.spec.ts:48:3 › layout, language and SEO › unknown pages show the 404 page (930ms)
+  ✓  135 [iphone] › e2e/site.spec.ts:56:3 › Quran reading › Al-Fatihah renders exactly the verified text (1.5s)
+  ✓  133 [iphone] › e2e/site.spec.ts:38:3 › layout, language and SEO › language switch keeps the page (4.7s)
+  ✓  136 [iphone] › e2e/site.spec.ts:63:3 › Quran reading › bismillah comes from the dataset and is omitted for At-Tawbah (3.1s)
+  ✓  137 [iphone] › e2e/site.spec.ts:70:3 › Quran reading › surah list filters by name without diacritics (4.0s)
+  ✓  138 [iphone] › e2e/site.spec.ts:79:3 › Quran reading › the back button returns to the page before, or goes up a level when there is none (5.5s)
+  ✓  139 [iphone] › e2e/site.spec.ts:95:3 › Quran reading › mushaf page and juz navigation come from the data (5.6s)
+  ✓  140 [iphone] › e2e/site.spec.ts:104:3 › Quran reading › the juz pages are in the reader's language (5.7s)
+  ✓  141 [iphone] › e2e/site.spec.ts:113:3 › Quran reading › bookmarks persist and appear in the library (4.5s)
+  ✓  142 [iphone] › e2e/site.spec.ts:124:3 › Quran reading › reading settings change font size, mode and script (3.0s)
+  ✓  143 [iphone] › e2e/site.spec.ts:145:3 › reciters › directory filters by name and riwayah (2.2s)
+  ✓  144 [iphone] › e2e/site.spec.ts:157:3 › reciters › favourite reciter shows in the library (2.0s)
+  ✓  146 [iphone] › e2e/site.spec.ts:182:3 › search (API) › shows a clear error when the API is unreachable (1.1s)
+  ✓  145 [iphone] › e2e/site.spec.ts:167:3 › search (API) › finds verses without diacritics and links to them (3.5s)
+  ✓  148 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar (1.6s)
+  ✓  147 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar (4.0s)
+  ✓  150 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/quran/1 (1.4s)
+  ✓  149 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/quran/1 (2.8s)
+  ✓  152 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/quran/2 (2.1s)
+  ✓  153 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/reciters (3.3s)
+  ✓  154 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/reciters (1.1s)
+  ✓  155 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/reciters/123 (1.8s)
+  ✓  156 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/reciters/123 (858ms)
+  ✓  151 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/quran/2 (10.5s)
+  ✓  158 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/quran/juz (1.2s)
+  ✓  157 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/quran/juz (2.4s)
+  ✓  160 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/encyclopedia (1.3s)
+  ✓  159 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/encyclopedia (3.3s)
+  ✓  161 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/sources (1.9s)
+  ✓  162 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/sources (926ms)
+  ✓  164 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/hifz (1.4s)
+  ✓  163 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/hifz (2.9s)
+  ✓  166 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/reciters (1.1s)
+  ✓  165 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/reciters (3.6s)
+  ✓  167 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/search (1.7s)
+  ✓  168 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/search (878ms)
+  ✓  170 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/qibla (1.2s)
+  ✓  169 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/qibla (2.5s)
+  ✓  172 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/prayer (1.1s)
+  ✓  171 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/prayer (2.6s)
+  ✓  174 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/hijri (1.1s)
+  ✓  173 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/hijri (2.2s)
+  ✓  176 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/media (1.4s)
+  ✓  175 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/media (2.8s)
+  ✓  178 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ur/adhkar (1.0s)
+  ✓  177 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ur/adhkar (2.3s)
+  ✓  180 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/adhkar/sabah (1.3s)
+  ✓  179 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/adhkar/sabah (2.7s)
+  ✓  181 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/asmaa/ar-razzaq (2.1s)
+  ✓  182 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/asmaa/ar-razzaq (1.1s)
+  ✓  184 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /en/duas/yunus (983ms)
+  ✓  183 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /en/duas/yunus (2.1s)
+  ✓  186 [iphone] › e2e/site.spec.ts:219:5 › accessibility and mobile › no horizontal overflow on /ar/topics (1.1s)
+  ✓  185 [iphone] › e2e/site.spec.ts:212:5 › accessibility and mobile › no serious axe violations on /ar/topics (2.7s)
+  ✓  188 [iphone] › e2e/site.spec.ts:273:3 › search suggestions (API) › suggest surahs and reciters despite typos (1.8s)
+  ✓  189 [iphone] › e2e/site.spec.ts:298:3 › follow along and offline audio › highlights the ayah being recited and offers a download (2.5s)
+  ✓  190 [iphone] › e2e/site.spec.ts:330:3 › follow along and offline audio › a download goes on, and says so, after turning to another page and back (4.4s)
+  ✓  191 [iphone] › e2e/site.spec.ts:353:3 › follow along and offline audio › tafsir from the mushaf shows the ayah with its tafsir (3.1s)
+  ✓  187 [iphone] › e2e/site.spec.ts:230:3 › the icons of the home page › come in when their section is reached, on every visit, and rest while it is away (13.9s)
+  ✓  192 [iphone] › e2e/site.spec.ts:377:3 › reciter picker and listening from an ayah › lists recitations with follow-along first and remembers the choice (3.8s)
+  ✓  193 [iphone] › e2e/site.spec.ts:398:3 › reciter picker and listening from an ayah › finds a reciter by a part of the name (3.3s)
+  ✓  194 [iphone] › e2e/site.spec.ts:420:3 › reciter picker and listening from an ayah › the reciter list works from the keyboard, and Back closes only the list (2.8s)
+  ✓  195 [iphone] › e2e/site.spec.ts:450:3 › reciter picker and listening from an ayah › starts the surah at the chosen ayah when timing exists (2.2s)
+  ✓  197 [iphone] › e2e/site.spec.ts:501:1 › an old address of the Quran leads to its place now (199ms)
+  ✓  198 [iphone] › e2e/site.spec.ts:518:1 › ayah video maker opens with its canvas and controls (1.8s)
+  ✓  196 [iphone] › e2e/site.spec.ts:487:3 › daily tools › adhkar counters and the tasbih count and remember (3.3s)
+  ✓  199 [iphone] › e2e/site.spec.ts:527:1 › games hub lists the games, which-surah and ayah-count ask a question (1.8s)
+  ✓  200 [iphone] › e2e/site.spec.ts:541:1 › topics page groups topics and a surah index sorts by ayah count (2.4s)
+  ✓  202 [iphone] › e2e/site.spec.ts:593:1 › memorization: tap to reveal, rate each ayah, and see progress and the daily plan (12.4s)
+  ✓  203 [iphone] › e2e/site.spec.ts:643:1 › a stylesheet that was missing for a moment (a new version going up) is asked for again (2.3s)
+  ✘  204 [iphone] › e2e/site.spec.ts:657:3 › without internet › a page opened before opens again, with its pictures; another one says it is not saved (4.1s)
+  ✓  201 [iphone] › e2e/site.spec.ts:552:1 › memorization: similar ayahs, exercises, a random place, and the memorization map (22.6s)
+  ✓  206 [iphone] › e2e/site.spec.ts:720:3 › without internet › the list of pages to save covers every language of the site (54ms)
+  ✓  205 [iphone] › e2e/site.spec.ts:693:3 › without internet › only pages are saved: never who is signed in, their notes, or the visitor's place (2.1s)
+
+
+  1) [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation ───────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/ar\/quran$/
+    Received string:  "http://localhost:4321/ar/quran/1"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        2 × locator resolved to <html lang="ar" dir="rtl" data-install="ios-safari" data-astro-transition="back">…</html>
+          - unexpected value "http://localhost:4321/ar/quran/1"
+        10 × locator resolved to <html lang="ar" dir="rtl" data-install="ios-safari">…</html>
+           - unexpected value "http://localhost:4321/ar/quran/1"
+
+
+      59 |     // Header menu on wide screens, bottom tab bar on phones.
+      60 |     await page.locator('a[href="/ar/quran"]:visible').first().click();
+    > 61 |     await expect(page).toHaveURL(/\/ar\/quran$/);
+         |                        ^
+      62 |     expect(await page.evaluate(() => (window as unknown as { __marker?: boolean }).__marker)).toBe(true);
+      63 |     await expect(page.locator(".player")).toBeVisible();
+      64 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:61:24
+
+    Error Context: test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('player-title')
+    Expected substring: "الفاتحة"
+    Received string:    "سورة آل عمران"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('player-title') with timeout 5000ms
+      - waiting for getByTestId('player-title')
+        4 × locator resolved to <strong data-testid="player-title">سورة البقرة</strong>
+          - unexpected value "سورة البقرة"
+        9 × locator resolved to <strong data-testid="player-title">سورة آل عمران</strong>
+          - unexpected value "سورة آل عمران"
+
+
+      117 |     await expect(page.locator("[data-recitation-picker]")).toHaveAttribute("data-value", id ?? "");
+      118 |     await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => a.src)).not.toBe(before);
+    > 119 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+          |                                                    ^
+      120 |     await expect(page.locator(".player")).toHaveAttribute("data-status", "playing");
+      121 |   });
+      122 |
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:119:52
+
+    Error Context: test-results/audio-audio-player-changin-55d34-eeps-playing-the-same-surah-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-changin-55d34-eeps-playing-the-same-surah-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-changin-55d34-eeps-playing-the-same-surah-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation ───────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/ar\/quran$/
+    Received string:  "http://localhost:4321/ar/quran/1"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        3 × locator resolved to <html lang="ar" dir="rtl" data-install="ios-safari" data-astro-transition="back">…</html>
+          - unexpected value "http://localhost:4321/ar/quran/1"
+        9 × locator resolved to <html lang="ar" dir="rtl" data-install="ios-safari">…</html>
+          - unexpected value "http://localhost:4321/ar/quran/1"
+
+
+      59 |     // Header menu on wide screens, bottom tab bar on phones.
+      60 |     await page.locator('a[href="/ar/quran"]:visible').first().click();
+    > 61 |     await expect(page).toHaveURL(/\/ar\/quran$/);
+         |                        ^
+      62 |     expect(await page.evaluate(() => (window as unknown as { __marker?: boolean }).__marker)).toBe(true);
+      63 |     await expect(page.locator(".player")).toBeVisible();
+      64 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:61:24
+
+    Error Context: test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone-repeat1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone-repeat1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-keeps-playing-across-page-navigation-iphone-repeat1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('player-title')
+    Expected substring: "الفاتحة"
+    Received string:    "سورة آل عمران"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('player-title') with timeout 5000ms
+      - waiting for getByTestId('player-title')
+        5 × locator resolved to <strong data-testid="player-title">سورة البقرة</strong>
+          - unexpected value "سورة البقرة"
+        8 × locator resolved to <strong data-testid="player-title">سورة آل عمران</strong>
+          - unexpected value "سورة آل عمران"
+
+
+      117 |     await expect(page.locator("[data-recitation-picker]")).toHaveAttribute("data-value", id ?? "");
+      118 |     await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => a.src)).not.toBe(before);
+    > 119 |     await expect(page.getByTestId("player-title")).toContainText("الفاتحة");
+          |                                                    ^
+      120 |     await expect(page.locator(".player")).toHaveAttribute("data-status", "playing");
+      121 |   });
+      122 |
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/audio.spec.ts:119:52
+
+    Error Context: test-results/audio-audio-player-changin-55d34-eeps-playing-the-same-surah-iphone-repeat1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audio-audio-player-changin-55d34-eeps-playing-the-same-surah-iphone-repeat1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/audio-audio-player-changin-55d34-eeps-playing-the-same-surah-iphone-repeat1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [iphone] › e2e/site.spec.ts:657:3 › without internet › a page opened before opens again, with its pictures; another one says it is not saved 
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:4321/ar", waiting until "load"
+
+
+      679 |
+      680 |     await context.setOffline(true);
+    > 681 |     await page.goto("/ar");
+          |                ^
+      682 |     await expect(page.locator("main h1")).toBeVisible();
+      683 |     await tile.scrollIntoViewIfNeeded();
+      684 |     await expect.poll(shown).toBe(true);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/site.spec.ts:681:16
+
+    Error Context: test-results/site-without-internet-a-pa-0cb3d-er-one-says-it-is-not-saved-iphone/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-without-internet-a-pa-0cb3d-er-one-says-it-is-not-saved-iphone/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/site-without-internet-a-pa-0cb3d-er-one-says-it-is-not-saved-iphone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [iphone] › e2e/site.spec.ts:657:3 › without internet › a page opened before opens again, with its pictures; another one says it is not saved 
+
+    Error: page.goto: WebKit encountered an internal error
+    Call log:
+      - navigating to "http://localhost:4321/ar", waiting until "load"
+
+
+      679 |
+      680 |     await context.setOffline(true);
+    > 681 |     await page.goto("/ar");
+          |                ^
+      682 |     await expect(page.locator("main h1")).toBeVisible();
+      683 |     await tile.scrollIntoViewIfNeeded();
+      684 |     await expect.poll(shown).toBe(true);
+        at /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/e2e/site.spec.ts:681:16
+
+    Error Context: test-results/site-without-internet-a-pa-0cb3d-er-one-says-it-is-not-saved-iphone-repeat1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-without-internet-a-pa-0cb3d-er-one-says-it-is-not-saved-iphone-repeat1/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/site-without-internet-a-pa-0cb3d-er-one-says-it-is-not-saved-iphone-repeat1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6 failed
+    [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation ────────
+    [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah 
+    [iphone] › e2e/audio.spec.ts:53:3 › audio player › keeps playing across page navigation ────────
+    [iphone] › e2e/audio.spec.ts:105:3 › audio player › changing the reciter while playing keeps playing the same surah 
+    [iphone] › e2e/site.spec.ts:657:3 › without internet › a page opened before opens again, with its pictures; another one says it is not saved 
+    [iphone] › e2e/site.spec.ts:657:3 › without internet › a page opened before opens again, with its pictures; another one says it is not saved 
+  200 passed (5.6m)
