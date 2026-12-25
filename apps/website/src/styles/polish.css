@@ -21,6 +21,13 @@ main .lead {
   line-height: 1.8;
   text-wrap: pretty;
 }
+/* Titles in the Quran's font hang lower than their line, so what follows keeps clear of them. */
+main .surah-head h1 {
+  margin-block-end: var(--space-5);
+}
+main .adhkar .dhikr {
+  margin-block-end: var(--space-4);
+}
 main h2:where(:not(:first-child)) {
   margin-block-start: var(--space-5);
 }
