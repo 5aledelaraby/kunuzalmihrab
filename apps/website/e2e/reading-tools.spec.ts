@@ -86,3 +86,29 @@ test("the ayah menu opens where the whole of it can be seen and tapped", async (
     await expect(dots).toBeFocused();
   }
 });
+
+test("the translations open inside the reading settings, and closing these gives the whole page back", async ({
+  page,
+}) => {
+  await page.goto("/en/quran");
+  await page.locator('a[href="/en/quran/112"]').first().click();
+  await expect(page).toHaveURL(/\/en\/quran\/112$/);
+  const sheet = page.locator("[data-settings] > .qc-pop");
+  await page.locator("[data-open-settings]").click();
+  await expect(sheet).toBeVisible();
+  const list = page.locator("[data-qc-translations]");
+  await list.locator("summary").click();
+  // Nothing lies over the list: a tap in it reaches it.
+  const box = list.locator(".qc-pop");
+  await expect(box).toBeVisible();
+  await box.click({ position: { x: 12, y: 12 } });
+  await expect(list).toHaveAttribute("open", "");
+  await sheet.locator(":scope > .sheet-close").click();
+  await expect(sheet).toBeHidden();
+  await expect(page.locator("html")).not.toHaveClass(/sheet-open/);
+  // The next Back leaves the surah.
+  await page.waitForTimeout(400);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/en\/quran$/);
+  await expect(page.locator("h1")).toHaveText("The Holy Quran");
+});
