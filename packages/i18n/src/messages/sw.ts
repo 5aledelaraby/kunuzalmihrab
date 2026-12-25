@@ -283,6 +283,13 @@ export const sw: Translated = {
   "player.noTiming": "Kisomo hiki hakina muda wa aya, kwa hiyo sura yote inaonyeshwa.",
   "player.backToAyah": "Aya ya {n} inasomwa",
   "search.none": "Hakuna matokeo.",
+  "search.voice": "Tafuta kwa sauti",
+  "search.voiceNow": "Sema sasa…",
+  "search.voiceCue": "Karibu",
+  "search.voiceSilent": "Hakuna kilichosikika. Bonyeza maikrofoni ujaribu tena.",
+  "search.voiceDenied":
+    "Ruhusu tovuti hii kutumia maikrofoni katika mipangilio ya kivinjari, kisha ujaribu tena.",
+  "search.voiceFailed": "Utafutaji kwa sauti haupatikani hapa kwa sasa.",
   "search.error": "Huduma ya utafutaji haikupatikana. Tafadhali jaribu tena.",
   "search.suggestions": "Mapendekezo",
   "search.recent": "Utafutaji wa karibuni",

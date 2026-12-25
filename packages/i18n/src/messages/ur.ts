@@ -284,6 +284,13 @@ export const ur: Translated = {
   "player.noTiming": "اس تلاوت میں آیات کے اوقات موجود نہیں، اس لیے پوری سورت دکھائی جا رہی ہے۔",
   "player.backToAyah": "آیت {n} کی تلاوت ہو رہی ہے",
   "search.none": "کوئی نتیجہ نہیں۔",
+  "search.voice": "آواز سے تلاش کریں",
+  "search.voiceNow": "اب بولیں…",
+  "search.voiceCue": "فرمائیے",
+  "search.voiceSilent": "کچھ سنائی نہیں دیا۔ مائیکروفون دبا کر دوبارہ کوشش کریں۔",
+  "search.voiceDenied":
+    "براؤزر کی ترتیبات میں اس سائٹ کو مائیکروفون استعمال کرنے کی اجازت دیں، پھر دوبارہ کوشش کریں۔",
+  "search.voiceFailed": "آواز سے تلاش اس وقت یہاں دستیاب نہیں۔",
   "search.error": "تلاش کی سروس تک رسائی نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
   "search.suggestions": "تجاویز",
   "search.recent": "حالیہ تلاش",

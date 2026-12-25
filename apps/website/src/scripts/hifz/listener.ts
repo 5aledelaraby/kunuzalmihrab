@@ -70,8 +70,4 @@ export interface Listener {
   renew?(): void;
 }
 
-/** iPhone and iPad, whatever the browser's name: they all run on Safari's engine. */
-export const appleTouch = () =>
-  typeof navigator !== "undefined" &&
-  (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
-    (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
+export { appleTouch } from "../../lib/web-speech";

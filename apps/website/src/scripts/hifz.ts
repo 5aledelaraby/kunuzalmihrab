@@ -372,6 +372,16 @@ function init(D: Data) {
     (e) => turn.siteAt((e as CustomEvent<{ ms?: number } | null>).detail?.ms ?? null),
     { signal: bye },
   );
+  // The search by voice in a list (voice-search.ts) needs silence and the microphone.
+  window.addEventListener(
+    "kunuz:voice",
+    (e) => {
+      const { stop } = (e as CustomEvent<{ stop: (() => void) | null }>).detail;
+      if (stop) turn.take("search", stop);
+      else turn.free("search");
+    },
+    { signal: bye },
+  );
   document.addEventListener("visibilitychange", () => void awake.apply(), { signal: bye });
 
   // iPhone lets a page play sound only from a tap, and forgets the tap while something loads: the

@@ -287,6 +287,13 @@ export const fr: Translated = {
   "player.noTiming": "Cette récitation n'a pas de minutage des versets : la sourate entière est affichée.",
   "player.backToAyah": "Le verset {n} est en cours de lecture",
   "search.none": "Aucun résultat.",
+  "search.voice": "Recherche vocale",
+  "search.voiceNow": "Parlez maintenant…",
+  "search.voiceCue": "Allez-y",
+  "search.voiceSilent": "Rien n'a été entendu. Appuyez sur le micro et réessayez.",
+  "search.voiceDenied":
+    "Autorisez ce site à utiliser le micro dans les réglages du navigateur, puis réessayez.",
+  "search.voiceFailed": "La recherche vocale n'est pas disponible ici pour le moment.",
   "search.error": "Le service de recherche est injoignable. Veuillez réessayer.",
   "search.suggestions": "Suggestions",
   "search.recent": "Recherches récentes",

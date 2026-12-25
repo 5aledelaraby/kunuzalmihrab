@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchList, listIndex, listQuery } from "../src/lib/list-search";
+import { matchList, listIndex, listQuery, spokenQuery } from "../src/lib/list-search";
 
 const hafs = ["حفص عن عاصم — مرتل", "Rewayat Hafs A'n Assem - Murattal"];
 const minshawi = listIndex(["محمد صديق المنشاوي", "Mohammed Siddiq Al-Minshawi"], hafs);
@@ -55,5 +55,42 @@ describe("finding a reciter", () => {
     expect(match(two, "2")).toBe(2);
     expect(match(twelve, "٢")).toBe(0);
     expect(match(twelve, "12")).toBe(2);
+  });
+});
+
+describe("a name said aloud", () => {
+  const names = [
+    "محمد صديق المنشاوي",
+    "محمود خليل الحصري",
+    "عبد الباسط عبد الصمد",
+    "مشاري راشد العفاسي",
+    "ماهر المعيقلي",
+    "ياسر الدوسري",
+    "عبد الله آل الشيخ",
+  ];
+  const rows = names.map((n) => listIndex([n]));
+  const heard = (...guesses: string[]) => spokenQuery(rows, names, guesses);
+
+  it.each([
+    ["الحصري", "الحصري"],
+    ["الشيخ الحصري.", "الحصري"],
+    ["عبدالباسط", "عبدالباسط"],
+    ["الحصاري", "الحصري"],
+    ["المعقلي", "المعيقلي"],
+    ["ياسر الدسري", "ياسر الدوسري"],
+    ["مشاري رشيد العفاسي", "مشاري العفاسي"],
+    ["عايز الشيخ محمد المنشاوى", "محمد المنشاوى"],
+    ["آل الشيخ", "آل الشيخ"],
+  ])("«%s» is looked for as «%s»", (said, text) => {
+    expect(heard(said)).toEqual({ text, found: true });
+    expect(rows.some((r) => matchList(r, listQuery(text)) > 0)).toBe(true);
+  });
+
+  it("takes the guess that is in the list", () => {
+    expect(heard("مشروع", "مشاري")).toEqual({ text: "مشاري", found: true });
+  });
+
+  it("gives back what is in no name as it was heard", () => {
+    expect(heard("أخبار الطقس")).toEqual({ text: "أخبار الطقس", found: false });
   });
 });

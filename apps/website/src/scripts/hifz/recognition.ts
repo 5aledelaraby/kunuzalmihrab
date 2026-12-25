@@ -2,38 +2,11 @@
  * The browser's own speech recognition (Web Speech API), as both ways of using it see it: speech.ts
  * (Chrome, Safari on a Mac) and phone.ts (iPhone and iPad).
  */
+import { speechSupported, srClass, type Result, type SR } from "../../lib/web-speech";
 import { align, sameWord } from "./align";
 import type { FailCode } from "./listener";
 
-export interface Result {
-  isFinal: boolean;
-  length: number;
-  [k: number]: { transcript: string };
-}
-export interface SR {
-  lang: string;
-  continuous: boolean;
-  interimResults: boolean;
-  maxAlternatives: number;
-  start(): void;
-  stop(): void;
-  abort(): void;
-  onstart: (() => void) | null;
-  onaudiostart: (() => void) | null;
-  onspeechstart: (() => void) | null;
-  onresult: ((e: { resultIndex: number; results: ArrayLike<Result> }) => void) | null;
-  onerror: ((e: { error: string }) => void) | null;
-  onend: (() => void) | null;
-}
-type SRClass = new () => SR;
-export const srClass = (): SRClass | undefined =>
-  typeof window === "undefined"
-    ? undefined
-    : ((window as unknown as { SpeechRecognition?: SRClass; webkitSpeechRecognition?: SRClass })
-        .SpeechRecognition ??
-      (window as unknown as { webkitSpeechRecognition?: SRClass }).webkitSpeechRecognition);
-
-export const speechSupported = () => !!srClass();
+export { speechSupported, srClass, type Result, type SR };
 
 /** A recognizer that hears Arabic, goes on through silences and shows the words as they are said. */
 export function recognizer(): SR {

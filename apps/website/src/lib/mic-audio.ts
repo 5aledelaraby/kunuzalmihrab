@@ -89,6 +89,13 @@ export const micFree = () => held;
 /** On iPhone a recognition round may be kept waiting (hifz/phone.ts): it makes room when asked. */
 let makeRoom: () => void = () => undefined;
 export const lendMic = (f: () => void) => void (makeRoom = f);
+export const freeMic = () => makeRoom();
+
+/** Hears with a round that is already open, when there is one; what it returns stops hearing. */
+type Keeper = (said: (sure: string[], interim: string[]) => void, failed: () => void) => (() => void) | null;
+let keeper: Keeper = () => null;
+export const keepRound = (f: Keeper) => void (keeper = f);
+export const hearWithRound: Keeper = (said, failed) => keeper(said, failed);
 
 /**
  * getUserMedia that gives up after `ms` (it can hang on some phones), so the page can say so. A
