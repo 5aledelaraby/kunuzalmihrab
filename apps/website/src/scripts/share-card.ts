@@ -39,7 +39,7 @@ function img(src: string): Promise<HTMLImageElement | null> {
 }
 let art: Promise<(HTMLImageElement | null)[]> | null = null;
 const loadArt = () =>
-  (art ??= Promise.all(["/brand/share-palm.png", "/brand/share-wheat.png", "/brand/mark.svg"].map(img)));
+  (art ??= Promise.all(["/brand/share-palm.webp", "/brand/share-wheat.png", "/brand/mark.svg"].map(img)));
 
 /** The mihrab's outline: straight sides and a pointed arch, `d` pixels inside the outer line. */
 function archPath(ctx: CanvasRenderingContext2D, d: number) {
