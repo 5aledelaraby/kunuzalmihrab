@@ -126,6 +126,15 @@ test("the library opens in every language, and its books in Arabic and English",
   await expect(page.locator(".bk-subject").first()).toHaveAttribute("href", /^\/en\/books\/subject\//);
   const res = await request.get("/en/books/riyad-salihin");
   expect(res.ok()).toBe(true);
+  // An address made up from another language's, and one of a book that was taken out.
+  for (const [from, to] of [
+    ["/fr/books/riyad-salihin", "/en/books/riyad-salihin"],
+    ["/fr/encyclopedia/zakah", "/en/encyclopedia/zakah"],
+    ["/ar/books/hujjat-allah-baligha", "/ar/books/subject/usul"],
+  ] as const) {
+    await page.goto(from);
+    await expect(page).toHaveURL(to);
+  }
 });
 
 test("a book's title is worded the way people search for it", async ({ page }) => {
