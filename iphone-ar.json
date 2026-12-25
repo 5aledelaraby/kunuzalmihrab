@@ -1,0 +1,37 @@
+{
+ "path": "/ar",
+ "status": 200,
+ "errors": [],
+ "screens": 14,
+ "over": 0,
+ "h1Top": 445,
+ "selects": [],
+ "inputs": 0,
+ "small": {
+  "summary.": [
+   1,
+   "301x22 «أجهزة أخرى»"
+  ],
+  "a.chip-link.chip-strong": [
+   1,
+   "104x34 «☰ قائمة السور»"
+  ],
+  "a.chip-link": [
+   6,
+   "58x34 «البقرة»"
+  ],
+  "a.daily-ref": [
+   1,
+   "85x22 «سورة البقرة · ٢٦٥»"
+  ],
+  "a.": [
+   4,
+   "59x25 «عرض الكل»"
+  ]
+ },
+ "lists": [
+  "ul.grid.list:114",
+  "ul.grid.plain:28"
+ ],
+ "links": 177
+}

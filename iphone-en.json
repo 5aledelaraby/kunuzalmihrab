@@ -1,0 +1,37 @@
+{
+ "path": "/en",
+ "status": 200,
+ "errors": [],
+ "screens": 15,
+ "over": 0,
+ "h1Top": 485,
+ "selects": [],
+ "inputs": 0,
+ "small": {
+  "summary.": [
+   1,
+   "301x22 «Other devices»"
+  ],
+  "a.chip-link.chip-strong": [
+   1,
+   "105x34 «☰ Surah list»"
+  ],
+  "a.chip-link": [
+   6,
+   "102x34 «Al-Baqarah»"
+  ],
+  "a.daily-ref": [
+   1,
+   "109x22 «Al-Baqarah 2:265»"
+  ],
+  "a.": [
+   4,
+   "47x25 «See all»"
+  ]
+ },
+ "lists": [
+  "ul.grid.list:114",
+  "ul.grid.plain:28"
+ ],
+ "links": 177
+}

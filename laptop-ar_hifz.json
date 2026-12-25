@@ -1,0 +1,33 @@
+{
+ "path": "/ar/hifz",
+ "status": 200,
+ "errors": [],
+ "screens": 6,
+ "over": 0,
+ "h1Top": 290,
+ "selects": [
+  "student:1 fs16px",
+  "surah:114 fs16px",
+  "from:7 fs16px",
+  "to:7 fs16px",
+  "page:604 hidden fs16px",
+  "reciter:0 fs16px",
+  "extSurah:114 hidden fs16px",
+  "extFrom:7 hidden fs16px",
+  "extTo:7 hidden fs16px",
+  "target:144 hidden fs16px"
+ ],
+ "inputs": 0,
+ "small": {
+  "summary.": [
+   2,
+   "1118x26 «كيف تستخدم صفحة الحف»"
+  ],
+  "button.hz-sim-btn": [
+   2,
+   "99x36 «≈ ٦ آيات متشابهة»"
+  ]
+ },
+ "lists": [],
+ "links": 16
+}
