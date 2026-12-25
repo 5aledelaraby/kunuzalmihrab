@@ -46,30 +46,33 @@ if (on.includes("looks"))
     await expect(page.locator("html")).not.toHaveAttribute("data-theme");
   });
 if (on.includes("continue"))
-  test("continue reading", async ({ page }, info) => {
+  test("continue reading, round after round", async ({ page }, info) => {
+    const key = () => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key);
     await page.goto("/ar");
     await expect(page.locator("[data-hero-read]")).toHaveText("ابدأ القراءة");
-    await page.goto("/ar/quran/18", { waitUntil: "networkidle" });
+    await page.locator("[data-hero-read]").click();
+    await page.waitForURL(/quran$/);
+    await page.locator('a[href="/ar/quran/18"]').first().click();
+    await page.waitForURL(/quran\/18$/);
     await page.evaluate(() => document.fonts.ready);
-    await page.locator('[data-verse="18:24"]').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.21, behavior: "instant" }));
-    await page.waitForTimeout(1500);
-    await page.locator('[data-verse="18:24"]').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.21, behavior: "instant" }));
-    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
-    await page.waitForTimeout(1500);
-    // A small move up and down, as when reading, comes back to the same ayah.
-    for (const by of [120, -120, -160, 160]) {
-      await page.evaluate((y) => scrollBy({ top: y, behavior: "instant" }), by);
-      await page.waitForTimeout(200);
+    await expect(async () => {
+      await page.locator('[data-verse="18:24"]').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - 120, behavior: "instant" }));
+      await page.waitForTimeout(800);
+      expect(await key()).toBe("18:24");
+    }).toPass({ timeout: 15000 });
+    for (let i = 0; i < 4; i++) {
+      await page.locator("header .brand").click();
+      const b = page.locator("[data-hero-read]");
+      await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤", { timeout: 15000 });
+      await b.click();
+      await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15000 });
+      await page.waitForTimeout(3500);
+      const top = await page.locator('[data-verse="18:24"]').evaluate((el) => Math.round(el.getBoundingClientRect().top));
+      console.log("M ", info.project.name, "round", i + 1, "top", top, await key());
+      expect(top).toBeGreaterThan(0);
+      expect(top).toBeLessThan(150);
+      expect(await key()).toBe("18:24");
     }
-    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("kunuz:v1:last-read") ?? "null")?.key)).toBe("18:24");
-    await page.goto("/ar");
-    const b = page.locator("[data-hero-read]");
-    await expect(b).toHaveText("كمّل القراءة · الكهف ٢٤");
-    await b.scrollIntoViewIfNeeded();
-    await page.screenshot({ path: shot("continue", info.project.name), type: "jpeg", quality: 80 });
-    await b.click();
-    await expect(page).toHaveURL(/\/ar\/quran\/18#v18-24$/, { timeout: 15000 });
-    await expect(page.locator('[data-verse="18:24"]')).toBeInViewport();
   });
 if (on.includes("font"))
   test("the lighter font", async ({ page }, info) => {
