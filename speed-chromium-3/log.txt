@@ -1,0 +1,20 @@
+run a /fa 1062 1 div.ig-body > div.ig-step > ol > li
+run b /fa 1059 0.97 div.ig-body > div.ig-step > ol > li
+run a /fa 1053 1 div.ig-body > div.ig-step > ol > li
+run b /fa 1050 0.98 div.ig-body > div.ig-step > ol > li
+run a /fa 1059 1 div.ig-body > div.ig-step > ol > li
+run b /fa 1062 0.97 div.ig-body > div.ig-step > ol > li
+run a /fa 1057 1 div.ig-body > div.ig-step > ol > li
+run b /fa 1050 0.97 div.ig-body > div.ig-step > ol > li
+run a /fa 1065 1 div.ig-body > div.ig-step > ol > li
+run b /fa 1064 0.97 div.ig-body > div.ig-step > ol > li
+run a /fa 1057 1 div.ig-body > div.ig-step > ol > li
+run b /fa 1051 0.97 div.ig-body > div.ig-step > ol > li
+run a /fa 1050 1 div.ig-body > div.ig-step > ol > li
+run b /fa 1052 0.97 div.ig-body > div.ig-step > ol > li
+run a /fa 1051 1 div.ig-body > div.ig-step > ol > li
+run b /fa 1056 0.97 div.ig-body > div.ig-step > ol > li
+run a /fa 1051 1 div.ig-body > div.ig-step > ol > li
+run b /fa 1080 0.96 div.ig-body > div.ig-step > ol > li
+a /fa {"score":100,"fcp":1057,"lcp":1057,"tbt":43,"cls":0.02,"si":1666,"kb":518,"js":106,"css":18,"font":150,"img":216,"el":0,"doc":25,"fetch":1,"req":87}
+b /fa {"score":97,"fcp":1056,"lcp":1056,"tbt":0,"cls":0.102,"si":1941,"kb":494,"js":106,"css":18,"font":125,"img":216,"el":0,"doc":26,"fetch":1,"req":87}

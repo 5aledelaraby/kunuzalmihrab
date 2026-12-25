@@ -1,0 +1,20 @@
+run a /ar/hadith 1065 1 body > main#content > div.reading > p.lead
+run b /ar/hadith 1059 1 body > main#content > div.reading > p.lead
+run a /ar/hadith 1053 1 body > main#content > div.reading > p.lead
+run b /ar/hadith 1051 1 body > main#content > div.reading > p.lead
+run a /ar/hadith 1053 1 body > main#content > div.reading > p.lead
+run b /ar/hadith 1052 1 body > main#content > div.reading > p.lead
+run a /ar/hadith 1056 1 body > main#content > div.reading > p.lead
+run b /ar/hadith 1055 1 body > main#content > div.reading > p.lead
+run a /ar/hadith 1051 1 body > main#content > div.reading > p.lead
+run b /ar/hadith 1056 1 body > main#content > div.reading > p.lead
+run a /ar/hadith 1054 1 body > main#content > div.reading > p.lead
+run b /ar/hadith 1050 1 body > main#content > div.reading > p.lead
+run a /ar/hadith 1055 1 body > main#content > div.reading > p.lead
+run b /ar/hadith 1050 1 body > main#content > div.reading > p.lead
+run a /ar/hadith 1052 1 body > main#content > div.reading > p.lead
+run b /ar/hadith 1057 1 body > main#content > div.reading > p.lead
+run a /ar/hadith 1056 1 body > main#content > div.reading > p.lead
+run b /ar/hadith 1050 1 body > main#content > div.reading > p.lead
+a /ar/hadith {"score":100,"fcp":1054,"lcp":1054,"tbt":15,"cls":0.01,"si":1964,"kb":246,"js":104,"css":16,"font":105,"img":0,"el":0,"doc":19,"fetch":1,"req":46}
+b /ar/hadith {"score":100,"fcp":1052,"lcp":1052,"tbt":2,"cls":0.015,"si":1927,"kb":221,"js":104,"css":16,"font":80,"img":0,"el":0,"doc":19,"fetch":1,"req":46}
