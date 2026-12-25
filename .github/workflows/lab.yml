@@ -1,0 +1,161 @@
+name: Lab look and speed (temporary)
+on:
+  push:
+    branches: ["lab/polish"]
+permissions:
+  contents: write
+concurrency:
+  group: lab-polish-${{ github.sha }}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      builds: ${{ steps.p.outputs.builds }}
+      work: ${{ steps.p.outputs.work }}
+      any: ${{ steps.p.outputs.any }}
+      suite: ${{ steps.p.outputs.suite }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: node lab/plan.mjs >> "$GITHUB_OUTPUT"
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix: ${{ fromJson(needs.plan.outputs.builds) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          path: site
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: site/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: site
+      - run: bash scripts/fetch-private-data.sh
+        working-directory: site
+        env:
+          DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
+      - name: Build the way production does
+        working-directory: site
+        run: |
+          pnpm db:seed:generate > /dev/null
+          pnpm --filter @mihrab/website build > /tmp/build.log 2>&1 || { tail -60 /tmp/build.log; exit 1; }
+          tail -5 /tmp/build.log
+          cd apps/website && find dist -type f | wc -l && tar --zstd -cf /tmp/dist.tar.zst dist && ls -la /tmp/dist.tar.zst
+        env:
+          MIHRAB_ENV: production
+          MIHRAB_PUBLISH_PENDING: "true"
+          SITE_URL: https://kunuzalmihrab.com
+          PUBLIC_API_URL: https://kunuzalmihrab.com
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.name }}
+          path: /tmp/dist.tar.zst
+          retention-days: 1
+          compression-level: 0
+  go:
+    needs: [plan, build]
+    if: needs.plan.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.work) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          path: /tmp/d
+      - name: Tools
+        run: |
+          for n in a b; do [ -f /tmp/d/dist-$n/dist.tar.zst ] && mkdir -p /tmp/$n && tar --zstd -xf /tmp/d/dist-$n/dist.tar.zst -C /tmp/$n; done; ls /tmp/a/dist | head -3
+          mkdir -p /tmp/t && cp -r lab /tmp/t/lab && cd /tmp/t
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout lab/key.pem -out lab/cert.pem -days 2 -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost" 2>/dev/null
+          npm init -y > /dev/null && npm i --no-audit --no-fund lighthouse@13 chrome-launcher@1 playwright@1.63.0 @axe-core/playwright@4 > /dev/null
+          npx playwright install --with-deps chromium ${{ matrix.engine == 'webkit' && 'webkit' || '' }} > /dev/null
+          echo "CHROME_PATH=$(node -e 'console.log(require("playwright").chromium.executablePath())')" >> "$GITHUB_ENV"
+      - name: Work
+        env:
+          ENGINE: ${{ matrix.engine }}
+          PART: ${{ matrix.part }}
+          PARTS: ${{ matrix.parts }}
+        run: |
+          O=/tmp/out/${{ matrix.job }}-${{ matrix.engine }}-${{ matrix.part }}; mkdir -p "$O"; cd /tmp/t
+          node lab/serve.mjs /tmp/a/dist 4443 & 
+          [ -d /tmp/b/dist ] && node lab/serve.mjs /tmp/b/dist 4444 &
+          sleep 3
+          node lab/${{ matrix.job }}.mjs "$O" 2>&1 | tee "$O/log.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-${{ matrix.job }}-${{ matrix.engine }}-${{ matrix.part }}
+          path: /tmp/out
+          retention-days: 1
+  suite:
+    needs: plan
+    if: needs.plan.outputs.suite != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.suite }}
+      - uses: actions/checkout@v4
+        with:
+          path: .lab
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: bash scripts/fetch-private-data.sh
+        env:
+          DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
+      - run: pnpm --filter @mihrab/website exec playwright install --with-deps webkit > /dev/null
+      - run: |
+          pnpm db:seed:generate > /dev/null
+          pnpm --filter @mihrab/api db:local:reset > /dev/null
+          pnpm --filter @mihrab/website build > /tmp/build.log 2>&1 || { tail -50 /tmp/build.log; exit 1; }
+      - run: |
+          mkdir -p "/tmp/out/suite"
+          cat > apps/website/playwright.webkit.config.ts <<'X'
+          import { devices } from "@playwright/test";
+          import base from "./playwright.config";
+          export default { ...base, retries: 1, projects: [{ name: "iphone", use: { ...devices["iPhone 15 Pro"] } }] };
+          X
+          cd apps/website && pnpm exec playwright test -c playwright.webkit.config.ts 2>&1 | tee /tmp/out/suite/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-suite
+          path: /tmp/out
+          retention-days: 1
+  collect:
+    needs: [go, suite]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: out-*
+          merge-multiple: true
+          path: /tmp/out
+      - run: |
+          cd /tmp/out && git init -q && git config user.name lab && git config user.email lab@users.noreply.github.com
+          git add -A && git commit -qm "lab results"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/lab-results/polish-${{ github.run_number }}
