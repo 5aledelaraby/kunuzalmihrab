@@ -230,6 +230,14 @@ function order<T>(branches: T[]): T[] {
     };
 
     const open = (wanted: HTMLElement) => {
+      if (wanted.hasAttribute("data-open")) {
+        draw(wanted);
+        return;
+      }
+      if (wanted.hasAttribute("data-open")) {
+        draw(wanted);
+        return;
+      }
       for (const cluster of clusters) {
         const isOpen = cluster === wanted;
         cluster.toggleAttribute("data-open", isOpen);
@@ -320,9 +328,13 @@ function order<T>(branches: T[]): T[] {
   }
   .cluster {
     position: relative;
-    display: none;
+    display: grid;
     justify-items: center;
     gap: 8px;
+  }
+  /* Before the script runs, every group is open on the page, so every link works without it. */
+  .clusters[data-ready] .cluster:not([data-open]) {
+    display: none;
   }
   .hub-disc {
     display: grid;
