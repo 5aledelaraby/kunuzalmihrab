@@ -39,6 +39,12 @@ for (const [lang, side] of [
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
       ).toBeLessThanOrEqual(0);
+      const edges = await page.locator(".site-header .bar").evaluate((bar) => {
+        const all = [...bar.querySelectorAll("a, summary, .actions > button")].map((el) => el.getBoundingClientRect());
+        const seen = all.filter((r) => r.width > 0);
+        return [Math.min(...seen.map((r) => r.left)), innerWidth - Math.max(...seen.map((r) => r.right))];
+      });
+      expect(Math.min(...edges), `header at ${width}`).toBeGreaterThanOrEqual(0);
     }
   });
 

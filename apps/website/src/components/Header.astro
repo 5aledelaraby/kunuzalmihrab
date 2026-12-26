@@ -255,6 +255,21 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
       block-size: 1.15rem;
     }
   }
+  /* The narrowest phones: the name gives way to the buttons, never the other way round. */
+  @media (max-width: 24rem) {
+    .actions {
+      gap: var(--space-1);
+    }
+    .brand :global(.wm-name) {
+      block-size: 20px;
+      inline-size: auto;
+    }
+  }
+  @media (max-width: 21rem) {
+    .on-night .brand :global(.wm-name) {
+      display: none;
+    }
+  }
   /* On phones the bottom tab bar replaces this menu. */
   @media (max-width: 48rem) {
     .main-nav {

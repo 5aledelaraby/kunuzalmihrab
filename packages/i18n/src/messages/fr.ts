@@ -62,7 +62,7 @@ export const fr: Translated = {
   "home.surahList": "Liste des sourates",
   "home.hear": "Écouter et lire",
   "home.goOn": "Reprendre",
-  "home.line": "Le Saint Coran et ses sciences : lire, écouter, mémoriser",
+  "home.line": "Le Saint Coran et ses sciences : lire, écouter, mémoriser",
   "home.noNet": "Pas d'internet",
   "rb.page": "Page",
   "rb.juz": "Juz",
