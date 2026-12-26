@@ -1,0 +1,108 @@
+---
+import { sectionHref } from "../lib/site";
+import type { Locale } from "@mihrab/i18n";
+import type { ImageMetadata } from "astro";
+import ColorIcon from "./ColorIcon.astro";
+
+interface Props {
+  locale: Locale;
+  sections: { href: string; label: string; img?: ImageMetadata }[];
+  extra?: boolean;
+}
+const { locale, sections, extra = false } = Astro.props;
+---
+
+<ul class="section-grid" data-home-sections={extra ? "extra" : "primary"}>
+  {
+    sections.map(({ href, label, img }) => (
+      <li>
+        <a href={sectionHref(locale, href)}>
+          <span class="disc">
+            {img ? <img src={img.src} width="56" height="56" alt="" loading="lazy" decoding="async" /> : <ColorIcon href={href} size={56} />}
+          </span>
+          <span class="label">{label}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .section-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    max-inline-size: 40rem;
+    margin: 0 auto;
+    padding: 0 16px;
+    list-style: none;
+  }
+  .section-grid li {
+    display: grid;
+  }
+  .section-grid a {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    justify-items: center;
+    gap: 8px;
+    min-block-size: 112px;
+    padding: 8px 4px;
+    border-radius: 12px;
+    color: var(--home-em);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    text-align: center;
+    text-decoration: none;
+  }
+  .section-grid a:active {
+    background: var(--home-chip);
+  }
+  .label {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  .disc {
+    display: grid;
+    place-items: center;
+    inline-size: 72px;
+    block-size: 72px;
+    border-radius: 50%;
+    background: linear-gradient(160deg, var(--ground-top), var(--ground-mid));
+  }
+  :global(html[data-theme="dark"]) .disc {
+    background: none;
+  }
+  .disc :global(img) {
+    inline-size: 56px;
+    block-size: 56px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgb(2 44 39 / 0.4));
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .section-grid a:hover {
+      background: var(--home-chip);
+    }
+  }
+  @media (min-width: 56rem) {
+    .section-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 16px;
+      max-inline-size: 64rem;
+      padding-inline: 24px;
+    }
+    .section-grid a {
+      min-block-size: 136px;
+      font-size: 16px;
+      line-height: 24px;
+    }
+    .disc {
+      inline-size: 88px;
+      block-size: 88px;
+    }
+    .disc :global(img) {
+      inline-size: 64px;
+      block-size: 64px;
+    }
+  }
+</style>

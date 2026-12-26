@@ -1,23 +1,43 @@
-/**
- * The home page (owner brief 2026-12-26): the name, one line, one button, four sections, the ayah of the day, and
- * the two quiet links. Nothing else.
- */
+/** The opening keeps one main action, then the section shortcuts and the ayah of the day. */
 import { expect, test } from "@playwright/test";
 
-test("the home page is the name, one line, one button, four sections and the ayah of the day", async ({
+test("the home page has one main action, compact section shortcuts and the ayah of the day", async ({
   page,
 }) => {
   await page.goto("/ar");
   await expect(page.locator("main h1")).toHaveText("كنوز المحراب");
   await expect(page.locator("main .hear")).toHaveText("اسمع واقرأ");
-  await expect(page.locator("[data-home-sections] a")).toHaveText([
+  const primary = page.locator('[data-home-sections="primary"] a');
+  await expect(primary).toHaveText([
     "مواقيت الصلاة",
     "الأذكار",
     "الأحاديث",
     "الكتب والموسوعة",
+    "القرآن الكريم",
+    "القبلة",
+    "القرّاء",
+    "إذاعة القرآن",
+    "أسماء الله الحسنى",
+    "التاريخ الهجري",
+    "الحفظ والتسميع",
+    "تعليم التجويد",
   ]);
-  // The seven of the opening, and the ayah of the day's own: its reference, listen and share.
-  await expect(page.locator("main a, main button")).toHaveCount(10);
+  await expect(primary.filter({ hasText: "القبلة" })).toHaveAttribute("href", "/ar/qibla");
+  const extra = page.locator('[data-home-sections="extra"]');
+  await expect(extra).toBeHidden();
+  const toggle = page.locator("main summary", { hasText: "المزيد" });
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(extra).toBeVisible();
+  await expect(extra.locator('a[href="/ar/books"]')).toBeVisible();
+  await expect(extra.locator('a[href="/ar/tajweed/practice"]')).toBeVisible();
+  const links = await page
+    .locator("[data-home-sections] a")
+    .evaluateAll((items) => items.map((item) => item.getAttribute("href")));
+  expect(links).toHaveLength(32);
+  expect(new Set(links).size).toBe(links.length);
+  await page.keyboard.press("Enter");
+  await expect(extra).toBeHidden();
   await expect(page.locator("[data-daily-text]")).not.toBeEmpty();
   await page.locator("main a", { hasText: "كل الأقسام" }).click();
   await expect(page).toHaveURL(/\/ar\/explore$/);
@@ -59,7 +79,7 @@ for (const [lang, side] of [
   test(`nothing goes past the sides of the screen, small phones too (${lang})`, async ({ page }) => {
     for (const width of [320, 402, 700, 1366]) {
       await page.setViewportSize({ width, height: 700 });
-      await page.goto(`/${lang}`);
+      await page.goto(`/${lang}`, { waitUntil: "domcontentloaded" });
       await expect(page.locator("html")).toHaveAttribute("dir", side);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),

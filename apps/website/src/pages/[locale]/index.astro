@@ -1,8 +1,7 @@
 ---
 /**
- * The home page (owner brief 2026-12-26): the site's name, one line, one button, then four sections. Everything
- * else has its own page: the surahs and the ayah of the day are in /quran, all the sections in /explore.
- * It stays the lightest page of the site.
+ * The home page (owner brief 2026-12-26): the site's name, one line, one button, then compact shortcuts to the
+ * sections and the ayah of the day. The full directory also lives in /explore.
  */
 import { t } from "@mihrab/i18n";
 import { jsonLdScript, organizationJsonLd, websiteJsonLd } from "@mihrab/seo";
@@ -14,6 +13,7 @@ import heroSmall from "../../assets/home/hero-560.webp";
 import hero from "../../assets/home/hero-960.webp";
 import prayer from "../../assets/home/prayer-times.webp";
 import DailyAyah from "../../components/DailyAyah.astro";
+import HomeSectionGrid from "../../components/HomeSectionGrid.astro";
 import Icon from "../../components/Icon.astro";
 import Wordmark from "../../components/Wordmark.astro";
 import Base from "../../layouts/Base.astro";
@@ -23,18 +23,34 @@ import { OWNER } from "../../lib/owner";
 import { pageSeo } from "../../lib/page-seo";
 import { SITE_URL, assertLocale, localePaths, policy, sectionHref } from "../../lib/site";
 
+import { SITE_GROUPS } from "../../lib/site-groups";
+
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const names = surahs.map((s) => surahName(s, locale));
 // The encyclopedia is made in Arabic and English and leads to the books; the other languages go straight there.
 const library =
   locale === "ar" ? "الكتب والموسوعة" : locale === "en" ? "Books & encyclopedia" : t(locale, "nav.books");
-const sections: { href: string; img: ImageMetadata; label: string }[] = [
+type Section = { href: string; label: string; img?: ImageMetadata };
+const catalog = SITE_GROUPS.flatMap((group) => group.items);
+const preferred = ["/quran", "/qibla", "/reciters", "/radio", "/asmaa", "/hijri", "/hifz", "/tajweed"];
+const homeLibrary = locale === "ar" || locale === "en" ? "/encyclopedia" : "/books";
+const sections: Section[] = [
   { href: "/prayer", img: prayer, label: t(locale, "nav.prayer") },
   { href: "/adhkar", img: adhkar, label: t(locale, "nav.adhkar") },
   { href: "/hadith", img: hadith, label: t(locale, "nav.hadith") },
-  { href: locale === "ar" || locale === "en" ? "/encyclopedia" : "/books", img: books, label: library },
+  { href: homeLibrary, img: books, label: library },
 ];
+const extra: Section[] = [];
+for (const path of preferred) {
+  const item = catalog.find((entry) => entry.href === path);
+  if (item) sections.push({ href: item.href, label: t(locale, item.label) });
+}
+const featured = new Set(sections.map(({ href }) => href));
+for (const { href, label } of catalog) {
+  // Explore already has its own link below the ayah.
+  if (href !== "/explore" && !featured.has(href)) extra.push({ href, label: t(locale, label) });
+}
 ---
 
 <Base
@@ -116,20 +132,11 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     </script>
 
     <nav aria-label={t(locale, "home.sections")}>
-      <ul class="four" data-home-sections>
-        {
-          sections.map((x) => (
-            <li>
-              <a href={sectionHref(locale, x.href)}>
-                <span class="disc">
-                  <img src={x.img.src} width="72" height="72" alt="" decoding="async" />
-                </span>
-                <span>{x.label}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      <HomeSectionGrid locale={locale} sections={sections} />
+      <details class="extra-sections">
+        <summary>{t(locale, "nav.more")} <Icon name="chevron" /></summary>
+        <HomeSectionGrid locale={locale} sections={extra} extra />
+      </details>
     </nav>
     {/* The ayah of the day: the same card as the Quran page, standing on the ground itself (owner ask 2026-12-26). */}
     {policy.quranText && <DailyAyah locale={locale} />}
@@ -226,7 +233,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
 
 <style>
   /* All sizes are steps of 8 px. The page is white in the light look (owner choice 2026-12-27): the emerald is
-     left to the name, the one button and the circles behind the four icons. The dark look keeps the emerald
+     left to the name, the one button and the circles behind the section icons. The dark look keeps the emerald
      ground, lighter behind the stone and deep behind the words (owner choice 2026-12-26), with white words.
      The colours of both looks are the --home-* tokens (styles/global.css), so nothing here is written twice. */
   :global(body:has(.home)) {
@@ -383,48 +390,38 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     color: var(--home-soft);
     cursor: default;
   }
-  .four {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin: 0;
-    padding: 0 16px;
-    list-style: none;
+  .extra-sections {
+    margin-block-start: 8px;
   }
-  .four a {
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    gap: 16px;
-    min-block-size: 144px;
-    padding: 8px;
-    border-radius: 16px;
+  .extra-sections summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: max-content;
+    min-block-size: 44px;
+    margin: 0 auto;
+    padding-inline: 16px;
+    border-radius: 12px;
     color: var(--home-em);
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
-    line-height: 24px;
-    text-align: center;
-    text-decoration: none;
+    list-style: none;
+    cursor: pointer;
   }
-  .four a:active {
-    background: var(--home-chip);
+  .extra-sections summary::-webkit-details-marker {
+    display: none;
   }
-  /* The emerald the page used to be, kept behind each icon: the white 3D icons need it to read on white. */
-  .four .disc {
-    display: grid;
-    place-items: center;
-    padding: 16px;
-    border-radius: 50%;
-    background: linear-gradient(160deg, var(--ground-top), var(--ground-mid));
+  .extra-sections summary :global(svg) {
+    inline-size: 12px;
+    block-size: 12px;
+    rotate: -90deg;
   }
-  /* In the dark look the ground itself is emerald, so the circle has nothing to add. */
-  :global(html[data-theme="dark"]) .four .disc {
-    background: none;
+  .extra-sections[open] summary :global(svg) {
+    rotate: 90deg;
   }
-  .four img {
-    inline-size: 80px;
-    block-size: 80px;
-    filter: drop-shadow(0 8px 8px rgb(2 44 39 / 0.4));
+  .extra-sections[open] summary {
+    margin-block-end: 8px;
   }
   .more {
     display: grid;
@@ -504,7 +501,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     .hear:not([data-state="error"], [data-state="none"]):hover {
       background: color-mix(in srgb, var(--home-main-bg) 88%, #000);
     }
-    .four a:hover {
+    .extra-sections summary:hover {
       background: var(--home-chip);
     }
     .more a:hover {
@@ -548,21 +545,6 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     }
     .hear {
       margin-block-start: 32px;
-    }
-    .four {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-      max-inline-size: 1248px;
-      margin-inline: auto;
-      padding: 0 24px;
-    }
-    .four a {
-      min-block-size: 184px;
-      font-size: 20px;
-    }
-    .four img {
-      inline-size: 88px;
-      block-size: 88px;
     }
     .more {
       display: flex;
