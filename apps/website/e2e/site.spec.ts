@@ -740,7 +740,7 @@ test.describe("without internet", () => {
     await page.goto("/ar");
     await page.evaluate(async () => {
       // Left behind by an earlier version of the service worker.
-      const pages = await caches.open("kunuz-v2-pages");
+      const pages = await caches.open("kunuz-v3-pages");
       await pages.put("/qf-user/v1/notes", new Response("[]"));
       await navigator.serviceWorker.register("/sw.js");
       if (!navigator.serviceWorker.controller)

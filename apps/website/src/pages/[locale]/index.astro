@@ -8,7 +8,7 @@ import { t } from "@mihrab/i18n";
 import { jsonLdScript, organizationJsonLd, websiteJsonLd } from "@mihrab/seo";
 import type { ImageMetadata } from "astro";
 import adhkar from "../../assets/home/adhkar.webp";
-import encyclopedia from "../../assets/home/encyclopedia.webp";
+import books from "../../assets/home/books.webp";
 import hadith from "../../assets/home/hadith.webp";
 import heroSmall from "../../assets/home/hero-560.webp";
 import hero from "../../assets/home/hero-960.webp";
@@ -32,7 +32,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
   { href: "/prayer", img: prayer, label: t(locale, "nav.prayer") },
   { href: "/adhkar", img: adhkar, label: t(locale, "nav.adhkar") },
   { href: "/hadith", img: hadith, label: t(locale, "nav.hadith") },
-  { href: locale === "ar" || locale === "en" ? "/encyclopedia" : "/books", img: encyclopedia, label: library },
+  { href: locale === "ar" || locale === "en" ? "/encyclopedia" : "/books", img: books, label: library },
 ];
 ---
 

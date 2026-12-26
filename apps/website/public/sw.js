@@ -9,7 +9,7 @@
 //   page (src/lib/offline-audio.ts) and played from there, with byte ranges, also offline.
 // Bump VERSION to drop every saved copy on the next visit.
 
-const VERSION = "kunuz-v2"; // cache names; keep in step with src/scripts/offline-warm.ts
+const VERSION = "kunuz-v3"; // cache names; keep in step with src/scripts/offline-warm.ts
 const PAGES = `${VERSION}-pages`;
 const STATIC = `${VERSION}-static`;
 const AUDIO = "kunuz-audio"; // survives VERSION changes: downloads are the listener's

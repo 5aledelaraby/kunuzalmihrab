@@ -43,12 +43,13 @@ export type SectionIcon =
 /**
  * img: the section's coloured picture, used where sections are listed as tiles; the line icon stays
  * for small places. "s/…" = the site's own 3D section icon pack in public/icons/s (owner's pack
- * «Kunuz Al Mihrab 3D Icon Pack», added 2026-12-24, resized to 160 px WebP); "k/…" = the site's
+ * «Kunuz Al Mihrab 3D Icon Pack», added 2026-12-24, its green turned to the
+ * site's emerald on 2026-12-26, 160 px WebP; made by tools/blender in the branch tools/blender-icons); "k/…" = the site's
  * earlier 3D pictures in public/icons/k (made for the site with Canva's image generator, owned by
  * the site); other names = public/icons/c (Microsoft Fluent Emoji 3D, MIT licence).
  */
 export const SECTION_STYLE: Record<string, { icon: SectionIcon; img: string }> = {
-  "": { icon: "homeV", img: "k/home" },
+  "": { icon: "homeV", img: "s/home" },
   "/quran": { icon: "quran", img: "s/quran" },
   "/quran/page": { icon: "mushaf", img: "s/mushaf" },
   "/hifz": { icon: "brain", img: "s/memorisation" },
@@ -57,7 +58,7 @@ export const SECTION_STYLE: Record<string, { icon: SectionIcon; img: string }> =
   "/khatma": { icon: "khatma", img: "s/khatmah" },
   "/prayer": { icon: "mosque", img: "s/prayer-times" },
   "/qibla": { icon: "compass", img: "s/qibla" },
-  "/hijri": { icon: "clock", img: "spiral_calendar" },
+  "/hijri": { icon: "clock", img: "s/hijri" },
   "/media": { icon: "film", img: "s/verse-video" },
   "/topics": { icon: "tags", img: "s/quran-topics" },
   "/duas": { icon: "handHeart", img: "s/rabbana" },
@@ -69,10 +70,10 @@ export const SECTION_STYLE: Record<string, { icon: SectionIcon; img: string }> =
   "/asmaa": { icon: "sparkle", img: "s/names-of-allah" },
   "/explore": { icon: "globe", img: "s/explore" },
   "/search": { icon: "search", img: "s/search" },
-  "/books": { icon: "libraryBooks", img: "s/encyclopedia" },
+  "/books": { icon: "libraryBooks", img: "s/books" },
   "/encyclopedia": { icon: "bookshelf", img: "s/encyclopedia" },
   "/library": { icon: "libraryBooks", img: "s/my-library" },
-  "/contact": { icon: "message", img: "envelope" },
+  "/contact": { icon: "message", img: "s/contact" },
   "/stories": { icon: "book", img: "s/quran-stories" },
   "/quran/fahras": { icon: "listView", img: "s/surah-index" },
   "/quran/juz": { icon: "pageView", img: "s/juz" },

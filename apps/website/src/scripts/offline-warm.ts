@@ -11,8 +11,8 @@
  */
 import { ui } from "../lib/ui-text";
 
-const PAGES = "kunuz-v2-pages"; // keep in step with public/sw.js
-const STATIC = "kunuz-v2-static";
+const PAGES = "kunuz-v3-pages"; // keep in step with public/sw.js
+const STATIC = "kunuz-v3-static";
 const DONE_KEY = "kunuz:v1:offline-ready";
 const SEEN_KEY = "kunuz:v1:opened"; // set once a visitor has opened a page
 const MATCH = { ignoreSearch: true, ignoreVary: true };
