@@ -128,7 +128,7 @@ jobs:
         env:
           DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
       - run: |
-          O=/tmp/out/gates; mkdir -p $O
+          set +e; O=/tmp/out/gates; mkdir -p $O
           git diff --name-only --diff-filter=d origin/main... | grep -v '\.webp$' | xargs pnpm exec prettier --write --ignore-unknown > /dev/null 2> $O/prettier.txt || true
           git diff > $O/format.patch
           pnpm typecheck > $O/typecheck.txt 2>&1; echo "typecheck $?" >> $O/log.txt
