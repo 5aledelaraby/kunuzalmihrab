@@ -364,16 +364,6 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
     color: var(--color-text);
     background: color-mix(in srgb, var(--color-text) 7%, transparent);
   }
-  /* Each section's own colour: a small dot, and the tint of the current page. */
-  .main-nav a::before {
-    content: "";
-    inline-size: 0.45rem;
-    block-size: 0.45rem;
-    margin-inline-end: 0.45rem;
-    border-radius: 50%;
-    background: var(--c, var(--color-primary));
-    flex: none;
-  }
   .main-nav a[aria-current="page"] {
     color: var(--color-text);
     background: color-mix(in srgb, var(--c, var(--color-primary)) 16%, transparent);

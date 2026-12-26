@@ -36,7 +36,7 @@
   block-size: 4px;
   background: linear-gradient(
     to right,
-    var(--color-quran-text) var(--p),
+    var(--color-primary) var(--p),
     color-mix(in srgb, var(--color-text) 14%, transparent) var(--p)
   );
   border-radius: 2px;
@@ -48,7 +48,7 @@
 }
 .player-range::-moz-range-progress {
   block-size: 4px;
-  background: var(--color-quran-text);
+  background: var(--color-primary);
 }
 .player-range::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -56,14 +56,14 @@
   block-size: 14px;
   margin-block-start: -5px;
   border-radius: 50%;
-  background: var(--color-quran-text);
+  background: var(--color-primary);
   border: 2px solid var(--color-surface);
 }
 .player-range::-moz-range-thumb {
   inline-size: 12px;
   block-size: 12px;
   border-radius: 50%;
-  background: var(--color-quran-text);
+  background: var(--color-primary);
   border: 2px solid var(--color-surface);
 }
 
@@ -144,7 +144,7 @@
   flex: none;
   padding: 0.05rem 0.5rem;
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-gold) 22%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 14%, transparent);
   color: var(--color-text);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -193,6 +193,7 @@
   block-size: 1.5rem;
 }
 .pbtn.play {
+  color: var(--color-primary);
   inline-size: 3rem;
   block-size: 3rem;
 }
@@ -392,7 +393,7 @@
 :root[dir="rtl"] .player-range::-webkit-slider-runnable-track {
   background: linear-gradient(
     to left,
-    var(--color-quran-text) var(--p),
+    var(--color-primary) var(--p),
     color-mix(in srgb, var(--color-text) 14%, transparent) var(--p)
   );
 }
@@ -423,7 +424,11 @@
   padding: var(--space-3) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom));
   border-radius: 1.4rem 1.4rem 0 0;
   background:
-    radial-gradient(100% 50% at 50% 0%, color-mix(in srgb, var(--color-gold) 16%, transparent), transparent 70%),
+    radial-gradient(
+      100% 50% at 50% 0%,
+      color-mix(in srgb, var(--color-gold) 16%, transparent),
+      transparent 70%
+    ),
     var(--color-bg);
   box-shadow: 0 -16px 50px rgb(16 24 48 / 0.25);
   text-align: center;

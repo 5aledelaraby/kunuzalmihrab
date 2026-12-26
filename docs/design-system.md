@@ -4,12 +4,12 @@ Source of truth: `packages/design-system/src/tokens.ts` → CSS variables via `t
 
 ## Brand
 
-| Token | Value     | Use                                                                          |
-| ----- | --------- | ---------------------------------------------------------------------------- |
-| Blue  | `#2450D8` | the one main colour: buttons, the current place, sections (dark: `#9DB8FF`)  |
-| Night | `#0B1440` | the dark ground behind the logo and the picture of the home page             |
-| Gold  | `#F7AC1F` | small touches only, never text on white (gold text: `#9A5F00`, `#F0B94A`)    |
-| Sky   | `#9DB8FF` | the blue on dark grounds                                                     |
+| Token | Value     | Use                                                                         |
+| ----- | --------- | --------------------------------------------------------------------------- |
+| Blue  | `#2450D8` | the one main colour: buttons, the current place, sections (dark: `#9DB8FF`) |
+| Night | `#0B1440` | the dark ground behind the logo and the picture of the home page            |
+| Gold  | `#F7AC1F` | small touches only, never text on white (gold text: `#9A5F00`, `#F0B94A`)   |
+| Sky   | `#9DB8FF` | the blue on dark grounds                                                    |
 
 Everything else is grey. Owner choice of 26 December 2026.
 

@@ -89,7 +89,9 @@ for (const [name, heardAt, words, href] of [
     await page.goto("/en");
     await expect(read(page)).toHaveText(words);
     await expect(read(page)).toHaveAttribute("href", href);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(
+      0,
+    );
   });
 
 /** Stands in for the player: notes what the page asks it to play. */

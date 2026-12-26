@@ -157,7 +157,9 @@ for (const theme of ["auto", "dark"])
     }
   });
 
-test("the settings have two looks, and whoever chose the reading one is on the light one", async ({ page }) => {
+test("the settings have two looks, and whoever chose the reading one is on the light one", async ({
+  page,
+}) => {
   await page.addInitScript(() => localStorage.setItem("kunuz:v1:theme2", JSON.stringify("sepia")));
   await page.goto("/ar/khatma");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");

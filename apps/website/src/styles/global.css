@@ -636,21 +636,9 @@ html[dir="rtl"] .breadcrumbs li:not(:last-child)::after {
   margin-block-end: 0.15rem;
 }
 
-/* ===== Modern skin (2026-12-10 redesign): dark glass, emerald glow, gold accents ===== */
+/* ===== Modern skin: a plain ground on every page (owner choice 2026-12-26: white) ===== */
 body {
-  background:
-    radial-gradient(
-      60rem 36rem at 85% -12%,
-      color-mix(in srgb, var(--color-primary) 10%, transparent),
-      transparent 65%
-    ),
-    radial-gradient(
-      48rem 30rem at -12% 8%,
-      color-mix(in srgb, var(--color-accent) 6%, transparent),
-      transparent 65%
-    ),
-    var(--color-bg);
-  background-attachment: fixed;
+  background: var(--color-bg);
 }
 h1 {
   font-weight: 800;

@@ -2085,6 +2085,12 @@ const learnChips = [
       linear-gradient(135deg, var(--hz-ink), var(--hz-brand));
     box-shadow: 0 10px 30px rgb(11 20 64 / 0.25);
   }
+  /* The band at the top stays dark, so its white words are as clear as by day. */
+  :root[data-theme="dark"] .hz-hero {
+    background:
+      radial-gradient(circle at 12% 18%, rgb(255 255 255 / 0.08) 0 2px, transparent 3px) 0 0 / 26px 26px,
+      linear-gradient(135deg, var(--color-night), #22346a);
+  }
   .hz-hero::after {
     content: "";
     position: absolute;
@@ -2204,7 +2210,7 @@ const learnChips = [
     color: #fff;
   }
   /* The blue is light in the dark colours: dark words on it. */
-  :root[data-theme="dark"] .hifz :is(.hz-chip[aria-pressed="true"], .btn-primary) {
+  :root[data-theme="dark"] .hifz :is(.hz-chip[aria-pressed="true"], .btn-primary, .hz-tabs button[aria-selected="true"], .hz-tabs button[aria-selected="true"] .hz-tab-ic) {
     color: #0b1440;
   }
   .hifz .hz-stats strong,
@@ -2279,7 +2285,7 @@ const learnChips = [
     }
   }
   .hifz .hz-end {
-    color: var(--hz-gold);
+    color: var(--color-verse-marker);
   }
   /* The bar under the text: a floating dock with a round microphone. */
   .hifz .hz-live-bar {

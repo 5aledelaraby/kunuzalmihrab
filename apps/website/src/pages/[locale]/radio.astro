@@ -74,7 +74,7 @@ const jsonLd = [{
 
           <h2 class="section-title">{T.surahs}</h2>
           <div class="stations">
-            {SURAHS.map((s, i) => (
+            {SURAHS.map((s) => (
               <button type="button" class="station" data-radio={`surah:${s.n}`}>
                 <span class="sn-c" aria-hidden="true">
                   {String(s.n).padStart(3, "0")}
@@ -167,7 +167,7 @@ const jsonLd = [{
     flex: none;
     border-radius: 50%;
     background: linear-gradient(180deg, #ffe596, var(--color-gold));
-    color: #1d150a;
+    color: var(--color-night);
   }
   .st-icon.small {
     inline-size: 2.6rem;

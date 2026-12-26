@@ -36,11 +36,16 @@ for (const [lang, side] of [
       await page.setViewportSize({ width, height: 700 });
       await page.goto(`/${lang}`);
       await expect(page.locator("html")).toHaveAttribute("dir", side);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+      ).toBeLessThanOrEqual(0);
     }
   });
 
-test("without internet the button says so, unless its page is kept on the device", async ({ page, context }) => {
+test("without internet the button says so, unless its page is kept on the device", async ({
+  page,
+  context,
+}) => {
   await page.goto("/ar");
   const hear = page.locator(".hear");
   await expect(hear).toHaveText("اسمع واقرأ");
