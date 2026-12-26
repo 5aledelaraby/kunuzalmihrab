@@ -10,6 +10,7 @@ import { t, formatNumber } from "@mihrab/i18n";
 import { ayahWord } from "../../lib/count";
 import AyahList from "../../components/AyahList.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHead from "../../components/PageHead.astro";
 import ListFilter from "../../components/ListFilter.astro";
 import Base from "../../layouts/Base.astro";
 import { ayahs } from "../../lib/data";
@@ -55,12 +56,12 @@ const jsonLd = policy.quranText ? [{
 ---
 
 <Base locale={locale} {...pageSeo(locale, "duas")} path="/duas" noindex={!policy.quranText} jsonLd={jsonLd}>
-  <div class="reading">
+  <PageHead width="reading" class="is-quran">
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/duas` }]} />
-    <header class="surah-head">
-      <h1>{title}</h1>
-      {!full && <p class="muted">{intro}</p>}
-    </header>
+    <h1>{title}</h1>
+    {!full && <p class="muted">{intro}</p>}
+  </PageHead>
+  <div class="reading">
     {full && (
       <nav aria-labelledby="qd-title">
         <h2 id="qd-title">{ar ? "أدعية الأنبياء والصالحين" : "Duas of the prophets and the righteous"}</h2>

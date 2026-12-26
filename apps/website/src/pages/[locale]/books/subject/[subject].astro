@@ -3,6 +3,7 @@
 import { formatNumber } from "@mihrab/i18n";
 import BookRow from "../../../../components/books/BookRow.astro";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import PageHead from "../../../../components/PageHead.astro";
 import ColorIcon from "../../../../components/ColorIcon.astro";
 import ListFilter from "../../../../components/ListFilter.astro";
 import Base from "../../../../layouts/Base.astro";
@@ -53,16 +54,13 @@ const jsonLd = [
 ---
 
 <Base locale={locale} title={title} description={description} path={path} jsonLd={jsonLd}>
-  <div class="container bk-shelf" style={`--c:${subject.color}`}>
+  <PageHead icon={subject.icon}>
     <Breadcrumbs locale={locale} items={[{ name: L.books, href: `/${locale}/books` }, { name, href: `/${locale}${path}` }]} />
-    <header class="bk-shelf-head">
-      <div>
-        <h1>{name}</h1>
-        <p class="lead">{ar ? subject.aboutAr : subject.aboutEn}</p>
-        <p class="muted">{count}</p>
-      </div>
-      <ColorIcon name={subject.icon} size={84} />
-    </header>
+    <h1>{name}</h1>
+    <p class="lead">{ar ? subject.aboutAr : subject.aboutEn}</p>
+    <p class="muted">{count}</p>
+  </PageHead>
+  <div class="container bk-shelf" style={`--c:${subject.color}`}>
     {books.length > 12 && <ListFilter locale={locale} items=".bk-rows > *" label={ar ? "ابحث عن كتاب أو مؤلف" : "Find a book or an author"} />}
     <div class="bk-rows">{books.map((b) => <BookRow locale={locale} book={b} />)}</div>
     <nav class="bk-chips" aria-label={W.subjects}>

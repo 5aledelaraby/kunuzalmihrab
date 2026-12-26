@@ -1,0 +1,26 @@
+---
+/**
+ * The top of an inner page: the page's path, its title and its opening words on the emerald ground of the home
+ * page, with the section's own picture in white stone and gold beside the title (public/icons/w, the emerald-page
+ * set of the icon pack). Its look is in styles/brand.css. Owner request 2026-12-26: one brand on every page.
+ */
+import { sectionStyle } from "../lib/section-style";
+
+interface Props {
+  /** The width of the page under it. */
+  width?: "container" | "reading" | "narrow";
+  /** Another section's picture ("/quran" or "s/quran"), or none. Without it, the picture of the page's own section. */
+  icon?: string | false;
+  class?: string;
+}
+const { width = "container", icon, class: extra } = Astro.props;
+const img = icon === false ? "" : !icon || icon.startsWith("/") ? sectionStyle(icon ?? Astro.url.pathname.replace(/\.html$/, "")).img : icon;
+const box = width === "narrow" ? "container narrow" : width;
+---
+
+<header class:list={["page-head", extra]}>
+  <div class:list={[box, "ph-in"]}>
+    <slot />
+    {img && <img class="ph-icon" src={`/icons/${img.replace(/^s\//, "w/")}.webp`} alt="" width="96" height="96" decoding="async" />}
+  </div>
+</header>

@@ -2,6 +2,7 @@
 /** One book of Sahih al-Bukhari or Sahih Muslim: all its hadith, with the previous and next books. */
 import { formatNumber, type Locale } from "@mihrab/i18n";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import PageHead from "../../../../components/PageHead.astro";
 import HadithList from "../../../../components/HadithList.astro";
 import Base from "../../../../layouts/Base.astro";
 import { COLLECTIONS, bookTitle, hadithCountAr, type HadithBook, type HadithCollection } from "../../../../lib/hadith-books";
@@ -60,7 +61,7 @@ const jsonLd = [
 ---
 
 <Base locale={locale} title={seo.title} description={seo.description} path={path} jsonLd={jsonLd}>
-  <div class="reading">
+  <PageHead width="reading">
     <Breadcrumbs
       locale={locale}
       items={[
@@ -71,6 +72,8 @@ const jsonLd = [
     />
     <h1>{title}</h1>
     <p class="lead">{lead}</p>
+  </PageHead>
+  <div class="reading">
     <HadithList locale={locale} hadith={b.h} source={`${cname} — ${title}`} />
     <nav class="pager" aria-label={cname}>
       {prev ? <a class="btn" rel="prev" href={`/${locale}/hadith/${c.id}/${prev.n}`}>{bookTitle(prev, ar)}</a> : <span />}

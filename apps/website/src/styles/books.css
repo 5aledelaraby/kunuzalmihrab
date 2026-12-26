@@ -74,22 +74,6 @@
 .bk-shelf section {
   margin-block-start: var(--space-6);
 }
-.bk-shelf-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-block-end: var(--space-4);
-}
-.bk-shelf-head h1 {
-  margin-block-end: var(--space-1);
-}
-.bk-shelf-head p {
-  margin-block-end: var(--space-1);
-}
-.bk-shelf-head img {
-  flex: none;
-}
 .bk-find {
   position: relative;
   display: flex;
@@ -344,11 +328,7 @@
   display: flex;
   gap: var(--space-4);
   align-items: center;
-  padding: var(--space-4);
-  margin-block: var(--space-2) var(--space-4);
-  border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, var(--color-surface-alt), var(--color-surface));
-  border: 1px solid var(--color-border);
+  margin-block-start: var(--space-2);
 }
 .bk-hero h1 {
   font-size: var(--text-xl);
@@ -370,7 +350,6 @@
 @media (max-width: 30rem) {
   .bk-hero {
     align-items: flex-start;
-    padding: var(--space-3);
     gap: var(--space-3);
   }
   .bk-hero .bk-cover-l {
@@ -569,7 +548,7 @@ html[data-bk="read"] {
   /* The book's own bar stands where the site's tabs do on phones: the player sits above it, everywhere. */
   --tabbar-h: calc(var(--touch) + 0.65rem + env(safe-area-inset-bottom));
 }
-html[data-bk="read"] :is(.site-header, .site-footer, .tabbar, .ib, .ig, .bk-about) {
+html[data-bk="read"] :is(.site-header, .site-footer, .tabbar, .ib, .ig, .page-head, .bk-about) {
   display: none !important;
 }
 html[data-bk="read"] main {

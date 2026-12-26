@@ -7,6 +7,7 @@ import { formatNumber, t } from "@mihrab/i18n";
 import { verseAnchor } from "@mihrab/quran";
 import AyahList from "../../../components/AyahList.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import Base from "../../../layouts/Base.astro";
 import { ayahByKey, surah } from "../../../lib/data";
 import { surahName } from "../../../lib/names";
@@ -90,7 +91,7 @@ const jsonLd = [
   noindex={!policy.quranText}
   jsonLd={jsonLd}
 >
-  <div class="reading">
+  <PageHead width="reading">
     <Breadcrumbs
       locale={locale}
       items={[
@@ -99,6 +100,8 @@ const jsonLd = [
       ]}
     />
     <h1>{copy.name}</h1>
+  </PageHead>
+  <div class="reading">
     <p>{copy.about}</p>
     <p class="qd-places">
       {places.map((p) => <a href={p.href}>{p.label}</a>)}

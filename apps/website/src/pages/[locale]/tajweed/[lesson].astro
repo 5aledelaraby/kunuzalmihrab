@@ -6,6 +6,7 @@
  */
 import { type Locale } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import Base from "../../../layouts/Base.astro";
 import { surahs } from "../../../lib/data";
 import { SITE_URL } from "../../../lib/site";
@@ -64,12 +65,13 @@ const jsonLd = [
   jsonLd={jsonLd}
   keywords={ar ? [lesson.ar, `شرح ${lesson.ar}`, `${lesson.ar} بالأمثلة`, "أحكام التجويد", "تعليم التجويد"] : [lesson.en, "tajweed rules", "learn tajweed"]}
 >
-  <article class="reading tl" data-surah-names={JSON.stringify(surahNames)}>
+  <PageHead width="reading">
     <Breadcrumbs locale={locale} items={[{ name: section, href: `/${locale}/tajweed` }, { name: title, href: `/${locale}/tajweed/${lesson.slug}` }]} />
     <p class="tl-kicker">{L(`الدرس ${(i + 1).toLocaleString("ar-EG")} من ${LESSONS.length.toLocaleString("ar-EG")}`, `Lesson ${i + 1} of ${LESSONS.length}`)}</p>
     <h1>{title}</h1>
     <p class="lead">{ar ? lesson.sumAr : lesson.sumEn}</p>
-
+  </PageHead>
+  <article class="reading tl" data-surah-names={JSON.stringify(surahNames)}>
     {
       lesson.wiki.length > 0 && (
         <section class="tl-sec" lang="ar" dir="rtl">

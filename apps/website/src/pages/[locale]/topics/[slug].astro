@@ -7,6 +7,7 @@
 import { LOCALES, t } from "@mihrab/i18n";
 import AyahList from "../../../components/AyahList.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import ReaderToolbar from "../../../components/ReaderToolbar.astro";
 import TajweedLegend from "../../../components/TajweedLegend.astro";
 import Base from "../../../layouts/Base.astro";
@@ -75,7 +76,7 @@ const jsonLd = policy.quranText
 ---
 
 <Base locale={locale} title={title} description={description} path={`/topics/${tp.slug}`} noindex={!policy.quranText} jsonLd={jsonLd}>
-  <div class="reading">
+  <PageHead width="reading">
     <Breadcrumbs
       locale={locale}
       items={[
@@ -84,10 +85,10 @@ const jsonLd = policy.quranText
         { name, href: `/${locale}/topics/${tp.slug}` },
       ]}
     />
-    <header class="surah-head is-titled">
-      <h1>{title}</h1>
-      <p class="muted">{description}</p>
-    </header>
+    <h1>{title}</h1>
+    <p class="muted">{description}</p>
+  </PageHead>
+  <div class="reading">
     <ReaderToolbar locale={locale} />
     {policy.quranText && <TajweedLegend locale={locale} />}
     {policy.quranText && <AyahList locale={locale} ayahs={list} surahHeaders />}

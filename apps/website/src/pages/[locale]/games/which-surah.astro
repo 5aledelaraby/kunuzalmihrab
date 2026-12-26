@@ -6,6 +6,7 @@
  */
 import { t, type MessageKey } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import Base from "../../../layouts/Base.astro";
 import { surahs } from "../../../lib/data";
 import { surahName } from "../../../lib/names";
@@ -57,7 +58,7 @@ const jsonLd = [
 ---
 
 <Base locale={locale} {...pageSeo(locale, "gameSurah")} path="/games/which-surah" jsonLd={jsonLd}>
-  <div class="reading game" data-ws data-labels={JSON.stringify(T)} data-names={JSON.stringify(names)}>
+  <PageHead width="reading">
     <Breadcrumbs
       locale={locale}
       items={[
@@ -67,6 +68,8 @@ const jsonLd = [
     />
     <h1>{T.title}</h1>
     <p class="muted">{T.intro}</p>
+  </PageHead>
+  <div class="reading game" data-ws data-labels={JSON.stringify(T)} data-names={JSON.stringify(names)}>
     {
       policy.quranText && (
         <>

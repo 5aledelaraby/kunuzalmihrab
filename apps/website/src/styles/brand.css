@@ -1,0 +1,323 @@
+/* The brand on every page (owner request, 26 Dec 2026): the home page's emerald ground at the head and the
+   foot of each page, white stone and gold on it, and white cards between them. Colours come from the tokens
+   and from --ground-top, --ground-mid and --ground-deep (global.css). The Quran's text is left as it is. */
+
+:root {
+  --chevron-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E");
+  /* Behind words on the emerald: a shade of it, so that white stays clear. */
+  --on-emerald: rgb(3 43 39 / 0.24);
+  --on-emerald-line: rgb(255 255 255 / 0.2);
+}
+
+/* ----- The head of a page (components/PageHead.astro) ----- */
+:root main:has(> .page-head),
+:root main:has(> .bk > .page-head) {
+  padding-block-start: 0;
+}
+.page-head {
+  --glow-x: 88%;
+  margin-block-end: var(--space-5);
+  padding-block: var(--space-2) var(--space-5);
+  border-end-start-radius: 1.75rem;
+  border-end-end-radius: 1.75rem;
+  background:
+    radial-gradient(18rem 14rem at var(--glow-x) 45%, rgb(255 255 255 / 0.13), transparent 72%),
+    linear-gradient(180deg, var(--ground-top), var(--ground-mid) 8rem);
+  color: #fff;
+}
+html[dir="rtl"] .page-head {
+  --glow-x: 12%;
+}
+.ph-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-4);
+  align-content: start;
+}
+.ph-in > * {
+  grid-column: 1 / -1;
+}
+.ph-in:has(> .ph-icon) > :is(h1, .tl-kicker, .hz-hero-kicker) {
+  grid-column: 1;
+}
+.ph-in > .ph-icon {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  inline-size: 5rem;
+  block-size: 5rem;
+  filter: drop-shadow(0 6px 10px rgb(3 43 39 / 0.3));
+}
+.ph-in:has(> :is(.tl-kicker, .hz-hero-kicker)) > .ph-icon {
+  grid-row: 2 / span 2;
+}
+:root .page-head h1 {
+  margin: 0;
+  color: #fff;
+  align-self: center;
+}
+:root .page-head.is-quran h1 {
+  padding-block: var(--space-2);
+  font-family: var(--font-quran);
+  font-weight: 400;
+  font-size: var(--text-2xl);
+}
+/* The short gold bar under a page's title. */
+:root .page-head .ph-in > h1::after {
+  content: "";
+  display: block;
+  inline-size: 2.75rem;
+  block-size: 0.25rem;
+  margin: 0.5rem 0 0;
+  border-radius: 1rem;
+  background: var(--color-gold);
+}
+:root .page-head .ph-in > :is(.lead, .muted, .tl-kicker, .hz-hero-kicker) {
+  margin-block: var(--space-3) 0;
+  color: #eef7f5;
+}
+:root .page-head .ph-in > :is(.tl-kicker, .hz-hero-kicker) {
+  margin-block: var(--space-2) 0;
+  color: #fff;
+}
+:root .page-head .ph-in > .muted + .muted {
+  margin-block-start: var(--space-1);
+}
+.page-head .lead {
+  font-size: var(--text-md);
+}
+:root .page-head .breadcrumbs {
+  margin-block: var(--space-1) var(--space-3);
+}
+:root .page-head .breadcrumbs :is(ol, a, [aria-current]) {
+  color: #fff;
+}
+:root .page-head a:not(.btn, .chip, .qc-pop a, .card a) {
+  color: #fff;
+}
+/* Buttons on the emerald. Panels and cards inside the head keep the page's own colours. */
+:root .page-head .btn:not(.btn-primary, .tb-play, .qc-pop .btn, .card .btn),
+:root .page-head .chip:not(.qc-pop .chip, .card .chip),
+:root .page-head .tb-meanings {
+  border: 1px solid var(--on-emerald-line);
+  background: var(--on-emerald);
+  color: #fff;
+}
+:root .page-head .btn[aria-pressed="true"]:not(.qc-pop .btn, .card .btn) {
+  border-color: #fff;
+  background: #fff;
+  color: #075c54;
+}
+.page-head :is(.qc-pop, .card) {
+  color: var(--color-text);
+}
+.page-head :is(.input, .tb-listen) {
+  border-color: transparent;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+@media (min-width: 48rem) {
+  .page-head {
+    margin-block-end: var(--space-6);
+    padding-block: var(--space-3) var(--space-6);
+  }
+  .ph-in:has(> .ph-icon) > :is(.lead, .muted) {
+    grid-column: 1;
+  }
+  .ph-in > .ph-icon {
+    grid-row: 2 / span 2;
+    inline-size: 6rem;
+    block-size: 6rem;
+  }
+  .ph-in:has(> :is(.tl-kicker, .hz-hero-kicker)) > .ph-icon {
+    grid-row: 2 / span 3;
+  }
+}
+
+/* The rows above the head stand on the same ground. */
+:root main:has(> .ig--line):not(:has(> .home)) {
+  padding-block-start: 0;
+}
+:root main > .ig--line {
+  padding-block: var(--space-1) var(--space-2);
+  background: var(--ground-top);
+}
+:root main > .ig--line .ig-fold:not([open]),
+:root[data-install="app"] main > .ig--line .ig-inner {
+  border-color: var(--on-emerald-line);
+  background: var(--on-emerald);
+  color: #fff;
+}
+:root main > .ig--line .ig-fold:not([open]) .ig-fold-ask,
+:root[data-install="app"] main > .ig--line :is(.ig-share-ask, .ig-share-note, .ig-share-close) {
+  color: #fff;
+}
+:root[data-install="app"] main > .ig--line .ig-share-btn {
+  border-color: #fff;
+  background: #fff;
+  color: #075c54;
+}
+:root main > .ig--line .ig-fold[open] {
+  background: var(--color-bg);
+}
+
+/* ----- A surah: its name in white on the emerald, the listening bar in white under it ----- */
+:root .page-head .surah-intro {
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+:root .page-head .surah-callig {
+  color: #fff;
+}
+:root .page-head .surah-intro :is(.intro-sub, .intro-desc) {
+  color: #eef7f5;
+}
+:root .page-head .tb-listen {
+  box-shadow: 0 10px 24px -10px rgb(3 43 39 / 0.55);
+}
+:root .page-head .tb-meanings :is(.tb-meanings-label, select) {
+  color: #fff;
+}
+:root .page-head .tb-meanings select {
+  --chevron: var(--chevron-white);
+}
+:root .page-head .tb-meanings option {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.page-head .tb-main,
+.page-head .tb-second {
+  justify-content: center;
+}
+/* On the pages of a juz, a hizb, a page or a topic the same field stands on white: it gets its edge. */
+.reading > .toolbar .tb-meanings {
+  flex: 0 1 auto;
+  border: 1px solid var(--color-border);
+}
+
+/* The reading bar over a surah. */
+:root .reader-bar {
+  margin-block-end: 0;
+  border-block-end: 0;
+  background: var(--ground-top);
+  color: #fff;
+}
+:root .reader-bar.is-compact {
+  box-shadow: 0 10px 24px -16px rgb(3 43 39 / 0.7);
+}
+:root .reader-bar :is(.rb-top, .rb-gear) {
+  color: #fff;
+}
+:root .reader-bar .rb-surah-btn {
+  border-color: var(--on-emerald-line);
+  background: var(--on-emerald);
+  color: #fff;
+}
+:root .reader-bar .rb-surah-btn svg {
+  background: rgb(255 255 255 / 0.18);
+  color: #fff;
+}
+:root .reader-bar .rb-tabs button {
+  color: #fff;
+  font-weight: 500;
+}
+:root .reader-bar .rb-tabs button[aria-pressed="true"] {
+  border-block-end-color: var(--color-gold);
+  color: #fff;
+  font-weight: 700;
+}
+:root .reader-bar .rb-views {
+  background: var(--on-emerald);
+}
+:root .reader-bar .rb-views button {
+  color: #fff;
+}
+:root .reader-bar .rb-views button[aria-pressed="true"] {
+  background: #fff;
+  color: #075c54;
+}
+:root .reader-bar .qc-pop {
+  color: var(--color-text);
+}
+:root .reader-bar :is(button, summary):focus-visible,
+:root .page-head :is(a, button, summary, select):focus-visible,
+:root .site-header :is(a, button, summary):focus-visible,
+:root main > .ig--line summary:focus-visible {
+  outline-color: #fff;
+}
+:root .page-head .qc-pop :focus-visible,
+:root .reader-bar .qc-pop :focus-visible,
+:root .site-header .qc-pop :focus-visible {
+  outline-color: var(--color-focus);
+}
+
+/* An ayah's number, in a small tinted field of its own. */
+.ab-key {
+  min-block-size: 2.5rem;
+  padding: 0 0.7rem;
+  border-block: 0.3rem solid transparent;
+  border-radius: 1.25rem;
+  background: var(--color-surface-alt) padding-box;
+  color: var(--color-link);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+/* ----- Cards: white with one thin edge and a soft shadow, the same everywhere ----- */
+:root:not([data-theme="dark"]) main .card,
+:root:not([data-theme="dark"]) main :is(.en-section, .en-numbers a, .en-tiles a) {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+}
+/* The gem of the logo before the title of a part of the page. */
+main :is(h2.section-title, h2.tl-h, .bk-shelf section > h2, .en section > h2)::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  margin-inline-end: 0.65rem;
+  vertical-align: 0.12em;
+  rotate: 45deg;
+  border-radius: 1px;
+  background: var(--color-gold);
+}
+
+/* ----- The foot of a page ----- */
+.site-footer {
+  --logo-mark: url("../assets/logo/mark-dark.webp");
+  --color-text-muted: #cfe6e1;
+  --color-accent: #fff;
+  --color-link: #fff;
+}
+:root body:not(:has(.home)) .site-footer {
+  /* The foot's ground goes on under the player and the bar of tabs. */
+  margin-block-end: calc(-1 * var(--foot-room));
+  padding-block: calc(var(--space-7) + 3rem) calc(var(--space-6) + var(--foot-room));
+  overflow: clip;
+  border-start-start-radius: 1.75rem;
+  border-start-end-radius: 1.75rem;
+  background: linear-gradient(180deg, var(--ground-mid), var(--ground-deep) 24rem);
+  color: #fff;
+}
+:root body:not(:has(.home)) .site-footer .foot-mark {
+  inset-block-start: var(--space-5);
+  translate: -50% 0;
+}
+:root[dir="rtl"] body:not(:has(.home)) .site-footer .foot-mark {
+  translate: 50% 0;
+}
+/* The gold thread runs through the middle of the mark. */
+:root body:not(:has(.home)) .site-footer::before {
+  inset-block-start: calc(var(--space-5) + 22px);
+}
+@media print {
+  .page-head,
+  .site-footer {
+    background: none !important;
+  }
+  :root .page-head * {
+    color: #000 !important;
+  }
+}

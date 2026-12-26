@@ -1,5 +1,6 @@
 ---
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHead from "../../components/PageHead.astro";
 import Base from "../../layouts/Base.astro";
 import { pageSeo } from "../../lib/page-seo";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
@@ -46,9 +47,11 @@ const jsonLd = [
 ---
 
 <Base locale={locale} title={seo.title} path="/terms" description={description} jsonLd={jsonLd}>
-  <div class="reading">
+  <PageHead width="reading">
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/terms` }]} />
     <h1>{title}</h1>
+  </PageHead>
+  <div class="reading">
     <ul>
       {points.map((p) => <li>{p}</li>)}
     </ul>

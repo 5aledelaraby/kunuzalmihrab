@@ -1,6 +1,7 @@
 ---
 /** All the guides: the site's sections (lib/guides.ts) and the memorization articles. */
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import Base from "../../../layouts/Base.astro";
 import { articleText, articleWords } from "../../../lib/articles-i18n";
 import { GUIDES } from "../../../lib/guides";
@@ -45,10 +46,12 @@ const jsonLd = [{
 ---
 
 <Base locale={locale} title={title} description={description} path="/guides" jsonLd={jsonLd}>
-  <div class="container guides">
+  <PageHead>
     <Breadcrumbs locale={locale} items={[{ name: L("الأدلة", "Guides"), href: `/${locale}/guides` }]} />
     <h1>{L("أدلة كنوز المحراب", "Kunuz Al Mihrab guides")}</h1>
     <p class="lead">{description}</p>
+  </PageHead>
+  <div class="container guides">
     <nav class="related-links" aria-label={L("موارد مرتبطة", "Related resources")}>
       <a href={`/${locale}/quran`}>{L("فهرس القرآن الكريم", "Quran surah index")}</a>
       <a href={`/${locale}/topics`}>{L("موضوعات القرآن", "Quran topics")}</a>

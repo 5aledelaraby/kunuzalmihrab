@@ -8,6 +8,7 @@
  */
 import { t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHead from "../../components/PageHead.astro";
 import ListFilter from "../../components/ListFilter.astro";
 import Base from "../../layouts/Base.astro";
 import { pageSeo } from "../../lib/page-seo";
@@ -55,11 +56,12 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
 ---
 
 <Base locale={locale} {...pageSeo(locale, "prayer")} path="/prayer" jsonLd={jsonLd}>
-  <div class="container narrow" data-prayer data-locale={locale} data-t={JSON.stringify(scriptText)}>
+  <PageHead width="narrow">
     <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/prayer` }]} />
     <h1>{T.title}</h1>
     <p class="lead">{T.intro}</p>
-
+  </PageHead>
+  <div class="container narrow" data-prayer data-locale={locale} data-t={JSON.stringify(scriptText)}>
     <div class="pr-place">
       <span class="pr-pin" aria-hidden="true">📍</span>
       <span class="pr-where" data-place>…</span>

@@ -6,6 +6,7 @@
 import { t } from "@mihrab/i18n";
 import AyahToolWords from "../../components/AyahToolWords.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHead from "../../components/PageHead.astro";
 import Base from "../../layouts/Base.astro";
 import { surahs } from "../../lib/data";
 import { assertLocale, localePaths } from "../../lib/site";
@@ -18,10 +19,12 @@ const names = surahs.map((s) => (ar ? s.nameArabic : s.nameSimple));
 ---
 
 <Base locale={locale} title={title} description={title} path="/bookmarks" noindex>
-  <div class="reading">
+  <PageHead width="reading">
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/bookmarks` }]} />
     <h1>{title}</h1>
     <p class="muted">{t(locale, "bookmarks.intro")}</p>
+  </PageHead>
+  <div class="reading">
     <ol class="bm-list" data-bookmarks data-locale={locale} data-remove={t(locale, "common.remove")} data-names={JSON.stringify(names)}></ol>
     <p class="notice" data-bm-empty hidden>
       {t(locale, "bookmarks.empty")}

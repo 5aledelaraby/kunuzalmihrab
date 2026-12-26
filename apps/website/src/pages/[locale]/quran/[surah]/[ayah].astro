@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { formatNumber, t } from "@mihrab/i18n";
 import AyahList from "../../../../components/AyahList.astro";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import PageHead from "../../../../components/PageHead.astro";
 import QuotedHadith from "../../../../components/QuotedHadith.astro";
 import ReaderToolbar from "../../../../components/ReaderToolbar.astro";
 import Base from "../../../../layouts/Base.astro";
@@ -112,7 +113,7 @@ const jsonLd = [{
 ---
 
 <Base locale={locale} quranText title={title} description={description} path={path} ogImage={ogImagePath} jsonLd={jsonLd}>
-  <div class="reading">
+  <PageHead width="reading" icon={false} class="is-surah">
     <Breadcrumbs
       locale={locale}
       items={[
@@ -130,6 +131,8 @@ const jsonLd = [{
       </p>
       <ReaderToolbar locale={locale} playSurah={a.surah} ayahCount={s.versesCount} />
     </section>
+  </PageHead>
+  <div class="reading">
     <AyahList locale={locale} ayahs={[a]} />
     {hadith && <QuotedHadith title={hadith.title} list={hadith.list} />}
     <p class="ayah-context">

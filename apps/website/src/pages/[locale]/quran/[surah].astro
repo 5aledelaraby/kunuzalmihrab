@@ -4,6 +4,7 @@ import { LOCALES, formatNumber, t } from "@mihrab/i18n";
 import { surahJsonLd } from "@mihrab/seo";
 import AyahList from "../../../components/AyahList.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import MushafPage from "../../../components/MushafPage.astro";
 import ReaderBar from "../../../components/ReaderBar.astro";
 import ReaderToolbar from "../../../components/ReaderToolbar.astro";
@@ -65,7 +66,7 @@ const next = n < 114 ? surahOf(n + 1) : null;
   jsonLd={[surahJsonLd({ url: `${SITE_URL}/${locale}${path}`, name: `سورة ${s.nameArabic}`, alternateName: locale === "ar" ? `Surah ${s.nameSimple}` : copy.full, position: n, inLanguage: locale, quranUrl: `${SITE_URL}/${locale}/quran` }), { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: t(locale, "nav.quran"), item: `${SITE_URL}/${locale}/quran` }, { "@type": "ListItem", position: 2, name: copy.full, item: `${SITE_URL}/${locale}${path}` }] }]}
 >
   {policy.quranText && <ReaderBar locale={locale} surah={n} page={s.pages[0]} juz={juz} hizb={firstAyah?.hizb ?? 1} />}
-  <div class="reading">
+  <PageHead width="reading" icon={false} class="is-surah">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: copy.full, href: `/${locale}${path}` }]} />
     <section class="surah-intro">
       <div class="intro-head">
@@ -78,6 +79,8 @@ const next = n < 114 ? surahOf(n + 1) : null;
       <p class="intro-desc">{intro}</p>
       <ReaderToolbar locale={locale} playSurah={n} ayahCount={s.versesCount} />
     </section>
+  </PageHead>
+  <div class="reading">
     {
       surahStories.length > 0 && (
         <nav class="surah-stories" aria-label={locale === "ar" ? "قصص في هذه السورة" : "Stories in this surah"}>

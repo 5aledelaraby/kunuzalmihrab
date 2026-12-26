@@ -1,14 +1,13 @@
 ---
 /**
- * A section's coloured picture: public/icons/s (the site's own 3D section icon pack),
- * public/icons/k (the site's earlier 3D pictures) or public/icons/c (Microsoft Fluent Emoji 3D,
- * MIT licence).
+ * A section's coloured picture, from public/icons/s (the site's own 3D section icon pack). The same
+ * pictures in white stone, for the emerald ground, are in public/icons/w (components/PageHead.astro).
  * Decorative: the link's text names the section.
  */
 import { sectionStyle } from "../lib/section-style";
 
 interface Props {
-  /** A section path such as "/hadith", or a picture name from public/icons/c. */
+  /** A section path such as "/hadith", or a picture name such as "s/hadith". */
   href?: string;
   name?: string;
   size?: number;
@@ -17,4 +16,4 @@ const { href, name, size = 32 } = Astro.props;
 const img = name ?? sectionStyle(href ?? "").img;
 ---
 
-<img class="cicon" src={`/icons/${img.includes("/") ? img : `c/${img}`}.webp`} alt="" width={size} height={size} loading="lazy" decoding="async" />
+<img class="cicon" src={`/icons/${img}.webp`} alt="" width={size} height={size} loading="lazy" decoding="async" />

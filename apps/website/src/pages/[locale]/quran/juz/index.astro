@@ -2,6 +2,7 @@
 import { formatNumber, t } from "@mihrab/i18n";
 import { verseAnchor } from "@mihrab/quran";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import PageHead from "../../../../components/PageHead.astro";
 import ListFilter from "../../../../components/ListFilter.astro";
 import Base from "../../../../layouts/Base.astro";
 import { ayahByKey, juzIndex, openingWords, rubIndex, surah as surahOf } from "../../../../lib/data";
@@ -49,10 +50,12 @@ const jsonLd = [{
 ---
 
 <Base locale={locale} title={seoTitle} path="/quran/juz" description={description} jsonLd={jsonLd}>
-  <div class="container">
+  <PageHead>
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: t(locale, "quran.juzs"), href: `/${locale}/quran/juz` }]} />
     <h1>{t(locale, "quran.juzs")}</h1>
     <p class="muted">{description}</p>
+  </PageHead>
+  <div class="container">
     <ListFilter locale={locale} items=".juz-list > li" label={locale === "ar" ? "رقم الجزء أو سورة فيه" : locale === "en" ? "Juz number, or a surah in it" : undefined} />
     <ol class="grid juz-list">
       {

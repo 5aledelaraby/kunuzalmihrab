@@ -9,6 +9,7 @@
  */
 import { t, type MessageKey } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHead from "../../components/PageHead.astro";
 import InstallSteps from "../../components/InstallSteps.astro";
 import Base from "../../layouts/Base.astro";
 import { assertLocale, localePaths } from "../../lib/site";
@@ -32,11 +33,12 @@ const T = {
 ---
 
 <Base locale={locale} title={T.title} description={T.intro} path="/install">
-  <div class="container narrow install-page">
+  <PageHead width="narrow">
     <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/install` }]} />
     <h1>{T.title}</h1>
     <p class="lead">{T.intro}</p>
-
+  </PageHead>
+  <div class="container narrow install-page">
     <figure class="install-art" aria-hidden="true">
       <svg viewBox="0 0 320 200" width="320" height="200" role="presentation">
         <rect x="96" y="14" width="128" height="172" rx="20" fill="var(--color-surface)" stroke="var(--color-border)" stroke-width="2"></rect>

@@ -5,6 +5,7 @@
  */
 import { type Locale } from "@mihrab/i18n";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import PageHead from "../../../../components/PageHead.astro";
 import Base from "../../../../layouts/Base.astro";
 import { MATN, MATN_INFO, type MatnBook } from "../../../../lib/tajweed-lessons";
 // After Base: these rules come last, so they win over the shared .card and .btn.
@@ -29,10 +30,12 @@ const sections = MATN[book].sections.map((s) => ({ ...s, start: (k += s.v.length
 ---
 
 <Base locale={locale} title={`${title} — ${section}`} description={description} path={`/tajweed/matn/${book}`}>
-  <article class="reading tl">
+  <PageHead width="reading">
     <Breadcrumbs locale={locale} items={[{ name: section, href: `/${locale}/tajweed` }, { name: title, href: `/${locale}/tajweed/matn/${book}` }]} />
     <h1>{title}</h1>
     <p class="lead">{description}</p>
+  </PageHead>
+  <article class="reading tl">
     {
       sections.map((s) => (
         <section class="card tl-matn">

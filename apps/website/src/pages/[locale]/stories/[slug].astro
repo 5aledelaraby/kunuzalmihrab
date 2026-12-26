@@ -6,6 +6,7 @@
  */
 import AyahList from "../../../components/AyahList.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import TajweedLegend from "../../../components/TajweedLegend.astro";
 import Base from "../../../layouts/Base.astro";
 import { ayahs, surah as surahOf } from "../../../lib/data";
@@ -80,7 +81,7 @@ const jsonLd = policy.quranText
 ---
 
 <Base locale={locale} title={title} description={description} path={`/stories/${story.id}`} noindex={!policy.quranText} jsonLd={jsonLd}>
-  <div class="reading">
+  <PageHead width="reading">
     <Breadcrumbs
       locale={locale}
       items={[
@@ -89,10 +90,10 @@ const jsonLd = policy.quranText
         { name, href: `/${locale}/stories/${story.id}` },
       ]}
     />
-    <header class="surah-head is-titled">
-      <h1>{heading}</h1>
-      <p class="muted">{description}</p>
-    </header>
+    <h1>{heading}</h1>
+    <p class="muted">{description}</p>
+  </PageHead>
+  <div class="reading">
     {
       story.intro && (
         <aside class="story-note side-bar" aria-labelledby="story-note-title">

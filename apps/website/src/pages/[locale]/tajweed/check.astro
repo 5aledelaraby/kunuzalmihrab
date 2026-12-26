@@ -7,6 +7,7 @@
  */
 import { formatNumber, type Locale } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import Base from "../../../layouts/Base.astro";
 import { surahs } from "../../../lib/data";
 // After Base: these rules come last, so they win over the shared .card and .btn.
@@ -49,11 +50,12 @@ const surahList = surahs.map((s) => ({ n: s.number, name: ar ? s.nameArabic : s.
 ---
 
 <Base locale={locale} title={`${title} — ${section}`} description={description} path="/tajweed/check">
-  <div class="reading tl tc" data-tc data-t={JSON.stringify(T)} data-surahs={JSON.stringify(surahList)}>
+  <PageHead width="reading">
     <Breadcrumbs locale={locale} items={[{ name: section, href: `/${locale}/tajweed` }, { name: title, href: `/${locale}/tajweed/check` }]} />
     <h1>{title}</h1>
     <p class="lead">{description}</p>
-
+  </PageHead>
+  <div class="reading tl tc" data-tc data-t={JSON.stringify(T)} data-surahs={JSON.stringify(surahList)}>
     <div class="card tc-pick">
       <div>
         <span class="muted small">{T.surah}</span>

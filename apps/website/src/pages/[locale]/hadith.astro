@@ -2,6 +2,7 @@
 import { LOCALE_INFO, formatNumber, t } from "@mihrab/i18n";
 import { COLLECTIONS, hadithCount, hadithCountAr } from "../../lib/hadith-books";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHead from "../../components/PageHead.astro";
 import Base from "../../layouts/Base.astro";
 import { SITE_URL, assertLocale, localePaths } from "../../lib/site";
 import { pageSeo } from "../../lib/page-seo";
@@ -34,10 +35,12 @@ const jsonLd = [{
 ---
 
 <Base locale={locale} {...pageSeo(locale, "hadith")} path="/hadith" jsonLd={jsonLd}>
-  <div class="reading">
+  <PageHead width="reading">
     <Breadcrumbs locale={locale} items={[{ name: L.title, href: `/${locale}/hadith` }]} />
     <h1>{L.title}</h1>
     <p class="lead">{L.intro}</p>
+  </PageHead>
+  <div class="reading">
     <nav class="hb-cols" aria-label={t(locale, "hadith.collections")}>
       {COLLECTIONS.map((c) => (
         <a class="card hb-col side-bar" href={`/${locale === "ar" ? "ar" : "en"}/hadith/${c.id}`}>

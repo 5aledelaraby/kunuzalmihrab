@@ -10,6 +10,7 @@
  */
 import { formatNumber, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHead from "../../components/PageHead.astro";
 import ListFilter from "../../components/ListFilter.astro";
 import Base from "../../layouts/Base.astro";
 import { NAMES } from "../../lib/asmaa";
@@ -57,11 +58,12 @@ const jsonLd = [
 ---
 
 <Base locale={locale} {...pageSeo(locale, "asmaa")} path="/asmaa" jsonLd={jsonLd}>
-  <div class="container narrow" data-asmaa data-locale={locale} data-t={JSON.stringify(T)}>
+  <PageHead width="narrow">
     <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/asmaa` }]} />
     <h1>{T.title}</h1>
     <p class="lead">{T.intro}</p>
-
+  </PageHead>
+  <div class="container narrow" data-asmaa data-locale={locale} data-t={JSON.stringify(T)}>
     <section class="card nm-day" aria-labelledby="nm-day-title">
       <h2 id="nm-day-title" class="nm-day-label">{T.ofDay}</h2>
       <p class="nm-day-ar" data-day-ar dir="rtl">…</p>

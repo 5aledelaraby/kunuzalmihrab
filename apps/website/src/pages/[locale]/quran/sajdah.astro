@@ -5,6 +5,7 @@ import { verseAnchor } from "@mihrab/quran";
 import { formatNumber, t } from "@mihrab/i18n";
 import AyahList from "../../../components/AyahList.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import ReaderToolbar from "../../../components/ReaderToolbar.astro";
 import Base from "../../../layouts/Base.astro";
 import { ayahs, surah as surahOf } from "../../../lib/data";
@@ -52,7 +53,7 @@ const jsonLd = [{
 ---
 
 <Base locale={locale} quranText {...seo} path="/quran/sajdah" noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
-  <div class="reading">
+  <PageHead width="reading" class="is-quran">
     <Breadcrumbs
       locale={locale}
       items={[
@@ -60,10 +61,10 @@ const jsonLd = [{
         { name: t(locale, "nav.sajdah"), href: `/${locale}/quran/sajdah` },
       ]}
     />
-    <header class="surah-head">
-      <h1>{title}</h1>
-      <p class="muted">{description}</p>
-    </header>
+    <h1>{title}</h1>
+    <p class="muted">{description}</p>
+  </PageHead>
+  <div class="reading">
     <ReaderToolbar locale={locale} />
     {policy.quranText && <AyahList locale={locale} ayahs={list} surahHeaders />}
   </div>

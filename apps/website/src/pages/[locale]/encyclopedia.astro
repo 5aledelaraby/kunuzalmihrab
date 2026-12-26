@@ -5,6 +5,7 @@
  */
 import { formatNumber, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHead from "../../components/PageHead.astro";
 import ColorIcon from "../../components/ColorIcon.astro";
 import Icon from "../../components/Icon.astro";
 import Base from "../../layouts/Base.astro";
@@ -71,15 +72,12 @@ const jsonLd = [
 ---
 
 <Base locale={locale} title={seoTitle} description={description} path="/encyclopedia" jsonLd={jsonLd}>
-  <div class="container en" data-encyclopedia>
+  <PageHead>
     <Breadcrumbs locale={locale} items={[{ name: title, href: at("/encyclopedia") }]} />
-    <header class="en-head">
-      <div>
-        <h1>{title}</h1>
-        <p class="lead">{L("كل موضوع بآياته وأحاديثه وأبوابه في أمهات الكتب.", "Every topic with its ayahs, its hadith and its chapters in the classical books.")}</p>
-      </div>
-      <ColorIcon href="/encyclopedia" size={84} />
-    </header>
+    <h1>{title}</h1>
+    <p class="lead">{L("كل موضوع بآياته وأحاديثه وأبوابه في أمهات الكتب.", "Every topic with its ayahs, its hadith and its chapters in the classical books.")}</p>
+  </PageHead>
+  <div class="container en" data-encyclopedia>
     <form class="en-find" role="search" action={at("/books/search")}>
       <Icon name="search" />
       <input class="input" type="search" name="q" data-en-find dir={ar ? "rtl" : "auto"} autocomplete="off" enterkeyhint="search" placeholder={L("ابحث عن موضوع: الزكاة، الصبر، غزوة بدر…", "Find a topic: zakah, patience, Badr…")} aria-label={L("ابحث في موضوعات الموسوعة", "Search the encyclopedia's topics")} />

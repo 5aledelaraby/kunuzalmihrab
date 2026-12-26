@@ -4,6 +4,7 @@
  * button that opens the page in that way, and links to the other articles. In ARTICLE_LOCALES.
  */
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import Base from "../../../layouts/Base.astro";
 import { articleText, articleWords } from "../../../lib/articles-i18n";
 import { GUIDES, type Guide } from "../../../lib/guides";
@@ -66,7 +67,7 @@ const jsonLd = [
 ---
 
 <Base locale={locale} title={a.title} description={a.description} path={path} jsonLd={jsonLd} keywords={a.keywords} ogType="article" articleDate={article.date}>
-  <article class="container hz-article">
+  <PageHead>
     <Breadcrumbs
       locale={locale}
       items={[
@@ -76,6 +77,8 @@ const jsonLd = [
     />
     <h1>{a.title}</h1>
     <p class="lead">{a.lead}</p>
+  </PageHead>
+  <article class="container hz-article">
     <p><a class="btn btn-primary" href={open}>{a.cta}</a></p>
     <nav class="article-related" aria-label={L("موارد قرآنية مرتبطة", "Related Quran resources")}>
       <a href={`/${locale}/quran`}>{L("فهرس سور القرآن الكريم", "Quran surah index")}</a>

@@ -1,6 +1,7 @@
 ---
 import { t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHead from "../../components/PageHead.astro";
 import Base from "../../layouts/Base.astro";
 import { manifest, recitersManifest } from "../../lib/data";
 import { PUBLIC_SITE, SITE_URL, assertLocale, fullLocalePaths } from "../../lib/site";
@@ -93,10 +94,12 @@ const date = (iso: string) => new Date(iso).toLocaleDateString(locale === "ar" ?
 ---
 
 <Base locale={locale} title={t(locale, "sources.title")} path="/sources" description={t(locale, PUBLIC_SITE ? "sources.introPublic" : "sources.intro")} jsonLd={jsonLd}>
-  <div class="container">
+  <PageHead>
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "sources.title"), href: `/${locale}/sources` }]} />
     <h1>{t(locale, "sources.title")}</h1>
     <p class="lead">{t(locale, PUBLIC_SITE ? "sources.introPublic" : "sources.intro")}</p>
+  </PageHead>
+  <div class="container">
     <p>{locale === "ar" ? "بيانات القرآن مقدّمة من Quran Foundation." : "Quran data provided by Quran Foundation."}</p>
     <section>
       <h2>{locale === "ar" ? "من أين يأتي المحتوى" : "Where the content comes from"}</h2>

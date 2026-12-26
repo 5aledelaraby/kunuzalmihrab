@@ -2,6 +2,7 @@
 import { FULL_LOCALES, formatNumber, t } from "@mihrab/i18n";
 import { personJsonLd } from "@mihrab/seo";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import Icon from "../../../components/Icon.astro";
 import Base from "../../../layouts/Base.astro";
 import { reciterById, reciters, riwayahById, surah as surahOf } from "../../../lib/data";
@@ -33,27 +34,31 @@ const others = [...peers.slice(at + 1), ...peers.slice(0, at)].slice(0, 16);
 ---
 
 <Base locale={locale} title={seo.title} description={seo.description} path={path} noindex={!policy.reciters} jsonLd={[personJsonLd({ url: `${SITE_URL}/${locale}${path}`, name: r.nameAr, alternateName: r.nameEn, jobTitle: locale === "ar" ? "قارئ القرآن الكريم" : "Quran reciter" }), { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: t(locale, "reciters.title"), item: `${SITE_URL}/${locale}/reciters` }, { "@type": "ListItem", position: 2, name, item: `${SITE_URL}/${locale}${path}` }] }]}>
-  <div class="container">
+  <PageHead>
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "reciters.title"), href: `/${locale}/reciters` }, { name, href: `/${locale}${path}` }]} />
+    {
+      policy.reciters && (
+        <>
+          <h1 lang={locale === "ar" ? "ar" : "en"}>{name}</h1>
+          {locale === "en" && <p class="lead" lang="ar">{r.nameAr}</p>}
+          <p class="muted">
+            {t(locale, "reciters.recitations")}: {num(r.recitations.length)} · {t(locale, "reciters.surahsAvailable")}: {num(total)}{!PUBLIC_SITE && ` · ${t(locale, "reciters.audioNote")}`}
+          </p>
+          <button type="button" class="btn fav" data-fav-reciter={r.id} aria-pressed="false" data-label-on={t(locale, "reciters.unfavorite")} data-label-off={t(locale, "reciters.favorite")}>
+            <Icon name="heart" />
+            <span class="label">{t(locale, "reciters.favorite")}</span>
+          </button>
+        </>
+      )
+    }
+  </PageHead>
+  <div class="container">
     {
       !policy.reciters ? (
         <p class="notice">{t(locale, "reciters.unavailable")}</p>
       ) : (
         <>
-          <header class="head">
-            <div>
-              <h1 class="page-title" lang={locale === "ar" ? "ar" : "en"}>{name}</h1>
-              {locale === "en" && <p class="lead" lang="ar">{r.nameAr}</p>}
-              <p class="muted">{t(locale, "reciters.noBio")}</p>
-            </div>
-            <button type="button" class="btn" data-fav-reciter={r.id} aria-pressed="false" data-label-on={t(locale, "reciters.unfavorite")} data-label-off={t(locale, "reciters.favorite")}>
-              <Icon name="heart" />
-              <span class="label">{t(locale, "reciters.favorite")}</span>
-            </button>
-          </header>
-          <p class="muted">
-            {t(locale, "reciters.recitations")}: {num(r.recitations.length)} · {t(locale, "reciters.surahsAvailable")}: {num(total)}{!PUBLIC_SITE && ` · ${t(locale, "reciters.audioNote")}`}
-          </p>
+          <p class="muted">{t(locale, "reciters.noBio")}</p>
           <h2>{t(locale, "reciters.recitations")}</h2>
           {r.recitations.map((m) => (
             <section class="card rec-card">
@@ -166,13 +171,9 @@ const others = [...peers.slice(at + 1), ...peers.slice(0, at)].slice(0, 16);
     font-size: var(--text-sm);
     text-decoration: none;
   }
-  .head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: var(--space-3);
-    flex-wrap: wrap;
-    margin-block-end: var(--space-4);
+  .fav {
+    justify-self: start;
+    margin-block-start: var(--space-3);
   }
   .rec-card {
     margin-block-end: var(--space-4);

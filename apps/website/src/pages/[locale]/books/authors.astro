@@ -2,6 +2,7 @@
 /** The authors of the library, oldest first, each with his books. */
 import { formatNumber } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import ListFilter from "../../../components/ListFilter.astro";
 import Base from "../../../layouts/Base.astro";
 import { AUTHORS, booksBy } from "../../../lib/books/catalog";
@@ -29,10 +30,12 @@ const description = ar
 ---
 
 <Base locale={locale} title={title} description={description} path="/books/authors">
-  <div class="container bk-shelf">
+  <PageHead>
     <Breadcrumbs locale={locale} items={[{ name: L.books, href: `/${locale}/books` }, { name: W.authors, href: `/${locale}/books/authors` }]} />
     <h1>{title}</h1>
     <p class="lead">{description}</p>
+  </PageHead>
+  <div class="container bk-shelf">
     <ListFilter locale={locale} items=".bk-authors > article" groups=".bk-shelf > section" aside=".bk-shelf > .bk-chips" label={ar ? "ابحث عن مؤلف أو كتاب" : "Find an author or a book"} />
     <nav class="bk-chips" aria-label={W.authors}>
       {centuries.map(({ c }) => <a href={`#c${c}`}>{century(c)}</a>)}

@@ -6,6 +6,7 @@
  */
 import { formatNumber } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import ListFilter from "../../../components/ListFilter.astro";
 import Base from "../../../layouts/Base.astro";
 import { ayahCount } from "../../../lib/count";
@@ -40,10 +41,12 @@ const keywords = [...new Set(published.flatMap((s) => s.synonyms))].slice(0, 40)
   keywords={keywords}
   noindex={!policy.quranText}
 >
-  <div class="reading">
+  <PageHead width="reading">
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/stories` }]} />
     <h1>{title}</h1>
     <p class="lead">{description}</p>
+  </PageHead>
+  <div class="reading">
     <ListFilter locale={locale} items=".story-list > li" groups=".story-list-group" label={ar ? "ابحث عن قصة: يوسف، أصحاب الكهف…" : "Find a story: Joseph, the cave…"} />
     {
       STORY_CATEGORIES.map((c) => {

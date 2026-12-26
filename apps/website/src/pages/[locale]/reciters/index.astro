@@ -2,6 +2,7 @@
 import { formatNumber, t } from "@mihrab/i18n";
 import { normalizeArabic } from "@mihrab/search";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import Base from "../../../layouts/Base.astro";
 import { reciters, riwayahById, riwayat } from "../../../lib/data";
 import { PUBLIC_SITE, SITE_URL, assertLocale, localePaths, policy, sectionHref } from "../../../lib/site";
@@ -40,9 +41,11 @@ const jsonLd = policy.reciters ? [{
 ---
 
 <Base locale={locale} {...pageSeo(locale, "reciters")} path="/reciters" jsonLd={[...jsonLd, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: title, item: `${SITE_URL}/${locale}/reciters` }] }]}>
-  <div class="container">
+  <PageHead>
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "reciters.title"), href: `/${locale}/reciters` }]} />
     <h1>{t(locale, "reciters.title")}</h1>
+  </PageHead>
+  <div class="container">
     {
       !policy.reciters ? (
         <p class="notice">{t(locale, "reciters.unavailable")}</p>

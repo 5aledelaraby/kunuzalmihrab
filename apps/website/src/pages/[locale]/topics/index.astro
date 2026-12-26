@@ -5,6 +5,7 @@
  */
 import { formatNumber, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import ListFilter from "../../../components/ListFilter.astro";
 import Base from "../../../layouts/Base.astro";
 import { articleWords } from "../../../lib/articles-i18n";
@@ -61,10 +62,12 @@ const jsonLd = [{
 ---
 
 <Base locale={locale} {...seo} path="/topics" jsonLd={jsonLd}>
-  <div class="container">
+  <PageHead>
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/topics` }]} />
     <h1>{title}</h1>
     <p class="lead">{intro}</p>
+  </PageHead>
+  <div class="container">
     <nav class="related-links" aria-label={t(locale, "nav.quran")}>
       <a href={`/${locale}/quran`}>{t(locale, "nav.quran")}</a>
       {hasGuides && <a href={`/${locale}/guides`}>{L("أدلة القراءة والحفظ", "Reading and memorization guides")}</a>}

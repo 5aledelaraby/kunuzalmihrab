@@ -5,6 +5,7 @@
  */
 import { type Locale } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import Base from "../../../layouts/Base.astro";
 import { surahs } from "../../../lib/data";
 import { EXAMPLES, LESSONS, PRACTICE_RULES, RULE_INFO } from "../../../lib/tajweed-lessons";
@@ -32,10 +33,12 @@ const surahNames = Object.fromEntries(surahs.map((s) => [s.number, s.nameArabic]
 ---
 
 <Base locale={locale} title={`${title} — ${section}`} description={description} path="/tajweed/practice">
-  <div class="reading tl">
+  <PageHead width="reading">
     <Breadcrumbs locale={locale} items={[{ name: section, href: `/${locale}/tajweed` }, { name: title, href: `/${locale}/tajweed/practice` }]} />
     <h1>{title}</h1>
     <p class="lead">{description}</p>
+  </PageHead>
+  <div class="reading tl">
     <div
       class="card tl-practice"
       data-tl-practice

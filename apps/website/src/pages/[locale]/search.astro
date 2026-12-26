@@ -1,6 +1,7 @@
 ---
 import { messagesFor, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHead from "../../components/PageHead.astro";
 import SearchApp from "../../components/search/SearchApp";
 import Base from "../../layouts/Base.astro";
 import { surahs } from "../../lib/data";
@@ -19,9 +20,11 @@ const also = [
 ---
 
 <Base locale={locale} title={t(locale, "search.title")} path="/search" noindex>
-  <div class="reading">
+  <PageHead width="reading">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.search"), href: `/${locale}/search` }]} />
     <h1>{t(locale, "search.title")}</h1>
+  </PageHead>
+  <div class="reading">
     {
       policy.search ? (
         <SearchApp client:load locale={locale} apiUrl={BROWSER_API_URL} labels={labels} surahNames={surahNames} ayahCounts={surahs.map((s) => s.versesCount)} />

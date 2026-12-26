@@ -5,6 +5,7 @@
  */
 import { formatNumber, t } from "@mihrab/i18n";
 import Breadcrumbs from "./Breadcrumbs.astro";
+import PageHead from "./PageHead.astro";
 import RamadanTable from "./RamadanTable.astro";
 import Base from "../layouts/Base.astro";
 import {
@@ -45,7 +46,7 @@ const jsonLd = [
 ---
 
 <Base locale={locale} title={title} description={description} path={path.replace("/ar", "")} jsonLd={jsonLd}>
-  <div class="container narrow">
+  <PageHead width="narrow">
     <Breadcrumbs
       locale={locale}
       items={[
@@ -54,7 +55,8 @@ const jsonLd = [
       ]}
     />
     <h1>إمساكية رمضان {hijriYear} هـ / {year} م في {country.name}</h1>
-
+  </PageHead>
+  <div class="container narrow">
     <section>
       <h2>إمساكية رمضان في {main.name}</h2>
       <RamadanTable city={main} ramadan={ramadan} />

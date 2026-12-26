@@ -2,6 +2,7 @@
 import { t } from "@mihrab/i18n";
 import { normalizeArabic } from "@mihrab/search";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import DailyAyah from "../../../components/DailyAyah.astro";
 import SurahCard from "../../../components/SurahCard.astro";
 import Base from "../../../layouts/Base.astro";
@@ -40,9 +41,11 @@ const jsonLd = [{
 ---
 
 <Base locale={locale} {...pageSeo(locale, "quran")} path="/quran" jsonLd={jsonLd}>
-  <div class="container">
+  <PageHead>
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }]} />
     <h1>{t(locale, "nav.quran")}</h1>
+  </PageHead>
+  <div class="container">
     {policy.quranText && <DailyAyah locale={locale} />}
     <nav class="tabs" aria-label={t(locale, "nav.quran")}>
       <a class="btn" aria-current="page" href={`/${locale}/quran`}>{t(locale, "quran.surahs")}</a>

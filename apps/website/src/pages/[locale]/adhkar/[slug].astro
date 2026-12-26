@@ -6,6 +6,7 @@
 import { formatNumber, t } from "@mihrab/i18n";
 import AyahList from "../../../components/AyahList.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import Base from "../../../layouts/Base.astro";
 import { ADHKAR_PAGES, adhkarEntries, type AdhkarPage } from "../../../lib/adhkar-pages";
 import { ayahs } from "../../../lib/data";
@@ -54,7 +55,7 @@ const jsonLd = [
 ---
 
 <Base locale={locale} title={page.title} description={page.description} path={`/adhkar/${page.slug}`} jsonLd={jsonLd}>
-  <div class="reading">
+  <PageHead width="reading">
     <Breadcrumbs
       locale={locale}
       items={[
@@ -63,7 +64,8 @@ const jsonLd = [
       ]}
     />
     <h1>{page.name}</h1>
-
+  </PageHead>
+  <div class="reading">
     {
       entries.map((e, i) => (
         <section class="ad-item">

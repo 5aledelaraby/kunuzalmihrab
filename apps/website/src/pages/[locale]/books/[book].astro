@@ -4,6 +4,7 @@ import { formatNumber } from "@mihrab/i18n";
 import BookCover from "../../../components/books/BookCover.astro";
 import BookRow from "../../../components/books/BookRow.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import Icon from "../../../components/Icon.astro";
 import ThemePicker from "../../../components/ThemePicker.astro";
 import Base from "../../../layouts/Base.astro";
@@ -117,7 +118,7 @@ const keywords = ar
 
 <Base locale={locale} title={pageTitle} description={description} path={path} jsonLd={jsonLd} keywords={keywords} ogType="article">
   <div class="bk" data-book={JSON.stringify(data)} data-words={JSON.stringify(L)} data-locale={locale} style={`--c:${subject.color}`}>
-    <div class="reading bk-about">
+    <PageHead width="reading" icon={false} class="is-book">
       <Breadcrumbs
         locale={locale}
         items={[
@@ -126,7 +127,7 @@ const keywords = ar
           { name: title, href: `/${locale}${path}` },
         ]}
       />
-      <header class="bk-hero">
+      <div class="bk-hero">
         <BookCover book={book} size="l" />
         <div>
           <h1>{title}</h1>
@@ -137,7 +138,9 @@ const keywords = ar
           </p>
           <p class="bk-hero-about">{about}</p>
         </div>
-      </header>
+      </div>
+    </PageHead>
+    <div class="reading bk-about">
       <div class="bk-do">
         <button type="button" class="btn btn-primary bk-resume" data-resume hidden>
           <Icon name="bookmark" />

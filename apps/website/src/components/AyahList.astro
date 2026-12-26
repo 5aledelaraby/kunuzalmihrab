@@ -191,17 +191,31 @@ const quarterLabel = (rub: number) => ["", "¼", "½", "¾"][(rub - 1) % 4];
 </script>
 
 <style>
+  /* A surah's name where it begins: a band of the site's emerald, in the Quran's face. */
   .surah-divider {
-    text-align: center;
+    margin-block: var(--space-6) var(--space-4);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(180deg, var(--ground-top), var(--ground-mid));
     font-family: var(--font-quran);
     font-weight: 400;
-    font-size: var(--text-2xl);
-    margin-block: var(--space-6) var(--space-2);
-    padding-block: var(--space-3);
-    border-block: 2px solid var(--color-verse-marker);
+    font-size: var(--text-xl);
+    text-align: center;
   }
   .surah-divider a {
-    color: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    padding: var(--space-2) var(--space-3);
+    color: #fff;
     text-decoration: none;
+  }
+  .surah-divider a::before,
+  .surah-divider a::after {
+    content: "";
+    inline-size: 0.55rem;
+    block-size: 0.55rem;
+    rotate: 45deg;
+    background: var(--color-gold);
   }
 </style>

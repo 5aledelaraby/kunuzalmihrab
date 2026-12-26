@@ -44,9 +44,8 @@ export type SectionIcon =
  * img: the section's coloured picture, used where sections are listed as tiles; the line icon stays
  * for small places. "s/…" = the site's own 3D section icon pack in public/icons/s (owner's pack
  * «Kunuz Al Mihrab 3D Icon Pack», added 2026-12-24, its green turned to the
- * site's emerald on 2026-12-26, 160 px WebP; made by tools/blender in the branch tools/blender-icons); "k/…" = the site's
- * earlier 3D pictures in public/icons/k (made for the site with Canva's image generator, owned by
- * the site); other names = public/icons/c (Microsoft Fluent Emoji 3D, MIT licence).
+ * site's emerald on 2026-12-26, 160 px WebP; made by tools/blender in the branch tools/blender-icons).
+ * public/icons/w has the same pictures in white stone and gold, for the emerald head of a page.
  */
 export const SECTION_STYLE: Record<string, { icon: SectionIcon; img: string }> = {
   "": { icon: "homeV", img: "s/home" },

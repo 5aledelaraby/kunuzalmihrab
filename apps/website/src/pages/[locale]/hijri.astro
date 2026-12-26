@@ -6,6 +6,7 @@
  */
 import { formatNumber, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHead from "../../components/PageHead.astro";
 import Base from "../../layouts/Base.astro";
 import { FIRST_YEAR, LAST_YEAR } from "../../lib/hijri";
 import { hijriPage } from "../../lib/hijri-copy";
@@ -39,9 +40,11 @@ const jsonLd = [
 ---
 
 <Base locale={locale} title={title} description={description} path="/hijri" jsonLd={jsonLd}>
-  <div class="container narrow hj" data-hijri-page data-words={JSON.stringify(words)}>
+  <PageHead width="narrow">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.hijri"), href: `/${locale}/hijri` }]} />
     <h1>{T.h1}</h1>
+  </PageHead>
+  <div class="container narrow hj" data-hijri-page data-words={JSON.stringify(words)}>
     <p class="card hj-today">
       <strong data-today-hijri></strong>
       <span class="muted" data-today-greg></span>

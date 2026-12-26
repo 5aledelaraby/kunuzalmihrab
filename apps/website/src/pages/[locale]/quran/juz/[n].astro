@@ -3,6 +3,7 @@ import { ayahCount } from "../../../../lib/count";
 import { LOCALES, formatNumber, t } from "@mihrab/i18n";
 import AyahList from "../../../../components/AyahList.astro";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import PageHead from "../../../../components/PageHead.astro";
 import MushafPage from "../../../../components/MushafPage.astro";
 import ReaderBar from "../../../../components/ReaderBar.astro";
 import ReaderToolbar from "../../../../components/ReaderToolbar.astro";
@@ -42,13 +43,13 @@ const jsonLd = [{
 
 <Base locale={locale} quranText title={copy.title} description={copy.description} path={`/quran/juz/${n}`} noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
   {policy.quranText && <ReaderBar locale={locale} surah={verses[0]?.surah ?? 1} page={verses[0]?.page ?? 1} juz={n} hizb={verses[0]?.hizb ?? 1} />}
-  <div class="reading">
+  <PageHead width="reading" class="is-quran">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: t(locale, "quran.juzs"), href: `/${locale}/quran/juz` }, { name: title, href: `/${locale}/quran/juz/${n}` }]} />
-    <header class="surah-head">
-      <h1>{title}</h1>
-      <p class="muted">{t(locale, "quran.startsAt")} {startName} {num(info?.start.ayah ?? 1)} · {ayahCount(locale, info?.verseCount ?? 0)}</p>
-      <p class="muted">{copy.description}</p>
-    </header>
+    <h1>{title}</h1>
+    <p class="muted">{t(locale, "quran.startsAt")} {startName} {num(info?.start.ayah ?? 1)} · {ayahCount(locale, info?.verseCount ?? 0)}</p>
+    <p class="muted">{copy.description}</p>
+  </PageHead>
+  <div class="reading">
     <details class="juz-surahs">
       <summary>{copy.surahs} ({num(inside.length)})</summary>
       <ol>

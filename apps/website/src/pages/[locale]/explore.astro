@@ -6,6 +6,7 @@
  */
 import { formatNumber, t, type MessageKey } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHead from "../../components/PageHead.astro";
 import ColorIcon from "../../components/ColorIcon.astro";
 import Base from "../../layouts/Base.astro";
 import { surahs } from "../../lib/data";
@@ -112,11 +113,12 @@ const jsonLd = [{
 ---
 
 <Base locale={locale} {...pageSeo(locale, "explore")} path="/explore" jsonLd={jsonLd}>
-  <div class="container">
+  <PageHead>
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/explore` }]} />
     <h1>{title}</h1>
     <p class="lead">{intro}</p>
-
+  </PageHead>
+  <div class="container">
     {/* Every section, in the four groups that stood on the home page until 26 December 2026. */}
     <h2 class="section-title">{w("explore.all")}</h2>
     {
@@ -252,8 +254,12 @@ const jsonLd = [{
     align-items: center;
     gap: var(--space-2);
     padding: var(--space-3) var(--space-1) var(--space-2);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-    background: var(--color-surface);
+    background: var(--color-bg);
+    box-shadow:
+      0 1px 2px rgb(4 51 46 / 0.05),
+      0 10px 24px -18px rgb(4 51 46 / 0.28);
     color: var(--color-text);
     text-decoration: none;
     font-weight: 600;

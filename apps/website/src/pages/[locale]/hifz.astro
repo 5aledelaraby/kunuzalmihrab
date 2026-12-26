@@ -12,6 +12,7 @@
  */
 import { jsonLdScript } from "@mihrab/seo";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHead from "../../components/PageHead.astro";
 import Base from "../../layouts/Base.astro";
 import { ayahs, juzIndex, surahs } from "../../lib/data";
 import { surahName } from "../../lib/names";
@@ -366,26 +367,24 @@ const learnChips = [
 ---
 
 <Base locale={locale} title={seo.title} description={seo.description} path="/hifz" keywords={seo.keywords} jsonLd={seo.jsonLd}>
-  <div class="container hifz">
+  <PageHead class="is-hifz">
     <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/hifz` }]} />
-    <header class="hz-hero">
-      <p class="hz-hero-kicker">{L("كنوز المحراب · الحفظ والتسميع", "Kunuz Al Mihrab · Memorize and recite")}</p>
-      <h1>{T.title}</h1>
-      <p class="lead">{T.intro}</p>
-      <div class="hz-stats" aria-live="polite">
-        <div><strong data-stat="memorized">{n(0)}</strong><span>{L("آية محفوظة", "ayahs memorized")}</span></div>
-        <div><strong data-stat="due">{n(0)}</strong><span>{L("للمراجعة اليوم", "due today")}</span></div>
-        <div><strong data-stat="streak">{n(0)}</strong><span>{L("أيام متتالية", "day streak")}</span></div>
-      </div>
-      <nav class="hz-learn" aria-label={L("تعلّم وتدرّب", "Learn and practise")}>
-        <a class="chip" href={sectionHref(locale, "/tajweed")}><ColorIcon href="/tajweed" size={20} />{L("تعلّم أحكام التجويد", "Learn the tajweed rules")}</a>
-        <a class="chip" href={sectionHref(locale, "/tajweed/check")}><ColorIcon href="/tajweed/check" size={20} />{L("صحّح تلاوتك", "Correct your recitation")}</a>
-        <a class="chip" href={sectionHref(locale, "/tajweed/practice")}><ColorIcon href="/tajweed/practice" size={20} />{L("اعرف الحكم", "Name the rule")}</a>
-        <a class="chip" href={`/${locale}/games`}><ColorIcon href="/games" size={20} />{L("اختبر حفظك", "Test your memorization")}</a>
-      </nav>
-    </header>
-
-
+    <p class="hz-hero-kicker">{L("كنوز المحراب · الحفظ والتسميع", "Kunuz Al Mihrab · Memorize and recite")}</p>
+    <h1>{T.title}</h1>
+    <p class="lead">{T.intro}</p>
+    <div class="hz-stats" aria-live="polite">
+      <div><strong data-stat="memorized">{n(0)}</strong><span>{L("آية محفوظة", "ayahs memorized")}</span></div>
+      <div><strong data-stat="due">{n(0)}</strong><span>{L("للمراجعة اليوم", "due today")}</span></div>
+      <div><strong data-stat="streak">{n(0)}</strong><span>{L("أيام متتالية", "day streak")}</span></div>
+    </div>
+    <nav class="hz-learn" aria-label={L("تعلّم وتدرّب", "Learn and practise")}>
+      <a class="chip" href={sectionHref(locale, "/tajweed")}><ColorIcon href="/tajweed" size={20} />{L("تعلّم أحكام التجويد", "Learn the tajweed rules")}</a>
+      <a class="chip" href={sectionHref(locale, "/tajweed/check")}><ColorIcon href="/tajweed/check" size={20} />{L("صحّح تلاوتك", "Correct your recitation")}</a>
+      <a class="chip" href={sectionHref(locale, "/tajweed/practice")}><ColorIcon href="/tajweed/practice" size={20} />{L("اعرف الحكم", "Name the rule")}</a>
+      <a class="chip" href={`/${locale}/games`}><ColorIcon href="/games" size={20} />{L("اختبر حفظك", "Test your memorization")}</a>
+    </nav>
+  </PageHead>
+  <div class="container hifz">
     <details class="card hz-guide" data-guide>
       <summary>{T.guideTitle}</summary>
       <ol class="hz-steps">
@@ -795,9 +794,6 @@ const learnChips = [
 
 <style is:global>
   /* Global (the script builds much of this page); every class starts with hz-. */
-  .hifz > h1 {
-    margin-block-end: var(--space-1);
-  }
   .hifz h2 {
     font-size: var(--text-lg);
     margin-block: 0 var(--space-2);
@@ -2072,67 +2068,21 @@ const learnChips = [
     --hz-peek: #a58bff;
     --hz-peek-bg: rgb(165 139 255 / 0.16);
   }
-  .hz-hero {
-    position: relative;
-    overflow: hidden;
-    margin-block: var(--space-2) var(--space-4);
-    padding: var(--space-5, 1.5rem) var(--space-4) var(--space-4);
-    border-radius: 1.4rem;
-    color: #fff;
-    background:
-      radial-gradient(circle at 12% 18%, rgb(255 255 255 / 0.13) 0 2px, transparent 3px) 0 0 / 26px 26px,
-      radial-gradient(120% 140% at 100% 0%, var(--hz-brand-2) 0%, transparent 55%),
-      linear-gradient(135deg, var(--hz-ink), var(--hz-brand));
-    box-shadow: 0 10px 30px rgb(4 51 46 / 0.25);
-  }
-  /* The band at the top stays dark, so its white words are as clear as by day. */
-  :root[data-theme="dark"] .hz-hero {
-    background:
-      radial-gradient(circle at 12% 18%, rgb(255 255 255 / 0.08) 0 2px, transparent 3px) 0 0 / 26px 26px,
-      linear-gradient(135deg, var(--color-night), #0b6156);
-  }
-  .hz-hero::after {
-    content: "";
-    position: absolute;
-    inset-inline-end: -3rem;
-    inset-block-start: -3rem;
-    inline-size: 11rem;
-    block-size: 11rem;
-    border: 2px solid rgb(255 255 255 / 0.18);
-    border-radius: 50%;
-    box-shadow:
-      0 0 0 1.2rem rgb(255 255 255 / 0.05),
-      0 0 0 2.6rem rgb(255 255 255 / 0.04);
-    pointer-events: none;
-  }
-  .hz-hero-kicker {
+  /* The page's head (components/PageHead.astro) holds the visitor's own numbers and the ways to learn. */
+  .is-hifz .hz-hero-kicker {
     margin: 0 0 var(--space-1);
-    color: color-mix(in srgb, var(--hz-gold) 45%, #fff);
     font-size: var(--text-sm);
-    font-weight: 800;
+    font-weight: 700;
   }
-  .hifz .hz-hero h1 {
-    margin: 0 0 var(--space-2);
-    color: #fff;
-  }
-  .hz-hero .lead {
-    margin: 0;
-    color: rgb(255 255 255 / 0.88);
-    max-inline-size: 42rem;
-  }
-  .hifz .hz-hero .hz-stats {
+  .is-hifz .hz-stats {
     margin-block: var(--space-4) 0;
   }
-  .hifz .hz-hero .hz-stats > div {
-    background: rgb(255 255 255 / 0.12);
+  .is-hifz .hz-stats > div {
     border: 1px solid rgb(255 255 255 / 0.18);
-    backdrop-filter: blur(4px);
+    background: rgb(255 255 255 / 0.1);
   }
-  .hifz .hz-hero .hz-stats strong {
+  .is-hifz .hz-stats :is(strong, span) {
     color: #fff;
-  }
-  .hifz .hz-hero .hz-stats span {
-    color: rgb(255 255 255 / 0.8);
   }
   /* Tabs: a bar of pills with icons, kept in view while scrolling. */
   .hifz .hz-tabs {

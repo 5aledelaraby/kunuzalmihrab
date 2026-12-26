@@ -2,6 +2,7 @@
 /** Every surah in the books that go through the Quran: tafsir, occasions of revelation, rare words, readings. */
 import { formatNumber } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import ColorIcon from "../../../components/ColorIcon.astro";
 import Icon from "../../../components/Icon.astro";
 import Base from "../../../layouts/Base.astro";
@@ -33,15 +34,12 @@ const jsonLd = [{ "@context": "https://schema.org", "@type": "CollectionPage", n
 ---
 
 <Base locale={locale} title={title} description={description} path={path} jsonLd={jsonLd}>
-  <div class="reading en" data-encyclopedia>
+  <PageHead width="reading" icon="/quran">
     <Breadcrumbs locale={locale} items={[{ name: L("الموسوعة", "Encyclopedia"), href: at("/encyclopedia") }, { name: title, href: at(path) }]} />
-    <header class="en-head">
-      <div>
-        <h1>{title}</h1>
-        <p class="lead">{description}</p>
-      </div>
-      <ColorIcon name="s/quran" size={84} />
-    </header>
+    <h1>{title}</h1>
+    <p class="lead">{description}</p>
+  </PageHead>
+  <div class="reading en" data-encyclopedia>
     <form class="en-find" role="search">
       <Icon name="search" />
       <input class="input" type="search" data-en-find dir={ar ? "rtl" : "auto"} autocomplete="off" placeholder={L("اسم السورة…", "Surah name…")} aria-label={L("ابحث عن سورة", "Find a surah")} />

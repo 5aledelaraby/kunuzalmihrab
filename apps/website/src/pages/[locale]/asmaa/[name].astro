@@ -6,6 +6,7 @@
 import { formatNumber, t } from "@mihrab/i18n";
 import AyahList from "../../../components/AyahList.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import Base from "../../../layouts/Base.astro";
 import { NAMES, SOURCE } from "../../../lib/asmaa";
 import { NAME_SLUGS, namePages, type NamePage } from "../../../lib/asmaa-pages";
@@ -54,7 +55,7 @@ const jsonLd = [
 ---
 
 <Base locale={locale} title={page.title} description={page.description} path={path} jsonLd={jsonLd}>
-  <div class="reading">
+  <PageHead width="reading">
     <Breadcrumbs
       locale={locale}
       items={[
@@ -66,7 +67,8 @@ const jsonLd = [
     <p class="muted">
       الاسم رقم {num(page.n)} من أسماء الله الحسنى التسعة والتسعين، بترتيبها في <a href={narration}>حديث الترمذي</a>.
     </p>
-
+  </PageHead>
+  <div class="reading">
     <section>
       <h2>معنى اسم الله {page.ar}</h2>
       {

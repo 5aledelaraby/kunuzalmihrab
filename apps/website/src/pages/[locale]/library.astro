@@ -1,6 +1,7 @@
 ---
 import { messagesFor, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHead from "../../components/PageHead.astro";
 import Library from "../../components/library/Library";
 import Base from "../../layouts/Base.astro";
 import { surahs } from "../../lib/data";
@@ -14,9 +15,11 @@ const surahNames = surahs.map((s) => surahName(s, locale));
 ---
 
 <Base locale={locale} title={t(locale, "library.title")} path="/library" noindex>
-  <div class="reading">
+  <PageHead width="reading">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "library.title"), href: `/${locale}/library` }]} />
     <h1>{t(locale, "library.title")}</h1>
+  </PageHead>
+  <div class="reading">
     <Library client:load locale={locale} labels={labels} surahNames={surahNames} />
   </div>
 </Base>

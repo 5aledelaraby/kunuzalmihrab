@@ -7,6 +7,7 @@
 import { jsonLdScript } from "@mihrab/seo";
 import { formatNumber, t, type MessageKey } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHead from "../../components/PageHead.astro";
 import Base from "../../layouts/Base.astro";
 import { surahs } from "../../lib/data";
 import { surahName } from "../../lib/names";
@@ -98,11 +99,12 @@ const jsonLd = [{
 ---
 
 <Base locale={locale} {...pageSeo(locale, "media")} path="/media" jsonLd={jsonLd}>
-  <div class="container studio">
+  <PageHead>
     <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/media` }]} />
     <h1>{T.title}</h1>
     <p class="lead">{T.intro}</p>
-
+  </PageHead>
+  <div class="container studio">
     <div class="st-layout">
       <div class="st-stage">
         <canvas class="st-canvas" data-canvas width="720" height="1280" role="img" aria-label={T.title}></canvas>

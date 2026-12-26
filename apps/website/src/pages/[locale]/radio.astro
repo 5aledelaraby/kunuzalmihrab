@@ -5,6 +5,7 @@
  */
 import { formatNumber, t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHead from "../../components/PageHead.astro";
 import Icon from "../../components/Icon.astro";
 import Base from "../../layouts/Base.astro";
 import { surahs } from "../../lib/data";
@@ -55,10 +56,12 @@ const jsonLd = [{
 ---
 
 <Base locale={locale} {...pageSeo(locale, "radio")} path="/radio" jsonLd={jsonLd}>
-  <div class="container">
+  <PageHead>
     <Breadcrumbs locale={locale} items={[{ name: T.title, href: `/${locale}/radio` }]} />
     <h1>{T.title}</h1>
     <p class="lead">{T.intro}</p>
+  </PageHead>
+  <div class="container">
     {
       !policy.reciters ? null : (
         <>

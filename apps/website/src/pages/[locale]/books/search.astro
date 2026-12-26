@@ -2,6 +2,7 @@
 /** Search inside all the books at once (scripts/books/library-search.ts). */
 import { formatNumber } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import Base from "../../../layouts/Base.astro";
 import { BOOKS, BOOKS_VERSION, SUBJECTS, TEXT_VERSION, booksIn } from "../../../lib/books/catalog";
 import { SHELF } from "../../../lib/books/shelf-i18n";
@@ -30,9 +31,11 @@ const examples = ["إنما الأعمال بالنيات", "الصبر على �
 ---
 
 <Base locale={locale} title={title} description={description} path="/books/search">
-  <div class="reading bk-shelf" data-library-search data-locale={locale} data-v={BOOKS_VERSION} data-tv={TEXT_VERSION} data-words={JSON.stringify({ ...L, ...more })}>
+  <PageHead width="reading">
     <Breadcrumbs locale={locale} items={[{ name: L.books, href: `/${locale}/books` }, { name: L.searchAll, href: `/${locale}/books/search` }]} />
     <h1>{L.searchAll}</h1>
+  </PageHead>
+  <div class="reading bk-shelf" data-library-search data-locale={locale} data-v={BOOKS_VERSION} data-tv={TEXT_VERSION} data-words={JSON.stringify({ ...L, ...more })}>
     <form class="bk-search" data-form role="search">
       <input class="input" type="search" name="q" dir={ar ? "rtl" : "auto"} placeholder={L.searchHint} aria-label={L.searchAll} autocomplete="off" enterkeyhint="search" />
       <div class="bk-search-row">

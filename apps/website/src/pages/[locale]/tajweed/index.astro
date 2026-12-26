@@ -5,6 +5,7 @@
  */
 import { type Locale } from "@mihrab/i18n";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import PageHead from "../../../components/PageHead.astro";
 import ColorIcon from "../../../components/ColorIcon.astro";
 import Base from "../../../layouts/Base.astro";
 import { SITE_URL } from "../../../lib/site";
@@ -52,11 +53,12 @@ const jsonLd = [
     ? ["تعليم التجويد", "أحكام التجويد", "تعلم التجويد أونلاين", "مخارج الحروف", "صفات الحروف", "أحكام النون الساكنة والتنوين", "أحكام المد", "تحفة الأطفال", "المقدمة الجزرية", "تجويد القرآن للمبتدئين"]
     : ["learn tajweed", "tajweed rules", "tajweed online", "makharij", "noon sakinah rules", "madd rules", "Tuhfat al-Atfal", "Jazariyyah"]}
 >
-  <div class="reading tl">
+  <PageHead width="reading">
     <Breadcrumbs locale={locale} items={[{ name: title, href: `/${locale}/tajweed` }]} />
     <h1>{title}</h1>
     <p class="lead">{description}</p>
-
+  </PageHead>
+  <div class="reading tl">
     <h2 class="tl-h">{L("الدروس", "Lessons")}</h2>
     <ol class="tl-lessons plain">
       {
@@ -97,7 +99,7 @@ const jsonLd = [
         <span class="muted small">{L("أكمل الآية، ومن أي سورة؟", "Complete the ayah, and which surah?")}</span>
       </a>
       <a class="card tl-card" href={`/${locale}/quran/1`}>
-        <span class="tl-ic"><ColorIcon name="open_book" size={30} /></span>
+        <span class="tl-ic"><ColorIcon href="/quran/page" size={30} /></span>
         <strong>{L("اقرأ بألوان التجويد", "Read in tajweed colours")}</strong>
         <span class="muted small">{L("فعّل ألوان التجويد من إعدادات القراءة، واستمع للآية وأنت تتابع.", "Turn on tajweed colours in the reading settings and listen as you follow.")}</span>
       </a>
@@ -109,7 +111,7 @@ const jsonLd = [
         books.map((b) => (
           <a class="card tl-card" href={`/${locale}/tajweed/matn/${b}`}>
             <span class="tl-ic">
-              <ColorIcon name="scroll" size={30} />
+              <ColorIcon href="/hadith" size={30} />
             </span>
             <strong>{ar ? MATN_INFO[b].ar : MATN_INFO[b].en}</strong>
             <span class="muted small">

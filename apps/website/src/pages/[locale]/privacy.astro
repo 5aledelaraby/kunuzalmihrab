@@ -1,6 +1,7 @@
 ---
 import { t } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHead from "../../components/PageHead.astro";
 import Base from "../../layouts/Base.astro";
 import { pageSeo } from "../../lib/page-seo";
 import { SITE_URL, WEB_ANALYTICS_ON, assertLocale, localePaths } from "../../lib/site";
@@ -65,9 +66,11 @@ const jsonLd = [{
 ---
 
 <Base locale={locale} title={seo.title} path="/privacy" description={privacyDescription} jsonLd={jsonLd}>
-  <div class="reading">
+  <PageHead width="reading">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.privacy"), href: `/${locale}/privacy` }]} />
     <h1>{t(locale, "nav.privacy")}</h1>
+  </PageHead>
+  <div class="reading">
     <ul>
       {points.map((p) => <li>{p}</li>)}
     </ul>

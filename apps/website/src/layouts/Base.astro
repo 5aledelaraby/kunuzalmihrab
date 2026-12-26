@@ -7,6 +7,7 @@ import quranFont from "@fontsource/amiri-quran/files/amiri-quran-arabic-400-norm
 import "../styles/global.css";
 import "../styles/search-list.css";
 import "../styles/polish.css";
+import "../styles/brand.css";
 import { tokensToCss } from "@mihrab/design-system";
 import { LOCALES, LOCALE_INFO, messagesFor, t, type Locale } from "@mihrab/i18n";
 import { alternates, jsonLdScript, localizedUrl, webPageJsonLd } from "@mihrab/seo";
@@ -212,7 +213,7 @@ const structuredData = [pageJsonLd, ...jsonLd]
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="theme-color" content={path === "" ? "#0D8374" : "#FFFFFF"} />
+    <meta name="theme-color" content="#0D8374" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -360,9 +361,8 @@ const structuredData = [pageJsonLd, ...jsonLd]
           b.setAttribute("aria-pressed", String(b.dataset.setTheme === cur));
         });
         const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-        // The home page starts with the top of its emerald ground.
-        const top = document.querySelector(".site-header.on-night") ? "--ground-top" : "--color-band";
-        if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue(top).trim();
+        // Every page starts with the top of its emerald ground.
+        if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue("--ground-top").trim();
       }
       function initTheme() {
         syncTheme();

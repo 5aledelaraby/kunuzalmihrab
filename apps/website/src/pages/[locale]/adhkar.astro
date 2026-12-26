@@ -1,6 +1,7 @@
 ---
 import { formatNumber, t, type MessageKey } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import PageHead from "../../components/PageHead.astro";
 import ListFilter from "../../components/ListFilter.astro";
 import Base from "../../layouts/Base.astro";
 import { assertLocale, localePaths } from "../../lib/site";
@@ -67,11 +68,12 @@ const jsonLd = [
 ---
 
 <Base locale={locale} {...pageSeo(locale, "adhkar")} path="/adhkar" jsonLd={jsonLd}>
-  <div class="reading">
+  <PageHead width="reading">
     <Breadcrumbs locale={locale} items={[{ name: L.title, href: `/${locale}/adhkar` }]} />
     <h1>{L.title}</h1>
     <p class="lead">{L.intro}</p>
-
+  </PageHead>
+  <div class="reading">
     <h2>{L.adhkar}</h2>
     <ul class="adhkar">
       {

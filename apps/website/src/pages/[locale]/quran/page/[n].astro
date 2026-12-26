@@ -2,6 +2,7 @@
 import { FULL_LOCALES, formatNumber, t } from "@mihrab/i18n";
 import AyahList from "../../../../components/AyahList.astro";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import PageHead from "../../../../components/PageHead.astro";
 import MushafPage from "../../../../components/MushafPage.astro";
 import ReaderBar from "../../../../components/ReaderBar.astro";
 import TajweedLegend from "../../../../components/TajweedLegend.astro";
@@ -48,18 +49,18 @@ const jsonLd = [{
 
 <Base locale={locale} quranText title={seoTitle} description={description} path={`/quran/page/${n}`} noindex={!policy.quranText} jsonLd={policy.quranText ? jsonLd : []}>
   {policy.quranText && <ReaderBar locale={locale} surah={first.surah} page={n} juz={first.juz} hizb={first.hizb} />}
-  <div class="reading">
+  <PageHead width="reading" class="is-quran">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }, { name: title, href: `/${locale}/quran/page/${n}` }]} />
-    <header class="surah-head">
-      <h1>{title}</h1>
-      <p class="muted">{t(locale, "quran.juz")} {num(first.juz)} · {surahNames.join(" · ")}</p>
-      <p class="muted">{description}</p>
-      <form class="jump" data-page-jump>
-        <label for="page-input">{t(locale, "quran.goToPage")}</label>
-        <input id="page-input" class="input" type="number" min="1" max="604" inputmode="numeric" value={n} />
-        <button class="btn" type="submit">{t(locale, "quran.go")}</button>
-      </form>
-    </header>
+    <h1>{title}</h1>
+    <p class="muted">{t(locale, "quran.juz")} {num(first.juz)} · {surahNames.join(" · ")}</p>
+    <p class="muted">{description}</p>
+    <form class="jump" data-page-jump>
+      <label for="page-input">{t(locale, "quran.goToPage")}</label>
+      <input id="page-input" class="input" type="number" min="1" max="604" inputmode="numeric" value={n} />
+      <button class="btn" type="submit">{t(locale, "quran.go")}</button>
+    </form>
+  </PageHead>
+  <div class="reading">
     <ReaderToolbar locale={locale} />
     {policy.quranText && <TajweedLegend locale={locale} />}
     {policy.quranText && <MushafPage locale={locale} pages={[n]} />}

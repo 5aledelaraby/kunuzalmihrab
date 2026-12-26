@@ -5,6 +5,7 @@
  */
 import { formatNumber, type Locale } from "@mihrab/i18n";
 import Breadcrumbs from "../../../../components/Breadcrumbs.astro";
+import PageHead from "../../../../components/PageHead.astro";
 import HadithList from "../../../../components/HadithList.astro";
 import ListFilter from "../../../../components/ListFilter.astro";
 import Base from "../../../../layouts/Base.astro";
@@ -53,10 +54,12 @@ const jsonLd = [
 ---
 
 <Base locale={locale} title={title} description={description} path={path} jsonLd={jsonLd}>
-  <div class="reading">
+  <PageHead width="reading">
     <Breadcrumbs locale={locale} items={[{ name: hadithTitle, href: `/${locale}/hadith` }, { name, href: `/${locale}${path}` }]} />
     <h1>{name}</h1>
     <p class="lead">{lead}</p>
+  </PageHead>
+  <div class="reading">
     {
       single ? (
         <HadithList locale={locale} hadith={c.books[0]!.h} source={name} />
