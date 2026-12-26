@@ -799,7 +799,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     inset-inline: 0;
     font-weight: 700;
     line-height: 1;
-    color: color-mix(in srgb, #a8473f var(--tint, 85%), var(--color-text));
+    color: color-mix(in srgb, var(--color-danger) var(--tint, 85%), var(--color-text));
     transform-origin: 50% calc(var(--dial) / 2 - var(--in));
     transform: rotate(var(--north));
   }

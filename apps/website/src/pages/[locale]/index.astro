@@ -105,6 +105,8 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
         var recent = saved("recent-audio");
         var n = player && player.surahs && player.surahs[player.index];
         var heard = names[n - 1] ? { surah: n, at: (recent && recent[0] && recent[0].at) || 0 } : null;
+        // A surah opened to be heard is «read» at its first ayah: the player knows the place better.
+        if (read && heard && read.surah === heard.surah && read.ayah === 1) read = null;
         var place = read && heard ? (heard.at > read.at ? heard : read) : read || heard;
         if (!hear || !place) return;
         var where = names[place.surah - 1];
@@ -139,6 +141,8 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
 
 <script>
   /** The home page's one button: it plays from the place on it and opens the surah's page, in one press. */
+  import { KEYS, read } from "../../lib/storage";
+
   type State = "" | "loading" | "error" | "none";
 
   function init(): void {
@@ -147,6 +151,18 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     if (!found || !words) return;
     const hear = found;
     const label = words;
+    const sounding = () => document.querySelector('.player[data-status="playing"]') !== null;
+    // Coming here while a surah plays: the button leads to that surah, whatever was read before it.
+    const player = sounding() ? read<{ surahs: number[]; index: number } | null>(KEYS.player, null) : null;
+    const now = player?.surahs[player.index];
+    if (now) {
+      const names = JSON.parse(document.getElementById("home-names")?.textContent ?? "[]") as string[];
+      const lang = document.documentElement.lang || "ar";
+      label.textContent = `${hear.dataset.goOn}${lang === "ar" ? ": " : " · "}${names[now - 1] ?? ""}`;
+      hear.href = `/${lang}/quran/${now}`;
+      hear.dataset.place = `${now}:1`;
+      hear.dataset.asLeft = "";
+    }
     const usual = label.textContent ?? "";
     let late = 0;
 
@@ -179,9 +195,10 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
         }
         const [surah, ayah] = (hear.dataset.place ?? "").split(":").map(Number);
         // Heard last: the player holds that very second, so it only goes on. Otherwise it starts at the ayah.
-        if ("asLeft" in hear.dataset && document.querySelector(".player"))
-          window.dispatchEvent(new CustomEvent("kunuz:control", { detail: { action: "play" } }));
-        else if (surah && ayah)
+        if ("asLeft" in hear.dataset && document.querySelector(".player")) {
+          if (!sounding())
+            window.dispatchEvent(new CustomEvent("kunuz:control", { detail: { action: "play" } }));
+        } else if (surah && ayah)
           window.dispatchEvent(new CustomEvent("kunuz:play-ayah", { detail: { surah, ayah } }));
         show("loading");
         window.clearTimeout(late);

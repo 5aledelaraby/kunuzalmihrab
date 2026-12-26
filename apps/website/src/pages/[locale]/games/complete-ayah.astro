@@ -249,7 +249,7 @@ const jsonLd = [
     color: var(--color-success);
   }
   .score .no {
-    color: #a8473f;
+    color: var(--color-danger);
   }
   .q-text {
     font-family: var(--font-quran);
@@ -267,7 +267,7 @@ const jsonLd = [
     border-color: var(--color-success);
   }
   .q-text :global(.is-wrong) {
-    color: #a8473f;
+    color: var(--color-danger);
   }
   .q-options {
     display: grid;
@@ -290,8 +290,8 @@ const jsonLd = [
     border-color: var(--color-success);
   }
   .q-options :global(.opt.is-wrong) {
-    background: color-mix(in srgb, #a8473f 14%, var(--color-bg));
-    border-color: #a8473f;
+    background: color-mix(in srgb, var(--color-danger) 14%, var(--color-bg));
+    border-color: var(--color-danger);
   }
   .q-result {
     text-align: center;
