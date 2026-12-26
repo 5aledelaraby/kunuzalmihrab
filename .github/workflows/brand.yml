@@ -1,0 +1,36 @@
+name: Brand lab, pictures (temporary)
+on:
+  push:
+    branches: ["lab/brand"]
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - env: { PART: "${{ matrix.part }}", PARTS: "6" }
+        run: |
+          mkdir -p /tmp/out && cd lab && npm init -y >/dev/null && npm i -s playwright@1.63.0 && npx playwright install --with-deps chromium >/dev/null
+          node review.mjs /tmp/out 2>&1 | tee /tmp/out/log-${{ matrix.part }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "out-${{ matrix.part }}", path: /tmp/out, retention-days: 1 }
+  collect:
+    needs: go
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "out-*", merge-multiple: true, path: /tmp/out }
+      - run: |
+          cd /tmp/out && git init -q && git config user.name lab && git config user.email lab@users.noreply.github.com
+          git add -A && git commit -qm "lab results"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/lab-results/brand-${{ github.run_number }}
