@@ -758,12 +758,14 @@ button.card:hover {
 :root {
   /* The one colour of lists, tiles and small marks; a book's cover has its own (lib/books/catalog.ts). */
   --c: var(--color-primary);
-  /* The name beside the logo (components/Wordmark.astro). */
+  /* The logo: its stone and the name beside it (components/Wordmark.astro). */
   --logo-ink: #1b2a78;
+  --logo-mark: url("../assets/logo/mark-light.webp");
 }
 :root[data-theme="dark"],
 .on-night {
   --logo-ink: #ffffff;
+  --logo-mark: url("../assets/logo/mark-dark.webp");
 }
 :root[data-theme="dark"] {
   /* How much of a card's own colour its words keep: less in the dark, so they stay readable. */

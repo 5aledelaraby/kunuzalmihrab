@@ -86,7 +86,14 @@ const guidesWord = articleWords(guidesLocale);
     inset-block-start: 0;
     inset-inline: 0;
     block-size: 1px;
-    background: linear-gradient(90deg, transparent, var(--color-gold) 30%, var(--color-gold) 70%, transparent);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-gold) 30% calc(50% - 40px),
+      transparent calc(50% - 32px) calc(50% + 32px),
+      var(--color-gold) calc(50% + 40px) 70%,
+      transparent
+    );
   }
   /* A quiet pattern of stars. */
   .site-footer::after {
