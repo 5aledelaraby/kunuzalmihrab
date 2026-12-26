@@ -108,6 +108,39 @@ jobs:
           name: out-${{ matrix.job }}-${{ matrix.engine }}-${{ matrix.part }}
           path: /tmp/out
           retention-days: 1
+  gates:
+    needs: plan
+    if: needs.plan.outputs.reuse == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ fromJson(needs.plan.outputs.builds).include[0].ref }}
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: bash scripts/fetch-private-data.sh
+        env:
+          DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
+      - run: |
+          O=/tmp/out/gates; mkdir -p $O
+          git diff --name-only --diff-filter=d origin/main... | grep -v '\.webp$' | xargs pnpm exec prettier --write --ignore-unknown > /dev/null 2> $O/prettier.txt || true
+          git diff > $O/format.patch
+          pnpm typecheck > $O/typecheck.txt 2>&1; echo "typecheck $?" >> $O/log.txt
+          pnpm lint > $O/lint.txt 2>&1; echo "lint $?" >> $O/log.txt
+          pnpm test > $O/unit.txt 2>&1; echo "unit $?" >> $O/log.txt
+          cat $O/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-gates
+          path: /tmp/out
+          retention-days: 1
   suite:
     needs: plan
     if: needs.plan.outputs.suite != ''
@@ -151,7 +184,7 @@ jobs:
           path: /tmp/out
           retention-days: 1
   collect:
-    needs: [go, suite]
+    needs: [go, suite, gates]
     if: always()
     runs-on: ubuntu-latest
     steps:
