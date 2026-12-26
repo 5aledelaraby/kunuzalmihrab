@@ -21,7 +21,7 @@ import Base from "../layouts/Base.astro";
   <div class="reading center">
     <h1>{t("ar", "error.notFound")}</h1>
     <p lang="en" dir="ltr">{t("en", "error.notFound")}</p>
-    <p>
+    <p class="ways">
       <a class="btn btn-primary" href="/ar">{t("ar", "error.backHome")}</a>
       <a class="btn" href="/en" lang="en">{t("en", "error.backHome")}</a>
     </p>
@@ -32,6 +32,12 @@ import Base from "../layouts/Base.astro";
   .center {
     text-align: center;
     padding-block: var(--space-8);
+  }
+  .ways {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
   }
   .center h1::after {
     margin-inline: auto;

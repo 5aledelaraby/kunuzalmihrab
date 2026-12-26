@@ -79,8 +79,8 @@ main a:hover,
 /* ----- Cards ----- */
 main .card {
   box-shadow:
-    0 1px 2px rgb(16 24 48 / 0.05),
-    0 10px 24px -18px rgb(16 24 48 / 0.28);
+    0 1px 2px rgb(4 51 46 / 0.05),
+    0 10px 24px -18px rgb(4 51 46 / 0.28);
 }
 :root[data-theme="dark"] main .card {
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
@@ -88,8 +88,8 @@ main .card {
 @media (hover: hover) {
   main :is(a, button).card:hover {
     box-shadow:
-      0 2px 4px rgb(16 24 48 / 0.05),
-      0 16px 32px -18px rgb(16 24 48 / 0.38);
+      0 2px 4px rgb(4 51 46 / 0.05),
+      0 16px 32px -18px rgb(4 51 46 / 0.38);
   }
 }
 main :is(a, button).card:active {
@@ -260,7 +260,7 @@ html[dir="rtl"].is-going::before {
     box-shadow: 0 0 0 transparent;
   }
   to {
-    box-shadow: 0 12px 28px -22px rgb(16 24 48 / 0.55);
+    box-shadow: 0 12px 28px -22px rgb(4 51 46 / 0.55);
   }
 }
 @keyframes settle {

@@ -102,7 +102,7 @@ const date = (iso: string) => new Date(iso).toLocaleDateString(locale === "ar" ?
       <h2>{locale === "ar" ? "من أين يأتي المحتوى" : "Where the content comes from"}</h2>
       {
         NOTES.map((n) => (
-          <div class="card">
+          <div class="card src-note">
             <h3>{n.title}</h3>
             <p>{n.body}</p>
           </div>
@@ -184,6 +184,12 @@ const date = (iso: string) => new Date(iso).toLocaleDateString(locale === "ar" ?
 </Base>
 
 <style>
+  .src-note + .src-note {
+    margin-block-start: var(--space-3);
+  }
+  .src-note p {
+    margin: 0;
+  }
   section {
     margin-block-end: var(--space-6);
   }

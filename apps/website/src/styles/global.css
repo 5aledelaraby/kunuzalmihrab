@@ -269,9 +269,11 @@ a.card:hover {
 .bismillah {
   font-family: var(--font-quran);
   font-size: calc(var(--text-2xl) * var(--quran-scale, 1));
+  line-height: 2.2;
   color: var(--color-quran-text);
   text-align: center;
-  margin-block: var(--space-4);
+  /* Its lowest letters stay clear of the first ayah's card when that one is lit. */
+  margin-block: var(--space-3) var(--space-4);
 }
 .ayah {
   padding-block: var(--space-4);
@@ -520,12 +522,28 @@ html[data-reader-mode="arabic"] .ayah-translation {
 }
 .breadcrumbs ol {
   display: flex;
-  flex-wrap: wrap;
   gap: var(--space-2);
   list-style: none;
   padding: 0;
   margin: 0 0 var(--space-4);
   font-size: var(--text-sm);
+}
+/* One line, always: a long name ends in «…» instead of leaving «الرئيسية ›» alone on a line above it. */
+.breadcrumbs li {
+  display: flex;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+.breadcrumbs li:first-child {
+  flex: none;
+}
+.breadcrumbs li:last-child {
+  flex-shrink: 3;
+}
+.breadcrumbs li > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .breadcrumbs li:not(:last-child)::after {
   content: "›";
@@ -756,6 +774,8 @@ button.card:hover {
   scrollbar-color: color-mix(in srgb, var(--color-text) 20%, transparent) transparent;
 }
 :root {
+  /* The ground of every panel that opens over the page. */
+  --sheet: var(--color-bg);
   /* The one colour of lists, tiles and small marks; a book's cover has its own (lib/books/catalog.ts). */
   --c: var(--color-primary);
   /* The logo: its stone and the name beside it (components/Wordmark.astro). */
@@ -772,6 +792,7 @@ button.card:hover {
   --logo-mark: url("../assets/logo/mark-dark.webp");
 }
 :root[data-theme="dark"] {
+  --sheet: var(--color-surface);
   /* How much of a card's own colour its words keep: less in the dark, so they stay readable. */
   --tint: 55%;
   --ground-top: #0a6256;
@@ -939,7 +960,7 @@ details:not([open]) > :is(.qc-pop, .ab-menu) {
     max-block-size: 75vh;
     overflow: auto;
     border-radius: 1.4rem 1.4rem 0 0;
-    background: var(--color-surface);
+    background: var(--sheet);
     padding: var(--space-4) var(--space-4) calc(var(--tabbar-h) + var(--space-3));
     padding-block-start: 3.5rem;
     box-shadow: 0 -16px 50px rgb(0 0 0 / 0.45);
@@ -1288,7 +1309,7 @@ html:has(.reader-bar) {
 .rb-views button[aria-pressed="true"] {
   background: var(--color-bg);
   color: var(--color-link);
-  box-shadow: 0 1px 3px rgb(16 24 48 / 0.15);
+  box-shadow: 0 1px 3px rgb(4 51 46 / 0.15);
 }
 .rb-views svg,
 .rb-gear svg {
@@ -1359,7 +1380,7 @@ html:has(.reader-bar) {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   background: var(--color-bg);
-  box-shadow: 0 4px 16px rgb(16 24 48 / 0.08);
+  box-shadow: 0 4px 16px rgb(4 51 46 / 0.08);
 }
 .toolbar .tb-play {
   display: grid;
@@ -1436,14 +1457,14 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
     inset-inline-start: auto;
     inline-size: min(26rem, 92vw);
     max-block-size: calc(100vh - 8rem);
-    box-shadow: 0 16px 50px rgb(16 24 48 / 0.18);
+    box-shadow: 0 16px 50px rgb(4 51 46 / 0.18);
   }
   body:has(.reader-bar) .settings-panel[open] > summary::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: 55;
-    background: rgb(40 28 14 / 0.2);
+    background: rgb(4 30 27 / 0.25);
   }
 }
 
@@ -1467,6 +1488,9 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
   gap: 0.1rem;
 }
 .ab-key {
+  display: grid;
+  place-items: center;
+  min-block-size: 2.5rem;
   min-inline-size: 2.4rem;
   padding-inline: 0.3rem;
   font-size: var(--text-sm);
@@ -1559,7 +1583,7 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
   padding: 0.35rem 1rem;
   border-radius: 0 0 var(--radius-md) var(--radius-md);
   background: var(--color-bg);
-  box-shadow: 0 4px 14px rgb(16 24 48 / 0.12);
+  box-shadow: 0 4px 14px rgb(4 51 46 / 0.12);
   font-size: var(--text-sm);
   font-weight: 600;
 }
@@ -1582,7 +1606,7 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
   list-style: none;
   background: var(--color-bg);
   border-radius: var(--radius-md);
-  box-shadow: 0 8px 24px rgb(16 24 48 / 0.12);
+  box-shadow: 0 8px 24px rgb(4 51 46 / 0.12);
   font-size: var(--text-sm);
 }
 .tj-legend li {
@@ -1785,7 +1809,7 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  box-shadow: 0 12px 32px rgb(16 24 48 / 0.16);
+  box-shadow: 0 12px 32px rgb(4 51 46 / 0.16);
   direction: rtl;
 }
 /* Near the bottom of the screen (scripts/ayah-menu.ts). */
@@ -1814,7 +1838,7 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
 /* ----- Themes, settings (round 3) ----- */
 .theme-pick {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-2);
 }
 .theme-opt {
@@ -1847,15 +1871,15 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
   inset-inline: 0;
   inset-block-end: 0;
   margin-inline: auto;
-  inline-size: min(100%, 26rem);
   max-block-size: 80vh;
   overflow: auto;
   border-radius: 1.25rem 1.25rem 0 0;
   padding-block-end: calc(var(--space-5) + env(safe-area-inset-bottom));
-  background: var(--color-bg);
+  background: var(--sheet);
 }
 @media (min-width: 48.01rem) {
   .site-settings .qc-pop {
+    inline-size: 26rem;
     inset-block: 4.5rem auto;
     inset-inline: auto 1rem;
     border-radius: var(--radius-lg);
@@ -1869,10 +1893,7 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
   position: fixed;
   inset: 0;
   z-index: 55;
-  background: rgb(16 24 48 / 0.3);
-}
-.settings-sheet {
-  background: var(--color-bg);
+  background: rgb(4 51 46 / 0.3);
 }
 
 /* ----- Surah cards (quran.com style): diamond number, calligraphic name, details ----- */
@@ -1987,7 +2008,7 @@ a.surah-card:hover .surah-num {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
-  box-shadow: 0 1px 2px rgb(16 24 48 / 0.08);
+  box-shadow: 0 1px 2px rgb(4 51 46 / 0.08);
   font-size: var(--text-lg);
   font-weight: 700;
   color: var(--color-text);
@@ -2036,7 +2057,7 @@ a.surah-card:hover .surah-num {
   padding: calc(var(--space-4) + env(safe-area-inset-top)) var(--space-3) var(--space-3);
   border-radius: 0;
   background: var(--color-bg);
-  box-shadow: 0 0 40px rgb(16 24 48 / 0.25);
+  box-shadow: 0 0 40px rgb(4 51 46 / 0.25);
   overflow: hidden;
 }
 .surah-nav .nav-sheet::before {
@@ -2047,7 +2068,7 @@ a.surah-card:hover .surah-num {
   position: fixed;
   inset: 0;
   z-index: 55;
-  background: rgb(16 24 48 / 0.35);
+  background: rgb(4 51 46 / 0.35);
 }
 .nav-tabs {
   display: grid;
@@ -2071,7 +2092,7 @@ a.surah-card:hover .surah-num {
 .nav-tabs button[aria-selected="true"] {
   background: var(--color-bg);
   color: var(--color-text);
-  box-shadow: 0 1px 3px rgb(16 24 48 / 0.15);
+  box-shadow: 0 1px 3px rgb(4 51 46 / 0.15);
 }
 .nav-search {
   min-block-size: 2.7rem;
@@ -2147,7 +2168,7 @@ a.surah-card:hover .surah-num {
   display: grid;
   place-items: center;
   padding: var(--space-4);
-  background: rgb(20 14 6 / 0.6);
+  background: rgb(4 30 27 / 0.6);
 }
 .img-card {
   display: grid;
@@ -2201,20 +2222,20 @@ a.surah-card:hover .surah-num {
   inset-inline: 0;
   inset-block-end: 0;
   margin-inline: auto;
-  inline-size: min(100%, 24rem);
   max-block-size: 80vh;
   overflow: auto;
   border-radius: 1.25rem 1.25rem 0 0;
-  background: var(--color-bg);
+  background: var(--sheet);
   padding: var(--space-4) var(--space-3) calc(var(--space-5) + env(safe-area-inset-bottom));
   color: var(--color-text);
 }
 @media (min-width: 48.01rem) {
   .lang-pick .lang-sheet {
+    inline-size: 24rem;
     inset-block: 4.5rem auto;
     inset-inline: auto 1rem;
     border-radius: var(--radius-lg);
-    box-shadow: 0 16px 50px rgb(16 24 48 / 0.2);
+    box-shadow: 0 16px 50px rgb(4 51 46 / 0.2);
   }
 }
 .lang-pick[open] > summary::after {
@@ -2222,7 +2243,7 @@ a.surah-card:hover .surah-num {
   position: fixed;
   inset: 0;
   z-index: 55;
-  background: rgb(16 24 48 / 0.3);
+  background: rgb(4 51 46 / 0.3);
 }
 .lang-title {
   display: block;
@@ -2450,7 +2471,7 @@ main h1.page-title::after {
   display: grid;
   align-items: end;
   justify-items: center;
-  background: rgb(15 12 8 / 0.5);
+  background: rgb(4 30 27 / 0.5);
   backdrop-filter: blur(3px);
 }
 @media (min-width: 48rem) {
@@ -2643,8 +2664,14 @@ main:has(> .reading) > .ig--line .ig-inner {
   background-color: var(--color-bg);
 }
 
-/* Drop-downs: the browser's own arrow sits on the very edge of the field. This one is drawn in the
-   text colour, so it follows every theme, on the side where the line ends. */
+/* Drop-downs: the browser's own arrow sits on the very edge of the field. This one is the same small
+   chevron as on the site's own lists, on the side where the line ends. */
+:root {
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23075c54' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] {
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236fd3c3' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E");
+}
 :root:root:root
   :is(select.input, .st-field select, .hz-field select, .fx-sort select, .scope select, .tb-meanings select) {
   appearance: none;
@@ -2652,14 +2679,10 @@ main:has(> .reading) > .ig--line .ig-inner {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  background-image:
-    linear-gradient(45deg, transparent 50%, currentcolor 50%),
-    linear-gradient(135deg, currentcolor 50%, transparent 50%);
+  background-image: var(--chevron);
   background-repeat: no-repeat;
-  background-size: 0.36rem 0.36rem;
-  background-position:
-    calc(100% - var(--arrow, 0.95rem) - 0.35rem) 55%,
-    calc(100% - var(--arrow, 0.95rem)) 55%;
+  background-size: 1rem 1rem;
+  background-position: calc(100% - var(--arrow, 0.95rem)) 50%;
 }
 :root:root:root[dir="rtl"]
   :is(
@@ -2670,13 +2693,18 @@ main:has(> .reading) > .ig--line .ig-inner {
     .scope select,
     .tb-meanings select
   ):not([dir="ltr"]) {
-  background-position:
-    var(--arrow, 0.95rem) 55%,
-    calc(var(--arrow, 0.95rem) + 0.35rem) 55%;
+  background-position: var(--arrow, 0.95rem) 50%;
 }
 /* In its pill, the field needs no room of its own at the edge. */
 .tb-meanings select {
   --arrow: 0.1rem;
+}
+
+/* A list of cards has no dots before it. */
+main :is(ul, ol).plain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 /* A hint longer than its field ends in «…» instead of being cut through a letter. */

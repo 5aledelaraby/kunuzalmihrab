@@ -43,7 +43,8 @@ export default function Library({ locale, labels, surahNames }: Props) {
     const [s, a] = key.split(":").map(Number) as [number, number];
     return {
       href: `/${locale}/quran/${s}#v${s}-${a}`,
-      label: `${surahNames[s - 1] ?? s} · ${num.format(s)}:${num.format(a)}`,
+      // In Arabic the surah's number comes first from the right, as under the ayahs themselves.
+      label: `${surahNames[s - 1] ?? s} · ${num.format(s)}${locale === "ar" ? "\u200F:\u200F" : ":"}${num.format(a)}`,
     };
   };
   const empty = <p className="muted">{L("library.empty")}</p>;
