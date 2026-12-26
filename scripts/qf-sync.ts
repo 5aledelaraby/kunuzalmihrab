@@ -10,7 +10,7 @@
  * reviews them. Exit 0 means our copy matches Quran Foundation's current content.
  * Credentials come only from the environment (GitHub secrets) and are never printed.
  */
-import { compareEditions } from "@mihrab/quran";
+import { compareEditions, correctSurahName } from "@mihrab/quran";
 import { editionTexts, loadQuranDataset } from "@mihrab/quran/node";
 import { QuranComProvider, stripTranslationMarkup } from "@mihrab/sources";
 
@@ -116,7 +116,7 @@ async function main() {
     const mine = local.surahs.find((s) => s.number === c.id);
     if (
       !mine ||
-      mine.nameArabic !== c.name_arabic ||
+      mine.nameArabic !== correctSurahName(c.id, c.name_arabic) ||
       mine.versesCount !== c.verses_count ||
       mine.revelationPlace !== c.revelation_place ||
       mine.revelationOrder !== c.revelation_order

@@ -386,6 +386,16 @@ describe("search platform", () => {
     expect(await suggestNames(s.db, "zz", { limit: 3, allowUnverified: true })).toEqual([]);
   });
 
+  it("spells a surah's name correctly even when the database holds the source's spelling", async () => {
+    const { suggestNames } = await import("../src");
+    x("UPDATE entities SET label_ar = 'سورة ابراهيم' WHERE id = 'surah:14'");
+    for (const typed of ["ابراهيم", "إبراهيم"]) {
+      const found = await suggestNames(s.db, typed, { kinds: ["surah"], limit: 3, allowUnverified: true });
+      expect(found[0]?.entityId).toBe("surah:14");
+      expect(found[0]?.name).toContain("سورة إبراهيم");
+    }
+  });
+
   it("returns facets and mushaf ordering", async () => {
     const { D1QuranSearch, QuranRepository } = await import("../src");
     const search = new D1QuranSearch(s.db, new QuranRepository(s.db, { allowUnverified: true }));

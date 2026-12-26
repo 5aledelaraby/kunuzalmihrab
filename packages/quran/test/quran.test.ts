@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   QURAN_TOTALS,
   buildDivisionIndex,
+  correctSurahName,
   divisionMarkers,
   groupBySurah,
   parseVerseRange,
@@ -43,6 +44,16 @@ describe("Quran dataset integrity (real imported data)", () => {
   it("records the open sajdah question for scholarly review instead of resolving it", () => {
     const item = ds.manifest.reviewItems.find((r) => r.topic === "sajdah-positions");
     if (item) expect(item.positions.length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe("surah names", () => {
+  it("are shown with the correct hamza, in a bare name and in a label", () => {
+    const name = (n: number) => ds.surahs[n - 1]?.nameArabic;
+    expect([14, 76, 82, 84].map(name)).toEqual(["إبراهيم", "الإنسان", "الانفطار", "الانشقاق"]);
+    expect(correctSurahName(14, "سورة ابراهيم — Surah Ibrahim")).toBe("سورة إبراهيم — Surah Ibrahim");
+    expect(correctSurahName(14, "إبراهيم")).toBe("إبراهيم");
+    expect(correctSurahName(2, "البقرة")).toBe("البقرة");
   });
 });
 
