@@ -94,8 +94,8 @@ const label = (x: (typeof ayahs)[number]) => `${surahOf(x.surah).nameArabic} ${n
 // An ayah page is the most shared kind of page, so it carries the surah's own card rather than the
 // brand one (owner request, 2026-12-23). The image is generated before the build; if it is missing
 // the page falls back to the brand card instead of pointing at a 404.
-const ogImagePath = existsSync(join(process.cwd(), "public", "og", `surah-${a.surah}.png`))
-  ? `/og/surah-${a.surah}.png`
+const ogImagePath = existsSync(join(process.cwd(), "public", "og", `surah-${a.surah}.jpg`))
+  ? `/og/surah-${a.surah}.jpg`
   : undefined;
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
 const hadith = hadithOfAyah(a.key);

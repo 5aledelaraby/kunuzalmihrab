@@ -13,6 +13,7 @@ import {
   type Surah,
   type Translation,
 } from "./schema";
+import { correctSurahName } from "./names";
 
 /** Repository-root data/quran directory. */
 export const DEFAULT_QURAN_DIR = resolve(fileURLToPath(new URL(".", import.meta.url)), "../../../data/quran");
@@ -29,6 +30,7 @@ export const sha256 = (buf: Buffer | string) => createHash("sha256").update(buf)
 /**
  * Load and validate the Quran dataset from disk. Throws when a file is missing,
  * fails its schema, or its checksum differs from the manifest (tampering / partial write).
+ * The files are read as received; only the spelling of the surah names is corrected (names.ts).
  */
 export function loadQuranDataset(dir: string = DEFAULT_QURAN_DIR): QuranDataset {
   const read = (name: string) => readFileSync(join(dir, name));
@@ -45,7 +47,10 @@ export function loadQuranDataset(dir: string = DEFAULT_QURAN_DIR): QuranDataset 
     if (actual !== f.sha256)
       throw new Error(`Checksum mismatch for ${f.path}: manifest ${f.sha256}, file ${actual}`);
   }
-  const surahs = z.array(SurahSchema).parse(JSON.parse(read("surahs.json").toString("utf8")));
+  const surahs = z
+    .array(SurahSchema)
+    .parse(JSON.parse(read("surahs.json").toString("utf8")))
+    .map((s) => ({ ...s, nameArabic: correctSurahName(s.number, s.nameArabic) }));
   const ayahs = z.array(AyahSchema).parse(JSON.parse(read("ayahs.json").toString("utf8")));
   const translations = translationFiles.map((file) =>
     TranslationSchema.parse(JSON.parse(read(file).toString("utf8"))),

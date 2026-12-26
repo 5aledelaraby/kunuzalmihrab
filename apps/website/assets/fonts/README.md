@@ -1,12 +1,8 @@
-# Fonts used to draw the per-surah Open Graph images
+# The font of the per-surah share cards
 
-Both are used only at build time by `scripts/og-surahs.ts`, to draw 1200×630 share cards. They are
-not served to visitors.
+Used only at build time by `scripts/og-surahs.ts`, to write on the 1200×630 share cards. It is not
+served to visitors.
 
-- `NotoSansArabic-SemiBold.ttf` — Noto Sans Arabic, Google, SIL Open Font License 1.1.
-  https://fonts.google.com/noto/specimen/Noto+Sans+Arabic
-- `LiberationSans-Regular.ttf` — Liberation Sans, SIL Open Font License 1.1.
-  https://github.com/liberationfonts/liberation-fonts
-
-Noto Sans Arabic has no Latin glyphs, which is why a Latin face is here as well: the domain line
-(`kunuzalmihrab.com`) rendered as empty boxes without it.
+- `IBMPlexSansArabic-SemiBold.ttf` — IBM Plex Sans Arabic, IBM, SIL Open Font License 1.1
+  (`LICENSE.txt`). The same letters as `src/assets/fonts/plex-arabic-600.woff2`, unpacked, because
+  the renderer reads TTF and not WOFF2.

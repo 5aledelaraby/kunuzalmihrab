@@ -1,4 +1,5 @@
 import { isDisplayable, type LicenseStatus } from "@mihrab/content";
+import { correctSurahName } from "@mihrab/quran";
 import {
   ContentUnavailableError,
   NotFoundError,
@@ -58,6 +59,7 @@ type RawSurah = Omit<SurahRow, "bismillahPre" | "pages"> & {
 };
 const toSurah = ({ pageStart, pageEnd, bismillahPre, ...r }: RawSurah): SurahRow => ({
   ...r,
+  nameArabic: correctSurahName(r.number, r.nameArabic),
   bismillahPre: bismillahPre === 1,
   pages: [pageStart, pageEnd],
 });
