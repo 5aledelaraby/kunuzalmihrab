@@ -103,7 +103,7 @@ const LOOK: Record<string, [string, string]> = {
   "fiqh-shafii": ["s/prayer-times", "#7a4fb0"],
   "fiqh-hanbali": ["s/prayer-times", "#a8473f"],
   "fiqh-general": ["s/guides-articles", "#45559e"],
-  usul: ["s/surah-index", "#0f8c7c"],
+  usul: ["s/surah-index", "#0d8374"],
   seerah: ["s/quran-stories", "#7a4fb0"],
   history: ["s/explore", "#3d6b9e"],
   biography: ["s/reciters", "#9a3f6d"],

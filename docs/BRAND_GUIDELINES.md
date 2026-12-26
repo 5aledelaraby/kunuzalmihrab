@@ -25,13 +25,13 @@ A mihrab standing on an open mushaf with a jewel inside it, and the name «كن�
 
 ## Colour
 
-| Token | Hex       | Role                                       |
-| ----- | --------- | ------------------------------------------ |
-| Emerald | `#08665C` | The main colour on white |
-| Ground | `#0F8C7C` to `#064C45` | The home page and the ground behind the logo |
-| Night | `#04332E` | Dark ground of the logo and large pictures |
-| Gold  | `#F7AC1F` | The jewel and small touches                |
-| White | `#FFFFFF` | Page background (light)                    |
+| Token   | Hex                    | Role                                         |
+| ------- | ---------------------- | -------------------------------------------- |
+| Emerald | `#08665C`              | The main colour on white                     |
+| Ground  | `#0D8374` to `#064C45` | The home page and the ground behind the logo |
+| Night   | `#04332E`              | Dark ground of the logo and large pictures   |
+| Gold    | `#F7AC1F`              | The jewel and small touches                  |
+| White   | `#FFFFFF`              | Page background (light)                      |
 
 Text colours are separate semantic tokens checked for WCAG AA contrast (`packages/design-system`).
 

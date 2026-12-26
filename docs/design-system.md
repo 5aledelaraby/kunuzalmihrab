@@ -4,13 +4,13 @@ Source of truth: `packages/design-system/src/tokens.ts` → CSS variables via `t
 
 ## Brand
 
-| Token | Value     | Use                                                                         |
-| ----- | --------- | --------------------------------------------------------------------------- |
-| Emerald | `#08665C` | the one main colour: buttons, the player, the current place (dark: `#6FD3C3`); links `#075C54` |
-| Ground | `#0F8C7C` to `#064C45` | the whole home page, top to foot; small white words stand on `#08665C` or deeper (dark: `#0A6256` to `#032B27`) |
-| Night | `#04332E` | the dark ground behind the logo |
-| Gold  | `#F7AC1F` | small touches only, never text on white (gold text: `#9A5F00`, `#F0B94A`)   |
-| Mint | `#6FD3C3` | the emerald on dark grounds |
+| Token   | Value                  | Use                                                                                                             |
+| ------- | ---------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Emerald | `#08665C`              | the one main colour: buttons, the player, the current place (dark: `#6FD3C3`); links `#075C54`                  |
+| Ground  | `#0D8374` to `#064C45` | the whole home page, top to foot; white words are readable on all of it (dark: `#0A6256` to `#032B27`) |
+| Night   | `#04332E`              | the dark ground behind the logo                                                                                 |
+| Gold    | `#F7AC1F`              | small touches only, never text on white (gold text: `#9A5F00`, `#F0B94A`)                                       |
+| Mint    | `#6FD3C3`              | the emerald on dark grounds                                                                                     |
 
 Everything else is grey. Owner choice of 26 December 2026.
 

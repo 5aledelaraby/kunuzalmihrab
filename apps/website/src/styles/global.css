@@ -761,8 +761,8 @@ button.card:hover {
   /* The logo: its stone and the name beside it (components/Wordmark.astro). */
   --logo-ink: #06433d;
   --logo-mark: url("../assets/logo/mark-light.webp");
-  /* The home page's ground, from its top to its foot: small words stand on the deep part. */
-  --ground-top: #0f8c7c;
+  /* The home page's ground, from its top to its foot. */
+  --ground-top: #0d8374;
   --ground-mid: #08665c;
   --ground-deep: #064c45;
 }

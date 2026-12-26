@@ -4,8 +4,8 @@
  * Semantic theme colours are checked for WCAG AA contrast in tests.
  */
 export const brand = {
-  /** The home page's ground, from its top to its foot. White words smaller than 24 px need the deep part. */
-  emerald: "#0F8C7C",
+  /** The home page's ground, from its top to its foot. White words are readable on all of it. */
+  emerald: "#0D8374",
   deep: "#075C54",
   /** The dark ground behind the name and the logo. */
   night: "#04332E",

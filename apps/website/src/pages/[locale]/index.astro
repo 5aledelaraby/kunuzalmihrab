@@ -223,7 +223,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
   /* All sizes are steps of 8 px. The whole page is one emerald ground, lighter behind the stone and deep behind
      the words (owner choice 2026-12-26); everything stands on it directly, with no tiles. */
   :global(body:has(.home)) {
-    background: linear-gradient(180deg, var(--ground-top) 56px, var(--ground-mid) 480px, var(--ground-deep) 1200px);
+    background: linear-gradient(180deg, var(--ground-top) var(--ground-from, 56px), var(--ground-mid) 480px, var(--ground-deep) 1200px);
   }
   :global(body:has(.home) .site-footer) {
     --color-text-muted: #cfe6e1;
@@ -441,6 +441,12 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     .more a:hover {
       text-decoration: underline;
       text-underline-offset: 0.25em;
+    }
+  }
+  /* The header is two rows here. */
+  @media (min-width: 48.01rem) {
+    :global(body:has(.home)) {
+      --ground-from: 104px;
     }
   }
   @media (min-width: 56rem) {

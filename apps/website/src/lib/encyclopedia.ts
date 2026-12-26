@@ -88,7 +88,7 @@ const LOOK: Record<string, [string, string]> = {
   akhirah: ["s/khatmah", "#45559e"],
   ulum: ["s/quran", "#075c54"],
   hadith: ["s/sources", "#55606e"],
-  taharah: ["s/rabbana", "#0f8c7c"],
+  taharah: ["s/rabbana", "#0d8374"],
   salah: ["s/prayer-times", "#2f6aa8"],
   pillars: ["s/qibla", "#8a5a2b"],
   family: ["s/saved-verses", "#c2557a"],
