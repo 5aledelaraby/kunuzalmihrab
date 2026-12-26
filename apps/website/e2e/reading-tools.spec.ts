@@ -131,13 +131,11 @@ test("the translations open inside the reading settings, and closing these gives
   await expect(page.locator("h1")).toHaveText("The Holy Quran");
 });
 
-for (const theme of ["auto", "dark"])
+for (const theme of ["light", "dark"])
   test(`the panels of a surah page can be read when open (${theme})`, async ({ page }) => {
     await page.addInitScript((t) => localStorage.setItem("kunuz:v1:theme2", JSON.stringify(t)), theme);
     await page.goto("/ar/quran/112");
-    // «auto» has the reading colours on a surah page: the site's own, with no attribute.
-    if (theme === "dark") await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    else await expect(page.locator("html")).not.toHaveAttribute("data-theme");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     for (const [open, panel] of [
       ["[data-memo] > summary", "[data-memo] > .qc-pop"],
       ["[data-recitation-picker] > summary", "[data-recitation-picker] > .qc-pop"],

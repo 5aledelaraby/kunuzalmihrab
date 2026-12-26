@@ -58,6 +58,8 @@ test("the saved place is the ayah being read, also after a small move up or down
 
 test("coming back to the ayah again and again never moves the place", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 553 });
+  // Without the sound: a recitation that plays moves the place on by itself.
+  await page.route(/\.mp3(\?|$)/, (r) => r.abort());
   await save(page, {
     tour: { off: true },
     "last-read": { key: "18:24", url: "/ar/quran/18#v18-24", at: 1 },
