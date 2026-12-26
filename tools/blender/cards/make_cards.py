@@ -51,6 +51,23 @@ def ground():
     return im.convert("RGB")
 
 
+def star(rad):
+    """An eight-pointed star with smooth edges and slightly soft points, as a mask."""
+    fine, soft = 8, 0.05 * rad
+    side, r = 2 * rad * fine, (rad - soft - 1) * fine
+    pts = []
+    for i in range(16):
+        q, a = (r if i % 2 == 0 else r * 0.765), math.pi * i / 8
+        pts.append((side / 2 + q * math.cos(a), side / 2 + q * math.sin(a)))
+    m = Image.new("L", (side, side))
+    d, w = ImageDraw.Draw(m), soft * fine
+    d.polygon(pts, fill=255)
+    d.line([*pts, *pts[:2]], fill=255, width=round(2 * w))
+    for x, y in pts:
+        d.ellipse((x - w, y - w, x + w, y + w), fill=255)
+    return m.resize((2 * rad,) * 2, Image.BOX)
+
+
 def card(base, surah):
     im = base.copy()
     d = ImageDraw.Draw(im)
@@ -62,8 +79,7 @@ def card(base, surah):
     d.text((RIGHT - ink[2], 424 * BIG), name, font=font(size), fill="#FFFFFF", anchor="rs", **WORDS)
     # the number in a gold star, then the place and the count
     cx, cy, rad = RIGHT - 46 * BIG, 532 * BIG, 47 * BIG
-    turn = [(rad if i % 2 == 0 else rad * 0.8, math.pi * i / 8) for i in range(16)]
-    d.polygon([(cx + r * math.cos(a), cy + r * math.sin(a)) for r, a in turn], fill="#F7AC1F")
+    im.paste(Image.new("RGB", (2 * rad,) * 2, "#F7AC1F"), (cx - rad, cy - rad), star(rad))
     d.text((cx, cy + 2 * BIG), arabic(surah["number"]), font=font(40 if surah["number"] < 100 else 32), fill="#04332E", anchor="mm", **WORDS)
     place = "مكية" if surah["revelationPlace"] == "makkah" else "مدنية"
     d.text((cx - 70 * BIG, cy + 2 * BIG), f"{place}، {verses(surah['versesCount'])}", font=font(42), fill="#FFFFFF", anchor="rm", **WORDS)
