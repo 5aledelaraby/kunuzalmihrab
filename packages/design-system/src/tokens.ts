@@ -61,20 +61,21 @@ export const themes: Record<ThemeName, ThemeColors> = {
     quranText: "#0A0806",
     verseMarker: "#855200",
   },
-  /** The default, on every page, the Quran included (owner choice 2026-12-26: white pages). */
+  /** The default, on every page, the Quran included. Soft white and dark-grey words (owner choice
+   *  2026-12-27: #FAFBFA instead of plain white, #1F2A28 instead of black). */
   light: {
-    bg: "#FFFFFF",
+    bg: "#FAFBFA",
     surface: "#F3F7F6",
     surfaceAlt: "#E5EEEC",
     border: "#D5E0DD",
-    text: "#15201E",
+    text: "#1F2A28",
     textMuted: "#52605D",
     link: "#075C54",
     primary: "#08665C",
     onPrimary: "#FFFFFF",
     accent: "#075C54",
-    band: "#FFFFFF",
-    onBand: "#15201E",
+    band: "#FAFBFA",
+    onBand: "#1F2A28",
     focus: "#08665C",
     danger: "#B42318",
     success: "#1D7044",

@@ -5,15 +5,10 @@
  */
 import { t } from "@mihrab/i18n";
 import { jsonLdScript, organizationJsonLd, websiteJsonLd } from "@mihrab/seo";
-import type { ImageMetadata } from "astro";
-import adhkar from "../../assets/home/adhkar.webp";
-import books from "../../assets/home/books.webp";
-import hadith from "../../assets/home/hadith.webp";
 import heroSmall from "../../assets/home/hero-560.webp";
 import hero from "../../assets/home/hero-960.webp";
-import prayer from "../../assets/home/prayer-times.webp";
 import DailyAyah from "../../components/DailyAyah.astro";
-import HomeSectionGrid from "../../components/HomeSectionGrid.astro";
+import HomeClusters from "../../components/HomeClusters.astro";
 import Icon from "../../components/Icon.astro";
 import Wordmark from "../../components/Wordmark.astro";
 import Base from "../../layouts/Base.astro";
@@ -23,34 +18,9 @@ import { OWNER } from "../../lib/owner";
 import { pageSeo } from "../../lib/page-seo";
 import { SITE_URL, assertLocale, localePaths, policy, sectionHref } from "../../lib/site";
 
-import { SITE_GROUPS } from "../../lib/site-groups";
-
 export const getStaticPaths = localePaths;
 const locale = assertLocale(Astro.params.locale);
 const names = surahs.map((s) => surahName(s, locale));
-// The encyclopedia is made in Arabic and English and leads to the books; the other languages go straight there.
-const library =
-  locale === "ar" ? "الكتب والموسوعة" : locale === "en" ? "Books & encyclopedia" : t(locale, "nav.books");
-type Section = { href: string; label: string; img?: ImageMetadata };
-const catalog = SITE_GROUPS.flatMap((group) => group.items);
-const preferred = ["/quran", "/qibla", "/reciters", "/radio", "/asmaa", "/hijri", "/hifz", "/tajweed"];
-const homeLibrary = locale === "ar" || locale === "en" ? "/encyclopedia" : "/books";
-const sections: Section[] = [
-  { href: "/prayer", img: prayer, label: t(locale, "nav.prayer") },
-  { href: "/adhkar", img: adhkar, label: t(locale, "nav.adhkar") },
-  { href: "/hadith", img: hadith, label: t(locale, "nav.hadith") },
-  { href: homeLibrary, img: books, label: library },
-];
-const extra: Section[] = [];
-for (const path of preferred) {
-  const item = catalog.find((entry) => entry.href === path);
-  if (item) sections.push({ href: item.href, label: t(locale, item.label) });
-}
-const featured = new Set(sections.map(({ href }) => href));
-for (const { href, label } of catalog) {
-  // Explore already has its own link below the ayah.
-  if (href !== "/explore" && !featured.has(href)) extra.push({ href, label: t(locale, label) });
-}
 ---
 
 <Base
@@ -131,12 +101,13 @@ for (const { href, label } of catalog) {
       })();
     </script>
 
-    <nav aria-label={t(locale, "home.sections")}>
-      <HomeSectionGrid locale={locale} sections={sections} />
-      <details class="extra-sections">
-        <summary>{t(locale, "nav.more")} <Icon name="chevron" /></summary>
-        <HomeSectionGrid locale={locale} sections={extra} extra />
-      </details>
+    <HomeClusters locale={locale} />
+    {/* The surahs most people read on a given day, and the whole list beside them (owner ask 2026-12-27). */}
+    <nav class="quick" aria-label={t(locale, "home.quickSurahs")}>
+      <a href={`/${locale}/quran/18`}>{names[17]}</a>
+      <a href={`/${locale}/quran/36`}>{names[35]}</a>
+      <a href={`/${locale}/quran/67`}>{names[66]}</a>
+      <a class="quick-all" href={`/${locale}/quran`}>{t(locale, "home.surahList")}</a>
     </nav>
     {/* The ayah of the day: the same card as the Quran page, standing on the ground itself (owner ask 2026-12-26). */}
     {policy.quranText && <DailyAyah locale={locale} />}
@@ -228,6 +199,48 @@ for (const { href, label } of catalog) {
     );
     void net();
   }
+  /**
+   * The next prayer under the prayer branch (owner ask 2026-12-27): only when this device already saved a
+   * place, and never by asking for the visitor's location here. The calculation is fetched after the page,
+   * so a first visit stays light.
+   */
+  async function showNextPrayer(): Promise<void> {
+    const target = document.querySelector<HTMLElement>("[data-next-prayer]");
+    if (!target) return;
+    const place = read<{ lat: number; lon: number; method?: string } | null>(KEYS.prayer, null);
+    if (!place || !Number.isFinite(place.lat) || !Number.isFinite(place.lon)) return;
+    try {
+      const [{ timesAt }, { CalculationMethod }, { placeText }] = await Promise.all([
+        import("../../lib/prayer-method"),
+        import("adhan"),
+        import("../../lib/place-text"),
+      ]);
+      type Method = Parameters<typeof timesAt>[1];
+      const known = place.method && place.method in CalculationMethod ? (place.method as Method) : ("MuslimWorldLeague" as Method);
+      const at = { lat: place.lat, lon: place.lon };
+      const now = new Date();
+      const today = timesAt(at, known, now);
+      let next: { key: string; when: Date } | null = null;
+      for (const key of ["fajr", "dhuhr", "asr", "maghrib", "isha"] as const) {
+        const when = today[key];
+        if (when > now) {
+          next = { key, when };
+          break;
+        }
+      }
+      // After isha the next one is tomorrow's fajr.
+      if (!next) next = { key: "fajr", when: timesAt(at, known, new Date(now.getTime() + 86_400_000)).fajr };
+      const lang = document.documentElement.lang || "ar";
+      const words = placeText(lang as Parameters<typeof placeText>[0]).prayers as Record<string, string>;
+      const time = new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : lang, { hour: "numeric", minute: "2-digit" }).format(next.when);
+      target.textContent = `${words[next.key] ?? ""} · ${time}`;
+      target.hidden = false;
+    } catch {
+      // A missing time is better than a wrong one: the branch keeps its name alone.
+    }
+  }
+  document.addEventListener("astro:page-load", () => void showNextPrayer());
+
   document.addEventListener("astro:page-load", init);
 </script>
 
@@ -321,8 +334,8 @@ for (const { href, label } of catalog) {
   }
   .hero-line {
     margin: 12px 0 0;
-    font-size: 16px;
-    line-height: 24px;
+    font-size: 13px;
+    line-height: 1.6;
     color: var(--home-em);
     text-wrap: balance;
   }
@@ -340,9 +353,9 @@ for (const { href, label } of catalog) {
     border-radius: 16px;
     background: var(--home-main-bg);
     color: var(--home-main-ink);
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 600;
-    line-height: 24px;
+    line-height: 1.6;
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
     transition: transform 0.12s ease-out, background-color 0.12s ease-out;
@@ -423,6 +436,35 @@ for (const { href, label } of catalog) {
   .extra-sections[open] summary {
     margin-block-end: 8px;
   }
+  .quick {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 16px auto 0;
+    padding: 0 16px;
+    max-inline-size: 40rem;
+  }
+  .quick a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    padding-inline: 14px;
+    border: 1px solid color-mix(in srgb, var(--home-em) 24%, transparent);
+    border-radius: 999px;
+    color: var(--home-em);
+    font-size: 13px;
+    line-height: 1.6;
+    text-decoration: none;
+  }
+  .quick a:active {
+    background: var(--home-chip);
+  }
+  .quick-all {
+    color: var(--home-ink);
+    border-color: transparent;
+  }
   .more {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -437,9 +479,9 @@ for (const { href, label } of catalog) {
     gap: 8px;
     min-block-size: 48px;
     color: var(--home-em);
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
-    line-height: 24px;
+    line-height: 1.6;
     text-align: center;
     text-decoration: none;
   }
