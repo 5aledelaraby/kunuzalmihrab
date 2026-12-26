@@ -1,0 +1,30 @@
+now [ 'playing', 'v18-1' ]
+paper [ 'playing', 'v18-1' ]
+  still green or brown: [
+  [ 'borderTopColor rgb(224, 212, 190) summary.rb-surah-btn', 1 ],
+  [ 'backgroundColor rgb(233, 222, 203) svg.', 1 ],
+  [ 'backgroundColor rgb(233, 222, 203) div.rb-views', 1 ],
+  [ 'backgroundColor rgb(233, 222, 203) section.surah-intro', 1 ],
+  [ 'borderTopColor rgb(224, 212, 190) nav.surah-stories', 1 ],
+  [ 'color rgb(143, 88, 0) span.qend', 1 ],
+  [ 'borderTopColor rgb(143, 88, 0) span.qend', 1 ],
+  [ 'color rgb(31, 122, 90) a.tab', 1 ],
+  [ 'borderTopColor rgb(31, 122, 90) a.tab', 1 ],
+  [ 'color rgb(31, 122, 90) span.', 1 ],
+  [ 'borderTopColor rgb(31, 122, 90) span.', 1 ],
+  [ 'borderTopColor rgb(224, 212, 190) section.player', 1 ]
+]
+white [ 'playing', 'v18-1' ]
+  still green or brown: [
+  [ 'color rgb(154, 95, 0) span.qend', 1 ],
+  [ 'borderTopColor rgb(154, 95, 0) span.qend', 1 ],
+  [ 'color rgb(31, 122, 90) a.tab', 1 ],
+  [ 'borderTopColor rgb(31, 122, 90) a.tab', 1 ],
+  [ 'color rgb(31, 122, 90) span.', 1 ],
+  [ 'borderTopColor rgb(31, 122, 90) span.', 1 ]
+]
+dark [ 'playing', 'v18-1' ]
+  still green or brown: [
+  [ 'color rgb(240, 185, 74) span.qend', 1 ],
+  [ 'borderTopColor rgb(240, 185, 74) span.qend', 1 ]
+]
