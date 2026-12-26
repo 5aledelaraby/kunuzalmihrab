@@ -388,7 +388,7 @@ describe("search platform", () => {
 
   it("spells a surah's name correctly even when the database holds the source's spelling", async () => {
     const { suggestNames } = await import("../src");
-    x("UPDATE entities SET label_ar = 'سورة ابراهيم' WHERE id = 'surah:14'");
+    s.db.raw.exec("UPDATE entities SET label_ar = 'سورة ابراهيم' WHERE id = 'surah:14'");
     for (const typed of ["ابراهيم", "إبراهيم"]) {
       const found = await suggestNames(s.db, typed, { kinds: ["surah"], limit: 3, allowUnverified: true });
       expect(found[0]?.entityId).toBe("surah:14");
