@@ -1,0 +1,15 @@
+diff --git a/apps/website/e2e/home-first-screen.spec.ts b/apps/website/e2e/home-first-screen.spec.ts
+index 1eaff52c..d2724de1 100644
+--- a/apps/website/e2e/home-first-screen.spec.ts
++++ b/apps/website/e2e/home-first-screen.spec.ts
+@@ -40,7 +40,9 @@ for (const [lang, side] of [
+         await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+       ).toBeLessThanOrEqual(0);
+       const edges = await page.locator(".site-header .bar").evaluate((bar) => {
+-        const all = [...bar.querySelectorAll("a, summary, .actions > button")].map((el) => el.getBoundingClientRect());
++        const all = [...bar.querySelectorAll("a, summary, .actions > button")].map((el) =>
++          el.getBoundingClientRect(),
++        );
+         const seen = all.filter((r) => r.width > 0);
+         return [Math.min(...seen.map((r) => r.left)), innerWidth - Math.max(...seen.map((r) => r.right))];
+       });
