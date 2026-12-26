@@ -1,0 +1,30 @@
+diff --git a/apps/website/e2e/home-first-screen.spec.ts b/apps/website/e2e/home-first-screen.spec.ts
+index 1eaff52c..d2724de1 100644
+--- a/apps/website/e2e/home-first-screen.spec.ts
++++ b/apps/website/e2e/home-first-screen.spec.ts
+@@ -40,7 +40,9 @@ for (const [lang, side] of [
+         await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+       ).toBeLessThanOrEqual(0);
+       const edges = await page.locator(".site-header .bar").evaluate((bar) => {
+-        const all = [...bar.querySelectorAll("a, summary, .actions > button")].map((el) => el.getBoundingClientRect());
++        const all = [...bar.querySelectorAll("a, summary, .actions > button")].map((el) =>
++          el.getBoundingClientRect(),
++        );
+         const seen = all.filter((r) => r.width > 0);
+         return [Math.min(...seen.map((r) => r.left)), innerWidth - Math.max(...seen.map((r) => r.right))];
+       });
+diff --git a/apps/website/src/scripts/share-card.ts b/apps/website/src/scripts/share-card.ts
+index 1e038644..95e1cb08 100644
+--- a/apps/website/src/scripts/share-card.ts
++++ b/apps/website/src/scripts/share-card.ts
+@@ -39,7 +39,9 @@ function img(src: string): Promise<HTMLImageElement | null> {
+ }
+ let art: Promise<(HTMLImageElement | null)[]> | null = null;
+ const loadArt = () =>
+-  (art ??= Promise.all(["/brand/share-palm.webp", "/brand/share-wheat.webp", "/brand/mark-dark.svg"].map(img)));
++  (art ??= Promise.all(
++    ["/brand/share-palm.webp", "/brand/share-wheat.webp", "/brand/mark-dark.svg"].map(img),
++  ));
+ 
+ /** The mihrab's outline: straight sides and a pointed arch, `d` pixels inside the outer line. */
+ function archPath(ctx: CanvasRenderingContext2D, d: number) {
