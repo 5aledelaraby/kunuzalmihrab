@@ -214,6 +214,8 @@ function curve(row: number, rows: number, from: "start" | "end"): string {
       const startY = from.bottom - box.top + 8;
       const paths = [...svg.querySelectorAll("path")];
       const chips = [...cluster.querySelectorAll<HTMLElement>(".branch-disc")];
+      // The curves leave the circle's bottom edge spread over about 40px, not from one point: roots, not a knot.
+      const spread = Math.min(40, from.width * 0.45) / 2;
       chips.forEach((chip, i) => {
         const path = paths[i];
         if (!path) return;
@@ -223,7 +225,16 @@ function curve(row: number, rows: number, from: "start" | "end"): string {
         const x = left ? at.right - box.left + 6 : at.left - box.left - 6;
         const y = at.top - box.top + at.height / 2;
         const bend = Math.max(10, Math.min(30, Math.abs(y - startY) / 3));
-        path.setAttribute("d", `M${startX} ${startY} C ${startX} ${startY + bend}, ${x} ${y - bend}, ${x} ${y}`);
+        // Its own place on the circle's bottom arc: the branches on one side take the near half of it.
+        const side = chips.filter((c) => {
+          const r = c.getBoundingClientRect();
+          return (r.left - box.left + r.width / 2 < startX) === left;
+        });
+        // Each side keeps to its own half of the arc, ordered from the outside in, so no two roots cross.
+        const rank = side.indexOf(chip);
+        const step = side.length > 1 ? (spread - 2) / (side.length - 1) : 0;
+        const fromX = left ? startX - spread + rank * step : startX + 2 + rank * step;
+        path.setAttribute("d", `M${fromX} ${startY} C ${fromX} ${startY + bend}, ${x} ${y - bend}, ${x} ${y}`);
       });
     };
 
@@ -349,9 +360,9 @@ function curve(row: number, rows: number, from: "start" | "end"): string {
   .branches {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 24px;
+    gap: 10px 24px;
     inline-size: 100%;
-    margin-block-start: 64px;
+    margin-block-start: 56px;
     inline-size: 100%;
     margin: 0;
     padding: 0;

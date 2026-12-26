@@ -285,9 +285,9 @@ const names = surahs.map((s) => surahName(s, locale));
     overflow: hidden;
     display: grid;
     align-content: end;
-    block-size: clamp(400px, calc(100svh - 264px), 480px);
-    margin-block-end: 16px;
-    padding: 0 16px 24px;
+    block-size: clamp(300px, calc(100svh - 360px), 380px);
+    margin-block-end: 12px;
+    padding: 0 16px 16px;
     color: var(--home-ink);
     text-align: center;
   }
@@ -297,7 +297,7 @@ const names = surahs.map((s) => surahName(s, locale));
     inset-block-start: 0;
     left: 50%;
     translate: -50% 0;
-    block-size: calc(100% - 180px);
+    block-size: calc(100% - 150px);
     inline-size: auto;
     max-inline-size: none;
     animation: hero-settle 0.6s ease-out;
@@ -305,7 +305,7 @@ const names = surahs.map((s) => surahName(s, locale));
   /* The line takes two rows in most of these languages. */
   @media (max-width: 55.99rem) {
     :global(html[dir="ltr"]) .hero-pic {
-      block-size: calc(100% - 204px);
+      block-size: calc(100% - 174px);
     }
   }
   /* The page's one movement, and only as it opens. */
@@ -347,7 +347,7 @@ const names = surahs.map((s) => surahName(s, locale));
     inline-size: 100%;
     max-inline-size: 400px;
     min-block-size: 56px;
-    margin-block-start: 24px;
+    margin-block-start: 16px;
     padding-inline: 16px;
     border: 1px solid transparent;
     border-radius: 16px;
