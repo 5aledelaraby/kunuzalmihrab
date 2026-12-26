@@ -4,7 +4,6 @@ import { localesFor, parentPath, policy, sectionHref } from "../lib/site";
 import ColorIcon from "./ColorIcon.astro";
 import Icon from "./Icon.astro";
 import { SITE_GROUPS } from "../lib/site-groups";
-import Wordmark from "./Wordmark.astro";
 
 interface Props {
   locale: Locale;
@@ -39,8 +38,25 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
 
 <header class:list={["site-header", { "on-night": path === "" }]}>
   <div class="container bar">
+    {/* The owner's carved lockup for the header (logo package 2026-12-26): the white stone for the light pages,
+        the emerald one for the dark look. The name is in the picture, and in words for a reader that needs them. */}
     <a class="brand" href={`/${locale}`}>
-      <Wordmark height={40} />
+      <img
+        class="brand-carved brand-carved-light"
+        src={`/brand/header-carved-${locale === "ar" ? "ar" : "en"}-light.webp`}
+        width={locale === "ar" ? 342 : 550}
+        height={102}
+        alt=""
+        fetchpriority="high"
+      />
+      <img
+        class="brand-carved brand-carved-dark"
+        src={`/brand/header-carved-${locale === "ar" ? "ar" : "en"}-dark.webp`}
+        width={locale === "ar" ? 342 : 550}
+        height={102}
+        alt=""
+        loading="lazy"
+      />
       <span class="visually-hidden">{t(locale, "brand.name")}</span>
     </a>
     <div class="actions">
@@ -177,6 +193,20 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
     gap: var(--space-3);
     color: inherit;
     text-decoration: none;
+  }
+  .brand-carved {
+    display: block;
+    block-size: 40px;
+    inline-size: auto;
+  }
+  .brand-carved-dark {
+    display: none;
+  }
+  :global(html[data-theme="dark"]) .brand-carved-light {
+    display: none;
+  }
+  :global(html[data-theme="dark"]) .brand-carved-dark {
+    display: block;
   }
   .brand-text {
     display: flex;
