@@ -43,6 +43,18 @@ interface Props {
 }
 const { locale, title, description, path, jsonLd = [], noindex = false, keywords = [], ogType = "website", articleDate, ogImage: ogImagePath, quranText = false } = Astro.props;
 const info = LOCALE_INFO[locale];
+/** iPhone and iPad screens, in points, with how many pixels a point has: one picture each in public/splash. */
+const SPLASH = [
+  [375, 667, 2],
+  [414, 896, 2],
+  [375, 812, 3],
+  [390, 844, 3],
+  [393, 852, 3],
+  [402, 874, 3],
+  [430, 932, 3],
+  [440, 956, 3],
+  [820, 1180, 2],
+] as const;
 /** The fonts of the first screen, asked for with the page instead of after its style sheet. Both weights
  * of the Arabic face: with the semibold left for later the home page moved while it opened (layout shift 0.10
  * in Persian) and was no faster. */
@@ -204,6 +216,15 @@ const structuredData = [pageJsonLd, ...jsonLd]
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {/* The picture an iPhone shows while the installed app opens: only on the pages people install from. */}
+    {/^(\/install)?$/.test(path) &&
+      SPLASH.map(([w, h, r]) => (
+        <link
+          rel="apple-touch-startup-image"
+          media={`(device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${r}) and (orientation: portrait)`}
+          href={`/splash/${w > 500 ? "ipad" : "iphone"}-${w * r}x${h * r}.jpg`}
+        />
+      ))}
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {/* The surah names and the mushaf's fonts come from Quran Foundation: the connection is opened with the

@@ -763,17 +763,15 @@ button.card:hover {
   --lm-b: #1736a6;
   --lm-c: #84a6ff;
   --lm-d: #2450d8;
-  --lm-e: #2450d8;
   --lm-f: #0e2378;
   --lm-name: #1b2a78;
 }
 :root[data-theme="dark"],
 .on-night {
-  --lm-a: #edf3ff;
+  --lm-a: #eef4ff;
   --lm-b: #afc6f7;
   --lm-c: #ffffff;
   --lm-d: #d3e0fc;
-  --lm-e: #c5d4fa;
   --lm-f: #7f9fe6;
   --lm-name: #ffffff;
 }

@@ -91,8 +91,8 @@ async function init(D: Data) {
   };
   const opt = { ...DEFAULTS };
   const num = new Intl.NumberFormat(ar ? "ar-EG" : D.locale);
-  const mark = new Image();
-  mark.src = "/brand/mark.svg";
+  // The logo for a dark picture, and the one for a light picture.
+  const marks = ["/brand/mark-dark.svg", "/brand/mark.svg"].map((src) => Object.assign(new Image(), { src }));
   const ui = getComputedStyle(document.body).fontFamily;
 
   // ---- choices --------------------------------------------------------------------------------
@@ -415,6 +415,7 @@ async function init(D: Data) {
     const name = "كنوز المحراب";
     const nw = ctx.measureText(name).width;
     const cx = W / 2;
+    const mark = marks[opt.color === "#1A1612" ? 1 : 0]!;
     if (mark.complete && mark.naturalWidth) ctx.drawImage(mark, cx + nw / 2 + 10 * u, 28 * u, m, m);
     ctx.fillStyle = light ? "#6B5730" : "#E6C77D";
     ctx.fillText(name, cx - m / 2 + 4 * u, 66 * u);

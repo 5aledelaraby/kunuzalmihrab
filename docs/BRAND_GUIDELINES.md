@@ -10,19 +10,18 @@
 
 ## Mark
 
-A mihrab standing on an open mushaf with a jewel inside it, and the name «كنوز المحراب» beside it (owner choice of 26 December 2026). The site draws it in `apps/website/src/components/Wordmark.astro`. The files below still hold the earlier mark until their new versions replace them.
+A mihrab standing on an open mushaf with a jewel inside it, and the name «كنوز المحراب» beside it (owner choice of 26 December 2026). The site draws it in `apps/website/src/components/Wordmark.astro`. The app icon is the same mark sculpted on a blue ground.
 
 | File (`apps/website/public/`)                                                   | Use                                          |
 | ------------------------------------------------------------------------------- | -------------------------------------------- |
 | `brand/mark.svg`                                                                | App icon, avatar, anywhere square            |
-| `brand/logo-primary-light.svg`, `-dark.svg`                                     | Stacked: mark, Arabic name, English name     |
 | `brand/logo-ar-light.svg`, `-dark.svg`                                          | Arabic lockup (mark on the right)            |
 | `brand/logo-en-light.svg`, `-dark.svg`                                          | English lockup (mark on the left)            |
 | `favicon.svg`, `favicon-32.png`                                                 | Browser tab (simplified mark, no inner arch) |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Home screen and web app manifest             |
 | `brand/og-ar.png`, `brand/og-en.png`                                            | Social sharing (1200 × 630)                  |
 
-`light` files go on light backgrounds, `dark` on dark ones. Text in the logo files is converted to outlines. The logo is the wordmark «كنوز المحراب» in Reem Kufi Bold (SIL Open Font License) with a small emerald spark, gold on dark (redesign 2026-12-10). To change the logo, icons or share images, run `scripts/brand/build_brand.py` and copy its outputs into `apps/website/public`; the site header uses `apps/website/src/components/Wordmark.astro`, built from the same outlines.
+`light` files go on light backgrounds, `dark` on dark ones. Text in the logo files is converted to outlines. `brand/mark-dark.svg` is the mark for dark grounds. `splash/` holds the opening pictures of the installed app on iPhone and iPad.
 
 ## Colour
 
