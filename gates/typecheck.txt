@@ -1,0 +1,136 @@
+$ turbo run typecheck && tsc -p tsconfig.json
+
+   • Packages in scope: @mihrab/api, @mihrab/audio, @mihrab/content, @mihrab/contracts, @mihrab/database, @mihrab/design-system, @mihrab/editorial, @mihrab/hadith, @mihrab/i18n, @mihrab/ingestion, @mihrab/knowledge-core, @mihrab/quran, @mihrab/search, @mihrab/seo, @mihrab/sources, @mihrab/website
+   • Running typecheck in 16 packages
+   • Remote caching disabled
+
+::group::@mihrab/seo:typecheck
+cache miss, executing b6555a97f7f062c0
+$ tsc -p tsconfig.json
+::endgroup::
+::group::@mihrab/search:typecheck
+cache miss, executing 5f9e03460a416770
+$ tsc -p tsconfig.json
+::endgroup::
+::group::@mihrab/editorial:typecheck
+cache miss, executing 5781798b74dcf44a
+$ tsc -p tsconfig.json
+::endgroup::
+::group::@mihrab/i18n:typecheck
+cache miss, executing c89cfe779461bac1
+$ tsc -p tsconfig.json
+::endgroup::
+::group::@mihrab/hadith:typecheck
+cache miss, executing ba7a7a3b6345f9aa
+$ tsc -p tsconfig.json
+::endgroup::
+::group::@mihrab/knowledge-core:typecheck
+cache miss, executing 14a2f0272115ea08
+$ tsc -p tsconfig.json
+::endgroup::
+::group::@mihrab/quran:typecheck
+cache miss, executing b25ef4167aea2235
+$ tsc -p tsconfig.json
+::endgroup::
+::group::@mihrab/content:typecheck
+cache miss, executing 1545c11bc30f766c
+$ tsc -p tsconfig.json
+::endgroup::
+::group::@mihrab/contracts:typecheck
+cache miss, executing 708ed93fdf9ce958
+$ tsc -p tsconfig.json
+::endgroup::
+::group::@mihrab/sources:typecheck
+cache miss, executing 0f059e007e3633d4
+$ tsc -p tsconfig.json
+::endgroup::
+::group::@mihrab/design-system:typecheck
+cache miss, executing 5c34b3dd14077fc6
+$ tsc -p tsconfig.json
+::endgroup::
+::group::@mihrab/ingestion:typecheck
+cache miss, executing 4f7540723083f7b7
+$ tsc -p tsconfig.json
+::endgroup::
+::group::@mihrab/audio:typecheck
+cache miss, executing 754938840f774871
+$ tsc -p tsconfig.json
+::endgroup::
+::group::@mihrab/database:typecheck
+cache miss, executing 1423bdbd2496d68f
+$ tsc -p tsconfig.json
+::endgroup::
+::group::@mihrab/api:typecheck
+cache miss, executing 161d265152d829ff
+$ tsc -p tsconfig.json
+::endgroup::
+::group::@mihrab/website:typecheck
+cache miss, executing cddf28b184c64e6b
+$ astro check
+[2m12:32:21[22m [34m[types][39m Generated [2m489ms[22m
+[2m12:32:21[22m [34m[check][39m Getting diagnostics for Astro files in /home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website...
+[96msrc/layouts/Base.astro[0m:[93m104[0m:[93m7[0m - [93mwarning[0m[90m ts(80004): [0mJSDoc types may be moved to TypeScript types.
+
+[7m104[0m const structuredData = [pageJsonLd, ...jsonLd]
+[7m   [0m [93m      ~~~~~~~~~~~~~~[0m
+
+[96msrc/scripts/tajweed-check.ts[0m:[93m70[0m:[93m22[0m - [93mwarning[0m[90m ts(6385): [0m'inputBuffer' is deprecated.
+
+[7m70[0m         const ch = e.inputBuffer.getChannelData(0);
+[7m  [0m [93m                     ~~~~~~~~~~~[0m
+[96msrc/scripts/tajweed-check.ts[0m:[93m69[0m:[93m10[0m - [93mwarning[0m[90m ts(6385): [0m'onaudioprocess' is deprecated.
+
+[7m69[0m       sp.onaudioprocess = (e) => {
+[7m  [0m [93m         ~~~~~~~~~~~~~~[0m
+[96msrc/scripts/tajweed-check.ts[0m:[93m64[0m:[93m22[0m - [93mwarning[0m[90m ts(6387): [0mThe signature '(bufferSize?: number | undefined, numberOfInputChannels?: number | undefined, numberOfOutputChannels?: number | undefined): ScriptProcessorNode' of 'ctx.createScriptProcessor' is deprecated.
+
+[7m64[0m       const sp = ctx.createScriptProcessor(4096, 1, 1);
+[7m  [0m [93m                     ~~~~~~~~~~~~~~~~~~~~~[0m
+
+[96msrc/scripts/voice-clip.ts[0m:[93m186[0m:[93m25[0m - [93mwarning[0m[90m ts(6385): [0m'inputBuffer' is deprecated.
+
+[7m186[0m       for (const x of e.inputBuffer.getChannelData(0)) {
+[7m   [0m [93m                        ~~~~~~~~~~~[0m
+[96msrc/scripts/voice-clip.ts[0m:[93m185[0m:[93m8[0m - [93mwarning[0m[90m ts(6385): [0m'onaudioprocess' is deprecated.
+
+[7m185[0m     sp.onaudioprocess = (e) => {
+[7m   [0m [93m       ~~~~~~~~~~~~~~[0m
+[96msrc/scripts/voice-clip.ts[0m:[93m179[0m:[93m20[0m - [93mwarning[0m[90m ts(6387): [0mThe signature '(bufferSize?: number | undefined, numberOfInputChannels?: number | undefined, numberOfOutputChannels?: number | undefined): ScriptProcessorNode' of 'ctx.createScriptProcessor' is deprecated.
+
+[7m179[0m     const sp = ctx.createScriptProcessor(4096, 1, 1);
+[7m   [0m [93m                   ~~~~~~~~~~~~~~~~~~~~~[0m
+
+[96msrc/scripts/books/reader.ts[0m:[93m761[0m:[93m16[0m - [93mwarning[0m[90m ts(6387): [0mThe signature '(commandId: string, showUI?: boolean | undefined, value?: string | undefined): boolean' of 'document.execCommand' is deprecated.
+
+[7m761[0m       document.execCommand("copy");
+[7m   [0m [93m               ~~~~~~~~~~~[0m
+
+[96msrc/scripts/hifz/db.ts[0m:[93m28[0m:[93m10[0m - [93mwarning[0m[90m ts(80006): [0mThis may be converted to an async function.
+
+[7m28[0m function run<T>(
+[7m  [0m [93m         ~~~[0m
+
+[96msrc/scripts/hifz/live.ts[0m:[93m237[0m:[93m20[0m - [93mwarning[0m[90m ts(6385): [0m'inputBuffer' is deprecated.
+
+[7m237[0m       const ch = e.inputBuffer.getChannelData(0);
+[7m   [0m [93m                   ~~~~~~~~~~~[0m
+[96msrc/scripts/hifz/live.ts[0m:[93m236[0m:[93m8[0m - [93mwarning[0m[90m ts(6385): [0m'onaudioprocess' is deprecated.
+
+[7m236[0m     sp.onaudioprocess = (e) => {
+[7m   [0m [93m       ~~~~~~~~~~~~~~[0m
+[96msrc/scripts/hifz/live.ts[0m:[93m229[0m:[93m20[0m - [93mwarning[0m[90m ts(6387): [0mThe signature '(bufferSize?: number | undefined, numberOfInputChannels?: number | undefined, numberOfOutputChannels?: number | undefined): ScriptProcessorNode' of 'ctx.createScriptProcessor' is deprecated.
+
+[7m229[0m     const sp = ctx.createScriptProcessor(4096, 1, 1);
+[7m   [0m [93m                   ~~~~~~~~~~~~~~~~~~~~~[0m
+
+Result (338 files): 
+- 0 errors
+- 0 warnings
+- 12 hints
+
+::endgroup::
+
+ Tasks:    16 successful, 16 total
+Cached:    0 cached, 16 total
+  Time:    24.334s 
+
