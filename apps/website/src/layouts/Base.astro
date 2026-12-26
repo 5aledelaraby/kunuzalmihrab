@@ -212,9 +212,11 @@ const structuredData = [pageJsonLd, ...jsonLd]
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#FAFBFA" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    {/* The older browsers, and the ones that ignore the SVG tab icon (owner's logo package, 2026-12-26). */}
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {/* The picture an iPhone shows while the installed app opens: only on the pages people install from. */}
     {/^(\/install)?$/.test(path) &&
