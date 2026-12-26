@@ -23,8 +23,7 @@ RAMP = {
 ALL = (0, 0, 384, 384)
 KEEP = {
     "tajweed-quiz": (108, 120, 184, 312), "hizb": (128, 90, 254, 184), "tajweed-practice": (98, 226, 150, 304), "quran": (84, 84, 318, 268),
-    "khatmah": (230, 200, 350, 350), "memorisation-test": (118, 128, 262, 268), "explore": (112, 130, 304, 326), "rabbana": ALL,
-    "names-of-allah": ALL,
+    "khatmah": (230, 200, 350, 350), "memorisation-test": (118, 128, 262, 268), "explore": (112, 130, 304, 326), "rabbana": ALL, "names-of-allah": (70, 70, 314, 314),
 }
 
 # a clear lens takes no colour
@@ -93,8 +92,27 @@ def recolour(im, name, look):
     return Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype("uint8"), "RGBA")
 
 
+def edge_light(im):
+    """The black Kaaba's own picture with a thin soft light just outside its top and sides. White on a white page can't be
+    seen; on the dark page it draws the shape."""
+    im = im.convert("RGBA")
+    f = im.width / 384
+    solid = np.asarray(im)[..., 3] > 230
+    out = nd.distance_transform_edt(~solid) / f
+    line = np.clip((4.6 - out) / 2.2, 0, 1) * ~solid
+    rows = np.where(solid.any(1))[0]
+    y = (np.arange(im.height) - rows[0]) / (rows[-1] - rows[0])
+    line = nd.gaussian_filter(line * np.clip((0.9 - y) / 0.35, 0, 1)[:, None], 0.5 * f)
+    light = np.zeros((*line.shape, 4), "uint8")
+    light[..., :3] = (255, 250, 238)
+    light[..., 3] = (line * 185).astype("uint8")
+    return Image.alpha_composite(Image.fromarray(light, "RGBA"), im)
+
+
 if __name__ == "__main__":
     look, out = sys.argv[1], Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     for f in map(Path, sys.argv[3:]):
-        recolour(Image.open(f), f.stem, look).save(out / f"{f.stem}.png")
+        im = Image.open(f)
+        im = recolour(im, f.stem, look) if f.stem != "qibla" else edge_light(im) if look == "emerald" else im
+        im.save(out / f"{f.stem}.png")

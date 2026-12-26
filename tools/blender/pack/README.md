@@ -5,7 +5,7 @@ On 26 Dec 2026 the owner kept the drawings that the site already uses and asked 
 - `made/emerald-page/`: for the emerald home page. Green bodies are white stone; small green details that sit on cream or inside a gold frame are the page's own emerald.
 - `made/white-page/`: for white, beige and dark pages, where white icons would fade. Only the green changed, to the same emerald.
 
-Gold, cream, wood, skin and the black Kaaba are untouched, and the grounds are transparent. Nothing here is on the site: the pictures wait for the owner's word.
+Gold, cream, wood, skin and the black Kaaba are untouched (for the dark page the Kaaba has a thin light just outside its edges, which white hides), and the grounds are transparent. Nothing here is on the site: the pictures wait for the owner's word.
 
 ## Drawn again, in the same look
 
@@ -43,9 +43,9 @@ Gold, cream, wood, skin and the black Kaaba are untouched, and the grounds are t
 | memorisation-test |                   7.1 |                      7.0 |                 6.9 |
 | mushaf            |                   6.0 |                      5.9 |                 6.0 |
 | my-library        |                   6.5 |                      6.4 |                 6.3 |
-| names-of-allah    |                   7.1 |                      7.0 |                 6.8 |
+| names-of-allah    |                   7.1 |                      7.1 |                 6.8 |
 | prayer-times      |                   7.6 |                      7.3 |                 7.4 |
-| qibla             |                   6.6 |                      6.6 |                 6.6 |
+| qibla             |                   6.6 |                      6.6 |                 6.5 |
 | quran             |                   7.9 |                      7.6 |                 7.7 |
 | quran-radio       |                   8.2 |                      8.1 |                 8.2 |
 | quran-stories     |                   7.7 |                      7.6 |                 7.6 |
@@ -61,4 +61,4 @@ Gold, cream, wood, skin and the black Kaaba are untouched, and the grounds are t
 | tajweed-practice  |                   7.6 |                      7.5 |                 7.5 |
 | tajweed-quiz      |                   6.6 |                      6.5 |                 6.6 |
 | verse-video       |                   4.9 |                      4.8 |                 4.9 |
-| all 35            |                 233.8 |                    242.8 |               242.4 |
+| all 35            |                 233.8 |                    242.9 |               242.4 |
