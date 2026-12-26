@@ -23,6 +23,26 @@ test("the home page is the name, one line, one button, four sections and the aya
   await expect(page).toHaveURL(/\/ar\/explore$/);
 });
 
+test("the home page is white in the light look, and keeps the emerald ground in the dark one", async ({
+  page,
+}) => {
+  await page.goto("/ar");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  const ground = () =>
+    page.evaluate(() => ({
+      body: getComputedStyle(document.body).backgroundColor,
+      disc: getComputedStyle(document.querySelector("[data-home-sections] .disc")!).backgroundImage,
+    }));
+  // White under everything, and the emerald the page used to be is behind each icon.
+  expect((await ground()).body).toBe("rgb(255, 255, 255)");
+  expect((await ground()).disc).toContain("linear-gradient");
+  await page.evaluate(() => localStorage.setItem("kunuz:v1:theme2", '"dark"'));
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  // The dark look is the emerald ground itself, so the circles have nothing to add.
+  expect((await ground()).disc).toBe("none");
+});
+
 test("only the picture that fits the screen is fetched, and the page stays light", async ({ page }) => {
   const pictures: string[] = [];
   page.on("request", (r) => {

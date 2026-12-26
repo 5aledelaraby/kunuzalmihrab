@@ -46,7 +46,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     organizationJsonLd({ url: SITE_URL, name: t(locale, "brand.name"), alternateName: t(locale === "ar" ? "en" : "ar", "brand.name"), logo: `${SITE_URL.replace(/\/$/, "")}/icon-512.png`, sameAs: [OWNER.facebook] }),
   ]}
 >
-  <div class="home on-night">
+  <div class="home">
     <section class="hero">
       <img
         class="hero-pic"
@@ -121,7 +121,9 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
           sections.map((x) => (
             <li>
               <a href={sectionHref(locale, x.href)}>
-                <img src={x.img.src} width="72" height="72" alt="" decoding="async" />
+                <span class="disc">
+                  <img src={x.img.src} width="72" height="72" alt="" decoding="async" />
+                </span>
                 <span>{x.label}</span>
               </a>
             </li>
@@ -223,26 +225,32 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
 </script>
 
 <style>
-  /* All sizes are steps of 8 px. The whole page is one emerald ground, lighter behind the stone and deep behind
-     the words (owner choice 2026-12-26); everything stands on it directly, with no tiles. */
+  /* All sizes are steps of 8 px. The page is white in the light look (owner choice 2026-12-27): the emerald is
+     left to the name, the one button and the circles behind the four icons. The dark look keeps the emerald
+     ground, lighter behind the stone and deep behind the words (owner choice 2026-12-26), with white words.
+     The colours of both looks are the --home-* tokens (styles/global.css), so nothing here is written twice. */
   :global(body:has(.home)) {
+    background: var(--color-bg);
+  }
+  :global(html[data-theme="dark"] body:has(.home)) {
     background: linear-gradient(180deg, var(--ground-top) var(--ground-from, 56px), var(--ground-mid) 480px, var(--ground-deep) 1200px);
   }
-  :global(body:has(.home) .site-footer) {
+  /* On white the footer and the tab bar are the site's own; in the dark look they take the page's colours. */
+  :global(html[data-theme="dark"] body:has(.home) .site-footer) {
     --color-text-muted: #cfe6e1;
     --color-accent: #fff;
     --color-link: #fff;
     background: none;
     color: #fff;
   }
-  :global(body:has(.home) .tabbar) {
+  :global(html[data-theme="dark"] body:has(.home) .tabbar) {
     border-color: rgb(255 255 255 / 0.12);
     background: var(--ground-deep);
   }
-  :global(body:has(.home) .tab) {
+  :global(html[data-theme="dark"] body:has(.home) .tab) {
     color: #cfe6e1;
   }
-  :global(body:has(.home) .tab[aria-current="page"]) {
+  :global(html[data-theme="dark"] body:has(.home) .tab[aria-current="page"]) {
     color: #fff;
   }
   :global(main:has(> .home)) {
@@ -260,7 +268,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     block-size: clamp(400px, calc(100svh - 264px), 480px);
     margin-block-end: 16px;
     padding: 0 16px 24px;
-    color: #fff;
+    color: var(--home-ink);
     text-align: center;
   }
   .hero-pic {
@@ -308,7 +316,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     margin: 12px 0 0;
     font-size: 16px;
     line-height: 24px;
-    color: #e6f4f1;
+    color: var(--home-em);
     text-wrap: balance;
   }
   .hear {
@@ -323,8 +331,8 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     padding-inline: 16px;
     border: 1px solid transparent;
     border-radius: 16px;
-    background: #fff;
-    color: #075c54;
+    background: var(--home-main-bg);
+    color: var(--home-main-ink);
     font-size: 20px;
     font-weight: 600;
     line-height: 24px;
@@ -334,7 +342,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
   }
   .hear:active {
     transform: scale(0.97);
-    background: #d5ebe6;
+    background: color-mix(in srgb, var(--home-main-bg) 86%, #000);
   }
   .hear:focus-visible {
     outline: 3px solid var(--color-gold);
@@ -367,12 +375,12 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
   }
   .hear[data-state="error"] {
     background: transparent;
-    border-color: #ffd3cd;
-    color: #ffd3cd;
+    border-color: color-mix(in srgb, var(--color-danger) 45%, transparent);
+    color: var(--color-danger);
   }
   .hear[data-state="none"] {
-    background: rgb(255 255 255 / 0.1);
-    color: #e6f4f1;
+    background: var(--home-chip);
+    color: var(--home-soft);
     cursor: default;
   }
   .four {
@@ -391,7 +399,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     min-block-size: 144px;
     padding: 8px;
     border-radius: 16px;
-    color: #fff;
+    color: var(--home-em);
     font-size: 16px;
     font-weight: 600;
     line-height: 24px;
@@ -399,7 +407,19 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     text-decoration: none;
   }
   .four a:active {
-    background: rgb(255 255 255 / 0.12);
+    background: var(--home-chip);
+  }
+  /* The emerald the page used to be, kept behind each icon: the white 3D icons need it to read on white. */
+  .four .disc {
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    border-radius: 50%;
+    background: linear-gradient(160deg, var(--ground-top), var(--ground-mid));
+  }
+  /* In the dark look the ground itself is emerald, so the circle has nothing to add. */
+  :global(html[data-theme="dark"]) .four .disc {
+    background: none;
   }
   .four img {
     inline-size: 80px;
@@ -419,7 +439,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     justify-content: center;
     gap: 8px;
     min-block-size: 48px;
-    color: #fff;
+    color: var(--home-em);
     font-size: 16px;
     font-weight: 600;
     line-height: 24px;
@@ -432,7 +452,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     block-size: 16px;
   }
   /* The ayah of the day: the Quran page's card, with its card taken away. It stands on the same ground as the
-     rest of the page, in white, with the gold only on its small title. */
+     rest of the page: emerald on white, white on the emerald, with the gold only on its small title. */
   .home :global(.daily) {
     max-inline-size: 760px;
     margin: 16px auto 0;
@@ -443,7 +463,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     box-shadow: none;
   }
   .home :global(.daily) :global(.daily-head h2) {
-    color: var(--color-gold);
+    color: var(--home-gold);
     font-size: 16px;
     line-height: 24px;
   }
@@ -452,40 +472,40 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     block-size: 18px;
   }
   .home :global(.daily) :global(.daily-ref) {
-    color: #cfe6e1;
+    color: var(--home-soft);
     font-size: 14px;
   }
   .home :global(.daily) :global(.daily-text) {
-    color: #fff;
+    color: var(--home-em);
     font-size: 1.75rem;
   }
   .home :global(.daily) :global(.daily-tafsir) {
-    color: #cfe6e1;
+    color: var(--home-soft);
     font-size: 14px;
   }
   .home :global(.daily) :global(.btn) {
-    background: rgb(255 255 255 / 0.1);
-    border-color: rgb(255 255 255 / 0.28);
-    color: #fff;
+    background: var(--home-btn-bg);
+    border-color: color-mix(in srgb, var(--home-btn-ink) 30%, transparent);
+    color: var(--home-btn-ink);
   }
   .home :global(.daily) :global(.btn-primary) {
-    background: #fff;
+    background: var(--home-main-bg);
     border-color: transparent;
-    color: #075c54;
+    color: var(--home-main-ink);
   }
   .home :global(.daily[data-loading]) :global(.daily-text),
   .home :global(.daily[data-loading]) :global(.daily-tafsir) {
-    background: rgb(255 255 255 / 0.08);
+    background: var(--home-card);
   }
   :global(html[dir="ltr"]) .more :global(svg) {
     transform: scaleX(-1);
   }
   @media (hover: hover) and (pointer: fine) {
     .hear:not([data-state="error"], [data-state="none"]):hover {
-      background: #e3f1ee;
+      background: color-mix(in srgb, var(--home-main-bg) 88%, #000);
     }
     .four a:hover {
-      background: rgb(255 255 255 / 0.08);
+      background: var(--home-chip);
     }
     .more a:hover {
       text-decoration: underline;

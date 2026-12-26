@@ -212,7 +212,7 @@ const structuredData = [pageJsonLd, ...jsonLd]
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="theme-color" content={path === "" ? "#0D8374" : "#FFFFFF"} />
+    <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -243,6 +243,10 @@ const structuredData = [pageJsonLd, ...jsonLd]
             var theme = JSON.parse(localStorage.getItem("kunuz:v1:theme2") || "null");
             var reading = /^\/[a-z]{2}\/(quran\/|books\/(?!subject|authors|search))./.test(location.pathname);
             d.dataset.theme = theme === "dark" || (theme === "sepia" && reading) ? theme : "light";
+            // The browser's own bar takes the colour of the page's top: the home page's ground, or the band.
+            var meta = document.querySelector('meta[name="theme-color"]');
+            var top = /^\/[a-z]{2}\/?$/.test(location.pathname) ? "--home-top" : "--color-band";
+            if (meta) meta.content = getComputedStyle(d).getPropertyValue(top).trim();
             var r = JSON.parse(localStorage.getItem("kunuz:v1:reader") || "{}") || {};
             if (r.mode === "arabic" || r.mode === "translation") d.dataset.readerMode = r.mode;
             if (r.script === "simple" || r.script === "uthmani") d.dataset.script = r.script;
@@ -360,8 +364,8 @@ const structuredData = [pageJsonLd, ...jsonLd]
           b.setAttribute("aria-pressed", String(b.dataset.setTheme === cur));
         });
         const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-        // The home page starts with the top of its emerald ground.
-        const top = document.querySelector(".site-header.on-night") ? "--ground-top" : "--color-band";
+        // The home page starts with the top of its own ground (white, or emerald in the dark look).
+        const top = document.querySelector(".site-header.on-night") ? "--home-top" : "--color-band";
         if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue(top).trim();
       }
       function initTheme() {

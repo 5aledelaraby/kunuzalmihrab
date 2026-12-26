@@ -785,9 +785,23 @@ button.card:hover {
   --ground-top: #0d8374;
   --ground-mid: #08665c;
   --ground-deep: #064c45;
+  /* The home page's colours (owner choice 2026-12-27): a white page with the emerald on the name, the one
+     button and the circles behind the four icons. The dark look keeps the emerald ground and the white words,
+     so every rule of the page is written once, in these. */
+  --home-top: var(--color-bg);
+  --home-ink: var(--color-text);
+  --home-soft: var(--color-text-muted);
+  --home-em: var(--color-primary);
+  --home-gold: var(--color-verse-marker);
+  --home-chip: color-mix(in srgb, var(--color-text) 6%, transparent);
+  --home-card: color-mix(in srgb, var(--color-text) 5%, transparent);
+  --home-main-bg: var(--color-primary);
+  --home-main-ink: var(--color-on-primary);
+  --home-btn-bg: transparent;
+  --home-btn-ink: var(--color-primary);
 }
 :root[data-theme="dark"],
-.on-night {
+:root[data-theme="dark"] .on-night {
   --logo-ink: #ffffff;
   --logo-mark: url("../assets/logo/mark-dark.webp");
 }
@@ -798,6 +812,17 @@ button.card:hover {
   --ground-top: #0a6256;
   --ground-mid: #06453e;
   --ground-deep: #032b27;
+  --home-top: var(--ground-top);
+  --home-ink: #ffffff;
+  --home-soft: #cfe6e1;
+  --home-em: #ffffff;
+  --home-gold: var(--color-gold);
+  --home-chip: rgb(255 255 255 / 0.1);
+  --home-card: rgb(255 255 255 / 0.08);
+  --home-main-bg: #ffffff;
+  --home-main-ink: #075c54;
+  --home-btn-bg: rgb(255 255 255 / 0.1);
+  --home-btn-ink: #ffffff;
 }
 .toolbar [role="group"] {
   flex-wrap: wrap;

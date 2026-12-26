@@ -204,25 +204,25 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
     color: var(--color-text);
     border-color: color-mix(in srgb, var(--color-text) 16%, transparent);
   }
-  /* The home page: the header is the top of its emerald ground, in both looks. */
+  /* The home page: the header is the top of its ground, white in the light look and emerald in the dark one. */
   .site-header.on-night {
-    background: var(--ground-top);
-    border-color: transparent;
-    color: #fff;
+    background: var(--home-top);
+    border-color: color-mix(in srgb, var(--home-ink) 8%, transparent);
+    color: var(--home-ink);
   }
   .on-night :is(.on-band, .brand) {
-    color: #fff;
+    color: var(--home-ink);
   }
   .on-night .on-band {
     border-color: transparent;
-    background: rgb(255 255 255 / 0.1);
+    background: var(--home-chip);
   }
   .on-night :is(.main-nav > ul a, .nav-more > summary) {
-    color: #fff;
+    color: var(--home-ink);
   }
   .on-night :is(.main-nav > ul a:hover, .nav-more > summary:hover, .nav-more[open] > summary) {
-    color: #fff;
-    background: rgb(255 255 255 / 0.1);
+    color: var(--home-ink);
+    background: var(--home-chip);
   }
   .on-night .qc-pop {
     color: var(--color-text);
