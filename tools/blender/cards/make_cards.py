@@ -71,7 +71,7 @@ def star(rad):
 def card(base, surah):
     im = base.copy()
     d = ImageDraw.Draw(im)
-    d.text((RIGHT, 262 * BIG), "سورة", font=font(54), fill="#BFE9E0", anchor="rs", **WORDS)
+    d.text((RIGHT, 236 * BIG), "سورة", font=font(54), fill="#BFE9E0", anchor="rs", **WORDS)
     name, size = surah["nameArabic"], 176
     while font(size).getlength(name, **WORDS) > RIGHT - LEFT:
         size -= 2
