@@ -246,10 +246,10 @@ const jsonLd = [
     gap: var(--space-4);
   }
   .score .ok {
-    color: #1f7a5a;
+    color: var(--color-success);
   }
   .score .no {
-    color: #a8473f;
+    color: var(--color-danger);
   }
   .q-text {
     font-family: var(--font-quran);
@@ -263,11 +263,11 @@ const jsonLd = [
     padding-inline: 0.2rem;
   }
   .q-text :global(.is-right) {
-    color: #1f7a5a;
-    border-color: #1f7a5a;
+    color: var(--color-success);
+    border-color: var(--color-success);
   }
   .q-text :global(.is-wrong) {
-    color: #a8473f;
+    color: var(--color-danger);
   }
   .q-options {
     display: grid;
@@ -286,12 +286,12 @@ const jsonLd = [
     cursor: pointer;
   }
   .q-options :global(.opt.is-right) {
-    background: color-mix(in srgb, #1f7a5a 16%, var(--color-bg));
-    border-color: #1f7a5a;
+    background: color-mix(in srgb, var(--color-success) 16%, var(--color-bg));
+    border-color: var(--color-success);
   }
   .q-options :global(.opt.is-wrong) {
-    background: color-mix(in srgb, #a8473f 14%, var(--color-bg));
-    border-color: #a8473f;
+    background: color-mix(in srgb, var(--color-danger) 14%, var(--color-bg));
+    border-color: var(--color-danger);
   }
   .q-result {
     text-align: center;

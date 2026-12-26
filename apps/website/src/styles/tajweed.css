@@ -36,8 +36,8 @@
   border-radius: 0.8rem;
   color: #fff;
   font-weight: 800;
-  background: linear-gradient(135deg, #2bb38a, #14808a);
-  box-shadow: 0 4px 10px color-mix(in srgb, #14808a 30%, transparent);
+  background: linear-gradient(135deg, #17a08e, #08665c);
+  box-shadow: 0 4px 10px color-mix(in srgb, #08665c 30%, transparent);
 }
 .tl-cards {
   display: grid;
@@ -62,7 +62,7 @@
 .tl-ic .cicon {
   inline-size: 2.6rem;
   block-size: 2.6rem;
-  filter: drop-shadow(0 4px 6px rgb(60 40 20 / 0.18));
+  filter: drop-shadow(0 4px 6px rgb(16 24 48 / 0.18));
 }
 .tl-p {
   line-height: 2;
@@ -154,7 +154,7 @@
   border-radius: 50%;
   border: 0;
   color: #fff;
-  background: linear-gradient(135deg, #2bb38a, #1f7a5a);
+  background: linear-gradient(135deg, #17a08e, #08665c);
   cursor: pointer;
   font-size: 0.8rem;
 }
@@ -280,7 +280,7 @@
   padding: var(--space-4);
   border-radius: var(--radius-lg);
   background: color-mix(in srgb, var(--color-surface) 80%, transparent);
-  border: 1px solid color-mix(in srgb, #c9a24f 30%, var(--color-border));
+  border: 1px solid color-mix(in srgb, var(--color-gold) 30%, var(--color-border));
   font-family: var(--font-quran);
   font-size: calc(1.7rem * var(--quran-scale, 1));
   line-height: 2.2;
@@ -304,8 +304,8 @@
   font-weight: 700;
   font-size: var(--text-md);
   cursor: pointer;
-  background: linear-gradient(135deg, #2bb38a, #1f7a5a);
-  box-shadow: 0 10px 24px -12px #1f7a5a;
+  background: linear-gradient(135deg, #17a08e, #08665c);
+  box-shadow: 0 10px 24px -12px #08665c;
 }
 .tc-mic:disabled {
   opacity: 0.6;

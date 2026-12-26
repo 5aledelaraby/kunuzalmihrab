@@ -15,21 +15,18 @@ const games = [
   {
     href: "/games/complete-ayah",
     icon: "sparkle",
-    c: "#c07a1a",
     name: t(locale, "games.completeAyah"),
     text: t(locale, "games.completeAyahText"),
   },
   {
     href: "/games/which-surah",
     icon: "book",
-    c: "#2f6aa8",
     name: t(locale, "games.whichSurah"),
     text: t(locale, "games.whichSurahText"),
   },
   {
     href: "/games/ayah-count",
     icon: "grid",
-    c: "#1f7a5a",
     name: t(locale, "games.ayahCount"),
     text: t(locale, "games.ayahCountText"),
   },
@@ -73,7 +70,7 @@ const jsonLd = [
       {
         games.map((g) => (
           <li>
-            <a class="card game-card side-bar" href={`/${locale}${g.href}`} style={`--c:${g.c}`}>
+            <a class="card game-card side-bar" href={`/${locale}${g.href}`}>
               <span class="g-icon">
                 <Icon name={g.icon} />
               </span>

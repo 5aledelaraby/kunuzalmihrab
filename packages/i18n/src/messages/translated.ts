@@ -6,13 +6,9 @@ import type { MessageKey } from "./ar";
  * out, and English is used.
  */
 export const AR_EN_ONLY = [
-  "home.tools",
   "footer.whatsapp",
   "lang.switch",
   "theme.toggle",
-  "home.quickQuran",
-  "home.quickJuz",
-  "home.quickPage",
   "status.live",
   "status.in_progress",
   "status.planned",
