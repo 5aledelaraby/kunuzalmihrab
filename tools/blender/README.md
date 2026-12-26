@@ -13,8 +13,8 @@ with Cycles on the CPU: a finished icon takes about 20 seconds on 4 cores.
 | `shapes.py`, `volumes.py`, `mushaf.py`  | the logo's mihrab outline, ticks, pens and lines; books; the open mushaf                                                            |
 | `icons/NAME.py`                         | one icon: `build(c)` puts the shapes together and returns them                                                                      |
 | `make_icon.py`                          | makes one icon and its files, named as the site names them (`prayer_times.py` gives `prayer-times`)                                 |
-| `scenes/hero_mihrab.py`, `make_hero.py` | the home page's picture, and the ground of the surah cards                                                                          |
-| `make_cards.py`                         | writes the name, number and count of each surah on that ground                                                                      |
+| `scenes/hero_mihrab.py`, `make_hero.py` | an earlier picture for the home page                                                                                                |
+| `cards/make_cards.py`                   | the share card of each surah                                                                                                        |
 | `finish.py`                             | the sizes, each under its limit (`make_icon.py` calls it)                                                                           |
 | `sizes.py`                              | writes the table in `made/README.md`                                                                                                |
 | `blend/`, `made/`                       | the Blender files, and the finished files with a table of their sizes                                                               |
@@ -57,12 +57,11 @@ python3 tools/blender/finish.py hero out/hero-mihrab-render.png out/hero-mihrab
 
 ## The surah cards
 
-```bash
-blender -b --python-exit-code 1 -P tools/blender/make_hero.py -- out --card     # once, for all the surahs
-python3 tools/blender/make_cards.py out data/quran/surahs.json --only 18,36     # without --only: all 114
+```
+python3 tools/blender/cards/make_cards.py out data/quran/surahs.json --only 18,36     # without --only: all 114
 ```
 
-1200x630, each under 150 KB. The card carries the surah's name, number, place and count, and no Quran text.
+1200x630, each under 120 KB, on the site's emerald with the logo's own stone (`cards/mark.webp`). The card carries the surah's name, number, place and count, and no Quran text. `cards/made/` holds eight samples; the site still shows its earlier cards.
 
 ## Making an icon on GitHub
 

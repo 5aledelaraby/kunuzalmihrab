@@ -68,11 +68,6 @@
 | `search-512.webp`              | 512x512  | 20.0 | 40          |
 | `sources-256.webp`             | 256x256  | 9.1  | 40          |
 | `sources-512.webp`             | 512x512  | 21.1 | 40          |
-| `surah-112.jpg`                | 1200x630 | 90.8 | 150         |
-| `surah-18.jpg`                 | 1200x630 | 88.7 | 150         |
-| `surah-2.jpg`                  | 1200x630 | 88.5 | 150         |
-| `surah-36.jpg`                 | 1200x630 | 83.4 | 150         |
-| `surah-63.jpg`                 | 1200x630 | 91.1 | 150         |
 | `surah-index-256.webp`         | 256x256  | 9.0  | 40          |
 | `surah-index-512.webp`         | 512x512  | 20.2 | 40          |
 | `tajweed-lessons-256.webp`     | 256x256  | 8.6  | 40          |
