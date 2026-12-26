@@ -1,0 +1,422 @@
+$ turbo run test && pnpm test:gates
+
+   • Packages in scope: @mihrab/api, @mihrab/audio, @mihrab/content, @mihrab/contracts, @mihrab/database, @mihrab/design-system, @mihrab/editorial, @mihrab/hadith, @mihrab/i18n, @mihrab/ingestion, @mihrab/knowledge-core, @mihrab/quran, @mihrab/search, @mihrab/seo, @mihrab/sources, @mihrab/website
+   • Running test in 16 packages
+   • Remote caching disabled
+
+::group::@mihrab/search:test
+cache miss, executing cd6e387014a76a35
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/search[39m
+
+ [32m✓[39m test/search.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m18 passed[39m[22m[90m (18)[39m
+[2m   Start at [22m 09:35:21
+[2m   Duration [22m 903ms[2m (transform 74%, import 13%, tests 9%, worker 4%)[22m
+
+::endgroup::
+::group::@mihrab/design-system:test
+cache miss, executing a9b25af27e02a4c7
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/design-system[39m
+
+ [32m✓[39m test/tokens.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 64[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m31 passed[39m[22m[90m (31)[39m
+[2m   Start at [22m 09:35:22
+[2m   Duration [22m 894ms[2m (transform 61%, tests 15%, import 14%, worker 10%)[22m
+
+::endgroup::
+::group::@mihrab/contracts:test
+cache miss, executing d93555d84e4d2848
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/contracts[39m
+
+ [32m✓[39m test/contracts.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 09:35:21
+[2m   Duration [22m 1.20s[2m (transform 60%, import 35%, tests 3%, worker 2%)[22m
+
+::endgroup::
+::group::@mihrab/hadith:test
+cache miss, executing cc8113d46f851fc1
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/hadith[39m
+
+ [32m✓[39m test/hadith.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 09:35:21
+[2m   Duration [22m 1.38s[2m (transform 48%, import 47%, tests 4%, worker 1%)[22m
+
+::endgroup::
+::group::@mihrab/audio:test
+cache miss, executing a4abddd2b2d79cb6
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/audio[39m
+
+ [32m✓[39m test/player.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m test/dataset.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m23 passed[39m[22m[90m (23)[39m
+[2m   Start at [22m 09:35:22
+[2m   Duration [22m 991ms[2m (import 57%, transform 38%, tests 3%, worker 1%)[22m
+
+::endgroup::
+::group::@mihrab/seo:test
+cache miss, executing 135f9a6503c04d22
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/seo[39m
+
+ [32m✓[39m test/seo.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 141[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 09:35:22
+[2m   Duration [22m 927ms[2m (transform 41%, tests 37%, import 18%, worker 4%)[22m
+
+::endgroup::
+::group::@mihrab/editorial:test
+cache miss, executing 568304b278efdbf6
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/editorial[39m
+
+ [32m✓[39m test/editorial.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 09:35:22
+[2m   Duration [22m 1.04s[2m (transform 69%, import 17%, tests 9%, worker 5%)[22m
+
+::endgroup::
+::group::@mihrab/knowledge-core:test
+cache miss, executing 3fff83cb9b1adeaf
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/knowledge-core[39m
+
+ [32m✓[39m test/knowledge-core.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 55[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 09:35:22
+[2m   Duration [22m 1.40s[2m (import 49%, transform 41%, tests 9%, worker 1%)[22m
+
+::endgroup::
+::group::@mihrab/sources:test
+cache miss, executing d6ffa9ab9332c0fc
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/sources[39m
+
+ [32m✓[39m test/sources.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 266[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 09:35:22
+[2m   Duration [22m 1.76s[2m (import 41%, transform 33%, tests 24%, worker 2%)[22m
+
+::endgroup::
+::group::@mihrab/content:test
+cache miss, executing 300ee194faf217b0
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/content[39m
+
+ [32m✓[39m test/licence.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+ [32m✓[39m test/content.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 09:35:24
+[2m   Duration [22m 1.55s[2m (import 48%, transform 44%, tests 6%, worker 2%)[22m
+
+::endgroup::
+::group::@mihrab/ingestion:test
+cache miss, executing 195f152971f73a46
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/ingestion[39m
+
+ [32m✓[39m test/ingestion.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 09:35:25
+[2m   Duration [22m 869ms[2m (transform 57%, import 31%, tests 9%, worker 3%)[22m
+
+::endgroup::
+::group::@mihrab/i18n:test
+cache miss, executing d22c7cc1c712d371
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/i18n[39m
+
+ [32m✓[39m test/i18n.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 610[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 09:35:24
+[2m   Duration [22m 2.53s[2m (transform 60%, tests 31%, import 7%, worker 1%)[22m
+
+::endgroup::
+::group::@mihrab/quran:test
+cache miss, executing 9c6e2726717f1e98
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/quran[39m
+
+ [32m✓[39m test/quran.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 1251[2mms[22m[39m
+ [32m✓[39m test/integrity-lock.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 2490[2mms[22m[39m
+   [32m✓[39m canonical lock [2m(4)[22m
+     [33m[2m✓[22m[39m detects a single changed character and names the surah[33m 325[2mms[22m[39m
+   [32m✓[39m adversarial changes an import could carry (review 2026-12) [2m(6)[22m
+     [33m[2m✓[22m[39m detects an invisible zero-width joiner[33m 379[2mms[22m[39m
+     [33m[2m✓[22m[39m detects Unicode normalisation (NFD)[33m 450[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m29 passed[39m[22m[90m (29)[39m
+[2m   Start at [22m 09:35:23
+[2m   Duration [22m 3.76s[2m (tests 72%, import 20%, transform 7%, worker 1%)[22m
+
+::endgroup::
+::group::@mihrab/api:test
+cache miss, executing 518cccbcf824b6e3
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/api[39m
+
+[90mstderr[2m | test/notify.test.ts[2m > [22m[2mvisit notifications[2m > [22m[2manswers the contact form only after Telegram took the message
+[22m[39m{"level":"error","route":"notify","status":500}
+
+[90mstdout[2m | test/quran-id.test.ts[2m > [22m[2mQuran ID sign-in[2m > [22m[2ma cancelled sign-in returns quietly, still signed out
+[22m[39m{"route":"quran-id","error":"access_denied","detail":null}
+
+[90mstdout[2m | test/quran-id.test.ts[2m > [22m[2mQuran ID sign-in[2m > [22m[2mnever redirects to another site after sign-in
+[22m[39m{"route":"quran-id","error":"access_denied","detail":null}
+
+[90mstdout[2m | test/quran-id.test.ts[2m > [22m[2mQuran ID sign-in[2m > [22m[2mnever redirects to another site after sign-in
+[22m[39m{"route":"quran-id","error":"access_denied","detail":null}
+
+[90mstdout[2m | test/quran-id.test.ts[2m > [22m[2mQuran ID sign-in[2m > [22m[2mnever redirects to another site after sign-in
+[22m[39m{"route":"quran-id","error":"access_denied","detail":null}
+
+[90mstdout[2m | test/quran-id.test.ts[2m > [22m[2mQuran ID sign-in[2m > [22m[2mnever redirects to another site after sign-in
+[22m[39m{"route":"quran-id","error":"access_denied","detail":null}
+
+ [32m✓[39m test/notify.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 435[2mms[22m[39m
+ [32m✓[39m test/reels-core.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 150[2mms[22m[39m
+ [32m✓[39m test/reels-publish.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 170[2mms[22m[39m
+ [32m✓[39m test/quran-id.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 1647[2mms[22m[39m
+   [32m✓[39m the signed-in user's API [2m(10)[22m
+     [33m[2m✓[22m[39m signs out when the refresh token no longer works[33m 1021[2mms[22m[39m
+[90mstderr[2m | test/qf-proxy.test.ts[2m > [22m[2mQuran Foundation tokens[2m > [22m[2mdoes not repeat a failed request straight away, in any copy
+[22m[39m{"level":"error","route":"qf","service":"content","error":"token HTTP 503"}
+
+[90mstderr[2m | test/qf-proxy.test.ts[2m > [22m[2mQuran Foundation tokens[2m > [22m[2mstill works when the holder cannot be reached
+[22m[39m{"level":"error","route":"qf","error":"token holder: Error: down"}
+
+ [32m✓[39m test/qf-proxy.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 134[2mms[22m[39m
+[90mstderr[2m | test/recite.test.ts[2m > [22m[2mrecite (speech to text)[2m > [22m[2mtells a used-up daily allowance from a busy service
+[22m[39m{"level":"error","route":"recite","error":"Error: 3036: you have used up your daily free allocation of 10,000 neurons, please upgrade"}
+
+[90mstderr[2m | test/recite.test.ts[2m > [22m[2mrecite (speech to text)[2m > [22m[2mtells a used-up daily allowance from a busy service
+[22m[39m{"level":"error","route":"recite","error":"Error: 3040: Capacity temporarily exceeded, please try again."}
+
+ [32m✓[39m test/recite.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 240[2mms[22m[39m
+ [32m✓[39m test/security.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1256[2mms[22m[39m
+ [32m✓[39m test/api.test.ts [2m([22m[2m29 tests[22m[2m)[22m[33m 1441[2mms[22m[39m
+ [32m✓[39m test/notify-hub.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 121[2mms[22m[39m
+ [32m✓[39m test/audio-proxy.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m test/knowledge-api.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1375[2mms[22m[39m
+ [32m✓[39m test/facebook-post.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 65[2mms[22m[39m
+ [32m✓[39m test/site.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 76[2mms[22m[39m
+ [32m✓[39m test/watch.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m test/reels-tanzil.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m test/daily-post.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 88[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m      Tests [22m [1m[32m169 passed[39m[22m[90m (169)[39m
+[2m   Start at [22m 09:35:24
+[2m   Duration [22m 6.23s[2m (tests 58%, transform 21%, import 19%, worker 1%)[22m
+
+[2m    Isolate [22m [33m16 workers spawned[39m[2m · ~310ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.34s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+::endgroup::
+[;31m@mihrab/website:test[;0m
+cache miss, executing d03726cab346bed7
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website[39m
+
+ [32m✓[39m test/hifz/voice-search.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 271[2mms[22m[39m
+ [32m✓[39m test/hifz/phone.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1061[2mms[22m[39m
+   [32m✓[39m «فوري» on iPhone [2m(11)[22m
+     [33m[2m✓[22m[39m is the way it starts with, and nothing goes to the AI[33m 453[2mms[22m[39m
+ [32m✓[39m test/hifz/session.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 812[2mms[22m[39m
+   [32m✓[39m a live session's buttons [2m(5)[22m
+     [33m[2m✓[22m[39m any order of presses, however fast, ends in the state of the last one[33m 663[2mms[22m[39m
+ [32m✓[39m test/hifz/speech.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 98[2mms[22m[39m
+ [32m✓[39m test/list-search.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m test/service-worker.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 125[2mms[22m[39m
+ [32m✓[39m test/hifz/recognition.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m test/hifz/live.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 2267[2mms[22m[39m
+   [32m✓[39m listening with the AI [2m(11)[22m
+     [33m[2m✓[22m[39m follows a long recitation to the end[33m 1253[2mms[22m[39m
+ [32m✓[39m test/prayer-cities.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m test/hifz/segmenter.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 337[2mms[22m[39m
+ [32m✓[39m test/asmaa-pages.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m test/quran-duas.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m test/list-text.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [31m❯[39m test/tour.test.ts [2m([22m[2m22 tests[22m[2m | [22m[31m5 failed[39m[2m)[22m[32m 45[2mms[22m[39m
+   [31m❯[39m first-visit tours [2m(22)[22m
+     [32m✓[39m has the words of every step in Arabic and English, and no others[32m 3[2mms[22m[39m
+     [32m✓[39m says the same things in all the other languages[32m 3[2mms[22m[39m
+     [32m✓[39m keeps the bubbles short in ar[32m 4[2mms[22m[39m
+[31m     [31m×[31m keeps the bubbles short in en[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m keeps the bubbles short in fr[39m[32m 1[2mms[22m[39m
+     [32m✓[39m keeps the bubbles short in es[32m 2[2mms[22m[39m
+[31m     [31m×[31m keeps the bubbles short in id[39m[32m 1[2mms[22m[39m
+     [32m✓[39m keeps the bubbles short in tr[32m 4[2mms[22m[39m
+     [32m✓[39m keeps the bubbles short in ur[32m 2[2mms[22m[39m
+     [32m✓[39m keeps the bubbles short in bn[32m 4[2mms[22m[39m
+     [32m✓[39m keeps the bubbles short in fa[32m 2[2mms[22m[39m
+[31m     [31m×[31m keeps the bubbles short in ms[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m keeps the bubbles short in ru[39m[32m 0[2mms[22m[39m
+     [32m✓[39m keeps the bubbles short in zh[32m 2[2mms[22m[39m
+     [32m✓[39m keeps the bubbles short in pt[32m 1[2mms[22m[39m
+     [32m✓[39m keeps the bubbles short in it[32m 1[2mms[22m[39m
+     [32m✓[39m keeps the bubbles short in nl[32m 1[2mms[22m[39m
+     [32m✓[39m keeps the bubbles short in sq[32m 1[2mms[22m[39m
+     [32m✓[39m keeps the bubbles short in th[32m 6[2mms[22m[39m
+     [32m✓[39m keeps the bubbles short in sw[32m 1[2mms[22m[39m
+     [32m✓[39m keeps the bubbles short in vi[32m 1[2mms[22m[39m
+     [32m✓[39m gives every tour a name of its own[32m 0[2mms[22m[39m
+ [32m✓[39m test/hijri.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 108[2mms[22m[39m
+ [32m✓[39m test/hifz/follow.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 4247[2mms[22m[39m
+   [32m✓[39m the words of the Quran in both spellings [2m(3)[22m
+     [33m[2m✓[22m[39m an ayah recited right is right, all through the Quran[33m 2399[2mms[22m[39m
+   [32m✓[39m following a recitation [2m(10)[22m
+     [33m[2m✓[22m[39m a surah full of the same ayah: every word right, no mistake on the way[33m 1233[2mms[22m[39m
+ [32m✓[39m test/flash.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m test/adhkar-pages.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 73[2mms[22m[39m
+ [32m✓[39m test/hadith-text.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m test/tour.test.ts[2m > [22mfirst-visit tours[2m > [22mkeeps the bubbles short in en
+[31m[1mAssertionError[22m: en home.listen: expected 118 to be less than or equal to 115[39m
+[36m [2m❯[22m test/tour.test.ts:[2m24:48[22m[39m
+    [90m 22|[39m   it[33m.[39m[34meach[39m([33mLOCALES[39m)([32m"keeps the bubbles short in %s"[39m[33m,[39m (locale) [33m=>[39m {
+    [90m 23|[39m     [35mfor[39m ([35mconst[39m [key[33m,[39m words] [35mof[39m [33mObject[39m[33m.[39m[34mentries[39m([34mtourWords[39m(locale))) {
+    [90m 24|[39m       expect(words.length, `${locale} ${key}`).toBeLessThanOrEqual(115…
+    [90m   |[39m                                                [31m^[39m
+    [90m 25|[39m       expect(words, `${locale} ${key}`).not.toMatch(/[<>]|\s{2}|^\s|\s…
+    [90m 26|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/tour.test.ts[2m > [22mfirst-visit tours[2m > [22mkeeps the bubbles short in fr
+[31m[1mAssertionError[22m: fr home.listen: expected 142 to be less than or equal to 115[39m
+[36m [2m❯[22m test/tour.test.ts:[2m24:48[22m[39m
+    [90m 22|[39m   it[33m.[39m[34meach[39m([33mLOCALES[39m)([32m"keeps the bubbles short in %s"[39m[33m,[39m (locale) [33m=>[39m {
+    [90m 23|[39m     [35mfor[39m ([35mconst[39m [key[33m,[39m words] [35mof[39m [33mObject[39m[33m.[39m[34mentries[39m([34mtourWords[39m(locale))) {
+    [90m 24|[39m       expect(words.length, `${locale} ${key}`).toBeLessThanOrEqual(115…
+    [90m   |[39m                                                [31m^[39m
+    [90m 25|[39m       expect(words, `${locale} ${key}`).not.toMatch(/[<>]|\s{2}|^\s|\s…
+    [90m 26|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/tour.test.ts[2m > [22mfirst-visit tours[2m > [22mkeeps the bubbles short in id
+[31m[1mAssertionError[22m: id home.listen: expected 119 to be less than or equal to 115[39m
+[36m [2m❯[22m test/tour.test.ts:[2m24:48[22m[39m
+    [90m 22|[39m   it[33m.[39m[34meach[39m([33mLOCALES[39m)([32m"keeps the bubbles short in %s"[39m[33m,[39m (locale) [33m=>[39m {
+    [90m 23|[39m     [35mfor[39m ([35mconst[39m [key[33m,[39m words] [35mof[39m [33mObject[39m[33m.[39m[34mentries[39m([34mtourWords[39m(locale))) {
+    [90m 24|[39m       expect(words.length, `${locale} ${key}`).toBeLessThanOrEqual(115…
+    [90m   |[39m                                                [31m^[39m
+    [90m 25|[39m       expect(words, `${locale} ${key}`).not.toMatch(/[<>]|\s{2}|^\s|\s…
+    [90m 26|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/tour.test.ts[2m > [22mfirst-visit tours[2m > [22mkeeps the bubbles short in ms
+[31m[1mAssertionError[22m: ms home.listen: expected 116 to be less than or equal to 115[39m
+[36m [2m❯[22m test/tour.test.ts:[2m24:48[22m[39m
+    [90m 22|[39m   it[33m.[39m[34meach[39m([33mLOCALES[39m)([32m"keeps the bubbles short in %s"[39m[33m,[39m (locale) [33m=>[39m {
+    [90m 23|[39m     [35mfor[39m ([35mconst[39m [key[33m,[39m words] [35mof[39m [33mObject[39m[33m.[39m[34mentries[39m([34mtourWords[39m(locale))) {
+    [90m 24|[39m       expect(words.length, `${locale} ${key}`).toBeLessThanOrEqual(115…
+    [90m   |[39m                                                [31m^[39m
+    [90m 25|[39m       expect(words, `${locale} ${key}`).not.toMatch(/[<>]|\s{2}|^\s|\s…
+    [90m 26|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/tour.test.ts[2m > [22mfirst-visit tours[2m > [22mkeeps the bubbles short in ru
+[31m[1mAssertionError[22m: ru home.listen: expected 119 to be less than or equal to 115[39m
+[36m [2m❯[22m test/tour.test.ts:[2m24:48[22m[39m
+    [90m 22|[39m   it[33m.[39m[34meach[39m([33mLOCALES[39m)([32m"keeps the bubbles short in %s"[39m[33m,[39m (locale) [33m=>[39m {
+    [90m 23|[39m     [35mfor[39m ([35mconst[39m [key[33m,[39m words] [35mof[39m [33mObject[39m[33m.[39m[34mentries[39m([34mtourWords[39m(locale))) {
+    [90m 24|[39m       expect(words.length, `${locale} ${key}`).toBeLessThanOrEqual(115…
+    [90m   |[39m                                                [31m^[39m
+    [90m 25|[39m       expect(words, `${locale} ${key}`).not.toMatch(/[<>]|\s{2}|^\s|\s…
+    [90m 26|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m18 passed[39m[22m[90m (19)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m180 passed[39m[22m[90m (185)[39m
+[2m   Start at [22m 09:35:24
+[2m   Duration [22m 7.58s[2m (tests 60%, transform 20%, import 19%, worker 1%)[22m
+
+[2m    Isolate [22m [33m19 workers spawned[39m[2m · ~293ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.56s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+
+::error file=/home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/test/tour.test.ts,title=test/tour.test.ts > first-visit tours > keeps the bubbles short in en,line=24,column=48::AssertionError: en home.listen: expected 118 to be less than or equal to 115%0A ❯ test/tour.test.ts:24:48%0A%0A
+
+::error file=/home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/test/tour.test.ts,title=test/tour.test.ts > first-visit tours > keeps the bubbles short in fr,line=24,column=48::AssertionError: fr home.listen: expected 142 to be less than or equal to 115%0A ❯ test/tour.test.ts:24:48%0A%0A
+
+::error file=/home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/test/tour.test.ts,title=test/tour.test.ts > first-visit tours > keeps the bubbles short in id,line=24,column=48::AssertionError: id home.listen: expected 119 to be less than or equal to 115%0A ❯ test/tour.test.ts:24:48%0A%0A
+
+::error file=/home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/test/tour.test.ts,title=test/tour.test.ts > first-visit tours > keeps the bubbles short in ms,line=24,column=48::AssertionError: ms home.listen: expected 116 to be less than or equal to 115%0A ❯ test/tour.test.ts:24:48%0A%0A
+
+::error file=/home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/test/tour.test.ts,title=test/tour.test.ts > first-visit tours > keeps the bubbles short in ru,line=24,column=48::AssertionError: ru home.listen: expected 119 to be less than or equal to 115%0A ❯ test/tour.test.ts:24:48%0A%0A
+[ELIFECYCLE] Test failed. See above for more details.
+::group::@mihrab/database:test
+cache miss, executing 594b1cddc867de30
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/database[39m
+
+ [32m✓[39m test/knowledge-core.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 2572[2mms[22m[39m
+ [32m✓[39m test/database.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 4982[2mms[22m[39m
+   [32m✓[39m repositories on the full real dataset [2m(8)[22m
+     [33m[2m✓[22m[39m in production, a verified licence alone is not enough: the edition must pass scholarly review[33m 1892[2mms[22m[39m
+::endgroup::
+::error::command (/home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website) /home/runner/setup-pnpm/node_modules/.bin/pnpm run test exited (1)
+@mihrab/website#test:  ERROR  command (/home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website) /home/runner/setup-pnpm/node_modules/.bin/pnpm run test exited (1)
+
+ Tasks:    14 successful, 16 total
+Cached:    0 cached, 16 total
+  Time:    10.8s 
+Failed:    @mihrab/website#test
+
+ ERROR  run failed: command  exited (1)
+[ELIFECYCLE] Test failed. See above for more details.

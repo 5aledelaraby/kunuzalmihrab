@@ -1,0 +1,103 @@
+PRESS first visit | اسمع واقرأ | page changed | ["playing",true,7.8,"v36-1","/ar/quran/36","سورة يس"]
+  home again ["playing",true,10.4,null,"/ar","سورة يس"] كمّل: يس null
+PRESS read last | كمّل: الكهف ٢٤ | page changed | ["playing",true,471.7,"v18-24","/ar/quran/18#v18-24","سورة الكهف"]
+  home again ["playing",true,474.3,null,"/ar","سورة الكهف"] كمّل: الكهف null
+PRESS heard last | كمّل: الضحى | page changed | ["playing",true,28.4,"v93-6","/ar/quran/93","سورة الضحى"]
+  home again ["playing",true,31,null,"/ar","سورة الضحى"] كمّل: الضحى ١ null
+LANGS 402 []
+  words start ar 200
+  words start bn 200
+  words start en 176
+  words start es 176
+  words start fa 200
+  words start fr 176
+  words start id 176
+  words start it 176
+  words start ms 176
+  words start nl 152
+  words start pt 176
+  words start ru 176
+  words start sq 176
+  words start sw 176
+  words start th 200
+  words start tr 176
+  words start ur 200
+  words start vi 176
+  words start zh 200
+LANGS 340 []
+LANGS 1366 []
+   18 KB https://localhost:4443/ar
+   17 KB https://localhost:4443/_astro/Base.3X4MLUcG.css
+   16 KB https://localhost:4443/_astro/adhkar.BoIBf0j2.webp
+   17 KB https://localhost:4443/_astro/hadith.DmSKF3zZ.webp
+   15 KB https://localhost:4443/_astro/encyclopedia.CLOYJUSX.webp
+   48 KB https://localhost:4443/_astro/hero-phone-1600.BTDWOh25.webp
+   32 KB https://localhost:4443/_astro/plex-arabic-600.Dy52d4nb.woff2
+   30 KB https://localhost:4443/_astro/plex-arabic-400.D6qBzkdU.woff2
+   61 KB https://localhost:4443/_astro/client.Dq5US3Tk.js
+   19 KB /_astro/ibm-plex-sans-arabic-latin-400-normal.Bo5KPYvw.woff2
+WEIGHT a 329 KB {"Document":18,"Stylesheet":18,"Image":108,"Font":80,"Script":105}
+   27 KB https://localhost:4444/ar
+   17 KB https://localhost:4444/_astro/Base.GkWBv49Z.css
+   30 KB https://localhost:4444/_astro/plex-arabic-400.D6qBzkdU.woff2
+   32 KB https://localhost:4444/_astro/plex-arabic-600.Dy52d4nb.woff2
+   61 KB https://localhost:4444/_astro/client.Dq5US3Tk.js
+   19 KB /_astro/ibm-plex-sans-arabic-latin-400-normal.Bo5KPYvw.woff2
+   45 KB ost:4444/_astro/amiri-quran-arabic-400-normal.wRcqfVJx.woff2
+WEIGHT b 497 KB {"Document":27,"Stylesheet":19,"Font":125,"Script":108,"Fetch":1,"Image":216}
+light /ar over 0 | warm: fill 247,172,31 path. x4; fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/quran over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/quran/18 over 0 | warm: color 154,95,0 span.verse-no x110; fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/explore over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/hifz over 0 | warm: color 154,95,0 span.hz-end x7; fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/prayer over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/qibla over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2; fill 168,71,63 text.qb-card x1 | contrast: ok
+light /ar/books over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/encyclopedia over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/radio over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/asmaa over 0 | warm: borderTopColor 247,172,31 span.nm-n x99; fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/tajweed over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/tajweed/check over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/games over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/games/which-surah over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2; color 29,112,68 span.ok x1; color 29,112,68 b. x1; color 168,71,63 span.no x1 | contrast: ok
+light /ar/hadith over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/adhkar over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/khatma over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/topics over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/reciters over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/media over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/hijri over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/duas over 0 | warm: color 154,95,0 span.verse-no x61; fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/library over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/stories over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/quran/page/2 over 0 | warm: color 154,95,0 span.verse-no x5; fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2; borderTopColor 154,95,0 h2.surah-divider x1 | contrast: ok
+light /ar/install over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+light /ar/guides over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar over 0 | warm: fill 247,172,31 path. x4; fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/quran over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/quran/18 over 0 | warm: color 240,185,74 span.verse-no x110; fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/explore over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/hifz over 0 | warm: color 240,185,74 span.hz-end x7; fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/prayer over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/qibla over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2; fill 168,71,63 text.qb-card x1 | contrast: ok
+dark  /ar/books over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/encyclopedia over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/radio over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/asmaa over 0 | warm: borderTopColor 247,172,31 span.nm-n x99; fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/tajweed over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/tajweed/check over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/games over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/games/which-surah over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2; color 158,211,168 span.ok x1; color 158,211,168 b. x1; color 168,71,63 span.no x1 | contrast: 1 .no 3.1 #a8473f/#14171f
+dark  /ar/hadith over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/adhkar over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/khatma over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/topics over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/reciters over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/media over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/hijri over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/duas over 0 | warm: color 240,185,74 span.verse-no x61; fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/library over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/stories over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/quran/page/2 over 0 | warm: color 240,185,74 span.verse-no x5; fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2; borderTopColor 240,185,74 h2.surah-divider x1 | contrast: ok
+dark  /ar/install over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
+dark  /ar/guides over 0 | warm: fill 219,135,12 path. x4; fill 255,200,74 path. x4; fill 247,172,31 path. x3; fill 168,95,6 path. x2; fill 255,229,150 path. x2 | contrast: ok
