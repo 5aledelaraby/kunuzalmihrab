@@ -239,8 +239,8 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     /* The ground is drawn here, so the picture is only the stone and its shadow, on any screen. */
     background:
       linear-gradient(180deg, #2f52dc, transparent 24%),
-      radial-gradient(60% 55% at 96% 52%, rgb(28 195 200 / 0.6), transparent),
-      radial-gradient(70% 60% at 4% 30%, rgb(75 63 208 / 0.85), transparent),
+      radial-gradient(60% 55% at var(--light, 96%) 52%, rgb(28 195 200 / 0.6), transparent),
+      radial-gradient(70% 60% at var(--deep, 4%) 30%, rgb(75 63 208 / 0.85), transparent),
       linear-gradient(180deg, #2f62e6 40%, #1a3fb4 72%, #14309a);
     color: #fff;
     text-align: center;
@@ -429,6 +429,11 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     }
   }
   @media (min-width: 56rem) {
+    /* The light turquoise stays behind the stone, never behind the words. */
+    :global(html[dir="rtl"]) .hero {
+      --light: 4%;
+      --deep: 96%;
+    }
     .hero {
       align-content: center;
       justify-items: start;
