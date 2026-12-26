@@ -106,10 +106,20 @@ const GROUPS: Group[] = [
   },
 ];
 
-/** The branch circles of one group, split either side of its large circle. */
-function sides(count: number): [number, number] {
-  const start = Math.ceil(count / 2);
-  return [start, count - start];
+/**
+ * The branches in the order they stand under the circle: one on the left, one on the right, so no branch
+ * ever sits on the circle's own centre line and no curve has to cross the middle.
+ */
+function order<T>(branches: T[]): T[] {
+  const half = Math.ceil(branches.length / 2);
+  const left = branches.slice(0, half);
+  const right = branches.slice(half);
+  const out: T[] = [];
+  for (let i = 0; i < half; i++) {
+    if (left[i] !== undefined) out.push(left[i]!);
+    if (right[i] !== undefined) out.push(right[i]!);
+  }
+  return out;
 }
 
 /**
@@ -152,12 +162,12 @@ function curve(row: number, rows: number, from: "start" | "end"): string {
             <path />
           ))}
         </svg>
-        <span class="hub-disc">
+        <p class="hub-name">{t(locale, group.title)}</p>
+        <span class="hub-disc" data-hub-disc>
           <ColorIcon name={`s/${group.icon}`} size={56} />
         </span>
-        <p class="hub-name">{t(locale, group.title)}</p>
         <ul class="branches">
-          {group.branches.map((branch) => (
+          {order(group.branches).map((branch) => (
             <li>
               <a class="branch" href={sectionHref(locale, branch.href)}>
                 <span class="branch-disc">
@@ -193,24 +203,26 @@ function curve(row: number, rows: number, from: "start" | "end"): string {
     /** A short curve from the open group's name down to one branch circle, with a clear gap at both ends. */
     const draw = (cluster: HTMLElement): void => {
       const svg = cluster.querySelector<SVGSVGElement>("svg.links");
-      const name = cluster.querySelector<HTMLElement>(".hub-name");
-      if (!svg || !name) return;
+      const hub = cluster.querySelector<HTMLElement>("[data-hub-disc]");
+      if (!svg || !hub) return;
       const box = cluster.getBoundingClientRect();
       svg.setAttribute("viewBox", `0 0 ${Math.round(box.width)} ${Math.round(box.height)}`);
       svg.setAttribute("width", String(Math.round(box.width)));
       svg.setAttribute("height", String(Math.round(box.height)));
-      const from = name.getBoundingClientRect();
+      const from = hub.getBoundingClientRect();
       const startX = from.left - box.left + from.width / 2;
-      const startY = from.bottom - box.top + 4;
+      const startY = from.bottom - box.top + 8;
       const paths = [...svg.querySelectorAll("path")];
       const chips = [...cluster.querySelectorAll<HTMLElement>(".branch-disc")];
       chips.forEach((chip, i) => {
         const path = paths[i];
         if (!path) return;
         const at = chip.getBoundingClientRect();
-        const x = at.left - box.left + at.width / 2;
-        const y = at.top - box.top - 6;
-        const bend = Math.max(14, Math.min(48, Math.abs(y - startY) / 2));
+        const left = at.left - box.left + at.width / 2 < startX;
+        // The near edge, so the curve never runs over the branch's own picture.
+        const x = left ? at.right - box.left + 6 : at.left - box.left - 6;
+        const y = at.top - box.top + at.height / 2;
+        const bend = Math.max(10, Math.min(30, Math.abs(y - startY) / 3));
         path.setAttribute("d", `M${startX} ${startY} C ${startX} ${startY + bend}, ${x} ${y - bend}, ${x} ${y}`);
       });
     };
@@ -336,9 +348,10 @@ function curve(row: number, rows: number, from: "start" | "end"): string {
   }
   .branches {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px 6px;
-    margin-block-start: 30px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    inline-size: 100%;
+    margin-block-start: 64px;
     inline-size: 100%;
     margin: 0;
     padding: 0;
@@ -435,7 +448,7 @@ function curve(row: number, rows: number, from: "start" | "end"): string {
       block-size: 56px;
     }
     .branches {
-      gap: 18px 12px;
+      gap: 20px 40px;
     }
   }
 </style>
