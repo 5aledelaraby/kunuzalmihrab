@@ -35,7 +35,7 @@ interface Props {
   /** Words people search for, for this page. */
   keywords?: string[];
   ogType?: "website" | "article";
-  /** A page-specific share image path ("/og/surah-18.png"); the brand card is the default. */
+  /** A page-specific share image path ("/og/surah-18.jpg"); the brand card is the default. */
   ogImage?: string;
   articleDate?: string;
   /** The page opens on Quran text: its font is asked for with the page. */
@@ -43,6 +43,18 @@ interface Props {
 }
 const { locale, title, description, path, jsonLd = [], noindex = false, keywords = [], ogType = "website", articleDate, ogImage: ogImagePath, quranText = false } = Astro.props;
 const info = LOCALE_INFO[locale];
+/** iPhone and iPad screens, in points, with how many pixels a point has: one picture each in public/splash. */
+const SPLASH = [
+  [375, 667, 2],
+  [414, 896, 2],
+  [375, 812, 3],
+  [390, 844, 3],
+  [393, 852, 3],
+  [402, 874, 3],
+  [430, 932, 3],
+  [440, 956, 3],
+  [820, 1180, 2],
+] as const;
 /** The fonts of the first screen, asked for with the page instead of after its style sheet. Both weights
  * of the Arabic face: with the semibold left for later the home page moved while it opened (layout shift 0.10
  * in Persian) and was no faster. */
@@ -96,7 +108,6 @@ const structuredData = [pageJsonLd, ...jsonLd]
     if (typeof type !== "string") return true;
     return all.findIndex((b) => (b as { "@type"?: unknown })["@type"] === type) === i;
   });
-import { sectionStyle } from "../lib/section-style";
 ---
 
 <!doctype html>
@@ -201,10 +212,19 @@ import { sectionStyle } from "../lib/section-style";
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="theme-color" content="#F3EBDD" />
+    <meta name="theme-color" content={path === "" ? "#0D8374" : "#FFFFFF"} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {/* The picture an iPhone shows while the installed app opens: only on the pages people install from. */}
+    {/^(\/install)?$/.test(path) &&
+      SPLASH.map(([w, h, r]) => (
+        <link
+          rel="apple-touch-startup-image"
+          media={`(device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${r}) and (orientation: portrait)`}
+          href={`/splash/${w > 500 ? "ipad" : "iphone"}-${w * r}x${h * r}.jpg`}
+        />
+      ))}
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {/* The surah names and the mushaf's fonts come from Quran Foundation: the connection is opened with the
@@ -217,13 +237,12 @@ import { sectionStyle } from "../lib/section-style";
         function apply() {
           var d = document.documentElement;
           try {
-            // «auto» (the default): light, and the calm reading colours on Quran and book pages. The reading
-            // colours were a choice of their own until 25 Dec 2026: whoever had it is on «auto» now.
+            // Light everywhere, the Quran pages included (owner choice 2026-12-26), unless another look was chosen:
+            // dark, or «auto», kept as "sepia", which has the reading colours on Quran and book pages. The "auto"
+            // kept on devices from before was the old default, so it is the new default now.
             var theme = JSON.parse(localStorage.getItem("kunuz:v1:theme2") || "null");
             var reading = /^\/[a-z]{2}\/(quran\/|books\/(?!subject|authors|search))./.test(location.pathname);
-            var eff = theme === "dark" || theme === "light" ? theme : reading ? "sepia" : "light";
-            if (eff === "sepia") delete d.dataset.theme;
-            else d.dataset.theme = eff;
+            d.dataset.theme = theme === "dark" || (theme === "sepia" && reading) ? theme : "light";
             var r = JSON.parse(localStorage.getItem("kunuz:v1:reader") || "{}") || {};
             if (r.mode === "arabic" || r.mode === "translation") d.dataset.readerMode = r.mode;
             if (r.script === "simple" || r.script === "uthmani") d.dataset.script = r.script;
@@ -291,7 +310,7 @@ import { sectionStyle } from "../lib/section-style";
     {policy.pendingBanner && <div class="dev-banner" role="note">{t(locale, "sources.pendingBanner")} <a href={`/${locale}/sources`}>{t(locale, "nav.sources")}</a></div>}
     <Header locale={locale} path={path} />
     <SiteSettings locale={locale} path={path} />
-    <main id="content" tabindex="-1" style={`--sec:${sectionStyle(path).c}`}>
+    <main id="content" tabindex="-1">
       {/* Every page except the home page, which has the same row under its first card: one collapsed row
           that opens the per-device steps, so a visitor landing straight on a surah from Google finds the
           way in without the text being pushed down. */}
@@ -321,22 +340,19 @@ import { sectionStyle } from "../lib/section-style";
     <UiText locale={locale} keys={["tafsir.failed", "tafsir.none", "tafsir.choose", "word.listen", "player.backToAyah", "memo.progress", "quran.ayah", "offline.browsing", "offline.ready", "common.close", "common.copied", "quran.surah", "quran.shareImage", "share.video", "share.download", "share.copyText", "share.preparing", "audio.reciter", "audio.wordByWord", "audio.followAlong", "audio.otherRecitations", "reciters.filter", "reciters.noMatch", "reciters.count", "common.findInList", "search.none", "search.results", "search.voice", "search.voiceNow", "search.voiceSilent", "search.voiceDenied", "search.voiceFailed"]} />
     <script>
       import { KEYS, write } from "../lib/storage";
-      /** Theme buttons anywhere (settings sheets): auto (the default), light or dark. */
+      /** Theme buttons anywhere (settings sheets): light (the default), «auto» (kept as "sepia") or dark. */
       const storedTheme = () => {
         try {
           const v = JSON.parse(localStorage.getItem("kunuz:v1:theme2") ?? "null");
-          return v === "light" || v === "dark" ? v : "auto";
+          return v === "dark" || v === "sepia" ? v : "light";
         } catch {
-          return "auto";
+          return "light";
         }
       };
-      /** The colours for a choice on this page: «auto» is light, and reading mode on Quran and book pages. */
+      /** The colours for a choice on this page: «auto» is light, and the reading look on Quran and book pages. */
       function applyTheme(v: string) {
-        const d = document.documentElement;
         const reading = /^\/[a-z]{2}\/(quran\/|books\/(?!subject|authors|search))./.test(location.pathname);
-        const eff = v === "auto" ? (reading ? "sepia" : "light") : v;
-        if (eff === "sepia") delete d.dataset.theme;
-        else d.dataset.theme = eff;
+        document.documentElement.dataset.theme = v === "dark" || (v === "sepia" && reading) ? v : "light";
       }
       function syncTheme() {
         const cur = storedTheme();
@@ -344,7 +360,9 @@ import { sectionStyle } from "../lib/section-style";
           b.setAttribute("aria-pressed", String(b.dataset.setTheme === cur));
         });
         const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-        if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue("--color-band").trim();
+        // The home page starts with the top of its emerald ground.
+        const top = document.querySelector(".site-header.on-night") ? "--ground-top" : "--color-band";
+        if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue(top).trim();
       }
       function initTheme() {
         syncTheme();
@@ -353,15 +371,15 @@ import { sectionStyle } from "../lib/section-style";
         const el = e.target as Element | null;
         const b = el?.closest<HTMLButtonElement>("[data-set-theme]");
         if (b) {
-          const v = b.dataset.setTheme ?? "auto";
+          const v = b.dataset.setTheme ?? "light";
           applyTheme(v);
           write(KEYS.theme, v);
           syncTheme();
           return;
         }
         if (el?.closest("[data-cycle-theme]")) {
-          // Header colour button: auto → dark → auto (the other choices are in the settings).
-          const next = storedTheme() === "dark" ? "auto" : "dark";
+          // Header colour button: light → dark → light («auto» is in the settings).
+          const next = storedTheme() === "dark" ? "light" : "dark";
           applyTheme(next);
           write(KEYS.theme, next);
           syncTheme();

@@ -1,7 +1,7 @@
 /**
  * The site's sections in four groups (owner request 2026-12-18: the new sections laid out more
  * clearly): the Quran, learning and memorizing, the Sunnah and daily worship, and the reader's own
- * tools. Used by the home page tiles, the phone «More» sheet and the header menu.
+ * tools. Used by the tiles of /explore, the phone «More» sheet and the header menu.
  */
 import type { t } from "@mihrab/i18n";
 

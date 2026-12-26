@@ -22,7 +22,7 @@ test("the verse of the day stays in the reader's language", async ({ page }) => 
       json: { verse: { translations: [{ text: "Le sens en français.<sup foot_note=1>1</sup>" }] } },
     }),
   );
-  await page.goto("/fr");
+  await page.goto("/fr/quran");
   await expect(page.locator("[data-daily-tafsir]")).toHaveText("Le sens en français.");
   await expect(page.locator("[data-daily-ref]")).toHaveAttribute("href", /^\/fr\/quran\/\d+#v\d+-\d+$/);
 });
@@ -131,13 +131,11 @@ test("the translations open inside the reading settings, and closing these gives
   await expect(page.locator("h1")).toHaveText("The Holy Quran");
 });
 
-for (const theme of ["auto", "dark"])
+for (const theme of ["light", "sepia", "dark"])
   test(`the panels of a surah page can be read when open (${theme})`, async ({ page }) => {
     await page.addInitScript((t) => localStorage.setItem("kunuz:v1:theme2", JSON.stringify(t)), theme);
     await page.goto("/ar/quran/112");
-    // «auto» has the reading colours on a surah page: the site's own, with no attribute.
-    if (theme === "dark") await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    else await expect(page.locator("html")).not.toHaveAttribute("data-theme");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     for (const [open, panel] of [
       ["[data-memo] > summary", "[data-memo] > .qc-pop"],
       ["[data-recitation-picker] > summary", "[data-recitation-picker] > .qc-pop"],
@@ -157,15 +155,23 @@ for (const theme of ["auto", "dark"])
     }
   });
 
-test("the settings have three looks, and whoever chose the reading one is on «auto»", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("kunuz:v1:theme2", JSON.stringify("sepia")));
+test("the settings have three looks: white is the default, and «auto» keeps the reading colours for the Quran", async ({
+  page,
+}) => {
   await page.goto("/ar/khatma");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.locator("[data-open-site-settings]:visible").first().click();
   const looks = page.locator("details[data-site-settings] [data-set-theme]");
   await expect(looks).toHaveText(["تلقائي", "فاتح", "داكن"]);
-  await expect(looks.first()).toHaveAttribute("aria-pressed", "true");
-  // The Quran keeps its calm colours under «auto».
+  await expect(looks.nth(1)).toHaveAttribute("aria-pressed", "true");
+  // The Quran's pages are white as the others, until «auto» is chosen.
   await page.goto("/ar/quran/112");
-  await expect(page.locator("html")).not.toHaveAttribute("data-theme");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.goto("/ar/khatma");
+  await page.locator("[data-open-site-settings]:visible").first().click();
+  await looks.first().click();
+  await expect(looks.first()).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.goto("/ar/quran/112");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "sepia");
 });

@@ -418,25 +418,25 @@ const cards = [
       stroke-width 0.35s ease;
   }
   .qb-tick {
-    stroke: #cfc9bb;
+    stroke: var(--color-border);
     stroke-width: 1;
   }
   .qb-tick-major {
-    stroke: #c9a24f;
+    stroke: var(--color-gold);
     stroke-width: 2;
   }
   .qb-card {
     font-size: 14px;
     font-weight: 600;
-    fill: #9a9282;
+    fill: var(--color-text-muted);
   }
   .qb-card-n {
     font-size: 17px;
     font-weight: 700;
-    fill: #a8473f;
+    fill: var(--color-danger);
   }
   .qb-hub {
-    fill: #cfc9bb;
+    fill: var(--color-border);
   }
   .qb-kaaba rect {
     fill: #1d1d1f;
@@ -444,24 +444,24 @@ const cards = [
     stroke-width: 0.6;
   }
   .qb-kaaba .qb-band {
-    fill: #c9a24f;
+    fill: var(--color-gold);
   }
   .qb-kaaba .qb-door {
-    fill: #c9a24f;
+    fill: var(--color-gold);
     opacity: 0.85;
   }
   .qb-kaaba .qb-halo {
     fill: none;
-    stroke: #1f7a5a;
+    stroke: var(--color-primary);
     stroke-width: 1.5;
     opacity: 0;
     transition: opacity 0.35s ease;
   }
   .qb-arrow path {
-    fill: color-mix(in srgb, #1f7a5a 78%, var(--color-text));
+    fill: color-mix(in srgb, var(--color-primary) 78%, var(--color-text));
   }
   .qb-arrow line {
-    stroke: color-mix(in srgb, #1f7a5a 78%, var(--color-text));
+    stroke: color-mix(in srgb, var(--color-primary) 78%, var(--color-text));
     stroke-width: 2;
     stroke-linecap: round;
   }
@@ -481,7 +481,7 @@ const cards = [
     }
   }
   .qb[data-aligned="1"] .qb-ring {
-    stroke: #1f7a5a;
+    stroke: var(--color-primary);
     stroke-width: 4;
   }
   .qb[data-aligned="1"] .qb-kaaba .qb-halo {
@@ -496,7 +496,7 @@ const cards = [
   .qb-turn {
     margin: 0;
     font-weight: 700;
-    color: color-mix(in srgb, #1f7a5a var(--tint, 78%), var(--color-text));
+    color: color-mix(in srgb, var(--color-primary) var(--tint, 78%), var(--color-text));
   }
   .qb-dist {
     display: flex;

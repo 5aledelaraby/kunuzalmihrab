@@ -33,20 +33,32 @@ describe("theme contrast (WCAG AA)", () => {
 });
 
 describe("brand", () => {
-  it("keeps the brand palette from the product brief", () => {
-    expect(brand).toEqual({ emerald: "#123F35", jade: "#16866C", gold: "#D3B77A", ivory: "#F6F2E9" });
+  it("keeps the owner's palette of 26 December 2026", () => {
+    expect(brand).toEqual({
+      emerald: "#0D8374",
+      deep: "#075C54",
+      night: "#04332E",
+      gold: "#F7AC1F",
+      mint: "#6FD3C3",
+    });
   });
 
-  it("gold on emerald is legible for the logo and header", () => {
-    expect(contrastRatio(brand.gold, brand.emerald)).toBeGreaterThanOrEqual(AA_TEXT);
+  it("white words are legible on all of the home page", () => {
+    expect(contrastRatio("#FFFFFF", brand.deep)).toBeGreaterThanOrEqual(7);
+    expect(contrastRatio("#FFFFFF", brand.emerald)).toBeGreaterThanOrEqual(AA_TEXT);
+  });
+
+  it("gold and white are legible on the dark ground of the logo", () => {
+    expect(contrastRatio(brand.gold, brand.night)).toBeGreaterThanOrEqual(AA_TEXT);
+    expect(contrastRatio("#FFFFFF", brand.night)).toBeGreaterThanOrEqual(7);
   });
 });
 
 describe("css output", () => {
-  it("emits reading mode (sepia) by default, light and dark on request", () => {
+  it("emits light by default, the reading look and dark on request", () => {
     const css = tokensToCss();
-    expect(css).toContain(`--color-bg:${themes.sepia.bg}`);
-    expect(css).toContain(":root[data-theme=light]");
+    expect(css).toContain(`--color-bg:${themes.light.bg}`);
+    expect(css).toContain(":root[data-theme=sepia]");
     expect(css).toContain(":root[data-theme=dark]");
     expect(css).toContain("--font-quran:");
   });

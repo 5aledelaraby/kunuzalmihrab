@@ -1,13 +1,18 @@
 /**
  * Kunuz Al Mihrab design tokens — the single source of truth for colour, type, spacing and motion.
- * Brand direction: Deep Emerald #123F35, Jade #16866C, Warm Gold #D3B77A, Ivory #F6F2E9.
+ * Brand (owner choice 2026-12-26): emerald, gold for small touches only, and greys.
  * Semantic theme colours are checked for WCAG AA contrast in tests.
  */
 export const brand = {
-  emerald: "#123F35",
-  jade: "#16866C",
-  gold: "#D3B77A",
-  ivory: "#F6F2E9",
+  /** The home page's ground, from its top to its foot. White words are readable on all of it. */
+  emerald: "#0D8374",
+  deep: "#075C54",
+  /** The dark ground behind the name and the logo. */
+  night: "#04332E",
+  /** For lines, dots and the jewel: too light to be read as text on white. */
+  gold: "#F7AC1F",
+  /** The emerald of the dark look. */
+  mint: "#6FD3C3",
 } as const;
 
 export interface ThemeColors {
@@ -35,67 +40,66 @@ export interface ThemeColors {
 export type ThemeName = "sepia" | "light" | "dark";
 
 export const themes: Record<ThemeName, ThemeColors> = {
-  /** Reading mode, the default look (owner choice 2026-12-11): quran.com's two beige tones —
-   *  #FFF7EA pages, #F0E2CC cards and bars — near-black text and a warm brown for actions. */
+  /** The reading look, on Quran and book pages for whoever chooses «auto»: warm cream pages, with the emerald
+   *  for actions. */
   sepia: {
-    bg: "#FFF7EA",
-    surface: "#F0E2CC",
-    surfaceAlt: "#E8D6B8",
-    border: "#E3D0AF",
+    bg: "#FFF9EE",
+    surface: "#F7EEDD",
+    surfaceAlt: "#EFE3CC",
+    border: "#E2D5BA",
     text: "#1A1612",
-    textMuted: "#5E5A55",
-    link: "#6B5730",
-    primary: "#3F2D0C",
-    onPrimary: "#FFF7EA",
-    accent: "#6B5730",
-    band: "#F0E2CC",
+    textMuted: "#5C574E",
+    link: "#075C54",
+    primary: "#08665C",
+    onPrimary: "#FFFFFF",
+    accent: "#075C54",
+    band: "#FFF9EE",
     onBand: "#1A1612",
-    focus: "#72603F",
+    focus: "#08665C",
     danger: "#A3291F",
-    success: "#2D6A3A",
+    success: "#1F6A3C",
     quranText: "#0A0806",
-    verseMarker: "#72603F",
+    verseMarker: "#855200",
   },
-  /** Light, the site's default (owner choice 2026-12-12): white pages with a fresh emerald tint
-   *  on cards and actions, so the site does not feel grey; Quran pages open in reading mode. */
+  /** The default, on every page, the Quran included (owner choice 2026-12-26: white pages). */
   light: {
     bg: "#FFFFFF",
-    surface: "#F2F7F4",
-    surfaceAlt: "#E4EFE9",
-    border: "#D9E6DF",
-    text: "#14211C",
-    textMuted: "#56635D",
-    link: "#0E6F59",
-    primary: "#0F6B56",
+    surface: "#F3F7F6",
+    surfaceAlt: "#E5EEEC",
+    border: "#D5E0DD",
+    text: "#15201E",
+    textMuted: "#52605D",
+    link: "#075C54",
+    primary: "#08665C",
     onPrimary: "#FFFFFF",
-    accent: "#8A5F12",
+    accent: "#075C54",
     band: "#FFFFFF",
-    onBand: "#14211C",
-    focus: "#0E6F59",
+    onBand: "#15201E",
+    focus: "#08665C",
     danger: "#B42318",
     success: "#1D7044",
     quranText: "#000000",
-    verseMarker: "#8A5F12",
+    verseMarker: "#9A5F00",
   },
-  /** Dark: calm charcoal, light text and soft gold. */
+  /** Dark: calm grey, light text, the emerald made lighter. */
   dark: {
-    bg: "#1F2125",
-    surface: "#292C31",
-    surfaceAlt: "#33363C",
-    border: "#3E424A",
-    text: "#ECECEC",
-    textMuted: "#A9AEB7",
-    link: "#E0BE78",
-    primary: "#E0BE78",
-    onPrimary: "#1F2125",
-    accent: "#D9B866",
-    band: "#1F2125",
-    onBand: "#ECECEC",
-    focus: "#D9B866",
+    bg: "#111716",
+    surface: "#1A2220",
+    surfaceAlt: "#242E2B",
+    border: "#33403D",
+    text: "#ECF1EF",
+    textMuted: "#A7B4B0",
+    link: "#6FD3C3",
+    primary: "#6FD3C3",
+    onPrimary: "#04332E",
+    accent: "#6FD3C3",
+    band: "#111716",
+    onBand: "#ECF1EF",
+    focus: "#6FD3C3",
     danger: "#F0A39A",
     success: "#9ED3A8",
-    quranText: "#F5F5F5",
-    verseMarker: "#D0AE68",
+    quranText: "#F4F8F7",
+    verseMarker: "#F0B94A",
   },
 };
 
@@ -147,8 +151,8 @@ function colorVars(c: ThemeColors): string {
 }
 
 /**
- * Emits CSS custom properties. Reading mode (sepia) is the default look; light and dark apply when
- * the person chooses them ([data-theme=light], [data-theme=dark]).
+ * Emits CSS custom properties. Light is the default look; the reading look and dark apply when the person
+ * chooses them ([data-theme=sepia], [data-theme=dark]).
  */
 export function tokensToCss(): string {
   const scalar = [
@@ -164,8 +168,8 @@ export function tokensToCss(): string {
     `--motion-fast:${motion.fast};--motion-normal:${motion.normal};--easing:${motion.easing};`,
   ].join("");
   return [
-    `:root{${scalar}${colorVars(themes.sepia)}color-scheme:light}`,
-    `:root[data-theme=light]{${colorVars(themes.light)}color-scheme:light}`,
+    `:root{${scalar}${colorVars(themes.light)}--color-gold:${brand.gold};--color-night:${brand.night};color-scheme:light}`,
+    `:root[data-theme=sepia]{${colorVars(themes.sepia)}}`,
     `:root[data-theme=dark]{${colorVars(themes.dark)}color-scheme:dark}`,
   ].join("\n");
 }

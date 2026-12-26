@@ -226,46 +226,37 @@ test.describe("accessibility and mobile", () => {
   }
 });
 
-test.describe("the icons of the home page", () => {
-  test("come in when their section is reached, on every visit, and rest while it is away", async ({
-    page,
-  }) => {
+test.describe("the icons of the list of sections", () => {
+  test("are there as soon as their section is reached, and stand still", async ({ page }) => {
+    await page.goto("/ar/explore");
     const groups = page.locator("main .tile-group");
-    const shown = () =>
-      groups
-        .first()
-        .locator("li")
-        .first()
-        .evaluate((li) => getComputedStyle(li).opacity);
-    const resting = (n: number) =>
-      groups
-        .nth(n)
-        .locator(".cicon")
-        .first()
-        .evaluate((icon) => getComputedStyle(icon).animationPlayState);
-    // A short screen, so that the section starts below it.
-    await page.setViewportSize({ width: 390, height: 600 });
-    await page.goto("/ar");
-    for (const visit of ["first", "second"]) {
-      await expect.poll(shown, visit).toBe("0");
-      await expect.poll(() => resting(3), visit).toBe("paused");
-      await groups.first().evaluate((group) => group.scrollIntoView());
-      await expect.poll(shown, visit).toBe("1");
-      await expect.poll(() => resting(0), visit).toBe("running");
-      if (visit === "second") break;
-      await page.locator("main .tile", { hasText: "المصحف" }).click();
-      await expect(page).toHaveURL(/quran\/page\/1$/);
-      await page.locator(".site-header a[href='/ar']").first().click();
-      await expect(page).toHaveURL(/\/ar$/);
+    const count = await groups.count();
+    expect(count).toBeGreaterThan(1);
+    for (let n = 0; n < count; n++) {
+      await groups.nth(n).evaluate((group) => group.scrollIntoView({ block: "center", behavior: "instant" }));
+      // The place and size of every picture of the group, on every frame of a second.
+      const places = await groups.nth(n).evaluate(async (group) => {
+        const icons = [...group.querySelectorAll<HTMLElement>(".cicon")];
+        const seen = new Set<string>();
+        const from = performance.now();
+        while (performance.now() - from < 1000) {
+          await new Promise(requestAnimationFrame);
+          seen.add(
+            icons
+              .map((icon) => {
+                const r = icon.getBoundingClientRect();
+                const top = r.top + scrollY;
+                const { opacity } = getComputedStyle(icon.closest("li")!);
+                return [r.left, top, r.width, r.height].map((v) => v.toFixed(1)).join(" ") + ` ${opacity}`;
+              })
+              .join("|"),
+          );
+        }
+        return [...seen];
+      });
+      expect(places, `group ${n + 1}`).toHaveLength(1);
+      expect(places[0]).not.toMatch(/ 0(\||$)/);
     }
-    // Back to the place where the section was: it is there at once, not held back again.
-    await groups.nth(1).locator(".tile").first().click();
-    await expect(page).toHaveURL(/hifz$/);
-    await page.goBack();
-    await expect(page).toHaveURL(/\/ar$/);
-    await expect(groups.first()).toBeAttached();
-    await expect(page.locator("html")).not.toHaveAttribute("data-tiles", "pending");
-    await expect.poll(shown).toBe("1");
   });
 });
 
@@ -722,9 +713,8 @@ test.describe("without internet", () => {
         );
     });
     await page.goto("/ar");
-    // The picture floats all the time and never counts as stable: scroll to the tile that holds it.
-    const tile = page.locator("main .tile", { has: page.locator("img.cicon") }).first();
-    const icon = tile.locator("img.cicon");
+    const tile = page.locator("[data-home-sections] a").first();
+    const icon = tile.locator("img");
     await tile.scrollIntoViewIfNeeded();
     const shown = () => icon.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
     await expect.poll(shown).toBe(true);
@@ -750,7 +740,7 @@ test.describe("without internet", () => {
     await page.goto("/ar");
     await page.evaluate(async () => {
       // Left behind by an earlier version of the service worker.
-      const pages = await caches.open("kunuz-v2-pages");
+      const pages = await caches.open("kunuz-v3-pages");
       await pages.put("/qf-user/v1/notes", new Response("[]"));
       await navigator.serviceWorker.register("/sw.js");
       if (!navigator.serviceWorker.controller)

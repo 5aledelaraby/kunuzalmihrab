@@ -2,12 +2,13 @@
 import { t } from "@mihrab/i18n";
 import { normalizeArabic } from "@mihrab/search";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import DailyAyah from "../../../components/DailyAyah.astro";
 import SurahCard from "../../../components/SurahCard.astro";
 import Base from "../../../layouts/Base.astro";
 import { surahs } from "../../../lib/data";
 import { surahName } from "../../../lib/names";
 import { articleWords } from "../../../lib/articles-i18n";
-import { ARTICLE_LOCALES, SITE_URL, assertLocale, localePaths, sectionHref } from "../../../lib/site";
+import { ARTICLE_LOCALES, SITE_URL, assertLocale, localePaths, policy, sectionHref } from "../../../lib/site";
 import { pageSeo } from "../../../lib/page-seo";
 
 export const getStaticPaths = localePaths;
@@ -42,6 +43,7 @@ const jsonLd = [{
   <div class="container">
     <Breadcrumbs locale={locale} items={[{ name: t(locale, "nav.quran"), href: `/${locale}/quran` }]} />
     <h1>{t(locale, "nav.quran")}</h1>
+    {policy.quranText && <DailyAyah locale={locale} />}
     <nav class="tabs" aria-label={t(locale, "nav.quran")}>
       <a class="btn" aria-current="page" href={`/${locale}/quran`}>{t(locale, "quran.surahs")}</a>
       <a class="btn" href={`/${locale}/quran/juz`}>{t(locale, "quran.juzs")}</a>
@@ -53,7 +55,7 @@ const jsonLd = [{
       <a href={`/${locale}/topics`}>{t(locale, "nav.topics")}</a>
       {hasGuides && <a href={`/${locale}/guides`}>{L("أدلة القراءة والحفظ", "Reading and memorization guides")}</a>}
     </nav>
-    <div class="order-switch" role="group" aria-label={t(locale, "quran.orderLabel")}>
+    <div class="order-switch" id="listen" role="group" aria-label={t(locale, "quran.orderLabel")}>
       <button type="button" class="btn" data-order-mode="mushaf" aria-pressed="true">{t(locale, "quran.orderMushaf")}</button>
       <button type="button" class="btn" data-order-mode="revelation" aria-pressed="false">{t(locale, "quran.orderRevelation")}</button>
     </div>
@@ -102,6 +104,13 @@ const jsonLd = [{
       // this visit only
     }
     setOrder(mode);
+  });
+  // From «listen and read» on the home page (#listen): the surah that is picked plays as its page opens.
+  document.addEventListener("click", (e) => {
+    if (location.hash !== "#listen" || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const card = (e.target as Element | null)?.closest<HTMLElement>("#surah-list .surah-card");
+    const surah = Number(card?.closest<HTMLElement>("li")?.dataset.n);
+    if (surah) window.dispatchEvent(new CustomEvent("kunuz:play-ayah", { detail: { surah, ayah: 1 } }));
   });
   function init() {
     if (!document.querySelector("#surah-list")) return;
@@ -168,6 +177,7 @@ const jsonLd = [{
     text-underline-offset: 0.18em;
   }
   .order-switch {
+    scroll-margin-block-start: 5rem;
     display: flex;
     gap: var(--space-2);
     margin-block-end: var(--space-3);

@@ -74,8 +74,8 @@ const jsonLd = [{
 
           <h2 class="section-title">{T.surahs}</h2>
           <div class="stations">
-            {SURAHS.map((s, i) => (
-              <button type="button" class="station" data-radio={`surah:${s.n}`} style={`--c:${["#1f7a5a", "#2f6aa8", "#7a4fb0", "#b26a12", "#14808a", "#a8473f"][i]}`}>
+            {SURAHS.map((s) => (
+              <button type="button" class="station" data-radio={`surah:${s.n}`}>
                 <span class="sn-c" aria-hidden="true">
                   {String(s.n).padStart(3, "0")}
                 </span>
@@ -149,12 +149,12 @@ const jsonLd = [{
   .station-hero {
     margin-block: var(--space-4) var(--space-5);
     padding: var(--space-5);
-    background: linear-gradient(135deg, #0f3d30, #0b2f25);
+    background: linear-gradient(135deg, #0b6156, var(--color-night));
     border: 0;
-    color: #f6ecd5;
+    color: #ffffff;
   }
   .station-hero .st-sub {
-    color: #cfc3a4;
+    color: #cfe6e1;
   }
   .station-hero strong {
     font-size: var(--text-xl);
@@ -166,8 +166,8 @@ const jsonLd = [{
     block-size: 3.5rem;
     flex: none;
     border-radius: 50%;
-    background: linear-gradient(180deg, #e9cd86, #c9a24f);
-    color: #1d150a;
+    background: linear-gradient(180deg, #ffe596, var(--color-gold));
+    color: var(--color-night);
   }
   .st-icon.small {
     inline-size: 2.6rem;

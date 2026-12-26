@@ -7,7 +7,6 @@ import { t, type Locale } from "@mihrab/i18n";
 import ColorIcon from "./ColorIcon.astro";
 import Icon from "./Icon.astro";
 import { SITE_GROUPS } from "../lib/site-groups";
-import { sectionStyle } from "../lib/section-style";
 import { sectionHref } from "../lib/site";
 
 interface Props {
@@ -23,7 +22,7 @@ const tabs: { href: string; icon: Parameters<typeof Icon>[0]["name"]; label: Key
   { href: `/${locale}/quran`, icon: "headphones", label: "nav.listen", also: [`/${locale}/reciters`] },
   { href: `/${locale}/hifz`, icon: "brain", label: "nav.hifzShort" },
 ];
-// The rest of the site in the same four groups as the home page (lib/site-groups.ts), without the
+// The rest of the site in the same four groups as /explore (lib/site-groups.ts), without the
 // sections already in the bar, and «contact us» last.
 const inBar = new Set(["/quran", "/hifz"]);
 const groups = SITE_GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => !inBar.has(i.href)) }));
@@ -39,7 +38,7 @@ const moreActive = !tabs.some(tabActive) && more.some((m) => active(m.href));
 <nav class="tabbar" aria-label={t(locale, "nav.menu")}>
   {
     tabs.map((tab) => (
-      <a href={tab.href} class="tab" aria-current={tabActive(tab) ? "page" : undefined} style={`--c:${sectionStyle(tab.href).c}`}>
+      <a href={tab.href} class="tab" aria-current={tabActive(tab) ? "page" : undefined}>
         <Icon name={tab.icon} />
         <span>{t(locale, tab.label)}</span>
       </a>
@@ -58,7 +57,7 @@ const moreActive = !tabs.some(tabActive) && more.some((m) => active(m.href));
             <ul>
               {g.items.map((m) => (
                 <li>
-                  <a href={sectionHref(locale, m.href)} aria-current={active(`/${locale}${m.href}`) ? "page" : undefined} style={`--c:${sectionStyle(m.href).c}`}>
+                  <a href={sectionHref(locale, m.href)} aria-current={active(`/${locale}${m.href}`) ? "page" : undefined}>
                     <span class="more-ic">
                       <ColorIcon href={m.href} size={24} />
                     </span>
@@ -72,7 +71,7 @@ const moreActive = !tabs.some(tabActive) && more.some((m) => active(m.href));
       }
       <ul class="more-last">
         <li>
-          <a href={`/${locale}/contact`} aria-current={active(`/${locale}/contact`) ? "page" : undefined} style={`--c:${sectionStyle("/contact").c}`}>
+          <a href={`/${locale}/contact`} aria-current={active(`/${locale}/contact`) ? "page" : undefined}>
             <span class="more-ic">
               <ColorIcon href="/contact" size={24} />
             </span>
@@ -136,19 +135,10 @@ const moreActive = !tabs.some(tabActive) && more.some((m) => active(m.href));
   .tab :global(svg) {
     inline-size: 1.4rem;
     block-size: 1.4rem;
-    color: color-mix(in srgb, var(--c, var(--color-text-muted)) 75%, var(--color-text-muted));
   }
-  .tab-more > .tab {
-    --c: #7a4fb0;
-  }
+  /* Grey, and emerald where the visitor is (owner brief 2026-12-26: one colour, the rest in greys). */
   .tab[aria-current="page"] {
-    color: var(--c, var(--color-link));
-  }
-  :global(:root[data-theme="dark"]) .tab[aria-current="page"] {
-    color: color-mix(in srgb, var(--c, var(--color-link)) 55%, #fff);
-  }
-  .tab[aria-current="page"] :global(svg) {
-    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-primary) 25%, transparent));
+    color: var(--color-primary);
   }
   .tab-more {
     display: contents;
@@ -195,7 +185,7 @@ const moreActive = !tabs.some(tabActive) && more.some((m) => active(m.href));
   .more-ic :global(.cicon) {
     inline-size: 2rem;
     block-size: 2rem;
-    filter: drop-shadow(0 3px 4px rgb(60 40 20 / 0.18));
+    filter: drop-shadow(0 3px 4px rgb(16 24 48 / 0.18));
   }
   .more-group {
     margin: var(--space-3) 0 0;

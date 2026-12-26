@@ -91,8 +91,8 @@ async function init(D: Data) {
   };
   const opt = { ...DEFAULTS };
   const num = new Intl.NumberFormat(ar ? "ar-EG" : D.locale);
-  const mark = new Image();
-  mark.src = "/brand/mark.svg";
+  // The logo for a dark picture, and the one for a light picture.
+  const marks = ["/brand/mark-dark.svg", "/brand/mark.svg"].map((src) => Object.assign(new Image(), { src }));
   const ui = getComputedStyle(document.body).fontFamily;
 
   // ---- choices --------------------------------------------------------------------------------
@@ -415,6 +415,7 @@ async function init(D: Data) {
     const name = "كنوز المحراب";
     const nw = ctx.measureText(name).width;
     const cx = W / 2;
+    const mark = marks[opt.color === "#1A1612" ? 1 : 0]!;
     if (mark.complete && mark.naturalWidth) ctx.drawImage(mark, cx + nw / 2 + 10 * u, 28 * u, m, m);
     ctx.fillStyle = light ? "#6B5730" : "#E6C77D";
     ctx.fillText(name, cx - m / 2 + 4 * u, 66 * u);
@@ -744,11 +745,11 @@ function background(ctx: CanvasRenderingContext2D, kind: string, W: number, H: n
       ctx.fill();
     }
   } else if (kind === "mihrab") {
-    // The site's share template (scripts/share-card.ts): an emerald night, a gold mihrab with a
+    // The site's share template (scripts/share-card.ts): a deep emerald night, a gold mihrab with a
     // lantern whose light breathes, and palm and wheat at its foot.
     lin([
-      [0, "#0c4335"],
-      [1, "#05221b"],
+      [0, "#0b6156"],
+      [1, "#04332e"],
     ]);
     const u = Math.min(W, H);
     const flick = 0.85 + 0.15 * Math.sin(t * 2.1) * Math.sin(t * 3.3 + 1);

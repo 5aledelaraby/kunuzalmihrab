@@ -39,7 +39,9 @@ function img(src: string): Promise<HTMLImageElement | null> {
 }
 let art: Promise<(HTMLImageElement | null)[]> | null = null;
 const loadArt = () =>
-  (art ??= Promise.all(["/brand/share-palm.webp", "/brand/share-wheat.webp", "/brand/mark.svg"].map(img)));
+  (art ??= Promise.all(
+    ["/brand/share-palm.webp", "/brand/share-wheat.webp", "/brand/mark-dark.svg"].map(img),
+  ));
 
 /** The mihrab's outline: straight sides and a pointed arch, `d` pixels inside the outer line. */
 function archPath(ctx: CanvasRenderingContext2D, d: number) {
@@ -106,8 +108,8 @@ async function render(input: CardInput): Promise<HTMLCanvasElement> {
 
   // Deep emerald with a warm light from the lantern.
   const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, "#0c4335");
-  g.addColorStop(1, "#05221b");
+  g.addColorStop(0, "#0b6156");
+  g.addColorStop(1, "#04332e");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
   const glow = ctx.createRadialGradient(W / 2, 300, 10, W / 2, 360, 620);

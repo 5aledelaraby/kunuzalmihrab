@@ -13,8 +13,8 @@ const assets = [
     // The tajweed checker's runtime (onnxruntime, ~15 MB) loads only when someone uses it.
     .filter((f) => !f.endsWith(".map") && !f.endsWith(".wasm") && !f.startsWith("ort."))
     .map((f) => `/_astro/${f}`),
-  // The section pictures: without them the offline home page is a grid of empty boxes.
-  ...["s", "k", "c"].flatMap((d) => files(`icons/${d}`).map((f) => `/icons/${d}/${f}`)),
+  // The section pictures: without them the offline lists of sections are grids of empty boxes.
+  ...files("icons/s").map((f) => `/icons/s/${f}`),
   // plain.json only serves «identify an ayah by voice», which needs the internet anyway.
   ...files("data")
     .filter((f) => f.endsWith(".json") && f !== "plain.json")
@@ -24,7 +24,7 @@ const assets = [
   "/icon-192.png",
   // Last, because they are large: the art on the ayah pictures people share. The rest of brand/ is for
   // other sites (link previews, logos) and no page here shows it.
-  "/brand/mark.svg",
+  "/brand/mark-dark.svg",
   "/brand/share-palm.webp",
   "/brand/share-wheat.webp",
 ].filter((p) => existsSync(join(dist, p)) && statSync(join(dist, p)).isFile());

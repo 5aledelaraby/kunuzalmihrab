@@ -10,6 +10,7 @@ import {
   type SearchResults,
   type Suggestion,
 } from "@mihrab/search";
+import { correctSurahName } from "@mihrab/quran";
 import type { QuranRepository } from "./quran-repository";
 import { hiddenByLicence } from "./knowledge-repository";
 import { placeholders, type SqlDatabase } from "./sql";
@@ -161,7 +162,10 @@ export async function suggestNames(
   const byId = new Map(labels.results.map((l) => [l.id, l]));
   return top.map((t) => ({
     ...t,
-    name: [byId.get(t.entityId)?.ar, byId.get(t.entityId)?.en].filter(Boolean).join(" — ") || t.name,
+    name: correctSurahName(
+      t.kind === "surah" ? Number(t.entityId.split(":")[1]) : 0,
+      [byId.get(t.entityId)?.ar, byId.get(t.entityId)?.en].filter(Boolean).join(" — ") || t.name,
+    ),
   }));
 }
 
