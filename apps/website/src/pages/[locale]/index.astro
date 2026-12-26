@@ -103,7 +103,7 @@ const names = surahs.map((s) => surahName(s, locale));
 
     <HomeClusters locale={locale} />
     {/* The surahs most people read on a given day, and the whole list beside them (owner ask 2026-12-27). */}
-    <nav class="quick" aria-label={t(locale, "home.quickSurahs")}>
+    <nav class="quick" aria-label={t(locale, "home.surahList")}>
       <a href={`/${locale}/quran/18`}>{names[17]}</a>
       <a href={`/${locale}/quran/36`}>{names[35]}</a>
       <a href={`/${locale}/quran/67`}>{names[66]}</a>

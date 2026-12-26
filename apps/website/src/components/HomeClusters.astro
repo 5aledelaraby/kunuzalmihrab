@@ -34,13 +34,13 @@ interface Group {
 const GROUPS: Group[] = [
   {
     id: "listen",
-    title: "group.listen",
+    title: "home.hear",
     icon: "quran",
     branches: [
       { href: "/quran", label: "nav.quran" },
       { href: "/quran/page/1", label: "mushaf.mushaf" },
       { href: "/quran/fahras", label: "nav.surahIndex" },
-      { href: "/quran/juz", label: "nav.juzHizb" },
+      { href: "/quran/juz", label: "nav.juz" },
       { href: "/reciters", label: "nav.reciters" },
       { href: "/radio", label: "nav.radio" },
     ],
@@ -84,7 +84,7 @@ const GROUPS: Group[] = [
   },
   {
     id: "encyclopedia",
-    title: "group.encyclopedia",
+    title: "nav.encyclopedia",
     icon: "encyclopedia",
     branches: [
       { href: "/encyclopedia", label: "nav.encyclopedia" },
@@ -96,7 +96,7 @@ const GROUPS: Group[] = [
   },
   {
     id: "library",
-    title: "group.library",
+    title: "nav.library",
     icon: "my-library",
     branches: [
       { href: "/library", label: "nav.library" },
@@ -122,14 +122,6 @@ function order<T>(branches: T[]): T[] {
   return out;
 }
 
-/**
- * A gentle curve from the group's circle to one branch circle, in a 100×100 box that the style stretches
- * over the column: the curve leaves the middle of the group's side and reaches the branch's own row.
- */
-function curve(row: number, rows: number, from: "start" | "end"): string {
-  const y = ((row + 0.5) / rows) * 100;
-  return from === "start" ? `M100 50 C 62 50, 54 ${y}, 0 ${y}` : `M0 50 C 38 50, 46 ${y}, 100 ${y}`;
-}
 ---
 
 <section class="clusters" data-clusters aria-label={t(locale, "home.sections")}>
