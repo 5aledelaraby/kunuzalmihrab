@@ -1,7 +1,12 @@
-/** The home page (owner brief 2026-12-26): the name, one line, one button, four sections, and nothing else. */
+/**
+ * The home page (owner brief 2026-12-26): the name, one line, one button, four sections, the ayah of the day, and
+ * the two quiet links. Nothing else.
+ */
 import { expect, test } from "@playwright/test";
 
-test("the home page is the name, one line, one button and four sections", async ({ page }) => {
+test("the home page is the name, one line, one button, four sections and the ayah of the day", async ({
+  page,
+}) => {
   await page.goto("/ar");
   await expect(page.locator("main h1")).toHaveText("كنوز المحراب");
   await expect(page.locator("main .hear")).toHaveText("اسمع واقرأ");
@@ -11,7 +16,9 @@ test("the home page is the name, one line, one button and four sections", async 
     "الأحاديث",
     "الكتب والموسوعة",
   ]);
-  await expect(page.locator("main a, main button")).toHaveCount(7);
+  // The seven of the opening, and the ayah of the day's own: its reference, listen and share.
+  await expect(page.locator("main a, main button")).toHaveCount(10);
+  await expect(page.locator("[data-daily-text]")).not.toBeEmpty();
   await page.locator("main a", { hasText: "كل الأقسام" }).click();
   await expect(page).toHaveURL(/\/ar\/explore$/);
 });
