@@ -1,0 +1,31 @@
+light /ar 200 over 0 broken pictures 0 no errors
+light /en 200 over 0 broken pictures 0 no errors
+light /ar/quran/18 200 over 0 broken pictures 0 no errors
+light /ar/explore 200 over 0 broken pictures 0 no errors
+light /ar/books/riyad-salihin 200 over 0 broken pictures 0 no errors
+light /ar/books 200 over 0 broken pictures 0 no errors
+light /ar/prayer 200 over 0 broken pictures 0 no errors
+light /ar/hifz 200 over 0 broken pictures 0 no errors
+dark /ar 200 over 0 broken pictures 0 no errors
+dark /en 200 over 0 broken pictures 0 no errors
+dark /ar/quran/18 200 over 0 broken pictures 0 no errors
+dark /ar/explore 200 over 0 broken pictures 0 no errors
+dark /ar/books/riyad-salihin 200 over 0 broken pictures 0 no errors
+dark /ar/books 200 over 0 broken pictures 0 no errors
+dark /ar/prayer 200 over 0 broken pictures 0 no errors
+dark /ar/hifz 200 over 0 broken pictures 0 no errors
+button https://kunuzalmihrab.com/ar/quran#listen
+listen ["playing",true,7.6,"v36-1","/ar/quran/36"] []
+back home: كمّل: يس
+search [
+  31,
+  'ثبّت كنوز المحراب إزاي؟ الرئيسية البحث البحث في القرآن الكريم البحث في القرآن الكريم ابحث عبارة مطابقة الصف يشمل البحث نص القرآن الكريم وترجمات معانيه، ويُكمَّ'
+] []
+language https://kunuzalmihrab.com/fr fr ltr []
+file /favicon.svg 200 463c298d7e475fac8fc3c978c9254edc0aaac5e2 public, max-age=0, must-revalidate
+file /icon-192.png 200 b0ce663c6e811424d97a7f4fa583d34af265ff9e public, max-age=0, must-revalidate
+file /icon-512.png 200 f01dd5882a5a73d550c16220d9c7a94093c3fd58 public, max-age=0, must-revalidate
+file /apple-touch-icon.png 200 4476dfd1d1c8b8f628842a879042e1d169cfc4d4 public, max-age=0, must-revalidate
+file /brand/og-ar.png 200 bb87b5e39e3b235a81ae97e5b05038e6ea2d4e96 public, max-age=0, must-revalidate
+file /manifest.webmanifest 200 601e9dde043924dcac7fb520d46f74e682684e6a public, max-age=0, must-revalidate
+file /sw.js 200 58fa50135cdf327570482c7ead0ca2ef0d0ecaca no-cache
