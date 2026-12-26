@@ -1450,6 +1450,9 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
 /* Each ayah: a quiet tools row above the text (key, play, bookmark | copy, share, tafsir). */
 .ayah {
   padding-block: var(--space-3) var(--space-4);
+  /* Room inside the lit card on both sides. Every ayah has it, so no text moves as the light passes on. */
+  margin-inline: -0.75rem;
+  padding-inline: 0.75rem;
 }
 .ayah-bar {
   display: flex;

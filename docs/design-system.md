@@ -28,7 +28,7 @@ Scale: xs 0.8125 · sm 0.9375 · md 1.0625 · lg 1.25 · xl 1.5 · 2xl 2 · 3xl 
 
 ## Themes
 
-Light (white, the default on every page) and dark. The choice is stored on the device.
+Light (white, the default on every page), dark, and "auto", which is light with warm cream reading colours on Quran and book pages. The choice is stored on the device.
 
 ## Layout and components
 

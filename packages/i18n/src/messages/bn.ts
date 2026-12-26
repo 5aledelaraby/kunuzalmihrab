@@ -72,6 +72,7 @@ export const bn: Translated = {
   "rb.readingShort": "তিলাওয়াত",
   "rb.searchSurah": "সূরা খুঁজুন",
   "theme.title": "থিম",
+  "theme.auto": "স্বয়ংক্রিয়",
   "theme.light": "উজ্জ্বল",
   "theme.dark": "অন্ধকার",
   "quran.listen": "সূরা শুনুন",

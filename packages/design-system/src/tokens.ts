@@ -37,9 +37,30 @@ export interface ThemeColors {
   verseMarker: string;
 }
 
-export type ThemeName = "light" | "dark";
+export type ThemeName = "sepia" | "light" | "dark";
 
 export const themes: Record<ThemeName, ThemeColors> = {
+  /** The reading look, on Quran and book pages for whoever chooses «auto»: warm cream pages, with the emerald
+   *  for actions. */
+  sepia: {
+    bg: "#FFF9EE",
+    surface: "#F7EEDD",
+    surfaceAlt: "#EFE3CC",
+    border: "#E2D5BA",
+    text: "#1A1612",
+    textMuted: "#5C574E",
+    link: "#075C54",
+    primary: "#08665C",
+    onPrimary: "#FFFFFF",
+    accent: "#075C54",
+    band: "#FFF9EE",
+    onBand: "#1A1612",
+    focus: "#08665C",
+    danger: "#A3291F",
+    success: "#1F6A3C",
+    quranText: "#0A0806",
+    verseMarker: "#855200",
+  },
   /** The default, on every page, the Quran included (owner choice 2026-12-26: white pages). */
   light: {
     bg: "#FFFFFF",
@@ -130,8 +151,8 @@ function colorVars(c: ThemeColors): string {
 }
 
 /**
- * Emits CSS custom properties. Light is the default look; dark applies when the person
- * chooses it ([data-theme=dark]).
+ * Emits CSS custom properties. Light is the default look; the reading look and dark apply when the person
+ * chooses them ([data-theme=sepia], [data-theme=dark]).
  */
 export function tokensToCss(): string {
   const scalar = [
@@ -148,6 +169,7 @@ export function tokensToCss(): string {
   ].join("");
   return [
     `:root{${scalar}${colorVars(themes.light)}--color-gold:${brand.gold};--color-night:${brand.night};color-scheme:light}`,
+    `:root[data-theme=sepia]{${colorVars(themes.sepia)}}`,
     `:root[data-theme=dark]{${colorVars(themes.dark)}color-scheme:dark}`,
   ].join("\n");
 }

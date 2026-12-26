@@ -237,9 +237,12 @@ const structuredData = [pageJsonLd, ...jsonLd]
         function apply() {
           var d = document.documentElement;
           try {
-            // Light everywhere, the Quran pages included, unless dark was chosen (owner choice 2026-12-26).
+            // Light everywhere, the Quran pages included (owner choice 2026-12-26), unless another look was chosen:
+            // dark, or «auto», kept as "sepia", which has the reading colours on Quran and book pages. The "auto"
+            // kept on devices from before was the old default, so it is the new default now.
             var theme = JSON.parse(localStorage.getItem("kunuz:v1:theme2") || "null");
-            d.dataset.theme = theme === "dark" ? "dark" : "light";
+            var reading = /^\/[a-z]{2}\/(quran\/|books\/(?!subject|authors|search))./.test(location.pathname);
+            d.dataset.theme = theme === "dark" || (theme === "sepia" && reading) ? theme : "light";
             var r = JSON.parse(localStorage.getItem("kunuz:v1:reader") || "{}") || {};
             if (r.mode === "arabic" || r.mode === "translation") d.dataset.readerMode = r.mode;
             if (r.script === "simple" || r.script === "uthmani") d.dataset.script = r.script;
@@ -337,17 +340,19 @@ const structuredData = [pageJsonLd, ...jsonLd]
     <UiText locale={locale} keys={["tafsir.failed", "tafsir.none", "tafsir.choose", "word.listen", "player.backToAyah", "memo.progress", "quran.ayah", "offline.browsing", "offline.ready", "common.close", "common.copied", "quran.surah", "quran.shareImage", "share.video", "share.download", "share.copyText", "share.preparing", "audio.reciter", "audio.wordByWord", "audio.followAlong", "audio.otherRecitations", "reciters.filter", "reciters.noMatch", "reciters.count", "common.findInList", "search.none", "search.results", "search.voice", "search.voiceNow", "search.voiceSilent", "search.voiceDenied", "search.voiceFailed"]} />
     <script>
       import { KEYS, write } from "../lib/storage";
-      /** Theme buttons anywhere (settings sheets): light (the default) or dark. */
+      /** Theme buttons anywhere (settings sheets): light (the default), «auto» (kept as "sepia") or dark. */
       const storedTheme = () => {
         try {
           const v = JSON.parse(localStorage.getItem("kunuz:v1:theme2") ?? "null");
-          return v === "dark" ? "dark" : "light";
+          return v === "dark" || v === "sepia" ? v : "light";
         } catch {
           return "light";
         }
       };
+      /** The colours for a choice on this page: «auto» is light, and the reading look on Quran and book pages. */
       function applyTheme(v: string) {
-        document.documentElement.dataset.theme = v === "dark" ? "dark" : "light";
+        const reading = /^\/[a-z]{2}\/(quran\/|books\/(?!subject|authors|search))./.test(location.pathname);
+        document.documentElement.dataset.theme = v === "dark" || (v === "sepia" && reading) ? v : "light";
       }
       function syncTheme() {
         const cur = storedTheme();
@@ -373,7 +378,7 @@ const structuredData = [pageJsonLd, ...jsonLd]
           return;
         }
         if (el?.closest("[data-cycle-theme]")) {
-          // Header colour button: light → dark → light.
+          // Header colour button: light → dark → light («auto» is in the settings).
           const next = storedTheme() === "dark" ? "light" : "dark";
           applyTheme(next);
           write(KEYS.theme, next);

@@ -131,7 +131,7 @@ test("the translations open inside the reading settings, and closing these gives
   await expect(page.locator("h1")).toHaveText("The Holy Quran");
 });
 
-for (const theme of ["light", "dark"])
+for (const theme of ["light", "sepia", "dark"])
   test(`the panels of a surah page can be read when open (${theme})`, async ({ page }) => {
     await page.addInitScript((t) => localStorage.setItem("kunuz:v1:theme2", JSON.stringify(t)), theme);
     await page.goto("/ar/quran/112");
@@ -155,17 +155,23 @@ for (const theme of ["light", "dark"])
     }
   });
 
-test("the settings have two looks, and whoever chose the reading one is on the light one", async ({
+test("the settings have three looks: white is the default, and «auto» keeps the reading colours for the Quran", async ({
   page,
 }) => {
-  await page.addInitScript(() => localStorage.setItem("kunuz:v1:theme2", JSON.stringify("sepia")));
   await page.goto("/ar/khatma");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.locator("[data-open-site-settings]:visible").first().click();
   const looks = page.locator("details[data-site-settings] [data-set-theme]");
-  await expect(looks).toHaveText(["فاتح", "داكن"]);
-  await expect(looks.first()).toHaveAttribute("aria-pressed", "true");
-  // The Quran's pages are white as the others.
+  await expect(looks).toHaveText(["تلقائي", "فاتح", "داكن"]);
+  await expect(looks.nth(1)).toHaveAttribute("aria-pressed", "true");
+  // The Quran's pages are white as the others, until «auto» is chosen.
   await page.goto("/ar/quran/112");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.goto("/ar/khatma");
+  await page.locator("[data-open-site-settings]:visible").first().click();
+  await looks.first().click();
+  await expect(looks.first()).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.goto("/ar/quran/112");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "sepia");
 });

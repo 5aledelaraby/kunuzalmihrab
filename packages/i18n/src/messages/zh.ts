@@ -72,6 +72,7 @@ export const zh: Translated = {
   "rb.readingShort": "阅读",
   "rb.searchSurah": "搜索章节",
   "theme.title": "外观",
+  "theme.auto": "自动",
   "theme.light": "浅色",
   "theme.dark": "深色",
   "quran.listen": "收听本章",

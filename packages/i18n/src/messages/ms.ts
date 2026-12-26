@@ -72,6 +72,7 @@ export const ms: Translated = {
   "rb.readingShort": "Bacaan",
   "rb.searchSurah": "Cari surah",
   "theme.title": "Tema",
+  "theme.auto": "Automatik",
   "theme.light": "Cerah",
   "theme.dark": "Gelap",
   "quran.listen": "Dengar surah",

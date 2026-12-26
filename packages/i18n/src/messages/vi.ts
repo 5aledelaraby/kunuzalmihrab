@@ -72,6 +72,7 @@ export const vi: Translated = {
   "rb.readingShort": "Đọc",
   "rb.searchSurah": "Tìm chương",
   "theme.title": "Giao diện",
+  "theme.auto": "Tự động",
   "theme.light": "Sáng",
   "theme.dark": "Tối",
   "quran.listen": "Nghe chương",

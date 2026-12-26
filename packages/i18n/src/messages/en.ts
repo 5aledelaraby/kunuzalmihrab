@@ -168,6 +168,7 @@ export const en: Record<MessageKey, string> = {
   "quran.surahNumber": "Surah",
   "rb.readingShort": "Reading",
   "theme.title": "Theme",
+  "theme.auto": "Auto",
   "theme.light": "Light",
   "theme.dark": "Dark",
   "home.surahList": "All surahs",

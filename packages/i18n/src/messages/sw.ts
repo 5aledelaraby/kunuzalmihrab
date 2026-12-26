@@ -72,6 +72,7 @@ export const sw: Translated = {
   "rb.readingShort": "Kusoma",
   "rb.searchSurah": "Tafuta sura",
   "theme.title": "Mwonekano",
+  "theme.auto": "Otomatiki",
   "theme.light": "Angavu",
   "theme.dark": "Giza",
   "quran.listen": "Sikiliza sura",

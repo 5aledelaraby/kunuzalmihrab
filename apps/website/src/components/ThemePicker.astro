@@ -1,5 +1,5 @@
 ---
-/** Theme choice: light (the default) or dark. Handled in Base. */
+/** Theme choice: auto (light, and the reading colours on Quran and book pages), light (the default) or dark. Handled in Base. */
 import { themes } from "@mihrab/design-system";
 import { t, type Locale } from "@mihrab/i18n";
 
@@ -8,6 +8,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const options = [
+  ["sepia", "theme.auto", `linear-gradient(135deg,${themes.light.bg} 50%,${themes.sepia.surface} 50%)`, themes.sepia.border],
   ["light", "theme.light", themes.light.bg, themes.light.border],
   ["dark", "theme.dark", themes.dark.bg, themes.dark.border],
 ] as const;

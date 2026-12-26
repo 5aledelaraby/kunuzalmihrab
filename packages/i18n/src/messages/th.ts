@@ -72,6 +72,7 @@ export const th: Translated = {
   "rb.readingShort": "การอ่าน",
   "rb.searchSurah": "ค้นหาซูเราะห์",
   "theme.title": "ธีม",
+  "theme.auto": "อัตโนมัติ",
   "theme.light": "สว่าง",
   "theme.dark": "มืด",
   "quran.listen": "ฟังซูเราะห์",

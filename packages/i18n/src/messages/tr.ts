@@ -72,6 +72,7 @@ export const tr: Translated = {
   "rb.readingShort": "Okuma",
   "rb.searchSurah": "Sure ara",
   "theme.title": "Görünüm",
+  "theme.auto": "Otomatik",
   "theme.light": "Açık",
   "theme.dark": "Koyu",
   "quran.listen": "Sureyi dinle",

@@ -72,6 +72,7 @@ export const id: Translated = {
   "rb.readingShort": "Membaca",
   "rb.searchSurah": "Cari surah",
   "theme.title": "Tampilan",
+  "theme.auto": "Otomatis",
   "theme.light": "Terang",
   "theme.dark": "Gelap",
   "quran.listen": "Dengarkan surah",

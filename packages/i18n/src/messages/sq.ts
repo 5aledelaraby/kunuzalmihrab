@@ -72,6 +72,7 @@ export const sq: Translated = {
   "rb.readingShort": "Leximi",
   "rb.searchSurah": "Kërko suren",
   "theme.title": "Pamja",
+  "theme.auto": "Automatik",
   "theme.light": "E çelët",
   "theme.dark": "E errët",
   "quran.listen": "Dëgjo suren",

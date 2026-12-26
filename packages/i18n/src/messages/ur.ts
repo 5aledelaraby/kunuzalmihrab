@@ -72,6 +72,7 @@ export const ur: Translated = {
   "rb.readingShort": "تلاوت",
   "rb.searchSurah": "سورت تلاش کریں",
   "theme.title": "انداز",
+  "theme.auto": "خودکار",
   "theme.light": "روشن",
   "theme.dark": "تاریک",
   "quran.listen": "سورت سنیں",

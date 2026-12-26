@@ -72,6 +72,7 @@ export const ru: Translated = {
   "rb.readingShort": "Чтение",
   "rb.searchSurah": "Найти суру",
   "theme.title": "Оформление",
+  "theme.auto": "Авто",
   "theme.light": "Светлое",
   "theme.dark": "Тёмное",
   "quran.listen": "Слушать суру",

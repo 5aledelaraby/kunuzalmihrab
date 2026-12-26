@@ -169,6 +169,7 @@ export const ar = {
   "quran.surahNumber": "السورة",
   "rb.readingShort": "القراءة",
   "theme.title": "المظهر",
+  "theme.auto": "تلقائي",
   "theme.light": "فاتح",
   "theme.dark": "داكن",
   "home.surahList": "كل السور",

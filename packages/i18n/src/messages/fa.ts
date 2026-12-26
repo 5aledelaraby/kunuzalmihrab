@@ -72,6 +72,7 @@ export const fa: Translated = {
   "rb.readingShort": "خواندن",
   "rb.searchSurah": "جستجوی سوره",
   "theme.title": "پوسته",
+  "theme.auto": "خودکار",
   "theme.light": "روشن",
   "theme.dark": "تیره",
   "quran.listen": "گوش دادن به سوره",
