@@ -118,7 +118,8 @@ test.describe("Quran reading", () => {
     await page.reload();
     await expect(page.locator('[data-bookmark="2:255"]')).toHaveAttribute("aria-pressed", "true");
     await page.goto("/ar/library");
-    await expect(page.locator(".library")).toContainText("٢:٢٥٥");
+    // The surah first, then the ayah, read from the right.
+    await expect(page.locator(".library")).toContainText("٢\u200F:\u200F٢٥٥");
   });
 
   test("reading settings change font size, mode and script", async ({ page }) => {

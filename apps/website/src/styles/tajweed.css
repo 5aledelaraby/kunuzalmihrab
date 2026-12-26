@@ -62,7 +62,7 @@
 .tl-ic .cicon {
   inline-size: 2.6rem;
   block-size: 2.6rem;
-  filter: drop-shadow(0 4px 6px rgb(16 24 48 / 0.18));
+  filter: drop-shadow(0 4px 6px rgb(4 51 46 / 0.18));
 }
 .tl-p {
   line-height: 2;

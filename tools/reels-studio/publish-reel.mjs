@@ -8,6 +8,7 @@
 import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, rmSync } from "node:fs";
 import path from "node:path";
+import { correctSurahName } from "../../packages/quran/src/names.ts";
 
 const repo = path.resolve(import.meta.dirname, "../..");
 const [slot, outArg, stateArg] = process.argv.slice(2);
@@ -156,7 +157,7 @@ if (!result) {
 
 // ---- caption: Tanzil text verbatim, reference, reciter, credits, link ----
 const ayat = tanzil.filter((a) => a.surah === result.surah && a.ayah >= result.from && a.ayah <= result.to);
-const surahAr = surahs.find((x) => x.number === result.surah).nameArabic;
+const surahAr = correctSurahName(result.surah, surahs.find((x) => x.number === result.surah).nameArabic);
 const range =
   result.from === result.to ? `الآية ${AD(result.from)}` : `الآيات ${AD(result.from)}–${AD(result.to)}`;
 const CREDIT = "الصوت: مؤسسة القرآن (Quran.com) · نص القرآن: مشروع تنزيل (tanzil.net)";

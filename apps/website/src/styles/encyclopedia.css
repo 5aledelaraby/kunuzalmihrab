@@ -50,7 +50,7 @@
   justify-items: center;
   padding: var(--space-2);
   border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--c) 8%, var(--color-bg));
+  background: var(--color-surface);
   color: inherit;
   text-align: center;
   text-decoration: none;
@@ -58,7 +58,7 @@
 .en-numbers strong {
   font-size: var(--text-lg);
   font-weight: 600;
-  color: color-mix(in srgb, var(--c) var(--tint, 72%), var(--color-text));
+  color: var(--color-link);
 }
 .en-numbers span {
   font-size: var(--text-sm);
@@ -72,12 +72,8 @@
 .en-section {
   padding: var(--space-3) var(--space-4) var(--space-4);
   border-radius: var(--radius-lg);
-  border: 1px solid color-mix(in srgb, var(--c) 22%, var(--color-border));
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--c) 9%, var(--color-bg)),
-    color-mix(in srgb, var(--c) 3%, var(--color-bg))
-  );
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
   scroll-margin-top: 5rem;
 }
 .en-section h3 {
@@ -106,7 +102,7 @@
   min-block-size: 2.4rem;
   padding: 0.2rem 0.85rem;
   border-radius: var(--radius-pill);
-  border: 1px solid color-mix(in srgb, var(--c, var(--color-primary)) 26%, var(--color-border));
+  border: 1px solid var(--color-border);
   background: var(--color-bg);
   color: var(--color-text);
   font-size: var(--text-sm);
@@ -114,7 +110,7 @@
 }
 .en-topics a:hover,
 .en-more a:hover {
-  border-color: var(--c, var(--color-primary));
+  border-color: var(--color-primary);
 }
 .en-more {
   display: flex;
@@ -134,14 +130,14 @@
   min-block-size: 4rem;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-lg);
-  border: 1px solid color-mix(in srgb, var(--c) 22%, var(--color-border));
-  background: color-mix(in srgb, var(--c) 7%, var(--color-bg));
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
   color: inherit;
   line-height: 1.35;
   text-decoration: none;
 }
 .en-tiles a:hover {
-  border-color: var(--c);
+  border-color: var(--color-primary);
 }
 .en-tiles img {
   flex: none;
@@ -158,8 +154,8 @@
   margin: var(--space-4) 0;
   padding: var(--space-4);
   border-radius: var(--radius-lg);
-  border: 1px solid color-mix(in srgb, var(--c) 22%, var(--color-border));
-  background: color-mix(in srgb, var(--c) 7%, var(--color-bg));
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
 }
 .en-quote p {
   margin-block-end: var(--space-3);

@@ -8,6 +8,7 @@ import { spawn, execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
+import { correctSurahName } from "../../packages/quran/src/names.ts";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -51,9 +52,11 @@ const RECITERS_AR = {
 };
 if (!RECITERS_AR[RECITER]) throw new Error("unknown reciter " + RECITER);
 const AD = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
-const surahAr = JSON.parse(readFileSync(path.join(repo, "data/quran/surahs.json"), "utf8")).find(
-  (x) => x.number === surah,
-).nameArabic;
+const surahAr = correctSurahName(
+  surah,
+  JSON.parse(readFileSync(path.join(repo, "data/quran/surahs.json"), "utf8")).find((x) => x.number === surah)
+    .nameArabic,
+);
 const bare = (t) => t.replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g, "");
 const verses = readFileSync(path.join(repo, "data/sources/tanzil-quran-uthmani-marks-1.1.txt"), "utf8")
   .split("\n")
