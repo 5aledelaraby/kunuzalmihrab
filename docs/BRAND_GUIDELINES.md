@@ -10,7 +10,7 @@
 
 ## Mark
 
-A mihrab standing on an open mushaf with a jewel inside it, and the name «كنوز المحراب» beside it (owner choice of 26 December 2026). The site draws it in `apps/website/src/components/Wordmark.astro`. The carved mark, white stone on a blue ground, is its main face: the header, the app icon and large pictures. The flat drawing is for the browser tab, notifications and one-colour uses.
+A mihrab standing on an open mushaf with a jewel inside it, and the name «كنوز المحراب» beside it (owner choice of 26 December 2026). The site draws it in `apps/website/src/components/Wordmark.astro`. The carved mark, white stone on emerald (with a thin emerald edge on white pages), is its main face: the header, the app icon and large pictures. The flat drawing is for the browser tab, notifications and one-colour uses.
 
 | File (`apps/website/public/`)                                                   | Use                                          |
 | ------------------------------------------------------------------------------- | -------------------------------------------- |
