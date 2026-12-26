@@ -13,6 +13,7 @@ import hadith from "../../assets/home/hadith.webp";
 import heroSmall from "../../assets/home/hero-560.webp";
 import hero from "../../assets/home/hero-960.webp";
 import prayer from "../../assets/home/prayer-times.webp";
+import DailyAyah from "../../components/DailyAyah.astro";
 import Icon from "../../components/Icon.astro";
 import Wordmark from "../../components/Wordmark.astro";
 import Base from "../../layouts/Base.astro";
@@ -127,11 +128,13 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
           ))
         }
       </ul>
-      <p class="more">
-        <a href={`/${locale}/quran`}>{t(locale, "home.surahList")} <Icon name="chevron" /></a>
-        <a href={sectionHref(locale, "/explore")}>{t(locale, "explore.all")} <Icon name="chevron" /></a>
-      </p>
     </nav>
+    {/* The ayah of the day: the same card as the Quran page, standing on the ground itself (owner ask 2026-12-26). */}
+    {policy.quranText && <DailyAyah locale={locale} />}
+    <p class="more">
+      <a href={`/${locale}/quran`}>{t(locale, "home.surahList")} <Icon name="chevron" /></a>
+      <a href={sectionHref(locale, "/explore")}>{t(locale, "explore.all")} <Icon name="chevron" /></a>
+    </p>
   </div>
 </Base>
 
@@ -427,6 +430,52 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     flex: none;
     inline-size: 16px;
     block-size: 16px;
+  }
+  /* The ayah of the day: the Quran page's card, with its card taken away. It stands on the same ground as the
+     rest of the page, in white, with the gold only on its small title. */
+  .home :global(.daily) {
+    max-inline-size: 760px;
+    margin: 16px auto 0;
+    padding: 24px 16px 8px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .home :global(.daily) :global(.daily-head h2) {
+    color: var(--color-gold);
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .home :global(.daily) :global(.daily-head h2 svg) {
+    inline-size: 18px;
+    block-size: 18px;
+  }
+  .home :global(.daily) :global(.daily-ref) {
+    color: #cfe6e1;
+    font-size: 14px;
+  }
+  .home :global(.daily) :global(.daily-text) {
+    color: #fff;
+    font-size: 1.75rem;
+  }
+  .home :global(.daily) :global(.daily-tafsir) {
+    color: #cfe6e1;
+    font-size: 14px;
+  }
+  .home :global(.daily) :global(.btn) {
+    background: rgb(255 255 255 / 0.1);
+    border-color: rgb(255 255 255 / 0.28);
+    color: #fff;
+  }
+  .home :global(.daily) :global(.btn-primary) {
+    background: #fff;
+    border-color: transparent;
+    color: #075c54;
+  }
+  .home :global(.daily[data-loading]) :global(.daily-text),
+  .home :global(.daily[data-loading]) :global(.daily-tafsir) {
+    background: rgb(255 255 255 / 0.08);
   }
   :global(html[dir="ltr"]) .more :global(svg) {
     transform: scaleX(-1);
