@@ -4,25 +4,68 @@ on:
     branches: ["lab/brand"]
 permissions:
   contents: write
+  actions: read
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { ref: "${{ steps.p.outputs.ref }}", reuse: "${{ steps.p.outputs.reuse }}", work: "${{ steps.p.outputs.work }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: node -e 'const r=JSON.parse(require("fs").readFileSync("lab/run.json"));console.log("ref="+r.ref);console.log("reuse="+(r.reuse||""));console.log("work="+JSON.stringify({include:r.jobs.flatMap(([job,engine,parts])=>Array.from({length:parts},(_,part)=>({job,engine,part,parts})))}))' >> "$GITHUB_OUTPUT"
+  build:
+    needs: plan
+    if: needs.plan.outputs.reuse == '' && needs.plan.outputs.ref != 'live'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.plan.outputs.ref }}", path: site }
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: site/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm, cache-dependency-path: site/pnpm-lock.yaml }
+      - run: pnpm install --frozen-lockfile
+        working-directory: site
+      - run: bash scripts/fetch-private-data.sh
+        working-directory: site
+        env: { DATA_TOKEN: "${{ secrets.DATA_TOKEN }}" }
+      - working-directory: site
+        run: |
+          pnpm db:seed:generate > /dev/null
+          pnpm --filter @mihrab/website build > /tmp/build.log 2>&1 || { tail -60 /tmp/build.log; exit 1; }
+          cd apps/website && echo "FILES $(find dist -type f | wc -l)" && tar --zstd -cf /tmp/dist.tar.zst dist
+        env: { MIHRAB_ENV: production, MIHRAB_PUBLISH_PENDING: "true", SITE_URL: "https://kunuzalmihrab.com", PUBLIC_API_URL: "https://kunuzalmihrab.com" }
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: /tmp/dist.tar.zst, retention-days: 2, compression-level: 0 }
   go:
+    needs: [plan, build]
+    if: always() && (needs.build.result == 'success' || needs.build.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      matrix:
-        part: [0, 1, 2, 3, 4, 5]
+      matrix: ${{ fromJson(needs.plan.outputs.work) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
-      - env: { PART: "${{ matrix.part }}", PARTS: "6" }
+      - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.ref != 'live'
+        with: { name: dist, path: /tmp/d, github-token: "${{ github.token }}", run-id: "${{ needs.plan.outputs.reuse || github.run_id }}" }
+      - env: { ENGINE: "${{ matrix.engine }}", PART: "${{ matrix.part }}", PARTS: "${{ matrix.parts }}", BASE: "${{ needs.plan.outputs.ref == 'live' && 'https://kunuzalmihrab.com' || 'https://localhost:4443' }}" }
         run: |
-          mkdir -p /tmp/out && cd lab && npm init -y >/dev/null && npm i -s playwright@1.63.0 && npx playwright install --with-deps chromium >/dev/null
-          node review.mjs /tmp/out 2>&1 | tee /tmp/out/log-${{ matrix.part }}.txt
+          mkdir -p /tmp/out /tmp/t && cp -r lab /tmp/t/ && cd /tmp/t
+          npm init -y >/dev/null && npm i -s playwright@1.63.0 @axe-core/playwright@4 && npx playwright install --with-deps ${{ matrix.engine }} >/dev/null
+          if [ -f /tmp/d/dist.tar.zst ]; then
+            mkdir -p /tmp/a && tar --zstd -xf /tmp/d/dist.tar.zst -C /tmp/a
+            openssl req -x509 -newkey rsa:2048 -nodes -keyout lab/key.pem -out lab/cert.pem -days 2 -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost" 2>/dev/null
+            node lab/serve.mjs /tmp/a/dist 4443 & sleep 3
+          fi
+          node lab/${{ matrix.job }}.mjs /tmp/out 2>&1 | tee /tmp/out/log-${{ matrix.job }}-${{ matrix.engine }}-${{ matrix.part }}.txt
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "out-${{ matrix.part }}", path: /tmp/out, retention-days: 1 }
+        with: { name: "out-${{ matrix.job }}-${{ matrix.engine }}-${{ matrix.part }}", path: /tmp/out, retention-days: 1 }
   collect:
     needs: go
     if: always()
