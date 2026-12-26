@@ -1,0 +1,93 @@
+diff --git a/apps/website/e2e/continue.spec.ts b/apps/website/e2e/continue.spec.ts
+index 44398423..447d390a 100644
+--- a/apps/website/e2e/continue.spec.ts
++++ b/apps/website/e2e/continue.spec.ts
+@@ -89,7 +89,9 @@ for (const [name, heardAt, words, href] of [
+     await page.goto("/en");
+     await expect(read(page)).toHaveText(words);
+     await expect(read(page)).toHaveAttribute("href", href);
+-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
++    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(
++      0,
++    );
+   });
+ 
+ /** Stands in for the player: notes what the page asks it to play. */
+diff --git a/apps/website/e2e/home-first-screen.spec.ts b/apps/website/e2e/home-first-screen.spec.ts
+index 9c2f1beb..32bd0c9c 100644
+--- a/apps/website/e2e/home-first-screen.spec.ts
++++ b/apps/website/e2e/home-first-screen.spec.ts
+@@ -36,11 +36,16 @@ for (const [lang, side] of [
+       await page.setViewportSize({ width, height: 700 });
+       await page.goto(`/${lang}`);
+       await expect(page.locator("html")).toHaveAttribute("dir", side);
+-      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
++      expect(
++        await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
++      ).toBeLessThanOrEqual(0);
+     }
+   });
+ 
+-test("without internet the button says so, unless its page is kept on the device", async ({ page, context }) => {
++test("without internet the button says so, unless its page is kept on the device", async ({
++  page,
++  context,
++}) => {
+   await page.goto("/ar");
+   const hear = page.locator(".hear");
+   await expect(hear).toHaveText("اسمع واقرأ");
+diff --git a/apps/website/e2e/reading-tools.spec.ts b/apps/website/e2e/reading-tools.spec.ts
+index cfea32c7..81cf6f5d 100644
+--- a/apps/website/e2e/reading-tools.spec.ts
++++ b/apps/website/e2e/reading-tools.spec.ts
+@@ -157,7 +157,9 @@ for (const theme of ["auto", "dark"])
+     }
+   });
+ 
+-test("the settings have two looks, and whoever chose the reading one is on the light one", async ({ page }) => {
++test("the settings have two looks, and whoever chose the reading one is on the light one", async ({
++  page,
++}) => {
+   await page.addInitScript(() => localStorage.setItem("kunuz:v1:theme2", JSON.stringify("sepia")));
+   await page.goto("/ar/khatma");
+   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+diff --git a/apps/website/src/components/player/player.css b/apps/website/src/components/player/player.css
+index efcb3e00..18cde547 100644
+--- a/apps/website/src/components/player/player.css
++++ b/apps/website/src/components/player/player.css
+@@ -423,7 +423,11 @@
+   padding: var(--space-3) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom));
+   border-radius: 1.4rem 1.4rem 0 0;
+   background:
+-    radial-gradient(100% 50% at 50% 0%, color-mix(in srgb, var(--color-gold) 16%, transparent), transparent 70%),
++    radial-gradient(
++      100% 50% at 50% 0%,
++      color-mix(in srgb, var(--color-gold) 16%, transparent),
++      transparent 70%
++    ),
+     var(--color-bg);
+   box-shadow: 0 -16px 50px rgb(16 24 48 / 0.25);
+   text-align: center;
+diff --git a/docs/design-system.md b/docs/design-system.md
+index 807a3942..cba3b360 100644
+--- a/docs/design-system.md
++++ b/docs/design-system.md
+@@ -4,12 +4,12 @@ Source of truth: `packages/design-system/src/tokens.ts` → CSS variables via `t
+ 
+ ## Brand
+ 
+-| Token | Value     | Use                                                                          |
+-| ----- | --------- | ---------------------------------------------------------------------------- |
+-| Blue  | `#2450D8` | the one main colour: buttons, the current place, sections (dark: `#9DB8FF`)  |
+-| Night | `#0B1440` | the dark ground behind the logo and the picture of the home page             |
+-| Gold  | `#F7AC1F` | small touches only, never text on white (gold text: `#9A5F00`, `#F0B94A`)    |
+-| Sky   | `#9DB8FF` | the blue on dark grounds                                                     |
++| Token | Value     | Use                                                                         |
++| ----- | --------- | --------------------------------------------------------------------------- |
++| Blue  | `#2450D8` | the one main colour: buttons, the current place, sections (dark: `#9DB8FF`) |
++| Night | `#0B1440` | the dark ground behind the logo and the picture of the home page            |
++| Gold  | `#F7AC1F` | small touches only, never text on white (gold text: `#9A5F00`, `#F0B94A`)   |
++| Sky   | `#9DB8FF` | the blue on dark grounds                                                    |
+ 
+ Everything else is grey. Owner choice of 26 December 2026.
+ 
