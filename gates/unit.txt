@@ -1,0 +1,395 @@
+$ turbo run test && pnpm test:gates
+
+   • Packages in scope: @mihrab/api, @mihrab/audio, @mihrab/content, @mihrab/contracts, @mihrab/database, @mihrab/design-system, @mihrab/editorial, @mihrab/hadith, @mihrab/i18n, @mihrab/ingestion, @mihrab/knowledge-core, @mihrab/quran, @mihrab/search, @mihrab/seo, @mihrab/sources, @mihrab/website
+   • Running test in 16 packages
+   • Remote caching disabled
+
+::group::@mihrab/design-system:test
+cache miss, executing 0c1c750a35a26382
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/design-system[39m
+
+ [32m✓[39m test/tokens.test.ts [2m([22m[2m32 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m32 passed[39m[22m[90m (32)[39m
+[2m   Start at [22m 12:23:07
+[2m   Duration [22m 870ms[2m (transform 75%, import 16%, tests 7%, worker 2%)[22m
+
+::endgroup::
+::group::@mihrab/audio:test
+cache miss, executing a4abddd2b2d79cb6
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/audio[39m
+
+ [32m✓[39m test/player.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m test/dataset.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m23 passed[39m[22m[90m (23)[39m
+[2m   Start at [22m 12:23:08
+[2m   Duration [22m 1.21s[2m (import 58%, transform 32%, tests 9%, worker 2%)[22m
+
+::endgroup::
+::group::@mihrab/search:test
+cache miss, executing cd6e387014a76a35
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/search[39m
+
+ [32m✓[39m test/search.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m18 passed[39m[22m[90m (18)[39m
+[2m   Start at [22m 12:23:08
+[2m   Duration [22m 1.06s[2m (transform 77%, import 16%, tests 4%, worker 4%)[22m
+
+::endgroup::
+::group::@mihrab/editorial:test
+cache miss, executing 568304b278efdbf6
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/editorial[39m
+
+ [32m✓[39m test/editorial.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 12:23:08
+[2m   Duration [22m 1.09s[2m (transform 70%, import 13%, tests 8%, worker 6%, environment 4%)[22m
+
+::endgroup::
+::group::@mihrab/seo:test
+cache miss, executing 135f9a6503c04d22
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/seo[39m
+
+ [32m✓[39m test/seo.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 77[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 12:23:08
+[2m   Duration [22m 891ms[2m (transform 60%, tests 17%, import 14%, worker 7%, environment 2%)[22m
+
+::endgroup::
+::group::@mihrab/knowledge-core:test
+cache miss, executing 3fff83cb9b1adeaf
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/knowledge-core[39m
+
+ [32m✓[39m test/knowledge-core.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 12:23:08
+[2m   Duration [22m 991ms[2m (import 49%, transform 43%, tests 6%, worker 2%)[22m
+
+::endgroup::
+::group::@mihrab/i18n:test
+cache miss, executing 0b11602b59fb1b15
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/i18n[39m
+
+ [32m✓[39m test/i18n.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 478[2mms[22m[39m
+   [32m✓[39m messages [2m(3)[22m
+     [33m[2m✓[22m[39m every locale defines every key with non-empty text[33m 307[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 12:23:07
+[2m   Duration [22m 1.81s[2m (transform 54%, tests 36%, import 9%, worker 1%)[22m
+
+::endgroup::
+::group::@mihrab/hadith:test
+cache miss, executing cc8113d46f851fc1
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/hadith[39m
+
+ [32m✓[39m test/hadith.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 12:23:08
+[2m   Duration [22m 990ms[2m (transform 54%, import 40%, tests 5%, worker 2%)[22m
+
+::endgroup::
+::group::@mihrab/contracts:test
+cache miss, executing d93555d84e4d2848
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/contracts[39m
+
+ [32m✓[39m test/contracts.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 12:23:08
+[2m   Duration [22m 1.13s[2m (import 53%, transform 41%, tests 3%, worker 2%)[22m
+
+::endgroup::
+::group::@mihrab/ingestion:test
+cache miss, executing 195f152971f73a46
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/ingestion[39m
+
+ [32m✓[39m test/ingestion.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 64[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 12:23:10
+[2m   Duration [22m 1.05s[2m (transform 50%, import 34%, tests 13%, worker 3%)[22m
+
+::endgroup::
+::group::@mihrab/content:test
+cache miss, executing 300ee194faf217b0
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/content[39m
+
+ [32m✓[39m test/licence.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 51[2mms[22m[39m
+ [32m✓[39m test/content.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 12:23:10
+[2m   Duration [22m 1.21s[2m (import 56%, transform 32%, tests 9%, worker 2%, environment 1%)[22m
+
+::endgroup::
+::group::@mihrab/sources:test
+cache miss, executing d6ffa9ab9332c0fc
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/sources[39m
+
+ [32m✓[39m test/sources.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 576[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 12:23:10
+[2m   Duration [22m 1.96s[2m (tests 39%, import 31%, transform 28%, worker 3%)[22m
+
+::endgroup::
+::group::@mihrab/quran:test
+cache miss, executing 9c6e2726717f1e98
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/quran[39m
+
+ [32m✓[39m test/quran.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 884[2mms[22m[39m
+ [32m✓[39m test/integrity-lock.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 2203[2mms[22m[39m
+   [32m✓[39m canonical lock [2m(4)[22m
+     [33m[2m✓[22m[39m detects a single changed character and names the surah[33m 357[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m29 passed[39m[22m[90m (29)[39m
+[2m   Start at [22m 12:23:10
+[2m   Duration [22m 3.73s[2m (tests 61%, import 27%, transform 12%)[22m
+
+::endgroup::
+::group::@mihrab/api:test
+cache miss, executing 518cccbcf824b6e3
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/api[39m
+
+[90mstderr[2m | test/notify.test.ts[2m > [22m[2mvisit notifications[2m > [22m[2manswers the contact form only after Telegram took the message
+[22m[39m{"level":"error","route":"notify","status":500}
+
+ [32m✓[39m test/notify.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 359[2mms[22m[39m
+ [32m✓[39m test/reels-core.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 148[2mms[22m[39m
+[90mstdout[2m | test/quran-id.test.ts[2m > [22m[2mQuran ID sign-in[2m > [22m[2ma cancelled sign-in returns quietly, still signed out
+[22m[39m{"route":"quran-id","error":"access_denied","detail":null}
+
+[90mstdout[2m | test/quran-id.test.ts[2m > [22m[2mQuran ID sign-in[2m > [22m[2mnever redirects to another site after sign-in
+[22m[39m{"route":"quran-id","error":"access_denied","detail":null}
+
+[90mstdout[2m | test/quran-id.test.ts[2m > [22m[2mQuran ID sign-in[2m > [22m[2mnever redirects to another site after sign-in
+[22m[39m{"route":"quran-id","error":"access_denied","detail":null}
+
+[90mstdout[2m | test/quran-id.test.ts[2m > [22m[2mQuran ID sign-in[2m > [22m[2mnever redirects to another site after sign-in
+[22m[39m{"route":"quran-id","error":"access_denied","detail":null}
+
+[90mstdout[2m | test/quran-id.test.ts[2m > [22m[2mQuran ID sign-in[2m > [22m[2mnever redirects to another site after sign-in
+[22m[39m{"route":"quran-id","error":"access_denied","detail":null}
+
+ [32m✓[39m test/reels-publish.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 157[2mms[22m[39m
+[90mstderr[2m | test/qf-proxy.test.ts[2m > [22m[2mQuran Foundation tokens[2m > [22m[2mdoes not repeat a failed request straight away, in any copy
+[22m[39m{"level":"error","route":"qf","service":"content","error":"token HTTP 503"}
+
+[90mstderr[2m | test/qf-proxy.test.ts[2m > [22m[2mQuran Foundation tokens[2m > [22m[2mstill works when the holder cannot be reached
+[22m[39m{"level":"error","route":"qf","error":"token holder: Error: down"}
+
+ [32m✓[39m test/qf-proxy.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 174[2mms[22m[39m
+ [32m✓[39m test/quran-id.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 1982[2mms[22m[39m
+   [32m✓[39m the signed-in user's API [2m(10)[22m
+     [33m[2m✓[22m[39m signs out when the refresh token no longer works[33m 1017[2mms[22m[39m
+[90mstderr[2m | test/recite.test.ts[2m > [22m[2mrecite (speech to text)[2m > [22m[2mtells a used-up daily allowance from a busy service
+[22m[39m{"level":"error","route":"recite","error":"Error: 3036: you have used up your daily free allocation of 10,000 neurons, please upgrade"}
+
+[90mstderr[2m | test/recite.test.ts[2m > [22m[2mrecite (speech to text)[2m > [22m[2mtells a used-up daily allowance from a busy service
+[22m[39m{"level":"error","route":"recite","error":"Error: 3040: Capacity temporarily exceeded, please try again."}
+
+ [32m✓[39m test/recite.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 685[2mms[22m[39m
+   [32m✓[39m recite (speech to text) [2m(8)[22m
+     [33m[2m✓[22m[39m spaces calls from one address[33m 432[2mms[22m[39m
+ [32m✓[39m test/api.test.ts [2m([22m[2m29 tests[22m[2m)[22m[33m 1430[2mms[22m[39m
+ [32m✓[39m test/notify-hub.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 80[2mms[22m[39m
+ [32m✓[39m test/security.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1831[2mms[22m[39m
+ [32m✓[39m test/audio-proxy.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 71[2mms[22m[39m
+ [32m✓[39m test/site.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 89[2mms[22m[39m
+ [32m✓[39m test/knowledge-api.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1330[2mms[22m[39m
+ [32m✓[39m test/facebook-post.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 72[2mms[22m[39m
+ [32m✓[39m test/watch.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m test/reels-tanzil.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m test/daily-post.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 50[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m      Tests [22m [1m[32m169 passed[39m[22m[90m (169)[39m
+[2m   Start at [22m 12:23:10
+[2m   Duration [22m 6.75s[2m (tests 57%, transform 26%, import 16%, worker 1%)[22m
+
+[2m    Isolate [22m [33m16 workers spawned[39m[2m · ~290ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.25s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+::endgroup::
+::group::@mihrab/website:test
+cache miss, executing c20a2c43082837d3
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website[39m
+
+ [32m✓[39m test/hifz/voice-search.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 270[2mms[22m[39m
+ [32m✓[39m test/hifz/phone.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 915[2mms[22m[39m
+   [32m✓[39m «فوري» on iPhone [2m(11)[22m
+     [33m[2m✓[22m[39m is the way it starts with, and nothing goes to the AI[33m 371[2mms[22m[39m
+ [32m✓[39m test/hifz/session.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 698[2mms[22m[39m
+   [32m✓[39m a live session's buttons [2m(5)[22m
+     [33m[2m✓[22m[39m any order of presses, however fast, ends in the state of the last one[33m 550[2mms[22m[39m
+ [32m✓[39m test/hifz/speech.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 143[2mms[22m[39m
+ [32m✓[39m test/list-search.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m test/service-worker.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 161[2mms[22m[39m
+ [32m✓[39m test/hifz/recognition.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m test/hifz/segmenter.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 478[2mms[22m[39m
+ [32m✓[39m test/prayer-cities.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m test/hifz/live.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 4229[2mms[22m[39m
+   [32m✓[39m listening with the AI [2m(11)[22m
+     [33m[2m✓[22m[39m follows a long recitation to the end[33m 2920[2mms[22m[39m
+ [32m✓[39m test/hifz/follow.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 4342[2mms[22m[39m
+   [32m✓[39m the words of the Quran in both spellings [2m(3)[22m
+     [33m[2m✓[22m[39m an ayah recited right is right, all through the Quran[33m 2373[2mms[22m[39m
+   [32m✓[39m following a recitation [2m(10)[22m
+     [33m[2m✓[22m[39m a surah full of the same ayah: every word right, no mistake on the way[33m 1361[2mms[22m[39m
+ [32m✓[39m test/list-text.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m test/quran-duas.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m test/asmaa-pages.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m test/tour.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 73[2mms[22m[39m
+ [32m✓[39m test/flash.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m test/hijri.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 232[2mms[22m[39m
+ [32m✓[39m test/adhkar-pages.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 71[2mms[22m[39m
+ [32m✓[39m test/hadith-text.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+[2m      Tests [22m [1m[32m185 passed[39m[22m[90m (185)[39m
+[2m   Start at [22m 12:23:08
+[2m   Duration [22m 8.95s[2m (tests 60%, import 22%, transform 17%, worker 1%)[22m
+
+[2m    Isolate [22m [33m19 workers spawned[39m[2m · ~308ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.64s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+::endgroup::
+::group::@mihrab/database:test
+cache miss, executing 594b1cddc867de30
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/packages/database[39m
+
+ [32m✓[39m test/knowledge-core.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 1925[2mms[22m[39m
+ [32m✓[39m test/database.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 3731[2mms[22m[39m
+   [32m✓[39m repositories on the full real dataset [2m(8)[22m
+     [33m[2m✓[22m[39m in production, a verified licence alone is not enough: the edition must pass scholarly review[33m 1427[2mms[22m[39m
+ [32m✓[39m test/adversarial.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 10566[2mms[22m[39m
+   [32m✓[39m attacks on the Quran text [2m(9)[22m
+     [33m[2m✓[22m[39m a fresh database verifies against the canonical lock[33m 1844[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses every direct way to change or remove a verse[33m 1301[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to reopen, rewrite or delete an active edition[33m 875[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses an edition created already active[33m 554[2mms[22m[39m
+     [33m[2m✓[22m[39m switching foreign keys off does not open a way to delete verses[33m 531[2mms[22m[39m
+     [33m[2m✓[22m[39m detects a substitute edition activated with a false checksum[33m 502[2mms[22m[39m
+     [33m[2m✓[22m[39m detects a draft edition left holding text (the upgrade path of migration 0005)[33m 405[2mms[22m[39m
+     [33m[2m✓[22m[39m with full database access, dropping a trigger works — and is detected[33m 419[2mms[22m[39m
+   [32m✓[39m attacks on review records and approvals [2m(6)[22m
+     [33m[2m✓[22m[39m status cannot be set directly, and decisions cannot be forged without credentials[33m 303[2mms[22m[39m
+     [33m[2m✓[22m[39m an approval in one track, by the author, or under a revoked credential never reaches approved[33m 314[2mms[22m[39m
+     [33m[2m✓[22m[39m history cannot be rewritten without detection[33m 430[2mms[22m[39m
+   [32m✓[39m the owner's approval never replaces scholarly review (review 2026-12, follow-up) [2m(1)[22m
+     [33m[2m✓[22m[39m import approval + verified licence + owner approvals show nothing; only the reviewed edition appears[33m 600[2mms[22m[39m
+   [32m✓[39m derived data and external anchors (review 2026-12, follow-up) [2m(2)[22m
+     [33m[2m✓[22m[39m detects a search index that no longer matches the canonical text[33m 448[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m51 passed[39m[22m[90m (51)[39m
+[2m   Start at [22m 12:23:10
+[2m   Duration [22m 12.71s[2m (tests 76%, transform 16%, import 7%)[22m
+
+::endgroup::
+
+ Tasks:    16 successful, 16 total
+Cached:    0 cached, 16 total
+  Time:    15.961s 
+
+$ vitest run --root scripts --testTimeout 60000
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/kunuzalmihrab/kunuzalmihrab/scripts[39m
+
+ [32m✓[39m test/service-worker.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 102[2mms[22m[39m
+ [32m✓[39m test/fetch-private-data.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 1012[2mms[22m[39m
+ [32m✓[39m test/licence-gate.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m test/books.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 1871[2mms[22m[39m
+   [32m✓[39m the imported files [2m(8)[22m
+     [33m[2m✓[22m[39m segment 06 holds what its manifest says[33m 773[2mms[22m[39m
+ [32m✓[39m test/ayah-tools-text.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m test/gates.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 5968[2mms[22m[39m
+   [32m✓[39m untouched data passes every gate [2m(4)[22m
+     [33m[2m✓[22m[39m verify-data[33m 1093[2mms[22m[39m
+     [33m[2m✓[22m[39m data-lock[33m 1080[2mms[22m[39m
+     [33m[2m✓[22m[39m data-quality[33m 3089[2mms[22m[39m
+     [33m[2m✓[22m[39m licence-register[33m 1373[2mms[22m[39m
+   [32m✓[39m integrity gate (verify-data) [2m(11)[22m
+     [33m[2m✓[22m[39m one mark changed in one verse[33m 993[2mms[22m[39m
+     [33m[2m✓[22m[39m a file cut short while it was being written[33m 886[2mms[22m[39m
+     [33m[2m✓[22m[39m the private data was never fetched[33m 445[2mms[22m[39m
+     [33m[2m✓[22m[39m a verse missing, with the new checksum accepted[33m 1219[2mms[22m[39m
+     [33m[2m✓[22m[39m a verse whose translation is missing[33m 1007[2mms[22m[39m
+     [33m[2m✓[22m[39m page markup inside a translation[33m 498[2mms[22m[39m
+     [33m[2m✓[22m[39m a text file the manifest no longer has a checksum for[33m 487[2mms[22m[39m
+     [33m[2m✓[22m[39m a comparison with a second source that failed[33m 543[2mms[22m[39m
+     [33m[2m✓[22m[39m a recitation with a riwayah nobody defined[33m 618[2mms[22m[39m
+     [33m[2m✓[22m[39m audio served without encryption[33m 541[2mms[22m[39m
+     [33m[2m✓[22m[39m a reciters file the manifest no longer has a checksum for[33m 485[2mms[22m[39m
+   [32m✓[39m canonical lock (data-lock) [2m(5)[22m
+     [33m[2m✓[22m[39m one mark changed, with the new checksum accepted: only the lock can see it[33m 1559[2mms[22m[39m
+     [33m[2m✓[22m[39m a translated verse changed, with the new checksum accepted[33m 782[2mms[22m[39m
+     [33m[2m✓[22m[39m the lock file is gone[33m 421[2mms[22m[39m
+     [33m[2m✓[22m[39m the lock file is there but empty[33m 585[2mms[22m[39m
+     [33m[2m✓[22m[39m the lock lost one edition[33m 774[2mms[22m[39m
+   [32m✓[39m licence register [2m(4)[22m
+     [33m[2m✓[22m[39m a new data file nobody registered[33m 958[2mms[22m[39m
+     [33m[2m✓[22m[39m a registered file that changed since it was reviewed[33m 908[2mms[22m[39m
+     [33m[2m✓[22m[39m a registered file that is not there[33m 1051[2mms[22m[39m
+   [32m✓[39m data quality report [2m(3)[22m
+     [33m[2m✓[22m[39m stops on changed Quran text even when every checksum was accepted[33m 2314[2mms[22m[39m
+     [33m[2m✓[22m[39m stops on a changed tafsir[33m 2507[2mms[22m[39m
+     [33m[2m✓[22m[39m stops on a verse missing from the text[33m 1949[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m79 passed[39m[22m[90m (79)[39m
+[2m   Start at [22m 12:23:23
+[2m   Duration [22m 6.15s[2m (tests 96%, transform 2%, import 2%)[22m
+
