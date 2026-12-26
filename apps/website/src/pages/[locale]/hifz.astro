@@ -378,10 +378,10 @@ const learnChips = [
       <div><strong data-stat="streak">{n(0)}</strong><span>{L("أيام متتالية", "day streak")}</span></div>
     </div>
     <nav class="hz-learn" aria-label={L("تعلّم وتدرّب", "Learn and practise")}>
-      <a class="chip" href={sectionHref(locale, "/tajweed")}><ColorIcon href="/tajweed" size={20} />{L("تعلّم أحكام التجويد", "Learn the tajweed rules")}</a>
-      <a class="chip" href={sectionHref(locale, "/tajweed/check")}><ColorIcon href="/tajweed/check" size={20} />{L("صحّح تلاوتك", "Correct your recitation")}</a>
-      <a class="chip" href={sectionHref(locale, "/tajweed/practice")}><ColorIcon href="/tajweed/practice" size={20} />{L("اعرف الحكم", "Name the rule")}</a>
-      <a class="chip" href={`/${locale}/games`}><ColorIcon href="/games" size={20} />{L("اختبر حفظك", "Test your memorization")}</a>
+      <a class="chip" href={sectionHref(locale, "/tajweed")}><ColorIcon name="w/tajweed-lessons" size={20} />{L("تعلّم أحكام التجويد", "Learn the tajweed rules")}</a>
+      <a class="chip" href={sectionHref(locale, "/tajweed/check")}><ColorIcon name="w/tajweed-quiz" size={20} />{L("صحّح تلاوتك", "Correct your recitation")}</a>
+      <a class="chip" href={sectionHref(locale, "/tajweed/practice")}><ColorIcon name="w/tajweed-practice" size={20} />{L("اعرف الحكم", "Name the rule")}</a>
+      <a class="chip" href={`/${locale}/games`}><ColorIcon name="w/memorisation-test" size={20} />{L("اختبر حفظك", "Test your memorization")}</a>
     </nav>
   </PageHead>
   <div class="container hifz">

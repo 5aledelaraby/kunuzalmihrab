@@ -1,5 +1,6 @@
 ---
 import { t } from "@mihrab/i18n";
+import PageHead from "../components/PageHead.astro";
 import Base from "../layouts/Base.astro";
 ---
 
@@ -18,9 +19,11 @@ import Base from "../layouts/Base.astro";
 </script>
 
 <Base locale="ar" title={t("ar", "error.notFound")} path="" noindex>
-  <div class="reading center">
+  <PageHead width="reading" icon="/explore">
     <h1>{t("ar", "error.notFound")}</h1>
-    <p lang="en" dir="ltr">{t("en", "error.notFound")}</p>
+    <p class="lead" lang="en" dir="ltr">{t("en", "error.notFound")}</p>
+  </PageHead>
+  <div class="reading">
     <p class="ways">
       <a class="btn btn-primary" href="/ar">{t("ar", "error.backHome")}</a>
       <a class="btn" href="/en" lang="en">{t("en", "error.backHome")}</a>
@@ -29,17 +32,12 @@ import Base from "../layouts/Base.astro";
 </Base>
 
 <style>
-  .center {
-    text-align: center;
-    padding-block: var(--space-8);
+  .lead {
+    text-align: end;
   }
   .ways {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: var(--space-3);
-  }
-  .center h1::after {
-    margin-inline: auto;
   }
 </style>

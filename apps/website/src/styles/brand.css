@@ -15,18 +15,12 @@
   padding-block-start: 0;
 }
 .page-head {
-  --glow-x: 88%;
   margin-block-end: var(--space-5);
   padding-block: var(--space-2) var(--space-5);
   border-end-start-radius: 1.75rem;
   border-end-end-radius: 1.75rem;
-  background:
-    radial-gradient(18rem 14rem at var(--glow-x) 45%, rgb(255 255 255 / 0.13), transparent 72%),
-    linear-gradient(180deg, var(--ground-top), var(--ground-mid) 8rem);
+  background: linear-gradient(180deg, var(--ground-top), var(--ground-mid) 8rem);
   color: #fff;
-}
-html[dir="rtl"] .page-head {
-  --glow-x: 12%;
 }
 .ph-in {
   display: grid;
@@ -44,12 +38,22 @@ html[dir="rtl"] .page-head {
   grid-column: 2;
   grid-row: 2;
   align-self: center;
-  inline-size: 5rem;
-  block-size: 5rem;
-  filter: drop-shadow(0 6px 10px rgb(3 43 39 / 0.3));
+  inline-size: 7.5rem;
+  block-size: 7.5rem;
+  /* The picture is 5rem; the rest is a soft light behind it. */
+  padding: 1.25rem;
+  margin: -1.25rem;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.2), transparent);
 }
 .ph-in:has(> :is(.tl-kicker, .hz-hero-kicker)) > .ph-icon {
   grid-row: 2 / span 2;
+}
+/* «Page not found» has no path above its title. */
+.ph-in:not(:has(> .breadcrumbs)) {
+  padding-block-start: var(--space-5);
+}
+.ph-in:not(:has(> .breadcrumbs)) > .ph-icon {
+  grid-row: 1;
 }
 :root .page-head h1 {
   margin: 0;
@@ -72,6 +76,10 @@ html[dir="rtl"] .page-head {
   border-radius: 1rem;
   background: var(--color-gold);
 }
+/* The Quran's face hangs lower than its line. */
+:root .page-head.is-quran .ph-in > h1::after {
+  margin-block-start: 1rem;
+}
 :root .page-head .ph-in > :is(.lead, .muted, .tl-kicker, .hz-hero-kicker) {
   margin-block: var(--space-3) 0;
   color: #eef7f5;
@@ -92,6 +100,9 @@ html[dir="rtl"] .page-head {
 :root .page-head .breadcrumbs :is(ol, a, [aria-current]) {
   color: #fff;
 }
+:root .page-head .breadcrumbs li:not(:last-child)::after {
+  color: rgb(255 255 255 / 0.75);
+}
 :root .page-head a:not(.btn, .chip, .qc-pop a, .card a) {
   color: #fff;
 }
@@ -111,6 +122,13 @@ html[dir="rtl"] .page-head {
 .page-head :is(.qc-pop, .card) {
   color: var(--color-text);
 }
+:root .page-head .bk-hero-by .muted {
+  color: #eef7f5;
+}
+:root .page-head .jump {
+  justify-content: flex-start;
+  margin-block: var(--space-4) 0;
+}
 .page-head :is(.input, .tb-listen) {
   border-color: transparent;
   background: var(--color-bg);
@@ -126,8 +144,10 @@ html[dir="rtl"] .page-head {
   }
   .ph-in > .ph-icon {
     grid-row: 2 / span 2;
-    inline-size: 6rem;
-    block-size: 6rem;
+    inline-size: 9rem;
+    block-size: 9rem;
+    padding: 1.5rem;
+    margin: -1.5rem;
   }
   .ph-in:has(> :is(.tl-kicker, .hz-hero-kicker)) > .ph-icon {
     grid-row: 2 / span 3;
@@ -138,9 +158,11 @@ html[dir="rtl"] .page-head {
 :root main:has(> .ig--line):not(:has(> .home)) {
   padding-block-start: 0;
 }
+/* Each row reaches one pixel under the next, so that no hair of the page shows between them. */
 :root main > .ig--line {
   padding-block: var(--space-1) var(--space-2);
   background: var(--ground-top);
+  box-shadow: 0 1px 0 var(--ground-top);
 }
 :root main > .ig--line .ig-fold:not([open]),
 :root[data-install="app"] main > .ig--line .ig-inner {
@@ -201,6 +223,7 @@ html[dir="rtl"] .page-head {
   margin-block-end: 0;
   border-block-end: 0;
   background: var(--ground-top);
+  box-shadow: 0 1px 0 var(--ground-top);
   color: #fff;
 }
 :root .reader-bar.is-compact {
@@ -271,7 +294,16 @@ html[dir="rtl"] .page-head {
   background-color: var(--color-bg);
 }
 /* The gem of the logo before the title of a part of the page. */
-main :is(h2.section-title, h2.tl-h, .bk-shelf section > h2, .en section > h2)::before {
+main
+  :is(
+    h2.section-title,
+    h2.tl-h,
+    .container > h2,
+    .reading > h2,
+    .container > section:not(.card, .prose-card) > h2,
+    .reading > section:not(.card, .story-note) > h2,
+    .en section > h2
+  )::before {
   content: "";
   display: inline-block;
   flex: none;
