@@ -18,7 +18,7 @@ jobs:
       - env: { ENGINE: "${{ matrix.engine }}" }
         run: |
           mkdir -p /tmp/out && cd live && npm init -y >/dev/null && npm i -s playwright@1.63.0 && npx playwright install --with-deps ${{ matrix.engine }} >/dev/null
-          node flow.mjs /tmp/out 2>&1 | tee /tmp/out/log.txt
+          node colour.mjs /tmp/out 2>&1 | tee /tmp/out/log.txt
       - if: always()
         run: |
           cd /tmp/out && git init -q && git config user.name lab && git config user.email lab@users.noreply.github.com
