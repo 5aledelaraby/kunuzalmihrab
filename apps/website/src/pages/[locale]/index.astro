@@ -10,9 +10,8 @@ import type { ImageMetadata } from "astro";
 import adhkar from "../../assets/home/adhkar.webp";
 import encyclopedia from "../../assets/home/encyclopedia.webp";
 import hadith from "../../assets/home/hadith.webp";
-import heroPhone from "../../assets/home/hero-phone-1600.webp";
-import heroPhoneSmall from "../../assets/home/hero-phone-800.webp";
-import heroWide from "../../assets/home/hero-wide-1600.webp";
+import heroSmall from "../../assets/home/hero-560.webp";
+import hero from "../../assets/home/hero-960.webp";
 import prayer from "../../assets/home/prayer-times.webp";
 import Icon from "../../components/Icon.astro";
 import Wordmark from "../../components/Wordmark.astro";
@@ -48,19 +47,16 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
 >
   <div class="home">
     <section class="hero on-night">
-      <picture>
-        <source media="(min-width: 56rem)" srcset={heroWide.src} width={heroWide.width} height={heroWide.height} />
-        <img
-          class="hero-pic"
-          src={heroPhoneSmall.src}
-          srcset={`${heroPhoneSmall.src} 800w, ${heroPhone.src} 1600w`}
-          sizes="400px"
-          width={heroPhone.width}
-          height={heroPhone.height}
-          alt=""
-          fetchpriority="high"
-        />
-      </picture>
+      <img
+        class="hero-pic"
+        src={heroSmall.src}
+        srcset={`${heroSmall.src} ${heroSmall.width}w, ${hero.src} ${hero.width}w`}
+        sizes="(min-width: 56rem) 516px, 270px"
+        width={hero.width}
+        height={hero.height}
+        alt=""
+        fetchpriority="high"
+      />
       <div class="hero-words">
         <h1>
           <Wordmark textOnly height={60} />
@@ -224,7 +220,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
 </script>
 
 <style>
-  /* All sizes are steps of 8 px. One blue, one white, and greys; the gold is in the logo and the picture. */
+  /* All sizes are steps of 8 px. Blue, white and greys; the gold is in the logo and the picture. */
   :global(main:has(> .home)) {
     padding: 0;
   }
@@ -240,7 +236,12 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     block-size: clamp(400px, calc(100svh - 264px), 480px);
     margin-block-end: 16px;
     padding: 0 16px 24px;
-    background: linear-gradient(180deg, #22346a, var(--color-night));
+    /* The ground is drawn here, so the picture is only the stone and its shadow, on any screen. */
+    background:
+      linear-gradient(180deg, #2f52dc, transparent 24%),
+      radial-gradient(60% 55% at 96% 52%, rgb(28 195 200 / 0.6), transparent),
+      radial-gradient(70% 60% at 4% 30%, rgb(75 63 208 / 0.85), transparent),
+      linear-gradient(180deg, #2f62e6 40%, #1a3fb4 72%, #14309a);
     color: #fff;
     text-align: center;
   }
@@ -250,17 +251,15 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     inset-block-start: 0;
     left: 50%;
     translate: -50% 0;
-    block-size: calc(100% - 196px);
+    block-size: calc(100% - 180px);
     inline-size: auto;
     max-inline-size: none;
-    aspect-ratio: 16 / 9;
-    mask-image: linear-gradient(#000 82%, transparent);
     animation: hero-settle 0.6s ease-out;
   }
   /* The line takes two rows in most of these languages. */
   @media (max-width: 55.99rem) {
     :global(html[dir="ltr"]) .hero-pic {
-      block-size: calc(100% - 220px);
+      block-size: calc(100% - 204px);
     }
   }
   /* The page's one movement, and only as it opens. */
@@ -272,13 +271,6 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
   @media (prefers-reduced-motion: reduce) {
     .hero-pic {
       animation: none;
-    }
-  }
-  /* Wider than the picture: its sides melt into the ground. */
-  @media (min-width: 27rem) and (max-width: 55.99rem) {
-    .hero-pic {
-      mask-image: linear-gradient(#000 82%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
-      mask-composite: intersect;
     }
   }
   .hero-words {
@@ -298,7 +290,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     margin: 12px 0 0;
     font-size: 16px;
     line-height: 24px;
-    color: #d3ddf5;
+    color: #e3eaff;
     text-wrap: balance;
   }
   .hear {
@@ -324,7 +316,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
   }
   .hear:active {
     transform: scale(0.97);
-    background: #d3ddf5;
+    background: #d9e2ff;
   }
   .hear:focus-visible {
     outline: 3px solid var(--color-gold);
@@ -447,14 +439,10 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     }
     .hero-pic {
       left: auto;
-      inset-inline-end: max(0px, calc((100% - 1440px) / 2));
+      inset-block-start: 40px;
+      inset-inline-end: max(4%, calc((100% - 1200px) / 2 + 24px));
       translate: none;
-      block-size: 100%;
-      mask-image: linear-gradient(90deg, #000 62%, transparent);
-    }
-    /* The words stand where reading starts, so the picture is turned for the languages read from the left. */
-    :global(html[dir="ltr"]) .hero-pic {
-      scale: -1 1;
+      block-size: 480px;
     }
     .hero-words {
       justify-items: start;

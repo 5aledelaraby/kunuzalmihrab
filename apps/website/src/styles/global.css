@@ -758,22 +758,12 @@ button.card:hover {
 :root {
   /* The one colour of lists, tiles and small marks; a book's cover has its own (lib/books/catalog.ts). */
   --c: var(--color-primary);
-  /* The faces of the logo (components/Wordmark.astro). */
-  --lm-a: #4b78f2;
-  --lm-b: #1736a6;
-  --lm-c: #84a6ff;
-  --lm-d: #2450d8;
-  --lm-f: #0e2378;
-  --lm-name: #1b2a78;
+  /* The name beside the logo (components/Wordmark.astro). */
+  --logo-ink: #1b2a78;
 }
 :root[data-theme="dark"],
 .on-night {
-  --lm-a: #eef4ff;
-  --lm-b: #afc6f7;
-  --lm-c: #ffffff;
-  --lm-d: #d3e0fc;
-  --lm-f: #7f9fe6;
-  --lm-name: #ffffff;
+  --logo-ink: #ffffff;
 }
 :root[data-theme="dark"] {
   /* How much of a card's own colour its words keep: less in the dark, so they stay readable. */

@@ -212,7 +212,7 @@ const structuredData = [pageJsonLd, ...jsonLd]
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="theme-color" content={path === "" ? "#22346A" : "#FFFFFF"} />
+    <meta name="theme-color" content={path === "" ? "#2F52DC" : "#FFFFFF"} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -357,7 +357,7 @@ const structuredData = [pageJsonLd, ...jsonLd]
         const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
         if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue("--color-band").trim();
         // The home page starts with its dark header.
-        if (meta && document.querySelector(".site-header.on-night")) meta.content = "#22346A";
+        if (meta && document.querySelector(".site-header.on-night")) meta.content = "#2F52DC";
       }
       function initTheme() {
         syncTheme();
