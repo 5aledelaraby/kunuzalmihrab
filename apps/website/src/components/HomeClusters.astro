@@ -123,307 +123,319 @@ function curve(row: number, rows: number, from: "start" | "end"): string {
 ---
 
 <section class="clusters" data-clusters aria-label={t(locale, "home.sections")}>
+  <ul class="rail">
+    {
+      GROUPS.map((group, index) => (
+        <li>
+          <a
+            class="rail-item"
+            href={sectionHref(locale, group.branches[0]!.href)}
+            data-rail={group.id}
+            data-hub
+            aria-controls={`group-${group.id}`}
+            aria-expanded={index === 0 ? "true" : "false"}
+          >
+            <span class="rail-disc">
+              <ColorIcon name={`s/${group.icon}`} size={34} />
+            </span>
+            <span class="rail-name">{t(locale, group.title)}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
   {
-    GROUPS.map((group, index) => {
-      const [startCount, endCount] = sides(group.branches.length);
-      const startBranches = group.branches.slice(0, startCount);
-      const endBranches = group.branches.slice(startCount);
-      return (
-        <div class="cluster" data-cluster={group.id} data-open={index === 0 ? "" : undefined}>
-          <svg class="links links-start" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            {startBranches.map((_, i) => (
-              <path d={curve(i, startCount, "start")} />
-            ))}
-          </svg>
-          <ul class="col col-start">
-            {startBranches.map((branch) => (
-              <li>
-                <a class="branch" href={sectionHref(locale, branch.href)}>
-                  <span class="branch-name">
-                    {t(locale, branch.label)}
-                    {branch.next && <span class="branch-next" data-next-prayer hidden />}
-                  </span>
-                  <span class="branch-disc">
-                    <ColorIcon href={branch.href} size={30} />
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div class="hub-cell">
-            <a
-              class="hub"
-              href={sectionHref(locale, group.branches[0]!.href)}
-              data-hub
-              aria-controls={`branches-${group.id}`}
-              aria-expanded={index === 0 ? "true" : "false"}
-            >
-              <span class="hub-disc">
-                <ColorIcon name={`s/${group.icon}`} size={52} />
-              </span>
-              <span class="hub-name">{t(locale, group.title)}</span>
-            </a>
-          </div>
-          <ul class="col col-end" id={`branches-${group.id}`}>
-            {endBranches.map((branch) => (
-              <li>
-                <a class="branch" href={sectionHref(locale, branch.href)}>
-                  <span class="branch-disc">
-                    <ColorIcon href={branch.href} size={30} />
-                  </span>
-                  <span class="branch-name">{t(locale, branch.label)}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <svg class="links links-end" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            {endBranches.map((_, i) => (
-              <path d={curve(i, endCount || 1, "end")} />
-            ))}
-          </svg>
-        </div>
-      );
-    })
+    GROUPS.map((group, index) => (
+      <div class="cluster" id={`group-${group.id}`} data-cluster={group.id} data-open={index === 0 ? "" : undefined}>
+        <svg class="links" aria-hidden="true">
+          {group.branches.map(() => (
+            <path />
+          ))}
+        </svg>
+        <span class="hub-disc">
+          <ColorIcon name={`s/${group.icon}`} size={56} />
+        </span>
+        <p class="hub-name">{t(locale, group.title)}</p>
+        <ul class="branches">
+          {group.branches.map((branch) => (
+            <li>
+              <a class="branch" href={sectionHref(locale, branch.href)}>
+                <span class="branch-disc">
+                  <ColorIcon href={branch.href} size={30} />
+                </span>
+                <span class="branch-name">
+                  {t(locale, branch.label)}
+                  {branch.next && <span class="branch-next" data-next-prayer hidden />}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
   }
 </section>
 
 <script>
   /**
-   * One group open at a time. Everything is already on the page: this only closes the open group and opens
-   * the one that was pressed, so the links work before any script runs.
+   * One group open at a time, and the curves from the open group's circle to each of its branches.
+   * Everything is already on the page: this only decides what is open, so every link works before any
+   * script runs. The curves are decoration, measured from the two circles themselves, so they stay right
+   * at any width, in either direction, and in any language.
    */
   function init(): void {
     const root = document.querySelector<HTMLElement>("[data-clusters]");
     if (!root || root.dataset.ready) return;
     root.dataset.ready = "";
     const clusters = [...root.querySelectorAll<HTMLElement>("[data-cluster]")];
+    const rails = [...root.querySelectorAll<HTMLAnchorElement>("[data-rail]")];
+
+    /** A short curve from the open group's name down to one branch circle, with a clear gap at both ends. */
+    const draw = (cluster: HTMLElement): void => {
+      const svg = cluster.querySelector<SVGSVGElement>("svg.links");
+      const name = cluster.querySelector<HTMLElement>(".hub-name");
+      if (!svg || !name) return;
+      const box = cluster.getBoundingClientRect();
+      svg.setAttribute("viewBox", `0 0 ${Math.round(box.width)} ${Math.round(box.height)}`);
+      svg.setAttribute("width", String(Math.round(box.width)));
+      svg.setAttribute("height", String(Math.round(box.height)));
+      const from = name.getBoundingClientRect();
+      const startX = from.left - box.left + from.width / 2;
+      const startY = from.bottom - box.top + 4;
+      const paths = [...svg.querySelectorAll("path")];
+      const chips = [...cluster.querySelectorAll<HTMLElement>(".branch-disc")];
+      chips.forEach((chip, i) => {
+        const path = paths[i];
+        if (!path) return;
+        const at = chip.getBoundingClientRect();
+        const x = at.left - box.left + at.width / 2;
+        const y = at.top - box.top - 6;
+        const bend = Math.max(14, Math.min(48, Math.abs(y - startY) / 2));
+        path.setAttribute("d", `M${startX} ${startY} C ${startX} ${startY + bend}, ${x} ${y - bend}, ${x} ${y}`);
+      });
+    };
+
     const open = (wanted: HTMLElement) => {
       for (const cluster of clusters) {
         const isOpen = cluster === wanted;
         cluster.toggleAttribute("data-open", isOpen);
-        const hub = cluster.querySelector<HTMLAnchorElement>("[data-hub]");
-        hub?.setAttribute("aria-expanded", String(isOpen));
-        // The closed group's links stay in the page for search engines, out of the tab order for people.
         for (const link of cluster.querySelectorAll<HTMLAnchorElement>(".branch"))
           link.tabIndex = isOpen ? 0 : -1;
+        if (isOpen) draw(cluster);
       }
+      for (const rail of rails) rail.setAttribute("aria-expanded", String(rail.dataset.rail === wanted.dataset.cluster));
     };
-    for (const cluster of clusters) {
-      const hub = cluster.querySelector<HTMLAnchorElement>("[data-hub]");
-      if (!hub) continue;
-      // The first paint has the first group open: its branches join the tab order now.
-      if (cluster.hasAttribute("data-open")) open(cluster);
-      hub.addEventListener("click", (e) => {
-        // A modified click still goes to the section's own page.
+
+    for (const cluster of clusters) if (cluster.hasAttribute("data-open")) open(cluster);
+
+    for (const rail of rails) {
+      rail.addEventListener("click", (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const wanted = clusters.find((c) => c.dataset.cluster === rail.dataset.rail);
+        if (!wanted) return;
         e.preventDefault();
-        open(cluster);
-        hub.focus({ preventScroll: true });
+        open(wanted);
+        rail.focus({ preventScroll: true });
       });
     }
+    // A new width, another language's labels, or the font arriving: the curves follow the circles.
+    const again = () => clusters.filter((c) => c.hasAttribute("data-open")).forEach(draw);
+    window.addEventListener("resize", again, { passive: true });
+    document.fonts?.ready.then(again).catch(() => {});
   }
   document.addEventListener("astro:page-load", init);
   init();
 </script>
 
 <style>
-  /* The stage: one column of branches, the group's own circle, and the other column. Thin curves are drawn in
-     the two gutters between them, from the group's circle to each branch's row. */
+  /* The six groups stand in one rail, all of them in view; the open one spreads its branches under its
+     own name, and thin curves lead down to them (owner brief 2026-12-27). */
   .clusters {
     display: grid;
-    gap: 24px;
-    max-inline-size: 40rem;
+    gap: 18px;
+    max-inline-size: 34rem;
     margin: 0 auto;
     padding: 8px 12px 0;
   }
-  .cluster {
+  .rail {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    grid-template-areas: "start hub end";
-    column-gap: 34px;
-    min-block-size: 228px;
-    align-items: stretch;
-  }
-  .hub-cell {
-    grid-area: hub;
-    display: grid;
-    align-content: center;
-    justify-items: center;
-  }
-  .col {
-    display: grid;
-    grid-auto-rows: min-content;
-    align-content: space-around;
-    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 6px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .col-start {
-    grid-area: start;
-  }
-  .col-end {
-    grid-area: end;
-  }
-  .col li {
+  .rail li {
     display: grid;
   }
-  .branch {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-block-size: 44px;
-    color: var(--home-ink, var(--color-text));
-    font-size: 13px;
-    line-height: 1.6;
-    text-decoration: none;
-  }
-  .col-start .branch {
-    justify-content: flex-end;
-    text-align: end;
-  }
-  .branch-name {
-    min-inline-size: 0;
-    overflow-wrap: anywhere;
-  }
-  .branch-next {
-    display: block;
-    color: var(--home-em, var(--color-primary));
-    font-size: 13px;
-    line-height: 1.6;
-    white-space: nowrap;
-  }
-  .branch-disc {
-    display: grid;
-    place-items: center;
-    flex: none;
-    inline-size: 48px;
-    block-size: 48px;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--color-primary) 7%, transparent);
-  }
-  .hub {
+  .rail-item {
     display: grid;
     justify-items: center;
-    gap: 8px;
-    min-inline-size: 44px;
+    gap: 6px;
     min-block-size: 44px;
+    padding: 4px 2px;
+    border-radius: 14px;
+    color: var(--home-ink, var(--color-text));
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+    text-align: center;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .rail-disc {
+    display: grid;
+    place-items: center;
+    inline-size: 56px;
+    block-size: 56px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+    transition: background-color 0.16s var(--easing), border-color 0.16s var(--easing);
+  }
+  .rail-item[aria-expanded="true"] .rail-disc {
+    border-color: color-mix(in srgb, var(--color-primary) 45%, transparent);
+    background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  }
+  .rail-item[aria-expanded="true"] {
+    color: var(--home-em, var(--color-primary));
+  }
+  .rail-name {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  .cluster {
+    position: relative;
+    display: none;
+    justify-items: center;
+    gap: 8px;
+  }
+  .hub-disc {
+    display: grid;
+    place-items: center;
+    inline-size: 88px;
+    block-size: 88px;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 28%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color-primary) 9%, transparent);
+  }
+  .hub-disc :global(img) {
+    inline-size: 56px;
+    block-size: 56px;
+  }
+  .cluster[data-open] {
+    display: grid;
+  }
+  .hub-name {
+    margin: 0;
     color: var(--home-ink, var(--color-text));
     font-size: 14px;
     font-weight: 600;
     line-height: 1.6;
     text-align: center;
-    text-decoration: none;
   }
-  .hub-disc {
+  .branches {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 6px;
+    margin-block-start: 30px;
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .branches li {
+    display: grid;
+  }
+  .branch {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    min-block-size: 44px;
+    padding: 2px;
+    border-radius: 12px;
+    color: var(--home-ink, var(--color-text));
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .branch-name {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .branch-next {
+    display: block;
+    color: var(--home-em, var(--color-primary));
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .branch-disc {
     display: grid;
     place-items: center;
-    inline-size: 84px;
-    block-size: 84px;
-    border: 1px solid color-mix(in srgb, var(--color-primary) 22%, transparent);
+    inline-size: 48px;
+    block-size: 48px;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--color-primary) 6%, transparent);
-    transition: transform 0.18s var(--easing), background-color 0.18s var(--easing);
+    background: color-mix(in srgb, var(--color-primary) 7%, transparent);
   }
-  .hub-name {
-    max-inline-size: 9ch;
-    font-size: 14px;
-  }
-  .cluster[data-open] .hub-disc {
-    background: color-mix(in srgb, var(--color-primary) 12%, transparent);
-    transform: scale(1.04);
-  }
-  /* The curves. */
+  /* The curves: drawn by the script between the open group's name and each branch circle. */
   .links {
-    inline-size: 34px;
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
     block-size: 100%;
-    align-self: stretch;
     overflow: visible;
-  }
-  .links-start {
-    grid-area: start;
-    justify-self: end;
-    margin-inline-end: -34px;
-  }
-  .links-end {
-    grid-area: end;
-    justify-self: start;
-    margin-inline-start: -34px;
+    pointer-events: none;
   }
   .links path {
     fill: none;
-    stroke: color-mix(in srgb, var(--color-primary) 34%, transparent);
-    stroke-width: 1;
+    stroke: color-mix(in srgb, var(--color-primary) 38%, transparent);
+    stroke-width: 1.2;
     stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-  }
-  /* Without a script every group's branches are on the page; with one, only the open group's. */
-  .clusters[data-ready] .cluster:not([data-open]) .col,
-  .clusters[data-ready] .cluster:not([data-open]) .links {
-    display: none;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .cluster[data-open] .col li {
-      animation: branch-in 0.22s var(--easing) both;
+    .cluster[data-open] .branches li {
+      animation: branch-in 0.2s var(--easing) both;
     }
-    .cluster[data-open] .col li:nth-child(2) {
-      animation-delay: 0.04s;
+    .cluster[data-open] .branches li:nth-child(3n + 2) {
+      animation-delay: 0.03s;
     }
-    .cluster[data-open] .col li:nth-child(3) {
-      animation-delay: 0.08s;
-    }
-    .cluster[data-open] .links path {
-      stroke-dasharray: 120;
-      animation: line-in 0.28s var(--easing) both;
+    .cluster[data-open] .branches li:nth-child(3n) {
+      animation-delay: 0.06s;
     }
   }
   @keyframes branch-in {
     from {
       opacity: 0;
-      transform: scale(0.94);
-    }
-  }
-  @keyframes line-in {
-    from {
-      stroke-dashoffset: 120;
-      opacity: 0.2;
-    }
-    to {
-      stroke-dashoffset: 0;
+      transform: translateY(-4px);
     }
   }
   @media (hover: hover) and (pointer: fine) {
     .branch:hover .branch-disc,
-    .hub:hover .hub-disc {
+    .rail-item:hover .rail-disc {
       background: color-mix(in srgb, var(--color-primary) 14%, transparent);
     }
   }
   @media (min-width: 56rem) {
     .clusters {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      max-inline-size: 64rem;
-      gap: 32px;
+      max-inline-size: 44rem;
+      gap: 24px;
     }
-    .cluster {
-      min-block-size: 300px;
-      column-gap: 28px;
+    .rail {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
-    .links {
-      inline-size: 28px;
-    }
-    .links-start {
-      margin-inline-end: -28px;
-    }
-    .links-end {
-      margin-inline-start: -28px;
-    }
-    .hub-disc {
-      inline-size: 96px;
-      block-size: 96px;
+    .rail-disc {
+      inline-size: 64px;
+      block-size: 64px;
     }
     .branch-disc {
-      inline-size: 52px;
-      block-size: 52px;
+      inline-size: 56px;
+      block-size: 56px;
+    }
+    .branches {
+      gap: 18px 12px;
     }
   }
 </style>
