@@ -1,0 +1,11 @@
+PRESS first visit | اسمع واقرأ | loading | ["playing",true,7.7,"v36-1","/ar/quran/36","سورة يس"]
+  home again ["playing",true,10.4,null,"/ar","سورة يس"] كمّل: يس null
+PRESS read last | كمّل: الكهف ٢٤ | page changed | ["playing",true,7.1,"v18-1","/ar/quran/18#v18-24","سورة الكهف"]
+  home again ["playing",true,9.8,null,"/ar","سورة الكهف"] كمّل: الكهف null
+PRESS heard last | كمّل: الضحى | loading | ["playing",true,28.2,"v93-6","/ar/quran/93","سورة الضحى"]
+  home again ["playing",true,30.9,null,"/ar","سورة الضحى"] كمّل: الضحى null
+FILES a 19511 b 19488
+WK surah false ["playing",true,8.8,"v18-1","/ar/quran/18","سورة الكهف"] over 0
+WK surah true ["playing",true,8.8,"v18-1","/ar/quran/18","سورة الكهف"] over 0
+WK button كمّل: الضحى
+WK press ["playing",true,29,"v93-6","/ar/quran/93","سورة الضحى"]
