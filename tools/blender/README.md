@@ -20,6 +20,8 @@ with Cycles on the CPU: a finished icon takes about 20 seconds on 4 cores.
 | `blend/`, `made/`                       | the Blender files, and the finished files with a table of their sizes                                                               |
 | `requirements.txt`                      | Blender itself (`bpy`, the official Python module) and Pillow, for the finished files                                               |
 
+The carved icons in `icons/` were set aside on 26 Dec 2026: the owner kept the site's own drawings. Those, in emerald and white, are in [`pack/`](pack/README.md).
+
 ## Making an icon with Blender
 
 From the repository's folder, without a merge (the files are on the branch too):
