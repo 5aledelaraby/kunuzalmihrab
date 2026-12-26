@@ -6,30 +6,9 @@ import bpy
 import bmesh  # comes with bpy, so after it
 from mathutils import Matrix, Vector
 
-THEMES = {
-    # main, main-dark, gold, cream, cream-dark (sRGB hex)
-    "site": dict(main="#004630", deep="#003324", gold="#d6a75c", cream="#f6e7cf", cream2="#dcc4a0"),
-    "light": dict(main="#2b8a68", deep="#1c6a4f", gold="#e0b055", cream="#fbf0de", cream2="#e6d2b2"),
-}
-
-
 def lin(h):
     c = [int(h[i : i + 2], 16) / 255 for i in (1, 3, 5)]
     return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c) + (1,)
-
-
-def material(name, color, rough=0.4, metal=0.0, coat=0.0, spec=0.5):
-    m = bpy.data.materials.new(name)
-    if not m.node_tree:
-        m.use_nodes = True
-    b = m.node_tree.nodes["Principled BSDF"].inputs
-    b["Base Color"].default_value = lin(color)
-    b["Roughness"].default_value = rough
-    b["Metallic"].default_value = metal
-    b["Coat Weight"].default_value = coat
-    b["Specular IOR Level"].default_value = spec
-    b["Coat Roughness"].default_value = 0.25
-    return m
 
 
 def _aim(o, target):
@@ -43,53 +22,40 @@ def _area(name, loc, size, energy, color=(1, 1, 1), target=(0, 0, 1.2)):
     o.location = loc
     bpy.context.scene.collection.objects.link(o)
     _aim(o, target)
+    return o
 
 
-def studio(theme="site", size=1024, samples=128, view=3.7, center=(0, 0, 1.3)):
-    """Fresh scene. Objects stand on z=0 and face -Y. `view` is the width of the picture in units."""
+TILT = 8  # the camera looks down on every icon by this angle, in degrees
+
+
+def studio(size=1024, samples=128, center=(0, 0, 1.3)):
+    """Fresh scene. Objects stand on z=0 and face -Y; relief() mounts them on their ground afterwards."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s = bpy.context.scene
     s.render.engine = "CYCLES"
     s.cycles.device = "CPU"
     s.cycles.samples = samples
     s.cycles.use_denoising = True
-    s.cycles.max_bounces = 6
+    s.cycles.max_bounces = 5
     s.render.resolution_x = s.render.resolution_y = size
     s.render.film_transparent = True
     s.render.image_settings.file_format = "PNG"
     s.render.image_settings.color_mode = "RGBA"
-    s.view_settings.view_transform = "Standard"
 
     w = bpy.data.worlds.new("World")
     if not w.node_tree:
         w.use_nodes = True
-    bg = w.node_tree.nodes["Background"]
-    bg.inputs["Color"].default_value = (1.0, 0.95, 0.88, 1)
-    bg.inputs["Strength"].default_value = 0.4
     s.world = w
-
-    _area("Key", (-4.5, -5.5, 6.5), 3.5, 520, (1, 0.97, 0.92))
-    _area("Fill", (5, -5, 2.5), 5, 130, (1, 0.96, 0.9))
-    _area("Rim", (3, 5, 5.5), 3, 320, (1, 0.93, 0.82))
 
     cam = bpy.data.objects.new("Cam", bpy.data.cameras.new("Cam"))
     dist = 14
-    el = math.radians(16)
+    el = math.radians(TILT)
     cam.location = Vector(center) + Vector((0, -math.cos(el), math.sin(el))) * dist
     cam.data.sensor_width = 36
-    cam.data.lens = 36 * dist / view
+    cam.data.lens = 36 * dist / 3.7
     s.collection.objects.link(cam)
     _aim(cam, center)
     s.camera = cam
-
-    t = THEMES[theme]
-    return dict(
-        main=material("Main", t["main"], 0.45, 0, 0.1, 0.22),
-        deep=material("Deep", t["deep"], 0.55, spec=0.2),
-        gold=material("Gold", t["gold"], 0.3, 0.85),
-        cream=material("Cream", t["cream"], 0.6),
-        cream2=material("Cream shade", t["cream2"], 0.65),
-    )
 
 
 def _finish(o, mat, smooth=40):
@@ -203,20 +169,70 @@ def ring(r, thick, loc, mat, axis="X"):
     return _finish(bpy.context.object, mat)
 
 
-def turn(objs, yaw=0, lean=0, pivot=(0, 0, 0)):
-    """Lean the group back, then turn it round the vertical, both in degrees."""
-    p = Matrix.Translation(pivot)
-    m = Matrix.Rotation(math.radians(yaw), 4, "Z") @ p @ Matrix.Rotation(math.radians(lean), 4, "X") @ p.inverted()
-    bpy.context.view_layer.update()
+def _extent(objs, m):
+    """The box round some objects, measured in another frame of axes."""
+    deps = bpy.context.evaluated_depsgraph_get()
+    lo, hi = [1e9] * 3, [-1e9] * 3
     for o in objs:
-        o.matrix_world = m @ o.matrix_world
+        e = o.evaluated_get(deps)
+        me = e.to_mesh()
+        w = m @ e.matrix_world
+        step = max(1, len(me.vertices) // 1500)
+        for i in range(0, len(me.vertices), step):
+            p = w @ me.vertices[i].co
+            for a in range(3):
+                lo[a], hi[a] = min(lo[a], p[a]), max(hi[a], p[a])
+        e.to_mesh_clear()
+    return Vector(lo), Vector(hi)
 
 
-SET_ANGLE = 20  # every icon of the set is turned by the same angle, in degrees
+GROUND, FILL, RELIEF = 2.0, 0.76, 0.62  # half the ground's side; how much of it the object takes; the depth of the carving
 
 
-def set_angle(objs):
-    turn(objs, SET_ANGLE)
+def relief(objs, ground):
+    """Mounts an object on its blue ground like the logo's own stone: the object is fitted to the ground, its depth is
+    pressed together as in a carved relief, and its back is sunk into the ground. Then the light and the crop."""
+    s, cam = bpy.context.scene, bpy.context.scene.camera
+    bpy.context.view_layer.update()
+    # x and y as the camera sees them, z toward the camera
+    view = cam.matrix_world.to_3x3().to_4x4().inverted()
+    lo, hi = _extent(objs, view)
+    mid = (lo + hi) / 2
+    f = 2 * GROUND * FILL / max(hi.x - lo.x, hi.y - lo.y)
+    deep = f * min(RELIEF, 1.35 / (f * (hi.z - lo.z)))
+    m = Matrix.Diagonal((f, f, deep, 1)) @ Matrix.Translation((-mid.x, -mid.y, -lo.z)) @ view
+    turned = Matrix.Rotation(math.pi / 2, 4, "X")  # the ground stands in the x-z plane and faces -Y
+    sink = Matrix.Translation((0, 0.1, 0))
+    # an object can't hold a slant of its own, so the shapes themselves are moved
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        o.select_set(True)
+        if o.data.users > 1:
+            o.data = o.data.copy()
+    s.view_layers[0].objects.active = objs[0]
+    bpy.ops.object.convert(target="MESH")
+    for o in objs:
+        o.data.transform(sink @ turned @ m @ o.matrix_world)
+        o.matrix_world = Matrix()
+    g = plate(rounded_rect(2 * GROUND, 2 * GROUND, 0.92, n=24), 0.34, (0, 0.17, 0), ground, 0.05)
+
+    k = GROUND  # the logo's light, for an object of this size
+    az, el, r = math.radians(42), math.radians(34), 5.2 * k
+    _area("Key", (-r * math.sin(az) * math.cos(el), -r * math.cos(az) * math.cos(el), r * math.sin(el) + 0.3 * k), 1.5 * k, 225 * k * k, (1, 1, 1), (0, 0, 0))
+    fill = _area("Fill", (4.2 * k, -3.2 * k, 0.2 * k), 3.0 * k, 26 * k * k, (1, 1, 1), (0, 0, 0))
+    fill.data.use_shadow = False
+    for i, (x, y, z, size, watt) in enumerate(((-0.3, -5.0, -0.3, 3.0, 85), (-2.4, -4.6, 0.8, 3.3, 120), (2.7, -4.4, 0.5, 1.8, 24), (-3.4, -2.6, 0.9, 2.2, 95), (0.9, -4.6, 2.6, 1.6, 26), (3.4, -2.2, -0.6, 1.6, 45), (-0.5, -3.4, -3.0, 2.0, 60))):
+        card = _area(f"Card{i}", (x * k, y * k, z * k), size * k, watt * k * k * 0.72, (1, 0.9, 0.74), (0, 0, 0))
+        card.data.use_shadow = False
+        card.visible_diffuse = False  # soft panels that only the gold sees
+    bg = s.world.node_tree.nodes["Background"].inputs
+    bg["Color"].default_value, bg["Strength"].default_value = (0.86, 0.91, 1, 1), 0.27
+    s.view_settings.view_transform = "Standard"
+    s.view_settings.exposure = 0.18
+
+    cam.location, cam.rotation_euler = (0, -24, 0), (math.pi / 2, 0, 0)
+    cam.data.lens = 36 * 24 / (2 * GROUND * 1.03)
+    return g
 
 
 def render(path):

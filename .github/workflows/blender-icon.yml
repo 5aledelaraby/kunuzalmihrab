@@ -11,15 +11,41 @@ on:
         type: choice
         # The scripts in tools/blender/icons. A new script needs its name here too.
         options:
-          - adhkar_beads
-          - books_encyclopedia
-          - hadith_books
-          - hijri_calendar
+          - adhkar
+          - books
+          - contact
+          - encyclopedia
+          - explore
+          - guides_articles
+          - hadith
+          - hijri
+          - hizb
+          - home
+          - install_app
+          - juz
+          - khatmah
+          - memorisation
+          - memorisation_test
+          - mushaf
+          - my_library
+          - names_of_allah
           - prayer_times
+          - qibla
           - quran
-          - reciters_microphone
+          - quran_radio
+          - quran_stories
+          - quran_topics
+          - rabbana
+          - reciters
+          - sajdah
+          - saved_verses
+          - search
+          - sources
           - surah_index
-          - test_shape
+          - tajweed_lessons
+          - tajweed_practice
+          - tajweed_quiz
+          - verse_video
       quality:
         description: final = the real picture, draft = small and quick
         type: choice
@@ -61,7 +87,7 @@ jobs:
           names="$ICON"
           if [ -z "$names" ]; then
             names=$(git diff --name-only --diff-filter=AM HEAD^1 HEAD -- 'tools/blender/icons/*.py' | xargs -r -n1 basename -s .py)
-            names="${names:-test_shape}"
+            names="${names:-quran}"
             QUALITY=draft
           fi
           for name in $names; do
