@@ -73,6 +73,6 @@ for (const surah of loadQuranDataset(join(ROOT, "data/quran")).surahs) {
   largest = Math.max(largest, image.length);
   made++;
 }
-console.log(
+console.info(
   `og: ${made} surah images written, ${skipped} reused, largest ${largest} bytes, ${Date.now() - started}ms`,
 );

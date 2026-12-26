@@ -37,6 +37,7 @@ test("every surah has its own share card, and its page points to it", async ({ p
   }
   for (const path of ["/ar/quran/14", "/ar/quran/14/7"]) {
     await page.goto(path);
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/og\/surah-14\.jpg$/);
+    const image = page.locator('meta[property="og:image"]');
+    await expect(image).toHaveAttribute("content", /\/og\/surah-14\.jpg$/);
   }
 });
