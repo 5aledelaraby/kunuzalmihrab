@@ -1,0 +1,7 @@
+$ eslint .
+
+/home/runner/work/kunuzalmihrab/kunuzalmihrab/apps/website/scripts/og-surahs.ts
+  81:1  warning  Unexpected console statement. Only these console methods are allowed: warn, error, info  no-console
+
+✖ 1 problem (0 errors, 1 warning)
+
