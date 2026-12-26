@@ -10,7 +10,7 @@
 
 ## Mark
 
-A mihrab arch in gold framing a faceted gem: the arch for the place of prayer and guidance, the gem for the treasures of knowledge. It is built from simple geometry only, with no stock ornaments and no lettering, so it reads the same at every size and in every language.
+A mihrab standing on an open mushaf with a jewel inside it, and the name «كنوز المحراب» beside it (owner choice of 26 December 2026). The site draws it in `apps/website/src/components/Wordmark.astro`. The files below still hold the earlier mark until their new versions replace them.
 
 | File (`apps/website/public/`)                                                   | Use                                          |
 | ------------------------------------------------------------------------------- | -------------------------------------------- |
@@ -26,12 +26,12 @@ A mihrab arch in gold framing a faceted gem: the arch for the place of prayer an
 
 ## Colour
 
-| Token        | Hex       | Role                                        |
-| ------------ | --------- | ------------------------------------------- |
-| Deep Emerald | `#123F35` | Header band, icon ground, theme colour      |
-| Jade         | `#16866C` | Secondary lines, accents                    |
-| Warm Gold    | `#D3B77A` | The arch and gem; accent on dark            |
-| Ivory        | `#F6F2E9` | Page background (light) and text on emerald |
+| Token | Hex       | Role                                       |
+| ----- | --------- | ------------------------------------------ |
+| Blue  | `#2450D8` | The main colour                            |
+| Night | `#0B1440` | Dark ground of the logo and large pictures |
+| Gold  | `#F7AC1F` | The jewel and small touches                |
+| White | `#FFFFFF` | Page background (light)                    |
 
 Text colours are separate semantic tokens checked for WCAG AA contrast (`packages/design-system`).
 

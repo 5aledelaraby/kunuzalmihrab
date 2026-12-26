@@ -76,27 +76,27 @@ const jsonLd = [
 
     <h2 class="tl-h">{L("تدرّب وطبّق", "Practise and apply")}</h2>
     <div class="tl-cards">
-      <a class="card tl-card" href={`/${locale}/tajweed/check`} style="--c:#2f6aa8">
+      <a class="card tl-card" href={`/${locale}/tajweed/check`}>
         <span class="tl-ic"><ColorIcon href="/tajweed/check" size={30} /></span>
         <strong>{L("صحّح تلاوتك", "Correct your recitation")}</strong>
         <span class="muted small">{L("اقرأ آية بصوتك، ويظهر لك على كل كلمة ما يحتاج تصحيحًا في التجويد.", "Recite an ayah aloud and see, word by word, what to correct in your tajweed.")}</span>
       </a>
-      <a class="card tl-card" href={`/${locale}/tajweed/practice`} style="--c:#c07a1a">
+      <a class="card tl-card" href={`/${locale}/tajweed/practice`}>
         <span class="tl-ic"><ColorIcon href="/tajweed/practice" size={30} /></span>
         <strong>{L("اعرف الحكم", "Name the rule")}</strong>
         <span class="muted small">{L("كلمة ملوّنة من المصحف: اختر حكمها، ونتيجتك تُحفظ على جهازك.", "A coloured word from the Quran: pick its rule. Your score stays on your device.")}</span>
       </a>
-      <a class="card tl-card" href={`/${locale}/hifz`} style="--c:#14808a">
+      <a class="card tl-card" href={`/${locale}/hifz`}>
         <span class="tl-ic"><ColorIcon href="/hifz" size={30} /></span>
         <strong>{L("الحفظ والتسميع", "Memorize and recite")}</strong>
         <span class="muted small">{L("كرّر الآيات واحفظها، وسمّع بصوتك، وترى أحكام التجويد في كل آية.", "Repeat and memorize, recite aloud, and see the tajweed rules in each ayah.")}</span>
       </a>
-      <a class="card tl-card" href={`/${locale}/games`} style="--c:#9a3f6d">
+      <a class="card tl-card" href={`/${locale}/games`}>
         <span class="tl-ic"><ColorIcon href="/games" size={30} /></span>
         <strong>{L("اختبر حفظك", "Test your memorization")}</strong>
         <span class="muted small">{L("أكمل الآية، ومن أي سورة؟", "Complete the ayah, and which surah?")}</span>
       </a>
-      <a class="card tl-card" href={`/${locale}/quran/1`} style="--c:#1f7a5a">
+      <a class="card tl-card" href={`/${locale}/quran/1`}>
         <span class="tl-ic"><ColorIcon name="open_book" size={30} /></span>
         <strong>{L("اقرأ بألوان التجويد", "Read in tajweed colours")}</strong>
         <span class="muted small">{L("فعّل ألوان التجويد من إعدادات القراءة، واستمع للآية وأنت تتابع.", "Turn on tajweed colours in the reading settings and listen as you follow.")}</span>
@@ -107,7 +107,7 @@ const jsonLd = [
     <div class="tl-cards">
       {
         books.map((b) => (
-          <a class="card tl-card" href={`/${locale}/tajweed/matn/${b}`} style="--c:#7b5a2e">
+          <a class="card tl-card" href={`/${locale}/tajweed/matn/${b}`}>
             <span class="tl-ic">
               <ColorIcon name="scroll" size={30} />
             </span>

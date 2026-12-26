@@ -1,13 +1,15 @@
 /**
  * Kunuz Al Mihrab design tokens — the single source of truth for colour, type, spacing and motion.
- * Brand direction: Deep Emerald #123F35, Jade #16866C, Warm Gold #D3B77A, Ivory #F6F2E9.
+ * Brand (owner choice 2026-12-26): one blue, gold for small touches only, and greys.
  * Semantic theme colours are checked for WCAG AA contrast in tests.
  */
 export const brand = {
-  emerald: "#123F35",
-  jade: "#16866C",
-  gold: "#D3B77A",
-  ivory: "#F6F2E9",
+  blue: "#2450D8",
+  /** The dark ground behind the name and the logo. */
+  night: "#0B1440",
+  /** For lines, dots and the jewel: too light to be read as text on white. */
+  gold: "#F7AC1F",
+  sky: "#9DB8FF",
 } as const;
 
 export interface ThemeColors {
@@ -32,70 +34,48 @@ export interface ThemeColors {
   verseMarker: string;
 }
 
-export type ThemeName = "sepia" | "light" | "dark";
+export type ThemeName = "light" | "dark";
 
 export const themes: Record<ThemeName, ThemeColors> = {
-  /** Reading mode, the default look (owner choice 2026-12-11): quran.com's two beige tones —
-   *  #FFF7EA pages, #F0E2CC cards and bars — near-black text and a warm brown for actions. */
-  sepia: {
-    bg: "#FFF7EA",
-    surface: "#F0E2CC",
-    surfaceAlt: "#E8D6B8",
-    border: "#E3D0AF",
-    text: "#1A1612",
-    textMuted: "#5E5A55",
-    link: "#6B5730",
-    primary: "#3F2D0C",
-    onPrimary: "#FFF7EA",
-    accent: "#6B5730",
-    band: "#F0E2CC",
-    onBand: "#1A1612",
-    focus: "#72603F",
-    danger: "#A3291F",
-    success: "#2D6A3A",
-    quranText: "#0A0806",
-    verseMarker: "#72603F",
-  },
-  /** Light, the site's default (owner choice 2026-12-12): white pages with a fresh emerald tint
-   *  on cards and actions, so the site does not feel grey; Quran pages open in reading mode. */
+  /** The default, on every page, the Quran included (owner choice 2026-12-26: white pages). */
   light: {
     bg: "#FFFFFF",
-    surface: "#F2F7F4",
-    surfaceAlt: "#E4EFE9",
-    border: "#D9E6DF",
-    text: "#14211C",
-    textMuted: "#56635D",
-    link: "#0E6F59",
-    primary: "#0F6B56",
+    surface: "#F4F6FA",
+    surfaceAlt: "#E8ECF5",
+    border: "#D9DEEA",
+    text: "#171A24",
+    textMuted: "#565D6E",
+    link: "#1F47C4",
+    primary: "#2450D8",
     onPrimary: "#FFFFFF",
-    accent: "#8A5F12",
+    accent: "#1F47C4",
     band: "#FFFFFF",
-    onBand: "#14211C",
-    focus: "#0E6F59",
+    onBand: "#171A24",
+    focus: "#2450D8",
     danger: "#B42318",
     success: "#1D7044",
     quranText: "#000000",
-    verseMarker: "#8A5F12",
+    verseMarker: "#9A5F00",
   },
-  /** Dark: calm charcoal, light text and soft gold. */
+  /** Dark: calm grey-blue, light text, the blue made lighter. */
   dark: {
-    bg: "#1F2125",
-    surface: "#292C31",
-    surfaceAlt: "#33363C",
-    border: "#3E424A",
-    text: "#ECECEC",
-    textMuted: "#A9AEB7",
-    link: "#E0BE78",
-    primary: "#E0BE78",
-    onPrimary: "#1F2125",
-    accent: "#D9B866",
-    band: "#1F2125",
-    onBand: "#ECECEC",
-    focus: "#D9B866",
+    bg: "#14171F",
+    surface: "#1D212B",
+    surfaceAlt: "#272C38",
+    border: "#363C4B",
+    text: "#ECEEF3",
+    textMuted: "#A9AFBE",
+    link: "#9DB8FF",
+    primary: "#9DB8FF",
+    onPrimary: "#0B1440",
+    accent: "#9DB8FF",
+    band: "#14171F",
+    onBand: "#ECEEF3",
+    focus: "#9DB8FF",
     danger: "#F0A39A",
     success: "#9ED3A8",
-    quranText: "#F5F5F5",
-    verseMarker: "#D0AE68",
+    quranText: "#F5F6FA",
+    verseMarker: "#F0B94A",
   },
 };
 
@@ -147,8 +127,8 @@ function colorVars(c: ThemeColors): string {
 }
 
 /**
- * Emits CSS custom properties. Reading mode (sepia) is the default look; light and dark apply when
- * the person chooses them ([data-theme=light], [data-theme=dark]).
+ * Emits CSS custom properties. Light is the default look; dark applies when the person
+ * chooses it ([data-theme=dark]).
  */
 export function tokensToCss(): string {
   const scalar = [
@@ -164,8 +144,7 @@ export function tokensToCss(): string {
     `--motion-fast:${motion.fast};--motion-normal:${motion.normal};--easing:${motion.easing};`,
   ].join("");
   return [
-    `:root{${scalar}${colorVars(themes.sepia)}color-scheme:light}`,
-    `:root[data-theme=light]{${colorVars(themes.light)}color-scheme:light}`,
+    `:root{${scalar}${colorVars(themes.light)}--color-gold:${brand.gold};--color-night:${brand.night};color-scheme:light}`,
     `:root[data-theme=dark]{${colorVars(themes.dark)}color-scheme:dark}`,
   ].join("\n");
 }

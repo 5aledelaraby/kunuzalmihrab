@@ -98,7 +98,7 @@ test.describe("Quran ID collections and theme", () => {
       .toEqual({ key: "type", value: "light", group: "theme" });
   });
 
-  test("the reading theme, on Quran.com or left on this device, is «auto» here and stays as it is there", async ({
+  test("the reading theme, on Quran.com or left on this device, is the light one here and stays as it is there", async ({
     page,
   }) => {
     await page.addInitScript(() => {

@@ -1,32 +1,60 @@
+/** The home page (owner brief 2026-12-26): the name, one line, one button, four sections, and nothing else. */
 import { expect, test } from "@playwright/test";
 
-test("the home page opens with the site's name, then one line for installing, then the ayah of the day", async ({
-  page,
-}) => {
+test("the home page is the name, one line, one button and four sections", async ({ page }) => {
   await page.goto("/ar");
-  const top = async (selector: string) => {
-    const box = await page.locator(selector).boundingBox();
-    expect(box, selector).not.toBeNull();
-    return box!.y;
-  };
-  await expect(page.locator("[data-daily]:not([data-loading])")).toBeVisible();
-  const order = [
-    await top(".hero"),
-    await top("main [data-install-guide]"),
-    await top("[data-daily]"),
-    await top("[data-tiles-root]"),
-  ];
-  expect(order).toEqual([...order].sort((a, b) => a - b));
-
-  // The line is closed until it is pressed, and then shows the steps for this very device.
-  const line = page.locator("main [data-install-guide]");
-  const steps = line.locator("[data-ig-platform]:visible");
-  await expect(steps).toHaveCount(0);
-  await line.locator("summary").first().click();
-  await expect(steps).toHaveCount(1);
+  await expect(page.locator("main h1")).toHaveText("كنوز المحراب");
+  await expect(page.locator("main .hear")).toHaveText("اسمع واقرأ");
+  await expect(page.locator("[data-home-sections] a")).toHaveText([
+    "مواقيت الصلاة",
+    "الأذكار",
+    "الأحاديث",
+    "الكتب والموسوعة",
+  ]);
+  await expect(page.locator("main a, main button")).toHaveCount(7);
+  await page.locator("main a", { hasText: "كل الأقسام" }).click();
+  await expect(page).toHaveURL(/\/ar\/explore$/);
 });
 
-test("the ayah of the day comes with the page, in the same words as its file", async ({ page, request }) => {
+test("only the picture that fits the screen is fetched, and the page stays light", async ({ page }) => {
+  const pictures: string[] = [];
+  page.on("request", (r) => {
+    if (r.resourceType() === "image") pictures.push(new URL(r.url()).pathname);
+  });
+  await page.goto("/ar", { waitUntil: "load" });
+  expect(pictures.filter((p) => p.includes("hero-"))).toHaveLength(1);
+  const { width } = page.viewportSize()!;
+  expect(pictures.find((p) => p.includes("hero-"))).toContain(width < 896 ? "hero-phone" : "hero-wide");
+});
+
+for (const [lang, side] of [
+  ["ar", "rtl"],
+  ["en", "ltr"],
+] as const)
+  test(`nothing goes past the sides of the screen, small phones too (${lang})`, async ({ page }) => {
+    for (const width of [320, 402, 700, 1366]) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto(`/${lang}`);
+      await expect(page.locator("html")).toHaveAttribute("dir", side);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    }
+  });
+
+test("without internet the button says so, unless its page is kept on the device", async ({ page, context }) => {
+  await page.goto("/ar");
+  const hear = page.locator(".hear");
+  await expect(hear).toHaveText("اسمع واقرأ");
+  await context.setOffline(true);
+  await expect(hear).toHaveText("لا يوجد إنترنت");
+  await expect(hear).toHaveAttribute("data-state", "none");
+  await context.setOffline(false);
+  await expect(hear).toHaveText("اسمع واقرأ");
+});
+
+test("the ayah of the day comes with the Quran page, in the same words as its file", async ({
+  page,
+  request,
+}) => {
   // The file is held back: the words can only be the page's own.
   let open = () => {};
   const held = new Promise<void>((done) => (open = done));
@@ -35,7 +63,7 @@ test("the ayah of the day comes with the page, in the same words as its file", a
     await route.continue();
   });
   const asked = page.waitForRequest("**/data/daily/*.json");
-  await page.goto("/ar", { waitUntil: "commit" });
+  await page.goto("/ar/quran", { waitUntil: "commit" });
   const file = (await (await request.get((await asked).url())).json()) as { text: string };
   await expect(page.locator("[data-daily-text]")).toHaveText(file.text);
   open();

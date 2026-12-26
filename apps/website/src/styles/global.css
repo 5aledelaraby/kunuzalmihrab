@@ -125,9 +125,6 @@ p {
 main {
   padding-block: var(--space-6);
 }
-main:has(> .hero) {
-  padding-block-start: 0;
-}
 .muted {
   color: var(--color-text-muted);
 }
@@ -733,8 +730,8 @@ button.card:hover {
   border-block-end-color: color-mix(in srgb, var(--color-text) 8%, transparent);
 }
 .ayah.is-reciting {
-  background: color-mix(in srgb, #e3a82b 15%, transparent) !important;
-  box-shadow: inset 3px 0 0 #d39a22;
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent) !important;
+  box-shadow: inset 3px 0 0 var(--color-gold);
 }
 .surah-head h1 {
   color: var(--color-accent);
@@ -771,12 +768,28 @@ button.card:hover {
   scrollbar-color: color-mix(in srgb, var(--color-text) 20%, transparent) transparent;
 }
 :root {
-  --logo-ink: #2b2219;
-  --logo-paper: #faf4e8;
+  /* The one colour of lists, tiles and small marks; a book's cover has its own (lib/books/catalog.ts). */
+  --c: var(--color-primary);
+  /* The faces of the logo (components/Wordmark.astro). */
+  --lm-a: #4b78f2;
+  --lm-b: #1736a6;
+  --lm-c: #84a6ff;
+  --lm-d: #2450d8;
+  --lm-e: #2450d8;
+  --lm-f: #0e2378;
+  --lm-name: #1b2a78;
+}
+:root[data-theme="dark"],
+.on-night {
+  --lm-a: #edf3ff;
+  --lm-b: #afc6f7;
+  --lm-c: #ffffff;
+  --lm-d: #d3e0fc;
+  --lm-e: #c5d4fa;
+  --lm-f: #7f9fe6;
+  --lm-name: #ffffff;
 }
 :root[data-theme="dark"] {
-  --logo-ink: #efe7da;
-  --logo-paper: #2b2219;
   /* How much of a card's own colour its words keep: less in the dark, so they stay readable. */
   --tint: 55%;
 }
@@ -1290,7 +1303,7 @@ html:has(.reader-bar) {
 .rb-views button[aria-pressed="true"] {
   background: var(--color-bg);
   color: var(--color-link);
-  box-shadow: 0 1px 3px rgb(60 40 20 / 0.15);
+  box-shadow: 0 1px 3px rgb(16 24 48 / 0.15);
 }
 .rb-views svg,
 .rb-gear svg {
@@ -1361,7 +1374,7 @@ html:has(.reader-bar) {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   background: var(--color-bg);
-  box-shadow: 0 4px 16px rgb(60 40 20 / 0.08);
+  box-shadow: 0 4px 16px rgb(16 24 48 / 0.08);
 }
 .toolbar .tb-play {
   display: grid;
@@ -1438,7 +1451,7 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
     inset-inline-start: auto;
     inline-size: min(26rem, 92vw);
     max-block-size: calc(100vh - 8rem);
-    box-shadow: 0 16px 50px rgb(60 40 20 / 0.18);
+    box-shadow: 0 16px 50px rgb(16 24 48 / 0.18);
   }
   body:has(.reader-bar) .settings-panel[open] > summary::after {
     content: "";
@@ -1558,7 +1571,7 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
   padding: 0.35rem 1rem;
   border-radius: 0 0 var(--radius-md) var(--radius-md);
   background: var(--color-bg);
-  box-shadow: 0 4px 14px rgb(60 40 20 / 0.12);
+  box-shadow: 0 4px 14px rgb(16 24 48 / 0.12);
   font-size: var(--text-sm);
   font-weight: 600;
 }
@@ -1581,7 +1594,7 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
   list-style: none;
   background: var(--color-bg);
   border-radius: var(--radius-md);
-  box-shadow: 0 8px 24px rgb(60 40 20 / 0.12);
+  box-shadow: 0 8px 24px rgb(16 24 48 / 0.12);
   font-size: var(--text-sm);
 }
 .tj-legend li {
@@ -1784,7 +1797,7 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  box-shadow: 0 12px 32px rgb(60 40 20 / 0.16);
+  box-shadow: 0 12px 32px rgb(16 24 48 / 0.16);
   direction: rtl;
 }
 /* Near the bottom of the screen (scripts/ayah-menu.ts). */
@@ -1811,13 +1824,9 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
 }
 
 /* ----- Themes, settings (round 3) ----- */
-:root[data-theme="light"] {
-  --logo-ink: #141414;
-  --logo-paper: #ffffff;
-}
 .theme-pick {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--space-2);
 }
 .theme-opt {
@@ -1872,7 +1881,7 @@ body:has(.reader-bar) .toolbar .settings-panel[open] > summary.btn {
   position: fixed;
   inset: 0;
   z-index: 55;
-  background: rgb(30 20 10 / 0.3);
+  background: rgb(16 24 48 / 0.3);
 }
 .settings-sheet {
   background: var(--color-bg);
@@ -1990,7 +1999,7 @@ a.surah-card:hover .surah-num {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
-  box-shadow: 0 1px 2px rgb(60 40 20 / 0.08);
+  box-shadow: 0 1px 2px rgb(16 24 48 / 0.08);
   font-size: var(--text-lg);
   font-weight: 700;
   color: var(--color-text);
@@ -2039,7 +2048,7 @@ a.surah-card:hover .surah-num {
   padding: calc(var(--space-4) + env(safe-area-inset-top)) var(--space-3) var(--space-3);
   border-radius: 0;
   background: var(--color-bg);
-  box-shadow: 0 0 40px rgb(30 20 10 / 0.25);
+  box-shadow: 0 0 40px rgb(16 24 48 / 0.25);
   overflow: hidden;
 }
 .surah-nav .nav-sheet::before {
@@ -2050,7 +2059,7 @@ a.surah-card:hover .surah-num {
   position: fixed;
   inset: 0;
   z-index: 55;
-  background: rgb(30 20 10 / 0.35);
+  background: rgb(16 24 48 / 0.35);
 }
 .nav-tabs {
   display: grid;
@@ -2074,7 +2083,7 @@ a.surah-card:hover .surah-num {
 .nav-tabs button[aria-selected="true"] {
   background: var(--color-bg);
   color: var(--color-text);
-  box-shadow: 0 1px 3px rgb(30 20 10 / 0.15);
+  box-shadow: 0 1px 3px rgb(16 24 48 / 0.15);
 }
 .nav-search {
   min-block-size: 2.7rem;
@@ -2217,7 +2226,7 @@ a.surah-card:hover .surah-num {
     inset-block: 4.5rem auto;
     inset-inline: auto 1rem;
     border-radius: var(--radius-lg);
-    box-shadow: 0 16px 50px rgb(30 20 10 / 0.2);
+    box-shadow: 0 16px 50px rgb(16 24 48 / 0.2);
   }
 }
 .lang-pick[open] > summary::after {
@@ -2225,7 +2234,7 @@ a.surah-card:hover .surah-num {
   position: fixed;
   inset: 0;
   z-index: 55;
-  background: rgb(30 20 10 / 0.3);
+  background: rgb(16 24 48 / 0.3);
 }
 .lang-title {
   display: block;
@@ -2328,12 +2337,6 @@ a.surah-card:hover .surah-num {
   cursor: pointer;
 }
 
-/* The homepage surah list is drawn only when it comes near the screen (faster first paint). */
-.home-quran {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 2600px;
-}
-
 /* Long surahs: ayahs and mushaf pages far from the screen are not laid out until they come near
    (Al-Baqarah has about 13,000 elements). Sizes are estimates that keep the scrollbar steady. */
 .verses article.ayah {
@@ -2433,7 +2436,7 @@ section.mushaf[data-mushaf] {
   background: color-mix(in srgb, var(--color-accent) 22%, transparent);
 }
 
-/* Each section's own colour (lib/section-style.ts, set on <main> as --sec): a short bar under the
+/* A short bar in the site's colour under the
    page title, so sections are told apart at a glance. */
 main > .container > h1::after,
 main > .reading > h1::after,
@@ -2446,8 +2449,8 @@ main h1.page-title::after {
   border-radius: 1rem;
   background: linear-gradient(
     90deg,
-    var(--sec, var(--color-primary)),
-    color-mix(in srgb, var(--sec, var(--color-primary)) 35%, transparent)
+    var(--color-primary),
+    color-mix(in srgb, var(--color-primary) 35%, transparent)
   );
 }
 

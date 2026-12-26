@@ -1,7 +1,7 @@
 /**
  * The colour theme follows the visitor's Quran.com account (Quran ID, scope "preference"): the
- * theme group of Quran.com's preferences has auto, light and dark as this site does, and sepia, which
- * counts as auto here. A change on Quran.com is applied here at the next visit; a change here is saved
+ * theme group of Quran.com's preferences has light and dark as this site does, and auto and sepia, which
+ * count as light here. A change on Quran.com is applied here at the next visit; a change here is saved
  * to the account. KEYS.qidPrefs remembers the last value both sides agreed on, so neither side
  * overwrites a newer choice of the other. Only for visitors signed in here.
  */
@@ -9,14 +9,14 @@ import { api, can, hint, me } from "../lib/qid";
 import { KEYS, read, write } from "../lib/storage";
 
 const THEMES = new Set(["auto", "light", "sepia", "dark"]);
-/** Sepia, there or kept on this device from before, is «auto» here: the account is not written for that. */
-const ours = (theme: string | null) => (theme === "sepia" ? "auto" : theme);
+/** Auto and sepia, there or kept on this device from before, are light here: the account is not written for that. */
+const ours = (theme: string | null) => (theme === "sepia" || theme === "auto" ? "light" : theme);
 interface State {
   user: string;
   theme: string | null;
 }
 
-const local = () => ours(read<string | null>(KEYS.theme, null)) ?? "auto";
+const local = () => ours(read<string | null>(KEYS.theme, null)) ?? "light";
 const unwrap = (x: unknown): Record<string, unknown> =>
   ((x && typeof x === "object" && "data" in (x as object) ? (x as { data: unknown }).data : x) ??
     {}) as Record<string, unknown>;

@@ -202,7 +202,7 @@ ADHKAR.forEach((z, i) => {
   });
 });
 
-const COLORS = { ayah: "#1f6b52", dua: "#8a3f6d", hadith: "#9a4a2f", dhikr: "#5b4bb0" } as const;
+const COLORS = { ayah: "#1f47c4", dua: "#8a3f6d", hadith: "#9a4a2f", dhikr: "#5b4bb0" } as const;
 const font = (f: string) =>
   `data:font/woff2;base64,${readFileSync(join(ROOT, "apps/website/node_modules/@fontsource", f)).toString("base64")}`;
 const mark = readFileSync(join(ROOT, "apps/website/public/brand/mark.svg"), "utf8");

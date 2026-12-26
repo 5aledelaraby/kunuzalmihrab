@@ -13,7 +13,6 @@ import { booksCount } from "../../lib/books/shelf-i18n";
 import { reciters } from "../../lib/data";
 import { ENTRIES, SECTIONS } from "../../lib/encyclopedia";
 import { COLLECTIONS, hadithCount } from "../../lib/hadith-books";
-import { sectionStyle } from "../../lib/section-style";
 import { SITE_GROUPS } from "../../lib/site-groups";
 import { SITE_URL, assertLocale, fullLocalePaths, policy } from "../../lib/site";
 import { STORIES, STORY_CATEGORIES } from "../../lib/stories";
@@ -41,12 +40,12 @@ const description = L(
   "Find any topic in creed, worship, dealings, the Prophet's life, the prophets, character and the sciences of the Quran and hadith, and open its chapter in the classical books.",
 );
 const numbers = [
-  { href: "/quran", n: num(114), label: L("سورة", "surahs"), c: "#1f7a5a" },
-  { href: "/topics", n: num(quranTopics.length), label: L("موضوعًا قرآنيًا", "Quran topics"), c: "#2b7d6e" },
-  { href: "/hadith", n: num(hadiths), label: L("حديث", "hadiths"), c: "#a8473f" },
-  { href: "/books", n: num(BOOKS.length), label: L("كتابًا", "books"), c: "#8a5a2b" },
-  { href: "/books/authors", n: num(AUTHORS.length), label: L("مؤلفًا", "authors"), c: "#5b6abf" },
-  ...(policy.reciters ? [{ href: "/reciters", n: num(reciters.length), label: L("قارئًا", "reciters"), c: "#2f6aa8" }] : []),
+  { href: "/quran", n: num(114), label: L("سورة", "surahs") },
+  { href: "/topics", n: num(quranTopics.length), label: L("موضوعًا قرآنيًا", "Quran topics") },
+  { href: "/hadith", n: num(hadiths), label: L("حديث", "hadiths") },
+  { href: "/books", n: num(BOOKS.length), label: L("كتابًا", "books") },
+  { href: "/books/authors", n: num(AUTHORS.length), label: L("مؤلفًا", "authors") },
+  ...(policy.reciters ? [{ href: "/reciters", n: num(reciters.length), label: L("قارئًا", "reciters") }] : []),
 ];
 const root = SITE_URL.replace(/\/$/, "");
 const jsonLd = [
@@ -87,7 +86,7 @@ const jsonLd = [
     </form>
     <p class="muted" data-en-none role="status" hidden>{L("لا يوجد موضوع بهذا الاسم. اضغط بحث لتبحث عنه في نصوص الكتب.", "No topic by this name. Press search to look inside the books.")}</p>
     <ul class="en-numbers" data-en-rest>
-      {numbers.map((x) => <li style={`--c:${x.c}`}><a href={at(x.href)}><strong>{x.n}</strong><span>{x.label}</span></a></li>)}
+      {numbers.map((x) => <li><a href={at(x.href)}><strong>{x.n}</strong><span>{x.label}</span></a></li>)}
     </ul>
 
     <section>
@@ -109,13 +108,13 @@ const jsonLd = [
         <h2>{L("القرآن الكريم وتفسيره", "The Quran and its tafsir")}</h2>
         <div class="en-tiles">
           {[
-            { href: "/quran", label: L("السور والآيات والتفسير", "Surahs, ayahs and tafsir"), icon: "s/quran", c: "#1f7a5a" },
-            { href: "/encyclopedia/tafsir", label: L("تفسير كل سورة في الكتب", "Every surah in the books of tafsir"), icon: "s/surah-index", c: "#2b7d6e" },
-            { href: "/quran/juz", label: L("الأجزاء والأحزاب", "Juz and hizb"), icon: "s/juz", c: "#14808a" },
-            { href: "/quran/fahras", label: L("فهرس السور", "Surah index"), icon: "s/surah-index", c: "#5b6abf" },
-            { href: "/quran/page/1", label: L("المصحف بالصفحات", "Mushaf pages"), icon: "s/mushaf", c: "#8a5a2b" },
-            { href: "/quran/sajdah", label: L("آيات السجدة", "Sajdah ayahs"), icon: "s/sajdah", c: "#b07a1f" },
-          ].map((x) => <a href={at(x.href)} style={`--c:${x.c}`}><ColorIcon name={x.icon} size={40} /><strong>{x.label}</strong></a>)}
+            { href: "/quran", label: L("السور والآيات والتفسير", "Surahs, ayahs and tafsir"), icon: "s/quran" },
+            { href: "/encyclopedia/tafsir", label: L("تفسير كل سورة في الكتب", "Every surah in the books of tafsir"), icon: "s/surah-index" },
+            { href: "/quran/juz", label: L("الأجزاء والأحزاب", "Juz and hizb"), icon: "s/juz" },
+            { href: "/quran/fahras", label: L("فهرس السور", "Surah index"), icon: "s/surah-index" },
+            { href: "/quran/page/1", label: L("المصحف بالصفحات", "Mushaf pages"), icon: "s/mushaf" },
+            { href: "/quran/sajdah", label: L("آيات السجدة", "Sajdah ayahs"), icon: "s/sajdah" },
+          ].map((x) => <a href={at(x.href)}><ColorIcon name={x.icon} size={40} /><strong>{x.label}</strong></a>)}
         </div>
         <h3>{L("مواضيع القرآن", "Quran topics")}</h3>
         {TOPIC_CATEGORIES.map((c) => {
@@ -143,7 +142,7 @@ const jsonLd = [
         <h2>{L("كتب الحديث", "Hadith collections")}</h2>
         <div class="en-tiles">
           {COLLECTIONS.map((c) => (
-            <a href={at(`/hadith/${c.id}`)} style="--c:#a8473f">
+            <a href={at(`/hadith/${c.id}`)}>
               <ColorIcon href="/hadith" size={40} />
               <span><strong>{ar ? c.ar : c.en}</strong><span class="muted small">{num(hadithCount(c))} {L("حديث", "hadiths")}</span></span>
             </a>
@@ -175,7 +174,7 @@ const jsonLd = [
             <h3>{t(locale, g.title)}</h3>
             <div class="en-tiles">
               {g.items.filter((i) => i.href !== "/encyclopedia").map((i) => (
-                <a href={at(i.href)} style={`--c:${sectionStyle(i.href).c}`}><ColorIcon href={i.href} size={40} /><strong>{t(locale, i.label)}</strong></a>
+                <a href={at(i.href)}><ColorIcon href={i.href} size={40} /><strong>{t(locale, i.label)}</strong></a>
               ))}
             </div>
           </>

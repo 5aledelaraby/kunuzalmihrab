@@ -92,18 +92,18 @@ export interface Book {
 
 /** Picture and colour of each subject: the site's own section icons (public/icons/s). */
 const LOOK: Record<string, [string, string]> = {
-  aqidah: ["s/names-of-allah", "#1f7a5a"],
-  tafsir: ["s/quran", "#2b7d6e"],
+  aqidah: ["s/names-of-allah", "#2450d8"],
+  tafsir: ["s/quran", "#1736a6"],
   "quran-sciences": ["s/tajweed-lessons", "#b0476b"],
   hadith: ["s/hadith", "#a8473f"],
   "hadith-commentary": ["s/hadith", "#b26a12"],
   "hadith-sciences": ["s/sources", "#55606e"],
   "fiqh-hanafi": ["s/prayer-times", "#2f6aa8"],
-  "fiqh-maliki": ["s/prayer-times", "#1f7a5a"],
+  "fiqh-maliki": ["s/prayer-times", "#2450d8"],
   "fiqh-shafii": ["s/prayer-times", "#7a4fb0"],
   "fiqh-hanbali": ["s/prayer-times", "#a8473f"],
   "fiqh-general": ["s/guides-articles", "#45559e"],
-  usul: ["s/surah-index", "#14808a"],
+  usul: ["s/surah-index", "#2f62e6"],
   seerah: ["s/quran-stories", "#7a4fb0"],
   history: ["s/explore", "#3d6b9e"],
   biography: ["s/reciters", "#9a3f6d"],
@@ -119,7 +119,7 @@ export const SUBJECTS: Subject[] = table("subjects.tsv").map((r) => ({
   aboutAr: r.about_ar ?? "",
   aboutEn: r.about_en ?? "",
   icon: LOOK[r.id ?? ""]?.[0] ?? "s/my-library",
-  color: LOOK[r.id ?? ""]?.[1] ?? "#1f7a5a",
+  color: LOOK[r.id ?? ""]?.[1] ?? "#2450d8",
 }));
 const subjects = new Map(SUBJECTS.map((s) => [s.id, s]));
 const authors = new Map<string, Author>(

@@ -749,7 +749,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
   .pr-turn {
     margin: 0;
     font-weight: 700;
-    color: color-mix(in srgb, #1f7a5a var(--tint, 78%), var(--color-text));
+    color: color-mix(in srgb, var(--color-primary) var(--tint, 78%), var(--color-text));
   }
   .pr-dist {
     display: flex;
@@ -788,7 +788,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     border-radius: 50%;
     background:
       radial-gradient(circle, var(--color-bg) 55%, transparent 56%),
-      conic-gradient(from var(--north), var(--color-border) 0 88deg, #c9a24f 88deg 92deg, var(--color-border) 92deg 178deg, #c9a24f 178deg 182deg, var(--color-border) 182deg 268deg, #c9a24f 268deg 272deg, var(--color-border) 272deg);
+      conic-gradient(from var(--north), var(--color-border) 0 88deg, var(--color-gold) 88deg 92deg, var(--color-border) 92deg 178deg, var(--color-gold) 178deg 182deg, var(--color-border) 182deg 268deg, var(--color-gold) 268deg 272deg, var(--color-border) 272deg);
     box-shadow: inset 0 0 0 1px var(--color-border), 0 10px 30px -14px rgb(0 0 0 / 0.3);
   }
   /* North is the letter itself, in the middle of the ring. */
@@ -815,7 +815,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     inset-block: 0.4rem 50%;
     inline-size: 0.35rem;
     border-radius: 1rem;
-    background: linear-gradient(#1f7a5a, color-mix(in srgb, #1f7a5a 40%, transparent));
+    background: linear-gradient(var(--color-primary), color-mix(in srgb, var(--color-primary) 40%, transparent));
   }
   .pr-kaaba {
     position: relative;

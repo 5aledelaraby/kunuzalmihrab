@@ -226,11 +226,9 @@ test.describe("accessibility and mobile", () => {
   }
 });
 
-test.describe("the icons of the home page", () => {
+test.describe("the icons of the list of sections", () => {
   test("are there as soon as their section is reached, and stand still", async ({ page }) => {
-    await page.goto("/ar");
-    // The card above them takes its full height with the ayah's meaning.
-    await expect(page.locator("[data-daily]:not([data-loading])")).toBeVisible();
+    await page.goto("/ar/explore");
     const groups = page.locator("main .tile-group");
     const count = await groups.count();
     expect(count).toBeGreaterThan(1);
@@ -715,8 +713,8 @@ test.describe("without internet", () => {
         );
     });
     await page.goto("/ar");
-    const tile = page.locator("main .tile", { has: page.locator("img.cicon") }).first();
-    const icon = tile.locator("img.cicon");
+    const tile = page.locator("[data-home-sections] a").first();
+    const icon = tile.locator("img");
     await tile.scrollIntoViewIfNeeded();
     const shown = () => icon.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
     await expect.poll(shown).toBe(true);

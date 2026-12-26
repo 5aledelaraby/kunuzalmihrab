@@ -399,11 +399,11 @@ const learnChips = [
       <button type="button" class="btn" data-add-student>＋ {T.addStudent}</button>
     </div>
     <div class="hz-tabs" role="tablist">
-      <button type="button" role="tab" aria-selected="true" data-tab="learn"><span class="hz-tab-ic" style="--c:#1f7a5a" aria-hidden="true"><Icon name="book" /></span>{T.tabLearn}</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="test"><span class="hz-tab-ic" style="--c:#2f6aa8" aria-hidden="true"><Icon name="mic" /></span>{T.tabTest}</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="review"><span class="hz-tab-ic" style="--c:#b26a12" aria-hidden="true"><Icon name="clock" /></span>{T.tabReview} <span class="hz-badge" data-due-badge hidden></span></button>
-      <button type="button" role="tab" aria-selected="false" data-tab="progress"><span class="hz-tab-ic" style="--c:#7a4fb0" aria-hidden="true"><Icon name="compass" /></span>{T.tabProgress}</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="plan"><span class="hz-tab-ic" style="--c:#a8473f" aria-hidden="true"><Icon name="listView" /></span>{T.tabPlan}</button>
+      <button type="button" role="tab" aria-selected="true" data-tab="learn"><span class="hz-tab-ic" aria-hidden="true"><Icon name="book" /></span>{T.tabLearn}</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="test"><span class="hz-tab-ic" aria-hidden="true"><Icon name="mic" /></span>{T.tabTest}</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="review"><span class="hz-tab-ic" aria-hidden="true"><Icon name="clock" /></span>{T.tabReview} <span class="hz-badge" data-due-badge hidden></span></button>
+      <button type="button" role="tab" aria-selected="false" data-tab="progress"><span class="hz-tab-ic" aria-hidden="true"><Icon name="compass" /></span>{T.tabProgress}</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="plan"><span class="hz-tab-ic" aria-hidden="true"><Icon name="listView" /></span>{T.tabPlan}</button>
     </div>
 
     <div class="card hz-range" data-range>
@@ -2037,15 +2037,15 @@ const learnChips = [
       text-align: start;
     }
   }
-  /* ———— The page's own look (2026-12): a deep-green band, mushaf paper for the text, and clear
+  /* ———— The page's own look (2026-12): a dark blue band, a framed page for the text, and clear
      colours for each word's state. Everything is scoped to .hifz, in light and dark. ———— */
   .hifz {
-    --hz-ink: #0b3b35;
-    --hz-brand: #0d7a63;
-    --hz-brand-2: #14a07f;
-    --hz-gold: #c39a3e;
-    --hz-paper: #fbf6e9;
-    --hz-paper-edge: #e3d3a4;
+    --hz-ink: var(--color-night);
+    --hz-brand: #2450d8;
+    --hz-brand-2: #4166e0;
+    --hz-gold: #e0a02a;
+    --hz-paper: var(--color-bg);
+    --hz-paper-edge: var(--color-border);
     --hz-ok: #0d8a4f;
     --hz-ok-bg: rgb(13 138 79 / 0.1);
     --hz-bad: #d1344f;
@@ -2054,15 +2054,15 @@ const learnChips = [
     --hz-miss-bg: rgb(242 156 31 / 0.2);
     --hz-peek: #7454d1;
     --hz-peek-bg: rgb(116 84 209 / 0.13);
-    --hz-card-line: color-mix(in srgb, var(--hz-brand) 16%, transparent);
+    --hz-card-line: var(--color-border);
   }
   :root[data-theme="dark"] .hifz {
-    --hz-ink: #0a2724;
-    --hz-brand: #1fae8a;
-    --hz-brand-2: #3cc9a4;
-    --hz-gold: #d9b45e;
-    --hz-paper: #1b2321;
-    --hz-paper-edge: #4a4430;
+    --hz-ink: #0b1440;
+    --hz-brand: #7f9ff7;
+    --hz-brand-2: #9db8ff;
+    --hz-gold: #f0b94a;
+    --hz-paper: var(--color-surface);
+    --hz-paper-edge: var(--color-border);
     --hz-ok: #3fd18a;
     --hz-ok-bg: rgb(63 209 138 / 0.12);
     --hz-bad: #ff6b81;
@@ -2083,7 +2083,7 @@ const learnChips = [
       radial-gradient(circle at 12% 18%, rgb(255 255 255 / 0.13) 0 2px, transparent 3px) 0 0 / 26px 26px,
       radial-gradient(120% 140% at 100% 0%, var(--hz-brand-2) 0%, transparent 55%),
       linear-gradient(135deg, var(--hz-ink), var(--hz-brand));
-    box-shadow: 0 10px 30px rgb(11 59 53 / 0.25);
+    box-shadow: 0 10px 30px rgb(11 20 64 / 0.25);
   }
   .hz-hero::after {
     content: "";
@@ -2203,15 +2203,15 @@ const learnChips = [
     border-color: transparent;
     color: #fff;
   }
-  /* The green is light in the dark colours: dark words on it. */
+  /* The blue is light in the dark colours: dark words on it. */
   :root[data-theme="dark"] .hifz :is(.hz-chip[aria-pressed="true"], .btn-primary) {
-    color: #06231c;
+    color: #0b1440;
   }
   .hifz .hz-stats strong,
   .hifz .hz-kpis strong {
     color: var(--hz-brand);
   }
-  /* The text being recited: a mushaf page (cream paper in a gold frame). */
+  /* The text being recited: a mushaf page (in a gold frame). */
   .hifz .hz-live-text,
   .hifz .hz-words,
   .hifz .hz-quiz-prompt {

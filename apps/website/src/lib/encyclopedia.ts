@@ -84,11 +84,11 @@ export interface Section {
 
 /** Picture and colour of each section (the site's own icons, public/icons/s). */
 const LOOK: Record<string, [string, string]> = {
-  aqeedah: ["s/names-of-allah", "#1f7a5a"],
+  aqeedah: ["s/names-of-allah", "#2450d8"],
   akhirah: ["s/khatmah", "#45559e"],
-  ulum: ["s/quran", "#2b7d6e"],
+  ulum: ["s/quran", "#1736a6"],
   hadith: ["s/sources", "#55606e"],
-  taharah: ["s/rabbana", "#14808a"],
+  taharah: ["s/rabbana", "#2f62e6"],
   salah: ["s/prayer-times", "#2f6aa8"],
   pillars: ["s/qibla", "#8a5a2b"],
   family: ["s/saved-verses", "#c2557a"],
@@ -177,7 +177,7 @@ export const SECTIONS: Section[] = table("topic-sections.tsv").map(([id = "", ar
   ar,
   en,
   icon: LOOK[id]?.[0] ?? "s/encyclopedia",
-  color: LOOK[id]?.[1] ?? "#1f7a5a",
+  color: LOOK[id]?.[1] ?? "#2450d8",
   topics: [],
 }));
 for (const [section, slug = "", ar = "", en = "", names = "", not = "", links = ""] of table("topics.tsv")) {
