@@ -34,7 +34,18 @@ describe("theme contrast (WCAG AA)", () => {
 
 describe("brand", () => {
   it("keeps the owner's palette of 26 December 2026", () => {
-    expect(brand).toEqual({ blue: "#2450D8", night: "#0B1440", gold: "#F7AC1F", sky: "#9DB8FF" });
+    expect(brand).toEqual({
+      emerald: "#0F8C7C",
+      deep: "#075C54",
+      night: "#04332E",
+      gold: "#F7AC1F",
+      mint: "#6FD3C3",
+    });
+  });
+
+  it("white words are legible on the deep part of the home page, and its controls on all of it", () => {
+    expect(contrastRatio("#FFFFFF", brand.deep)).toBeGreaterThanOrEqual(7);
+    expect(contrastRatio("#FFFFFF", brand.emerald)).toBeGreaterThanOrEqual(3);
   });
 
   it("gold and white are legible on the dark ground of the logo", () => {

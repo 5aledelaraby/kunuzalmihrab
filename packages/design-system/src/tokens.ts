@@ -1,15 +1,18 @@
 /**
  * Kunuz Al Mihrab design tokens — the single source of truth for colour, type, spacing and motion.
- * Brand (owner choice 2026-12-26): one blue, gold for small touches only, and greys.
+ * Brand (owner choice 2026-12-26): emerald, gold for small touches only, and greys.
  * Semantic theme colours are checked for WCAG AA contrast in tests.
  */
 export const brand = {
-  blue: "#2450D8",
+  /** The home page's ground, from its top to its foot. White words smaller than 24 px need the deep part. */
+  emerald: "#0F8C7C",
+  deep: "#075C54",
   /** The dark ground behind the name and the logo. */
-  night: "#0B1440",
+  night: "#04332E",
   /** For lines, dots and the jewel: too light to be read as text on white. */
   gold: "#F7AC1F",
-  sky: "#9DB8FF",
+  /** The emerald of the dark look. */
+  mint: "#6FD3C3",
 } as const;
 
 export interface ThemeColors {
@@ -40,41 +43,41 @@ export const themes: Record<ThemeName, ThemeColors> = {
   /** The default, on every page, the Quran included (owner choice 2026-12-26: white pages). */
   light: {
     bg: "#FFFFFF",
-    surface: "#F4F6FA",
-    surfaceAlt: "#E8ECF5",
-    border: "#D9DEEA",
-    text: "#171A24",
-    textMuted: "#565D6E",
-    link: "#1F47C4",
-    primary: "#2450D8",
+    surface: "#F3F7F6",
+    surfaceAlt: "#E5EEEC",
+    border: "#D5E0DD",
+    text: "#15201E",
+    textMuted: "#52605D",
+    link: "#075C54",
+    primary: "#08665C",
     onPrimary: "#FFFFFF",
-    accent: "#1F47C4",
+    accent: "#075C54",
     band: "#FFFFFF",
-    onBand: "#171A24",
-    focus: "#2450D8",
+    onBand: "#15201E",
+    focus: "#08665C",
     danger: "#B42318",
     success: "#1D7044",
     quranText: "#000000",
     verseMarker: "#9A5F00",
   },
-  /** Dark: calm grey-blue, light text, the blue made lighter. */
+  /** Dark: calm grey, light text, the emerald made lighter. */
   dark: {
-    bg: "#14171F",
-    surface: "#1D212B",
-    surfaceAlt: "#272C38",
-    border: "#363C4B",
-    text: "#ECEEF3",
-    textMuted: "#A9AFBE",
-    link: "#9DB8FF",
-    primary: "#9DB8FF",
-    onPrimary: "#0B1440",
-    accent: "#9DB8FF",
-    band: "#14171F",
-    onBand: "#ECEEF3",
-    focus: "#9DB8FF",
+    bg: "#111716",
+    surface: "#1A2220",
+    surfaceAlt: "#242E2B",
+    border: "#33403D",
+    text: "#ECF1EF",
+    textMuted: "#A7B4B0",
+    link: "#6FD3C3",
+    primary: "#6FD3C3",
+    onPrimary: "#04332E",
+    accent: "#6FD3C3",
+    band: "#111716",
+    onBand: "#ECF1EF",
+    focus: "#6FD3C3",
     danger: "#F0A39A",
     success: "#9ED3A8",
-    quranText: "#F5F6FA",
+    quranText: "#F4F8F7",
     verseMarker: "#F0B94A",
   },
 };

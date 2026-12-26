@@ -745,11 +745,11 @@ function background(ctx: CanvasRenderingContext2D, kind: string, W: number, H: n
       ctx.fill();
     }
   } else if (kind === "mihrab") {
-    // The site's share template (scripts/share-card.ts): a deep blue night, a gold mihrab with a
+    // The site's share template (scripts/share-card.ts): a deep emerald night, a gold mihrab with a
     // lantern whose light breathes, and palm and wheat at its foot.
     lin([
-      [0, "#22346a"],
-      [1, "#0b1440"],
+      [0, "#0b6156"],
+      [1, "#04332e"],
     ]);
     const u = Math.min(W, H);
     const flick = 0.85 + 0.15 * Math.sin(t * 2.1) * Math.sin(t * 3.3 + 1);

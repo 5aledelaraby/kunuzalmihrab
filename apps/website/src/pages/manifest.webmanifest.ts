@@ -18,7 +18,7 @@ export const GET: APIRoute = () =>
       orientation: "any",
       categories: ["education", "books", "lifestyle"],
       prefer_related_applications: false,
-      background_color: "#2450D8",
+      background_color: "#08665c",
       theme_color: "#FFFFFF",
       icons: [
         { src: "/icon-192.png", sizes: "192x192", type: "image/png" },

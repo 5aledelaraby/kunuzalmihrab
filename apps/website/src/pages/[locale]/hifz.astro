@@ -2037,12 +2037,12 @@ const learnChips = [
       text-align: start;
     }
   }
-  /* ———— The page's own look (2026-12): a dark blue band, a framed page for the text, and clear
+  /* ———— The page's own look (2026-12): a dark emerald band, a framed page for the text, and clear
      colours for each word's state. Everything is scoped to .hifz, in light and dark. ———— */
   .hifz {
     --hz-ink: var(--color-night);
-    --hz-brand: #2450d8;
-    --hz-brand-2: #4166e0;
+    --hz-brand: #08665c;
+    --hz-brand-2: #0f8c7c;
     --hz-gold: #e0a02a;
     --hz-paper: var(--color-bg);
     --hz-paper-edge: var(--color-border);
@@ -2057,9 +2057,9 @@ const learnChips = [
     --hz-card-line: var(--color-border);
   }
   :root[data-theme="dark"] .hifz {
-    --hz-ink: #0b1440;
-    --hz-brand: #7f9ff7;
-    --hz-brand-2: #9db8ff;
+    --hz-ink: #04332e;
+    --hz-brand: #4fbfae;
+    --hz-brand-2: #6fd3c3;
     --hz-gold: #f0b94a;
     --hz-paper: var(--color-surface);
     --hz-paper-edge: var(--color-border);
@@ -2083,13 +2083,13 @@ const learnChips = [
       radial-gradient(circle at 12% 18%, rgb(255 255 255 / 0.13) 0 2px, transparent 3px) 0 0 / 26px 26px,
       radial-gradient(120% 140% at 100% 0%, var(--hz-brand-2) 0%, transparent 55%),
       linear-gradient(135deg, var(--hz-ink), var(--hz-brand));
-    box-shadow: 0 10px 30px rgb(11 20 64 / 0.25);
+    box-shadow: 0 10px 30px rgb(4 51 46 / 0.25);
   }
   /* The band at the top stays dark, so its white words are as clear as by day. */
   :root[data-theme="dark"] .hz-hero {
     background:
       radial-gradient(circle at 12% 18%, rgb(255 255 255 / 0.08) 0 2px, transparent 3px) 0 0 / 26px 26px,
-      linear-gradient(135deg, var(--color-night), #22346a);
+      linear-gradient(135deg, var(--color-night), #0b6156);
   }
   .hz-hero::after {
     content: "";
@@ -2209,9 +2209,9 @@ const learnChips = [
     border-color: transparent;
     color: #fff;
   }
-  /* The blue is light in the dark colours: dark words on it. */
+  /* The emerald is light in the dark colours: dark words on it. */
   :root[data-theme="dark"] .hifz :is(.hz-chip[aria-pressed="true"], .btn-primary, .hz-tabs button[aria-selected="true"], .hz-tabs button[aria-selected="true"] .hz-tab-ic) {
-    color: #0b1440;
+    color: #04332e;
   }
   .hifz .hz-stats strong,
   .hifz .hz-kpis strong {

@@ -106,10 +106,10 @@ async function render(input: CardInput): Promise<HTMLCanvasElement> {
   canvas.height = H;
   const ctx = canvas.getContext("2d")!;
 
-  // Deep blue with a warm light from the lantern.
+  // Deep emerald with a warm light from the lantern.
   const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, "#22346a");
-  g.addColorStop(1, "#0b1440");
+  g.addColorStop(0, "#0b6156");
+  g.addColorStop(1, "#04332e");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
   const glow = ctx.createRadialGradient(W / 2, 300, 10, W / 2, 360, 620);

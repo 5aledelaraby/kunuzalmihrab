@@ -204,9 +204,9 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
     color: var(--color-text);
     border-color: color-mix(in srgb, var(--color-text) 16%, transparent);
   }
-  /* The home page: the header is the top of its blue ground, in both looks. */
+  /* The home page: the header is the top of its emerald ground, in both looks. */
   .site-header.on-night {
-    background: #2f52dc;
+    background: var(--ground-top);
     border-color: transparent;
     color: #fff;
   }
@@ -218,7 +218,7 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
     background: rgb(255 255 255 / 0.1);
   }
   .on-night :is(.main-nav > ul a, .nav-more > summary) {
-    color: #e3eaff;
+    color: #fff;
   }
   .on-night :is(.main-nav > ul a:hover, .nav-more > summary:hover, .nav-more[open] > summary) {
     color: #fff;

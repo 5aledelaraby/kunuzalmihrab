@@ -1,6 +1,6 @@
 /**
  * Each section's own icon and picture, used wherever the section is listed (the mobile «More» sheet, the
- * header menu, the lists of sections). The colour is one for all of them, the site's blue (--c in
+ * header menu, the lists of sections). The colour is one for all of them, the site's emerald (--c in
  * styles/global.css): owner choice 2026-12-26.
  */
 export type SectionIcon =

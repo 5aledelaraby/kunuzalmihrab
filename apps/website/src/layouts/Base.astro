@@ -212,7 +212,7 @@ const structuredData = [pageJsonLd, ...jsonLd]
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="theme-color" content={path === "" ? "#2F52DC" : "#FFFFFF"} />
+    <meta name="theme-color" content={path === "" ? "#0F8C7C" : "#FFFFFF"} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -355,9 +355,9 @@ const structuredData = [pageJsonLd, ...jsonLd]
           b.setAttribute("aria-pressed", String(b.dataset.setTheme === cur));
         });
         const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-        if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue("--color-band").trim();
-        // The home page starts with its dark header.
-        if (meta && document.querySelector(".site-header.on-night")) meta.content = "#2F52DC";
+        // The home page starts with the top of its emerald ground.
+        const top = document.querySelector(".site-header.on-night") ? "--ground-top" : "--color-band";
+        if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue(top).trim();
       }
       function initTheme() {
         syncTheme();

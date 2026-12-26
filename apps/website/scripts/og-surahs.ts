@@ -26,9 +26,9 @@ const ARABIC = join(FONTS, "NotoSansArabic-SemiBold.ttf");
 const LATIN = join(FONTS, "LiberationSans-Regular.ttf");
 
 const PAPER = "#ffffff";
-const INK = "#171a24";
+const INK = "#15201e";
 const GOLD = "#a27b31";
-const BLUE = "#1f47c4";
+const EMERALD = "#075c54";
 const ar = (n: number) => n.toLocaleString("ar-EG");
 
 function svg(name: string, number: number, verses: number, place: string): string {
@@ -38,7 +38,7 @@ function svg(name: string, number: number, verses: number, place: string): strin
   <rect x="44" y="44" width="1112" height="542" rx="20" fill="none" stroke="${GOLD}" stroke-width="1" opacity="0.3"/>
   <text x="600" y="168" text-anchor="middle" font-family="Noto Sans Arabic" font-size="34" fill="${GOLD}" direction="rtl">كنوز المحراب</text>
   <text x="600" y="330" text-anchor="middle" font-family="Noto Sans Arabic" font-size="120" fill="${INK}" direction="rtl">سورة ${name}</text>
-  <text x="600" y="408" text-anchor="middle" font-family="Noto Sans Arabic" font-size="38" fill="${BLUE}" direction="rtl">${place}، ${ar(verses)} آية، السورة رقم ${ar(number)}</text>
+  <text x="600" y="408" text-anchor="middle" font-family="Noto Sans Arabic" font-size="38" fill="${EMERALD}" direction="rtl">${place}، ${ar(verses)} آية، السورة رقم ${ar(number)}</text>
   <line x1="470" y1="452" x2="730" y2="452" stroke="${GOLD}" stroke-width="2" opacity="0.5"/>
   <text x="600" y="512" text-anchor="middle" font-family="Noto Sans Arabic" font-size="30" fill="${INK}" opacity="0.75" direction="rtl">قرآن، تفسير، استماع، حفظ</text>
   <text x="600" y="566" text-anchor="middle" font-family="Liberation Sans, Noto Sans Arabic" font-size="26" fill="${GOLD}">kunuzalmihrab.com</text>

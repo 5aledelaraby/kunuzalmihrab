@@ -36,8 +36,8 @@
   border-radius: 0.8rem;
   color: #fff;
   font-weight: 800;
-  background: linear-gradient(135deg, #4b78f2, #2450d8);
-  box-shadow: 0 4px 10px color-mix(in srgb, #2450d8 30%, transparent);
+  background: linear-gradient(135deg, #17a08e, #08665c);
+  box-shadow: 0 4px 10px color-mix(in srgb, #08665c 30%, transparent);
 }
 .tl-cards {
   display: grid;
@@ -154,7 +154,7 @@
   border-radius: 50%;
   border: 0;
   color: #fff;
-  background: linear-gradient(135deg, #4b78f2, #2450d8);
+  background: linear-gradient(135deg, #17a08e, #08665c);
   cursor: pointer;
   font-size: 0.8rem;
 }
@@ -304,8 +304,8 @@
   font-weight: 700;
   font-size: var(--text-md);
   cursor: pointer;
-  background: linear-gradient(135deg, #4b78f2, #2450d8);
-  box-shadow: 0 10px 24px -12px #2450d8;
+  background: linear-gradient(135deg, #17a08e, #08665c);
+  box-shadow: 0 10px 24px -12px #08665c;
 }
 .tc-mic:disabled {
   opacity: 0.6;

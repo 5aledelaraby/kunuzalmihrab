@@ -45,8 +45,8 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     organizationJsonLd({ url: SITE_URL, name: t(locale, "brand.name"), alternateName: t(locale === "ar" ? "en" : "ar", "brand.name"), logo: `${SITE_URL.replace(/\/$/, "")}/icon-512.png`, sameAs: [OWNER.facebook] }),
   ]}
 >
-  <div class="home">
-    <section class="hero on-night">
+  <div class="home on-night">
+    <section class="hero">
       <img
         class="hero-pic"
         src={heroSmall.src}
@@ -220,7 +220,28 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
 </script>
 
 <style>
-  /* All sizes are steps of 8 px. Blue, white and greys; the gold is in the logo and the picture. */
+  /* All sizes are steps of 8 px. The whole page is one emerald ground, lighter behind the stone and deep behind
+     the words (owner choice 2026-12-26); everything stands on it directly, with no tiles. */
+  :global(body:has(.home)) {
+    background: linear-gradient(180deg, var(--ground-top) 56px, var(--ground-mid) 480px, var(--ground-deep) 1200px);
+  }
+  :global(body:has(.home) .site-footer) {
+    --color-text-muted: #cfe6e1;
+    --color-accent: #fff;
+    --color-link: #fff;
+    background: none;
+    color: #fff;
+  }
+  :global(body:has(.home) .tabbar) {
+    border-color: rgb(255 255 255 / 0.12);
+    background: var(--ground-deep);
+  }
+  :global(body:has(.home) .tab) {
+    color: #cfe6e1;
+  }
+  :global(body:has(.home) .tab[aria-current="page"]) {
+    color: #fff;
+  }
   :global(main:has(> .home)) {
     padding: 0;
   }
@@ -236,12 +257,6 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     block-size: clamp(400px, calc(100svh - 264px), 480px);
     margin-block-end: 16px;
     padding: 0 16px 24px;
-    /* The ground is drawn here, so the picture is only the stone and its shadow, on any screen. */
-    background:
-      linear-gradient(180deg, #2f52dc, transparent 24%),
-      radial-gradient(60% 55% at var(--light, 96%) 52%, rgb(28 195 200 / 0.6), transparent),
-      radial-gradient(70% 60% at var(--deep, 4%) 30%, rgb(75 63 208 / 0.85), transparent),
-      linear-gradient(180deg, #2f62e6 40%, #1a3fb4 72%, #14309a);
     color: #fff;
     text-align: center;
   }
@@ -290,7 +305,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     margin: 12px 0 0;
     font-size: 16px;
     line-height: 24px;
-    color: #e3eaff;
+    color: #e6f4f1;
     text-wrap: balance;
   }
   .hear {
@@ -306,7 +321,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     border: 1px solid transparent;
     border-radius: 16px;
     background: #fff;
-    color: #0e2378;
+    color: #075c54;
     font-size: 20px;
     font-weight: 600;
     line-height: 24px;
@@ -316,7 +331,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
   }
   .hear:active {
     transform: scale(0.97);
-    background: #d9e2ff;
+    background: #d5ebe6;
   }
   .hear:focus-visible {
     outline: 3px solid var(--color-gold);
@@ -349,12 +364,12 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
   }
   .hear[data-state="error"] {
     background: transparent;
-    border-color: #ffb4ab;
-    color: #ffb4ab;
+    border-color: #ffd3cd;
+    color: #ffd3cd;
   }
   .hear[data-state="none"] {
     background: rgb(255 255 255 / 0.1);
-    color: #d3ddf5;
+    color: #e6f4f1;
     cursor: default;
   }
   .four {
@@ -370,11 +385,10 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     align-content: center;
     justify-items: center;
     gap: 16px;
-    min-block-size: 160px;
+    min-block-size: 144px;
     padding: 8px;
     border-radius: 16px;
-    background: var(--color-surface);
-    color: var(--color-text);
+    color: #fff;
     font-size: 16px;
     font-weight: 600;
     line-height: 24px;
@@ -382,11 +396,12 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     text-decoration: none;
   }
   .four a:active {
-    background: var(--color-surface-alt);
+    background: rgb(255 255 255 / 0.12);
   }
   .four img {
-    inline-size: 72px;
-    block-size: 72px;
+    inline-size: 80px;
+    block-size: 80px;
+    filter: drop-shadow(0 8px 8px rgb(2 44 39 / 0.4));
   }
   .more {
     display: grid;
@@ -401,7 +416,7 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     justify-content: center;
     gap: 8px;
     min-block-size: 48px;
-    color: var(--color-link);
+    color: #fff;
     font-size: 16px;
     font-weight: 600;
     line-height: 24px;
@@ -418,10 +433,10 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
   }
   @media (hover: hover) and (pointer: fine) {
     .hear:not([data-state="error"], [data-state="none"]):hover {
-      background: #e8ecf5;
+      background: #e3f1ee;
     }
     .four a:hover {
-      background: var(--color-surface-alt);
+      background: rgb(255 255 255 / 0.08);
     }
     .more a:hover {
       text-decoration: underline;
@@ -429,11 +444,6 @@ const sections: { href: string; img: ImageMetadata; label: string }[] = [
     }
   }
   @media (min-width: 56rem) {
-    /* The light turquoise stays behind the stone, never behind the words. */
-    :global(html[dir="rtl"]) .hero {
-      --light: 4%;
-      --deep: 96%;
-    }
     .hero {
       align-content: center;
       justify-items: start;
