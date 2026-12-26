@@ -58,15 +58,6 @@ const jsonLd = [{
     ],
   },
 ];
-const COLORS: Record<string, string> = {
-  aqidah: "#1f7a5a",
-  ibadat: "#2f6aa8",
-  akhlaq: "#7a4fb0",
-  usrah: "#b26a12",
-  anbiya: "#14808a",
-  qasas: "#a8473f",
-  kawn: "#45559e",
-};
 ---
 
 <Base locale={locale} {...seo} path="/topics" jsonLd={jsonLd}>
@@ -83,7 +74,7 @@ const COLORS: Record<string, string> = {
       groups.length > 1 && (
         <nav class="t-jump" aria-label={title}>
           {groups.map((g) => (
-            <a href={`#${g.id}`} style={`--c:${COLORS[g.id]}`}>
+            <a href={`#${g.id}`}>
               {g.name} <span>{formatNumber(locale, g.items.length)}</span>
             </a>
           ))}
@@ -92,7 +83,7 @@ const COLORS: Record<string, string> = {
     }
     {
       groups.map((g) => (
-        <section class="t-group" id={g.id} style={`--c:${COLORS[g.id]}`}>
+        <section class="t-group" id={g.id}>
           <h2 class="t-head">{g.name}</h2>
           <ul class="t-grid">
             {g.items.map((tp) => (

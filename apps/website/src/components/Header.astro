@@ -1,10 +1,9 @@
 ---
 import { LOCALES, LOCALE_INFO, t, type Locale } from "@mihrab/i18n";
-import { localesFor, parentPath, sectionHref } from "../lib/site";
+import { localesFor, parentPath, policy, sectionHref } from "../lib/site";
 import ColorIcon from "./ColorIcon.astro";
 import Icon from "./Icon.astro";
 import { SITE_GROUPS } from "../lib/site-groups";
-import { sectionStyle } from "../lib/section-style";
 import Wordmark from "./Wordmark.astro";
 
 interface Props {
@@ -26,7 +25,7 @@ const links = [
   { href: `/${locale}/media`, label: t(locale, "nav.media") },
   { href: `/${locale}/search`, label: t(locale, "nav.search") },
 ];
-// The rest of the site in the home page's four groups (lib/site-groups.ts), without the main links.
+// The rest of the site in the four groups of /explore (lib/site-groups.ts), without the main links.
 const mainHrefs = new Set(links.map((l) => l.href));
 const moreGroups = SITE_GROUPS.map((g) => ({
   title: t(locale, g.title),
@@ -38,13 +37,21 @@ const moreLinks = moreGroups.flatMap((g) => g.items);
 const isHere = (href: string) => current === href || current.startsWith(`${href}/`);
 ---
 
-<header class="site-header">
+<header class:list={["site-header", { "on-night": path === "" }]}>
   <div class="container bar">
     <a class="brand" href={`/${locale}`}>
-      <Wordmark height={34} />
+      <Wordmark height={40} />
       <span class="visually-hidden">{t(locale, "brand.name")}</span>
     </a>
     <div class="actions">
+      {
+        // The home page has no search box of its own; on wide screens the menu below has the search.
+        path === "" && policy.search && (
+          <a class="btn btn-icon on-band find" href={`/${locale}/search`} aria-label={t(locale, "nav.search")} title={t(locale, "nav.search")}>
+            <Icon name="search" />
+          </a>
+        )
+      }
       {
         path !== "" && (
           <a class="btn btn-icon on-band back" href={`/${locale}${parentPath(path)}`} data-back aria-label={t(locale, "nav.back")} title={t(locale, "nav.back")}>
@@ -72,7 +79,6 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
         </div>
       </details>
       <button class="btn btn-icon on-band theme-cycle" type="button" data-cycle-theme aria-label={t(locale, "theme.title")} title={t(locale, "theme.title")}>
-        <span class="tc tc-sepia"><Icon name="book2" /></span>
         <span class="tc tc-light"><Icon name="sun" /></span>
         <span class="tc tc-dark"><Icon name="moon" /></span>
       </button>
@@ -86,7 +92,7 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
       {
         links.map((l) => (
           <li>
-            <a href={l.href} aria-current={isHere(l.href) ? "page" : undefined} style={`--c:${sectionStyle(l.href).c}`}>
+            <a href={l.href} aria-current={isHere(l.href) ? "page" : undefined}>
               {l.label}
             </a>
           </li>
@@ -104,7 +110,7 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
               <li class="nav-more-head" aria-hidden="true">{g.title}</li>
               {g.items.map((l) => (
                 <li>
-                  <a href={l.href} aria-current={isHere(l.href) ? "page" : undefined} style={`--c:${sectionStyle(l.href).c}`}>
+                  <a href={l.href} aria-current={isHere(l.href) ? "page" : undefined}>
                     <ColorIcon href={l.href.replace(/^\/[a-z]{2}/, "")} size={20} />
                     {l.label}
                   </a>
@@ -198,13 +204,40 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
     color: var(--color-text);
     border-color: color-mix(in srgb, var(--color-text) 16%, transparent);
   }
-  /* The colour button shows the colours in use: reading (page), light (sun) or dark (moon). */
+  /* The home page: the header is the top of its emerald ground, in both looks. */
+  .site-header.on-night {
+    background: var(--ground-top);
+    border-color: transparent;
+    color: #fff;
+  }
+  .on-night :is(.on-band, .brand) {
+    color: #fff;
+  }
+  .on-night .on-band {
+    border-color: transparent;
+    background: rgb(255 255 255 / 0.1);
+  }
+  .on-night :is(.main-nav > ul a, .nav-more > summary) {
+    color: #fff;
+  }
+  .on-night :is(.main-nav > ul a:hover, .nav-more > summary:hover, .nav-more[open] > summary) {
+    color: #fff;
+    background: rgb(255 255 255 / 0.1);
+  }
+  .on-night .qc-pop {
+    color: var(--color-text);
+  }
+  @media (min-width: 48.01rem) {
+    .find {
+      display: none;
+    }
+  }
+  /* The colour button shows the colours in use: light (sun) or dark (moon). */
   .tc {
     display: none;
     line-height: 0;
   }
-  :global(html:not([data-theme])) .tc-sepia,
-  :global(html[data-theme="light"]) .tc-light,
+  :global(html:not([data-theme="dark"])) .tc-light,
   :global(html[data-theme="dark"]) .tc-dark {
     display: inline-block;
   }
@@ -220,6 +253,21 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
     .on-band :global(svg) {
       inline-size: 1.15rem;
       block-size: 1.15rem;
+    }
+  }
+  /* The narrowest phones: the name gives way to the buttons, never the other way round. */
+  @media (max-width: 24rem) {
+    .actions {
+      gap: var(--space-1);
+    }
+    .brand :global(.wm-name) {
+      block-size: 20px;
+      inline-size: auto;
+    }
+  }
+  @media (max-width: 21rem) {
+    .on-night .brand :global(.wm-name) {
+      display: none;
     }
   }
   /* On phones the bottom tab bar replaces this menu. */
@@ -280,7 +328,7 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-bg);
-    box-shadow: 0 16px 40px rgb(30 20 10 / 0.15);
+    box-shadow: 0 16px 40px rgb(16 24 48 / 0.15);
   }
   .main-nav .nav-more-list {
     max-block-size: calc(100dvh - 9rem);
@@ -330,16 +378,6 @@ const isHere = (href: string) => current === href || current.startsWith(`${href}
   .main-nav a:hover {
     color: var(--color-text);
     background: color-mix(in srgb, var(--color-text) 7%, transparent);
-  }
-  /* Each section's own colour: a small dot, and the tint of the current page. */
-  .main-nav a::before {
-    content: "";
-    inline-size: 0.45rem;
-    block-size: 0.45rem;
-    margin-inline-end: 0.45rem;
-    border-radius: 50%;
-    background: var(--c, var(--color-primary));
-    flex: none;
   }
   .main-nav a[aria-current="page"] {
     color: var(--color-text);

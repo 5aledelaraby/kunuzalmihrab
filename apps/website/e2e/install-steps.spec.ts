@@ -36,7 +36,7 @@ for (const d of DEVICES)
         (n) => Object.defineProperty(navigator, "maxTouchPoints", { get: () => n }),
         d.touch,
       );
-      await page.goto("/ar");
+      await page.goto("/ar/khatma");
       await page.locator("main [data-install-guide] summary").click();
       expect(await seen(page)).toEqual([d.device]);
 

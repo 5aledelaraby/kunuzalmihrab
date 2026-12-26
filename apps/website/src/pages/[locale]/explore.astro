@@ -7,11 +7,11 @@
 import { formatNumber, t, type MessageKey } from "@mihrab/i18n";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ColorIcon from "../../components/ColorIcon.astro";
-import Icon from "../../components/Icon.astro";
 import Base from "../../layouts/Base.astro";
 import { surahs } from "../../lib/data";
 import { surahName } from "../../lib/names";
 import { SITE_URL, assertLocale, localePaths, sectionHref } from "../../lib/site";
+import { SITE_GROUPS } from "../../lib/site-groups";
 import { topicName } from "../../lib/topic-copy";
 import { TOPICS } from "../../lib/topics";
 import { pageSeo } from "../../lib/page-seo";
@@ -37,47 +37,27 @@ const passages = [
   { n: 113, ar: "سورة الفلق", en: "Surah Al-Falaq" },
   { n: 114, ar: "سورة الناس", en: "Surah An-Nas" },
 ];
-// [label ar, label en, colour, search query, the topic that names it in the other languages]. The
+// [label ar, label en, search query, the topic that names it in the other languages]. The
 // query is the word form our Quran search finds
 // best (it matches the start of each word).
 const topics = [
-  ["الرحمة", "Mercy", "#1f7a5a", "رحم", "rahmah"],
-  ["الصبر", "Patience", "#2f6aa8", "صبر", "sabr"],
-  ["التوبة", "Repentance", "#7a4fb0", "توب", "tawbah"],
-  ["الجنة", "Paradise", "#14808a", "الجنة", "jannah"],
-  ["الدعاء", "Supplication", "#b26a12", "دعاء", "dua"],
-  ["الصلاة", "Prayer", "#a8473f", "الصلاة", "salah"],
-  ["الصيام", "Fasting", "#45559e", "الصيام", "siyam"],
-  ["الزكاة", "Zakah", "#8a6a1f", "الزكاة", "zakah"],
-  ["الحج", "Hajj", "#1f7a5a", "الحج", "hajj"],
-  ["التقوى", "Taqwa", "#2f6aa8", "اتقوا", "taqwa"],
-  ["الشكر", "Gratitude", "#7a4fb0", "الشاكرين", "shukr"],
-  ["العلم", "Knowledge", "#14808a", "العلم", "ilm"],
-  ["اليتامى", "Orphans", "#a8473f", "اليتامى", "orphans"],
-  ["الذكر", "Remembrance", "#45559e", "الذكر", "dhikr"],
-  ["العدل", "Justice", "#8a6a1f", "عدل", "adl"],
+  ["الرحمة", "Mercy", "رحم", "rahmah"],
+  ["الصبر", "Patience", "صبر", "sabr"],
+  ["التوبة", "Repentance", "توب", "tawbah"],
+  ["الجنة", "Paradise", "الجنة", "jannah"],
+  ["الدعاء", "Supplication", "دعاء", "dua"],
+  ["الصلاة", "Prayer", "الصلاة", "salah"],
+  ["الصيام", "Fasting", "الصيام", "siyam"],
+  ["الزكاة", "Zakah", "الزكاة", "zakah"],
+  ["الحج", "Hajj", "الحج", "hajj"],
+  ["التقوى", "Taqwa", "اتقوا", "taqwa"],
+  ["الشكر", "Gratitude", "الشاكرين", "shukr"],
+  ["العلم", "Knowledge", "العلم", "ilm"],
+  ["اليتامى", "Orphans", "اليتامى", "orphans"],
+  ["الذكر", "Remembrance", "الذكر", "dhikr"],
+  ["العدل", "Justice", "عدل", "adl"],
 ];
-const sections: { href: string; icon: Parameters<typeof Icon>[0]["name"]; key: MessageKey; ar: string; en: string; c: string }[] = [
-  { href: "/hifz", icon: "brain", key: "nav.hifz", ar: "حفظ القرآن وتسميعه", en: "Memorize the Quran", c: "#14808a" },
-  { href: "/topics", icon: "tags", key: "nav.topics", ar: "مواضيع القرآن", en: "Quran topics", c: "#1f7a5a" },
-  { href: "/khatma", icon: "khatma", key: "nav.khatma", ar: "ختمة القرآن", en: "Khatma planner", c: "#a8473f" },
-  { href: "/media", icon: "film", key: "nav.media", ar: "صانع فيديو الآيات", en: "Ayah video maker", c: "#9a3f6d" },
-  { href: "/radio", icon: "radio", key: "nav.radio", ar: "إذاعة القرآن", en: "Quran radio", c: "#8a6a1f" },
-  { href: "/reciters", icon: "micVintage", key: "nav.reciters", ar: "القرّاء", en: "Reciters", c: "#2f6aa8" },
-  { href: "/duas", icon: "handHeart", key: "nav.duas", ar: "أدعية القرآن", en: "Duas of the Quran", c: "#7a4fb0" },
-  { href: "/tajweed", icon: "school", key: "nav.tajweed", ar: "تعليم القرآن بالتجويد", en: "Learn the Quran with tajweed", c: "#b0476b" },
-  { href: "/games", icon: "quiz", key: "nav.game", ar: "اختبر حفظك", en: "Test your memorization", c: "#1f7a5a" },
-  { href: "/bookmarks", icon: "bookmark", key: "nav.bookmarks", ar: "الآيات المحفوظة", en: "Saved ayahs", c: "#a8473f" },
-  { href: "/quran/page/1", icon: "mushaf", key: "mushaf.mushaf", ar: "المصحف بالصفحات", en: "Mushaf pages", c: "#14808a" },
-  { href: "/quran/juz", icon: "grid", key: "nav.juz", ar: "الأجزاء والأحزاب", en: "Juz and hizb", c: "#45559e" },
-  { href: "/quran/fahras", icon: "listView", key: "nav.surahIndex", ar: "فهرس السور", en: "Surah index", c: "#2b7d6e" },
-  { href: "/quran/sajdah", icon: "quran", key: "nav.sajdah", ar: "آيات السجدة", en: "Sajdah ayahs", c: "#9a3f6d" },
-  { href: "/hadith", icon: "scrollText", key: "nav.hadith", ar: "الأحاديث", en: "Hadith", c: "#b26a12" },
-  { href: "/adhkar", icon: "beads", key: "nav.adhkar", ar: "الأذكار", en: "Adhkar", c: "#7a4fb0" },
-  { href: "/library", icon: "libraryBooks", key: "nav.library", ar: "مكتبتي", en: "My library", c: "#45559e" },
-];
-// Arabic and English have their own longer names here; the other languages use the site's shared names.
-const sectionName = (s: (typeof sections)[number]) => (ar ? s.ar : locale === "en" ? s.en : w(s.key));
+const sections = SITE_GROUPS.flatMap((g) => g.items).filter((i) => i.href !== "/explore");
 /** The verse's own name in each language, as the page's description has it. */
 const KURSI: Partial<Record<string, string>> = {
   ur: "آیت الکرسی",
@@ -117,7 +97,7 @@ const jsonLd = [{
     itemListElement: sections.map((section, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: sectionName(section),
+      name: w(section.label),
       url: `${siteRoot}${sectionHref(locale, section.href)}`,
     })),
   },
@@ -137,7 +117,29 @@ const jsonLd = [{
     <h1>{title}</h1>
     <p class="lead">{intro}</p>
 
-    <h2 class="section-title">{w("explore.often")}</h2>
+    {/* Every section, in the four groups that stood on the home page until 26 December 2026. */}
+    <h2 class="section-title">{w("explore.all")}</h2>
+    {
+      SITE_GROUPS.map((g) => (
+        <div class="tile-group">
+          <h3 class="tile-group-title">{w(g.title)}</h3>
+          <ul class="tiles plain">
+            {g.items
+              .filter((it) => it.href !== "/explore")
+              .map((it) => (
+                <li>
+                  <a class="tile" href={sectionHref(locale, it.href)}>
+                    <ColorIcon href={it.href} size={53} />
+                    <span>{w(it.label)}</span>
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </div>
+      ))
+    }
+
+    <h2 class="section-title often">{w("explore.often")}</h2>
     <ul class="ex-grid plain">
       {
         passages.map((p) => (
@@ -160,9 +162,9 @@ const jsonLd = [{
     <p class="muted">{w("explore.topicsNote")}</p>
     <ul class="ex-topics plain">
       {
-        TOPICS.map((tp, i) => (
+        TOPICS.map((tp) => (
           <li>
-            <a class="topic" href={`/${locale}/topics/${tp.slug}`} style={`--c:${["#1f7a5a", "#2f6aa8", "#7a4fb0", "#b26a12", "#14808a", "#a8473f", "#45559e", "#8a6a1f"][i % 8]}`}>
+            <a class="topic" href={`/${locale}/topics/${tp.slug}`}>
               {topicName(tp.slug, locale)}
             </a>
           </li>
@@ -172,26 +174,10 @@ const jsonLd = [{
     <h3>{w("explore.word")}</h3>
     <ul class="ex-topics plain">
       {
-        topics.map(([a, e, c, q, slug]) => (
+        topics.map(([a, e, q, slug]) => (
           <li>
-            <a class="topic" href={`/${locale}/search?q=${encodeURIComponent(q ?? "")}`} style={`--c:${c}`}>
+            <a class="topic" href={`/${locale}/search?q=${encodeURIComponent(q ?? "")}`}>
               {ar ? a : locale === "en" ? e : topicName(slug!, locale)}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-
-    <h2 class="section-title">{w("explore.all")}</h2>
-    <ul class="ex-grid plain">
-      {
-        sections.map((s) => (
-          <li>
-            <a class="card ex-sec" href={sectionHref(locale, s.href)} style={`--c:${s.c}`}>
-              <span class="ex-icon" aria-hidden="true">
-                <ColorIcon href={s.href} size={28} />
-              </span>
-              <strong>{sectionName(s)}</strong>
             </a>
           </li>
         ))
@@ -214,8 +200,7 @@ const jsonLd = [{
   .ex-grid > li {
     display: grid;
   }
-  .ex-pass,
-  .ex-sec {
+  .ex-pass {
     display: flex;
     align-items: center;
     gap: var(--space-3);
@@ -225,8 +210,7 @@ const jsonLd = [{
     border: 1px solid var(--color-border);
     min-block-size: 4.4rem;
   }
-  .ex-pass:hover,
-  .ex-sec:hover {
+  .ex-pass:hover {
     border-color: var(--c, var(--color-accent));
   }
   .ex-pass .sn-c {
@@ -239,20 +223,74 @@ const jsonLd = [{
     display: block;
     font-size: var(--text-sm);
   }
-  .ex-icon {
-    display: grid;
-    place-items: center;
-    inline-size: 2.6rem;
-    block-size: 2.6rem;
-    flex: none;
-    border-radius: var(--radius-md);
-    background: none;
-    color: color-mix(in srgb, var(--c) var(--tint, 78%), var(--color-text));
+  .often {
+    margin-block-start: var(--space-6);
   }
-  .ex-icon :global(.cicon) {
-    inline-size: 2.2rem;
-    block-size: 2.2rem;
-    filter: drop-shadow(0 3px 5px rgb(60 40 20 / 0.18));
+  .tiles {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0;
+  }
+  @media (min-width: 56rem) {
+    .tiles {
+      grid-template-columns: repeat(8, 1fr);
+    }
+  }
+  @media (max-width: 40rem) {
+    .tiles {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-2);
+    }
+  }
+  .tiles > li {
+    display: grid;
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-1) var(--space-2);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: var(--text-sm);
+    text-align: center;
+    transition: transform var(--motion-normal) var(--easing);
+  }
+  .tile :global(.cicon) {
+    inline-size: 3.3rem;
+    block-size: 3.3rem;
+  }
+  /* The pictures stand still (owner request 2026-12-26: their float read as a tremble). A tile only answers a
+     press, and lifts a little under a mouse; a finger leaves no hover behind on a phone. */
+  .tile:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tile:hover:not(:active) {
+      transform: translateY(-2px);
+    }
+  }
+  .tile-group + .tile-group {
+    margin-block-start: var(--space-3);
+  }
+  .tile-group-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 var(--space-2);
+    font-size: var(--text-md);
+    color: var(--color-text-muted);
+  }
+  .tile-group-title::after {
+    content: "";
+    flex: 1;
+    block-size: 1px;
+    background: var(--color-border);
   }
   .ex-topics {
     display: flex;
@@ -271,7 +309,7 @@ const jsonLd = [{
     text-decoration: none;
   }
   .topic:hover {
-    background: var(--c);
-    color: #fff;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
   }
 </style>

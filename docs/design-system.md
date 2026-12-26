@@ -4,14 +4,17 @@ Source of truth: `packages/design-system/src/tokens.ts` → CSS variables via `t
 
 ## Brand
 
-| Token        | Value     | Use                                                                       |
-| ------------ | --------- | ------------------------------------------------------------------------- |
-| Deep Emerald | `#123F35` | header band, logo field                                                   |
-| Jade         | `#16866C` | brand accent (UI uses `primary #0F6E58` / dark `#4CC3A1` for AA contrast) |
-| Warm Gold    | `#D3B77A` | logo arch, tagline on emerald, verse markers in dark theme                |
-| Ivory        | `#F6F2E9` | page background (light)                                                   |
+| Token   | Value                  | Use                                                                                                    |
+| ------- | ---------------------- | ------------------------------------------------------------------------------------------------------ |
+| Emerald | `#08665C`              | the one main colour: buttons, the player, the current place (dark: `#6FD3C3`); links `#075C54`         |
+| Ground  | `#0D8374` to `#064C45` | the whole home page, top to foot; white words are readable on all of it (dark: `#0A6256` to `#032B27`) |
+| Night   | `#04332E`              | the dark ground behind the logo                                                                        |
+| Gold    | `#F7AC1F`              | small touches only, never text on white (gold text: `#9A5F00`, `#F0B94A`)                              |
+| Mint    | `#6FD3C3`              | the emerald on dark grounds                                                                            |
 
-**Logo:** geometric mihrab arch containing the letter م (`apps/website/src/components/Logo.astro`, `public/favicon.svg`). Decorative patterns are deliberately not used.
+Everything else is grey. Owner choice of 26 December 2026.
+
+**Logo:** a mihrab standing on an open mushaf with a jewel inside it (`apps/website/src/components/Wordmark.astro`).
 
 ## Typography
 
@@ -25,7 +28,7 @@ Scale: xs 0.8125 · sm 0.9375 · md 1.0625 · lg 1.25 · xl 1.5 · 2xl 2 · 3xl 
 
 ## Themes
 
-Light (ivory) and dark (deep green-black). Follows the OS preference unless the person chooses; choice stored on the device.
+Light (white, the default on every page), dark, and "auto", which is light with warm cream reading colours on Quran and book pages. The choice is stored on the device.
 
 ## Layout and components
 

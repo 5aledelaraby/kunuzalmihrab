@@ -28,9 +28,9 @@ export const TOURS: readonly Tour[] = [
     id: "home",
     path: /^$/,
     steps: [
-      ["[data-hero-play]", "home.listen"],
-      [".hero-search", "home.search"],
-      ["[data-tiles-root] .tiles", "home.sections"],
+      ["[data-hear]", "home.listen"],
+      [".find, .main-nav a[href$='/search']", "home.search"],
+      [".more", "home.sections"],
       [".tab-more > summary", "home.more"],
       ["[data-open-site-settings]", "home.settings"],
     ],

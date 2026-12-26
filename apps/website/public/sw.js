@@ -9,7 +9,7 @@
 //   page (src/lib/offline-audio.ts) and played from there, with byte ranges, also offline.
 // Bump VERSION to drop every saved copy on the next visit.
 
-const VERSION = "kunuz-v2"; // cache names; keep in step with src/scripts/offline-warm.ts
+const VERSION = "kunuz-v3"; // cache names; keep in step with src/scripts/offline-warm.ts
 const PAGES = `${VERSION}-pages`;
 const STATIC = `${VERSION}-static`;
 const AUDIO = "kunuz-audio"; // survives VERSION changes: downloads are the listener's
@@ -143,7 +143,7 @@ const isPage = (path) => Object.hasOwn(WORDS, languageOf(path)) && !/\.[a-z0-9]{
 function offlinePage(path) {
   const l = Object.hasOwn(WORDS, languageOf(path)) ? languageOf(path) : "ar";
   const [title, text, quran, home] = WORDS[l];
-  const html = `<!doctype html><html lang="${l}" dir="${RTL.includes(l) ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f1e7;color:#1d2a24;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}main{max-width:28rem;padding:2rem;text-align:center}h1{color:#0f3d2e;font-size:1.5rem}p{line-height:1.8;color:#4a564f}a{display:inline-block;margin:.4rem;padding:.7rem 1.3rem;border-radius:999px;background:#12705a;color:#fff;text-decoration:none;font-weight:600}a.alt{background:transparent;color:#12705a;border:1px solid #12705a}</style></head><body><main><h1>${title}</h1><p>${text}</p><a href="/${l}/quran">${quran}</a><a class="alt" href="/${l}">${home}</a></main></body></html>`;
+  const html = `<!doctype html><html lang="${l}" dir="${RTL.includes(l) ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;color:#15201e;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}main{max-width:28rem;padding:2rem;text-align:center}h1{color:#075c54;font-size:1.5rem}p{line-height:1.8;color:#52605d}a{display:inline-block;margin:.4rem;padding:.7rem 1.3rem;border-radius:999px;background:#08665c;color:#fff;text-decoration:none;font-weight:600}a.alt{background:transparent;color:#08665c;border:1px solid #08665c}</style></head><body><main><h1>${title}</h1><p>${text}</p><a href="/${l}/quran">${quran}</a><a class="alt" href="/${l}">${home}</a></main></body></html>`;
   return new Response(html, {
     status: 200,
     headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },

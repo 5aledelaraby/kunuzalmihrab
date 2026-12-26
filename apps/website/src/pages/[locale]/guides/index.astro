@@ -5,7 +5,6 @@ import Base from "../../../layouts/Base.astro";
 import { articleText, articleWords } from "../../../lib/articles-i18n";
 import { GUIDES } from "../../../lib/guides";
 import { HIFZ_ARTICLES } from "../../../lib/hifz-articles";
-import { sectionStyle } from "../../../lib/section-style";
 import { ARTICLE_LOCALES, SITE_URL, assertLocale } from "../../../lib/site";
 
 export function getStaticPaths() {
@@ -21,11 +20,11 @@ const description = L(
 const groups = [
   {
     name: L("الحفظ والتسميع", "Memorizing and reciting"),
-    items: HIFZ_ARTICLES.map((a) => ({ href: `/${locale}/hifz/${a.slug}`, t: articleText(a, "hifz", locale), c: sectionStyle("/hifz").c })),
+    items: HIFZ_ARTICLES.map((a) => ({ href: `/${locale}/hifz/${a.slug}`, t: articleText(a, "hifz", locale) })),
   },
   {
     name: L("أقسام الموقع", "The site's sections"),
-    items: GUIDES.map((g) => ({ href: `/${locale}/guides/${g.slug}`, t: articleText(g, "guides", locale), c: sectionStyle(g.open).c })),
+    items: GUIDES.map((g) => ({ href: `/${locale}/guides/${g.slug}`, t: articleText(g, "guides", locale) })),
   },
 ];
 const siteRoot = SITE_URL.endsWith("/") ? SITE_URL.slice(0, -1) : SITE_URL;
@@ -60,7 +59,7 @@ const jsonLd = [{
           <h2>{g.name}</h2>
           <ul class="plain guide-list">
             {g.items.map((i) => (
-              <li style={`--c:${i.c}`}>
+              <li>
                 <a class="card guide side-bar" href={i.href}>
                   <strong>{i.t.title}</strong>
                   <span>{i.t.description}</span>

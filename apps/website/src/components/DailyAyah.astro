@@ -1,0 +1,197 @@
+---
+/**
+ * The ayah of the day: a new one every day, with its meaning, to hear or to share. It opened the home page
+ * until the owner's brief of 26 December 2026; it stands at the top of the Quran page since then.
+ */
+import { t, type Locale } from "@mihrab/i18n";
+import { jsonLdScript } from "@mihrab/seo";
+import { ayahsNear } from "../lib/daily";
+import { surahs } from "../lib/data";
+import { surahName } from "../lib/names";
+import { policy } from "../lib/site";
+import Icon from "./Icon.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const names = surahs.map((s) => surahName(s, locale));
+---
+
+<section class="card daily" data-daily data-loading data-names={JSON.stringify(names)} aria-labelledby="daily-title">
+  <div class="daily-head">
+    <h2 id="daily-title">
+      <Icon name="sparkle" />
+      {t(locale, "home.daily")}
+    </h2>
+    <a class="daily-ref" data-daily-ref href={`/${locale}/quran`} />
+  </div>
+  <p class="daily-text" lang="ar" dir="rtl" data-daily-text />
+  <p class="daily-tafsir" data-daily-tafsir />
+  <div class="daily-actions">
+    {policy.reciters && (
+      <button type="button" class="btn btn-primary" data-daily-play>
+        <Icon name="play" />
+        {t(locale, "home.dailyListen")}
+      </button>
+    )}
+    <button type="button" class="btn" data-daily-share>
+      {t(locale, "home.dailyShare")}
+    </button>
+  </div>
+</section>
+<script is:inline type="application/json" id="daily-near" set:html={jsonLdScript(ayahsNear(new Date()))} />
+<script is:inline>
+  // The ayah of the day stands on the first screen, so its words are written before the first paint when they
+  // came with the page (lib/daily.ts), and as soon as its file comes otherwise. That file is asked for here,
+  // while the page is still being read; the page's script does the rest (its meaning and its buttons).
+  (function () {
+    var now = new Date();
+    var day = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 0)) / 864e5);
+    var asked = fetch("/data/daily/" + day + ".json").then(function (r) {
+      return r.ok ? r.json() : Promise.reject(r.status);
+    });
+    window.kunuzDaily = asked;
+    var place = document.querySelector("[data-daily-text]");
+    if (!place) return;
+    place.textContent = JSON.parse(document.getElementById("daily-near").textContent)[day] || "";
+    asked.then(
+      function (v) {
+        if (!place.textContent) place.textContent = v.text;
+      },
+      function () {},
+    );
+  })();
+</script>
+
+<script>
+  import { ayahPath } from "../lib/ayah-link";
+  import { flash } from "../lib/flash";
+  import { withoutElements } from "../lib/html-text";
+  import { qget, type QVerse } from "../lib/qcom";
+  import { LOCALE_TRANSLATION } from "../lib/qf-translations";
+  import { ui, uiNumber } from "../lib/ui-text";
+
+  /** The meaning of an ayah in the page's language, as on the surah pages; null when it is not there in time. */
+  async function meaning(key: string, lang: string): Promise<string | null> {
+    const id = LOCALE_TRANSLATION[lang];
+    if (!id) return null;
+    const late = new Promise<null>((done) => window.setTimeout(() => done(null), 3000));
+    const own = qget<{ verse: QVerse }>(`/verses/by_key/${key}?translations=${id}`)
+      .then((b) => b.verse.translations?.[0]?.text ?? "")
+      .then((html) => new DOMParser().parseFromString(withoutElements(html, "sup"), "text/html").body.textContent.trim() || null)
+      .catch(() => null);
+    return Promise.race([own, late]);
+  }
+
+  async function daily(lang: string) {
+    const ar = lang === "ar";
+    const box = document.querySelector<HTMLElement>("[data-daily]");
+    if (!box) return;
+    const names = JSON.parse(box.dataset.names ?? "[]") as string[];
+    try {
+      // Asked for by the small script right after the card.
+      const v = (await (window as unknown as { kunuzDaily: Promise<unknown> }).kunuzDaily) as {
+        key: string;
+        surah: number;
+        ayah: number;
+        surahAr: string;
+        surahEn: string;
+        text: string;
+        tafsir: string | null;
+        translation: string | null;
+      };
+      box.querySelector<HTMLElement>("[data-daily-text]")!.textContent = v.text;
+      const ref = box.querySelector<HTMLAnchorElement>("[data-daily-ref]")!;
+      const name = names[v.surah - 1] ?? v.surahEn;
+      ref.textContent = ar ? `سورة ${v.surahAr} · ${uiNumber(v.ayah)}` : `${name} ${uiNumber(v.surah)}:${uiNumber(v.ayah)}`;
+      ref.href = ayahPath(v.surah, v.ayah);
+      const own = ar || lang === "en" ? null : await meaning(v.key, lang);
+      const note = ar ? v.tafsir : (own ?? v.translation);
+      const tf = box.querySelector<HTMLElement>("[data-daily-tafsir]")!;
+      tf.textContent = note ?? "";
+      tf.dir = "auto";
+      tf.lang = ar || own ? lang : "en";
+      const play = box.querySelector<HTMLElement>("[data-daily-play]");
+      if (play) play.dataset.playAyah = v.key;
+      const share = box.querySelector<HTMLButtonElement>("[data-daily-share]")!;
+      share.onclick = async () => {
+        const text = `${v.text}\n— ${ar ? `سورة ${v.surahAr} (${v.ayah})` : `${name} ${v.key}`}\n${location.origin}${ayahPath(v.surah, v.ayah)}`;
+        try {
+          if (navigator.share) await navigator.share({ text });
+          else {
+            await navigator.clipboard.writeText(text);
+            flash(share, `✓ ${ui("common.copied")}`);
+          }
+        } catch {
+          // the visitor closed the share sheet
+        }
+      };
+      delete box.dataset.loading;
+    } catch {
+      box.hidden = true;
+    }
+  }
+
+  document.addEventListener("astro:page-load", () => void daily(document.documentElement.lang || "ar"));
+</script>
+
+<style>
+  .daily[data-loading] .daily-text {
+    min-block-size: 6rem;
+  }
+  .daily[data-loading] .daily-tafsir {
+    min-block-size: 5rem;
+  }
+  .daily[data-loading] .daily-text,
+  .daily[data-loading] .daily-tafsir {
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  }
+  .daily {
+    display: grid;
+    gap: var(--space-3);
+    margin-block: 0 var(--space-4);
+  }
+  .daily-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .daily-head h2 {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    font-size: var(--text-md);
+    color: var(--color-accent);
+  }
+  .daily-head h2 :global(svg) {
+    inline-size: 1rem;
+  }
+  .daily-ref {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+  .daily-text {
+    margin: 0;
+    font-family: var(--font-quran);
+    font-size: 1.6rem;
+    line-height: 2.1;
+    color: var(--color-quran-text);
+    text-align: center;
+  }
+  .daily-tafsir {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.9;
+    color: var(--color-text-muted);
+  }
+  .daily-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+</style>

@@ -7,7 +7,7 @@
   z-index: 50;
   background: var(--color-surface);
   border-block-start: 1px solid var(--color-border);
-  box-shadow: 0 -6px 24px rgb(60 40 20 / 0.08);
+  box-shadow: 0 -6px 24px rgb(16 24 48 / 0.08);
   padding: 0 var(--space-3) calc(var(--space-1) + env(safe-area-inset-bottom));
 }
 @media (max-width: 48rem) {
@@ -36,7 +36,7 @@
   block-size: 4px;
   background: linear-gradient(
     to right,
-    var(--color-quran-text) var(--p),
+    var(--color-primary) var(--p),
     color-mix(in srgb, var(--color-text) 14%, transparent) var(--p)
   );
   border-radius: 2px;
@@ -48,7 +48,7 @@
 }
 .player-range::-moz-range-progress {
   block-size: 4px;
-  background: var(--color-quran-text);
+  background: var(--color-primary);
 }
 .player-range::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -56,14 +56,14 @@
   block-size: 14px;
   margin-block-start: -5px;
   border-radius: 50%;
-  background: var(--color-quran-text);
+  background: var(--color-primary);
   border: 2px solid var(--color-surface);
 }
 .player-range::-moz-range-thumb {
   inline-size: 12px;
   block-size: 12px;
   border-radius: 50%;
-  background: var(--color-quran-text);
+  background: var(--color-primary);
   border: 2px solid var(--color-surface);
 }
 
@@ -144,7 +144,7 @@
   flex: none;
   padding: 0.05rem 0.5rem;
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, #c9a24f 22%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 14%, transparent);
   color: var(--color-text);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -193,6 +193,7 @@
   block-size: 1.5rem;
 }
 .pbtn.play {
+  color: var(--color-primary);
   inline-size: 3rem;
   block-size: 3rem;
 }
@@ -392,7 +393,7 @@
 :root[dir="rtl"] .player-range::-webkit-slider-runnable-track {
   background: linear-gradient(
     to left,
-    var(--color-quran-text) var(--p),
+    var(--color-primary) var(--p),
     color-mix(in srgb, var(--color-text) 14%, transparent) var(--p)
   );
 }
@@ -423,9 +424,13 @@
   padding: var(--space-3) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom));
   border-radius: 1.4rem 1.4rem 0 0;
   background:
-    radial-gradient(100% 50% at 50% 0%, color-mix(in srgb, #c9a24f 16%, transparent), transparent 70%),
+    radial-gradient(
+      100% 50% at 50% 0%,
+      color-mix(in srgb, var(--color-gold) 16%, transparent),
+      transparent 70%
+    ),
     var(--color-bg);
-  box-shadow: 0 -16px 50px rgb(30 20 10 / 0.25);
+  box-shadow: 0 -16px 50px rgb(16 24 48 / 0.25);
   text-align: center;
   animation: np-up 220ms var(--easing, ease-out);
 }
@@ -492,7 +497,7 @@
   padding: var(--space-3);
   border-radius: var(--radius-lg);
   background: color-mix(in srgb, var(--color-surface) 80%, transparent);
-  border: 1px solid color-mix(in srgb, #c9a24f 30%, var(--color-border));
+  border: 1px solid color-mix(in srgb, var(--color-gold) 30%, var(--color-border));
 }
 .np-ayah-link {
   display: grid;
@@ -510,8 +515,8 @@
 }
 .np-ayah:has(.np-ayah-link:hover),
 .np-ayah:has(.np-ayah-link:focus-visible) {
-  border-color: color-mix(in srgb, #c9a24f 70%, var(--color-border));
-  background: color-mix(in srgb, #c9a24f 10%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--color-gold) 70%, var(--color-border));
+  background: color-mix(in srgb, var(--color-gold) 10%, var(--color-surface));
 }
 .np-ayah-link:focus-visible {
   outline: none;
@@ -589,7 +594,7 @@
   border-radius: 50%;
   background: var(--color-primary);
   color: var(--color-on-primary, #fff);
-  box-shadow: 0 8px 22px rgb(60 40 20 / 0.25);
+  box-shadow: 0 8px 22px rgb(16 24 48 / 0.25);
 }
 .np-play svg {
   inline-size: 2.2rem;
@@ -606,7 +611,7 @@
   margin-block-start: var(--space-2);
   padding: 0.7rem 1.3rem;
   border-radius: var(--radius-pill);
-  border: 1px solid color-mix(in srgb, #c9a24f 45%, var(--color-border));
+  border: 1px solid color-mix(in srgb, var(--color-gold) 45%, var(--color-border));
   color: var(--color-text);
   text-decoration: none;
   font-weight: 700;
@@ -627,13 +632,13 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.5rem 1rem;
-  border: 1px solid color-mix(in srgb, #c9a24f 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
   border-radius: var(--radius-pill);
   background: var(--color-primary);
   color: var(--color-on-primary, #fff);
   font: inherit;
   font-size: var(--text-sm);
   font-weight: 700;
-  box-shadow: 0 8px 22px rgb(30 20 10 / 0.25);
+  box-shadow: 0 8px 22px rgb(16 24 48 / 0.25);
   cursor: pointer;
 }

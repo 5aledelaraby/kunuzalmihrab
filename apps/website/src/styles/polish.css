@@ -79,8 +79,8 @@ main a:hover,
 /* ----- Cards ----- */
 main .card {
   box-shadow:
-    0 1px 2px rgb(20 33 28 / 0.05),
-    0 10px 24px -18px rgb(20 33 28 / 0.28);
+    0 1px 2px rgb(16 24 48 / 0.05),
+    0 10px 24px -18px rgb(16 24 48 / 0.28);
 }
 :root[data-theme="dark"] main .card {
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
@@ -88,8 +88,8 @@ main .card {
 @media (hover: hover) {
   main :is(a, button).card:hover {
     box-shadow:
-      0 2px 4px rgb(20 33 28 / 0.05),
-      0 16px 32px -18px rgb(20 33 28 / 0.38);
+      0 2px 4px rgb(16 24 48 / 0.05),
+      0 16px 32px -18px rgb(16 24 48 / 0.38);
   }
 }
 main :is(a, button).card:active {
@@ -195,7 +195,7 @@ html.is-going::before {
   inset-inline: 0;
   z-index: 95;
   block-size: 3px;
-  background: linear-gradient(90deg, #c9a24f, var(--color-primary));
+  background: linear-gradient(90deg, var(--color-gold), var(--color-primary));
   transform: scaleX(0.7);
   transform-origin: left;
   pointer-events: none;
@@ -237,7 +237,7 @@ html[dir="rtl"].is-going::before {
   }
   /* Cards settle into place as they come up the screen. They are never faded, so nothing waits to be read. */
   @supports (animation-timeline: view()) {
-    main :is(.daily, .home-topics, .now > li, .pillars > li, .hb-col, .guide-list > li, .en-section) {
+    main :is(.hb-col, .guide-list > li, .en-section) {
       animation: settle linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 80%;
@@ -260,7 +260,7 @@ html[dir="rtl"].is-going::before {
     box-shadow: 0 0 0 transparent;
   }
   to {
-    box-shadow: 0 12px 28px -22px rgb(20 33 28 / 0.55);
+    box-shadow: 0 12px 28px -22px rgb(16 24 48 / 0.55);
   }
 }
 @keyframes settle {

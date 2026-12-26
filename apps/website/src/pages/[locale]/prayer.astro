@@ -666,10 +666,10 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     margin-block: var(--space-4);
     padding: var(--space-5) var(--space-4);
     border-radius: var(--radius-lg);
-    background: linear-gradient(150deg, color-mix(in srgb, #2f6aa8 70%, #fff), #2f6aa8 55%, color-mix(in srgb, #2f6aa8 75%, #000));
+    background: linear-gradient(150deg, #0f7f71, #08665c 55%, #064c45);
     color: #fff;
     text-align: center;
-    box-shadow: 0 12px 30px -12px rgb(47 106 168 / 0.6);
+    box-shadow: 0 12px 30px -12px rgb(6 76 69 / 0.6);
   }
   .pr-next[hidden] {
     display: none;
@@ -703,12 +703,12 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     font-size: var(--text-lg);
   }
   .pr-list li.is-next {
-    border-color: #2f6aa8;
-    box-shadow: 0 0 0 2px color-mix(in srgb, #2f6aa8 30%, transparent);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 30%, transparent);
   }
   .pr-list li.is-now .pr-name::after {
     content: " •";
-    color: #2f6aa8;
+    color: var(--color-primary);
   }
   .pr-name {
     font-weight: 700;
@@ -749,7 +749,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
   .pr-turn {
     margin: 0;
     font-weight: 700;
-    color: color-mix(in srgb, #1f7a5a var(--tint, 78%), var(--color-text));
+    color: color-mix(in srgb, var(--color-primary) var(--tint, 78%), var(--color-text));
   }
   .pr-dist {
     display: flex;
@@ -788,7 +788,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     border-radius: 50%;
     background:
       radial-gradient(circle, var(--color-bg) 55%, transparent 56%),
-      conic-gradient(from var(--north), var(--color-border) 0 88deg, #c9a24f 88deg 92deg, var(--color-border) 92deg 178deg, #c9a24f 178deg 182deg, var(--color-border) 182deg 268deg, #c9a24f 268deg 272deg, var(--color-border) 272deg);
+      conic-gradient(from var(--north), var(--color-border) 0 88deg, var(--color-gold) 88deg 92deg, var(--color-border) 92deg 178deg, var(--color-gold) 178deg 182deg, var(--color-border) 182deg 268deg, var(--color-gold) 268deg 272deg, var(--color-border) 272deg);
     box-shadow: inset 0 0 0 1px var(--color-border), 0 10px 30px -14px rgb(0 0 0 / 0.3);
   }
   /* North is the letter itself, in the middle of the ring. */
@@ -799,7 +799,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     inset-inline: 0;
     font-weight: 700;
     line-height: 1;
-    color: color-mix(in srgb, #a8473f var(--tint, 85%), var(--color-text));
+    color: color-mix(in srgb, var(--color-danger) var(--tint, 85%), var(--color-text));
     transform-origin: 50% calc(var(--dial) / 2 - var(--in));
     transform: rotate(var(--north));
   }
@@ -815,7 +815,7 @@ const order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;
     inset-block: 0.4rem 50%;
     inline-size: 0.35rem;
     border-radius: 1rem;
-    background: linear-gradient(#1f7a5a, color-mix(in srgb, #1f7a5a 40%, transparent));
+    background: linear-gradient(var(--color-primary), color-mix(in srgb, var(--color-primary) 40%, transparent));
   }
   .pr-kaaba {
     position: relative;
