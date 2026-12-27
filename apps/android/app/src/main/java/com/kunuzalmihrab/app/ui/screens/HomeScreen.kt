@@ -67,7 +67,7 @@ fun HomeScreen(onOpenSurah: (Int) -> Unit) {
         Hero()
         ReadingCard(state.reading, onOpenSurah)
         ListeningCard(state.listening)
-        GoalCard(state.goal, state.versesToday) { kind, target ->
+        GoalCard(state.goal, state.versesToday, state.minutesToday) { kind, target ->
             scope.launch { repository.setGoal(kind, target) }
         }
         FavouritesCard(state.favourites)
@@ -184,7 +184,12 @@ private fun ListeningCard(listening: ListenPositionEntity?) {
 }
 
 @Composable
-private fun GoalCard(goal: DailyGoalEntity, versesToday: Int, onPick: (String, Int) -> Unit) {
+private fun GoalCard(
+    goal: DailyGoalEntity,
+    versesToday: Int,
+    minutesToday: Int,
+    onPick: (String, Int) -> Unit,
+) {
     val colors = mihrabColors
     val options = listOf(
         Triple("verses", 10, R.string.goal_verses_10),
@@ -207,7 +212,7 @@ private fun GoalCard(goal: DailyGoalEntity, versesToday: Int, onPick: (String, I
                 )
             }
         }
-        val done = if (goal.kind == "verses") versesToday else 0
+        val done = if (goal.kind == "verses") versesToday else minutesToday
         Text(
             text = stringResource(R.string.dash_goal_progress, number(done), number(goal.target)),
             style = MaterialTheme.typography.titleMedium,

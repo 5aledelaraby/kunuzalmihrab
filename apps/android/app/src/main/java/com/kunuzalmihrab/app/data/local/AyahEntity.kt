@@ -17,6 +17,13 @@ data class ReadMarkEntity(
     val maxAyah: Int,
 )
 
+/** Minutes listened on a given day, which is what a minutes goal counts. */
+@Entity(tableName = "listen_marks", primaryKeys = ["day"])
+data class ListenMarkEntity(
+    val day: String,
+    val minutes: Int,
+)
+
 @Dao
 interface ReadMarkDao {
 
@@ -28,4 +35,10 @@ interface ReadMarkDao {
 
     @Upsert
     suspend fun saveMark(mark: ReadMarkEntity)
+
+    @Query("INSERT INTO listen_marks(day, minutes) VALUES(:day, 1) ON CONFLICT(day) DO UPDATE SET minutes = minutes + 1")
+    suspend fun addListenedMinute(day: String)
+
+    @Query("SELECT minutes FROM listen_marks WHERE day = :day")
+    fun observeMinutes(day: String): Flow<Int?>
 }

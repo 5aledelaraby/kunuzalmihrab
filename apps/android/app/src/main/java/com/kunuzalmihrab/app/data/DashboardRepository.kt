@@ -20,6 +20,8 @@ data class DashboardState(
     val favourites: Int = 0,
     /** Verses reached today, summed from the marks the reader leaves as it moves. */
     val versesToday: Int = 0,
+    /** Minutes listened today. */
+    val minutesToday: Int = 0,
 )
 
 class DashboardRepository(
@@ -35,13 +37,15 @@ class DashboardRepository(
         progress.observeGoal(),
         bookmarks.observeAll(),
         marks.observeMarks(today()),
-    ) { reading, listening, goal, allBookmarks, dayMarks ->
+        marks.observeMinutes(today()),
+    ) { reading, listening, goal, allBookmarks, dayMarks, minutes ->
         DashboardState(
             reading = reading,
             listening = listening,
             goal = goal ?: DailyGoalEntity(),
             favourites = allBookmarks.size,
             versesToday = dayMarks.sumOf { it.maxAyah },
+            minutesToday = minutes ?: 0,
         )
     }
 
@@ -55,6 +59,11 @@ class DashboardRepository(
                 positionMs = positionMs,
             ),
         )
+    }
+
+    /** One minute of listening, counted towards a minutes goal. */
+    suspend fun addListeningMinute() {
+        marks.addListenedMinute(today())
     }
 
     suspend fun setGoal(kind: String, target: Int) {
