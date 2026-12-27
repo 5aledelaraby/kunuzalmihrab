@@ -38,6 +38,7 @@ import com.kunuzalmihrab.app.ui.screens.LibraryScreen
 import com.kunuzalmihrab.app.ui.screens.MoreScreen
 import com.kunuzalmihrab.app.ui.screens.QuranScreen
 import com.kunuzalmihrab.app.ui.screens.SearchScreen
+import com.kunuzalmihrab.app.ui.screens.PlayerScreen
 import com.kunuzalmihrab.app.ui.screens.ReaderScreen
 import com.kunuzalmihrab.app.ui.theme.Brand
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
@@ -66,6 +67,10 @@ data object MoreKey : NavKey
 @Serializable
 data class SurahKey(val number: Int) : NavKey
 
+/** Listening to one surah, opened from the reader. */
+@Serializable
+data class PlayerKey(val surah: Int, val surahName: String) : NavKey
+
 enum class Destination(val key: NavKey, val labelRes: Int, val icon: ImageVector) {
     Home(HomeKey, R.string.nav_home, Icons.Outlined.Home),
     Quran(QuranKey, R.string.nav_quran, Icons.Outlined.MenuBook),
@@ -87,6 +92,7 @@ private val navConfiguration = SavedStateConfiguration {
             subclass(LibraryKey::class)
             subclass(MoreKey::class)
             subclass(SurahKey::class)
+            subclass(PlayerKey::class)
         }
     }
 }
@@ -163,7 +169,16 @@ fun MihrabApp() {
                 entry<SearchKey> { SearchScreen() }
                 entry<LibraryKey> { LibraryScreen() }
                 entry<MoreKey> { MoreScreen() }
-                entry<SurahKey> { key -> ReaderScreen(number = key.number, onBack = { goBack() }) }
+                entry<SurahKey> { key ->
+                    ReaderScreen(
+                        number = key.number,
+                        onBack = { goBack() },
+                        onListen = { name -> backStack.add(PlayerKey(key.number, name)) },
+                    )
+                }
+                entry<PlayerKey> { key ->
+                    PlayerScreen(surah = key.surah, surahName = key.surahName, onBack = { goBack() })
+                }
             },
         )
     }

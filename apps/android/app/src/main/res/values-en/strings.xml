@@ -63,4 +63,12 @@
     <string name="reader_tafsir">Tafsir</string>
     <string name="more_translation_title">Translation</string>
     <string name="more_translation_body">Show the translation under each ayah in the mushaf.</string>
+    <string name="player_title">Listening to %1$s</string>
+    <string name="player_reciter_title">Reciter</string>
+    <string name="player_play">Play</string>
+    <string name="player_speed">Speed</string>
+    <string name="player_sleep">Sleep timer</string>
+    <string name="player_sleep_off">Off</string>
+    <string name="player_sleep_minutes">%1$s min</string>
+    <string name="player_open">Listen</string>
 </resources>

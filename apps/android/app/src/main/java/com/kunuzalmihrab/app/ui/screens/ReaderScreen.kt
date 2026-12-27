@@ -18,6 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.Headphones
 import androidx.compose.material.icons.outlined.Notes
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -75,7 +76,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ReaderScreen(number: Int, onBack: () -> Unit) {
+fun ReaderScreen(number: Int, onBack: () -> Unit, onListen: (String) -> Unit = {}) {
     val colors = mihrabColors
     val reader = AppGraph.reader
     val quran = AppGraph.quran
@@ -118,6 +119,13 @@ fun ReaderScreen(number: Int, onBack: () -> Unit) {
                     }
                 },
                 actions = {
+                    IconButton(onClick = { onListen(surah?.nameArabic.orEmpty()) }) {
+                        Icon(
+                            imageVector = Icons.Outlined.Headphones,
+                            contentDescription = stringResource(R.string.player_open),
+                            tint = colors.primary,
+                        )
+                    }
                     IconButton(onClick = { scope.launch { AppGraph.settings.setShowTranslation(!showTranslation) } }) {
                         Icon(
                             imageVector = Icons.Outlined.Translate,

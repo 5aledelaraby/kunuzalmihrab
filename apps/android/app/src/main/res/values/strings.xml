@@ -63,4 +63,12 @@
     <string name="reader_tafsir">التفسير</string>
     <string name="more_translation_title">الترجمة</string>
     <string name="more_translation_body">إظهار ترجمة الآيات تحت كل آية في المصحف.</string>
+    <string name="player_title">الاستماع إلى %1$s</string>
+    <string name="player_reciter_title">القارئ</string>
+    <string name="player_play">تشغيل</string>
+    <string name="player_speed">السرعة</string>
+    <string name="player_sleep">مؤقت النوم</string>
+    <string name="player_sleep_off">بدون</string>
+    <string name="player_sleep_minutes">%1$s دقيقة</string>
+    <string name="player_open">الاستماع</string>
 </resources>
