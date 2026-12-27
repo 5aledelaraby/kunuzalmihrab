@@ -48,24 +48,10 @@ jobs:
             sleep 12
             adb exec-out screencap -p > shots/02-home.png
 
-            # Pixel 6 profile is 1080x2400; the tap row is the bottom bar's icon line. Fixed values
-            # because this runner executes each script line in its own shell, so variables do not carry.
-            Y=2248
-            X1=108; X2=324; X3=540; X4=756; X5=972
-
-            adb shell input tap $X2 $Y
-            sleep 3
-            adb exec-out screencap -p > shots/03-quran.png
-
-            adb shell input tap $X4 $Y
-            sleep 3
-            adb exec-out screencap -p > shots/04-library.png
-
-            adb shell input tap $X5 $Y
-            sleep 3
-            adb exec-out screencap -p > shots/05-more.png
-
-            adb shell input tap $X1 $Y
+            # Pixel 6 profile is 1080x2400 and the bottom bar's icon line is y=2248. The values are
+            # written out because this runner gives every script line its own shell, so variables
+            # never reach the next line.
+            adb shell input tap 324 2248
             sleep 2
             adb exec-out screencap -p > shots/06-home-again.png
 
