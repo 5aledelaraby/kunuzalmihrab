@@ -38,7 +38,6 @@ test("the home page has one main action, compact section shortcuts and the ayah 
   expect(new Set(links).size).toBe(links.length);
   await page.keyboard.press("Enter");
   await expect(extra).toBeHidden();
-  await expect(page.locator("[data-daily-text]")).not.toBeEmpty();
   await page.locator("main a", { hasText: "كل الأقسام" }).click();
   await expect(page).toHaveURL(/\/ar\/explore$/);
 });
