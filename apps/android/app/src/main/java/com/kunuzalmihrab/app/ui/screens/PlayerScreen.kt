@@ -2,10 +2,17 @@ package com.kunuzalmihrab.app.ui.screens
 
 import android.content.ComponentName
 import android.content.Context
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
@@ -32,6 +40,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -43,8 +52,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -57,6 +70,8 @@ import com.kunuzalmihrab.app.R
 import com.kunuzalmihrab.app.data.audio.Reciter
 import com.kunuzalmihrab.app.playback.PlaybackService
 import com.kunuzalmihrab.app.ui.AppGraph
+import com.kunuzalmihrab.app.ui.components.arabicUi
+import com.kunuzalmihrab.app.ui.components.formatNumber
 import com.kunuzalmihrab.app.ui.components.number
 import com.kunuzalmihrab.app.ui.theme.Brand
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
@@ -173,7 +188,11 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
                 style = MaterialTheme.typography.titleMedium,
                 color = colors.text,
             )
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box {
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(horizontal = 2.dp),
+            ) {
                 items(reciters, key = { it.id }) { reciter ->
                     FilterChip(
                         selected = reciter.id == reciterId,
@@ -181,6 +200,29 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
                         label = { Text(reciter.nameAr) },
                     )
                 }
+            }
+                Box(
+                    Modifier
+                        .align(Alignment.CenterStart)
+                        .width(28.dp)
+                        .height(40.dp)
+                        .background(
+                            Brush.horizontalGradient(
+                                listOf(colors.background, colors.background.copy(alpha = 0f)),
+                            ),
+                        ),
+                )
+                Box(
+                    Modifier
+                        .align(Alignment.CenterEnd)
+                        .width(28.dp)
+                        .height(40.dp)
+                        .background(
+                            Brush.horizontalGradient(
+                                listOf(colors.background.copy(alpha = 0f), colors.background),
+                            ),
+                        ),
+                )
             }
 
             Spacer(Modifier.height(4.dp))
@@ -203,55 +245,78 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
                         color = colors.textMuted,
                     )
                     Spacer(Modifier.height(12.dp))
-                IconButton(
-                    onClick = {
-                        val player = controller ?: return@IconButton
-                        if (player.isPlaying) {
-                            player.pause()
-                        } else {
-                            val reciter = reciters.firstOrNull { it.id == reciterId } ?: return@IconButton
-                            if (player.mediaItemCount == 0) {
-                                player.setMediaItem(
-                                    MediaItem.Builder()
-                                        .setUri(reciter.urlFor(surah))
-                                        .setMediaMetadata(
-                                            MediaMetadata.Builder()
-                                                .setTitle(surahName)
-                                                .setArtist(reciter.nameAr)
-                                                .build(),
-                                        )
-                                        .build(),
-                                )
-                                player.prepare()
-                            }
-                            player.play()
-                        }
-                    },
-                ) {
-                    Icon(
-                        imageVector = if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                        contentDescription = stringResource(R.string.player_play),
-                        tint = colors.primary,
-                        modifier = Modifier.size(56.dp),
-                    )
+                run {
+                    val interaction = remember { MutableInteractionSource() }
+                    val pressed by interaction.collectIsPressedAsState()
+                    val scale by animateFloatAsState(if (pressed) 0.94f else 1f, label = "playScale")
+                    Box(
+                        modifier = Modifier
+                            .size(84.dp)
+                            .scale(scale)
+                            .background(colors.primary, CircleShape)
+                            .border(2.dp, Brand.Gold.copy(alpha = 0.55f), CircleShape)
+                            .clickable(
+                                interactionSource = interaction,
+                                indication = null,
+                                onClick = {
+                                    val player = controller ?: return@clickable
+                                    if (player.isPlaying) {
+                                        player.pause()
+                                    } else {
+                                        val reciter = reciters.firstOrNull { it.id == reciterId } ?: return@clickable
+                                        if (player.mediaItemCount == 0) {
+                                            player.setMediaItem(
+                                                MediaItem.Builder()
+                                                    .setUri(reciter.urlFor(surah))
+                                                    .setMediaMetadata(
+                                                        MediaMetadata.Builder()
+                                                            .setTitle(surahName)
+                                                            .setArtist(reciter.nameAr)
+                                                            .build(),
+                                                    )
+                                                    .build(),
+                                            )
+                                            player.prepare()
+                                        }
+                                        player.play()
+                                    }
+                                },
+                            ),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                            contentDescription = stringResource(R.string.player_play),
+                            tint = colors.onPrimary,
+                            modifier = Modifier.size(44.dp),
+                        )
                     }
+                }
                 }
             }
 
-            Slider(
-                value = if (durationMs > 0) positionMs.toFloat() / durationMs else 0f,
-                onValueChange = { fraction ->
-                    controller?.let { player ->
-                        if (durationMs > 0) player.seekTo((fraction * durationMs).toLong())
-                    }
-                },
-                colors = SliderDefaults.colors(
-                    thumbColor = colors.primary,
-                    activeTrackColor = Brand.Gold,
-                    inactiveTrackColor = colors.surfaceAlt,
-                ),
-                modifier = Modifier.height(28.dp),
-            )
+            // Progress runs left to right even in an Arabic screen: a media timeline is not text,
+            // and a thumb at the right edge reads as "finished" when it is only at zero.
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Slider(
+                    value = if (durationMs > 0) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f,
+                    onValueChange = { fraction ->
+                        controller?.let { player ->
+                            if (durationMs > 0) player.seekTo((fraction * durationMs).toLong())
+                        }
+                    },
+                    enabled = durationMs > 0,
+                    colors = SliderDefaults.colors(
+                        thumbColor = if (durationMs > 0) colors.primary else colors.border,
+                        activeTrackColor = Brand.Gold,
+                        inactiveTrackColor = colors.surfaceAlt,
+                        disabledThumbColor = colors.border,
+                        disabledActiveTrackColor = colors.surfaceAlt,
+                        disabledInactiveTrackColor = colors.surfaceAlt,
+                    ),
+                    modifier = Modifier.height(28.dp),
+                )
+            }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(text = clock(positionMs), style = MaterialTheme.typography.labelSmall, color = colors.textMuted)
                 Text(text = clock(durationMs), style = MaterialTheme.typography.labelSmall, color = colors.textMuted)
@@ -298,9 +363,14 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
     }
 }
 
+@Composable
 private fun clock(milliseconds: Long): String {
     val totalSeconds = (milliseconds / 1000).coerceAtLeast(0)
     val minutes = totalSeconds / 60
     val seconds = totalSeconds % 60
-    return "%d:%02d".format(minutes, seconds)
+    val arabic = arabicUi()
+    val secondText = seconds.toString().padStart(2, '0')
+    return formatNumber(minutes.toInt(), arabic) + ":" + secondText.map { digit ->
+        if (arabic) '\u0660' + (digit - '0') else digit
+    }.joinToString("")
 }
