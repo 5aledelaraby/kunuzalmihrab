@@ -24,12 +24,26 @@
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|locale|layoutDirection|uiMode|density"
             android:exported="true"
+            android:launchMode="singleTop"
             android:theme="@style/Theme.Mihrab.Splash"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- mihrab:// links: the icon's shortcuts, and anything the app itself shares later.
+                 A custom scheme rather than an https App Link, because an App Link only opens the
+                 app once the site serves assetlinks.json for it, and claiming the site's own URLs
+                 before that would take them from the browser for no gain. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="mihrab" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
 
         <receiver

@@ -1,7 +1,10 @@
 package com.kunuzalmihrab.app.ui
 
+import android.net.Uri
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
@@ -17,6 +20,7 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -116,8 +120,9 @@ private val navConfiguration = SavedStateConfiguration {
  * back to the same place in the same place.
  */
 @Composable
-fun MihrabApp() {
+fun MihrabApp(startLink: String? = null) {
     var currentName by rememberSaveable { mutableStateOf(Destination.Home.name) }
+    var showIntro by rememberSaveable { mutableStateOf(true) }
     val currentTab = Destination.valueOf(currentName)
     val stacks = Destination.entries.map { rememberNavBackStack(navConfiguration, it.key) }
     val backStack = stacks[currentTab.ordinal]
@@ -135,8 +140,32 @@ fun MihrabApp() {
         currentName = Destination.Quran.name
     }
 
+    // A link from the icon's shortcuts, or any mihrab:// link: the shell reads it once and moves to
+    // the place it names. An unreadable link is ignored rather than landing somewhere arbitrary.
+    LaunchedEffect(startLink) {
+        val uri = startLink?.let { runCatching { Uri.parse(it) }.getOrNull() } ?: return@LaunchedEffect
+        if (uri.scheme != "mihrab") return@LaunchedEffect
+        when (uri.host) {
+            "surah" -> {
+                val number = uri.pathSegments.firstOrNull()?.toIntOrNull() ?: return@LaunchedEffect
+                val ayah = uri.getQueryParameter("ayah")?.toIntOrNull() ?: 0
+                openSurah(number, ayah)
+            }
+            "book" -> {
+                val slug = uri.pathSegments.firstOrNull() ?: return@LaunchedEffect
+                stacks[Destination.Library.ordinal].add(BookKey(slug))
+                currentName = Destination.Library.name
+            }
+            "quran" -> currentName = Destination.Quran.name
+            "library" -> currentName = Destination.Library.name
+            "more" -> currentName = Destination.More.name
+            else -> Unit
+        }
+    }
+
     BackHandler(enabled = backStack.size > 1) { goBack() }
 
+    Box(Modifier.fillMaxSize()) {
     Scaffold(
         bottomBar = {
             Column {
@@ -204,5 +233,7 @@ fun MihrabApp() {
                 }
             },
         )
+    }
+        if (showIntro) BrandIntro(onDone = { showIntro = false })
     }
 }

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The long press on the icon. Each shortcut opens the app through the same mihrab:// link the
+     app already understands, so a shortcut can never disagree with the navigation. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="quran"
+        android:shortcutLongLabel="@string/shortcut_quran"
+        android:shortcutShortLabel="@string/shortcut_quran_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="mihrab://quran" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="library"
+        android:shortcutLongLabel="@string/shortcut_library"
+        android:shortcutShortLabel="@string/shortcut_library_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="mihrab://library" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="albaqarah"
+        android:shortcutLongLabel="@string/shortcut_baqarah"
+        android:shortcutShortLabel="@string/shortcut_baqarah_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="mihrab://surah/2" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+</shortcuts>
