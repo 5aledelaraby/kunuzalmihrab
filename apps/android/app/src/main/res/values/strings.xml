@@ -62,6 +62,13 @@
     <string name="reader_bookmark">حفظ الآية</string>
     <string name="reader_tafsir">التفسير</string>
     <string name="reader_share">مشاركة الآية</string>
+    <string name="shortcut_quran">افتح المصحف</string>
+    <string name="shortcut_quran_short">المصحف</string>
+    <string name="shortcut_library">افتح المكتبة</string>
+    <string name="shortcut_library_short">المكتبة</string>
+    <string name="shortcut_baqarah">اقرأ سورة البقرة</string>
+    <string name="shortcut_baqarah_short">البقرة</string>
+    <string name="intro_title">كنوز المحراب</string>
     <string name="offline_bar">لا اتصال بالشبكة. القراءة تعمل، والتنزيلات تنتظر الشبكة.</string>
     <string name="more_translation_title">الترجمة</string>
     <string name="more_translation_body">إظهار ترجمة الآيات تحت كل آية في المصحف.</string>

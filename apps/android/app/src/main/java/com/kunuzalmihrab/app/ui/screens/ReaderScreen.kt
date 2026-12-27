@@ -69,6 +69,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.kunuzalmihrab.app.ui.AppGraph
 import com.kunuzalmihrab.app.ui.components.Medallion
+import com.kunuzalmihrab.app.ui.components.arabicUi
+import com.kunuzalmihrab.app.ui.components.formatNumber
 import com.kunuzalmihrab.app.ui.components.number
 import kotlinx.coroutines.flow.distinctUntilChanged
 
@@ -100,13 +102,14 @@ fun ReaderScreen(number: Int, startAyah: Int = 0, onBack: () -> Unit, onListen: 
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
     val context = LocalContext.current
+    val arabicDigits = arabicUi()
 
     // The verse leaves the app as its own text, its own name, and a link to the same verse on the
     // site, so whoever receives it can read it there. The number in the link stays in Western
     // digits because it is a URL, not a reading of the verse.
     fun shareAyah(ayah: AyahRow) {
         val name = surah?.nameArabic.orEmpty()
-        val reference = "سورة " + name + " — الآية " + number(ayah.ayah)
+        val reference = "سورة " + name + " — الآية " + formatNumber(ayah.ayah, arabicDigits)
         val body = "﴿" + ayah.uthmani.trim() + "﴾\n\n" + reference +
             "\nhttps://kunuzalmihrab.com/ar/quran/" + ayah.surah + "/" + ayah.ayah
         val send = Intent(Intent.ACTION_SEND).apply {

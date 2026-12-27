@@ -3,6 +3,7 @@ package com.kunuzalmihrab.app
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.content.Intent
 import android.os.Build
 import android.content.res.Configuration
 import android.os.Bundle
@@ -11,6 +12,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kunuzalmihrab.app.data.prefs.AppSettings
@@ -24,6 +26,13 @@ import org.koin.core.component.inject
 class MainActivity : ComponentActivity(), KoinComponent {
 
     private val settings: SettingsRepository by inject()
+
+    /**
+     * The link the app was opened with, if any: the icon's shortcuts and any mihrab:// link both
+     * arrive here. The shell reads it once and navigates, so a shortcut opens the same place the
+     * link names instead of a second way of getting there.
+     */
+    private val startLink = mutableStateOf<String?>(null)
 
     /**
      * Android 13 and later ask before an app may post a notification, and the media notification is
@@ -69,11 +78,23 @@ class MainActivity : ComponentActivity(), KoinComponent {
             }
         }
 
+        startLink.value = intent?.dataString
+
         setContent {
             val current by settings.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
             MihrabTheme(theme = current.theme) {
-                MihrabApp()
+                MihrabApp(startLink = startLink.value)
             }
         }
+    }
+
+    /**
+     * The activity is singleTop, so a link that arrives while the app is already open is delivered
+     * here rather than starting a second copy of the shell.
+     */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        startLink.value = intent.dataString
     }
 }
