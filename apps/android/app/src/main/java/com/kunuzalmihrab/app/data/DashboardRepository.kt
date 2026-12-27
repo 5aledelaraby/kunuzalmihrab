@@ -1,0 +1,40 @@
+package com.kunuzalmihrab.app.data
+
+import com.kunuzalmihrab.app.data.local.BookmarkDao
+import com.kunuzalmihrab.app.data.local.DailyGoalEntity
+import com.kunuzalmihrab.app.data.local.ListenPositionEntity
+import com.kunuzalmihrab.app.data.local.ProgressDao
+import com.kunuzalmihrab.app.data.local.ReadingPositionEntity
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+
+/** What the dashboard shows: the last place, the last listen, the goal and the bookmark count. */
+data class DashboardState(
+    val reading: ReadingPositionEntity? = null,
+    val listening: ListenPositionEntity? = null,
+    val goal: DailyGoalEntity = DailyGoalEntity(),
+    val favourites: Int = 0,
+)
+
+class DashboardRepository(
+    private val progress: ProgressDao,
+    private val bookmarks: BookmarkDao,
+) {
+    val state: Flow<DashboardState> = combine(
+        progress.observeReading(),
+        progress.observeListening(),
+        progress.observeGoal(),
+        bookmarks.observeAll(),
+    ) { reading, listening, goal, allBookmarks ->
+        DashboardState(
+            reading = reading,
+            listening = listening,
+            goal = goal ?: DailyGoalEntity(),
+            favourites = allBookmarks.size,
+        )
+    }
+
+    suspend fun setGoal(kind: String, target: Int) {
+        progress.saveGoal(DailyGoalEntity(kind = kind, target = target))
+    }
+}

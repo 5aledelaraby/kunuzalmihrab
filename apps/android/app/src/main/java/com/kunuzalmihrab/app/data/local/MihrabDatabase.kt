@@ -4,11 +4,25 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 
 /**
- * The app's own store. Phase 2 carries the bookmark table to prove the pipeline end to end; the
- * reading position, goals, khatma and the bundled content tables join it in phases 4 and 6.
+ * The app's own store. Version 2 adds the reading position, the listening position, the daily goal
+ * and the cached surah list. The bookmark table stays as it was.
  */
-@Database(entities = [BookmarkEntity::class], version = 1, exportSchema = true)
+@Database(
+    entities = [
+        BookmarkEntity::class,
+        ReadingPositionEntity::class,
+        ListenPositionEntity::class,
+        DailyGoalEntity::class,
+        SurahEntity::class,
+    ],
+    version = 2,
+    exportSchema = true,
+)
 abstract class MihrabDatabase : RoomDatabase() {
 
     abstract fun bookmarks(): BookmarkDao
+
+    abstract fun progress(): ProgressDao
+
+    abstract fun surahs(): SurahDao
 }

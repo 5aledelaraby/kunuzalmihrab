@@ -31,15 +31,16 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import androidx.savedstate.serialization.SavedStateConfiguration
 import com.kunuzalmihrab.app.R
 import com.kunuzalmihrab.app.ui.screens.HomeScreen
 import com.kunuzalmihrab.app.ui.screens.LibraryScreen
 import com.kunuzalmihrab.app.ui.screens.MoreScreen
 import com.kunuzalmihrab.app.ui.screens.QuranScreen
 import com.kunuzalmihrab.app.ui.screens.SearchScreen
+import com.kunuzalmihrab.app.ui.screens.SurahScreen
 import com.kunuzalmihrab.app.ui.theme.Brand
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
-import androidx.savedstate.serialization.SavedStateConfiguration
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
@@ -61,6 +62,10 @@ data object LibraryKey : NavKey
 @Serializable
 data object MoreKey : NavKey
 
+/** One surah, opened inside the Quran place. The number travels in the key, so the page restores. */
+@Serializable
+data class SurahKey(val number: Int) : NavKey
+
 enum class Destination(val key: NavKey, val labelRes: Int, val icon: ImageVector) {
     Home(HomeKey, R.string.nav_home, Icons.Outlined.Home),
     Quran(QuranKey, R.string.nav_quran, Icons.Outlined.MenuBook),
@@ -81,25 +86,34 @@ private val navConfiguration = SavedStateConfiguration {
             subclass(SearchKey::class)
             subclass(LibraryKey::class)
             subclass(MoreKey::class)
+            subclass(SurahKey::class)
         }
     }
 }
 
 /**
- * The shell: Navigation 3's NavDisplay over one restorable back stack, with the five places on the
- * bottom bar. Switching places returns to that place's root; each place gets its own saved back
- * stack in phase 3, when the sections have depth to walk back through.
+ * The shell: one saved back stack per place, and Navigation 3's NavDisplay over whichever stack is
+ * showing. Leaving a place keeps its depth, so coming back to it lands where the reader left; back
+ * pops only inside the place it was pressed in. All five stacks are saveable, so a killed app comes
+ * back to the same place in the same place.
  */
 @Composable
 fun MihrabApp() {
     var currentName by rememberSaveable { mutableStateOf(Destination.Home.name) }
     val currentTab = Destination.valueOf(currentName)
-    val backStack = rememberNavBackStack(navConfiguration, HomeKey)
+    val stacks = Destination.entries.map { rememberNavBackStack(navConfiguration, it.key) }
+    val backStack = stacks[currentTab.ordinal]
     val colors = mihrabColors
     val haptics = LocalHapticFeedback.current
 
     fun goBack() {
         if (backStack.size > 1) backStack.removeAt(backStack.lastIndex)
+    }
+
+    fun openSurah(number: Int) {
+        val quranStack = stacks[Destination.Quran.ordinal]
+        quranStack.add(SurahKey(number))
+        currentName = Destination.Quran.name
     }
 
     BackHandler(enabled = backStack.size > 1) { goBack() }
@@ -129,8 +143,6 @@ fun MihrabApp() {
                                 if (!selected) {
                                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                     currentName = destination.name
-                                    backStack.clear()
-                                    backStack.add(destination.key)
                                 }
                             },
                             icon = { Icon(destination.icon, contentDescription = null) },
@@ -146,11 +158,12 @@ fun MihrabApp() {
             modifier = Modifier.padding(innerPadding),
             onBack = { goBack() },
             entryProvider = entryProvider {
-                entry<HomeKey> { HomeScreen() }
-                entry<QuranKey> { QuranScreen() }
+                entry<HomeKey> { HomeScreen(onOpenSurah = { number -> openSurah(number) }) }
+                entry<QuranKey> { QuranScreen(onOpenSurah = { number -> backStack.add(SurahKey(number)) }) }
                 entry<SearchKey> { SearchScreen() }
                 entry<LibraryKey> { LibraryScreen() }
                 entry<MoreKey> { MoreScreen() }
+                entry<SurahKey> { key -> SurahScreen(number = key.number, onBack = { goBack() }) }
             },
         )
     }
