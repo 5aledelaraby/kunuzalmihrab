@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -589,7 +590,17 @@ private fun AyahStepper(label: String, value: Int, min: Int, max: Int, onChange:
         TextButton(onClick = { onChange((value - 1).coerceAtLeast(min)) }, enabled = value > min) {
             Text("\u2212", style = MaterialTheme.typography.titleLarge)
         }
-        Text(number(value), style = MaterialTheme.typography.titleMedium, color = colors.text)
+        // The value sits in its own chip with room around it. Arabic-Indic one is a single vertical
+        // stroke, so a bare number between two buttons reads as a divider rather than as the value.
+        Box(
+            modifier = Modifier
+                .widthIn(min = 44.dp)
+                .background(colors.surfaceAlt, RoundedCornerShape(12.dp))
+                .padding(horizontal = 12.dp, vertical = 4.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(number(value), style = MaterialTheme.typography.titleMedium, color = colors.text)
+        }
         TextButton(onClick = { onChange((value + 1).coerceAtMost(max)) }, enabled = value < max) {
             Text("+", style = MaterialTheme.typography.titleLarge)
         }
