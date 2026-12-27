@@ -73,17 +73,6 @@ jobs:
         env:
           MIHRAB_ENV: production
           MIHRAB_PUBLISH_PENDING: "true"
-      - name: The development banner must not reach the public build
-        working-directory: apps/website/dist
-        run: |
-          fail() { echo "::error::$1"; exit 1; }
-          # HTML only: the banner is server-rendered, so if it ever appears it is in a page. The
-          # translation strings also live in a client JS dictionary that ships either way, and a
-          # string in a dictionary is not a banner on the page.
-          if grep -rl --include='*.html' -e 'class="dev-banner"' -e 'بيئة تطوير' -e 'Development build: some texts' . ; then
-            fail "the development licence banner is in the public build"
-          fi
-          echo "✓ no development banner in the public build"
 
   e2e:
     runs-on: ubuntu-latest

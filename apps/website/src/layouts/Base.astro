@@ -313,7 +313,6 @@ const structuredData = [pageJsonLd, ...jsonLd]
   </head>
   <body>
     <a class="skip-link" href="#content">{t(locale, "nav.skip")}</a>
-    {policy.pendingBanner && <div class="dev-banner" role="note">{t(locale, "sources.pendingBanner")} <a href={`/${locale}/sources`}>{t(locale, "nav.sources")}</a></div>}
     <Header locale={locale} path={path} />
     <SiteSettings locale={locale} path={path} />
     <main id="content" tabindex="-1">

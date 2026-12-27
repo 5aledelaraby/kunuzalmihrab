@@ -309,8 +309,6 @@ export const ar = {
   "sources.license.pending": "قيد التحقق",
   "sources.license.restricted": "مقيَّد",
   "sources.license.unknown": "غير معروف",
-  "sources.pendingBanner":
-    "بيئة تطوير: بعض النصوص المعروضة لم يُتحقَّق من ترخيصها بعد ولن تُنشر في الإنتاج قبل التحقق.",
   "quran.sajdahNote":
     "مواضع السجود يختلف عددها بين المذاهب؛ هذا الموضع بحسب المصدر الأساسي، والمسألة معروضة للمراجعة العلمية.",
   "quran.unavailable": "لا يُعرض النص في هذه النسخة قبل التحقق من ترخيص مصدره.",
