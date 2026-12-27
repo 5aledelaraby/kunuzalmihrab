@@ -1,6 +1,7 @@
 package com.kunuzalmihrab.app.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,12 +15,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.Notes
 import androidx.compose.material.icons.outlined.Translate
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -35,6 +37,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -42,12 +45,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kunuzalmihrab.app.R
 import com.kunuzalmihrab.app.data.QuranRepository
@@ -57,7 +61,9 @@ import com.kunuzalmihrab.app.data.local.BookmarkDao
 import com.kunuzalmihrab.app.data.local.BookmarkEntity
 import com.kunuzalmihrab.app.ui.theme.Brand
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
@@ -72,9 +78,9 @@ private fun arabicDigits(number: Int): String =
     number.toString().map { digit -> ('\u0660' + (digit - '0')) }.joinToString("")
 
 /**
- * The mushaf reader. The surah's text and translation come from the site's own API and are cached;
- * the place on screen is written to the reading position as the reader moves, which is what feeds
- * the dashboard card and the daily goal.
+ * The mushaf reader. Text, translation and tafsir al-Muyassar are inside the app, so nothing here
+ * waits on a network. The place on screen is written to the reading position as the reader moves,
+ * which is what feeds the dashboard card and the daily goal.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -85,18 +91,17 @@ fun ReaderScreen(number: Int, onBack: () -> Unit) {
     val bookmarksDao = ReaderDependencies.bookmarks
 
     val surah by quran.surah(number).collectAsStateWithLifecycle(initialValue = null)
-    val ayahs by reader.ayahs(number).collectAsStateWithLifecycle(initialValue = emptyList())
     val bookmarks by bookmarksDao.observeInSurah(number).collectAsStateWithLifecycle(initialValue = emptyList())
 
+    var ayahs by remember(number) { mutableStateOf<List<AyahEntity>>(emptyList()) }
     var showTranslation by rememberSaveable { mutableStateOf(true) }
-    var fontSp by rememberSaveable { mutableIntStateOf(26) }
-    var failed by remember { mutableStateOf(false) }
-    var attempt by remember { mutableIntStateOf(0) }
+    var fontSp by rememberSaveable { mutableIntStateOf(28) }
+    var openTafsir by rememberSaveable { mutableStateOf(-1) }
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
 
-    LaunchedEffect(number, attempt) {
-        failed = reader.refreshIfStale(number, surah?.nameArabic.orEmpty()).isFailure
+    LaunchedEffect(number) {
+        ayahs = withContext(Dispatchers.Default) { reader.ayahs(number) }
     }
 
     LaunchedEffect(number, ayahs.size) {
@@ -128,10 +133,10 @@ fun ReaderScreen(number: Int, onBack: () -> Unit) {
                             tint = if (showTranslation) colors.primary else colors.textMuted,
                         )
                     }
-                    TextButton(onClick = { if (fontSp > 18) fontSp -= 2 }) {
+                    TextButton(onClick = { if (fontSp > 20) fontSp -= 2 }) {
                         Text(stringResource(R.string.reader_smaller), color = colors.primary)
                     }
-                    TextButton(onClick = { if (fontSp < 40) fontSp += 2 }) {
+                    TextButton(onClick = { if (fontSp < 44) fontSp += 2 }) {
                         Text(stringResource(R.string.reader_larger), color = colors.primary)
                     }
                 },
@@ -143,20 +148,32 @@ fun ReaderScreen(number: Int, onBack: () -> Unit) {
             )
         },
     ) { innerPadding ->
-        when {
-            ayahs.isNotEmpty() -> LazyColumn(
+        if (ayahs.isEmpty()) {
+            Box(Modifier.fillMaxSize().padding(innerPadding), contentAlignment = Alignment.Center) {
+                Text(
+                    text = stringResource(R.string.reader_loading),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = colors.textMuted,
+                )
+            }
+        } else {
+            LazyColumn(
                 state = listState,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding),
-                contentPadding = PaddingValues(vertical = 8.dp),
+                contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp),
             ) {
                 items(ayahs, key = { "${it.surah}:${it.ayah}" }) { ayah ->
                     AyahRow(
+                        surah = number,
                         ayah = ayah,
+                        reader = reader,
                         fontSp = fontSp,
                         showTranslation = showTranslation,
                         bookmarked = bookmarks.any { it.ayah == ayah.ayah },
+                        tafsirOpen = openTafsir == ayah.ayah,
+                        onToggleTafsir = { openTafsir = if (openTafsir == ayah.ayah) -1 else ayah.ayah },
                         onToggleBookmark = {
                             scope.launch {
                                 if (bookmarks.any { it.ayah == ayah.ayah }) {
@@ -169,46 +186,27 @@ fun ReaderScreen(number: Int, onBack: () -> Unit) {
                     )
                 }
             }
-
-            failed -> Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-                    .padding(28.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text(
-                    text = stringResource(R.string.reader_error),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = colors.textMuted,
-                    textAlign = TextAlign.Center,
-                )
-                Button(onClick = { attempt += 1 }, modifier = Modifier.padding(top = 16.dp)) {
-                    Text(stringResource(R.string.quran_retry))
-                }
-            }
-
-            else -> Box(Modifier.fillMaxSize().padding(innerPadding), contentAlignment = Alignment.Center) {
-                Text(
-                    text = stringResource(R.string.reader_loading),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = colors.textMuted,
-                )
-            }
         }
     }
 }
 
 @Composable
 private fun AyahRow(
+    surah: Int,
     ayah: AyahEntity,
+    reader: ReaderRepository,
     fontSp: Int,
     showTranslation: Boolean,
     bookmarked: Boolean,
+    tafsirOpen: Boolean,
+    onToggleTafsir: () -> Unit,
     onToggleBookmark: () -> Unit,
 ) {
     val colors = mihrabColors
+    val tafsirText by produceState<String?>(initialValue = null, ayah.ayah, tafsirOpen) {
+        if (tafsirOpen) value = withContext(Dispatchers.Default) { reader.tafsir(surah, ayah.ayah) }
+    }
+
     Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp)) {
         Row(verticalAlignment = Alignment.Top) {
             Box(
@@ -234,7 +232,7 @@ private fun AyahRow(
             )
         }
         if (showTranslation && !ayah.translation.isNullOrBlank()) {
-            // The translation is English inside an Arabic screen: it has to keep its own left-to-right
+            // The translation is English inside an Arabic screen: it keeps its own left-to-right
             // direction, or its punctuation jumps to the wrong end of the line.
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Text(
@@ -248,12 +246,32 @@ private fun AyahRow(
                 )
             }
         }
+        if (tafsirOpen) {
+            Text(
+                text = tafsirText ?: stringResource(R.string.reader_loading),
+                style = MaterialTheme.typography.bodyLarge,
+                color = colors.text,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 10.dp, start = 42.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(colors.surface)
+                    .padding(14.dp),
+            )
+        }
         Row(modifier = Modifier.padding(start = 34.dp)) {
             IconButton(onClick = onToggleBookmark) {
                 Icon(
                     imageVector = if (bookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
                     contentDescription = stringResource(R.string.reader_bookmark),
                     tint = if (bookmarked) Brand.Gold else colors.textMuted,
+                )
+            }
+            IconButton(onClick = onToggleTafsir) {
+                Icon(
+                    imageVector = Icons.Outlined.Notes,
+                    contentDescription = stringResource(R.string.reader_tafsir),
+                    tint = if (tafsirOpen) colors.primary else colors.textMuted,
                 )
             }
         }
