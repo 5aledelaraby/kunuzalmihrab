@@ -25,8 +25,6 @@ export const es: Translated = {
   "player.expand": "Abrir el reproductor completo",
   "nav.language": "Elegir idioma",
   "brand.name": "Kunuz Al Mihrab",
-  "brand.tagline": "Tu Corán y tu saber, en tu bolsillo",
-  "brand.descriptor": "Escuchar · Leer · Memorizar · Comprender — en línea y sin conexión",
   "nav.home": "Inicio",
   "nav.quran": "El Sagrado Corán",
   "nav.quranShort": "Corán",

@@ -25,8 +25,6 @@ export const ur: Translated = {
   "player.expand": "مکمل پلیئر کھولیں",
   "nav.language": "زبان منتخب کریں",
   "brand.name": "کنوز المحراب",
-  "brand.tagline": "آپ کا قرآن اور علم، آپ کی جیب میں",
-  "brand.descriptor": "سنیں · پڑھیں · حفظ کریں · سمجھیں — آن لائن اور آف لائن",
   "nav.home": "ہوم",
   "nav.quran": "قرآن کریم",
   "nav.quranShort": "قرآن",

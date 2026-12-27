@@ -3,9 +3,7 @@ import type { MessageKey } from "./ar";
 /** English interface strings. Must define every key that Arabic defines (enforced by the type). */
 export const en: Record<MessageKey, string> = {
   "brand.name": "Kunuz Al Mihrab",
-  "brand.tagline": "Your Quran and knowledge, right in your pocket",
   "brand.description": "A comprehensive Quranic and Islamic knowledge platform.",
-  "brand.descriptor": "Listen · Read · Memorize · Understand — online & offline",
   "nav.home": "Home",
   "nav.quran": "The Holy Quran",
   "nav.reciters": "Reciters",

@@ -25,8 +25,6 @@ export const vi: Translated = {
   "player.expand": "Mở trình phát đầy đủ",
   "nav.language": "Chọn ngôn ngữ",
   "brand.name": "Kunuz Al Mihrab",
-  "brand.tagline": "Kinh Qur'an và tri thức của bạn, ngay trong túi",
-  "brand.descriptor": "Nghe · Đọc · Học thuộc · Hiểu — trực tuyến và ngoại tuyến",
   "nav.home": "Trang chủ",
   "nav.quran": "Kinh Qur'an",
   "nav.quranShort": "Qur'an",

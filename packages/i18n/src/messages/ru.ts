@@ -25,8 +25,6 @@ export const ru: Translated = {
   "player.expand": "Открыть полный плеер",
   "nav.language": "Выберите язык",
   "brand.name": "Кунуз аль-Михраб",
-  "brand.tagline": "Ваш Коран и знания — всегда с вами",
-  "brand.descriptor": "Слушать · Читать · Заучивать · Понимать — онлайн и офлайн",
   "nav.home": "Главная",
   "nav.quran": "Священный Коран",
   "nav.quranShort": "Коран",

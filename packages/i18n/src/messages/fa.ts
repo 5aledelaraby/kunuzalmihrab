@@ -25,8 +25,6 @@ export const fa: Translated = {
   "player.expand": "باز کردن پخش‌کننده کامل",
   "nav.language": "انتخاب زبان",
   "brand.name": "کنوز المحراب",
-  "brand.tagline": "قرآن و دانش شما، در جیبتان",
-  "brand.descriptor": "گوش دهید · بخوانید · حفظ کنید · بفهمید — آنلاین و آفلاین",
   "nav.home": "خانه",
   "nav.quran": "قرآن کریم",
   "nav.quranShort": "قرآن",
