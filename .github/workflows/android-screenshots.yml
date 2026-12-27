@@ -1,0 +1,81 @@
+name: android screenshots
+
+# Boots an emulator, installs a published native APK and captures real screenshots of it.
+# Used to show the app as it actually renders, not as a mockup.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag holding the native APK
+        required: true
+        default: android-native-0.2.1-9
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the published APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p apk shots
+          gh release download "${{ inputs.tag }}" --repo "${{ github.repository }}" --pattern '*.apk' --dir apk
+          ls -l apk
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Capture screens
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            set -x
+            adb shell settings put global window_animation_scale 1
+            adb shell settings put global transition_animation_scale 1
+            adb shell settings put global animator_duration_scale 1
+            adb install -r apk/*.apk
+            adb shell monkey -p com.kunuzalmihrab.app.beta -c android.intent.category.LAUNCHER 1
+            adb exec-out screencap -p > shots/01-opening.png
+            sleep 12
+            adb exec-out screencap -p > shots/02-home.png
+
+            SIZE=$(adb shell wm size | tr -d '\r' | sed -n 's/Physical size: //p' | tail -1)
+            W=${SIZE%x*}; H=${SIZE#*x}
+            Y=$((H * 93 / 100))
+            echo "screen ${W}x${H} tap row ${Y}"
+            X1=$((W * 10 / 100)); X2=$((W * 30 / 100)); X3=$((W * 50 / 100)); X4=$((W * 70 / 100)); X5=$((W * 90 / 100))
+
+            adb shell input tap $X2 $Y
+            sleep 3
+            adb exec-out screencap -p > shots/03-quran.png
+
+            adb shell input tap $X4 $Y
+            sleep 3
+            adb exec-out screencap -p > shots/04-library.png
+
+            adb shell input tap $X5 $Y
+            sleep 3
+            adb exec-out screencap -p > shots/05-more.png
+
+            adb shell input tap $X1 $Y
+            sleep 2
+            adb exec-out screencap -p > shots/06-home-again.png
+
+            ls -l shots
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-screens
+          path: shots
+          if-no-files-found: warn
