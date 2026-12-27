@@ -1,6 +1,11 @@
 package com.kunuzalmihrab.app
 
 import android.app.Application
+import com.kunuzalmihrab.app.notifications.PrayerReminders
+import com.kunuzalmihrab.app.ui.AppGraph
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import com.kunuzalmihrab.app.di.appModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
@@ -15,6 +20,15 @@ class MihrabApplication : Application() {
         startKoin {
             androidContext(this@MihrabApplication)
             modules(appModule)
+        }
+        // Reminders are re-armed on every start: an alarm can be lost to a reboot, an app update or
+        // the system trimming them, and a reminder that silently stops is worse than none at all.
+        CoroutineScope(Dispatchers.IO).launch {
+            runCatching {
+                val settings = AppGraph.settings.current()
+                PrayerReminders.ensureChannels(this@MihrabApplication)
+                PrayerReminders.schedule(this@MihrabApplication, settings)
+            }
         }
     }
 }

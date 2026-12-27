@@ -47,7 +47,14 @@ import com.kunuzalmihrab.app.data.books.BookCatalogue
 import com.kunuzalmihrab.app.data.books.BookDownloads
 import com.kunuzalmihrab.app.ui.AppGraph
 import com.kunuzalmihrab.app.ui.components.number
+import android.Manifest
 import android.app.Activity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.LaunchedEffect
+import com.kunuzalmihrab.app.notifications.PlaceProbe
+import com.kunuzalmihrab.app.notifications.PrayerReminders
+import com.kunuzalmihrab.app.prayer.PrayerMethod
 
 /**
  * The sections that arrive in later phases. Each says which phase it is and what it will hold, so a
@@ -126,6 +133,20 @@ fun MoreScreen() {
     val catalogue: BookCatalogue = AppGraph.books
     val downloads: BookDownloads = AppGraph.bookDownloads
     val library by downloads.library.collectAsStateWithLifecycle(initialValue = BookDownloads.LibraryState())
+    val context = LocalContext.current
+    val locationPermission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted) {
+            scope.launch {
+                val fix = PlaceProbe.lastKnown(context)
+                if (fix != null) {
+                    repository.setPlace(fix.first, fix.second, "موقعك الحالي")
+                    PrayerReminders.schedule(context, repository.current())
+                }
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -149,6 +170,127 @@ fun MoreScreen() {
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 12.dp),
         )
+        Text(
+            text = "تنبيهات الصلاة",
+            style = MaterialTheme.typography.titleMedium,
+            color = colors.text,
+            modifier = Modifier.padding(top = 26.dp),
+        )
+        Text(
+            text = if (settings.latitude == 0.0) "لم يُحدَّد موقعك بعد، والمواقيت تُحسب من موقع الجهاز."
+            else "المواقيت تُحسب لموقعك: ${settings.placeName}",
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.textMuted,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 6.dp),
+        )
+        Switch(
+            checked = settings.prayerReminders,
+            onCheckedChange = { on ->
+                scope.launch {
+                    repository.setPrayerReminders(on)
+                    if (on) {
+                        if (!PlaceProbe.hasPermission(context)) {
+                            locationPermission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+                        } else {
+                            val fix = PlaceProbe.lastKnown(context)
+                            if (fix != null) repository.setPlace(fix.first, fix.second, "موقعك الحالي")
+                        }
+                    }
+                    PrayerReminders.ensureChannels(context)
+                    PrayerReminders.schedule(context, repository.current())
+                }
+            },
+            modifier = Modifier.padding(top = 8.dp),
+        )
+        if (settings.prayerReminders) {
+            Text(
+                text = "التنبيه قبل الصلاة",
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.textMuted,
+                modifier = Modifier.padding(top = 10.dp),
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
+                listOf(0, 5, 10, 15).forEach { minutes ->
+                    FilterChip(
+                        selected = settings.prayerLeadMinutes == minutes,
+                        onClick = {
+                            scope.launch {
+                                repository.setPrayerLead(minutes)
+                                PrayerReminders.schedule(context, repository.current())
+                            }
+                        },
+                        label = {
+                            Text(
+                                if (minutes == 0) "عند الوقت"
+                                else "قبل ${number(minutes)} دقيقة",
+                            )
+                        },
+                    )
+                }
+            }
+            Text(
+                text = "طريقة الحساب",
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.textMuted,
+                modifier = Modifier.padding(top = 12.dp),
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
+                listOf(
+                    PrayerMethod.MuslimWorldLeague to "رابطة العالم الإسلامي",
+                    PrayerMethod.Egyptian to "مصر",
+                    PrayerMethod.UmmAlQura to "أم القرى",
+                ).forEach { (method, label) ->
+                    FilterChip(
+                        selected = settings.prayerMethod == method.name,
+                        onClick = {
+                            scope.launch {
+                                repository.setPrayerMethod(method.name)
+                                PrayerReminders.schedule(context, repository.current())
+                            }
+                        },
+                        label = { Text(label) },
+                    )
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
+                listOf(
+                    PrayerMethod.Kuwait to "الكويت",
+                    PrayerMethod.Qatar to "قطر",
+                    PrayerMethod.Dubai to "دبي",
+                    PrayerMethod.Singapore to "سنغافورة",
+                ).forEach { (method, label) ->
+                    FilterChip(
+                        selected = settings.prayerMethod == method.name,
+                        onClick = {
+                            scope.launch {
+                                repository.setPrayerMethod(method.name)
+                                PrayerReminders.schedule(context, repository.current())
+                            }
+                        },
+                        label = { Text(label) },
+                    )
+                }
+            }
+        }
+        Text(
+            text = "أذكار الصباح والمساء",
+            style = MaterialTheme.typography.titleMedium,
+            color = colors.text,
+            modifier = Modifier.padding(top = 22.dp),
+        )
+        Switch(
+            checked = settings.adhkarReminders,
+            onCheckedChange = { on ->
+                scope.launch {
+                    repository.setAdhkarReminders(on)
+                    PrayerReminders.ensureChannels(context)
+                    PrayerReminders.schedule(context, repository.current())
+                }
+            },
+            modifier = Modifier.padding(top = 8.dp),
+        )
+
         Text(
             text = "المكتبة كاملة دون اتصال",
             style = MaterialTheme.typography.titleMedium,
