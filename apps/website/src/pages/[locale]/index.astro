@@ -46,7 +46,7 @@ const names = surahs.map((s) => surahName(s, locale));
       />
       <div class="hero-words">
         <h1>
-          <Wordmark textOnly height={60} />
+          <Wordmark textOnly height={44} />
           <span class="visually-hidden">{t(locale, "brand.name")}</span>
         </h1>
         <p class="hero-line">{t(locale, "home.line")}</p>
@@ -328,8 +328,9 @@ const names = surahs.map((s) => surahName(s, locale));
     margin: 0;
     line-height: 0;
   }
+  /* The name keeps step with the smaller logo beside it (owner ask 2026-12-27). */
   h1 :global(.wm-name) {
-    block-size: 60px;
+    block-size: 44px;
     inline-size: auto;
   }
   .hero-line {

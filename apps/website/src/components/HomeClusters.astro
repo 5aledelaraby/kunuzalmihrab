@@ -11,6 +11,7 @@ import type { Locale, MessageKey } from "@mihrab/i18n";
 import { t } from "@mihrab/i18n";
 import { sectionHref } from "../lib/site";
 import ColorIcon from "./ColorIcon.astro";
+import HomeGroupMark from "./HomeGroupMark.astro";
 
 interface Props {
   locale: Locale;
@@ -138,7 +139,7 @@ function order<T>(branches: T[]): T[] {
             aria-expanded={index === 0 ? "true" : "false"}
           >
             <span class="rail-disc">
-              <ColorIcon name={`s/${group.icon}`} size={34} />
+              <HomeGroupMark group={group.id} size={30} />
             </span>
             <span class="rail-name">{t(locale, group.title)}</span>
           </a>
@@ -155,7 +156,7 @@ function order<T>(branches: T[]): T[] {
           ))}
         </svg>
         <span class="hub-disc" data-hub-disc>
-          <ColorIcon name={`s/${group.icon}`} size={56} />
+          <HomeGroupMark group={group.id} size={44} />
         </span>
         <ul class="branches">
           {order(group.branches).map((branch) => (
