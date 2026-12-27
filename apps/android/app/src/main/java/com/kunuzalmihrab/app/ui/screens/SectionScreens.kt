@@ -139,11 +139,11 @@ fun MoreScreen() {
     ) { granted ->
         if (granted) {
             scope.launch {
-                val fix = PlaceProbe.lastKnown(context)
+                val fix = PlaceProbe.fix(context)
                 if (fix != null) {
                     repository.setPlace(fix.first, fix.second, "موقعك الحالي")
-                    PrayerReminders.schedule(context, repository.current())
                 }
+                PrayerReminders.schedule(context, repository.current())
             }
         }
     }
@@ -193,7 +193,7 @@ fun MoreScreen() {
                         if (!PlaceProbe.hasPermission(context)) {
                             locationPermission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
                         } else {
-                            val fix = PlaceProbe.lastKnown(context)
+                            val fix = PlaceProbe.fix(context)
                             if (fix != null) repository.setPlace(fix.first, fix.second, "موقعك الحالي")
                         }
                     }
