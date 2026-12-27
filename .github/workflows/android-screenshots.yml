@@ -83,6 +83,13 @@ jobs:
             adb shell input tap 334 1360
             sleep 2
             adb exec-out screencap -p > shots/02-home.png
+            # Airplane mode is the only way to show the offline strip on an emulator that is always
+            # connected: it is a real loss of connection, which is what the strip is for.
+            adb shell cmd connectivity airplane-mode enable
+            sleep 5
+            adb exec-out screencap -p > shots/02b-offline.png
+            adb shell cmd connectivity airplane-mode disable
+            sleep 5
 
             # Pixel 6 profile is 1080x2400 and the bottom bar's icon line is y=2248. The values are
             # written out because this runner gives every script line its own shell, so variables
@@ -96,6 +103,14 @@ jobs:
             adb shell input tap 540 280
             sleep 8
             adb exec-out screencap -p > shots/04-reader-top.png
+            # The share button is the third action under a verse; it is found by its own description
+            # rather than by a guessed x, then the system sheet it opens is captured.
+            adb shell uiautomator dump /sdcard/ui.xml 2>&1 | tail -1
+            b=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'مشاركة الآية' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/'); echo "share bounds: $b"; set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 ))
+            sleep 5
+            adb exec-out screencap -p > shots/04a-share.png
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
 
             # The tafsir button sits beside the bookmark under the first ayah.
             adb shell input tap 756 845
