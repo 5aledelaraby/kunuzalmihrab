@@ -129,6 +129,9 @@ fun BookReaderScreen(slug: String, startPage: Int = 0, onBack: () -> Unit) {
                 },
                 actions = {
                     val currentPage = pages?.getOrNull(listState.firstVisibleItemIndex)?.index
+                    // The label is built here, in composable scope: number() is a composable and the
+                    // click handler below is not.
+                    val pageLabel = currentPage?.let { "صفحة ${number(it + 1)}" }.orEmpty()
                     if (currentPage != null) {
                         val marked = marks.any { it.page == currentPage }
                         IconButton(onClick = {
@@ -141,7 +144,7 @@ fun BookReaderScreen(slug: String, startPage: Int = 0, onBack: () -> Unit) {
                                         BookMarkEntity(
                                             slug = row.slug,
                                             page = currentPage,
-                                            label = "صفحة ${number(currentPage + 1)}",
+                                            label = pageLabel,
                                         ),
                                     )
                                 }
