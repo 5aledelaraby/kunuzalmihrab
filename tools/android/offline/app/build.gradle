@@ -26,10 +26,4 @@ android {
     sourceCompatibility JavaVersion.VERSION_17
     targetCompatibility JavaVersion.VERSION_17
   }
-
-  // The bundled site is mostly HTML and JSON, which deflate well; the pictures and fonts are
-  // already compressed and would only cost install time.
-  androidResources {
-    noCompress += ["png", "jpg", "jpeg", "webp", "woff", "woff2", "ttf", "otf", "mp3", "gz", "zip"]
-  }
 }
