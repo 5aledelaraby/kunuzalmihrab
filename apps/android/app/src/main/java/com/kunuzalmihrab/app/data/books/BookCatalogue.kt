@@ -4,7 +4,6 @@ import android.content.Context
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.json.JSONArray
 import org.json.JSONObject
 
 /** One book as the catalogue describes it. No text here: the text is downloaded per book. */
@@ -12,7 +11,12 @@ data class BookRow(
     val slug: String,
     val titleAr: String,
     val titleEn: String,
-    val pages: Int,
+    /**
+     * Printed pages, when the source actually knows them. The catalogue's own number is 161 for a
+     * whole shelf of books of very different lengths, so it is not a page count and is not used; a
+     * book's real page count is counted from its own files once they are downloaded.
+     */
+    val pages: Int?,
     val category: String,
     /** First pack of this book in the site's pack numbering. */
     val base: Int,
@@ -41,7 +45,7 @@ class BookCatalogue(private val context: Context) {
             val started = System.currentTimeMillis()
             val body = context.assets.open("books/catalog.json").bufferedReader().use { it.readText() }
             val root = JSONObject(body)
-            val authors = authorMap(root.optJSONArray("authors"))
+            val authors = authorsFromManifest()
             val rows = root.getJSONArray("books")
             val list = (0 until rows.length()).map { index ->
                 val row = rows.getJSONArray(index)
@@ -49,12 +53,12 @@ class BookCatalogue(private val context: Context) {
                     slug = row.getString(0),
                     titleAr = row.getString(1),
                     titleEn = row.optString(2),
-                    pages = row.optInt(3),
+                    pages = null,
                     category = row.optString(4),
                     base = row.optInt(5),
                     parts = row.optInt(6),
                     volumes = row.optInt(7, 1),
-                    authors = authors[index].orEmpty(),
+                    authors = authors[row.getString(0)].orEmpty(),
                 )
             }
             val subjects = root.optJSONArray("subjects")
@@ -69,18 +73,20 @@ class BookCatalogue(private val context: Context) {
 
     fun categories(): List<BookCategory> = shelves
 
-    /** The catalogue lists authors separately, each pointing at the book it belongs to. */
-    private fun authorMap(array: JSONArray?): Map<Int, List<String>> {
-        if (array == null) return emptyMap()
-        val map = mutableMapOf<Int, MutableList<String>>()
-        for (index in 0 until array.length()) {
-            val row = array.optJSONArray(index) ?: continue
-            val name = row.optString(0)
-            val book = row.optInt(2, -1)
-            if (name.isNotBlank() && book >= 0) map.getOrPut(book) { mutableListOf() }.add(name)
+    /**
+     * Authors come from the manifest, which carries each book's edition line with the author first.
+     * The catalogue's own authors array has a third value that is not a book index, and guessing at
+     * it is how a library ends up showing the wrong name against the wrong book.
+     */
+    private fun authorsFromManifest(): Map<String, List<String>> = runCatching {
+        val body = context.assets.open("books/manifest.json").bufferedReader().use { it.readText() }
+        val books = JSONObject(body).getJSONObject("books")
+        books.keys().asSequence().associateWith { slug ->
+            val edition = books.optJSONObject(slug)?.optJSONArray("edition")
+            val author = edition?.optString(0).orEmpty().trim()
+            if (author.isEmpty()) emptyList() else listOf(author)
         }
-        return map
-    }
+    }.getOrDefault(emptyMap())
 
     companion object {
         /** The tag the capture workflow reads from logcat, so the timings are measured, not felt. */
