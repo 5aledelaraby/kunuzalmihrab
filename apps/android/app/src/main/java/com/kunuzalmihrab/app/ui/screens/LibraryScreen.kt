@@ -73,7 +73,7 @@ fun LibraryScreen(onOpenBook: (BookRow) -> Unit = {}) {
             value = query,
             onValueChange = { query = it },
             singleLine = true,
-            placeholder = { Text("ابحث في ${number(books.size)} كتابًا") },
+            placeholder = { Text("ابحث في المكتبة") },
             leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp),
@@ -114,15 +114,16 @@ private fun BookLine(book: BookRow, onClick: () -> Unit) {
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
+        // Only what the source actually knows: the author from the manifest, and the volume count
+        // when a work has more than one. A number that is not certain does not go on this screen.
         val detail = buildString {
-            if (book.authors.isNotEmpty()) {
-                append(book.authors.first())
-                append(" · ")
+            if (book.authors.isNotEmpty()) append(book.authors.first())
+            if (book.volumes > 1) {
+                if (isNotEmpty()) append(" · ")
+                append("${number(book.volumes)} مجلد")
             }
-            append("${number(book.pages)} صفحة")
-            if (book.volumes > 1) append(" · ${number(book.volumes)} مجلد")
         }
-        Text(
+        if (detail.isNotEmpty()) Text(
             text = detail,
             style = MaterialTheme.typography.bodyMedium,
             color = colors.textMuted,
