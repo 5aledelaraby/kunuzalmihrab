@@ -61,25 +61,34 @@ jobs:
             # Pixel 6 profile is 1080x2400 and the bottom bar's icon line is y=2248. The values are
             # written out because this runner gives every script line its own shell, so variables
             # never reach the next line.
+            # Bottom bar in Arabic runs right to left: home is the rightmost item, More the leftmost.
+            adb shell input tap 756 2248
+            sleep 6
+            adb exec-out screencap -p > shots/03-quran-list.png
+
+            adb shell input tap 540 300
+            sleep 3
+            adb exec-out screencap -p > shots/04-surah-page.png
+
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
+            adb exec-out screencap -p > shots/05-quran-list-again.png
+
             adb shell input tap 324 2248
             sleep 3
-            adb exec-out screencap -p > shots/03-quran.png
+            adb exec-out screencap -p > shots/06-library.png
 
             adb shell input tap 540 2248
             sleep 3
-            adb exec-out screencap -p > shots/04-search.png
+            adb exec-out screencap -p > shots/07-search.png
 
-            adb shell input tap 756 2248
+            adb shell input tap 108 2248
             sleep 3
-            adb exec-out screencap -p > shots/05-library.png
+            adb exec-out screencap -p > shots/08-more.png
 
             adb shell input tap 972 2248
             sleep 3
-            adb exec-out screencap -p > shots/06-more.png
-
-            adb shell input tap 108 2248
-            sleep 2
-            adb exec-out screencap -p > shots/07-home-again.png
+            adb exec-out screencap -p > shots/09-home-again.png
 
             ls -l shots
 
