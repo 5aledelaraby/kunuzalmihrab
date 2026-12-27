@@ -15,9 +15,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -27,6 +25,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.kunuzalmihrab.app.R
 import com.kunuzalmihrab.app.ui.screens.HomeScreen
@@ -34,7 +33,11 @@ import com.kunuzalmihrab.app.ui.screens.LibraryScreen
 import com.kunuzalmihrab.app.ui.screens.MoreScreen
 import com.kunuzalmihrab.app.ui.screens.QuranScreen
 import com.kunuzalmihrab.app.ui.screens.SearchScreen
+import androidx.savedstate.serialization.SavedStateConfiguration
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.modules.SerializersModule
+import kotlinx.serialization.modules.polymorphic
+import kotlinx.serialization.modules.subclass
 
 /** The five places the app opens into. Navigation 3 keys are typed and serializable. */
 @Serializable
@@ -61,22 +64,38 @@ enum class Destination(val key: NavKey, val labelRes: Int, val icon: ImageVector
 }
 
 /**
- * The shell: one Navigation 3 back stack per place, so moving between places never loses where the
- * reader was, and the phone's back gesture walks each place's own history.
+ * The keys are serializable, so the whole back stack survives the process being killed: this is what
+ * `rememberNavBackStack` needs in order to restore it (the configuration names every key type).
+ */
+private val navConfiguration = SavedStateConfiguration {
+    serializersModule = SerializersModule {
+        polymorphic(NavKey::class) {
+            subclass(HomeKey::class)
+            subclass(QuranKey::class)
+            subclass(SearchKey::class)
+            subclass(LibraryKey::class)
+            subclass(MoreKey::class)
+        }
+    }
+}
+
+/**
+ * The shell: Navigation 3's NavDisplay over one restorable back stack, with the five places on the
+ * bottom bar. Switching places returns to that place's root; each place gets its own saved back
+ * stack in phase 3, when the sections have depth to walk back through.
  */
 @Composable
 fun MihrabApp() {
     var currentName by rememberSaveable { mutableStateOf(Destination.Home.name) }
     val currentTab = Destination.valueOf(currentName)
-    val stacks = remember { Destination.entries.associateWith { tab -> mutableStateListOf(tab.key) } }
-    val stack = stacks.getValue(currentTab)
+    val backStack = rememberNavBackStack(navConfiguration, HomeKey)
     val haptics = LocalHapticFeedback.current
 
     fun goBack() {
-        if (stack.size > 1) stack.removeAt(stack.lastIndex)
+        if (backStack.size > 1) backStack.removeAt(backStack.lastIndex)
     }
 
-    BackHandler(enabled = stack.size > 1) { goBack() }
+    BackHandler(enabled = backStack.size > 1) { goBack() }
 
     Scaffold(
         bottomBar = {
@@ -89,6 +108,8 @@ fun MihrabApp() {
                             if (!selected) {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 currentName = destination.name
+                                backStack.clear()
+                                backStack.add(destination.key)
                             }
                         },
                         icon = { Icon(destination.icon, contentDescription = null) },
@@ -99,7 +120,7 @@ fun MihrabApp() {
         },
     ) { innerPadding ->
         NavDisplay(
-            backStack = stack,
+            backStack = backStack,
             modifier = Modifier.padding(innerPadding),
             onBack = { goBack() },
             entryProvider = entryProvider {

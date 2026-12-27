@@ -11,14 +11,12 @@ import com.kunuzalmihrab.app.data.prefs.AppSettings
 import com.kunuzalmihrab.app.data.prefs.SettingsRepository
 import com.kunuzalmihrab.app.ui.MihrabApp
 import com.kunuzalmihrab.app.ui.theme.MihrabTheme
-import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
-@AndroidEntryPoint
-class MainActivity : ComponentActivity() {
+class MainActivity : ComponentActivity(), KoinComponent {
 
-    @Inject
-    lateinit var settings: SettingsRepository
+    private val settings: SettingsRepository by inject()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // The system splash (brand ground and mark) hands over to the Compose shell.
