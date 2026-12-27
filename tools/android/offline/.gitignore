@@ -1,0 +1,7 @@
+# The site is copied in here by .github/workflows/android-offline.yml at build time; it never
+# belongs in the repository (it is hundreds of megabytes and rebuilds from source).
+app/src/main/assets/site/
+local.properties
+.gradle/
+build/
+app/build/
