@@ -84,6 +84,13 @@ jobs:
             sleep 3
             adb exec-out screencap -p > shots/04b-tafsir-open.png
 
+            # The headphones in the reader's bar open the player for this surah.
+            adb shell input tap 510 222
+            sleep 6
+            adb exec-out screencap -p > shots/04c-player.png
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
+
             adb shell input swipe 540 1800 540 500 400
             sleep 2
             adb shell input swipe 540 1800 540 500 400
