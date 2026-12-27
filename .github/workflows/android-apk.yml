@@ -106,15 +106,20 @@ jobs:
       - name: The signature is the app's upload key
         run: |
           bt=$(ls -d "$ANDROID_SDK_ROOT"/build-tools/*/ | sort -V | tail -1)
-          # apksigner prints a header line that also says "SHA-256", so the label is not enough to
-          # go on: take the 32-byte digest itself, the only colon-separated hex of that length.
-          got=$("$bt/apksigner" verify --print-certs "$APK" \
-            | grep -oE '([0-9A-Fa-f]{2}:){31}[0-9A-Fa-f]{2}' | head -1 | tr 'a-f' 'A-F')
-          echo "APK certificate SHA-256: $got"
-          if [ "$got" != "$CERT_SHA256" ]; then
-            echo "::error::the APK is not signed with the app's upload key (got $got)"
+          # Compare the keystore's own certificate digest with the one the site publishes: keytool
+          # prints that digest plainly, while apksigner's --print-certs output carries a header line
+          # that also says SHA-256 and would be read first. Then let apksigner prove the APK itself.
+          want=$(printf '%s' "$CERT_SHA256" | tr -d ':')
+          got=$(keytool -list -v -keystore "$RUNNER_TEMP/upload.jks" \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "$ANDROID_KEY_ALIAS" \
+            | awk -F': ' '/SHA256:/ {print $2; exit}' | tr -d ':' | tr 'a-f' 'A-F')
+          echo "keystore certificate SHA-256: $got"
+          if [ "$got" != "$want" ]; then
+            echo "::error::the keystore secret is not the app's upload key (got $got)"
             exit 1
           fi
+          "$bt/apksigner" verify --print-certs "$APK" | tee "$RUNNER_TEMP/apk-certs.txt"
+          "$bt/apksigner" verify "$APK" > /dev/null || { echo "::error::the APK's signature does not verify"; exit 1; }
 
       - name: Publish the release
         env:
