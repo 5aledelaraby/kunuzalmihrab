@@ -1,0 +1,220 @@
+package com.kunuzalmihrab.app.ui.screens
+
+import android.util.Log
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.kunuzalmihrab.app.data.books.BookBlock
+import com.kunuzalmihrab.app.data.books.BookCatalogue
+import com.kunuzalmihrab.app.data.books.BookDownloads
+import com.kunuzalmihrab.app.data.books.BookPage
+import com.kunuzalmihrab.app.data.books.BookReader
+import com.kunuzalmihrab.app.data.books.BookRow
+import com.kunuzalmihrab.app.ui.AppGraph
+import com.kunuzalmihrab.app.ui.components.number
+import com.kunuzalmihrab.app.ui.theme.mihrabColors
+import kotlinx.coroutines.launch
+
+/**
+ * One book. The index says it exists; the text arrives from the site the first time it is opened,
+ * then stays on the phone. Nothing is parsed on the main thread, and a book that is not here yet
+ * says so with its download rather than opening empty.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun BookReaderScreen(slug: String, onBack: () -> Unit) {
+    val colors = mihrabColors
+    val catalogue: BookCatalogue = AppGraph.books
+    val downloads: BookDownloads = AppGraph.bookDownloads
+    val reader: BookReader = AppGraph.bookReader
+    val scope = rememberCoroutineScope()
+    val states by downloads.states.collectAsStateWithLifecycle(initialValue = emptyMap())
+    val started = remember(slug) { System.currentTimeMillis() }
+
+    val book by produceState<BookRow?>(initialValue = null, slug) { value = catalogue.book(slug) }
+    val state = states[slug]
+    val downloaded = book?.let { downloads.isDownloaded(it) } == true
+
+    var pages by remember(slug) { mutableStateOf<List<BookPage>?>(null) }
+    LaunchedEffect(book, downloaded) {
+        val row = book ?: return@LaunchedEffect
+        if (!downloaded) return@LaunchedEffect
+        val loaded = reader.pages(downloads, row)
+        pages = loaded
+        Log.i(
+            BookCatalogue.TIMING_TAG,
+            "book open ${System.currentTimeMillis() - started} ms for ${row.slug}: ${loaded.size} pages",
+        )
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(book?.titleAr.orEmpty(), maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                            contentDescription = "رجوع",
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = colors.background,
+                    titleContentColor = colors.text,
+                    navigationIconContentColor = colors.primary,
+                ),
+            )
+        },
+    ) { innerPadding ->
+        val loaded = pages
+        when {
+            book == null -> Text(
+                text = "جارٍ فتح الكتاب…",
+                style = MaterialTheme.typography.bodyLarge,
+                color = colors.textMuted,
+                modifier = Modifier.fillMaxSize().padding(innerPadding).padding(24.dp),
+            )
+            loaded == null -> Column(
+                modifier = Modifier.fillMaxSize().padding(innerPadding).padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                val row = book ?: return@Column
+                Text(
+                    text = row.authors.firstOrNull().orEmpty(),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.textMuted,
+                )
+                if (state?.running == true) {
+                    Text(
+                        text = "جارٍ تنزيل الكتاب… ${number((state!!.fraction * 100).toInt())}٪",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = colors.text,
+                    )
+                    LinearProgressIndicator(
+                        progress = { state!!.fraction },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                } else {
+                    Text(
+                        text = "نصّ الكتاب يُنزَّل مرة واحدة ثم يبقى على جهازك.",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = colors.text,
+                    )
+                    if (state?.failed == true) {
+                        Text(
+                            text = "تعذّر التنزيل. أعد المحاولة.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = colors.textMuted,
+                        )
+                    }
+                    Button(onClick = { scope.launch { downloads.download(row) } }) {
+                        Icon(Icons.Outlined.Download, contentDescription = null)
+                        Text("  تنزيل الكتاب", style = MaterialTheme.typography.titleMedium)
+                    }
+                }
+            }
+            else -> LazyColumn(
+                modifier = Modifier.fillMaxSize().padding(innerPadding),
+                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                itemsIndexed(loaded) { index, page ->
+                    if (page.printed > 0) {
+                        Text(
+                            text = if (page.volume > 1) "صفحة ${number(page.printed)} · مجلد ${number(page.volume)}"
+                            else "صفحة ${number(page.printed)}",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = colors.textMuted,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 6.dp),
+                        )
+                    }
+                    page.blocks.forEach { block -> BlockText(block) }
+                    if (index == loaded.lastIndex) {
+                        Text(
+                            text = "تمّ الكتاب",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = colors.textMuted,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** A heading is the type character 1-5; a paragraph is p; a line of verse is v. */
+@Composable
+private fun BlockText(block: BookBlock) {
+    val colors = mihrabColors
+    when (block.kind) {
+        '1', '2', '3', '4', '5' -> Text(
+            text = block.text,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = colors.text,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 10.dp)
+                .background(colors.surface, RoundedCornerShape(10.dp))
+                .padding(10.dp),
+        )
+        'v' -> Text(
+            text = block.text,
+            style = MaterialTheme.typography.bodyLarge,
+            color = colors.text,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        )
+        else -> Text(
+            text = block.text,
+            style = MaterialTheme.typography.bodyLarge,
+            color = colors.text,
+            fontSize = 19.sp,
+            lineHeight = 34.sp,
+            textAlign = TextAlign.Justify,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}

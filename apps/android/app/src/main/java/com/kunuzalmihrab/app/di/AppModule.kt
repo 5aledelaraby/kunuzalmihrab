@@ -7,6 +7,8 @@ import com.kunuzalmihrab.app.data.QuranStore
 import com.kunuzalmihrab.app.data.audio.AudioDownloads
 import com.kunuzalmihrab.app.data.audio.AyahTiming
 import com.kunuzalmihrab.app.data.books.BookCatalogue
+import com.kunuzalmihrab.app.data.books.BookDownloads
+import com.kunuzalmihrab.app.data.books.BookReader
 import com.kunuzalmihrab.app.data.audio.ReciterCatalogue
 import com.kunuzalmihrab.app.data.ReaderRepository
 import com.kunuzalmihrab.app.data.local.ReadMarkDao
@@ -38,4 +40,6 @@ val appModule = module {
     single { AudioDownloads(androidContext()) }
     single { AyahTiming(androidContext()) }
     single { BookCatalogue(androidContext()) }
+    single { BookDownloads(androidContext()) }
+    single { BookReader() }
 }

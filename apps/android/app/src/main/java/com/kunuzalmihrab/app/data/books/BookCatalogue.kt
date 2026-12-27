@@ -24,6 +24,8 @@ data class BookRow(
     val parts: Int,
     val volumes: Int,
     val authors: List<String>,
+    /** Which contents file the book's table of contents lives in: one file holds several books. */
+    val shelf: Int,
 )
 
 /** A shelf: the catalogue's own categories, in the catalogue's order. */
@@ -45,7 +47,7 @@ class BookCatalogue(private val context: Context) {
             val started = System.currentTimeMillis()
             val body = context.assets.open("books/catalog.json").bufferedReader().use { it.readText() }
             val root = JSONObject(body)
-            val authors = authorsFromManifest()
+            val manifest = manifestFields()
             val rows = root.getJSONArray("books")
             val list = (0 until rows.length()).map { index ->
                 val row = rows.getJSONArray(index)
@@ -58,7 +60,8 @@ class BookCatalogue(private val context: Context) {
                     base = row.optInt(5),
                     parts = row.optInt(6),
                     volumes = row.optInt(7, 1),
-                    authors = authors[row.getString(0)].orEmpty(),
+                    authors = manifest[row.getString(0)]?.first.orEmpty(),
+                    shelf = manifest[row.getString(0)]?.second ?: 0,
                 )
             }
             val subjects = root.optJSONArray("subjects")
@@ -73,18 +76,22 @@ class BookCatalogue(private val context: Context) {
 
     fun categories(): List<BookCategory> = shelves
 
+    suspend fun book(slug: String): BookRow? = books().firstOrNull { it.slug == slug }
+
     /**
      * Authors come from the manifest, which carries each book's edition line with the author first.
      * The catalogue's own authors array has a third value that is not a book index, and guessing at
      * it is how a library ends up showing the wrong name against the wrong book.
      */
-    private fun authorsFromManifest(): Map<String, List<String>> = runCatching {
+    private fun manifestFields(): Map<String, Pair<List<String>, Int>> = runCatching {
         val body = context.assets.open("books/manifest.json").bufferedReader().use { it.readText() }
         val books = JSONObject(body).getJSONObject("books")
         books.keys().asSequence().associateWith { slug ->
-            val edition = books.optJSONObject(slug)?.optJSONArray("edition")
+            val entry = books.optJSONObject(slug)
+            val edition = entry?.optJSONArray("edition")
             val author = edition?.optString(0).orEmpty().trim()
-            if (author.isEmpty()) emptyList() else listOf(author)
+            val authors = if (author.isEmpty()) emptyList() else listOf(author)
+            authors to (entry?.optInt("shelf", 0) ?: 0)
         }
     }.getOrDefault(emptyMap())
 
