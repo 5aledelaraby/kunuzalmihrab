@@ -103,6 +103,11 @@ jobs:
             adb shell input swipe 540 1800 540 600 400
             sleep 3
             adb exec-out screencap -p > shots/04d-player-bottom.png
+            # The middle repeat chip is "a verse": tapping it should turn on the verse stepper and
+            # fetch the timings. Pixel 6 is 1080x2400; the chip sits at 783,1451 in device pixels.
+            adb shell input tap 783 1451
+            sleep 5
+            adb exec-out screencap -p > shots/04e-player-repeat.png
             adb shell input keyevent KEYCODE_BACK
             sleep 2
 
