@@ -1,65 +1,48 @@
-/** The opening keeps one main action, then the section shortcuts and the ayah of the day. */
+/** The opening keeps one main action, then the six groups and their branches. */
 import { expect, test } from "@playwright/test";
 
-test("the home page has one main action, compact section shortcuts and the ayah of the day", async ({
-  page,
-}) => {
+const GROUPS = ["listen", "understand", "memorise", "worship", "encyclopedia", "library"];
+
+test("the home page has one main action and the six groups under it", async ({ page }) => {
   await page.goto("/ar");
   await expect(page.locator("main h1")).toHaveText("كنوز المحراب");
   await expect(page.locator("main .hear")).toHaveText("اسمع واقرأ");
-  const primary = page.locator('[data-home-sections="primary"] a');
-  await expect(primary).toHaveText([
-    "مواقيت الصلاة",
-    "الأذكار",
-    "الأحاديث",
-    "الكتب والموسوعة",
-    "القرآن الكريم",
-    "القبلة",
-    "القرّاء",
-    "إذاعة القرآن",
-    "أسماء الله الحسنى",
-    "التاريخ الهجري",
-    "الحفظ والتسميع",
-    "تعليم التجويد",
-  ]);
-  await expect(primary.filter({ hasText: "القبلة" })).toHaveAttribute("href", "/ar/qibla");
-  const extra = page.locator('[data-home-sections="extra"]');
-  await expect(extra).toBeHidden();
-  const toggle = page.locator("main summary", { hasText: "المزيد" });
-  await toggle.focus();
-  await page.keyboard.press("Enter");
-  await expect(extra).toBeVisible();
-  await expect(extra.locator('a[href="/ar/books"]')).toBeVisible();
-  await expect(extra.locator('a[href="/ar/tajweed/practice"]')).toBeVisible();
-  const links = await page
-    .locator("[data-home-sections] a")
-    .evaluateAll((items) => items.map((item) => item.getAttribute("href")));
-  expect(links).toHaveLength(32);
-  expect(new Set(links).size).toBe(links.length);
-  await page.keyboard.press("Enter");
-  await expect(extra).toBeHidden();
+  await expect(page.locator("[data-cluster]")).toHaveCount(GROUPS.length);
+  // Each group's circle carries a picture of its own, and no two groups share one.
+  const hubs = await page
+    .locator("[data-cluster] .hub-disc img")
+    .evaluateAll((items) => items.map((item) => item.getAttribute("src")));
+  expect(hubs).toHaveLength(GROUPS.length);
+  expect(new Set(hubs).size).toBe(GROUPS.length);
+  for (const id of GROUPS) {
+    await expect(page.locator(`[data-cluster="${id}"] .hub-disc img`)).toHaveAttribute(
+      "src",
+      `/icons/s/group-${id}.webp`,
+    );
+  }
+  // Every branch is a real link, and the open group is the first one.
+  await expect(page.locator("[data-cluster] a.branch")).not.toHaveCount(0);
+  await expect(page.locator("[data-cluster]").first()).toHaveAttribute("data-open", "");
   await page.locator("main a", { hasText: "كل الأقسام" }).click();
   await expect(page).toHaveURL(/\/ar\/explore$/);
 });
 
-test("the home page is white in the light look, and keeps the emerald ground in the dark one", async ({
-  page,
-}) => {
+test("the home page is white in the light look, and emerald in the dark one", async ({ page }) => {
   await page.goto("/ar");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   const ground = () =>
-    page.evaluate(() => ({
-      body: getComputedStyle(document.body).backgroundColor,
-      disc: getComputedStyle(document.querySelector("[data-home-sections] .disc")!).backgroundImage,
-    }));
-  // White under everything, and the emerald the page used to be is behind each icon.
-  expect((await ground()).body).toBe("rgb(255, 255, 255)");
-  expect((await ground()).disc).toContain("linear-gradient");
+    page.evaluate(() => {
+      const s = getComputedStyle(document.body);
+      return { color: s.backgroundColor, image: s.backgroundImage };
+    });
+  const light = await ground();
+  expect(light.color).toBe("rgb(250, 251, 250)");
+  expect(light.image).toBe("none");
   await page.evaluate(() => localStorage.setItem("kunuz:v1:theme2", '"dark"'));
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  // The dark look is the emerald ground itself, so the circles have nothing to add.
-  expect((await ground()).disc).toBe("none");
+  // The dark look is the emerald ground itself.
+  expect((await ground()).image).toContain("linear-gradient");
 });
 
 test("only the picture that fits the screen is fetched, and the page stays light", async ({ page }) => {

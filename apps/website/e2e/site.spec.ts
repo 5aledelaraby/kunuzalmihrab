@@ -714,7 +714,7 @@ test.describe("without internet", () => {
         );
     });
     await page.goto("/ar");
-    const tile = page.locator("[data-home-sections] a").first();
+    const tile = page.locator("[data-cluster] a.branch").first();
     const icon = tile.locator("img");
     await tile.scrollIntoViewIfNeeded();
     const shown = () => icon.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
