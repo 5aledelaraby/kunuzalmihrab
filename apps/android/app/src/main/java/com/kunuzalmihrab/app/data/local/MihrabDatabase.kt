@@ -16,8 +16,10 @@ import androidx.room.RoomDatabase
         DailyGoalEntity::class,
         ReadMarkEntity::class,
         ListenMarkEntity::class,
+        BookPositionEntity::class,
+        BookMarkEntity::class,
     ],
-    version = 5,
+    version = 6,
     exportSchema = true,
 )
 abstract class MihrabDatabase : RoomDatabase() {
@@ -27,4 +29,6 @@ abstract class MihrabDatabase : RoomDatabase() {
     abstract fun progress(): ProgressDao
 
     abstract fun marks(): ReadMarkDao
+
+    abstract fun bookMarks(): BookMarkDao
 }

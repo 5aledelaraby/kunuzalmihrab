@@ -12,6 +12,7 @@ import com.kunuzalmihrab.app.data.books.BookReader
 import com.kunuzalmihrab.app.data.audio.ReciterCatalogue
 import com.kunuzalmihrab.app.data.ReaderRepository
 import com.kunuzalmihrab.app.data.local.ReadMarkDao
+import com.kunuzalmihrab.app.data.local.BookMarkDao
 import com.kunuzalmihrab.app.data.local.BookmarkDao
 import com.kunuzalmihrab.app.data.local.MihrabDatabase
 import com.kunuzalmihrab.app.data.local.ProgressDao
@@ -29,6 +30,7 @@ val appModule = module {
             .build()
     }
     single<BookmarkDao> { get<MihrabDatabase>().bookmarks() }
+    single<BookMarkDao> { get<MihrabDatabase>().bookMarks() }
     single<ProgressDao> { get<MihrabDatabase>().progress() }
     single<ReadMarkDao> { get<MihrabDatabase>().marks() }
     single { SettingsRepository(androidContext()) }

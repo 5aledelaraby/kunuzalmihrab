@@ -17,6 +17,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Toc
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -37,6 +39,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -51,9 +54,12 @@ import com.kunuzalmihrab.app.data.books.BookPage
 import com.kunuzalmihrab.app.data.books.BookReader
 import com.kunuzalmihrab.app.data.books.BookRow
 import com.kunuzalmihrab.app.data.books.TocEntry
+import com.kunuzalmihrab.app.data.local.BookMarkEntity
+import com.kunuzalmihrab.app.data.local.BookPositionEntity
 import com.kunuzalmihrab.app.ui.AppGraph
 import com.kunuzalmihrab.app.ui.components.number
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 /**
@@ -63,7 +69,7 @@ import kotlinx.coroutines.launch
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BookReaderScreen(slug: String, onBack: () -> Unit) {
+fun BookReaderScreen(slug: String, startPage: Int = 0, onBack: () -> Unit) {
     val colors = mihrabColors
     val catalogue: BookCatalogue = AppGraph.books
     val downloads: BookDownloads = AppGraph.bookDownloads
@@ -91,11 +97,17 @@ fun BookReaderScreen(slug: String, onBack: () -> Unit) {
     var toc by remember(slug) { mutableStateOf<List<TocEntry>>(emptyList()) }
     var tocOpen by remember(slug) { mutableStateOf(false) }
     val listState = rememberLazyListState()
+    val marksDao = AppGraph.bookMarks
+    val marks by marksDao.observeMarks(slug).collectAsStateWithLifecycle(initialValue = emptyList())
     LaunchedEffect(book, downloaded) {
         val row = book ?: return@LaunchedEffect
         if (!downloaded) return@LaunchedEffect
         val loaded = reader.pages(downloads, row, packs, starts)
         toc = reader.toc(downloads, row)
+        if (startPage > 0) {
+            val index = loaded.indexOfFirst { it.index >= startPage }
+            if (index > 0) listState.scrollToItem(index)
+        }
         pages = loaded
         Log.i(
             BookCatalogue.TIMING_TAG,
@@ -116,6 +128,31 @@ fun BookReaderScreen(slug: String, onBack: () -> Unit) {
                     }
                 },
                 actions = {
+                    val currentPage = pages?.getOrNull(listState.firstVisibleItemIndex)?.index
+                    if (currentPage != null) {
+                        val marked = marks.any { it.page == currentPage }
+                        IconButton(onClick = {
+                            val row = book ?: return@IconButton
+                            scope.launch {
+                                if (marked) {
+                                    marksDao.removeMark(row.slug, currentPage)
+                                } else {
+                                    marksDao.addMark(
+                                        BookMarkEntity(
+                                            slug = row.slug,
+                                            page = currentPage,
+                                            label = "صفحة ${number(currentPage + 1)}",
+                                        ),
+                                    )
+                                }
+                            }
+                        }) {
+                            Icon(
+                                imageVector = if (marked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                                contentDescription = "علامة",
+                            )
+                        }
+                    }
                     if (pages != null && toc.isNotEmpty()) {
                         IconButton(onClick = { tocOpen = true }) {
                             Icon(Icons.Outlined.Toc, contentDescription = "الفهرس")
@@ -211,6 +248,24 @@ fun BookReaderScreen(slug: String, onBack: () -> Unit) {
                     }
                 }
             }
+        }
+    }
+
+    // The place is written as the reader moves, so the library can offer it back.
+    LaunchedEffect(pages) {
+        val loaded = pages ?: return@LaunchedEffect
+        if (loaded.isEmpty()) return@LaunchedEffect
+        var first = true
+        snapshotFlow { listState.firstVisibleItemIndex }.distinctUntilChanged().collect { index ->
+            if (first) {
+                first = false
+                return@collect
+            }
+            val page = loaded.getOrNull(index) ?: return@collect
+            val row = book ?: return@collect
+            marksDao.savePosition(
+                BookPositionEntity(slug = row.slug, page = page.index, title = row.titleAr),
+            )
         }
     }
 
