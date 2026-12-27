@@ -201,7 +201,98 @@ def home(c):
     turn(o + side, -30)
 
 
-VIEWS = dict(hijri=(3.75, (0.03, 0.2, 1.2), 14), contact=(3.7, (0, 0, 0.98), 12), books=(3.75, (0, 0, 1.45), 14), home=(3.95, (0.03, 0, 1.42), 16))
+def listen(c):
+    """Headphones: the sitting that hears a whole recitation through."""
+    o = []
+    pts = []
+    for i in range(25):
+        a = math.pi * i / 24
+        pts.append((math.cos(a) * 1.24, 0.0, 0.66 + math.sin(a) * 1.24))
+    o.append(r.tube(pts, 0.13, c["green"]))
+    for s in (-1, 1):
+        o.append(k.box((0.66, 0.56, 0.98), (s * 1.24, 0, 0.68), c["green"], 0.17))
+        o.append(k.plate(k.rounded_rect(0.44, 0.66, 0.2, 0, 0.68), 0.14, (s * 1.24, -0.31, 0), c["gold"], 0.05))
+        o.append(k.plate(k.rounded_rect(0.3, 0.48, 0.14, 0, 0.68), 0.1, (s * 1.24, -0.4, 0), c["cream"], 0.04))
+    turn(o, -20)
+
+
+def understand(c):
+    """A lamp: what a verse opens up to once it is read closely."""
+    o = [r.ball(0.92, (0, 0, 1.22), c["cream"])]
+    o.append(k.box((0.52, 0.52, 0.46), (0, 0, 0.42), c["green"], 0.09))
+    for f in (0.3, 0.5):
+        o.append(k.box((0.6, 0.6, 0.06), (0, 0, f), c["gold"], 0.02))
+    for i in range(8):
+        a = 2 * math.pi * i / 8
+        o.append(r.tube([(math.cos(a) * 1.05, 0, 1.22 + math.sin(a) * 1.05), (math.cos(a) * 1.34, 0, 1.22 + math.sin(a) * 1.34)], 0.055, c["gold"]))
+    turn(o, -18)
+
+
+def memorise(c):
+    """A book gone over again: the same pages, round and round."""
+    o = [k.box((1.62, 0.46, 2.1), (0, 0, 1.12), c["brown"], 0.06)]
+    o.append(k.box((1.5, 0.3, 1.96), (0, 0.09, 1.12), c["page"], 0.03))
+    o.append(k.box((1.7, 0.5, 0.16), (0, 0, 2.14), c["green"], 0.04))
+    o.append(k.plate(k.star8(0.26, 0, 1.12), 0.08, (0, -0.26, 0), c["gold"], 0.03))
+    pts = []
+    for i in range(33):
+        a = math.radians(-60 + 300 * i / 32)
+        pts.append((math.cos(a) * 1.42, -0.02, 1.12 + math.sin(a) * 1.42))
+    o.append(r.tube(pts, 0.075, c["gold"]))
+    e = pts[-1]
+    tip = k.plate([(e[0] + 0.1, e[2] + 0.16), (e[0] - 0.26, e[2] + 0.1), (e[0] - 0.06, e[2] - 0.22)], 0.1, (0, -0.02, 0), c["gold"], 0.03)
+    o.append(tip)
+    turn(o, -20)
+
+
+def worship(c):
+    """The beads: the count kept in the hand."""
+    o = []
+    n = 21
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        o.append(r.ball(0.165, (math.cos(a) * 1.05, 0, 1.2 + math.sin(a) * 1.05), c["gold"] if i % 7 == 0 else c["green"]))
+    o.append(r.tube([(0, 0, 0.18), (0, 0, 0.36)], 0.05, c["gold"]))
+    o.append(r.ball(0.13, (0, 0, 0.12), c["gold"]))
+    for s in (-1, 1):
+        o.append(r.tube([(0, 0, 0.1), (s * 0.16, -0.02, -0.28)], 0.035, c["cream"]))
+    turn(o, -18)
+
+
+def encyclopedia_group(c):
+    """A globe: everything the encyclopaedia gathers in one place."""
+    o = [r.ball(0.98, (0, 0, 1.3), c["green"])]
+    for j in range(3):
+        ang = math.pi * j / 3
+        pts = []
+        for i in range(49):
+            t = 2 * math.pi * i / 48
+            x = math.cos(t) * 0.99
+            pts.append((x * math.cos(ang), x * math.sin(ang), 1.3 + math.sin(t) * 0.99))
+        o.append(r.tube(pts, 0.038, c["gold"], closed=True))
+    eq = [(math.cos(2 * math.pi * i / 48) * 0.99, math.sin(2 * math.pi * i / 48) * 0.99, 1.3) for i in range(48)]
+    o.append(r.tube(eq, 0.038, c["gold"], closed=True))
+    o.append(k.box((0.7, 0.7, 0.14), (0, 0, 0.08), c["cream"], 0.04))
+    o.append(r.tube([(0, 0, 0.12), (0, 0, 0.44)], 0.07, c["gold"]))
+    turn(o, -20)
+
+
+def library(c):
+    """A stack lying flat: the shelf of books seen from above the pile."""
+    o = []
+    z = 0.0
+    for w, d, h, a, b in ((2.15, 1.4, 0.36, "green", "gold"), (1.92, 1.26, 0.32, "cream", "detail"), (2.02, 1.32, 0.34, "brown", "gold"), (1.58, 1.1, 0.3, "gold", "cream")):
+        o.append(k.box((w, d, h), (0, 0, z + h / 2), c[a], 0.05))
+        o.append(k.box((w - 0.14, d + 0.03, h * 0.5), (0, 0.02, z + h / 2), c["page"], 0.02))
+        o.append(k.box((w + 0.02, 0.1, h * 0.72), (0, -d / 2 - 0.01, z + h / 2), c[b], 0.02))
+        z += h
+    o.append(k.plate(k.star8(0.24, 0, z + 0.14), 0.09, (0, 0, 0), c["gold"], 0.03))
+    turn(o, -22)
+
+
+VIEWS = dict(hijri=(3.75, (0.03, 0.2, 1.2), 14), contact=(3.7, (0, 0, 0.98), 12), books=(3.75, (0, 0, 1.45), 14), home=(3.95, (0.03, 0, 1.42), 16),
+             listen=(3.95, (0, 0, 1.12), 12), understand=(3.7, (0, 0, 1.22), 14), memorise=(3.95, (0, 0, 1.2), 12),
+             worship=(3.7, (0, 0, 1.18), 14), encyclopedia_group=(3.85, (0, 0, 1.3), 14), library=(3.7, (0, 0, 0.72), 16))
 out.mkdir(parents=True, exist_ok=True)
 mats = scene(*VIEWS[name])
 globals()[name](mats)

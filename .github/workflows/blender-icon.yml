@@ -52,6 +52,11 @@ on:
           - understand
           - verse_video
           - worship
+      kit:
+        description: Where the script lives, icons or the pack's own look
+        type: choice
+        default: icons
+        options: [icons, pack]
       quality:
         description: final = the real picture, draft = small and quick
         type: choice
@@ -89,7 +94,10 @@ jobs:
         env:
           ICON: ${{ inputs.icon }}
           QUALITY: ${{ inputs.quality }}
+          KIT: ${{ inputs.kit }}
         run: |
+          script=tools/blender/make_icon.py
+          if [ "$KIT" = pack ]; then script=tools/blender/pack/match.py; fi
           names="$ICON"
           if [ -z "$names" ]; then
             names=$(git diff --name-only --diff-filter=AM HEAD^1 HEAD -- 'tools/blender/icons/*.py' | xargs -r -n1 basename -s .py)
@@ -97,7 +105,7 @@ jobs:
             QUALITY=draft
           fi
           for name in $names; do
-            python tools/blender/make_icon.py "$name" out $([ "$QUALITY" = draft ] && echo --draft)
+            python "$script" "$name" out $([ "$QUALITY" = draft ] && echo --draft)
           done
           ls -l out
       - uses: actions/upload-artifact@v4
