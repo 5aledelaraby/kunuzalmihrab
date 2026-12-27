@@ -155,6 +155,9 @@ jobs:
             adb shell input tap 108 2248
             sleep 3
             adb exec-out screencap -p > shots/09-more.png
+            # Anything that crashed leaves its stack here, which is the only way to see a crash that
+            # the capture only shows as the launcher behind the app.
+            echo "crashes:"; adb logcat -d -b crash | tail -60
 
             ls -l shots
 
