@@ -228,7 +228,7 @@ private fun AyahRow(
                 color = colors.quranText,
                 fontFamily = QuranArabic,
                 fontSize = fontSp.sp,
-                lineHeight = (fontSp * 1.9f).sp,
+                lineHeight = (fontSp * 2.3f).sp,
                 textAlign = TextAlign.Start,
                 modifier = Modifier.weight(1f),
             )
