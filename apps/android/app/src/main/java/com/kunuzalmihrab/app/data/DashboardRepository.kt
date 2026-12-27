@@ -32,21 +32,26 @@ class DashboardRepository(
     private fun today(): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
 
     val state: Flow<DashboardState> = combine(
-        progress.observeReading(),
-        progress.observeListening(),
-        progress.observeGoal(),
-        bookmarks.observeAll(),
-        marks.observeMarks(today()),
+        // Five flows fit one combine; the sixth is layered on top rather than pushing this into the
+        // untyped vararg overload.
+        combine(
+            progress.observeReading(),
+            progress.observeListening(),
+            progress.observeGoal(),
+            bookmarks.observeAll(),
+            marks.observeMarks(today()),
+        ) { reading, listening, goal, allBookmarks, dayMarks ->
+            DashboardState(
+                reading = reading,
+                listening = listening,
+                goal = goal ?: DailyGoalEntity(),
+                favourites = allBookmarks.size,
+                versesToday = dayMarks.sumOf { it.maxAyah },
+            )
+        },
         marks.observeMinutes(today()),
-    ) { reading, listening, goal, allBookmarks, dayMarks, minutes ->
-        DashboardState(
-            reading = reading,
-            listening = listening,
-            goal = goal ?: DailyGoalEntity(),
-            favourites = allBookmarks.size,
-            versesToday = dayMarks.sumOf { it.maxAyah },
-            minutesToday = minutes ?: 0,
-        )
+    ) { base, minutes ->
+        base.copy(minutesToday = minutes ?: 0)
     }
 
     /** The last thing heard, so the dashboard's card can offer it back. */
