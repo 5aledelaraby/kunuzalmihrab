@@ -26,4 +26,32 @@
     <string name="more_language_body">The app\'s language and direction. Arabic is the default.</string>
     <string name="more_language_arabic">العربية</string>
     <string name="more_language_english">English</string>
+
+    <string name="dash_reading_title">Continue reading</string>
+    <string name="dash_reading_empty">You have not started reading yet. When you open the mushaf your place is kept here and one tap brings you back.</string>
+    <string name="dash_reading_resume">Continue from %1$s, verse %2$d</string>
+    <string name="dash_listen_title">Last listened</string>
+    <string name="dash_listen_empty">Nothing listened yet. The last place you reached in a recitation shows here.</string>
+    <string name="dash_listen_line">%1$s, surah %2$s</string>
+    <string name="dash_goal_title">Daily goal</string>
+    <string name="dash_goal_body">Choose how much you want to read each day. It is kept on your device.</string>
+    <string name="dash_goal_progress">%1$d of %2$d</string>
+    <string name="dash_goal_note">Counting starts once the mushaf and the recitations arrive.</string>
+    <string name="dash_fav_title">Favourites</string>
+    <string name="dash_fav_empty">No favourites yet. Verses and pages you save will live here.</string>
+    <string name="dash_fav_count">%1$d saved</string>
+    <string name="goal_verses_10">10 verses</string>
+    <string name="goal_verses_20">20 verses</string>
+    <string name="goal_minutes_10">10 minutes</string>
+    <string name="goal_minutes_20">20 minutes</string>
+    <string name="quran_list_loading">Preparing the surah list…</string>
+    <string name="quran_list_error">The surah list could not be loaded. Check the connection and try again.</string>
+    <string name="quran_retry">Try again</string>
+    <string name="quran_makkah">Makkan</string>
+    <string name="quran_madinah">Medinan</string>
+    <string name="quran_meta">%1$s · %2$d verses</string>
+    <string name="surah_text_coming">The text of the surah arrives with the mushaf reader, with the tafsir beside each verse.</string>
+    <string name="surah_pages">Pages %1$d to %2$d</string>
+    <string name="back">Back</string>
+    <string name="dash_resume_action">Continue reading</string>
 </resources>

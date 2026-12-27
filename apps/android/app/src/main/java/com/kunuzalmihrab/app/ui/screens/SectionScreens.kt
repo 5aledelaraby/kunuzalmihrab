@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.LocalLibrary
-import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.MoreHoriz
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.FilterChip
@@ -102,11 +101,6 @@ private fun Section(icon: ImageVector, title: String, body: String, comingSoon: 
         )
         if (comingSoon) ComingSoon()
     }
-}
-
-@Composable
-fun QuranScreen() {
-    Section(Icons.Outlined.MenuBook, stringResource(R.string.nav_quran), stringResource(R.string.section_quran))
 }
 
 @Composable
