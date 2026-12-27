@@ -136,6 +136,10 @@ jobs:
             adb shell input tap 540 428
             sleep 14
             adb exec-out screencap -p > shots/08b-book.png
+            # The table of contents sits in the bar's action slot, which is the left edge in RTL.
+            adb shell input tap 60 341
+            sleep 3
+            adb exec-out screencap -p > shots/08c-toc.png
             echo "book timings:"; adb logcat -d | grep mihrab.timing | tail -5
 
             adb shell input tap 108 2248
