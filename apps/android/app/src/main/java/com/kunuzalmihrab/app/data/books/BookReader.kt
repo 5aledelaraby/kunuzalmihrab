@@ -19,16 +19,23 @@ data class BookPage(val blocks: List<BookBlock>, val volume: Int = 0, val printe
  */
 class BookReader {
 
-    suspend fun pages(downloads: BookDownloads, book: BookRow): List<BookPage> =
+    suspend fun pages(downloads: BookDownloads, book: BookRow, packs: List<Int>, starts: IntArray): List<BookPage> =
         withContext(Dispatchers.IO) {
             val pages = mutableListOf<BookPage>()
-            for (index in 0 until book.parts) {
-                val file: File = downloads.downloadedPack(book, index)
+            val first = book.base
+            val last = book.base + book.parts
+            for (pack in packs) {
+                val file: File = downloads.packFile(pack)
                 if (!file.exists()) continue
+                val packStart = starts.getOrElse(pack) { 0 }
                 runCatching {
                     val text = GZIPInputStream(file.inputStream()).bufferedReader().use { it.readText() }
                     val array = JSONArray(text)
                     for (p in 0 until array.length()) {
+                        // A pack holds other books' pages too at its edges, so take only the run that
+                        // belongs to this book.
+                        val globalPage = packStart + p
+                        if (globalPage < first || globalPage >= last) continue
                         val blocks = array.optJSONArray(p) ?: continue
                         val parsed = mutableListOf<BookBlock>()
                         var volume = 0
