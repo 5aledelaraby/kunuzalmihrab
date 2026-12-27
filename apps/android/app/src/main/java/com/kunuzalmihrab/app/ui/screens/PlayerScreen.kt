@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.filled.Pause
@@ -181,7 +181,7 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(180.dp)
-                    .background(colors.surface, CircleShape.copy(alpha = 1f)),
+                    .background(colors.surface, RoundedCornerShape(28.dp)),
                 contentAlignment = Alignment.Center,
             ) {
                 IconButton(
