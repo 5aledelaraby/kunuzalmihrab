@@ -9,6 +9,7 @@ import heroSmall from "../../assets/home/hero-560.webp";
 import hero from "../../assets/home/hero-960.webp";
 import HomeClusters from "../../components/HomeClusters.astro";
 import Icon from "../../components/Icon.astro";
+import Wordmark from "../../components/Wordmark.astro";
 import Base from "../../layouts/Base.astro";
 import { surahs } from "../../lib/data";
 import { surahName } from "../../lib/names";
@@ -44,22 +45,7 @@ const names = surahs.map((s) => surahName(s, locale));
       />
       <div class="hero-words">
         <h1>
-          <img
-            class="hero-name hero-name-light"
-            src={`/brand/logo-${locale === "ar" ? "ar" : "en"}-light.svg`}
-            alt=""
-            width="176"
-            height="44"
-            fetchpriority="high"
-          />
-          <img
-            class="hero-name hero-name-dark"
-            src={`/brand/logo-${locale === "ar" ? "ar" : "en"}-dark.svg`}
-            alt=""
-            width="176"
-            height="44"
-            fetchpriority="high"
-          />
+          <Wordmark textOnly height={44} />
           <span class="visually-hidden">{t(locale, "brand.name")}</span>
         </h1>
         <p class="hero-line">{t(locale, "home.line")}</p>
@@ -344,21 +330,6 @@ const names = surahs.map((s) => surahName(s, locale));
   h1 :global(.wm-name) {
     block-size: 44px;
     inline-size: auto;
-  }
-  /* The name in the hero is the brand's own file, one for each theme: the drawn paths are gone. */
-  .hero-name {
-    display: block;
-    block-size: 44px;
-    inline-size: auto;
-  }
-  .hero-name-dark {
-    display: none;
-  }
-  :global(html[data-theme="dark"]) .hero-name-light {
-    display: none;
-  }
-  :global(html[data-theme="dark"]) .hero-name-dark {
-    display: block;
   }
   .hero-line {
     margin: 12px 0 0;
