@@ -27,6 +27,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -184,6 +185,18 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
                     .background(colors.surface, RoundedCornerShape(28.dp)),
                 contentAlignment = Alignment.Center,
             ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        text = surahName,
+                        style = MaterialTheme.typography.titleLarge,
+                        color = colors.text,
+                    )
+                    Text(
+                        text = reciters.firstOrNull { it.id == reciterId }?.riwayahAr.orEmpty(),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = colors.textMuted,
+                    )
+                    Spacer(Modifier.height(12.dp))
                 IconButton(
                     onClick = {
                         val player = controller ?: return@IconButton
@@ -215,6 +228,7 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
                         tint = colors.primary,
                         modifier = Modifier.size(56.dp),
                     )
+                    }
                 }
             }
 
@@ -225,6 +239,12 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
                         if (durationMs > 0) player.seekTo((fraction * durationMs).toLong())
                     }
                 },
+                colors = SliderDefaults.colors(
+                    thumbColor = colors.primary,
+                    activeTrackColor = Brand.Gold,
+                    inactiveTrackColor = colors.surfaceAlt,
+                ),
+                modifier = Modifier.height(28.dp),
             )
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(text = clock(positionMs), style = MaterialTheme.typography.labelSmall, color = colors.textMuted)
