@@ -4,6 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
@@ -17,6 +18,8 @@ fun MihrabTheme(
     content: @Composable () -> Unit,
 ) {
     val colors = colorsFor(theme)
+    val language = LocalConfiguration.current.locales[0]?.language.orEmpty()
+    val typography = mihrabTypography(if (language == "ar" || language.isEmpty()) PlexArabic else InterLatin)
     val scheme = if (theme == ThemeName.Dark) {
         darkColorScheme(
             primary = colors.primary,
@@ -65,7 +68,7 @@ fun MihrabTheme(
         )
     }
     CompositionLocalProvider(LocalMihrabColors provides colors) {
-        MaterialTheme(colorScheme = scheme, typography = MihrabTypography, content = content)
+        MaterialTheme(colorScheme = scheme, typography = typography, content = content)
     }
 }
 
