@@ -34,14 +34,12 @@ class BookDownloads(private val context: Context) {
     private val _states = MutableStateFlow<Map<String, BookDownloadState>>(emptyMap())
     val states: StateFlow<Map<String, BookDownloadState>> = _states
 
-    private fun packFile(pack: Int): File = File(File(context.filesDir, "books/t"), "$pack.bin")
-
     private fun contentsFile(shelf: Int): File = File(File(context.filesDir, "books/c"), "$shelf.bin")
 
-    fun isDownloaded(book: BookRow): Boolean =
-        (0 until book.parts).all { packFile(book.base + it).exists() } && contentsFile(book.shelf).exists()
+    fun isDownloaded(book: BookRow, packs: List<Int>): Boolean =
+        packs.isNotEmpty() && packs.all { packFile(it).exists() } && contentsFile(book.shelf).exists()
 
-    fun downloadedPack(book: BookRow, index: Int): File = packFile(book.base + index)
+    fun packFile(pack: Int): File = File(File(context.filesDir, "books/t"), "$pack.bin")
 
     /** The table of contents file for a shelf, downloaded if it is not there yet. */
     suspend fun contents(book: BookRow): File? = withContext(Dispatchers.IO) {
@@ -53,13 +51,12 @@ class BookDownloads(private val context: Context) {
         }.getOrNull()
     }
 
-    suspend fun download(book: BookRow): Result<Unit> = withContext(Dispatchers.IO) {
+    suspend fun download(book: BookRow, packs: List<Int>): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
-            update(book.slug) { it.copy(running = true, failed = false, packsTotal = book.parts) }
+            update(book.slug) { it.copy(running = true, failed = false, packsTotal = packs.size) }
             var done = 0
             var bytes = 0L
-            for (index in 0 until book.parts) {
-                val pack = book.base + index
+            for (pack in packs) {
                 val target = packFile(pack)
                 if (!target.exists()) {
                     fetch("https://kunuzalmihrab.com/data/books/t/$pack.bin", target)
@@ -67,12 +64,12 @@ class BookDownloads(private val context: Context) {
                 done += 1
                 bytes += target.length()
                 update(book.slug) {
-                    it.copy(packsDone = done, bytes = bytes, packsTotal = book.parts, running = true)
+                    it.copy(packsDone = done, bytes = bytes, packsTotal = packs.size, running = true)
                 }
             }
             contents(book)
             update(book.slug) {
-                it.copy(packsDone = book.parts, running = false, failed = false, bytes = bytes)
+                it.copy(packsDone = packs.size, running = false, failed = false, bytes = bytes)
             }
         }.onFailure {
             update(book.slug) { it.copy(running = false, failed = true) }

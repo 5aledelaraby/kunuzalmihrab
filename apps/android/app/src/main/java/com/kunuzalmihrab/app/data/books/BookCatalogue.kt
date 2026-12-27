@@ -18,9 +18,9 @@ data class BookRow(
      */
     val pages: Int?,
     val category: String,
-    /** First pack of this book in the site's pack numbering. */
+    /** First page of this book in the site's own page stream. */
     val base: Int,
-    /** How many packs the book spans. */
+    /** How many pages the book has in that stream. Not packs: a pack holds many pages. */
     val parts: Int,
     val volumes: Int,
     val authors: List<String>,
@@ -64,6 +64,9 @@ class BookCatalogue(private val context: Context) {
                     shelf = manifest[row.getString(0)]?.second ?: 0,
                 )
             }
+            root.optJSONArray("starts")?.let { array ->
+                packStarts = IntArray(array.length()) { array.optInt(it) }
+            }
             val subjects = root.optJSONArray("subjects")
             shelves = if (subjects == null) emptyList() else (0 until subjects.length()).map { index ->
                 val row = subjects.getJSONArray(index)
@@ -72,6 +75,30 @@ class BookCatalogue(private val context: Context) {
             Log.i(TIMING_TAG, "library index parsed in ${System.currentTimeMillis() - started} ms, ${list.size} books")
             list
         }.getOrDefault(emptyList()).also { loaded = it }
+    }
+
+    /**
+     * The first page index of every pack, in the catalogue's own pack order. A book addresses pages;
+     * a pack holds a run of them, and this is the only thing that maps one to the other. Without it
+     * a download either misses pages or pulls in the next book's.
+     */
+    private var packStarts: IntArray = IntArray(0)
+
+    fun starts(): IntArray = packStarts
+
+    /** Every pack that holds at least one page of this book. */
+    fun packsFor(book: BookRow): List<Int> {
+        val starts = packStarts
+        if (starts.isEmpty()) return emptyList()
+        val first = book.base
+        val last = book.base + book.parts
+        val packs = mutableListOf<Int>()
+        for (index in starts.indices) {
+            val from = starts[index]
+            val to = if (index + 1 < starts.size) starts[index + 1] else Int.MAX_VALUE
+            if (from < last && to > first) packs.add(index)
+        }
+        return packs
     }
 
     fun categories(): List<BookCategory> = shelves

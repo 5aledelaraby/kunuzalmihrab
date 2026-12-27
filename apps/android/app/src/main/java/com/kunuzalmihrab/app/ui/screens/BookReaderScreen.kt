@@ -67,22 +67,25 @@ fun BookReaderScreen(slug: String, onBack: () -> Unit) {
     val started = remember(slug) { System.currentTimeMillis() }
 
     val book by produceState<BookRow?>(initialValue = null, slug) { value = catalogue.book(slug) }
+    // Which packs hold this book's pages, from the catalogue's own page-to-pack map.
+    val packs = remember(book) { book?.let { catalogue.packsFor(it) } ?: emptyList() }
+    val starts = remember(book) { catalogue.starts() }
     val state = states[slug]
-    val downloaded = book?.let { downloads.isDownloaded(it) } == true
+    val downloaded = book?.let { downloads.isDownloaded(it, packs) } == true
 
     // Opening a book is the request to read it, so the download starts by itself rather than
     // waiting for a second tap. The button below is only there to try again after a failure.
     LaunchedEffect(book, downloaded) {
         val row = book ?: return@LaunchedEffect
         if (downloaded || state?.running == true || state?.failed == true) return@LaunchedEffect
-        downloads.download(row)
+        downloads.download(row, packs)
     }
 
     var pages by remember(slug) { mutableStateOf<List<BookPage>?>(null) }
     LaunchedEffect(book, downloaded) {
         val row = book ?: return@LaunchedEffect
         if (!downloaded) return@LaunchedEffect
-        val loaded = reader.pages(downloads, row)
+        val loaded = reader.pages(downloads, row, packs, starts)
         pages = loaded
         Log.i(
             BookCatalogue.TIMING_TAG,
@@ -144,7 +147,7 @@ fun BookReaderScreen(slug: String, onBack: () -> Unit) {
                         style = MaterialTheme.typography.bodyLarge,
                         color = colors.text,
                     )
-                    Button(onClick = { scope.launch { downloads.download(row) } }) {
+                    Button(onClick = { scope.launch { downloads.download(row, packs) } }) {
                         Icon(Icons.Outlined.Download, contentDescription = null)
                         Text("  أعد المحاولة", style = MaterialTheme.typography.titleMedium)
                     }
