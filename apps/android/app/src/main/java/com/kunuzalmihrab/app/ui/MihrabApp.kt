@@ -1,6 +1,7 @@
 package com.kunuzalmihrab.app.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
@@ -8,9 +9,11 @@ import androidx.compose.material.icons.outlined.LocalLibrary
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.MoreHoriz
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,6 +26,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -33,6 +37,8 @@ import com.kunuzalmihrab.app.ui.screens.LibraryScreen
 import com.kunuzalmihrab.app.ui.screens.MoreScreen
 import com.kunuzalmihrab.app.ui.screens.QuranScreen
 import com.kunuzalmihrab.app.ui.screens.SearchScreen
+import com.kunuzalmihrab.app.ui.theme.Brand
+import com.kunuzalmihrab.app.ui.theme.mihrabColors
 import androidx.savedstate.serialization.SavedStateConfiguration
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.SerializersModule
@@ -89,6 +95,7 @@ fun MihrabApp() {
     var currentName by rememberSaveable { mutableStateOf(Destination.Home.name) }
     val currentTab = Destination.valueOf(currentName)
     val backStack = rememberNavBackStack(navConfiguration, HomeKey)
+    val colors = mihrabColors
     val haptics = LocalHapticFeedback.current
 
     fun goBack() {
@@ -99,22 +106,37 @@ fun MihrabApp() {
 
     Scaffold(
         bottomBar = {
-            NavigationBar {
-                Destination.entries.forEach { destination ->
-                    val selected = destination == currentTab
-                    NavigationBarItem(
-                        selected = selected,
-                        onClick = {
-                            if (!selected) {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                currentName = destination.name
-                                backStack.clear()
-                                backStack.add(destination.key)
-                            }
-                        },
-                        icon = { Icon(destination.icon, contentDescription = null) },
-                        label = { Text(stringResource(destination.labelRes)) },
-                    )
+            Column {
+                // A gold hairline is the only place the accent colour appears at rest; it marks the
+                // edge of the shell the way the site's gold rule marks a section break.
+                HorizontalDivider(thickness = 1.dp, color = Brand.Gold.copy(alpha = 0.35f))
+                NavigationBar(
+                    containerColor = colors.surface,
+                    tonalElevation = 0.dp,
+                ) {
+                    Destination.entries.forEach { destination ->
+                        val selected = destination == currentTab
+                        NavigationBarItem(
+                            selected = selected,
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = colors.primary,
+                                selectedTextColor = colors.primary,
+                                indicatorColor = Brand.Gold.copy(alpha = 0.30f),
+                                unselectedIconColor = colors.textMuted,
+                                unselectedTextColor = colors.textMuted,
+                            ),
+                            onClick = {
+                                if (!selected) {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    currentName = destination.name
+                                    backStack.clear()
+                                    backStack.add(destination.key)
+                                }
+                            },
+                            icon = { Icon(destination.icon, contentDescription = null) },
+                            label = { Text(stringResource(destination.labelRes)) },
+                        )
+                    }
                 }
             }
         },
