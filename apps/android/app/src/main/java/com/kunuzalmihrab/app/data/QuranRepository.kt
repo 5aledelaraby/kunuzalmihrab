@@ -6,21 +6,8 @@ import java.net.URL
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
-
-@Serializable
-private data class SurahDto(
-    val number: Int,
-    val nameArabic: String,
-    val nameSimple: String,
-    val revelationPlace: String,
-    val versesCount: Int,
-    val pages: List<Int> = emptyList(),
-)
-
-@Serializable
-private data class SurahEnvelope(val data: List<SurahDto> = emptyList())
+import org.json.JSONArray
+import org.json.JSONObject
 
 /**
  * The surah list comes from the site's own public API once, then lives in Room, so the list opens
@@ -42,16 +29,18 @@ class QuranRepository(private val dao: SurahDao) {
                 (connection as java.net.HttpURLConnection).requestMethod = "GET"
                 connection.getInputStream().bufferedReader().use { it.readText() }
             }
-            val envelope = Json { ignoreUnknownKeys = true }.decodeFromString<SurahEnvelope>(body)
-            val rows = envelope.data.map { dto ->
+            val array = JSONObject(body).optJSONArray("data") ?: JSONArray()
+            val rows = (0 until array.length()).map { index ->
+                val row = array.getJSONObject(index)
+                val pages = row.optJSONArray("pages")
                 SurahEntity(
-                    number = dto.number,
-                    nameArabic = dto.nameArabic,
-                    nameSimple = dto.nameSimple,
-                    revelationPlace = dto.revelationPlace,
-                    versesCount = dto.versesCount,
-                    pageStart = dto.pages.firstOrNull() ?: 0,
-                    pageEnd = dto.pages.lastOrNull() ?: 0,
+                    number = row.getInt("number"),
+                    nameArabic = row.getString("nameArabic"),
+                    nameSimple = row.optString("nameSimple"),
+                    revelationPlace = row.optString("revelationPlace"),
+                    versesCount = row.optInt("versesCount"),
+                    pageStart = pages?.optInt(0) ?: 0,
+                    pageEnd = pages?.optInt((pages.length() - 1).coerceAtLeast(0)) ?: 0,
                 )
             }
             dao.upsertAll(rows)
