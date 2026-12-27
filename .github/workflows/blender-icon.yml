@@ -15,6 +15,7 @@ on:
           - books
           - contact
           - encyclopedia
+          - encyclopedia_group
           - explore
           - guides_articles
           - hadith
@@ -23,8 +24,11 @@ on:
           - home
           - install_app
           - juz
+          - listen
           - khatmah
+          - library
           - memorisation
+          - memorise
           - memorisation_test
           - mushaf
           - my_library
@@ -45,7 +49,9 @@ on:
           - tajweed_lessons
           - tajweed_practice
           - tajweed_quiz
+          - understand
           - verse_video
+          - worship
       quality:
         description: final = the real picture, draft = small and quick
         type: choice
