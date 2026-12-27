@@ -15,8 +15,9 @@ import androidx.room.RoomDatabase
         ListenPositionEntity::class,
         DailyGoalEntity::class,
         ReadMarkEntity::class,
+        ListenMarkEntity::class,
     ],
-    version = 4,
+    version = 5,
     exportSchema = true,
 )
 abstract class MihrabDatabase : RoomDatabase() {

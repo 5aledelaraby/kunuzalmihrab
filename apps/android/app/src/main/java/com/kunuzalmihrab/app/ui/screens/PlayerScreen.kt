@@ -108,8 +108,14 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
     }
 
     LaunchedEffect(playing) {
+        var halfSeconds = 0
         while (playing) {
             controller?.let { positionMs = it.currentPosition; durationMs = it.duration.coerceAtLeast(0) }
+            halfSeconds += 1
+            if (halfSeconds >= 120) {
+                halfSeconds = 0
+                AppGraph.dashboard.addListeningMinute()
+            }
             delay(500)
         }
     }

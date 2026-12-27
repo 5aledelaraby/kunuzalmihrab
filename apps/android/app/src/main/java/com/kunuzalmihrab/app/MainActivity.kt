@@ -1,10 +1,14 @@
 package com.kunuzalmihrab.app
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
 import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -20,6 +24,14 @@ import org.koin.core.component.inject
 class MainActivity : ComponentActivity(), KoinComponent {
 
     private val settings: SettingsRepository by inject()
+
+    /**
+     * Android 13 and later ask before an app may post a notification, and the media notification is
+     * how playback is controlled away from the app. Asked once, on first launch, and never again if
+     * refused: the player still works, it just loses its notification.
+     */
+    private val notificationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
     /**
      * Arabic is the app's own language, so it is applied here whatever the phone is set to; the
@@ -44,6 +56,12 @@ class MainActivity : ComponentActivity(), KoinComponent {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
 
         setContent {
             val current by settings.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
