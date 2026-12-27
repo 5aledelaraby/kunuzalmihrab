@@ -1,0 +1,147 @@
+name: Android APK
+
+# Manual only: builds the signed release APK and attaches it to a GitHub Release, so the owner
+# installs it from his phone without a computer. Nothing is uploaded to Google Play here.
+#
+# The upload key never enters the repository. It lives in three repository secrets
+# (Settings > Secrets and variables > Actions):
+#   ANDROID_KEYSTORE_BASE64    upload.jks, base64. The owner's own copy of the file is the Google
+#                              Drive file kunuzalmihrab-upload-key.jks; its password is in the Vault.
+#   ANDROID_KEYSTORE_PASSWORD  the store and key password
+#   ANDROID_KEY_ALIAS          upload
+# The certificate must be the one listed in ANDROID_FINGERPRINTS (apps/api/src/site.ts), or Android
+# shows the address bar instead of opening the site full screen.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: "versionCode: raise it for every build (Play never accepts the same one twice)"
+        required: true
+        default: "2"
+      version_name:
+        description: "versionName: the version the phone shows"
+        required: true
+        default: "1.0.1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      APP_VERSION_CODE: ${{ inputs.version_code }}
+      APP_VERSION_NAME: ${{ inputs.version_name }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      # The upload key's certificate (created 2026-12-27); the same value is in ANDROID_FINGERPRINTS.
+      CERT_SHA256: "A8:B1:4D:30:6F:29:DB:CC:F3:9B:5A:6D:33:48:9D:03:61:F0:CF:EC:EE:56:AC:C5:6C:C1:86:06:58:26:8A:D8"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: The upload key is present
+        run: |
+          missing=""
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Add ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD and ANDROID_KEY_ALIAS as repository secrets (missing:$missing)"
+            exit 1
+          fi
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          test -s "$RUNNER_TEMP/upload.jks" || { echo "::error::the keystore secret did not decode"; exit 1; }
+
+      - name: Android SDK 36
+        run: |
+          sdk="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          yes | "$sdk/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$sdk/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" > /dev/null
+          "$sdk/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.1.0" > /dev/null \
+            || echo "::warning::build-tools 36.1.0 is not in this image; Gradle uses the build-tools it has"
+
+      - name: Generate the Android project
+        run: |
+          mkdir -p "$RUNNER_TEMP/twa"
+          cp tools/android/generate.cjs "$RUNNER_TEMP/twa/"
+          cd "$RUNNER_TEMP/twa"
+          npm init -y > /dev/null
+          npm i --no-audit --no-fund @bubblewrap/core@1
+          KEYSTORE="$RUNNER_TEMP/upload.jks" node generate.cjs app
+
+      - name: Build the release APK
+        working-directory: ${{ runner.temp }}/twa/app
+        run: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          ./gradlew --no-daemon assembleRelease
+
+      - name: Sign it with the upload key
+        run: |
+          bt=$(ls -d "$ANDROID_SDK_ROOT"/build-tools/*/ | sort -V | tail -1)
+          unsigned="$RUNNER_TEMP/twa/app/app/build/outputs/apk/release/app-release-unsigned.apk"
+          test -s "$unsigned" || { echo "::error::the release build produced no APK"; exit 1; }
+          "$bt/zipalign" -f -p 4 "$unsigned" "$RUNNER_TEMP/aligned.apk"
+          "$bt/apksigner" sign --ks "$RUNNER_TEMP/upload.jks" --ks-key-alias "$ANDROID_KEY_ALIAS" \
+            --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEYSTORE_PASSWORD \
+            --out "$RUNNER_TEMP/kunuzalmihrab-$APP_VERSION_NAME.apk" "$RUNNER_TEMP/aligned.apk"
+          echo "APK=$RUNNER_TEMP/kunuzalmihrab-$APP_VERSION_NAME.apk" >> "$GITHUB_ENV"
+
+      - name: The signature is the app's upload key
+        run: |
+          bt=$(ls -d "$ANDROID_SDK_ROOT"/build-tools/*/ | sort -V | tail -1)
+          got=$("$bt/apksigner" verify --print-certs "$APK" \
+            | awk -F': ' '/SHA-256 digest/ {print $2; exit}' | tr 'a-f' 'A-F')
+          echo "APK certificate SHA-256: $got"
+          if [ "$got" != "$CERT_SHA256" ]; then
+            echo "::error::the APK is not signed with the app's upload key (got $got)"
+            exit 1
+          fi
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="android-$APP_VERSION_NAME-${GITHUB_RUN_NUMBER}"
+          name="kunuzalmihrab-$APP_VERSION_NAME.apk"
+          cp "$APK" "$RUNNER_TEMP/$name"
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          تطبيق كنوز المحراب على أندرويد: يفتح الموقع ملء الشاشة من غير شريط عنوان.
+
+          للتثبيت: نزّل الملف من قسم Assets تحت، افتحه من التنزيلات، واسمح مرة واحدة بـ«تثبيت من مصادر غير معروفة».
+          NOTES
+          gh release create "$tag" "$RUNNER_TEMP/$name" \
+            --title "تطبيق كنوز المحراب $APP_VERSION_NAME" \
+            --notes-file "$RUNNER_TEMP/notes.md"
+          echo "APK_URL=https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$name" >> "$GITHUB_ENV"
+
+      - name: Summary
+        run: |
+          {
+            echo "### تطبيق أندرويد $APP_VERSION_NAME (versionCode $APP_VERSION_CODE)"
+            echo
+            echo "نزّل الملف من هنا: $APK_URL"
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
+          live=$(curl -fsS https://kunuzalmihrab.com/.well-known/assetlinks.json || true)
+          if printf '%s' "$live" | grep -q "$CERT_SHA256"; then
+            echo "The live site already lists this certificate: the app opens full screen." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The live site does not list this certificate yet: the app opens with an address bar until the site is deployed with the new ANDROID_FINGERPRINTS." >> "$GITHUB_STEP_SUMMARY"
+          fi

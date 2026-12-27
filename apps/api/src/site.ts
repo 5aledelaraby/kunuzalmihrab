@@ -174,6 +174,9 @@ const ANDROID_APP = "com.kunuzalmihrab.app";
 const ANDROID_FINGERPRINTS = [
   // Upload key (created 2026-12-18, kept by the owner).
   "C9:28:8E:04:20:71:18:0C:44:E0:F8:A1:96:C4:1C:24:CE:FA:35:04:DC:1C:67:F7:6E:B1:D6:47:FB:0F:4C:E3",
+  // Upload key (created 2026-12-27): the key the GitHub Actions APK build signs with
+  // (tools/android/README.md). The build refuses to publish an APK signed with any other key.
+  "A8:B1:4D:30:6F:29:DB:CC:F3:9B:5A:6D:33:48:9D:03:61:F0:CF:EC:EE:56:AC:C5:6C:C1:86:06:58:26:8A:D8",
 ];
 function assetLinks(): Response {
   return new Response(
