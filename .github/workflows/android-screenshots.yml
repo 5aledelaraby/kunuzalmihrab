@@ -137,8 +137,9 @@ jobs:
             adb shell input tap 540 704
             sleep 16
             adb exec-out screencap -p > shots/08b-book.png
-            # In RTL the bar's actions start at the left edge: bookmark first, then contents.
-            adb shell input tap 165 341
+            # Measured from the previous capture: the contents icon is the leftmost action at x=71,
+            # with the bookmark next to it at about x=195.
+            adb shell input tap 71 341
             sleep 3
             adb exec-out screencap -p > shots/08c-toc.png
             echo "book timings:"; adb logcat -d | grep mihrab.timing | tail -5
