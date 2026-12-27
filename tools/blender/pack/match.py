@@ -236,7 +236,7 @@ def memorise(c):
     o.append(k.plate(k.star8(0.24, 0, 1.1), 0.08, (0, -0.26, 0), c["gold"], 0.03))
     pts = []
     for i in range(28):
-        a = math.radians(-15 + 250 * i / 27)
+        a = math.radians(100 + 250 * i / 27)
         pts.append((math.cos(a) * 1.36, -0.02, 1.1 + math.sin(a) * 1.36))
     o.append(r.tube(pts, 0.115, c["gold"]))
     e0, e1 = pts[-2], pts[-1]
