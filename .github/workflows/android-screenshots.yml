@@ -155,6 +155,15 @@ jobs:
             adb shell input tap 108 2248
             sleep 3
             adb exec-out screencap -p > shots/09-more.png
+            # Turn the prayer reminders on with a place already known, so the scheduling runs for
+            # real and its own log line can be read back.
+            adb emu geo fix 108.4583 11.9404
+            adb shell pm grant com.kunuzalmihrab.app.beta android.permission.ACCESS_COARSE_LOCATION
+            sleep 2
+            adb shell input tap 539 1003
+            sleep 5
+            adb exec-out screencap -p > shots/09b-reminders.png
+            echo "reminder log:"; adb logcat -d | grep -E "mihrab.prayer" | tail -10
             # Anything that crashed leaves its stack here, which is the only way to see a crash that
             # the capture only shows as the launcher behind the app.
             echo "crashes:"; adb logcat -d -b crash | tail -60
