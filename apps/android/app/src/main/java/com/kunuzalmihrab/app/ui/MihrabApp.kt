@@ -34,6 +34,7 @@ import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
 import com.kunuzalmihrab.app.R
 import com.kunuzalmihrab.app.ui.screens.HomeScreen
+import com.kunuzalmihrab.app.ui.screens.BookReaderScreen
 import com.kunuzalmihrab.app.ui.screens.LibraryScreen
 import com.kunuzalmihrab.app.ui.screens.MoreScreen
 import com.kunuzalmihrab.app.ui.screens.QuranScreen
@@ -71,6 +72,10 @@ data object MoreKey : NavKey
 @Serializable
 data class SurahKey(val number: Int, val ayah: Int = 0) : NavKey
 
+/** One book from the library. The slug is the catalogue's own id. */
+@Serializable
+data class BookKey(val slug: String) : NavKey
+
 /** Listening to one surah, opened from the reader. */
 @Serializable
 data class PlayerKey(val surah: Int, val surahName: String) : NavKey
@@ -96,6 +101,7 @@ private val navConfiguration = SavedStateConfiguration {
             subclass(LibraryKey::class)
             subclass(MoreKey::class)
             subclass(SurahKey::class)
+            subclass(BookKey::class)
             subclass(PlayerKey::class)
         }
     }
@@ -171,7 +177,7 @@ fun MihrabApp() {
                 entry<HomeKey> { HomeScreen(onOpenSurah = { number, ayah -> openSurah(number, ayah) }) }
                 entry<QuranKey> { QuranScreen(onOpenSurah = { number -> backStack.add(SurahKey(number)) }) }
                 entry<SearchKey> { SearchScreen() }
-                entry<LibraryKey> { LibraryScreen() }
+                entry<LibraryKey> { LibraryScreen(onOpenBook = { book -> backStack.add(BookKey(book.slug)) }) }
                 entry<MoreKey> { MoreScreen() }
                 entry<SurahKey> { key ->
                     ReaderScreen(
@@ -180,6 +186,9 @@ fun MihrabApp() {
                         onBack = { goBack() },
                         onListen = { name -> backStack.add(PlayerKey(key.number, name)) },
                     )
+                }
+                entry<BookKey> { key ->
+                    BookReaderScreen(slug = key.slug, onBack = { goBack() })
                 }
                 entry<PlayerKey> { key ->
                     PlayerScreen(surah = key.surah, surahName = key.surahName, onBack = { goBack() })

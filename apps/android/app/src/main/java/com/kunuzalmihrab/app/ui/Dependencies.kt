@@ -4,6 +4,8 @@ import com.kunuzalmihrab.app.data.DashboardRepository
 import com.kunuzalmihrab.app.data.audio.AudioDownloads
 import com.kunuzalmihrab.app.data.audio.AyahTiming
 import com.kunuzalmihrab.app.data.books.BookCatalogue
+import com.kunuzalmihrab.app.data.books.BookDownloads
+import com.kunuzalmihrab.app.data.books.BookReader
 import com.kunuzalmihrab.app.data.audio.ReciterCatalogue
 import com.kunuzalmihrab.app.data.QuranRepository
 import com.kunuzalmihrab.app.data.ReaderRepository
@@ -26,4 +28,6 @@ object AppGraph : KoinComponent {
     val downloads: AudioDownloads by inject()
     val timing: AyahTiming by inject()
     val books: BookCatalogue by inject()
+    val bookDownloads: BookDownloads by inject()
+    val bookReader: BookReader by inject()
 }
