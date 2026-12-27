@@ -29,17 +29,17 @@
 
     <string name="dash_reading_title">متابعة القراءة</string>
     <string name="dash_reading_empty">لم تبدأ القراءة بعد. حين تفتح المصحف سيُحفظ موضعك هنا وتعود إليه بضغطة.</string>
-    <string name="dash_reading_resume">أكمل من سورة %1$s، الآية %2$d</string>
+    <string name="dash_reading_resume">أكمل من سورة %1$s، الآية %2$s</string>
     <string name="dash_listen_title">آخر استماع</string>
     <string name="dash_listen_empty">لم تستمع بعد. سيظهر هنا آخر ما وصلت إليه في التلاوة.</string>
     <string name="dash_listen_line">%1$s، سورة %2$s</string>
     <string name="dash_goal_title">الهدف اليومي</string>
     <string name="dash_goal_body">اختر ما تريد قراءته كل يوم. يُحفظ على جهازك.</string>
-    <string name="dash_goal_progress">%1$d من %2$d</string>
+    <string name="dash_goal_progress">%1$s من %2$s</string>
     <string name="dash_goal_note">العدّ يعمل للآيات الآن. الدقائق تبدأ مع وصول المشغل.</string>
     <string name="dash_fav_title">المفضلة</string>
     <string name="dash_fav_empty">لا مفضلة بعد. ما تحفظه من آيات أو صفحات سيجد مكانه هنا.</string>
-    <string name="dash_fav_count">%1$d محفوظ</string>
+    <string name="dash_fav_count">%1$s محفوظ</string>
     <string name="goal_verses_10">١٠ آيات</string>
     <string name="goal_verses_20">٢٠ آية</string>
     <string name="goal_minutes_10">١٠ دقائق</string>
@@ -49,7 +49,7 @@
     <string name="quran_retry">إعادة المحاولة</string>
     <string name="quran_makkah">مكية</string>
     <string name="quran_madinah">مدنية</string>
-    <string name="quran_meta">%1$s · %2$d آية</string>
+    <string name="quran_meta">%1$s · %2$s آية</string>
     <string name="surah_text_coming">نص السورة يأتي مع قارئ المصحف، وفيه التفسير بجانب الآيات.</string>
     <string name="surah_pages">الصفحات %1$d إلى %2$d</string>
     <string name="back">رجوع</string>
@@ -61,4 +61,6 @@
     <string name="reader_larger">أ+</string>
     <string name="reader_bookmark">حفظ الآية</string>
     <string name="reader_tafsir">التفسير</string>
+    <string name="more_translation_title">الترجمة</string>
+    <string name="more_translation_body">إظهار ترجمة الآيات تحت كل آية في المصحف.</string>
 </resources>

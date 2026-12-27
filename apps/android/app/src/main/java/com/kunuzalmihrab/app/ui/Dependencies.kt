@@ -1,0 +1,21 @@
+package com.kunuzalmihrab.app.ui
+
+import com.kunuzalmihrab.app.data.DashboardRepository
+import com.kunuzalmihrab.app.data.QuranRepository
+import com.kunuzalmihrab.app.data.ReaderRepository
+import com.kunuzalmihrab.app.data.local.BookmarkDao
+import com.kunuzalmihrab.app.data.prefs.SettingsRepository
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
+
+/**
+ * The one place screens reach the graph. Koin's Compose binding is not on this version's classpath, so
+ * screens ask this object rather than each declaring its own holder, which is what they used to do.
+ */
+object AppGraph : KoinComponent {
+    val dashboard: DashboardRepository by inject()
+    val quran: QuranRepository by inject()
+    val reader: ReaderRepository by inject()
+    val bookmarks: BookmarkDao by inject()
+    val settings: SettingsRepository by inject()
+}

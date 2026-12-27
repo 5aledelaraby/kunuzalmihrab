@@ -31,7 +31,27 @@ data class AyahRow(
  */
 class QuranStore(private val context: Context) {
 
-    private val database: SQLiteDatabase by lazy { openBundledDatabase() }
+    private val database: SQLiteDatabase by lazy { openWithRecovery() }
+
+    /**
+     * A copy interrupted by a full disk, or a file damaged on the way, must not crash the app on
+     * open. One retry from assets, then the error is reported to the caller as a failed read.
+     */
+    private fun openWithRecovery(): SQLiteDatabase {
+        return try {
+            openBundledDatabase()
+        } catch (first: Exception) {
+            runCatching {
+                File(context.filesDir, "quran.db").delete()
+                File(context.filesDir, "quran.db.version").delete()
+            }
+            try {
+                openBundledDatabase()
+            } catch (second: Exception) {
+                throw IllegalStateException("The bundled Quran database could not be opened", second)
+            }
+        }
+    }
 
     fun surahs(): List<SurahRow> =
         database.rawQuery(

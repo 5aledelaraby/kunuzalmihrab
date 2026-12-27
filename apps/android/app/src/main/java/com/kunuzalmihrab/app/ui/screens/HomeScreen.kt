@@ -35,7 +35,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kunuzalmihrab.app.R
-import com.kunuzalmihrab.app.data.DashboardRepository
 import com.kunuzalmihrab.app.data.DashboardState
 import com.kunuzalmihrab.app.data.local.DailyGoalEntity
 import com.kunuzalmihrab.app.data.local.ListenPositionEntity
@@ -43,12 +42,8 @@ import com.kunuzalmihrab.app.data.local.ReadingPositionEntity
 import com.kunuzalmihrab.app.ui.theme.Brand
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
 import kotlinx.coroutines.launch
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
-
-private object DashboardDependencies : KoinComponent {
-    val repository: DashboardRepository by inject()
-}
+import com.kunuzalmihrab.app.ui.AppGraph
+import com.kunuzalmihrab.app.ui.components.number
 
 /**
  * The dashboard. It shows what the reader actually has: the last place, the last listen, the goal
@@ -58,7 +53,7 @@ private object DashboardDependencies : KoinComponent {
 @Composable
 fun HomeScreen(onOpenSurah: (Int) -> Unit) {
     val colors = mihrabColors
-    val repository = DashboardDependencies.repository
+    val repository = AppGraph.dashboard
     val scope = rememberCoroutineScope()
     val state by repository.state.collectAsStateWithLifecycle(initialValue = DashboardState())
 
@@ -157,7 +152,7 @@ private fun ReadingCard(reading: ReadingPositionEntity?, onOpenSurah: (Int) -> U
             )
         } else {
             Text(
-                text = stringResource(R.string.dash_reading_resume, reading.surahName, reading.ayah),
+                text = stringResource(R.string.dash_reading_resume, reading.surahName, number(reading.ayah)),
                 style = MaterialTheme.typography.bodyLarge,
                 color = colors.text,
             )
@@ -214,7 +209,7 @@ private fun GoalCard(goal: DailyGoalEntity, versesToday: Int, onPick: (String, I
         }
         val done = if (goal.kind == "verses") versesToday else 0
         Text(
-            text = stringResource(R.string.dash_goal_progress, done, goal.target),
+            text = stringResource(R.string.dash_goal_progress, number(done), number(goal.target)),
             style = MaterialTheme.typography.titleMedium,
             color = colors.text,
         )
@@ -243,7 +238,7 @@ private fun FavouritesCard(count: Int) {
             text = if (count == 0) {
                 stringResource(R.string.dash_fav_empty)
             } else {
-                stringResource(R.string.dash_fav_count, count)
+                stringResource(R.string.dash_fav_count, number(count))
             },
             style = MaterialTheme.typography.bodyLarge,
             color = if (count == 0) colors.textMuted else colors.text,
