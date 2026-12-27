@@ -45,6 +45,10 @@ jobs:
             adb shell settings put global transition_animation_scale 1
             adb shell settings put global animator_duration_scale 1
             adb install -r apk/*.apk
+            # Granting a permission restarts the app, so it is done once here, before anything is
+            # captured, and the emulator is given a place for the prayer times.
+            adb shell pm grant com.kunuzalmihrab.app.beta android.permission.ACCESS_COARSE_LOCATION
+            adb emu geo fix 108.4583 11.9404
             # The app drawer first: it shows the native build sitting beside the user's existing
             # 130 MB offline app as a separate app.
             adb shell input swipe 540 2100 540 500 300
@@ -157,8 +161,6 @@ jobs:
             adb exec-out screencap -p > shots/09-more.png
             # Turn the prayer reminders on with a place already known, so the scheduling runs for
             # real and its own log line can be read back.
-            adb emu geo fix 108.4583 11.9404
-            adb shell pm grant com.kunuzalmihrab.app.beta android.permission.ACCESS_COARSE_LOCATION
             sleep 2
             adb shell input tap 539 1003
             sleep 5
