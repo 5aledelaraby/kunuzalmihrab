@@ -38,15 +38,3 @@ data class DailyGoalEntity(
     val target: Int = 10,
     val updatedAt: Long = System.currentTimeMillis(),
 )
-
-/** The surah list, synced once from the site's public API and then read offline. */
-@Entity(tableName = "surahs")
-data class SurahEntity(
-    @PrimaryKey val number: Int,
-    val nameArabic: String,
-    val nameSimple: String,
-    val revelationPlace: String,
-    val versesCount: Int,
-    val pageStart: Int,
-    val pageEnd: Int,
-)

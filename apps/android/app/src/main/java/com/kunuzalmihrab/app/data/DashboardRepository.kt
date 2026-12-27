@@ -1,6 +1,6 @@
 package com.kunuzalmihrab.app.data
 
-import com.kunuzalmihrab.app.data.local.AyahDao
+import com.kunuzalmihrab.app.data.local.ReadMarkDao
 import com.kunuzalmihrab.app.data.local.BookmarkDao
 import com.kunuzalmihrab.app.data.local.DailyGoalEntity
 import com.kunuzalmihrab.app.data.local.ListenPositionEntity
@@ -25,7 +25,7 @@ data class DashboardState(
 class DashboardRepository(
     private val progress: ProgressDao,
     private val bookmarks: BookmarkDao,
-    private val ayahs: AyahDao,
+    private val marks: ReadMarkDao,
 ) {
     private fun today(): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
 
@@ -34,14 +34,14 @@ class DashboardRepository(
         progress.observeListening(),
         progress.observeGoal(),
         bookmarks.observeAll(),
-        ayahs.observeMarks(today()),
+        marks.observeMarks(today()),
     ) { reading, listening, goal, allBookmarks, marks ->
         DashboardState(
             reading = reading,
             listening = listening,
             goal = goal ?: DailyGoalEntity(),
             favourites = allBookmarks.size,
-            versesToday = marks.sumOf { it.maxAyah },
+            versesToday = dayMarks.sumOf { it.maxAyah },
         )
     }
 
