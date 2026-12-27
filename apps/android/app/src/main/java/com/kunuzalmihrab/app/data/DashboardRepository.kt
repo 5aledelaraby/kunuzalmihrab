@@ -35,7 +35,7 @@ class DashboardRepository(
         progress.observeGoal(),
         bookmarks.observeAll(),
         marks.observeMarks(today()),
-    ) { reading, listening, goal, allBookmarks, marks ->
+    ) { reading, listening, goal, allBookmarks, dayMarks ->
         DashboardState(
             reading = reading,
             listening = listening,

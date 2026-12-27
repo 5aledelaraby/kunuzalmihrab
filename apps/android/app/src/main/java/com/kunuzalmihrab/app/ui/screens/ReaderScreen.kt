@@ -224,7 +224,7 @@ private fun AyahRow(
                 )
             }
             Text(
-                text = ayah.textUthmani,
+                text = ayah.uthmani,
                 color = colors.quranText,
                 fontFamily = QuranArabic,
                 fontSize = fontSp.sp,
