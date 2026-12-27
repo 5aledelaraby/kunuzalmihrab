@@ -6,6 +6,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
 
 val LocalMihrabColors = staticCompositionLocalOf { LightColors }
 
@@ -29,6 +30,15 @@ fun MihrabTheme(
             onSurfaceVariant = colors.textMuted,
             outline = colors.border,
             error = colors.danger,
+            primaryContainer = Brand.Mint,
+            onPrimaryContainer = Brand.Night,
+            secondaryContainer = Brand.Gold.copy(alpha = 0.30f),
+            onSecondaryContainer = Brand.Night,
+            tertiary = Brand.Gold,
+            onTertiary = Brand.Night,
+            surfaceContainer = colors.surface,
+            surfaceContainerHigh = colors.surfaceAlt,
+            surfaceContainerLow = colors.background,
         )
     } else {
         lightColorScheme(
@@ -43,6 +53,15 @@ fun MihrabTheme(
             onSurfaceVariant = colors.textMuted,
             outline = colors.border,
             error = colors.danger,
+            primaryContainer = Brand.Deep,
+            onPrimaryContainer = Color(0xFFFFFFFF),
+            secondaryContainer = Brand.Gold.copy(alpha = 0.24f),
+            onSecondaryContainer = Brand.Night,
+            tertiary = Brand.Gold,
+            onTertiary = Brand.Night,
+            surfaceContainer = colors.surface,
+            surfaceContainerHigh = colors.surfaceAlt,
+            surfaceContainerLow = colors.background,
         )
     }
     CompositionLocalProvider(LocalMihrabColors provides colors) {
