@@ -131,11 +131,11 @@ jobs:
             # The app logs its own timings under mihrab.timing, so the numbers are measured rather
             # than guessed from a screenshot.
             echo "timings:"; adb logcat -d | grep mihrab.timing | tail -10
-            # The third row is العقيدة الواسطية, the first book in the catalogue that actually has a
-            # table of contents in the source, so the contents sheet can be shown at all. Row pitch on
-            # the Pixel 6 profile is about 138 device pixels from the first row at y=428.
-            adb shell input tap 540 704
-            sleep 16
+            # Row five is العبودية: nineteen pages, so it scrolls, and small enough to download in a
+            # few seconds on the emulator. Row pitch on the Pixel 6 profile is about 138 device pixels
+            # from the first row at y=428.
+            adb shell input tap 540 1118
+            sleep 20
             adb exec-out screencap -p > shots/08b-book.png
             # Measured from the previous capture: the contents icon is the leftmost action at x=71,
             # with the bookmark next to it at about x=195.

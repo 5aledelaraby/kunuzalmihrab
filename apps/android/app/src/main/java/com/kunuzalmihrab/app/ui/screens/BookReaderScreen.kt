@@ -8,6 +8,9 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.lazy.LazyColumn
@@ -104,6 +107,7 @@ fun BookReaderScreen(slug: String, startPage: Int = 0, onBack: () -> Unit) {
         if (!downloaded) return@LaunchedEffect
         val loaded = reader.pages(downloads, row, packs, starts)
         toc = reader.toc(downloads, row)
+        Log.i(BookCatalogue.TIMING_TAG, "toc ${toc.size} entries for ${row.slug}")
         if (startPage > 0) {
             val index = loaded.indexOfFirst { it.index >= startPage }
             if (index > 0) listState.scrollToItem(index)
@@ -281,8 +285,13 @@ fun BookReaderScreen(slug: String, startPage: Int = 0, onBack: () -> Unit) {
                 color = colors.text,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
             )
-            LazyColumn(modifier = Modifier.fillMaxSize()) {
-                itemsIndexed(toc) { _, entry ->
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 520.dp)
+                    .verticalScroll(rememberScrollState()),
+            ) {
+                toc.forEach { entry ->
                     Text(
                         text = entry.title,
                         style = MaterialTheme.typography.bodyLarge,
