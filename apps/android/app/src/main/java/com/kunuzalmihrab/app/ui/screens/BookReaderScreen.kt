@@ -70,6 +70,14 @@ fun BookReaderScreen(slug: String, onBack: () -> Unit) {
     val state = states[slug]
     val downloaded = book?.let { downloads.isDownloaded(it) } == true
 
+    // Opening a book is the request to read it, so the download starts by itself rather than
+    // waiting for a second tap. The button below is only there to try again after a failure.
+    LaunchedEffect(book, downloaded) {
+        val row = book ?: return@LaunchedEffect
+        if (downloaded || state?.running == true || state?.failed == true) return@LaunchedEffect
+        downloads.download(row)
+    }
+
     var pages by remember(slug) { mutableStateOf<List<BookPage>?>(null) }
     LaunchedEffect(book, downloaded) {
         val row = book ?: return@LaunchedEffect
@@ -130,23 +138,26 @@ fun BookReaderScreen(slug: String, onBack: () -> Unit) {
                         progress = { state!!.fraction },
                         modifier = Modifier.fillMaxWidth(),
                     )
-                } else {
+                } else if (state?.failed == true) {
                     Text(
-                        text = "نصّ الكتاب يُنزَّل مرة واحدة ثم يبقى على جهازك.",
+                        text = "تعذّر تنزيل نصّ الكتاب. تحقّق من الاتصال وأعد المحاولة.",
                         style = MaterialTheme.typography.bodyLarge,
                         color = colors.text,
                     )
-                    if (state?.failed == true) {
-                        Text(
-                            text = "تعذّر التنزيل. أعد المحاولة.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = colors.textMuted,
-                        )
-                    }
                     Button(onClick = { scope.launch { downloads.download(row) } }) {
                         Icon(Icons.Outlined.Download, contentDescription = null)
-                        Text("  تنزيل الكتاب", style = MaterialTheme.typography.titleMedium)
+                        Text("  أعد المحاولة", style = MaterialTheme.typography.titleMedium)
                     }
+                } else {
+                    Text(
+                        text = "جارٍ تجهيز نصّ الكتاب…",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = colors.text,
+                    )
+                    LinearProgressIndicator(
+                        progress = { state?.fraction ?: 0f },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                 }
             }
             else -> LazyColumn(
