@@ -5,8 +5,11 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -16,7 +19,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.LocalLibrary
 import androidx.compose.material.icons.outlined.MoreHoriz
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
@@ -38,7 +43,10 @@ import com.kunuzalmihrab.app.data.prefs.SettingsRepository
 import com.kunuzalmihrab.app.ui.theme.Brand
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
 import kotlinx.coroutines.launch
+import com.kunuzalmihrab.app.data.books.BookCatalogue
+import com.kunuzalmihrab.app.data.books.BookDownloads
 import com.kunuzalmihrab.app.ui.AppGraph
+import com.kunuzalmihrab.app.ui.components.number
 import android.app.Activity
 
 /**
@@ -115,10 +123,14 @@ fun MoreScreen() {
     val scope = rememberCoroutineScope()
     val settings by repository.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
     val activity = LocalContext.current as? Activity
+    val catalogue: BookCatalogue = AppGraph.books
+    val downloads: BookDownloads = AppGraph.bookDownloads
+    val library by downloads.library.collectAsStateWithLifecycle(initialValue = BookDownloads.LibraryState())
 
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(28.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -136,6 +148,65 @@ fun MoreScreen() {
             color = colors.textMuted,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 12.dp),
+        )
+        Text(
+            text = "المكتبة كاملة دون اتصال",
+            style = MaterialTheme.typography.titleMedium,
+            color = colors.text,
+            modifier = Modifier.padding(top = 26.dp),
+        )
+        Text(
+            text = "نصوص الكتب تُنزَّل عند فتح الكتاب. هذا الزر ينزّلها كلها مرة واحدة، فيبقى كل كتاب على جهازك دون اتصال.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.textMuted,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 6.dp),
+        )
+        when {
+            library.running -> {
+                Text(
+                    text = "جارٍ التنزيل… ${number(library.booksDone)} من ${number(library.booksTotal)} كتابًا",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = colors.text,
+                    modifier = Modifier.padding(top = 10.dp),
+                )
+                LinearProgressIndicator(
+                    progress = {
+                        if (library.booksTotal <= 0) 0f
+                        else library.booksDone.toFloat() / library.booksTotal
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                )
+            }
+            else -> Button(
+                onClick = {
+                    scope.launch {
+                        val books = catalogue.books()
+                        downloads.downloadLibrary(books) { book -> catalogue.packsFor(book) }
+                    }
+                },
+                modifier = Modifier.padding(top = 10.dp),
+            ) {
+                Text(
+                    if (library.finished) "تحديث المكتبة" else "نزّل المكتبة كلها",
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
+        }
+        if (library.failed) {
+            Text(
+                text = "توقّف التنزيل. اضغط الزر لمتابعته من حيث وقف.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.textMuted,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 6.dp),
+            )
+        }
+        Text(
+            text = "المساحة المستخدمة: ${number((downloads.usedBytes() / 1_000_000L).toInt())} ميجابايت",
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.textMuted,
+            modifier = Modifier.padding(top = 8.dp),
         )
         Text(
             text = stringResource(R.string.more_translation_title),

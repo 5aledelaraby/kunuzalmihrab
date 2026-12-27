@@ -5,12 +5,22 @@ import java.util.zip.GZIPInputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
+import org.json.JSONObject
 
 /** One block of a book: its kind, and its text with the page markers already taken out. */
 data class BookBlock(val kind: Char, val text: String)
 
 /** One page of a book, and the printed page it starts at when the source says so. */
-data class BookPage(val blocks: List<BookBlock>, val volume: Int = 0, val printed: Int = 0)
+data class BookPage(
+    val blocks: List<BookBlock>,
+    val volume: Int = 0,
+    val printed: Int = 0,
+    /** This page's place in the book's own page stream, which is what the contents points at. */
+    val index: Int = 0,
+)
+
+/** One line of a book's table of contents: a level, a title, and the page it opens. */
+data class TocEntry(val level: Int, val title: String, val page: Int)
 
 /**
  * Reads a downloaded book. A pack is a gzipped JSON list of pages, each page a list of blocks whose
@@ -51,11 +61,30 @@ class BookReader {
                             val cleaned = PAGE_MARK.replace(raw.drop(1), " ").trim()
                             if (cleaned.isNotEmpty()) parsed.add(BookBlock(raw.first(), cleaned))
                         }
-                        if (parsed.isNotEmpty()) pages.add(BookPage(parsed, volume, printed))
+                        if (parsed.isNotEmpty()) {
+                            pages.add(BookPage(parsed, volume, printed, globalPage - first))
+                        }
                     }
                 }
             }
             pages
+        }
+
+    /** The book's own table of contents, from the contents file of its shelf. */
+    suspend fun toc(downloads: BookDownloads, book: BookRow): List<TocEntry> =
+        withContext(Dispatchers.IO) {
+            val file = downloads.contents(book) ?: return@withContext emptyList()
+            runCatching {
+                val text = GZIPInputStream(file.inputStream()).bufferedReader().use { it.readText() }
+                val entry = JSONObject(text).optJSONObject(book.slug) ?: return@runCatching emptyList()
+                val toc = entry.optJSONArray("toc") ?: return@runCatching emptyList()
+                (0 until toc.length()).mapNotNull { index ->
+                    val row = toc.optJSONArray(index) ?: return@mapNotNull null
+                    val title = row.optString(1).trim()
+                    if (title.isEmpty()) return@mapNotNull null
+                    TocEntry(level = row.optInt(0, 1), title = title, page = row.optInt(2, 0))
+                }
+            }.getOrDefault(emptyList())
         }
 
     private companion object {
