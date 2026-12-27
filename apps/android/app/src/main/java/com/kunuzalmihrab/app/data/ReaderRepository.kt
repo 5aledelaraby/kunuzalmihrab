@@ -20,10 +20,11 @@ class ReaderRepository(
     private val progress: ProgressDao,
 ) {
 
-    suspend fun ayahs(surah: Int): List<AyahRow> = withContext(Dispatchers.IO) { store.ayahs(surah) }
+    suspend fun ayahs(surah: Int): List<AyahRow> =
+        withContext(Dispatchers.IO) { runCatching { store.ayahs(surah) }.getOrDefault(emptyList()) }
 
     suspend fun tafsir(surah: Int, ayah: Int): String? =
-        withContext(Dispatchers.IO) { store.tafsir(surah, ayah) }
+        withContext(Dispatchers.IO) { runCatching { store.tafsir(surah, ayah) }.getOrNull() }
 
     /** Remembers where the reader stopped and counts the ayah towards today's goal. */
     suspend fun markReading(surah: Int, ayah: Int, surahName: String) {

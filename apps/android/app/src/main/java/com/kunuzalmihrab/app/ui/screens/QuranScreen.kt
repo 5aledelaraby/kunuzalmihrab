@@ -2,7 +2,6 @@ package com.kunuzalmihrab.app.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,29 +15,22 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.kunuzalmihrab.app.R
-import com.kunuzalmihrab.app.data.QuranRepository
 import com.kunuzalmihrab.app.data.SurahRow
 import com.kunuzalmihrab.app.ui.theme.Brand
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
-
-private object QuranDependencies : KoinComponent {
-    val repository: QuranRepository by inject()
-}
+import com.kunuzalmihrab.app.ui.AppGraph
+import com.kunuzalmihrab.app.ui.components.Medallion
+import com.kunuzalmihrab.app.ui.components.number
 
 /**
  * The surah list. The names come from the site's public API once and are then read from Room, so
@@ -48,7 +40,7 @@ private object QuranDependencies : KoinComponent {
 @Composable
 fun QuranScreen(onOpenSurah: (Int) -> Unit) {
     val colors = mihrabColors
-    val repository = QuranDependencies.repository
+    val repository = AppGraph.quran
     val surahs by produceState(initialValue = emptyList<SurahRow>()) {
         value = withContext(Dispatchers.Default) { repository.surahs() }
     }
@@ -107,7 +99,7 @@ private fun SurahRow(surah: SurahRow, onClick: () -> Unit) {
                 color = colors.text,
             )
             Text(
-                text = stringResource(R.string.quran_meta, place, surah.versesCount),
+                text = stringResource(R.string.quran_meta, place, number(surah.versesCount)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.textMuted,
             )

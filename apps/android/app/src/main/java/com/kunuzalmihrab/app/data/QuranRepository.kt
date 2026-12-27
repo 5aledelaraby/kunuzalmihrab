@@ -9,7 +9,9 @@ import kotlinx.coroutines.withContext
  */
 class QuranRepository(private val store: QuranStore) {
 
-    suspend fun surahs(): List<SurahRow> = withContext(Dispatchers.IO) { store.surahs() }
+    suspend fun surahs(): List<SurahRow> =
+        withContext(Dispatchers.IO) { runCatching { store.surahs() }.getOrDefault(emptyList()) }
 
-    suspend fun surah(number: Int): SurahRow? = withContext(Dispatchers.IO) { store.surah(number) }
+    suspend fun surah(number: Int): SurahRow? =
+        withContext(Dispatchers.IO) { runCatching { store.surah(number) }.getOrNull() }
 }

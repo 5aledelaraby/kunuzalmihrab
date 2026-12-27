@@ -15,8 +15,6 @@ import com.kunuzalmihrab.app.ui.MihrabApp
 import com.kunuzalmihrab.app.ui.theme.MihrabTheme
 import org.koin.core.component.KoinComponent
 import java.util.Locale
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.runBlocking
 import org.koin.core.component.inject
 
 class MainActivity : ComponentActivity(), KoinComponent {
@@ -29,7 +27,11 @@ class MainActivity : ComponentActivity(), KoinComponent {
      * the whole layout run right to left, insets and gestures included.
      */
     override fun attachBaseContext(newBase: Context) {
-        val language = runCatching { runBlocking { settings.settings.first().language } }.getOrDefault("ar")
+        // Read from the small mirror SettingsRepository writes, not from DataStore: this runs on the
+        // main thread before the first frame, and blocking it on a file read is what made cold start
+        // slower than it needed to be.
+        val language = newBase.getSharedPreferences("mihrab_language", Context.MODE_PRIVATE)
+            .getString("language", "ar") ?: "ar"
         val locale = Locale.forLanguageTag(language)
         val configuration = Configuration(newBase.resources.configuration)
         configuration.setLocale(locale)

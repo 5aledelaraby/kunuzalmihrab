@@ -1,8 +1,6 @@
 package com.kunuzalmihrab.app.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -54,29 +52,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kunuzalmihrab.app.R
-import com.kunuzalmihrab.app.data.QuranRepository
-import com.kunuzalmihrab.app.data.ReaderRepository
 import com.kunuzalmihrab.app.data.AyahRow
 import com.kunuzalmihrab.app.data.local.BookmarkDao
 import com.kunuzalmihrab.app.data.local.BookmarkEntity
+import com.kunuzalmihrab.app.data.prefs.AppSettings
 import com.kunuzalmihrab.app.ui.theme.Brand
 import com.kunuzalmihrab.app.ui.theme.QuranArabic
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
-
-private object ReaderDependencies : KoinComponent {
-    val reader: ReaderRepository by inject()
-    val quran: QuranRepository by inject()
-    val bookmarks: BookmarkDao by inject()
-}
-
-/** Arabic-Indic digits, the way a mushaf numbers its verses. */
-private fun arabicDigits(number: Int): String =
-    number.toString().map { digit -> ('\u0660' + (digit - '0')) }.joinToString("")
+import com.kunuzalmihrab.app.ui.AppGraph
+import com.kunuzalmihrab.app.ui.components.Medallion
+import com.kunuzalmihrab.app.ui.components.number
+import kotlinx.coroutines.flow.distinctUntilChanged
 
 /**
  * The mushaf reader. Text, translation and tafsir al-Muyassar are inside the app, so nothing here
@@ -87,9 +76,9 @@ private fun arabicDigits(number: Int): String =
 @Composable
 fun ReaderScreen(number: Int, onBack: () -> Unit) {
     val colors = mihrabColors
-    val reader = ReaderDependencies.reader
-    val quran = ReaderDependencies.quran
-    val bookmarksDao = ReaderDependencies.bookmarks
+    val reader = AppGraph.reader
+    val quran = AppGraph.quran
+    val bookmarksDao = AppGraph.bookmarks
 
     val surah by produceState<com.kunuzalmihrab.app.data.SurahRow?>(initialValue = null) {
         value = withContext(Dispatchers.Default) { quran.surah(number) }
@@ -99,7 +88,8 @@ fun ReaderScreen(number: Int, onBack: () -> Unit) {
     val ayahs by produceState(initialValue = emptyList<AyahRow>(), number) {
         value = withContext(Dispatchers.Default) { reader.ayahs(number) }
     }
-    var showTranslation by rememberSaveable { mutableStateOf(true) }
+    val settings by AppGraph.settings.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
+    val showTranslation = settings.showTranslation
     var fontSp by rememberSaveable { mutableIntStateOf(28) }
     var openTafsir by rememberSaveable { mutableStateOf(-1) }
     val scope = rememberCoroutineScope()
@@ -107,7 +97,7 @@ fun ReaderScreen(number: Int, onBack: () -> Unit) {
 
     LaunchedEffect(number, ayahs.size) {
         if (ayahs.isEmpty()) return@LaunchedEffect
-        snapshotFlow { listState.firstVisibleItemIndex }.collect { index ->
+        snapshotFlow { listState.firstVisibleItemIndex }.distinctUntilChanged().collect { index ->
             ayahs.getOrNull(index)?.let { ayah ->
                 reader.markReading(number, ayah.ayah, surah?.nameArabic.orEmpty())
             }
@@ -127,7 +117,7 @@ fun ReaderScreen(number: Int, onBack: () -> Unit) {
                     }
                 },
                 actions = {
-                    IconButton(onClick = { showTranslation = !showTranslation }) {
+                    IconButton(onClick = { scope.launch { AppGraph.settings.setShowTranslation(!showTranslation) } }) {
                         Icon(
                             imageVector = Icons.Outlined.Translate,
                             contentDescription = stringResource(R.string.reader_translation),
@@ -210,18 +200,8 @@ private fun AyahRow(
 
     Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp)) {
         Row(verticalAlignment = Alignment.Top) {
-            Box(
-                modifier = Modifier
-                    .padding(top = 6.dp, end = 10.dp)
-                    .size(32.dp)
-                    .background(colors.surfaceAlt, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = arabicDigits(ayah.ayah),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = colors.verseMarker,
-                )
+            Box(Modifier.padding(top = 6.dp, end = 10.dp)) {
+                Medallion(text = number(ayah.ayah), size = 32.dp)
             }
             Text(
                 text = ayah.uthmani,

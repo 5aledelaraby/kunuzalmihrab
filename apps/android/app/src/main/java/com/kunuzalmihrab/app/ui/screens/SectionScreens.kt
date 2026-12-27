@@ -19,6 +19,7 @@ import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,8 +38,7 @@ import com.kunuzalmihrab.app.data.prefs.SettingsRepository
 import com.kunuzalmihrab.app.ui.theme.Brand
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
 import kotlinx.coroutines.launch
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
+import com.kunuzalmihrab.app.ui.AppGraph
 import android.app.Activity
 
 /**
@@ -117,15 +117,10 @@ fun LibraryScreen() {
     )
 }
 
-/** The More screen needs the settings store; Koin hands it over without pulling in a Compose binding. */
-private object MoreDependencies : KoinComponent {
-    val settings: SettingsRepository by inject()
-}
-
 @Composable
 fun MoreScreen() {
     val colors = mihrabColors
-    val repository: SettingsRepository = MoreDependencies.settings
+    val repository: SettingsRepository = AppGraph.settings
     val scope = rememberCoroutineScope()
     val settings by repository.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
     val activity = LocalContext.current as? Activity
@@ -150,6 +145,23 @@ fun MoreScreen() {
             color = colors.textMuted,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 12.dp),
+        )
+        Text(
+            text = stringResource(R.string.more_translation_title),
+            style = MaterialTheme.typography.titleMedium,
+            color = colors.text,
+            modifier = Modifier.padding(top = 22.dp),
+        )
+        Text(
+            text = stringResource(R.string.more_translation_body),
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.textMuted,
+            textAlign = TextAlign.Center,
+        )
+        Switch(
+            checked = settings.showTranslation,
+            onCheckedChange = { show -> scope.launch { repository.setShowTranslation(show) } },
+            modifier = Modifier.padding(top = 8.dp),
         )
         Text(
             text = stringResource(R.string.more_language_title),
