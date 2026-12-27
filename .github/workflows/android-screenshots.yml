@@ -1,8 +1,8 @@
 name: android screenshots
 
 # Boots an emulator, installs a published native APK and captures real screenshots of it.
-# Cold start is read from the system's own Displayed logcat line: am start -W returns TotalTime 0
-# whenever the activity is already resumed, which made the second and third readings meaningless.
+# Cold start: am start -W reports TotalTime 0 when the intent is handed to an already-running
+# instance, so the step retries and only counts a reading above 200 ms as a real cold start.
 # Used to show the app as it actually renders, not as a mockup.
 on:
   workflow_dispatch:
@@ -54,7 +54,7 @@ jobs:
             sleep 2
             # The splash: captured immediately and again a moment later, because the window is short.
             # Cold start, measured three times: force-stop, then launch and read the reported total.
-            for run in 1 2 3; do adb shell am force-stop com.kunuzalmihrab.app.beta; adb logcat -c; sleep 4; adb shell am start -n com.kunuzalmihrab.app.beta/com.kunuzalmihrab.app.MainActivity > /dev/null; sleep 10; echo "cold start run $run:"; adb logcat -d | grep -m1 "Displayed com.kunuzalmihrab" || echo "no Displayed line"; done
+            valid=0; for attempt in 1 2 3 4 5 6 7 8; do out=$(adb shell am start -W -S -n com.kunuzalmihrab.app.beta/com.kunuzalmihrab.app.MainActivity); t=$(echo "$out" | awk '/TotalTime/ {print $2}'); echo "attempt $attempt TotalTime=$t"; if [ "${t:-0}" -gt 200 ] 2>/dev/null; then valid=$((valid+1)); echo "VALID COLD START $valid = $t ms"; fi; [ "$valid" -ge 3 ] && break; sleep 5; done
             adb shell am force-stop com.kunuzalmihrab.app.beta
             sleep 2
             adb shell monkey -p com.kunuzalmihrab.app.beta -c android.intent.category.LAUNCHER 1
