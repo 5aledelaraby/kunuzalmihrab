@@ -109,7 +109,6 @@ fun SearchScreen() {
 }
 
 @Composable
-@Composable
 fun MoreScreen() {
     val colors = mihrabColors
     val repository: SettingsRepository = AppGraph.settings
