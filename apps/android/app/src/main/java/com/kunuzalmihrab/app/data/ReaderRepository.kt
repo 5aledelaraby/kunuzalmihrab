@@ -2,7 +2,6 @@ package com.kunuzalmihrab.app.data
 
 import com.kunuzalmihrab.app.data.local.ReadMarkDao
 import com.kunuzalmihrab.app.data.local.ProgressDao
-import com.kunuzalmihrab.app.data.local.ReadMarkEntity
 import com.kunuzalmihrab.app.data.local.ReadingPositionEntity
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -31,9 +30,7 @@ class ReaderRepository(
         progress.saveReading(
             ReadingPositionEntity(surah = surah, ayah = ayah, surahName = surahName),
         )
-        val day = today()
-        val current = marks.markFor(day, surah) ?: 0
-        if (ayah > current) marks.saveMark(ReadMarkEntity(day = day, surah = surah, maxAyah = ayah))
+        marks.bumpMark(day = today(), surah = surah, ayah = ayah)
     }
 
     private fun today(): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())

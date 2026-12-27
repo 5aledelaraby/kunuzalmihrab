@@ -76,7 +76,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ReaderScreen(number: Int, onBack: () -> Unit, onListen: (String) -> Unit = {}) {
+fun ReaderScreen(number: Int, startAyah: Int = 0, onBack: () -> Unit, onListen: (String) -> Unit = {}) {
     val colors = mihrabColors
     val reader = AppGraph.reader
     val quran = AppGraph.quran
@@ -97,9 +97,23 @@ fun ReaderScreen(number: Int, onBack: () -> Unit, onListen: (String) -> Unit = {
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
 
+    // Coming back from the dashboard lands on the verse it offered, not at the top of the surah.
+    LaunchedEffect(number, ayahs.size, startAyah) {
+        if (ayahs.isEmpty() || startAyah <= 1) return@LaunchedEffect
+        val index = ayahs.indexOfFirst { it.ayah >= startAyah }
+        if (index > 0) listState.scrollToItem(index)
+    }
+
     LaunchedEffect(number, ayahs.size) {
         if (ayahs.isEmpty()) return@LaunchedEffect
+        var opened = false
         snapshotFlow { listState.firstVisibleItemIndex }.distinctUntilChanged().collect { index ->
+            // The first emission is only where the screen happened to open. Writing it would move the
+            // saved position to verse one of whatever surah he glanced at, losing the real place.
+            if (!opened) {
+                opened = true
+                return@collect
+            }
             ayahs.getOrNull(index)?.let { ayah ->
                 reader.markReading(number, ayah.ayah, surah?.nameArabic.orEmpty())
             }
