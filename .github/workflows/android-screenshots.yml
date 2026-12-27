@@ -128,6 +128,9 @@ jobs:
             adb shell input tap 324 2248
             sleep 3
             adb exec-out screencap -p > shots/08-library.png
+            # The app logs its own timings under mihrab.timing, so the numbers are measured rather
+            # than guessed from a screenshot.
+            echo "timings:"; adb logcat -d | grep mihrab.timing | tail -10
 
             adb shell input tap 108 2248
             sleep 3
