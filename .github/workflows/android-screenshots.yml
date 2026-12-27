@@ -131,16 +131,25 @@ jobs:
             # The app logs its own timings under mihrab.timing, so the numbers are measured rather
             # than guessed from a screenshot.
             echo "timings:"; adb logcat -d | grep mihrab.timing | tail -10
-            # The first book row in the library sits at y=428 in device pixels on the Pixel 6 profile.
-            # Tapping it downloads that book's two packs and opens it, so the capture shows the reader.
-            adb shell input tap 540 428
-            sleep 14
+            # The third row is العقيدة الواسطية, the first book in the catalogue that actually has a
+            # table of contents in the source, so the contents sheet can be shown at all. Row pitch on
+            # the Pixel 6 profile is about 138 device pixels from the first row at y=428.
+            adb shell input tap 540 704
+            sleep 16
             adb exec-out screencap -p > shots/08b-book.png
-            # The table of contents sits in the bar's action slot, which is the left edge in RTL.
-            adb shell input tap 60 341
+            # In RTL the bar's actions start at the left edge: bookmark first, then contents.
+            adb shell input tap 165 341
             sleep 3
             adb exec-out screencap -p > shots/08c-toc.png
             echo "book timings:"; adb logcat -d | grep mihrab.timing | tail -5
+            # Close the sheet, scroll the book so its place is saved, then come back to the library.
+            adb shell input keyevent KEYCODE_BACK
+            sleep 1
+            adb shell input swipe 540 1800 540 700 400
+            sleep 2
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
+            adb exec-out screencap -p > shots/08d-library-continue.png
 
             adb shell input tap 108 2248
             sleep 3
