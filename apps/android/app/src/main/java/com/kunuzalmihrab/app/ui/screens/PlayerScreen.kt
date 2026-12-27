@@ -45,6 +45,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -76,6 +77,7 @@ import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.kunuzalmihrab.app.R
+import com.kunuzalmihrab.app.data.audio.AyahWindow
 import com.kunuzalmihrab.app.data.audio.Reciter
 import com.kunuzalmihrab.app.playback.PlaybackService
 import com.kunuzalmihrab.app.ui.AppGraph
@@ -121,6 +123,13 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
     var durationMs by remember { mutableLongStateOf(0L) }
     var speed by remember { mutableFloatStateOf(1f) }
     var sleepMinutes by remember { mutableIntStateOf(0) }
+    var repeat by remember { mutableStateOf(AyahRepeat.OFF) }
+    var verseCount by remember { mutableIntStateOf(0) }
+    var verseAyah by remember { mutableIntStateOf(1) }
+    var fromAyah by remember { mutableIntStateOf(1) }
+    var toAyah by remember { mutableIntStateOf(1) }
+    var windows by remember { mutableStateOf<List<AyahWindow>?>(null) }
+    var timingFailed by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         reciters = AppGraph.reciters.reciters()
@@ -165,6 +174,48 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
         if (sleepMinutes <= 0) return@LaunchedEffect
         delay(sleepMinutes * 60_000L)
         controller?.pause()
+    }
+
+    // How many verses this surah has, so a range can never point past its end.
+    LaunchedEffect(surah) {
+        verseCount = AppGraph.quran.surah(surah)?.versesCount ?: 0
+    }
+
+    // Timings are fetched the first time a repeat is asked for, then cached on the device.
+    LaunchedEffect(repeat, reciterId, surah) {
+        if (repeat == AyahRepeat.OFF) return@LaunchedEffect
+        val loaded = AppGraph.timing.windows(reciterId, surah)
+        windows = loaded
+        timingFailed = loaded == null
+    }
+
+    val repeatWindow: AyahWindow? = remember(windows, repeat, verseAyah, fromAyah, toAyah) {
+        val list = windows ?: return@remember null
+        when (repeat) {
+            AyahRepeat.OFF -> null
+            AyahRepeat.VERSE -> list.firstOrNull { it.ayah == verseAyah }
+            AyahRepeat.RANGE -> {
+                val first = list.firstOrNull { it.ayah == fromAyah }
+                val last = list.firstOrNull { it.ayah == toAyah }
+                if (first != null && last != null && last.endMs > first.startMs) {
+                    AyahWindow(fromAyah, first.startMs, last.endMs)
+                } else {
+                    null
+                }
+            }
+        }
+    }
+
+    // The loop itself: a surah is one audio file, so repeating means seeking back inside it. Four
+    // checks a second is finer than the shortest verse, so a loop never runs past its end.
+    LaunchedEffect(repeatWindow, playing) {
+        val window = repeatWindow ?: return@LaunchedEffect
+        if (!playing) return@LaunchedEffect
+        while (true) {
+            val player = controller ?: break
+            if (player.currentPosition >= window.endMs - 120) player.seekTo(window.startMs)
+            delay(250)
+        }
     }
 
     Scaffold(
@@ -318,6 +369,9 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
                                             )
                                             player.prepare()
                                         }
+                                        repeatWindow?.let { window ->
+                                            if (player.currentPosition < window.startMs) player.seekTo(window.startMs)
+                                        }
                                         player.play()
                                     }
                                 },
@@ -389,6 +443,74 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
                 }
             }
 
+            Text(
+                text = stringResource(R.string.player_repeat),
+                style = MaterialTheme.typography.titleMedium,
+                color = colors.text,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(
+                    AyahRepeat.OFF to R.string.player_repeat_off,
+                    AyahRepeat.VERSE to R.string.player_repeat_verse,
+                    AyahRepeat.RANGE to R.string.player_repeat_range,
+                ).forEach { (mode, label) ->
+                    FilterChip(
+                        selected = repeat == mode,
+                        onClick = {
+                            repeat = mode
+                            if (mode != AyahRepeat.OFF) {
+                                // Start from the verse being heard, so the control does what the
+                                // moment implies instead of jumping back to the top of the surah.
+                                val at = controller?.currentPosition ?: 0L
+                                val current = windows?.firstOrNull { at >= it.startMs && at < it.endMs }?.ayah
+                                val top = if (verseCount > 0) verseCount else 1
+                                if (current != null) {
+                                    verseAyah = current
+                                    fromAyah = current
+                                    toAyah = (current + 1).coerceAtMost(top)
+                                } else {
+                                    verseAyah = verseAyah.coerceIn(1, top)
+                                    fromAyah = fromAyah.coerceIn(1, top)
+                                    toAyah = toAyah.coerceIn(fromAyah, top)
+                                }
+                            }
+                        },
+                        label = { Text(stringResource(label)) },
+                    )
+                }
+            }
+            when {
+                repeat == AyahRepeat.OFF -> Unit
+                timingFailed -> Text(
+                    text = stringResource(R.string.player_repeat_unavailable),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.textMuted,
+                )
+                repeat == AyahRepeat.VERSE -> AyahStepper(
+                    label = stringResource(R.string.player_repeat_verse_label),
+                    value = verseAyah,
+                    min = 1,
+                    max = if (verseCount > 0) verseCount else 1,
+                    onChange = { verseAyah = it },
+                )
+                else -> Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    AyahStepper(
+                        label = stringResource(R.string.player_repeat_from),
+                        value = fromAyah,
+                        min = 1,
+                        max = if (verseCount > 0) verseCount else 1,
+                        onChange = { picked -> fromAyah = picked; if (toAyah < picked) toAyah = picked },
+                    )
+                    AyahStepper(
+                        label = stringResource(R.string.player_repeat_to),
+                        value = toAyah,
+                        min = fromAyah,
+                        max = if (verseCount > 0) verseCount else 1,
+                        onChange = { toAyah = it },
+                    )
+                }
+            }
+
             val downloadState by AppGraph.downloads.state.collectAsStateWithLifecycle(initialValue = null)
             val download = downloadState
             val downloaded = AppGraph.downloads.isDownloaded(reciterId, surah)
@@ -453,4 +575,23 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
 private fun clock(milliseconds: Long): String {
     val totalSeconds = (milliseconds / 1000).coerceAtLeast(0)
     return "%d:%02d".format(totalSeconds / 60, totalSeconds % 60)
+}
+
+/** What the player repeats: nothing, one verse, or a run of verses. */
+private enum class AyahRepeat { OFF, VERSE, RANGE }
+
+/** A verse number with a step down and a step up, written in the app's own digits. */
+@Composable
+private fun AyahStepper(label: String, value: Int, min: Int, max: Int, onChange: (Int) -> Unit) {
+    val colors = mihrabColors
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(label, style = MaterialTheme.typography.bodyMedium, color = colors.textMuted)
+        TextButton(onClick = { onChange((value - 1).coerceAtLeast(min)) }, enabled = value > min) {
+            Text("\u2212", style = MaterialTheme.typography.titleLarge)
+        }
+        Text(number(value), style = MaterialTheme.typography.titleMedium, color = colors.text)
+        TextButton(onClick = { onChange((value + 1).coerceAtMost(max)) }, enabled = value < max) {
+            Text("+", style = MaterialTheme.typography.titleLarge)
+        }
+    }
 }

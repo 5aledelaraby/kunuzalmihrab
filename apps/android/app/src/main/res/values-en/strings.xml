@@ -75,4 +75,12 @@
     <string name="player_downloading">Downloading… %1$s%%</string>
     <string name="player_download_failed">The download failed. Try again.</string>
     <string name="player_saved_offline">Saved on your device</string>
+    <string name="player_repeat">Repeat</string>
+    <string name="player_repeat_off">Off</string>
+    <string name="player_repeat_verse">Verse</string>
+    <string name="player_repeat_range">Passage</string>
+    <string name="player_repeat_verse_label">Verse</string>
+    <string name="player_repeat_from">From verse</string>
+    <string name="player_repeat_to">To verse</string>
+    <string name="player_repeat_unavailable">Verse timings could not be loaded. Repeating needs a connection once per surah and reciter.</string>
 </resources>
