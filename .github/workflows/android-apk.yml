@@ -126,14 +126,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="android-$APP_VERSION_NAME-${GITHUB_RUN_NUMBER}"
-          name="kunuzalmihrab-$APP_VERSION_NAME.apk"
-          cp "$APK" "$RUNNER_TEMP/$name"
+          name=$(basename "$APK")
           cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
           تطبيق كنوز المحراب على أندرويد: يفتح الموقع ملء الشاشة من غير شريط عنوان.
 
           للتثبيت: نزّل الملف من قسم Assets تحت، افتحه من التنزيلات، واسمح مرة واحدة بـ«تثبيت من مصادر غير معروفة».
           NOTES
-          gh release create "$tag" "$RUNNER_TEMP/$name" \
+          gh release create "$tag" "$APK" \
             --title "تطبيق كنوز المحراب $APP_VERSION_NAME" \
             --notes-file "$RUNNER_TEMP/notes.md"
           echo "APK_URL=https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$name" >> "$GITHUB_ENV"
