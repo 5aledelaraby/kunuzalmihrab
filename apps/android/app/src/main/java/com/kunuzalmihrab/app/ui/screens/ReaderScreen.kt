@@ -55,6 +55,7 @@ import com.kunuzalmihrab.app.R
 import com.kunuzalmihrab.app.data.AyahRow
 import com.kunuzalmihrab.app.data.local.BookmarkDao
 import com.kunuzalmihrab.app.data.local.BookmarkEntity
+import com.kunuzalmihrab.app.data.ReaderRepository
 import com.kunuzalmihrab.app.data.prefs.AppSettings
 import com.kunuzalmihrab.app.ui.theme.Brand
 import com.kunuzalmihrab.app.ui.theme.QuranArabic
