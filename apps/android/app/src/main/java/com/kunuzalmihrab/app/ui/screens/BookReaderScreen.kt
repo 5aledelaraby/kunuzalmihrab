@@ -240,7 +240,7 @@ fun BookReaderScreen(slug: String, onBack: () -> Unit) {
                                 }
                             }
                             .padding(
-                                start = 20.dp + (entry.level - 1).coerceAtLeast(0) * 16.dp,
+                                start = 20.dp + 16.dp * (entry.level - 1).coerceAtLeast(0),
                                 end = 20.dp,
                                 top = 10.dp,
                                 bottom = 10.dp,
