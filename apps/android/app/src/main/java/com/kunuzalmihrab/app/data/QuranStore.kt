@@ -127,8 +127,15 @@ class QuranStore(private val context: Context) {
         val current = runCatching { stamp.readText().trim() }.getOrDefault("")
         if (!target.exists() || current != BUNDLE_VERSION) {
             val temp = File(context.filesDir, "quran.db.tmp")
-            context.assets.open("quran/quran.db").use { input ->
-                temp.outputStream().use { output -> input.copyTo(output) }
+            try {
+                context.assets.open("quran/quran.db").use { input ->
+                    temp.outputStream().use { output -> input.copyTo(output) }
+                }
+            } catch (failure: Exception) {
+                // A copy that ran out of space must not leave its half file filling the disk: the
+                // next open starts from nothing rather than from a truncated database.
+                temp.delete()
+                throw failure
             }
             if (target.exists()) target.delete()
             if (!temp.renameTo(target)) {

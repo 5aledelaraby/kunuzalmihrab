@@ -60,7 +60,13 @@ class MainActivity : ComponentActivity(), KoinComponent {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) {
-            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            // Asked once and remembered, granted or refused. A refusal is an answer: coming back with
+            // the same dialog on every launch would nag him about a notification he already declined.
+            val asked = getSharedPreferences("mihrab_permission", Context.MODE_PRIVATE)
+            if (!asked.getBoolean("notifications_asked", false)) {
+                asked.edit().putBoolean("notifications_asked", true).apply()
+                notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
         }
 
         setContent {

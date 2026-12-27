@@ -33,9 +33,13 @@ class AyahTiming(private val context: Context) {
         val key = "$reciterId/$surah"
         memory[key] ?: runCatching {
             val file = cacheFile(reciterId, surah)
-            val body = if (file.exists() && file.length() > 0L) {
-                file.readText()
+            val cached = if (file.exists() && file.length() > 0L) runCatching { parse(file.readText()) }.getOrNull() else null
+            if (cached != null && cached.isNotEmpty()) {
+                cached
             } else {
+                // A cache file that will not parse is deleted rather than kept: keeping it would make
+                // every later attempt read the same bad bytes and fail forever.
+                if (file.exists()) file.delete()
                 val url = "https://www.mp3quran.net/api/v3/ayat_timing?surah=$surah&read=$reciterId"
                 val connection = (URL(url).openConnection() as HttpURLConnection).apply {
                     connectTimeout = 15_000
@@ -43,20 +47,28 @@ class AyahTiming(private val context: Context) {
                 }
                 val text = connection.inputStream.bufferedReader().use { it.readText() }
                 connection.disconnect()
-                file.parentFile?.mkdirs()
-                file.writeText(text)
-                text
+                val fresh = parse(text)
+                // Only a body that parsed and yielded verses is written to the cache, so an error page
+                // or a half-received reply can never become the stored answer.
+                if (fresh.isNotEmpty()) {
+                    file.parentFile?.mkdirs()
+                    file.writeText(text)
+                }
+                fresh
             }
-            val array = JSONArray(body)
-            (0 until array.length()).mapNotNull { index ->
-                val row = array.optJSONObject(index) ?: return@mapNotNull null
-                // Row zero is the opening, the isti'adha and basmala, which is not a verse.
-                val ayah = row.optInt("ayah", 0)
-                if (ayah <= 0) return@mapNotNull null
-                val start = row.optLong("start_time", 0L)
-                val end = row.optLong("end_time", 0L)
-                if (end > start) AyahWindow(ayah, start, end) else null
-            }.sortedBy { it.ayah }
         }.getOrNull()?.takeIf { it.isNotEmpty() }?.also { memory[key] = it }
+    }
+
+    private fun parse(body: String): List<AyahWindow> {
+        val array = JSONArray(body)
+        return (0 until array.length()).mapNotNull { index ->
+            val row = array.optJSONObject(index) ?: return@mapNotNull null
+            // Row zero is the opening, the isti'adha and basmala, which is not a verse.
+            val ayah = row.optInt("ayah", 0)
+            if (ayah <= 0) return@mapNotNull null
+            val start = row.optLong("start_time", 0L)
+            val end = row.optLong("end_time", 0L)
+            if (end > start) AyahWindow(ayah, start, end) else null
+        }.sortedBy { it.ayah }
     }
 }
