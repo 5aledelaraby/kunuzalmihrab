@@ -54,7 +54,7 @@ jobs:
             sleep 2
             # The splash: captured immediately and again a moment later, because the window is short.
             # Cold start, measured three times: force-stop, then launch and read the reported total.
-            valid=0; for attempt in 1 2 3 4 5 6 7 8; do out=$(adb shell am start -W -S -n com.kunuzalmihrab.app.beta/com.kunuzalmihrab.app.MainActivity); t=$(echo "$out" | awk '/TotalTime/ {print $2}'); echo "attempt $attempt TotalTime=$t"; if [ "${t:-0}" -gt 200 ] 2>/dev/null; then valid=$((valid+1)); echo "VALID COLD START $valid = $t ms"; fi; [ "$valid" -ge 3 ] && break; sleep 5; done
+            valid=0; for attempt in 1 2 3 4 5 6; do adb shell input keyevent KEYCODE_HOME; sleep 1; adb shell am force-stop com.kunuzalmihrab.app.beta; sleep 2; pid=$(adb shell pidof com.kunuzalmihrab.app.beta | tr -d "\r"); out=$(adb shell am start -W -n com.kunuzalmihrab.app.beta/com.kunuzalmihrab.app.MainActivity); t=$(echo "$out" | awk '/TotalTime/ {print $2}'); echo "attempt $attempt pid_after_force_stop=[$pid] TotalTime=$t"; if [ -z "$pid" ] && [ "${t:-0}" -gt 200 ] 2>/dev/null; then valid=$((valid+1)); echo "VALID COLD START $valid = $t ms"; fi; [ "$valid" -ge 3 ] && break; sleep 4; done
             adb shell am force-stop com.kunuzalmihrab.app.beta
             sleep 2
             adb shell monkey -p com.kunuzalmihrab.app.beta -c android.intent.category.LAUNCHER 1
