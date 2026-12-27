@@ -108,6 +108,15 @@ fun BookReaderScreen(slug: String, startPage: Int = 0, onBack: () -> Unit) {
         val loaded = reader.pages(downloads, row, packs, starts)
         toc = reader.toc(downloads, row)
         Log.i(BookCatalogue.TIMING_TAG, "toc ${toc.size} entries for ${row.slug}")
+        // Opening a book is itself reading it, so its place is recorded at once rather than only
+        // after a scroll: a short book that fits on one screen would otherwise never leave a place.
+        val opened = loaded.firstOrNull()
+        if (opened != null) {
+            marksDao.savePosition(
+                BookPositionEntity(slug = row.slug, page = opened.index, title = row.titleAr),
+            )
+            Log.i(BookCatalogue.TIMING_TAG, "book position saved ${row.slug} page ${opened.index}")
+        }
         if (startPage > 0) {
             val index = loaded.indexOfFirst { it.index >= startPage }
             if (index > 0) listState.scrollToItem(index)
@@ -273,6 +282,7 @@ fun BookReaderScreen(slug: String, startPage: Int = 0, onBack: () -> Unit) {
             marksDao.savePosition(
                 BookPositionEntity(slug = row.slug, page = page.index, title = row.titleAr),
             )
+            Log.i(BookCatalogue.TIMING_TAG, "book position moved ${row.slug} page ${page.index}")
         }
     }
 

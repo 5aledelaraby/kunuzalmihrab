@@ -18,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -58,6 +59,9 @@ fun LibraryScreen(onOpenBook: (BookRow, Int) -> Unit = { _, _ -> }) {
 
     val positions by AppGraph.bookMarks.observePositions()
         .collectAsStateWithLifecycle(initialValue = emptyList())
+    LaunchedEffect(positions.size) {
+        Log.i(BookCatalogue.TIMING_TAG, "library sees ${positions.size} book positions")
+    }
     val last = positions.firstOrNull()
     val lastBook = remember(last, books) { last?.let { position -> books.firstOrNull { it.slug == position.slug } } }
 
