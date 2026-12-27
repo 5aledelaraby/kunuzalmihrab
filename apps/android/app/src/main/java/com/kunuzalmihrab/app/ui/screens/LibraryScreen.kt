@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -40,7 +41,7 @@ import com.kunuzalmihrab.app.ui.theme.mihrabColors
  * is, which is everything the index knows.
  */
 @Composable
-fun LibraryScreen(onOpenBook: (BookRow) -> Unit = {}) {
+fun LibraryScreen(onOpenBook: (BookRow, Int) -> Unit = { _, _ -> }) {
     val colors = mihrabColors
     val catalogue: BookCatalogue = AppGraph.books
     var query by rememberSaveable { mutableStateOf("") }
@@ -54,6 +55,11 @@ fun LibraryScreen(onOpenBook: (BookRow) -> Unit = {}) {
         )
         value = list
     }
+
+    val positions by AppGraph.bookMarks.observePositions()
+        .collectAsStateWithLifecycle(initialValue = emptyList())
+    val last = positions.firstOrNull()
+    val lastBook = remember(last, books) { last?.let { position -> books.firstOrNull { it.slug == position.slug } } }
 
     val shown = remember(books, query) {
         val needle = query.trim()
@@ -78,6 +84,27 @@ fun LibraryScreen(onOpenBook: (BookRow) -> Unit = {}) {
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp),
         )
+        if (last != null && lastBook != null && query.isBlank()) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .clickable { onOpenBook(lastBook, last.page) }
+                    .padding(vertical = 12.dp),
+            ) {
+                Text(
+                    text = "متابعة القراءة",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = colors.textMuted,
+                )
+                Text(
+                    text = lastBook.titleAr,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = colors.text,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
         if (books.isEmpty()) {
             Text(
                 text = "جارٍ فتح فهرس المكتبة…",
@@ -91,7 +118,7 @@ fun LibraryScreen(onOpenBook: (BookRow) -> Unit = {}) {
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 items(shown, key = { it.slug }) { book ->
-                    BookLine(book) { onOpenBook(book) }
+                    BookLine(book) { onOpenBook(book, 0) }
                 }
             }
         }

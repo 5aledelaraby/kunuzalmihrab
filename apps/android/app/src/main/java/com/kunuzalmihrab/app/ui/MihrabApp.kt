@@ -74,7 +74,7 @@ data class SurahKey(val number: Int, val ayah: Int = 0) : NavKey
 
 /** One book from the library. The slug is the catalogue's own id. */
 @Serializable
-data class BookKey(val slug: String) : NavKey
+data class BookKey(val slug: String, val page: Int = 0) : NavKey
 
 /** Listening to one surah, opened from the reader. */
 @Serializable
@@ -177,7 +177,9 @@ fun MihrabApp() {
                 entry<HomeKey> { HomeScreen(onOpenSurah = { number, ayah -> openSurah(number, ayah) }) }
                 entry<QuranKey> { QuranScreen(onOpenSurah = { number -> backStack.add(SurahKey(number)) }) }
                 entry<SearchKey> { SearchScreen() }
-                entry<LibraryKey> { LibraryScreen(onOpenBook = { book -> backStack.add(BookKey(book.slug)) }) }
+                entry<LibraryKey> {
+                    LibraryScreen(onOpenBook = { book, page -> backStack.add(BookKey(book.slug, page)) })
+                }
                 entry<MoreKey> { MoreScreen() }
                 entry<SurahKey> { key ->
                     ReaderScreen(
@@ -188,7 +190,7 @@ fun MihrabApp() {
                     )
                 }
                 entry<BookKey> { key ->
-                    BookReaderScreen(slug = key.slug, onBack = { goBack() })
+                    BookReaderScreen(slug = key.slug, startPage = key.page, onBack = { goBack() })
                 }
                 entry<PlayerKey> { key ->
                     PlayerScreen(surah = key.surah, surahName = key.surahName, onBack = { goBack() })
