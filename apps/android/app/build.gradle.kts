@@ -18,7 +18,6 @@ android {
         targetSdk = 36
         versionCode = (project.findProperty("appVersionCode") as String? ?: "1").toInt()
         versionName = project.findProperty("appVersionName") as String? ?: "0.2.0"
-        resourceConfigurations += listOf("ar", "en")
     }
 
     buildTypes {
