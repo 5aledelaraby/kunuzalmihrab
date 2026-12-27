@@ -38,7 +38,8 @@ import com.kunuzalmihrab.app.data.prefs.SettingsRepository
 import com.kunuzalmihrab.app.ui.theme.Brand
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
 import kotlinx.coroutines.launch
-import org.koin.androidx.compose.koinInject
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 import android.app.Activity
 
 /**
@@ -122,10 +123,15 @@ fun LibraryScreen() {
     )
 }
 
+/** The More screen needs the settings store; Koin hands it over without pulling in a Compose binding. */
+private object MoreDependencies : KoinComponent {
+    val settings: SettingsRepository by inject()
+}
+
 @Composable
 fun MoreScreen() {
     val colors = mihrabColors
-    val repository: SettingsRepository = koinInject()
+    val repository: SettingsRepository = MoreDependencies.settings
     val scope = rememberCoroutineScope()
     val settings by repository.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
     val activity = LocalContext.current as? Activity
