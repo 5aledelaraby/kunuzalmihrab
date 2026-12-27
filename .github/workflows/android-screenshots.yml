@@ -48,11 +48,10 @@ jobs:
             sleep 12
             adb exec-out screencap -p > shots/02-home.png
 
-            SIZE=$(adb shell wm size | tr -d '\r' | sed -n 's/Physical size: //p' | tail -1)
-            W=${SIZE%x*}; H=${SIZE#*x}
-            Y=$((H * 93 / 100))
-            echo "screen ${W}x${H} tap row ${Y}"
-            X1=$((W * 10 / 100)); X2=$((W * 30 / 100)); X3=$((W * 50 / 100)); X4=$((W * 70 / 100)); X5=$((W * 90 / 100))
+            # Pixel 6 profile is 1080x2400; the tap row is the bottom bar's icon line. Fixed values
+            # because this runner executes each script line in its own shell, so variables do not carry.
+            Y=2248
+            X1=108; X2=324; X3=540; X4=756; X5=972
 
             adb shell input tap $X2 $Y
             sleep 3
