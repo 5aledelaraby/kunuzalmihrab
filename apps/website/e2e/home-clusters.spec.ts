@@ -24,9 +24,9 @@ test.describe("home groups", () => {
     await expect(openClusters(page)).toHaveAttribute("data-cluster", "memorise");
     await expect(rail(page).nth(2)).toHaveAttribute("aria-expanded", "true");
     await expect(rail(page).first()).toHaveAttribute("aria-expanded", "false");
-    const drawn = await page.locator("[data-cluster][data-open] svg.links path").evaluateAll((paths) =>
-      paths.map((p) => p.getAttribute("d") ?? ""),
-    );
+    const drawn = await page
+      .locator("[data-cluster][data-open] svg.links path")
+      .evaluateAll((paths) => paths.map((p) => p.getAttribute("d") ?? ""));
     expect(drawn.length).toBe(6);
     for (const d of drawn) expect(d).toMatch(/^M[\d.]+ [\d.]+ C/);
   });
@@ -46,9 +46,9 @@ test.describe("home groups", () => {
     await rail(page).nth(3).focus();
     await page.keyboard.press("Enter");
     await expect(openClusters(page)).toHaveAttribute("data-cluster", "worship");
-    const reachable = await page.locator("[data-cluster][data-open] .branch").evaluateAll((links) =>
-      links.every((l) => (l as HTMLAnchorElement).tabIndex >= 0),
-    );
+    const reachable = await page
+      .locator("[data-cluster][data-open] .branch")
+      .evaluateAll((links) => links.every((l) => (l as HTMLAnchorElement).tabIndex >= 0));
     expect(reachable).toBe(true);
   });
 
@@ -57,9 +57,9 @@ test.describe("home groups", () => {
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
     await rail(page).nth(1).click();
     await expect(openClusters(page)).toHaveAttribute("data-cluster", "understand");
-    const boxes = await page.locator("[data-cluster][data-open] .branch").evaluateAll((links) =>
-      links.map((l) => l.getBoundingClientRect().left),
-    );
+    const boxes = await page
+      .locator("[data-cluster][data-open] .branch")
+      .evaluateAll((links) => links.map((l) => l.getBoundingClientRect().left));
     expect(Math.min(...boxes)).toBeLessThan(Math.max(...boxes));
   });
 
