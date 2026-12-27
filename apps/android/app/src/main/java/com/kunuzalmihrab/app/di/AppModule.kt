@@ -4,6 +4,7 @@ import androidx.room.Room
 import com.kunuzalmihrab.app.data.DashboardRepository
 import com.kunuzalmihrab.app.data.QuranRepository
 import com.kunuzalmihrab.app.data.QuranStore
+import com.kunuzalmihrab.app.data.audio.ReciterCatalogue
 import com.kunuzalmihrab.app.data.ReaderRepository
 import com.kunuzalmihrab.app.data.local.ReadMarkDao
 import com.kunuzalmihrab.app.data.local.BookmarkDao
@@ -30,4 +31,5 @@ val appModule = module {
     single { QuranStore(androidContext()) }
     single { QuranRepository(store = get()) }
     single { ReaderRepository(store = get(), marks = get(), progress = get()) }
+    single { ReciterCatalogue(androidContext()) }
 }

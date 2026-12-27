@@ -1,6 +1,7 @@
 package com.kunuzalmihrab.app.ui
 
 import com.kunuzalmihrab.app.data.DashboardRepository
+import com.kunuzalmihrab.app.data.audio.ReciterCatalogue
 import com.kunuzalmihrab.app.data.QuranRepository
 import com.kunuzalmihrab.app.data.ReaderRepository
 import com.kunuzalmihrab.app.data.local.BookmarkDao
@@ -18,4 +19,5 @@ object AppGraph : KoinComponent {
     val reader: ReaderRepository by inject()
     val bookmarks: BookmarkDao by inject()
     val settings: SettingsRepository by inject()
+    val reciters: ReciterCatalogue by inject()
 }

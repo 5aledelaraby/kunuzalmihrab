@@ -45,6 +45,18 @@ class DashboardRepository(
         )
     }
 
+    /** The last thing heard, so the dashboard's card can offer it back. */
+    suspend fun saveListening(reciter: String, surah: Int, surahName: String, positionMs: Long) {
+        progress.saveListening(
+            ListenPositionEntity(
+                surah = surah,
+                surahName = surahName,
+                reciter = reciter,
+                positionMs = positionMs,
+            ),
+        )
+    }
+
     suspend fun setGoal(kind: String, target: Int) {
         progress.saveGoal(DailyGoalEntity(kind = kind, target = target))
     }
