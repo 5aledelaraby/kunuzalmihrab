@@ -1,20 +1,8 @@
 package com.kunuzalmihrab.app
 
 import android.app.Application
-import com.kunuzalmihrab.app.data.AppContainer
-import com.kunuzalmihrab.app.data.DefaultAppContainer
+import dagger.hilt.android.HiltAndroidApp
 
-/**
- * The application object holds the one container of app-wide dependencies. Phase 2 keeps the graph
- * small and explicit; it grows with the data layer in the phases that follow.
- */
-class MihrabApplication : Application() {
-
-    lateinit var container: AppContainer
-        private set
-
-    override fun onCreate() {
-        super.onCreate()
-        container = DefaultAppContainer(this)
-    }
-}
+/** Hilt builds the dependency graph once for the whole app; see di/AppModule.kt. */
+@HiltAndroidApp
+class MihrabApplication : Application()

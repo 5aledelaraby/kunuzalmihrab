@@ -13,7 +13,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.kunuzalmihrab.app.R
-import com.kunuzalmihrab.app.data.AppContainer
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
 
 /**
@@ -57,6 +56,6 @@ fun LibraryScreen() {
 }
 
 @Composable
-fun MoreScreen(container: AppContainer) {
+fun MoreScreen() {
     Section(stringResource(R.string.nav_more), stringResource(R.string.section_more))
 }

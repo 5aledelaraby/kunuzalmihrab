@@ -1,8 +1,6 @@
 package com.kunuzalmihrab.app.data.local
 
-import android.content.Context
 import androidx.room.Database
-import androidx.room.Room
 import androidx.room.RoomDatabase
 
 /**
@@ -13,16 +11,4 @@ import androidx.room.RoomDatabase
 abstract class MihrabDatabase : RoomDatabase() {
 
     abstract fun bookmarks(): BookmarkDao
-
-    companion object {
-        @Volatile
-        private var instance: MihrabDatabase? = null
-
-        fun get(context: Context): MihrabDatabase =
-            instance ?: synchronized(this) {
-                instance ?: Room.databaseBuilder(context, MihrabDatabase::class.java, "mihrab.db")
-                    .build()
-                    .also { instance = it }
-            }
-    }
 }
