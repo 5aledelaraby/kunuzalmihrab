@@ -26,19 +26,3 @@ interface ProgressDao {
     @Upsert
     suspend fun saveGoal(goal: DailyGoalEntity)
 }
-
-@Dao
-interface SurahDao {
-
-    @Query("SELECT * FROM surahs ORDER BY number")
-    fun observeAll(): Flow<List<SurahEntity>>
-
-    @Query("SELECT * FROM surahs WHERE number = :number")
-    fun observeOne(number: Int): Flow<SurahEntity?>
-
-    @Query("SELECT COUNT(*) FROM surahs")
-    suspend fun count(): Int
-
-    @Upsert
-    suspend fun upsertAll(surahs: List<SurahEntity>)
-}

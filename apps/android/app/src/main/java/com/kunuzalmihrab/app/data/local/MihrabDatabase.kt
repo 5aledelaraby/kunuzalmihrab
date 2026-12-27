@@ -4,8 +4,9 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 
 /**
- * The app's own store. Version 2 added the reading position, the listening position, the daily goal
- * and the surah list; version 3 adds the ayah text cache and the day's reading marks.
+ * The app's own store: what the reader does, never what the reader reads. The Quran text, its
+ * translation and the tafsir live in the bundled read-only database; this one holds bookmarks, the
+ * reading position, the listening position, the daily goal and the day's marks.
  */
 @Database(
     entities = [
@@ -13,11 +14,9 @@ import androidx.room.RoomDatabase
         ReadingPositionEntity::class,
         ListenPositionEntity::class,
         DailyGoalEntity::class,
-        SurahEntity::class,
-        AyahEntity::class,
         ReadMarkEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 abstract class MihrabDatabase : RoomDatabase() {
@@ -26,7 +25,5 @@ abstract class MihrabDatabase : RoomDatabase() {
 
     abstract fun progress(): ProgressDao
 
-    abstract fun surahs(): SurahDao
-
-    abstract fun ayahs(): AyahDao
+    abstract fun marks(): ReadMarkDao
 }

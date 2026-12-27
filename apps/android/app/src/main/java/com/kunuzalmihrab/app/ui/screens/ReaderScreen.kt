@@ -56,7 +56,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kunuzalmihrab.app.R
 import com.kunuzalmihrab.app.data.QuranRepository
 import com.kunuzalmihrab.app.data.ReaderRepository
-import com.kunuzalmihrab.app.data.local.AyahEntity
+import com.kunuzalmihrab.app.data.AyahRow
 import com.kunuzalmihrab.app.data.local.BookmarkDao
 import com.kunuzalmihrab.app.data.local.BookmarkEntity
 import com.kunuzalmihrab.app.ui.theme.Brand
@@ -91,19 +91,19 @@ fun ReaderScreen(number: Int, onBack: () -> Unit) {
     val quran = ReaderDependencies.quran
     val bookmarksDao = ReaderDependencies.bookmarks
 
-    val surah by quran.surah(number).collectAsStateWithLifecycle(initialValue = null)
+    val surah by produceState<com.kunuzalmihrab.app.data.SurahRow?>(initialValue = null) {
+        value = withContext(Dispatchers.Default) { quran.surah(number) }
+    }
     val bookmarks by bookmarksDao.observeInSurah(number).collectAsStateWithLifecycle(initialValue = emptyList())
 
-    var ayahs by remember(number) { mutableStateOf<List<AyahEntity>>(emptyList()) }
+    val ayahs by produceState(initialValue = emptyList<AyahRow>(), number) {
+        value = withContext(Dispatchers.Default) { reader.ayahs(number) }
+    }
     var showTranslation by rememberSaveable { mutableStateOf(true) }
     var fontSp by rememberSaveable { mutableIntStateOf(28) }
     var openTafsir by rememberSaveable { mutableStateOf(-1) }
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
-
-    LaunchedEffect(number) {
-        ayahs = withContext(Dispatchers.Default) { reader.ayahs(number) }
-    }
 
     LaunchedEffect(number, ayahs.size) {
         if (ayahs.isEmpty()) return@LaunchedEffect
@@ -194,7 +194,7 @@ fun ReaderScreen(number: Int, onBack: () -> Unit) {
 @Composable
 private fun AyahRow(
     surah: Int,
-    ayah: AyahEntity,
+    ayah: AyahRow,
     reader: ReaderRepository,
     fontSp: Int,
     showTranslation: Boolean,
