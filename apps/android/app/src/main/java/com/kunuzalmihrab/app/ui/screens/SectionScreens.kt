@@ -109,14 +109,6 @@ fun SearchScreen() {
 }
 
 @Composable
-fun LibraryScreen() {
-    Section(
-        Icons.Outlined.LocalLibrary,
-        stringResource(R.string.nav_library),
-        stringResource(R.string.section_library),
-    )
-}
-
 @Composable
 fun MoreScreen() {
     val colors = mihrabColors
