@@ -43,8 +43,18 @@ jobs:
             adb shell settings put global transition_animation_scale 1
             adb shell settings put global animator_duration_scale 1
             adb install -r apk/*.apk
+            # The app drawer first, so the shot shows the two Kunuz icons side by side: the 130 MB
+            # offline app and this native build, installed as separate apps.
+            adb shell input swipe 540 2100 540 500 300
+            sleep 2
+            adb exec-out screencap -p > shots/00-app-drawer.png
+            adb shell input keyevent KEYCODE_HOME
+            sleep 2
+            # The splash: captured immediately and again a moment later, because the window is short.
             adb shell monkey -p com.kunuzalmihrab.app.beta -c android.intent.category.LAUNCHER 1
             adb exec-out screencap -p > shots/01-opening.png
+            sleep 1
+            adb exec-out screencap -p > shots/01b-opening.png
             sleep 12
             adb exec-out screencap -p > shots/02-home.png
 
