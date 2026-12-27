@@ -25,8 +25,6 @@ export const th: Translated = {
   "player.expand": "เปิดเครื่องเล่นเต็ม",
   "nav.language": "เลือกภาษา",
   "brand.name": "Kunuz Al Mihrab",
-  "brand.tagline": "อัลกุรอานและความรู้ของคุณ ในกระเป๋า",
-  "brand.descriptor": "ฟัง · อ่าน · ท่องจำ · เข้าใจ — ออนไลน์และออฟไลน์",
   "nav.home": "หน้าแรก",
   "nav.quran": "อัลกุรอานอันทรงเกียรติ",
   "nav.quranShort": "อัลกุรอาน",

@@ -25,8 +25,6 @@ export const fr: Translated = {
   "player.expand": "Ouvrir le lecteur complet",
   "nav.language": "Choisir la langue",
   "brand.name": "Kunuz Al Mihrab",
-  "brand.tagline": "Votre Coran et votre savoir, dans votre poche",
-  "brand.descriptor": "Écouter · Lire · Mémoriser · Comprendre — en ligne et hors ligne",
   "nav.home": "Accueil",
   "nav.quran": "Le Saint Coran",
   "nav.quranShort": "Coran",

@@ -25,8 +25,6 @@ export const tr: Translated = {
   "player.expand": "Tam oynatıcıyı aç",
   "nav.language": "Dil seçin",
   "brand.name": "Kunuz Al Mihrab",
-  "brand.tagline": "Kur'an'ınız ve ilminiz cebinizde",
-  "brand.descriptor": "Dinle · Oku · Ezberle · Anla — çevrimiçi ve çevrimdışı",
   "nav.home": "Ana sayfa",
   "nav.quran": "Kur'an-ı Kerim",
   "nav.quranShort": "Kur'an",

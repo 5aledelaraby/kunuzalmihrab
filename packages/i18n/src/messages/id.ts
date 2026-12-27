@@ -25,8 +25,6 @@ export const id: Translated = {
   "player.expand": "Buka pemutar penuh",
   "nav.language": "Pilih bahasa",
   "brand.name": "Kunuz Al Mihrab",
-  "brand.tagline": "Al-Qur'an dan ilmu Anda, dalam genggaman",
-  "brand.descriptor": "Dengar · Baca · Hafal · Pahami — online & offline",
   "nav.home": "Beranda",
   "nav.quran": "Al-Qur'an",
   "nav.quranShort": "Al-Qur'an",

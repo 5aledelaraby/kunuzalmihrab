@@ -25,8 +25,6 @@ export const zh: Translated = {
   "player.expand": "打开完整播放器",
   "nav.language": "选择语言",
   "brand.name": "Kunuz Al Mihrab",
-  "brand.tagline": "您的古兰经与知识，随身携带",
-  "brand.descriptor": "聆听 · 阅读 · 背诵 · 理解 —— 在线与离线",
   "nav.home": "首页",
   "nav.quran": "尊贵的古兰经",
   "nav.quranShort": "古兰经",

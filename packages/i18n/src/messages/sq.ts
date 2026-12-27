@@ -25,8 +25,6 @@ export const sq: Translated = {
   "player.expand": "Hap luajtësin e plotë",
   "nav.language": "Zgjidh gjuhën",
   "brand.name": "Kunuz Al Mihrab",
-  "brand.tagline": "Kurani dhe dija juaj, në xhepin tuaj",
-  "brand.descriptor": "Dëgjo · Lexo · Mëso përmendësh · Kupto — online dhe offline",
   "nav.home": "Kreu",
   "nav.quran": "Kurani i Shenjtë",
   "nav.quranShort": "Kurani",

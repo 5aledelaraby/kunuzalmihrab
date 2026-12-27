@@ -25,8 +25,6 @@ export const ms: Translated = {
   "player.expand": "Buka pemain penuh",
   "nav.language": "Pilih bahasa",
   "brand.name": "Kunuz Al Mihrab",
-  "brand.tagline": "Al-Quran dan ilmu anda, dalam poket",
-  "brand.descriptor": "Dengar · Baca · Hafal · Faham — dalam talian & luar talian",
   "nav.home": "Utama",
   "nav.quran": "Al-Quran",
   "nav.quranShort": "Al-Quran",

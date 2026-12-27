@@ -25,8 +25,6 @@ export const sw: Translated = {
   "player.expand": "Fungua kicheza kamili",
   "nav.language": "Chagua lugha",
   "brand.name": "Kunuz Al Mihrab",
-  "brand.tagline": "Qur'ani yako na elimu, mfukoni mwako",
-  "brand.descriptor": "Sikiliza · Soma · Hifadhi · Elewa — mtandaoni na nje ya mtandao",
   "nav.home": "Nyumbani",
   "nav.quran": "Qur'ani Tukufu",
   "nav.quranShort": "Qur'ani",

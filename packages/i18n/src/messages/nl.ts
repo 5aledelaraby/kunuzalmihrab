@@ -25,8 +25,6 @@ export const nl: Translated = {
   "player.expand": "Volledige speler openen",
   "nav.language": "Kies taal",
   "brand.name": "Kunuz Al Mihrab",
-  "brand.tagline": "Jouw Koran en kennis, in je zak",
-  "brand.descriptor": "Luisteren · Lezen · Memoriseren · Begrijpen — online en offline",
   "nav.home": "Home",
   "nav.quran": "De Heilige Koran",
   "nav.quranShort": "Koran",

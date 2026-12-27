@@ -25,8 +25,6 @@ export const bn: Translated = {
   "player.expand": "পূর্ণ প্লেয়ার খুলুন",
   "nav.language": "ভাষা নির্বাচন করুন",
   "brand.name": "কুনুজ আল মিহরাব",
-  "brand.tagline": "আপনার কুরআন ও জ্ঞান, আপনার পকেটে",
-  "brand.descriptor": "শুনুন · পড়ুন · মুখস্থ করুন · বুঝুন — অনলাইন ও অফলাইন",
   "nav.home": "হোম",
   "nav.quran": "আল-কুরআনুল কারিম",
   "nav.quranShort": "কুরআন",
