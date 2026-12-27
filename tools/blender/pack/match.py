@@ -217,19 +217,15 @@ def listen(c):
 
 
 def understand(c):
-    """A lamp: what a verse opens up to once it is read closely."""
-    o = [r.ball(0.86, (0, 0, 1.28), c["cream"], squash=1.12)]
-    o.append(k.box((0.5, 0.5, 0.34), (0, 0, 0.44), c["gold"], 0.08))
-    for f in (0.34, 0.54):
-        o.append(k.box((0.58, 0.58, 0.07), (0, 0, f), c["green"], 0.02))
-    for i in range(3):
-        a = math.radians(-150 + 60 * i) + math.pi / 2
-        x, z = math.cos(a), math.sin(a)
-        o.append(r.tube([(x * 1.02, 0, 1.28 + z * 1.02), (x * 1.32, 0, 1.28 + z * 1.32)], 0.075, c["gold"]))
-    for s2 in (-1, 1):
-        a = math.pi / 2 + s2 * math.radians(50)
-        o.append(r.tube([(math.cos(a) * 1.02, 0, 1.28 + math.sin(a) * 1.02), (math.cos(a) * 1.3, 0, 1.28 + math.sin(a) * 1.3)], 0.065, c["gold"]))
-    turn(o, -18)
+    """A glass held over the page: what a verse says once it is read closely."""
+    o = [k.plate(k.rounded_rect(2.5, 3.0, 0.18, 0, 1.5), 0.22, (0, 0.3, 0), c["green"], 0.05)]
+    o.append(k.plate(k.rounded_rect(2.24, 2.76, 0.12, 0, 1.48), 0.08, (0, 0.2, 0), c["page"], 0.03))
+    for j in range(3):
+        o.append(k.box((1.1, 0.06, 0.07), (0, 0.15, 2.3 - j * 0.3), c["dent"], 0.02))
+    o.append(k.plate(k.circle(0.82, 0.05, 1.62), 0.2, (0, -0.3, 0), c["gold"], 0.05))
+    o.append(k.plate(k.circle(0.66, 0.05, 1.62), 0.12, (0, -0.38, 0), c["cream"], 0.03))
+    o.append(r.tube([(0.78, -0.34, 1.02), (1.55, -0.34, 0.3)], 0.15, c["gold"]))
+    turn(o, -14)
 
 
 def memorise(c):
@@ -239,16 +235,16 @@ def memorise(c):
     o.append(k.box((1.66, 0.5, 0.15), (0, 0, 2.1), c["green"], 0.04))
     o.append(k.plate(k.star8(0.24, 0, 1.1), 0.08, (0, -0.26, 0), c["gold"], 0.03))
     pts = []
-    for i in range(31):
-        a = math.radians(-40 + 285 * i / 30)
-        pts.append((math.cos(a) * 1.34, -0.02, 1.1 + math.sin(a) * 1.34))
-    o.append(r.tube(pts, 0.11, c["gold"]))
+    for i in range(28):
+        a = math.radians(-15 + 250 * i / 27)
+        pts.append((math.cos(a) * 1.36, -0.02, 1.1 + math.sin(a) * 1.36))
+    o.append(r.tube(pts, 0.115, c["gold"]))
     e0, e1 = pts[-2], pts[-1]
     dx, dz = e1[0] - e0[0], e1[2] - e0[2]
     ln = math.hypot(dx, dz)
     nx, nz = -dz / ln, dx / ln
-    head = k.plate([(e1[0] + nx * 0.3, e1[2] + nz * 0.3), (e1[0] - nx * 0.3, e1[2] - nz * 0.3),
-                    (e1[0] + dx / ln * 0.46, e1[2] + dz / ln * 0.46)], 0.14, (0, -0.02, 0), c["gold"], 0.04)
+    head = k.plate([(e1[0] + nx * 0.36, e1[2] + nz * 0.36), (e1[0] - nx * 0.36, e1[2] - nz * 0.36),
+                    (e1[0] + dx / ln * 0.62, e1[2] + dz / ln * 0.62)], 0.16, (0, -0.02, 0), c["gold"], 0.05)
     o.append(head)
     turn(o, -20)
 
