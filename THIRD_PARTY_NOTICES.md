@@ -34,6 +34,3 @@
   the site's (reading pages, headings, printed page numbers), and editors' introductions and indexes are
   left out. The files in `data/books` are under the same licence, for non-commercial use. Each book's
   page names its OpenITI file.
-- **Lucide** (section icons on the home page), npm package `lucide-static`: ISC License, Copyright
-  (c) 2026 Lucide Icons and Contributors. The glyphs are drawn inline at build time in the site's own
-  colour; the icon files themselves are not served.

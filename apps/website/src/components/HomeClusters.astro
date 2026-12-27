@@ -10,7 +10,7 @@
 import type { Locale, MessageKey } from "@mihrab/i18n";
 import { t } from "@mihrab/i18n";
 import { sectionHref } from "../lib/site";
-import SectionMark from "./SectionMark.astro";
+import ColorIcon from "./ColorIcon.astro";
 
 interface Props {
   locale: Locale;
@@ -19,7 +19,6 @@ const { locale } = Astro.props;
 
 interface Branch {
   href: string;
-  icon: string;
   label: MessageKey;
   /** The prayer branch carries the next prayer's time under its name, once the visitor's city is known. */
   next?: boolean;
@@ -36,73 +35,73 @@ const GROUPS: Group[] = [
   {
     id: "listen",
     title: "home.hear",
-    icon: "headphones",
+    icon: "quran",
     branches: [
-      { href: "/quran", icon: "book-open", label: "nav.quran" },
-      { href: "/quran/page/1", icon: "book-marked", label: "mushaf.mushaf" },
-      { href: "/quran/fahras", icon: "list", label: "nav.surahIndex" },
-      { href: "/quran/juz", icon: "layers", label: "nav.juz" },
-      { href: "/reciters", icon: "mic", label: "nav.reciters" },
-      { href: "/radio", icon: "radio", label: "nav.radio" },
+      { href: "/quran", label: "nav.quran" },
+      { href: "/quran/page/1", label: "mushaf.mushaf" },
+      { href: "/quran/fahras", label: "nav.surahIndex" },
+      { href: "/quran/juz", label: "nav.juz" },
+      { href: "/reciters", label: "nav.reciters" },
+      { href: "/radio", label: "nav.radio" },
     ],
   },
   {
     id: "understand",
     title: "group.understand",
-    icon: "lightbulb",
+    icon: "quran-topics",
     branches: [
-      { href: "/stories", icon: "scroll-text", label: "nav.stories" },
-      { href: "/topics", icon: "tags", label: "nav.topics" },
-      { href: "/duas", icon: "hand-heart", label: "nav.duas" },
-      { href: "/quran/sajdah", icon: "arrow-big-down", label: "nav.sajdah" },
-      { href: "/media", icon: "play", label: "nav.media" },
+      { href: "/stories", label: "nav.stories" },
+      { href: "/topics", label: "nav.topics" },
+      { href: "/duas", label: "nav.duas" },
+      { href: "/quran/sajdah", label: "nav.sajdah" },
+      { href: "/media", label: "nav.media" },
     ],
   },
   {
     id: "memorise",
     title: "group.memorise",
-    icon: "graduation-cap",
+    icon: "memorisation",
     branches: [
-      { href: "/hifz", icon: "brain", label: "nav.hifz" },
-      { href: "/tajweed", icon: "spell-check", label: "nav.tajweed" },
-      { href: "/tajweed/practice", icon: "pencil-line", label: "nav.tajweedPractice" },
-      { href: "/tajweed/check", icon: "clipboard-check", label: "nav.tajweedCheck" },
-      { href: "/games", icon: "trophy", label: "nav.game" },
-      { href: "/khatma", icon: "calendar-check", label: "nav.khatma" },
+      { href: "/hifz", label: "nav.hifz" },
+      { href: "/tajweed", label: "nav.tajweed" },
+      { href: "/tajweed/practice", label: "nav.tajweedPractice" },
+      { href: "/tajweed/check", label: "nav.tajweedCheck" },
+      { href: "/games", label: "nav.game" },
+      { href: "/khatma", label: "nav.khatma" },
     ],
   },
   {
     id: "worship",
     title: "group.worship",
-    icon: "moon-star",
+    icon: "prayer-times",
     branches: [
-      { href: "/prayer", icon: "clock", label: "nav.prayer", next: true },
-      { href: "/adhkar", icon: "sparkles", label: "nav.adhkar" },
-      { href: "/qibla", icon: "compass", label: "nav.qibla" },
-      { href: "/hijri", icon: "calendar-days", label: "nav.hijri" },
-      { href: "/asmaa", icon: "star", label: "nav.asmaa" },
+      { href: "/prayer", label: "nav.prayer", next: true },
+      { href: "/adhkar", label: "nav.adhkar" },
+      { href: "/qibla", label: "nav.qibla" },
+      { href: "/hijri", label: "nav.hijri" },
+      { href: "/asmaa", label: "nav.asmaa" },
     ],
   },
   {
     id: "encyclopedia",
     title: "nav.encyclopedia",
-    icon: "library-big",
+    icon: "encyclopedia",
     branches: [
-      { href: "/encyclopedia", icon: "book-copy", label: "nav.encyclopedia" },
-      { href: "/books", icon: "book", label: "nav.books" },
-      { href: "/hadith", icon: "quote", label: "nav.hadith" },
-      { href: "/guides", icon: "file-text", label: "nav.guides" },
-      { href: "/sources", icon: "link-2", label: "nav.sources" },
+      { href: "/encyclopedia", label: "nav.encyclopedia" },
+      { href: "/books", label: "nav.books" },
+      { href: "/hadith", label: "nav.hadith" },
+      { href: "/guides", label: "nav.guides" },
+      { href: "/sources", label: "nav.sources" },
     ],
   },
   {
     id: "library",
     title: "nav.library",
-    icon: "archive",
+    icon: "my-library",
     branches: [
-      { href: "/library", icon: "library", label: "nav.library" },
-      { href: "/bookmarks", icon: "bookmark", label: "nav.bookmarks" },
-      { href: "/install", icon: "download", label: "nav.install" },
+      { href: "/library", label: "nav.library" },
+      { href: "/bookmarks", label: "nav.bookmarks" },
+      { href: "/install", label: "nav.install" },
     ],
   },
 ];
@@ -139,7 +138,7 @@ function order<T>(branches: T[]): T[] {
             aria-expanded={index === 0 ? "true" : "false"}
           >
             <span class="rail-disc">
-              <SectionMark name={group.icon} size={26} />
+              <ColorIcon name={`s/${group.icon}`} size={34} />
             </span>
             <span class="rail-name">{t(locale, group.title)}</span>
           </a>
@@ -156,14 +155,14 @@ function order<T>(branches: T[]): T[] {
           ))}
         </svg>
         <span class="hub-disc" data-hub-disc>
-          <SectionMark name={group.icon} size={40} />
+          <ColorIcon name={`s/${group.icon}`} size={56} />
         </span>
         <ul class="branches">
           {order(group.branches).map((branch) => (
             <li>
               <a class="branch" href={sectionHref(locale, branch.href)}>
                 <span class="branch-disc">
-                  <SectionMark name={branch.icon} size={26} />
+                  <ColorIcon href={branch.href} size={30} />
                 </span>
                 <span class="branch-name">
                   {t(locale, branch.label)}
