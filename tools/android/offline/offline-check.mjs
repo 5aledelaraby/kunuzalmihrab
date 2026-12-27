@@ -84,7 +84,7 @@ page.on("response", (response) => {
   const url = response.url();
   if (!url.startsWith(base) || response.status() < 400) return;
   // The API and the pages that call it are online-only by design; everything else must be here.
-  if (/\/(v1|geo|recite|t)(\/|\?|$)/.test(new URL(url).pathname)) return;
+  if (/\/(v1|qf|audio-timing|fb|geo|recite|t)(\/|\?|$)/.test(new URL(url).pathname)) return;
   missingFiles.push(`${response.status()} ${new URL(url).pathname}`);
 });
 
@@ -94,7 +94,7 @@ const CASES = [
   ["/ar/quran/1", "ٱلْحَمْدُ"],
   ["/ar/quran/2", "البقرة"],
   ["/ar/encyclopedia/tafsir", "تفسير"],
-  ["/ar/library", "المكتبة"],
+  ["/ar/books", "الكتب الإسلامية"],
   ["/ar/adhkar", "أذكار"],
   ["/en/quran/1", "Al-Fatihah"],
 ];
