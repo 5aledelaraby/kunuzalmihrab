@@ -9,12 +9,15 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.Image
 import androidx.compose.material3.Card
+import androidx.compose.foundation.Image
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
@@ -25,7 +28,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -74,7 +79,7 @@ fun HomeScreen(onOpenSurah: (Int) -> Unit) {
         Text(
             text = stringResource(R.string.home_brand_line),
             style = MaterialTheme.typography.labelSmall,
-            color = Brand.Emerald,
+            color = Brand.Ink,
         )
     }
 }
@@ -88,24 +93,35 @@ private fun Hero() {
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(horizontal = 22.dp, vertical = 26.dp)) {
-            Text(
-                text = stringResource(R.string.home_title),
-                style = MaterialTheme.typography.displaySmall,
-                color = colors.onPrimary,
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = stringResource(R.string.home_tagline),
-                style = MaterialTheme.typography.titleMedium,
-                color = Brand.Mint,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Image(
+                    painter = painterResource(R.mipmap.ic_launcher),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(64.dp)
+                        .clip(RoundedCornerShape(18.dp)),
+                )
+                Spacer(Modifier.width(16.dp))
+                Column {
+                    Text(
+                        text = stringResource(R.string.home_title),
+                        style = MaterialTheme.typography.displaySmall,
+                        color = colors.onPrimary,
+                    )
+                    Text(
+                        text = stringResource(R.string.home_tagline),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = Brand.Mint,
+                    )
+                }
+            }
             Spacer(Modifier.height(18.dp))
             Box(
                 Modifier
-                    .width(64.dp)
-                    .height(4.dp)
+                    .width(56.dp)
+                    .height(3.dp)
                     .clip(RoundedCornerShape(2.dp))
-                    .background(Brand.Gold),
+                    .background(Brand.GoldSoft),
             )
         }
     }

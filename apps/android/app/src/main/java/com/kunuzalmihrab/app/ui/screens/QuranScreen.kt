@@ -114,7 +114,7 @@ private fun SurahRow(surah: SurahEntity, onClick: () -> Unit) {
         Box(
             modifier = Modifier
                 .size(44.dp)
-                .background(Brand.Gold.copy(alpha = 0.22f), CircleShape),
+                .background(colors.surfaceAlt, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             Text(

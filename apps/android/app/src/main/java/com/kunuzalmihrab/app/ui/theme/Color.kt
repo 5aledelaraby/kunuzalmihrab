@@ -2,20 +2,45 @@ package com.kunuzalmihrab.app.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-/** The brand colours, copied from packages/design-system/src/tokens.ts. */
+/**
+ * One palette, in three families and nothing else.
+ *
+ * - Ink: the dark emerald the brand is built on, and the neutral papers derived from it.
+ * - Gold: the single accent, used for rules, the selected tab and a saved verse.
+ * - Signal: red and green, only for states.
+ *
+ * Every surface, card, border and label in the app is drawn from these, so a screen cannot end up
+ * with three creams and two greens. The values are the app's own; they are not sampled from the site.
+ */
 object Brand {
-    val Emerald = Color(0xFF0D8374)
-    val Deep = Color(0xFF075C54)
-    val Night = Color(0xFF04332E)
-    val Gold = Color(0xFFF7AC1F)
-    val Mint = Color(0xFF6FD3C3)
+    // Ink family
+    val Ink = Color(0xFF0C4A42)
+    val InkDeep = Color(0xFF07332D)
+    val InkSoft = Color(0xFF16695E)
+    val Mint = Color(0xFF8FD6C8)
+
+    // Gold family
+    val Gold = Color(0xFFC08A2E)
+    val GoldSoft = Color(0xFFE7C98A)
+
+    // Paper family, warm and close to the ink
+    val Paper = Color(0xFFF7F5F0)
+    val PaperRaised = Color(0xFFFDFCF9)
+    val PaperSunken = Color(0xFFEDEAE2)
+    val PaperLine = Color(0xFFDBD6CA)
+
+    // Dark family
+    val Night = Color(0xFF0E1513)
+    val NightRaised = Color(0xFF16211E)
+    val NightSunken = Color(0xFF1E2B27)
+    val NightLine = Color(0xFF2C3B36)
 }
 
 enum class ThemeName { Sepia, Light, Dark }
 
 /**
- * One set of semantic colours, the same names the website's tokens use, so a screen written here
- * reads the same way on the site and in the app.
+ * The semantic colours screens read. The names are the website's, so a screen written here reads the
+ * same way on the site and in the app, but the values are the app's own palette.
  */
 data class MihrabColors(
     val background: Color,
@@ -37,60 +62,60 @@ data class MihrabColors(
 )
 
 val LightColors = MihrabColors(
-    background = Color(0xFFFAFBFA),
-    surface = Color(0xFFF3F7F6),
-    surfaceAlt = Color(0xFFE5EEEC),
-    border = Color(0xFFD5E0DD),
-    text = Color(0xFF1F2A28),
-    textMuted = Color(0xFF52605D),
-    link = Color(0xFF075C54),
-    primary = Color(0xFF08665C),
+    background = Brand.Paper,
+    surface = Brand.PaperRaised,
+    surfaceAlt = Brand.PaperSunken,
+    border = Brand.PaperLine,
+    text = Color(0xFF13211E),
+    textMuted = Color(0xFF5C6A66),
+    link = Brand.Ink,
+    primary = Brand.Ink,
     onPrimary = Color(0xFFFFFFFF),
-    accent = Color(0xFF075C54),
-    band = Color(0xFFFAFBFA),
-    onBand = Color(0xFF1F2A28),
-    danger = Color(0xFFB42318),
-    success = Color(0xFF1D7044),
-    quranText = Color(0xFF000000),
-    verseMarker = Color(0xFF9A5F00),
+    accent = Brand.Gold,
+    band = Brand.Paper,
+    onBand = Color(0xFF13211E),
+    danger = Color(0xFF9B2C22),
+    success = Color(0xFF1D6B45),
+    quranText = Color(0xFF0A1513),
+    verseMarker = Brand.Gold,
 )
 
 val SepiaColors = MihrabColors(
-    background = Color(0xFFFFF9EE),
-    surface = Color(0xFFF7EEDD),
-    surfaceAlt = Color(0xFFEFE3CC),
-    border = Color(0xFFE2D5BA),
-    text = Color(0xFF1A1612),
-    textMuted = Color(0xFF5C574E),
-    link = Color(0xFF075C54),
-    primary = Color(0xFF08665C),
+    background = Color(0xFFF6EFE2),
+    surface = Color(0xFFFBF6EC),
+    surfaceAlt = Color(0xFFEBE2D1),
+    border = Color(0xFFD9CEB8),
+    text = Color(0xFF1B1712),
+    textMuted = Color(0xFF5D564B),
+    link = Brand.Ink,
+    primary = Brand.Ink,
     onPrimary = Color(0xFFFFFFFF),
-    accent = Color(0xFF075C54),
-    band = Color(0xFFFFF9EE),
-    onBand = Color(0xFF1A1612),
-    danger = Color(0xFFA3291F),
-    success = Color(0xFF1F6A3C),
+    accent = Brand.Gold,
+    band = Color(0xFFF6EFE2),
+    onBand = Color(0xFF1B1712),
+    danger = Color(0xFF8E2A20),
+    success = Color(0xFF1D6340),
     quranText = Color(0xFF0A0806),
-    verseMarker = Color(0xFF855200),
+    verseMarker = Brand.Gold,
 )
 
 val DarkColors = MihrabColors(
-    background = Color(0xFF111716),
-    surface = Color(0xFF1A2220),
-    surfaceAlt = Color(0xFF242E2B),
-    border = Color(0xFF33403D),
-    text = Color(0xFFECF1EF),
-    textMuted = Color(0xFFA7B4B0),
-    link = Color(0xFF6FD3C3),
-    primary = Color(0xFF6FD3C3),
-    onPrimary = Color(0xFF04332E),
-    accent = Color(0xFF6FD3C3),
-    band = Color(0xFF111716),
-    onBand = Color(0xFFECF1EF),
+    background = Brand.Night,
+    surface = Brand.NightRaised,
+    surfaceAlt = Brand.NightSunken,
+    border = Brand.NightLine,
+    text = Color(0xFFEAF0ED),
+    textMuted = Color(0xFF9CAAA5),
+    link = Brand.Mint,
+    primary = Brand.Mint,
+    onPrimary = Brand.InkDeep,
+    accent = Brand.GoldSoft,
+    band = Brand.Night,
+    onBand = Color(0xFFEAF0ED),
     danger = Color(0xFFF0A39A),
     success = Color(0xFF9ED3A8),
     quranText = Color(0xFFF4F8F7),
-    verseMarker = Color(0xFFF0B94A),
+    verseMarker = Brand.GoldSoft,
 )
 
 fun colorsFor(theme: ThemeName): MihrabColors = when (theme) {

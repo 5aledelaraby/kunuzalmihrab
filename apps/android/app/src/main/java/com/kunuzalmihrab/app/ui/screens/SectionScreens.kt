@@ -52,8 +52,8 @@ private fun SectionMark(icon: ImageVector) {
     Box(
         modifier = Modifier
             .size(96.dp)
-            .background(Brand.Mint.copy(alpha = 0.20f), CircleShape)
-            .border(1.5.dp, Brand.Gold.copy(alpha = 0.55f), CircleShape),
+            .background(colors.surfaceAlt, CircleShape)
+            .border(1.dp, colors.border, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
@@ -71,10 +71,10 @@ private fun ComingSoon() {
     Text(
         text = stringResource(R.string.coming_soon),
         style = MaterialTheme.typography.labelLarge,
-        color = Brand.Night,
+        color = Brand.InkDeep,
         modifier = Modifier
             .padding(top = 18.dp)
-            .background(Brand.Gold.copy(alpha = 0.35f), CircleShape)
+            .background(Brand.GoldSoft.copy(alpha = 0.55f), CircleShape)
             .padding(horizontal = 14.dp, vertical = 6.dp),
     )
 }

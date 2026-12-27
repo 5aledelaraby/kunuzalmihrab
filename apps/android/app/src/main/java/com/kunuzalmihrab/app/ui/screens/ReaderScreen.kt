@@ -60,6 +60,7 @@ import com.kunuzalmihrab.app.data.local.AyahEntity
 import com.kunuzalmihrab.app.data.local.BookmarkDao
 import com.kunuzalmihrab.app.data.local.BookmarkEntity
 import com.kunuzalmihrab.app.ui.theme.Brand
+import com.kunuzalmihrab.app.ui.theme.QuranArabic
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -213,18 +214,19 @@ private fun AyahRow(
                 modifier = Modifier
                     .padding(top = 6.dp, end = 10.dp)
                     .size(32.dp)
-                    .background(Brand.Gold.copy(alpha = 0.22f), CircleShape),
+                    .background(colors.surfaceAlt, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = arabicDigits(ayah.ayah),
                     style = MaterialTheme.typography.labelSmall,
-                    color = Brand.Night,
+                    color = colors.verseMarker,
                 )
             }
             Text(
                 text = ayah.textUthmani,
-                color = colors.text,
+                color = colors.quranText,
+                fontFamily = QuranArabic,
                 fontSize = fontSp.sp,
                 lineHeight = (fontSp * 1.9f).sp,
                 textAlign = TextAlign.Start,
