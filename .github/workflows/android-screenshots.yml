@@ -52,8 +52,24 @@ jobs:
             # written out because this runner gives every script line its own shell, so variables
             # never reach the next line.
             adb shell input tap 324 2248
+            sleep 3
+            adb exec-out screencap -p > shots/03-quran.png
+
+            adb shell input tap 540 2248
+            sleep 3
+            adb exec-out screencap -p > shots/04-search.png
+
+            adb shell input tap 756 2248
+            sleep 3
+            adb exec-out screencap -p > shots/05-library.png
+
+            adb shell input tap 972 2248
+            sleep 3
+            adb exec-out screencap -p > shots/06-more.png
+
+            adb shell input tap 108 2248
             sleep 2
-            adb exec-out screencap -p > shots/06-home-again.png
+            adb exec-out screencap -p > shots/07-home-again.png
 
             ls -l shots
 
