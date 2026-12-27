@@ -131,6 +131,12 @@ jobs:
             # The app logs its own timings under mihrab.timing, so the numbers are measured rather
             # than guessed from a screenshot.
             echo "timings:"; adb logcat -d | grep mihrab.timing | tail -10
+            # The first book row in the library sits at y=428 in device pixels on the Pixel 6 profile.
+            # Tapping it downloads that book's two packs and opens it, so the capture shows the reader.
+            adb shell input tap 540 428
+            sleep 14
+            adb exec-out screencap -p > shots/08b-book.png
+            echo "book timings:"; adb logcat -d | grep mihrab.timing | tail -5
 
             adb shell input tap 108 2248
             sleep 3
