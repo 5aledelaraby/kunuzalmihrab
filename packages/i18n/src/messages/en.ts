@@ -311,8 +311,6 @@ export const en: Record<MessageKey, string> = {
   "sources.license.pending": "Pending verification",
   "sources.license.restricted": "Restricted",
   "sources.license.unknown": "Unknown",
-  "sources.pendingBanner":
-    "Development build: some texts shown here have not had their licence verified and will not be published in production before verification.",
   "quran.sajdahNote":
     "Schools of fiqh differ on the number of prostration verses; this position follows the primary source and is listed for scholarly review.",
   "quran.unavailable": "The text is not shown in this build until its source licence is verified.",

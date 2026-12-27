@@ -513,13 +513,6 @@ html[data-reader-mode="arabic"] .ayah-translation {
   padding: var(--space-3) var(--space-4);
   margin-block-end: var(--space-4);
 }
-.dev-banner {
-  background: var(--color-surface-alt);
-  color: var(--color-text);
-  font-size: var(--text-xs);
-  text-align: center;
-  padding: var(--space-1) var(--space-4);
-}
 .breadcrumbs ol {
   display: flex;
   gap: var(--space-2);

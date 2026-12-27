@@ -43,7 +43,6 @@ export const AR_EN_ONLY = [
   "sources.license.pending",
   "sources.license.restricted",
   "sources.license.unknown",
-  "sources.pendingBanner",
   "quran.unavailable",
   "quran.goToPage",
   "quran.go",

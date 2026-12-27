@@ -35,7 +35,7 @@ const GROUPS: Group[] = [
   {
     id: "listen",
     title: "home.hear",
-    icon: "quran",
+    icon: "group-listen",
     branches: [
       { href: "/quran", label: "nav.quran" },
       { href: "/quran/page/1", label: "mushaf.mushaf" },
@@ -48,7 +48,7 @@ const GROUPS: Group[] = [
   {
     id: "understand",
     title: "group.understand",
-    icon: "quran-topics",
+    icon: "group-understand",
     branches: [
       { href: "/stories", label: "nav.stories" },
       { href: "/topics", label: "nav.topics" },
@@ -60,7 +60,7 @@ const GROUPS: Group[] = [
   {
     id: "memorise",
     title: "group.memorise",
-    icon: "memorisation",
+    icon: "group-memorise",
     branches: [
       { href: "/hifz", label: "nav.hifz" },
       { href: "/tajweed", label: "nav.tajweed" },
@@ -73,7 +73,7 @@ const GROUPS: Group[] = [
   {
     id: "worship",
     title: "group.worship",
-    icon: "prayer-times",
+    icon: "group-worship",
     branches: [
       { href: "/prayer", label: "nav.prayer", next: true },
       { href: "/adhkar", label: "nav.adhkar" },
@@ -85,7 +85,7 @@ const GROUPS: Group[] = [
   {
     id: "encyclopedia",
     title: "nav.encyclopedia",
-    icon: "encyclopedia",
+    icon: "group-encyclopedia",
     branches: [
       { href: "/encyclopedia", label: "nav.encyclopedia" },
       { href: "/books", label: "nav.books" },
@@ -97,7 +97,7 @@ const GROUPS: Group[] = [
   {
     id: "library",
     title: "nav.library",
-    icon: "my-library",
+    icon: "group-library",
     branches: [
       { href: "/library", label: "nav.library" },
       { href: "/bookmarks", label: "nav.bookmarks" },
@@ -230,6 +230,10 @@ function order<T>(branches: T[]): T[] {
     };
 
     const open = (wanted: HTMLElement) => {
+      if (wanted.hasAttribute("data-open")) {
+        draw(wanted);
+        return;
+      }
       for (const cluster of clusters) {
         const isOpen = cluster === wanted;
         cluster.toggleAttribute("data-open", isOpen);
@@ -320,9 +324,13 @@ function order<T>(branches: T[]): T[] {
   }
   .cluster {
     position: relative;
-    display: none;
+    display: grid;
     justify-items: center;
     gap: 8px;
+  }
+  /* Before the script runs, every group is open on the page, so every link works without it. */
+  .clusters[data-ready] .cluster:not([data-open]) {
+    display: none;
   }
   .hub-disc {
     display: grid;

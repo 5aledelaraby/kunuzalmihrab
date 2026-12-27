@@ -40,7 +40,7 @@ function img(src: string): Promise<HTMLImageElement | null> {
 let art: Promise<(HTMLImageElement | null)[]> | null = null;
 const loadArt = () =>
   (art ??= Promise.all(
-    ["/brand/share-palm.webp", "/brand/share-wheat.webp", "/brand/mark-dark.svg"].map(img),
+    ["/brand/share-page.jpg", "/brand/share-cover.jpg", "/brand/mark-dark.svg"].map(img),
   ));
 
 /** The mihrab's outline: straight sides and a pointed arch, `d` pixels inside the outer line. */
