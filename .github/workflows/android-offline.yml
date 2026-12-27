@@ -125,11 +125,21 @@ jobs:
             done
           fi
 
+          # Search-engine files and link-preview art: no reader opens them inside the app.
+          rm -f "$site"/sitemap-*.xml "$site"/robots.txt "$site"/llms*.txt
+          rm -rf "$site/social"
+
           cp tools/android/offline/offline.html "$site/offline.html"
 
           echo "=== what the app carries ==="
           du -sh "$site"
           du -sh "$site"/* 2>/dev/null | sort -h | tail -25
+          echo "--- ar ---"
+          du -sh "$site"/ar/* 2>/dev/null | sort -h | tail -8
+          echo "--- en ---"
+          du -sh "$site"/en/* 2>/dev/null | sort -h | tail -8
+          echo "--- data ---"
+          du -sh "$site"/data/* 2>/dev/null | sort -h | tail -8
           echo "files: $(find "$site" -type f | wc -l)"
 
       - name: Android SDK 36
