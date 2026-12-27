@@ -25,8 +25,8 @@ const assets = [
   // Last, because they are large: the art on the ayah pictures people share. The rest of brand/ is for
   // other sites (link previews, logos) and no page here shows it.
   "/brand/mark-dark.svg",
-  "/brand/share-palm.webp",
-  "/brand/share-wheat.webp",
+  "/brand/share-page.jpg",
+  "/brand/share-cover.jpg",
 ].filter((p) => existsSync(join(dist, p)) && statSync(join(dist, p)).isFile());
 
 const TOOLS = [
