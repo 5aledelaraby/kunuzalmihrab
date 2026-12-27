@@ -106,8 +106,10 @@ jobs:
       - name: The signature is the app's upload key
         run: |
           bt=$(ls -d "$ANDROID_SDK_ROOT"/build-tools/*/ | sort -V | tail -1)
+          # apksigner prints a header line that also says "SHA-256", so the label is not enough to
+          # go on: take the 32-byte digest itself, the only colon-separated hex of that length.
           got=$("$bt/apksigner" verify --print-certs "$APK" \
-            | awk -F': ' '/SHA-256 digest/ {print $2; exit}' | tr 'a-f' 'A-F')
+            | grep -oE '([0-9A-Fa-f]{2}:){31}[0-9A-Fa-f]{2}' | head -1 | tr 'a-f' 'A-F')
           echo "APK certificate SHA-256: $got"
           if [ "$got" != "$CERT_SHA256" ]; then
             echo "::error::the APK is not signed with the app's upload key (got $got)"
