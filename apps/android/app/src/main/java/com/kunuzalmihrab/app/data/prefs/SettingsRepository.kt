@@ -40,7 +40,7 @@ class SettingsRepository(private val context: Context) {
         // A small mirror so the activity can apply the language at start without waiting on DataStore.
         context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
             .edit()
-            .putString(LANGUAGE, language)
+            .putString(PREF_LANGUAGE, language)
             .apply()
     }
 
@@ -50,6 +50,7 @@ class SettingsRepository(private val context: Context) {
 
     private companion object {
         const val PREFS = "mihrab_language"
+        const val PREF_LANGUAGE = "language"
         val THEME = stringPreferencesKey("theme")
         val LANGUAGE = stringPreferencesKey("language")
         val SHOW_TRANSLATION = booleanPreferencesKey("show_translation")
