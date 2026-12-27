@@ -30,6 +30,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -41,6 +42,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
@@ -231,12 +234,19 @@ private fun AyahRow(
             )
         }
         if (showTranslation && !ayah.translation.isNullOrBlank()) {
-            Text(
-                text = ayah.translation.orEmpty(),
-                style = MaterialTheme.typography.bodyMedium,
-                color = colors.textMuted,
-                modifier = Modifier.padding(start = 42.dp, top = 6.dp),
-            )
+            // The translation is English inside an Arabic screen: it has to keep its own left-to-right
+            // direction, or its punctuation jumps to the wrong end of the line.
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Text(
+                    text = ayah.translation.orEmpty(),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.textMuted,
+                    textAlign = TextAlign.Start,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 42.dp, end = 18.dp, top = 6.dp),
+                )
+            }
         }
         Row(modifier = Modifier.padding(start = 34.dp)) {
             IconButton(onClick = onToggleBookmark) {
