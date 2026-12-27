@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The window the Compose shell draws into. Colours come from the Compose theme. -->
+    <style name="Theme.Mihrab" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/mihrab_night</item>
+    </style>
+
+    <!-- Android 12+ and the compat library draw the brand ground and the mark before Compose starts. -->
+    <style name="Theme.Mihrab.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/mihrab_night</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.Mihrab</item>
+    </style>
+</resources>

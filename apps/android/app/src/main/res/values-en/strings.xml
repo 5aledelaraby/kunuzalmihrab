@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kunuz Al Mihrab (beta)</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_quran">Quran</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_more">More</string>
+
+    <string name="home_title">Kunuz Al Mihrab</string>
+    <string name="home_tagline">Knowledge and guidance in your hands</string>
+    <string name="home_phase_title">Phase 2 — foundation and design</string>
+    <string name="home_phase_body">The shell and the design system are in place: the three themes (light, sepia, dark), a bottom navigation bar, a local database, and settings kept on the device. Reading, audio and the dashboard arrive in the next phases.</string>
+    <string name="home_next_title">Next</string>
+    <string name="home_next_body">Phase 3: a dashboard with continue reading, last listened, goals and favourites.</string>
+    <string name="home_brand_line">kunuzalmihrab.com</string>
+
+    <string name="section_quran">Reading the Quran with its translation and tafsir — phase 4</string>
+    <string name="section_search">Search across Quran, hadith and the encyclopedia — phase 4</string>
+    <string name="section_library">Books, encyclopedia and adhkar — phase 3</string>
+    <string name="section_more">Settings, notifications and appearance — phase 7</string>
+</resources>

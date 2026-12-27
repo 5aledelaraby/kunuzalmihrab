@@ -1,0 +1,121 @@
+name: Android app (native)
+
+# Manual only. Builds the Kotlin/Compose app in apps/android, signs it with the same upload key as the
+# 1.1.0 offline app, and (when "publish" is yes) attaches it to a GitHub Release so it installs from a
+# link on the phone. Nothing goes to Google Play.
+#
+# The test builds carry the application id com.kunuzalmihrab.app.beta, so they live beside the 1.1.0
+# app on the phone instead of replacing it. Phase 9 switches the id to com.kunuzalmihrab.app.
+#
+# Repository secrets: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: "versionCode: raise it for every build"
+        required: true
+        default: "1"
+      version_name:
+        description: "versionName"
+        required: true
+        default: "0.2.0"
+      publish:
+        description: "Publish the release? no builds and reports only"
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-native
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      APP_VERSION_CODE: ${{ inputs.version_code }}
+      APP_VERSION_NAME: ${{ inputs.version_name }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      CERT_SHA256: "A8:B1:4D:30:6F:29:DB:CC:F3:9B:5A:6D:33:48:9D:03:61:F0:CF:EC:EE:56:AC:C5:6C:C1:86:06:58:26:8A:D8"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Android SDK 36
+        run: |
+          sdk="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          yes | "$sdk/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$sdk/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" > /dev/null
+          "$sdk/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.1.0" > /dev/null \
+            || echo "::warning::build-tools 36.1.0 is not in this image; Gradle uses the build-tools it has"
+
+      - name: Build the release APK
+        working-directory: apps/android
+        run: |
+          chmod +x gradlew
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          ./gradlew --no-daemon assembleRelease \
+            -PappVersionCode="$APP_VERSION_CODE" -PappVersionName="$APP_VERSION_NAME"
+
+      - name: Sign it with the upload key
+        run: |
+          set -euo pipefail
+          bt=$(ls -d "$ANDROID_SDK_ROOT"/build-tools/*/ | sort -V | tail -1)
+          unsigned=apps/android/app/build/outputs/apk/release/app-release-unsigned.apk
+          test -s "$unsigned" || { echo "::error::the release build produced no APK"; exit 1; }
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          "$bt/zipalign" -f -p 4 "$unsigned" "$RUNNER_TEMP/aligned.apk"
+          apk="$RUNNER_TEMP/kunuzalmihrab-native-$APP_VERSION_NAME.apk"
+          "$bt/apksigner" sign --ks "$RUNNER_TEMP/upload.jks" --ks-key-alias "$ANDROID_KEY_ALIAS" \
+            --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEYSTORE_PASSWORD \
+            --out "$apk" "$RUNNER_TEMP/aligned.apk"
+          want=$(printf '%s' "$CERT_SHA256" | tr -d ':')
+          got=$(keytool -list -v -keystore "$RUNNER_TEMP/upload.jks" \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "$ANDROID_KEY_ALIAS" \
+            | awk -F': ' '/SHA256:/ {print $2; exit}' | tr -d ':' | tr 'a-f' 'A-F')
+          [ "$got" = "$want" ] || { echo "::error::the keystore secret is not the app's upload key"; exit 1; }
+          "$bt/apksigner" verify "$apk" || { echo "::error::the APK's signature does not verify"; exit 1; }
+          echo "APK=$apk" >> "$GITHUB_ENV"
+          ls -l "$apk"
+          du -h "$apk"
+
+      - name: Publish the release
+        if: inputs.publish == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="android-native-$APP_VERSION_NAME-${GITHUB_RUN_NUMBER}"
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          نسخة تجريبية من تطبيق كنوز المحراب الجديد (Kotlin + Compose): الهيكل والتصميم والتنقل.
+
+          للتثبيت: نزّل الملف من قسم Assets تحت، افتحه من التنزيلات، واسمح مرة واحدة بـ«تثبيت من مصادر غير معروفة».
+          NOTES
+          gh release create "$tag" "$APK" \
+            --title "تطبيق كنوز المحراب (native) $APP_VERSION_NAME" \
+            --notes-file "$RUNNER_TEMP/notes.md"
+          echo "APK_URL=https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$(basename "$APK")" >> "$GITHUB_ENV"
+
+      - name: Summary
+        run: |
+          {
+            echo "### Native app $APP_VERSION_NAME, versionCode $APP_VERSION_CODE"
+            echo
+            echo "APK size: **$(du -h "$APK" | cut -f1)** ($(stat -c%s "$APK") bytes)"
+            echo "Application id: com.kunuzalmihrab.app.beta (installs beside the 1.1.0 offline app)"
+            echo
+            if [ -n "${APK_URL:-}" ]; then echo "Download: $APK_URL"; fi
+          } >> "$GITHUB_STEP_SUMMARY"

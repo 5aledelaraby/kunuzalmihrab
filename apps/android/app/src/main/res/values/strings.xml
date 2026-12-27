@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">كنوز المحراب (تجريبي)</string>
+
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_quran">القرآن</string>
+    <string name="nav_search">البحث</string>
+    <string name="nav_library">المكتبة</string>
+    <string name="nav_more">المزيد</string>
+
+    <string name="home_title">كنوز المحراب</string>
+    <string name="home_tagline">كنوز العلم والهداية بين يديك</string>
+    <string name="home_phase_title">المرحلة ٢ — الأساس والتصميم</string>
+    <string name="home_phase_body">الهيكل والتصميم جاهزين: الثيمات الثلاثة (فاتح، سيبيا، داكن)، شريط تنقل سفلي، قاعدة بيانات محلية، وإعدادات محفوظة على الجهاز. القراءة والاستماع واللوحة في المراحل الجاية.</string>
+    <string name="home_next_title">اللي جاي</string>
+    <string name="home_next_body">المرحلة ٣: لوحة رئيسية فيها آخر قراءة، آخر استماع، الأهداف، والمفضلة.</string>
+    <string name="home_brand_line">kunuzalmihrab.com</string>
+
+    <string name="section_quran">قراءة القرآن بترجمته وتفسيره — المرحلة ٤</string>
+    <string name="section_search">البحث في القرآن والحديث والموسوعة — المرحلة ٤</string>
+    <string name="section_library">الكتب والموسوعة والأذكار — المرحلة ٣</string>
+    <string name="section_more">الإعدادات والإشعارات والمظهر — المرحلة ٧</string>
+</resources>
