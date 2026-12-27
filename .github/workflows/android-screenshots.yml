@@ -80,7 +80,7 @@ jobs:
             adb exec-out screencap -p > shots/04-reader-top.png
 
             # The tafsir button sits beside the bookmark under the first ayah.
-            adb shell input tap 756 756
+            adb shell input tap 756 845
             sleep 3
             adb exec-out screencap -p > shots/04b-tafsir-open.png
 

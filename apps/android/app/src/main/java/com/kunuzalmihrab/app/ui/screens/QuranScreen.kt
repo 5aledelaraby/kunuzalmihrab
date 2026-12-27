@@ -80,18 +80,7 @@ private fun SurahRow(surah: SurahRow, onClick: () -> Unit) {
             .padding(horizontal = 20.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            modifier = Modifier
-                .size(44.dp)
-                .background(colors.surfaceAlt, CircleShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = surah.number.toString(),
-                style = MaterialTheme.typography.labelLarge,
-                color = Brand.Night,
-            )
-        }
+        Medallion(text = number(surah.number), size = 44.dp)
         Column(Modifier.padding(start = 16.dp)) {
             Text(
                 text = surah.nameArabic,
