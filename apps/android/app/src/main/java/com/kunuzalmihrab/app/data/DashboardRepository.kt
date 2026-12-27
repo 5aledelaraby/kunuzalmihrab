@@ -1,5 +1,6 @@
 package com.kunuzalmihrab.app.data
 
+import com.kunuzalmihrab.app.data.local.AyahDao
 import com.kunuzalmihrab.app.data.local.BookmarkDao
 import com.kunuzalmihrab.app.data.local.DailyGoalEntity
 import com.kunuzalmihrab.app.data.local.ListenPositionEntity
@@ -7,6 +8,9 @@ import com.kunuzalmihrab.app.data.local.ProgressDao
 import com.kunuzalmihrab.app.data.local.ReadingPositionEntity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /** What the dashboard shows: the last place, the last listen, the goal and the bookmark count. */
 data class DashboardState(
@@ -14,23 +18,30 @@ data class DashboardState(
     val listening: ListenPositionEntity? = null,
     val goal: DailyGoalEntity = DailyGoalEntity(),
     val favourites: Int = 0,
+    /** Verses reached today, summed from the marks the reader leaves as it moves. */
+    val versesToday: Int = 0,
 )
 
 class DashboardRepository(
     private val progress: ProgressDao,
     private val bookmarks: BookmarkDao,
+    private val ayahs: AyahDao,
 ) {
+    private fun today(): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+
     val state: Flow<DashboardState> = combine(
         progress.observeReading(),
         progress.observeListening(),
         progress.observeGoal(),
         bookmarks.observeAll(),
-    ) { reading, listening, goal, allBookmarks ->
+        ayahs.observeMarks(today()),
+    ) { reading, listening, goal, allBookmarks, marks ->
         DashboardState(
             reading = reading,
             listening = listening,
             goal = goal ?: DailyGoalEntity(),
             favourites = allBookmarks.size,
+            versesToday = marks.sumOf { it.maxAyah },
         )
     }
 
