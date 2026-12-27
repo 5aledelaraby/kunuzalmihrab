@@ -9,17 +9,22 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.Toc
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -45,6 +50,7 @@ import com.kunuzalmihrab.app.data.books.BookDownloads
 import com.kunuzalmihrab.app.data.books.BookPage
 import com.kunuzalmihrab.app.data.books.BookReader
 import com.kunuzalmihrab.app.data.books.BookRow
+import com.kunuzalmihrab.app.data.books.TocEntry
 import com.kunuzalmihrab.app.ui.AppGraph
 import com.kunuzalmihrab.app.ui.components.number
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
@@ -82,10 +88,14 @@ fun BookReaderScreen(slug: String, onBack: () -> Unit) {
     }
 
     var pages by remember(slug) { mutableStateOf<List<BookPage>?>(null) }
+    var toc by remember(slug) { mutableStateOf<List<TocEntry>>(emptyList()) }
+    var tocOpen by remember(slug) { mutableStateOf(false) }
+    val listState = rememberLazyListState()
     LaunchedEffect(book, downloaded) {
         val row = book ?: return@LaunchedEffect
         if (!downloaded) return@LaunchedEffect
         val loaded = reader.pages(downloads, row, packs, starts)
+        toc = reader.toc(downloads, row)
         pages = loaded
         Log.i(
             BookCatalogue.TIMING_TAG,
@@ -103,6 +113,13 @@ fun BookReaderScreen(slug: String, onBack: () -> Unit) {
                             imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
                             contentDescription = "رجوع",
                         )
+                    }
+                },
+                actions = {
+                    if (pages != null && toc.isNotEmpty()) {
+                        IconButton(onClick = { tocOpen = true }) {
+                            Icon(Icons.Outlined.Toc, contentDescription = "الفهرس")
+                        }
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -164,6 +181,7 @@ fun BookReaderScreen(slug: String, onBack: () -> Unit) {
                 }
             }
             else -> LazyColumn(
+                state = listState,
                 modifier = Modifier.fillMaxSize().padding(innerPadding),
                 contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -191,6 +209,43 @@ fun BookReaderScreen(slug: String, onBack: () -> Unit) {
                             modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
                         )
                     }
+                }
+            }
+        }
+    }
+
+    if (tocOpen) {
+        val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        ModalBottomSheet(onDismissRequest = { tocOpen = false }, sheetState = sheet) {
+            Text(
+                text = "الفهرس",
+                style = MaterialTheme.typography.titleMedium,
+                color = colors.text,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+            )
+            LazyColumn(modifier = Modifier.fillMaxSize()) {
+                itemsIndexed(toc) { _, entry ->
+                    Text(
+                        text = entry.title,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = if (entry.level <= 1) colors.text else colors.textMuted,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                tocOpen = false
+                                val loaded = pages ?: return@clickable
+                                val index = loaded.indexOfFirst { it.index >= entry.page }
+                                if (index >= 0) {
+                                    scope.launch { listState.scrollToItem(index) }
+                                }
+                            }
+                            .padding(
+                                start = 20.dp + (entry.level - 1).coerceAtLeast(0) * 16.dp,
+                                end = 20.dp,
+                                top = 10.dp,
+                                bottom = 10.dp,
+                            ),
+                    )
                 }
             }
         }

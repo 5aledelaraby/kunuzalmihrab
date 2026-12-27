@@ -34,6 +34,42 @@ class BookDownloads(private val context: Context) {
     private val _states = MutableStateFlow<Map<String, BookDownloadState>>(emptyMap())
     val states: StateFlow<Map<String, BookDownloadState>> = _states
 
+    /** The whole library, downloaded in order, resumable because every pack already there is skipped. */
+    data class LibraryState(
+        val booksDone: Int = 0,
+        val booksTotal: Int = 0,
+        val bytes: Long = 0,
+        val running: Boolean = false,
+        val failed: Boolean = false,
+        val finished: Boolean = false,
+    )
+
+    private val _library = MutableStateFlow(LibraryState())
+    val library: StateFlow<LibraryState> = _library
+
+    /** How much space the downloaded books take. */
+    fun usedBytes(): Long = File(File(context.filesDir, "books"), "t")
+        .listFiles()?.sumOf { it.length() } ?: 0L
+
+    suspend fun downloadLibrary(books: List<BookRow>, packsFor: (BookRow) -> List<Int>): Result<Unit> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                _library.value = LibraryState(0, books.size, usedBytes(), running = true)
+                var done = 0
+                for (book in books) {
+                    val packs = packsFor(book)
+                    if (packs.isNotEmpty() && !isDownloaded(book, packs)) {
+                        download(book, packs)
+                    }
+                    done += 1
+                    _library.value = LibraryState(done, books.size, usedBytes(), running = true)
+                }
+                _library.value = LibraryState(done, books.size, usedBytes(), finished = true)
+            }.onFailure {
+                _library.value = _library.value.copy(running = false, failed = true)
+            }.map { }
+        }
+
     private fun contentsFile(shelf: Int): File = File(File(context.filesDir, "books/c"), "$shelf.bin")
 
     fun isDownloaded(book: BookRow, packs: List<Int>): Boolean =
