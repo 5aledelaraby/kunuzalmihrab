@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Kunuz Al Mihrab (beta)</string>
+    <string name="app_name">Kunuz Al Mihrab (test build)</string>
 
     <string name="nav_home">Home</string>
     <string name="nav_quran">Quran</string>
@@ -9,15 +9,21 @@
     <string name="nav_more">More</string>
 
     <string name="home_title">Kunuz Al Mihrab</string>
-    <string name="home_tagline">Knowledge and guidance in your hands</string>
-    <string name="home_phase_title">Phase 2 — foundation and design</string>
-    <string name="home_phase_body">The shell and the design system are in place: the three themes (light, sepia, dark), a bottom navigation bar, a local database, and settings kept on the device. Reading, audio and the dashboard arrive in the next phases.</string>
-    <string name="home_next_title">Next</string>
-    <string name="home_next_body">Phase 3: a dashboard with continue reading, last listened, goals and favourites.</string>
+    <string name="home_tagline">The Quran and its sciences, in one place on your phone</string>
+    <string name="home_intro_title">Welcome</string>
+    <string name="home_intro_body">An Arabic app for the Quran and its sciences: the mushaf and its tafsir, books, remembrance and supplication, and search across all of it. No ads, no account, and it works offline.</string>
+    <string name="home_what_title">What you will find here</string>
+    <string name="home_what_body">The complete mushaf with the tafsir beside each verse, a library of books, adhkar and supplications, and search across all of it. The content is being added section by section.</string>
     <string name="home_brand_line">kunuzalmihrab.com</string>
 
-    <string name="section_quran">Reading the Quran with its translation and tafsir — phase 4</string>
-    <string name="section_search">Search across Quran, hadith and the encyclopedia — phase 4</string>
-    <string name="section_library">Books, encyclopedia and adhkar — phase 3</string>
-    <string name="section_more">Settings, notifications and appearance — phase 7</string>
+    <string name="section_quran">The complete mushaf, with the tafsir beside each verse and easy movement between surahs and parts.</string>
+    <string name="section_search">Search the Quran, the tafsir, the books and the adhkar with a single word, and land on the verse or chapter you want.</string>
+    <string name="section_library">Books and Islamic sciences to read, downloaded once and kept on your phone offline.</string>
+    <string name="section_more">Settings, the app\'s appearance, and its language.</string>
+    <string name="coming_soon">Coming soon</string>
+
+    <string name="more_language_title">Language</string>
+    <string name="more_language_body">The app\'s language and direction. Arabic is the default.</string>
+    <string name="more_language_arabic">العربية</string>
+    <string name="more_language_english">English</string>
 </resources>

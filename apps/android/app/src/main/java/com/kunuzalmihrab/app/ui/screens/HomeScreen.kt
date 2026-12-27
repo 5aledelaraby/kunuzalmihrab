@@ -75,12 +75,12 @@ fun HomeScreen() {
         ) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = stringResource(R.string.home_phase_title),
+                    text = stringResource(R.string.home_intro_title),
                     style = MaterialTheme.typography.titleLarge,
                     color = colors.text,
                 )
                 Text(
-                    text = stringResource(R.string.home_phase_body),
+                    text = stringResource(R.string.home_intro_body),
                     style = MaterialTheme.typography.bodyLarge,
                     color = colors.textMuted,
                 )
@@ -92,12 +92,12 @@ fun HomeScreen() {
         ) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = stringResource(R.string.home_next_title),
+                    text = stringResource(R.string.home_what_title),
                     style = MaterialTheme.typography.titleLarge,
                     color = colors.text,
                 )
                 Text(
-                    text = stringResource(R.string.home_next_body),
+                    text = stringResource(R.string.home_what_body),
                     style = MaterialTheme.typography.bodyLarge,
                     color = colors.textMuted,
                 )

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">كنوز المحراب (تجريبي)</string>
+    <string name="app_name">كنوز المحراب (نسخة تجريبية)</string>
 
     <string name="nav_home">الرئيسية</string>
     <string name="nav_quran">القرآن</string>
@@ -9,15 +9,21 @@
     <string name="nav_more">المزيد</string>
 
     <string name="home_title">كنوز المحراب</string>
-    <string name="home_tagline">كنوز العلم والهداية بين يديك</string>
-    <string name="home_phase_title">المرحلة ٢ — الأساس والتصميم</string>
-    <string name="home_phase_body">الهيكل والتصميم جاهزين: الثيمات الثلاثة (فاتح، سيبيا، داكن)، شريط تنقل سفلي، قاعدة بيانات محلية، وإعدادات محفوظة على الجهاز. القراءة والاستماع واللوحة في المراحل الجاية.</string>
-    <string name="home_next_title">اللي جاي</string>
-    <string name="home_next_body">المرحلة ٣: لوحة رئيسية فيها آخر قراءة، آخر استماع، الأهداف، والمفضلة.</string>
+    <string name="home_tagline">قرآن وعلومه في مكان واحد، على هاتفك</string>
+    <string name="home_intro_title">أهلاً بك</string>
+    <string name="home_intro_body">تطبيق عربي للقرآن وعلومه: المصحف والتفسير، والكتب، والذكر والدعاء، والبحث فيها جميعاً. بلا إعلانات، وبلا حساب، ويعمل دون اتصال.</string>
+    <string name="home_what_title">ما ستجده هنا</string>
+    <string name="home_what_body">المصحف كاملاً مع التفسير بجانب الآيات، ومكتبة للكتب، والأذكار والأدعية، وبحث في كل ما سبق. المحتوى يُضاف تدريجياً ويظهر في قسمه أولاً بأول.</string>
     <string name="home_brand_line">kunuzalmihrab.com</string>
 
-    <string name="section_quran">قراءة القرآن بترجمته وتفسيره — المرحلة ٤</string>
-    <string name="section_search">البحث في القرآن والحديث والموسوعة — المرحلة ٤</string>
-    <string name="section_library">الكتب والموسوعة والأذكار — المرحلة ٣</string>
-    <string name="section_more">الإعدادات والإشعارات والمظهر — المرحلة ٧</string>
+    <string name="section_quran">المصحف كاملاً، مع التفسير بجانب الآيات، وتنقل سهل بين السور والأجزاء.</string>
+    <string name="section_search">ابحث بكلمة واحدة في القرآن والتفسير والكتب والأذكار، وستجد الآية أو الباب الذي تريده.</string>
+    <string name="section_library">كتب وعلوم إسلامية للقراءة، تُحمَّل مرة واحدة وتبقى على هاتفك دون اتصال.</string>
+    <string name="section_more">الإعدادات، ومظهر التطبيق، ولغة العرض.</string>
+    <string name="coming_soon">يُضاف قريباً</string>
+
+    <string name="more_language_title">اللغة</string>
+    <string name="more_language_body">لغة التطبيق واتجاهه. العربية هي الافتراضية.</string>
+    <string name="more_language_arabic">العربية</string>
+    <string name="more_language_english">English</string>
 </resources>
