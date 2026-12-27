@@ -1,0 +1,29 @@
+plugins {
+  id "com.android.application"
+}
+
+// The site's built output is copied into app/src/main/assets/site by the workflow
+// (.github/workflows/android-offline.yml) before this project is built. Nothing else is bundled.
+android {
+  namespace "com.kunuzalmihrab.app"
+  compileSdk 36
+
+  defaultConfig {
+    applicationId "com.kunuzalmihrab.app"
+    minSdk 24
+    targetSdk 36
+    versionCode Integer.parseInt(project.findProperty("appVersionCode") ?: "3")
+    versionName project.findProperty("appVersionName") ?: "1.1.0"
+  }
+
+  buildTypes {
+    release {
+      minifyEnabled false
+    }
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+}

@@ -1,0 +1,213 @@
+name: Android APK (offline)
+
+# Manual only. Builds the site, puts its built pages and data files inside the APK, signs it with the
+# same upload key as the 1.0.1 shell so it upgrades in place, and — when "publish" is yes — attaches
+# it to a GitHub Release. The run fails if the bundle does not read with every outside request
+# refused, so an APK that needs the network to show the Quran cannot ship by accident.
+#
+# Repository secrets: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS (the
+# upload key, see tools/android/README.md) and DATA_TOKEN (the private data repository).
+
+on:
+  workflow_dispatch:
+    inputs:
+      locales:
+        description: "Languages to bundle: ar,en (comma separated), or all"
+        required: true
+        default: "ar,en"
+      include_books:
+        description: "Bundle the library texts (data/books, about 460 MB of source)"
+        type: choice
+        options: ["yes", "no"]
+        default: "yes"
+      version_code:
+        description: "versionCode: raise it for every build"
+        required: true
+        default: "3"
+      version_name:
+        description: "versionName: the version the phone shows"
+        required: true
+        default: "1.1.0"
+      publish:
+        description: "Publish the release? no builds and reports only"
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-offline
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LOCALES: ${{ inputs.locales }}
+      INCLUDE_BOOKS: ${{ inputs.include_books }}
+      APP_VERSION_CODE: ${{ inputs.version_code }}
+      APP_VERSION_NAME: ${{ inputs.version_name }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      SITE: https://kunuzalmihrab.com
+      # The upload key's certificate (created 2026-12-27), the same value as ANDROID_FINGERPRINTS.
+      CERT_SHA256: "A8:B1:4D:30:6F:29:DB:CC:F3:9B:5A:6D:33:48:9D:03:61:F0:CF:EC:EE:56:AC:C5:6C:C1:86:06:58:26:8A:D8"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Licensed data from the private repository
+        run: bash scripts/fetch-private-data.sh
+        env:
+          DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
+
+      - name: Build the site
+        run: |
+          pnpm db:seed:generate
+          pnpm --filter @mihrab/website build
+        env:
+          MIHRAB_ENV: production
+          MIHRAB_PUBLISH_PENDING: "true"
+          SITE_URL: ${{ env.SITE }}
+          PUBLIC_API_URL: ${{ env.SITE }}
+
+      - name: Put the site inside the app
+        run: |
+          set -euo pipefail
+          dist=apps/website/dist
+          site=tools/android/offline/app/src/main/assets/site
+          test -f "$dist/ar.html" || { echo "::error::the site build produced no ar.html"; exit 1; }
+          rm -rf "$site"
+          mkdir -p "$site"
+          cp -a "$dist/." "$site/"
+
+          # The per-ayah pages exist for search engines (6,236 of them, about 90 KB each); the surah
+          # pages carry the same text and are what a reader opens.
+          find "$site" -path '*/quran/*/*.html' -delete
+          find "$site" -type d -empty -delete
+
+          # plain.json only serves «identify an ayah by voice», which needs the network anyway; the
+          # tajweed checker's onnxruntime is 15 MB and downloads its model on use.
+          rm -f "$site/data/plain.json"
+          find "$site" -name '*.map' -delete
+          find "$site" -name 'ort.*' -delete
+          find "$site" -name '*.wasm' -delete
+
+          if [ "$INCLUDE_BOOKS" != "yes" ]; then
+            rm -rf "$site/data/books"
+          fi
+
+          if [ "$LOCALES" != "all" ]; then
+            shopt -s nullglob
+            for entry in "$site"/*; do
+              name=$(basename "$entry")
+              code=${name%.html}
+              case "$code" in
+                ??) case ",$LOCALES," in *",$code,"*) ;; *) rm -rf "$entry" ;; esac ;;
+              esac
+            done
+          fi
+
+          cp tools/android/offline/offline.html "$site/offline.html"
+
+          echo "=== what the app carries ==="
+          du -sh "$site"
+          du -sh "$site"/* 2>/dev/null | sort -h | tail -25
+          echo "files: $(find "$site" -type f | wc -l)"
+
+      - name: Android SDK 36
+        run: |
+          sdk="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          yes | "$sdk/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$sdk/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" > /dev/null
+          "$sdk/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.1.0" > /dev/null \
+            || echo "::warning::build-tools 36.1.0 is not in this image; Gradle uses the build-tools it has"
+
+      - name: Build the APK
+        working-directory: tools/android/offline
+        run: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          ./gradlew --no-daemon assembleRelease \
+            -PappVersionCode="$APP_VERSION_CODE" -PappVersionName="$APP_VERSION_NAME"
+
+      - name: Sign it with the upload key
+        run: |
+          set -euo pipefail
+          bt=$(ls -d "$ANDROID_SDK_ROOT"/build-tools/*/ | sort -V | tail -1)
+          unsigned=tools/android/offline/app/build/outputs/apk/release/app-release-unsigned.apk
+          test -s "$unsigned" || { echo "::error::the release build produced no APK"; exit 1; }
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          "$bt/zipalign" -f -p 4 "$unsigned" "$RUNNER_TEMP/aligned.apk"
+          apk="$RUNNER_TEMP/kunuzalmihrab-offline-$APP_VERSION_NAME.apk"
+          "$bt/apksigner" sign --ks "$RUNNER_TEMP/upload.jks" --ks-key-alias "$ANDROID_KEY_ALIAS" \
+            --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEYSTORE_PASSWORD \
+            --out "$apk" "$RUNNER_TEMP/aligned.apk"
+          want=$(printf '%s' "$CERT_SHA256" | tr -d ':')
+          got=$(keytool -list -v -keystore "$RUNNER_TEMP/upload.jks" \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "$ANDROID_KEY_ALIAS" \
+            | awk -F': ' '/SHA256:/ {print $2; exit}' | tr -d ':' | tr 'a-f' 'A-F')
+          [ "$got" = "$want" ] || { echo "::error::the keystore secret is not the app's upload key"; exit 1; }
+          "$bt/apksigner" verify "$apk" || { echo "::error::the APK's signature does not verify"; exit 1; }
+          echo "APK=$apk" >> "$GITHUB_ENV"
+          ls -l "$apk"
+          du -h "$apk"
+
+      - name: It has to read with no connection
+        run: |
+          set -euo pipefail
+          pnpm --filter @mihrab/website exec playwright install --with-deps chromium
+          cp tools/android/offline/offline-check.mjs apps/website/offline-check.mjs
+          cd apps/website
+          node offline-check.mjs "$GITHUB_WORKSPACE/tools/android/offline/app/src/main/assets/site"
+
+      - name: Publish the release
+        if: inputs.publish == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="android-offline-$APP_VERSION_NAME-${GITHUB_RUN_NUMBER}"
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          تطبيق كنوز المحراب كامل المحتوى على جهازك: القرآن الكريم وترجماته والمكتبة والموسوعة تعمل بلا إنترنت.
+
+          للتثبيت: نزّل الملف من قسم Assets تحت، افتحه من التنزيلات، واسمح مرة واحدة بـ«تثبيت من مصادر غير معروفة».
+          NOTES
+          gh release create "$tag" "$APK" \
+            --title "تطبيق كنوز المحراب $APP_VERSION_NAME (بلا إنترنت)" \
+            --notes-file "$RUNNER_TEMP/notes.md"
+          echo "APK_URL=https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$(basename "$APK")" >> "$GITHUB_ENV"
+
+      - name: Summary
+        run: |
+          site=tools/android/offline/app/src/main/assets/site
+          size=$(du -h "$APK" | cut -f1)
+          {
+            echo "### Android APK (offline) $APP_VERSION_NAME, versionCode $APP_VERSION_CODE"
+            echo
+            echo "APK size: **$size** ($(stat -c%s "$APK") bytes)"
+            echo
+            echo "| part | size |"
+            echo "| --- | --- |"
+            du -sh "$site"/* 2>/dev/null | sort -h | awk -F'\t' '{printf "| %s | %s |\n", $2, $1}' | sed "s#$site/##"
+            echo
+            echo "Languages: $LOCALES · library texts: $INCLUDE_BOOKS · published: ${{ inputs.publish }}"
+            if [ -n "${APK_URL:-}" ]; then echo; echo "Download: $APK_URL"; fi
+          } >> "$GITHUB_STEP_SUMMARY"
