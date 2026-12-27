@@ -2,7 +2,12 @@ package com.kunuzalmihrab.app.ui.screens
 
 import android.content.ComponentName
 import android.content.Context
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -28,6 +33,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -74,6 +80,8 @@ import com.kunuzalmihrab.app.ui.components.arabicUi
 import com.kunuzalmihrab.app.ui.components.formatNumber
 import com.kunuzalmihrab.app.ui.components.number
 import com.kunuzalmihrab.app.ui.theme.Brand
+import com.kunuzalmihrab.app.ui.theme.Motion
+import com.kunuzalmihrab.app.ui.theme.QuranArabic
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
 import kotlin.coroutines.resume
 import kotlinx.coroutines.delay
@@ -203,17 +211,6 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
             }
                 Box(
                     Modifier
-                        .align(Alignment.CenterStart)
-                        .width(28.dp)
-                        .height(40.dp)
-                        .background(
-                            Brush.horizontalGradient(
-                                listOf(colors.background, colors.background.copy(alpha = 0f)),
-                            ),
-                        ),
-                )
-                Box(
-                    Modifier
                         .align(Alignment.CenterEnd)
                         .width(28.dp)
                         .height(40.dp)
@@ -233,10 +230,33 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
                     .background(colors.surface, RoundedCornerShape(28.dp)),
                 contentAlignment = Alignment.Center,
             ) {
+                // Slow, quiet motion: the emerald breathes and a gold ring drifts outward, both far
+                // slower than the recitation, so the card is alive without competing with the sound.
+                val breath = rememberInfiniteTransition(label = "playerBreath")
+                val glowAlpha by breath.animateFloat(
+                    initialValue = 0.18f,
+                    targetValue = 0.42f,
+                    animationSpec = infiniteRepeatable(tween(3200, easing = Motion.Easing), RepeatMode.Reverse),
+                    label = "glow",
+                )
+                val ringScale by breath.animateFloat(
+                    initialValue = 1f,
+                    targetValue = 1.18f,
+                    animationSpec = infiniteRepeatable(tween(3200, easing = Motion.Easing), RepeatMode.Restart),
+                    label = "ringScale",
+                )
+                val ringAlpha by breath.animateFloat(
+                    initialValue = 0.55f,
+                    targetValue = 0f,
+                    animationSpec = infiniteRepeatable(tween(3200, easing = Motion.Easing), RepeatMode.Restart),
+                    label = "ringAlpha",
+                )
+
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
                         text = surahName,
-                        style = MaterialTheme.typography.titleLarge,
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontFamily = QuranArabic,
                         color = colors.text,
                     )
                     Text(
@@ -244,7 +264,19 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
                         style = MaterialTheme.typography.bodyMedium,
                         color = colors.textMuted,
                     )
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(16.dp))
+                    Box(contentAlignment = Alignment.Center) {
+                        Box(
+                            modifier = Modifier
+                                .size(120.dp)
+                                .scale(ringScale)
+                                .border(1.5.dp, Brand.Gold.copy(alpha = ringAlpha), CircleShape),
+                        )
+                        Box(
+                            modifier = Modifier
+                                .size(104.dp)
+                                .background(colors.primary.copy(alpha = glowAlpha), CircleShape),
+                        )
                 run {
                     val interaction = remember { MutableInteractionSource() }
                     val pressed by interaction.collectIsPressedAsState()
@@ -265,9 +297,13 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
                                     } else {
                                         val reciter = reciters.firstOrNull { it.id == reciterId } ?: return@clickable
                                         if (player.mediaItemCount == 0) {
+                                            val local = AppGraph.downloads.file(reciter.id, surah)
                                             player.setMediaItem(
                                                 MediaItem.Builder()
-                                                    .setUri(reciter.urlFor(surah))
+                                                    .setUri(
+                                                        if (local.exists()) android.net.Uri.fromFile(local)
+                                                        else android.net.Uri.parse(reciter.urlFor(surah)),
+                                                    )
                                                     .setMediaMetadata(
                                                         MediaMetadata.Builder()
                                                             .setTitle(surahName)
@@ -290,6 +326,7 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
                             tint = colors.onPrimary,
                             modifier = Modifier.size(44.dp),
                         )
+                    }
                     }
                 }
                 }
@@ -318,8 +355,16 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
                 )
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(text = clock(positionMs), style = MaterialTheme.typography.labelSmall, color = colors.textMuted)
-                Text(text = clock(durationMs), style = MaterialTheme.typography.labelSmall, color = colors.textMuted)
+                Text(
+                    text = clock(positionMs),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = colors.text,
+                )
+                Text(
+                    text = clock(durationMs),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = colors.textMuted,
+                )
             }
 
             Text(
@@ -337,6 +382,38 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
                         },
                         label = { Text("×$value") },
                     )
+                }
+            }
+
+            val download by AppGraph.downloads.state.collectAsStateWithLifecycle(initialValue = null)
+            val downloaded = AppGraph.downloads.isDownloaded(reciterId, surah)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = when {
+                        downloaded -> stringResource(R.string.player_saved_offline)
+                        download?.running == true -> stringResource(
+                            R.string.player_downloading,
+                            number((download!!.fraction * 100).toInt()),
+                        )
+                        download?.failed == true -> stringResource(R.string.player_download_failed)
+                        else -> stringResource(R.string.player_download)
+                    },
+                    style = MaterialTheme.typography.titleMedium,
+                    color = colors.text,
+                )
+                if (!downloaded) {
+                    IconButton(
+                        onClick = {
+                            val reciter = reciters.firstOrNull { it.id == reciterId } ?: return@IconButton
+                            scope.launch { AppGraph.downloads.download(reciter, surah) }
+                        },
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Download,
+                            contentDescription = stringResource(R.string.player_download),
+                            tint = colors.primary,
+                        )
+                    }
                 }
             }
 
@@ -363,14 +440,12 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
     }
 }
 
-@Composable
+/**
+ * The media clock, in Western digits on purpose. Arabic-Indic zero is a dot, so ٠:٠٠ renders as
+ * three dots and cannot be read as a time at any size. Everything else in the app follows the
+ * language's digits; a timecode nobody can read is worse than an inconsistent one.
+ */
 private fun clock(milliseconds: Long): String {
     val totalSeconds = (milliseconds / 1000).coerceAtLeast(0)
-    val minutes = totalSeconds / 60
-    val seconds = totalSeconds % 60
-    val arabic = arabicUi()
-    val secondText = seconds.toString().padStart(2, '0')
-    return formatNumber(minutes.toInt(), arabic) + ":" + secondText.map { digit ->
-        if (arabic) '\u0660' + (digit - '0') else digit
-    }.joinToString("")
+    return "%d:%02d".format(totalSeconds / 60, totalSeconds % 60)
 }

@@ -71,4 +71,8 @@
     <string name="player_sleep_off">بدون</string>
     <string name="player_sleep_minutes">%1$s دقيقة</string>
     <string name="player_open">الاستماع</string>
+    <string name="player_download">تنزيل السورة للاستماع دون اتصال</string>
+    <string name="player_downloading">جارٍ التنزيل… %1$s٪</string>
+    <string name="player_download_failed">تعذّر التنزيل. أعد المحاولة.</string>
+    <string name="player_saved_offline">محفوظة على جهازك</string>
 </resources>
