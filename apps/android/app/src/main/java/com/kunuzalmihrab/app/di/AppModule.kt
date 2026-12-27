@@ -29,5 +29,5 @@ val appModule = module {
     single { SettingsRepository(androidContext()) }
     single { DashboardRepository(progress = get(), bookmarks = get(), ayahs = get()) }
     single { QuranRepository(dao = get()) }
-    single { ReaderRepository(ayahs = get(), progress = get()) }
+    single { ReaderRepository(context = androidContext(), ayahs = get(), progress = get()) }
 }
