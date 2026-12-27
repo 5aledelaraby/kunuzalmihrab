@@ -33,6 +33,8 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
 import com.kunuzalmihrab.app.R
+import com.kunuzalmihrab.app.ui.components.OfflineBar
+import com.kunuzalmihrab.app.ui.components.rememberOnline
 import com.kunuzalmihrab.app.ui.screens.HomeScreen
 import com.kunuzalmihrab.app.ui.screens.BookReaderScreen
 import com.kunuzalmihrab.app.ui.screens.LibraryScreen
@@ -121,6 +123,7 @@ fun MihrabApp() {
     val backStack = stacks[currentTab.ordinal]
     val colors = mihrabColors
     val haptics = LocalHapticFeedback.current
+    val online = rememberOnline()
 
     fun goBack() {
         if (backStack.size > 1) backStack.removeAt(backStack.lastIndex)
@@ -137,6 +140,10 @@ fun MihrabApp() {
     Scaffold(
         bottomBar = {
             Column {
+                // Reading, listening to downloaded audio and the books already on the phone all
+                // work with no connection, so the strip says what waits instead of claiming the app
+                // is broken.
+                if (!online) OfflineBar()
                 // A gold hairline is the only place the accent colour appears at rest; it marks the
                 // edge of the shell the way the site's gold rule marks a section break.
                 HorizontalDivider(thickness = 1.dp, color = Brand.Gold.copy(alpha = 0.35f))

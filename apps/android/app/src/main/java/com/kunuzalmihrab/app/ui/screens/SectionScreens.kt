@@ -210,23 +210,27 @@ fun MoreScreen() {
                 color = colors.textMuted,
                 modifier = Modifier.padding(top = 10.dp),
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
-                listOf(0, 5, 10, 15).forEach { minutes ->
-                    FilterChip(
-                        selected = settings.prayerLeadMinutes == minutes,
-                        onClick = {
-                            scope.launch {
-                                repository.setPrayerLead(minutes)
-                                PrayerReminders.schedule(context, repository.current())
-                            }
-                        },
-                        label = {
-                            Text(
-                                if (minutes == 0) "عند الوقت"
-                                else "قبل ${number(minutes)} دقيقة",
-                            )
-                        },
-                    )
+            // Two rows of two, not one row of four: four chips in a row do not fit a phone in
+            // Arabic, and the fourth was being squeezed until it wrapped one letter per line.
+            listOf(listOf(0, 5), listOf(10, 15)).forEach { pair ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
+                    pair.forEach { minutes ->
+                        FilterChip(
+                            selected = settings.prayerLeadMinutes == minutes,
+                            onClick = {
+                                scope.launch {
+                                    repository.setPrayerLead(minutes)
+                                    PrayerReminders.schedule(context, repository.current())
+                                }
+                            },
+                            label = {
+                                Text(
+                                    if (minutes == 0) "عند الوقت"
+                                    else "قبل ${number(minutes)} دقيقة",
+                                )
+                            },
+                        )
+                    }
                 }
             }
             Text(

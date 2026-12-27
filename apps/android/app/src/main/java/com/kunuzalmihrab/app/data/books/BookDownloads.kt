@@ -1,6 +1,7 @@
 package com.kunuzalmihrab.app.data.books
 
 import android.content.Context
+import android.util.Log
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
@@ -30,6 +31,10 @@ data class BookDownloadState(
  * from where it stopped, so a dropped connection costs the bytes it lost and nothing more.
  */
 class BookDownloads(private val context: Context) {
+
+    private companion object {
+        const val TAG = "mihrab.books"
+    }
 
     private val _states = MutableStateFlow<Map<String, BookDownloadState>>(emptyMap())
     val states: StateFlow<Map<String, BookDownloadState>> = _states
@@ -84,6 +89,8 @@ class BookDownloads(private val context: Context) {
         runCatching {
             fetch("https://kunuzalmihrab.com/data/books/c/${book.shelf}.bin", target)
             target
+        }.onFailure {
+            Log.w(TAG, "contents failed for shelf ${book.shelf}: ${it.javaClass.simpleName}: ${it.message}")
         }.getOrNull()
     }
 
@@ -108,6 +115,9 @@ class BookDownloads(private val context: Context) {
                 it.copy(packsDone = packs.size, running = false, failed = false, bytes = bytes)
             }
         }.onFailure {
+            // A failure that leaves no trace is a failure nobody can diagnose: the screen only says
+            // the text could not be downloaded, so the reason is written here.
+            Log.w(TAG, "download failed for ${book.slug}: ${it.javaClass.simpleName}: ${it.message}")
             update(book.slug) { it.copy(running = false, failed = true) }
         }.map { }
     }
@@ -132,7 +142,14 @@ class BookDownloads(private val context: Context) {
             if (already > 0) setRequestProperty("Range", "bytes=$already-")
         }
         connection.connect()
-        val resuming = connection.responseCode == HttpURLConnection.HTTP_PARTIAL
+        val code = connection.responseCode
+        // An error page written into a .bin would look like a downloaded book, so only a real body
+        // is kept.
+        if (code !in 200..299) {
+            connection.disconnect()
+            throw java.io.IOException("HTTP " + code + " for " + url)
+        }
+        val resuming = code == HttpURLConnection.HTTP_PARTIAL
         connection.inputStream.use { input ->
             java.io.FileOutputStream(partial, resuming).use { output -> input.copyTo(output) }
         }

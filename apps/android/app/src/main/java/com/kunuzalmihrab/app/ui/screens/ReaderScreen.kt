@@ -1,5 +1,6 @@
 package com.kunuzalmihrab.app.ui.screens
 
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,6 +21,7 @@ import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Headphones
 import androidx.compose.material.icons.outlined.Notes
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -45,6 +47,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -96,6 +99,23 @@ fun ReaderScreen(number: Int, startAyah: Int = 0, onBack: () -> Unit, onListen: 
     var openTafsir by rememberSaveable { mutableStateOf(-1) }
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
+    val context = LocalContext.current
+
+    // The verse leaves the app as its own text, its own name, and a link to the same verse on the
+    // site, so whoever receives it can read it there. The number in the link stays in Western
+    // digits because it is a URL, not a reading of the verse.
+    fun shareAyah(ayah: AyahRow) {
+        val name = surah?.nameArabic.orEmpty()
+        val reference = "سورة " + name + " — الآية " + number(ayah.ayah)
+        val body = "﴿" + ayah.uthmani.trim() + "﴾\n\n" + reference +
+            "\nhttps://kunuzalmihrab.com/ar/quran/" + ayah.surah + "/" + ayah.ayah
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, body)
+            putExtra(Intent.EXTRA_SUBJECT, reference)
+        }
+        context.startActivity(Intent.createChooser(send, context.getString(R.string.reader_share)))
+    }
 
     // Coming back from the dashboard lands on the verse it offered, not at the top of the surah.
     LaunchedEffect(number, ayahs.size, startAyah) {
@@ -188,6 +208,8 @@ fun ReaderScreen(number: Int, startAyah: Int = 0, onBack: () -> Unit, onListen: 
                         bookmarked = bookmarks.any { it.ayah == ayah.ayah },
                         tafsirOpen = openTafsir == ayah.ayah,
                         onToggleTafsir = { openTafsir = if (openTafsir == ayah.ayah) -1 else ayah.ayah },
+                        surahName = surah?.nameArabic.orEmpty(),
+                        onShare = { shareAyah(ayah) },
                         onToggleBookmark = {
                             scope.launch {
                                 if (bookmarks.any { it.ayah == ayah.ayah }) {
@@ -213,6 +235,8 @@ private fun AyahRow(
     showTranslation: Boolean,
     bookmarked: Boolean,
     tafsirOpen: Boolean,
+    surahName: String,
+    onShare: () -> Unit,
     onToggleTafsir: () -> Unit,
     onToggleBookmark: () -> Unit,
 ) {
@@ -277,6 +301,13 @@ private fun AyahRow(
                     imageVector = Icons.Outlined.Notes,
                     contentDescription = stringResource(R.string.reader_tafsir),
                     tint = if (tafsirOpen) colors.primary else colors.textMuted,
+                )
+            }
+            IconButton(onClick = onShare) {
+                Icon(
+                    imageVector = Icons.Outlined.Share,
+                    contentDescription = stringResource(R.string.reader_share),
+                    tint = colors.textMuted,
                 )
             }
         }
