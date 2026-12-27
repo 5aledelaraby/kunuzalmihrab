@@ -51,9 +51,9 @@ object PrayerCalculator {
         val sunset = components(solar.sunset, year, month, day)
         val asr = components(solar.afternoon(asrShadowLength), year, month, day)
 
-        val tomorrow = nextDay(year, month, day)
-        val tomorrowSolar = SolarTime(tomorrow.year, tomorrow.month, tomorrow.day, latitude, longitude)
-        val tomorrowSunrise = components(tomorrowSolar.sunrise, tomorrow.year, tomorrow.month, tomorrow.day)
+        val (tomorrowYear, tomorrowMonth, tomorrowDay) = nextDay(year, month, day)
+        val tomorrowSolar = SolarTime(tomorrowYear, tomorrowMonth, tomorrowDay, latitude, longitude)
+        val tomorrowSunrise = components(tomorrowSolar.sunrise, tomorrowYear, tomorrowMonth, tomorrowDay)
         val nightSeconds = (tomorrowSunrise - sunset) / 1000.0
 
         var fajr = components(solar.hourAngle(-parameters.fajrAngle, afterTransit = false), year, month, day)
