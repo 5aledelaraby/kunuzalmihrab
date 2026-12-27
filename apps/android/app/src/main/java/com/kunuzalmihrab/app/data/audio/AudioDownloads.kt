@@ -52,7 +52,7 @@ class AudioDownloads(private val context: Context) {
             val resuming = connection.responseCode == HttpURLConnection.HTTP_PARTIAL
             val total = connection.contentLengthLong.let { if (it > 0) it + if (resuming) already else 0 else -1 }
             connection.inputStream.use { input ->
-                target.outputStream(append = resuming).use { output ->
+                java.io.FileOutputStream(target, resuming).use { output ->
                     val buffer = ByteArray(64 * 1024)
                     var written = if (resuming) already else 0L
                     var read = input.read(buffer)

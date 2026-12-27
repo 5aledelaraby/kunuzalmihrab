@@ -67,6 +67,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
@@ -385,7 +386,8 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
                 }
             }
 
-            val download by AppGraph.downloads.state.collectAsStateWithLifecycle(initialValue = null)
+            val downloadState by AppGraph.downloads.state.collectAsStateWithLifecycle(initialValue = null)
+            val download = downloadState
             val downloaded = AppGraph.downloads.isDownloaded(reciterId, surah)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
