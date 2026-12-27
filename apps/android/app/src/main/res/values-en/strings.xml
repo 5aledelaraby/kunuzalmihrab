@@ -54,4 +54,10 @@
     <string name="surah_pages">Pages %1$d to %2$d</string>
     <string name="back">Back</string>
     <string name="dash_resume_action">Continue reading</string>
+    <string name="reader_loading">Loading the surah…</string>
+    <string name="reader_error">The surah could not be loaded. Check the connection and try again.</string>
+    <string name="reader_translation">Translation</string>
+    <string name="reader_smaller">A-</string>
+    <string name="reader_larger">A+</string>
+    <string name="reader_bookmark">Save verse</string>
 </resources>

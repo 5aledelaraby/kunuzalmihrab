@@ -38,7 +38,7 @@ import com.kunuzalmihrab.app.ui.screens.LibraryScreen
 import com.kunuzalmihrab.app.ui.screens.MoreScreen
 import com.kunuzalmihrab.app.ui.screens.QuranScreen
 import com.kunuzalmihrab.app.ui.screens.SearchScreen
-import com.kunuzalmihrab.app.ui.screens.SurahScreen
+import com.kunuzalmihrab.app.ui.screens.ReaderScreen
 import com.kunuzalmihrab.app.ui.theme.Brand
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
 import kotlinx.serialization.Serializable
@@ -163,7 +163,7 @@ fun MihrabApp() {
                 entry<SearchKey> { SearchScreen() }
                 entry<LibraryKey> { LibraryScreen() }
                 entry<MoreKey> { MoreScreen() }
-                entry<SurahKey> { key -> SurahScreen(number = key.number, onBack = { goBack() }) }
+                entry<SurahKey> { key -> ReaderScreen(number = key.number, onBack = { goBack() }) }
             },
         )
     }

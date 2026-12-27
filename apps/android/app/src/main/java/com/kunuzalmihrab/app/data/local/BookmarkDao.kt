@@ -12,6 +12,12 @@ interface BookmarkDao {
     @Query("SELECT * FROM bookmarks ORDER BY createdAt DESC")
     fun observeAll(): Flow<List<BookmarkEntity>>
 
+    @Query("SELECT * FROM bookmarks WHERE surah = :surah ORDER BY ayah")
+    fun observeInSurah(surah: Int): Flow<List<BookmarkEntity>>
+
+    @Query("DELETE FROM bookmarks WHERE surah = :surah AND ayah = :ayah")
+    suspend fun deleteAt(surah: Int, ayah: Int)
+
     @Query("SELECT COUNT(*) FROM bookmarks WHERE surah = :surah")
     fun countInSurah(surah: Int): Flow<Int>
 

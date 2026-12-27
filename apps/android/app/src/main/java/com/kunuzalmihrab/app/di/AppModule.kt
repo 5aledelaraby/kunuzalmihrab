@@ -3,6 +3,8 @@ package com.kunuzalmihrab.app.di
 import androidx.room.Room
 import com.kunuzalmihrab.app.data.DashboardRepository
 import com.kunuzalmihrab.app.data.QuranRepository
+import com.kunuzalmihrab.app.data.ReaderRepository
+import com.kunuzalmihrab.app.data.local.AyahDao
 import com.kunuzalmihrab.app.data.local.BookmarkDao
 import com.kunuzalmihrab.app.data.local.MihrabDatabase
 import com.kunuzalmihrab.app.data.local.ProgressDao
@@ -23,7 +25,9 @@ val appModule = module {
     single<BookmarkDao> { get<MihrabDatabase>().bookmarks() }
     single<ProgressDao> { get<MihrabDatabase>().progress() }
     single<SurahDao> { get<MihrabDatabase>().surahs() }
+    single<AyahDao> { get<MihrabDatabase>().ayahs() }
     single { SettingsRepository(androidContext()) }
-    single { DashboardRepository(progress = get(), bookmarks = get()) }
+    single { DashboardRepository(progress = get(), bookmarks = get(), ayahs = get()) }
     single { QuranRepository(dao = get()) }
+    single { ReaderRepository(ayahs = get(), progress = get()) }
 }

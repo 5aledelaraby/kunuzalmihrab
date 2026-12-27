@@ -54,4 +54,10 @@
     <string name="surah_pages">الصفحات %1$d إلى %2$d</string>
     <string name="back">رجوع</string>
     <string name="dash_resume_action">أكمل القراءة</string>
+    <string name="reader_loading">جارٍ تحميل السورة…</string>
+    <string name="reader_error">تعذّر تحميل السورة. تحقّق من الاتصال ثم أعد المحاولة.</string>
+    <string name="reader_translation">الترجمة</string>
+    <string name="reader_smaller">أ−</string>
+    <string name="reader_larger">أ+</string>
+    <string name="reader_bookmark">حفظ الآية</string>
 </resources>
