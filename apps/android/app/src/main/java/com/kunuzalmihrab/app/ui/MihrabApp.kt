@@ -31,7 +31,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.kunuzalmihrab.app.R
-import com.kunuzalmihrab.app.data.AppContainer
 import com.kunuzalmihrab.app.ui.screens.HomeScreen
 import com.kunuzalmihrab.app.ui.screens.LibraryScreen
 import com.kunuzalmihrab.app.ui.screens.MoreScreen
@@ -49,7 +48,7 @@ enum class Destination(val route: String, val labelRes: Int, val icon: ImageVect
 }
 
 @Composable
-fun MihrabApp(container: AppContainer) {
+fun MihrabApp() {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
@@ -96,7 +95,7 @@ fun MihrabApp(container: AppContainer) {
             composable(Destination.Quran.route) { QuranScreen() }
             composable(Destination.Search.route) { SearchScreen() }
             composable(Destination.Library.route) { LibraryScreen() }
-            composable(Destination.More.route) { MoreScreen(container = container) }
+            composable(Destination.More.route) { MoreScreen() }
         }
     }
 }
