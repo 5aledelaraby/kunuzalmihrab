@@ -51,6 +51,14 @@ jobs:
             adb shell input keyevent KEYCODE_HOME
             sleep 2
             # The splash: captured immediately and again a moment later, because the window is short.
+            # Cold start, measured three times: force-stop, then launch and read the reported total.
+            for run in 1 2 3; do
+              adb shell am force-stop com.kunuzalmihrab.app.beta
+              sleep 2
+              adb shell am start -W -n com.kunuzalmihrab.app.beta/com.kunuzalmihrab.app.MainActivity | grep -E "TotalTime|WaitTime"
+            done
+            adb shell am force-stop com.kunuzalmihrab.app.beta
+            sleep 2
             adb shell monkey -p com.kunuzalmihrab.app.beta -c android.intent.category.LAUNCHER 1
             adb exec-out screencap -p > shots/01-opening.png
             sleep 1
