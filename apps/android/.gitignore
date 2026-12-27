@@ -1,0 +1,8 @@
+# Android build output: generated, never committed.
+.gradle/
+build/
+app/build/
+local.properties
+app/schemas/
+*.iml
+.idea/
