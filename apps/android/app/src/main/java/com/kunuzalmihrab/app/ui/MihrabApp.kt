@@ -63,9 +63,13 @@ data object LibraryKey : NavKey
 @Serializable
 data object MoreKey : NavKey
 
-/** One surah, opened inside the Quran place. The number travels in the key, so the page restores. */
+/**
+ * One surah, opened inside the Quran place. The number travels in the key, so the page restores; the
+ * verse travels with it when the dashboard sends the reader back to where they stopped, and is 0 when
+ * the surah is opened from the list and should start at the top.
+ */
 @Serializable
-data class SurahKey(val number: Int) : NavKey
+data class SurahKey(val number: Int, val ayah: Int = 0) : NavKey
 
 /** Listening to one surah, opened from the reader. */
 @Serializable
@@ -116,9 +120,9 @@ fun MihrabApp() {
         if (backStack.size > 1) backStack.removeAt(backStack.lastIndex)
     }
 
-    fun openSurah(number: Int) {
+    fun openSurah(number: Int, ayah: Int = 0) {
         val quranStack = stacks[Destination.Quran.ordinal]
-        quranStack.add(SurahKey(number))
+        quranStack.add(SurahKey(number, ayah))
         currentName = Destination.Quran.name
     }
 
@@ -164,7 +168,7 @@ fun MihrabApp() {
             modifier = Modifier.padding(innerPadding),
             onBack = { goBack() },
             entryProvider = entryProvider {
-                entry<HomeKey> { HomeScreen(onOpenSurah = { number -> openSurah(number) }) }
+                entry<HomeKey> { HomeScreen(onOpenSurah = { number, ayah -> openSurah(number, ayah) }) }
                 entry<QuranKey> { QuranScreen(onOpenSurah = { number -> backStack.add(SurahKey(number)) }) }
                 entry<SearchKey> { SearchScreen() }
                 entry<LibraryKey> { LibraryScreen() }
@@ -172,6 +176,7 @@ fun MihrabApp() {
                 entry<SurahKey> { key ->
                     ReaderScreen(
                         number = key.number,
+                        startAyah = key.ayah,
                         onBack = { goBack() },
                         onListen = { name -> backStack.add(PlayerKey(key.number, name)) },
                     )

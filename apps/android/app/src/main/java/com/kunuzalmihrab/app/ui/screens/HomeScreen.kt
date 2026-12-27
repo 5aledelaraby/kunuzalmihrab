@@ -51,7 +51,7 @@ import com.kunuzalmihrab.app.ui.components.number
  * it says so in one sentence.
  */
 @Composable
-fun HomeScreen(onOpenSurah: (Int) -> Unit) {
+fun HomeScreen(onOpenSurah: (Int, Int) -> Unit) {
     val colors = mihrabColors
     val repository = AppGraph.dashboard
     val scope = rememberCoroutineScope()
@@ -141,7 +141,7 @@ private fun DashCard(title: String, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun ReadingCard(reading: ReadingPositionEntity?, onOpenSurah: (Int) -> Unit) {
+private fun ReadingCard(reading: ReadingPositionEntity?, onOpenSurah: (Int, Int) -> Unit) {
     val colors = mihrabColors
     DashCard(stringResource(R.string.dash_reading_title)) {
         if (reading == null) {
@@ -156,7 +156,7 @@ private fun ReadingCard(reading: ReadingPositionEntity?, onOpenSurah: (Int) -> U
                 style = MaterialTheme.typography.bodyLarge,
                 color = colors.text,
             )
-            TextButton(onClick = { onOpenSurah(reading.surah) }) {
+            TextButton(onClick = { onOpenSurah(reading.surah, reading.ayah) }) {
                 Text(stringResource(R.string.dash_resume_action))
             }
         }
