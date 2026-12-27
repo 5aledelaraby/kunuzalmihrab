@@ -5,6 +5,7 @@ import com.kunuzalmihrab.app.data.DashboardRepository
 import com.kunuzalmihrab.app.data.QuranRepository
 import com.kunuzalmihrab.app.data.QuranStore
 import com.kunuzalmihrab.app.data.audio.AudioDownloads
+import com.kunuzalmihrab.app.data.audio.AyahTiming
 import com.kunuzalmihrab.app.data.audio.ReciterCatalogue
 import com.kunuzalmihrab.app.data.ReaderRepository
 import com.kunuzalmihrab.app.data.local.ReadMarkDao
@@ -34,4 +35,5 @@ val appModule = module {
     single { ReaderRepository(store = get(), marks = get(), progress = get()) }
     single { ReciterCatalogue(androidContext()) }
     single { AudioDownloads(androidContext()) }
+    single { AyahTiming(androidContext()) }
 }

@@ -75,4 +75,12 @@
     <string name="player_downloading">جارٍ التنزيل… %1$s٪</string>
     <string name="player_download_failed">تعذّر التنزيل. أعد المحاولة.</string>
     <string name="player_saved_offline">محفوظة على جهازك</string>
+    <string name="player_repeat">التكرار</string>
+    <string name="player_repeat_off">بدون</string>
+    <string name="player_repeat_verse">آية</string>
+    <string name="player_repeat_range">مقطع</string>
+    <string name="player_repeat_verse_label">الآية</string>
+    <string name="player_repeat_from">من الآية</string>
+    <string name="player_repeat_to">إلى الآية</string>
+    <string name="player_repeat_unavailable">تعذّر تحميل توقيت الآيات. التكرار يحتاج اتصالًا مرة واحدة لكل سورة وقارئ.</string>
 </resources>

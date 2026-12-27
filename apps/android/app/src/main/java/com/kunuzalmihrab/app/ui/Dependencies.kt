@@ -2,6 +2,7 @@ package com.kunuzalmihrab.app.ui
 
 import com.kunuzalmihrab.app.data.DashboardRepository
 import com.kunuzalmihrab.app.data.audio.AudioDownloads
+import com.kunuzalmihrab.app.data.audio.AyahTiming
 import com.kunuzalmihrab.app.data.audio.ReciterCatalogue
 import com.kunuzalmihrab.app.data.QuranRepository
 import com.kunuzalmihrab.app.data.ReaderRepository
@@ -22,4 +23,5 @@ object AppGraph : KoinComponent {
     val settings: SettingsRepository by inject()
     val reciters: ReciterCatalogue by inject()
     val downloads: AudioDownloads by inject()
+    val timing: AyahTiming by inject()
 }
