@@ -64,6 +64,11 @@ object PrayerReminders {
             Log.i(TAG, "reminders off, nothing scheduled")
             return
         }
+        if (settings.prayerReminders && settings.latitude == 0.0) {
+            // Saying nothing here would look identical to a working schedule, and the person would
+            // wait for an adhan that was never set.
+            Log.i(TAG, "reminders are on but the phone has no place yet, nothing scheduled")
+        }
         if (settings.prayerReminders && settings.latitude != 0.0) {
             val method = runCatching { PrayerMethod.valueOf(settings.prayerMethod) }
                 .getOrDefault(PrayerMethod.MuslimWorldLeague)
