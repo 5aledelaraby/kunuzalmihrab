@@ -6,6 +6,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,6 +20,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -43,7 +47,7 @@ fun BrandIntro(onDone: () -> Unit) {
         modifier = Modifier
             .fillMaxSize()
             .alpha(alpha.value)
-            .background(Brand.InkDeep),
+            .background(Brush.verticalGradient(listOf(Brand.InkDeep, Brand.Night))),
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -57,6 +61,14 @@ fun BrandIntro(onDone: () -> Unit) {
                 text = stringResource(R.string.intro_title),
                 style = MaterialTheme.typography.headlineSmall,
                 color = Brand.GoldSoft,
+            )
+            Spacer(Modifier.height(14.dp))
+            Box(
+                Modifier
+                    .width(58.dp)
+                    .height(2.dp)
+                    .clip(RoundedCornerShape(1.dp))
+                    .background(Brand.Gold),
             )
         }
     }
