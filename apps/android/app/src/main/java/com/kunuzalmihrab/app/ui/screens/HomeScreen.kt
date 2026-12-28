@@ -840,6 +840,149 @@ private fun GoalCard(state: DashboardState, onSetGoal: (String, Int) -> Unit) {
         Triple("minutes", 10, R.string.goal_minutes_10),
         Triple("minutes", 20, R.string.goal_minutes_20),
     )
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .background(colors.surfaceAlt.copy(alpha = 0.65f))
+            .padding(16.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Canvas(Modifier.size(56.dp)) {
+                val stroke = 6.dp.toPx()
+                drawCircle(color = colors.border, style = Stroke(width = stroke))
+                drawArc(
+                    color = Brand.Gold,
+                    startAngle = -90f,
+                    sweepAngle = 360f * fraction,
+                    useCenter = false,
+                    style = Stroke(width = stroke, cap = StrokeCap.Round),
+                )
+            }
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.home_goal),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = colors.text,
+                )
+                Text(
+                    text = stringResource(R.string.dash_goal_progress, number(done), number(goal.target)),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = colors.textMuted,
+                )
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        // Two rows of two: four chips do not fit one line on this screen, and a label that breaks in
+        // the middle of a word (or a chip sliced by the scroll edge) reads as a mistake.
+        options.chunked(2).forEach { pair ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                pair.forEach { (kind, target, label) ->
+                    FilterChip(
+                        selected = goal.kind == kind && goal.target == target,
+                        onClick = { onSetGoal(kind, target) },
+                        label = {
+                            Text(
+                                text = stringResource(label),
+                                style = MaterialTheme.typography.labelSmall,
+                                maxLines = 1,
+                                softWrap = false,
+                            )
+                        },
+                    )
+                }
+            }
+            Spacer(Modifier.height(6.dp))
+        }
+    }
+}
+
+@Composable
+private fun ActivityTile(modifier: Modifier, title: String, body: String, onClick: () -> Unit) {
+    val colors = mihrabColors
+    Column(
+        modifier
+            .clip(RoundedCornerShape(20.dp))
+            .background(colors.surfaceAlt.copy(alpha = 0.65f))
+            .clickable(onClick = onClick)
+            .padding(16.dp),
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.labelSmall,
+            color = colors.accent,
+        )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = body,
+            style = MaterialTheme.typography.titleMedium,
+            color = colors.text,
+        )
+    }
+}
+
+/** The verse of the day, read from the bundled database, so it is there with no connection. */
+@Composable
+private fun VerseCard(onOpenSurah: (Int, Int) -> Unit) {
+    val colors = mihrabColors
+    val day = remember { Calendar.getInstance().get(Calendar.DAY_OF_YEAR) }
+    val pick = remember(day) { VERSE_OF_DAY[day % VERSE_OF_DAY.size] }
+    val verse by produceState<AyahRow?>(initialValue = null, pick) {
+        value = runCatching {
+            AppGraph.reader.ayahs(pick.first).firstOrNull { it.ayah == pick.second }
+        }.getOrNull()
+    }
+    val surahName by produceState(initialValue = "", pick) {
+        value = runCatching { AppGraph.quran.surah(pick.first)?.nameArabic.orEmpty() }.getOrDefault("")
+    }
+    val ayah = verse ?: return
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(22.dp))
+            .border(1.dp, Brand.Gold.copy(alpha = 0.45f), RoundedCornerShape(22.dp))
+            .background(colors.surfaceAlt.copy(alpha = 0.55f))
+            .clickable { onOpenSurah(pick.first, pick.second) }
+            .padding(18.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            text = stringResource(R.string.home_verse_of_day),
+            style = MaterialTheme.typography.labelSmall,
+            color = colors.accent,
+        )
+        Spacer(Modifier.height(10.dp))
+        // Laid out exactly as the reader lays out a verse: a row, the ayah number medallion, and the
+        // text weighted to fill the rest. The reader renders this font correctly; anything else here
+        // put the harakat in a row of their own.
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+            Box(Modifier.padding(top = 8.dp, end = 10.dp)) {
+                Medallion(text = number(ayah.ayah), size = 30.dp)
+            }
+            QuranVerseText(text = ayah.uthmani, fontSp = 26, modifier = Modifier.weight(1f))
+        }
+        Spacer(Modifier.height(10.dp))
+        Text(
+            text = stringResource(R.string.home_verse_source, surahName, number(ayah.ayah)),
+            style = MaterialTheme.typography.labelSmall,
+            color = colors.textMuted,
+        )
+    }
+}
+
+@Composable
+private fun GoalCard(state: DashboardState, onSetGoal: (String, Int) -> Unit) {
+    val colors = mihrabColors
+    val goal = state.goal
+    val done = if (goal.kind == "verses") state.versesToday else state.minutesToday
+    val fraction = (done.toFloat() / goal.target.coerceAtLeast(1)).coerceIn(0f, 1f)
+    val options = listOf(
+        Triple("verses", 10, R.string.goal_verses_10),
+        Triple("verses", 20, R.string.goal_verses_20),
+        Triple("minutes", 10, R.string.goal_minutes_10),
+        Triple("minutes", 20, R.string.goal_minutes_20),
+    )
     Row(
         Modifier
             .fillMaxWidth()
