@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
+import com.kunuzalmihrab.app.ui.theme.Brand
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
 
 /**
@@ -46,8 +47,32 @@ fun MihrabBackdrop(modifier: Modifier = Modifier) {
     val sweep by transition.animateFloat(
         initialValue = -0.4f,
         targetValue = 1.4f,
-        animationSpec = infiniteRepeatable(tween(durationMillis = 7_000, easing = androidx.compose.animation.core.LinearEasing)),
+        animationSpec = infiniteRepeatable(tween(durationMillis = 4_200, easing = androidx.compose.animation.core.LinearEasing)),
         label = "sweep",
+    )
+    // Two large washes crossing the ground on their own clocks. They are what keeps a still screen
+    // moving: a thin line turning is invisible at arm's length, a field of colour travelling across
+    // the whole glass is not.
+    val auroraX by transition.animateFloat(
+        initialValue = -0.35f,
+        targetValue = 1.35f,
+        animationSpec = infiniteRepeatable(tween(durationMillis = 5_200, easing = androidx.compose.animation.core.LinearEasing)),
+        label = "auroraX",
+    )
+    val auroraX2 by transition.animateFloat(
+        initialValue = 1.30f,
+        targetValue = -0.30f,
+        animationSpec = infiniteRepeatable(tween(durationMillis = 7_400, easing = androidx.compose.animation.core.LinearEasing)),
+        label = "auroraX2",
+    )
+    val auroraY by transition.animateFloat(
+        initialValue = 0.10f,
+        targetValue = 0.85f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 6_400, easing = androidx.compose.animation.core.LinearEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "auroraY",
     )
 
     Canvas(modifier.fillMaxSize()) {
@@ -111,10 +136,37 @@ fun MihrabBackdrop(modifier: Modifier = Modifier) {
         val x = size.width * sweep
         drawRect(
             Brush.linearGradient(
-                listOf(Color.Transparent, colors.primary.copy(alpha = 0.10f), Color.Transparent),
+                listOf(Color.Transparent, colors.primary.copy(alpha = 0.16f), Color.Transparent),
                 start = Offset(x - size.width * 0.45f, 0f),
                 end = Offset(x + size.width * 0.45f, size.height),
             ),
+        )
+    }
+
+    // The travelling washes: one gold, one mint, each a screen wide, each on its own clock, drawn
+    // without the glow's alpha so they keep their own weight.
+    Canvas(Modifier.fillMaxSize()) {
+        val r1 = size.width * 0.95f
+        val c1 = Offset(size.width * auroraX, size.height * auroraY)
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(Brand.Gold.copy(alpha = 0.26f), Color.Transparent),
+                center = c1,
+                radius = r1,
+            ),
+            radius = r1,
+            center = c1,
+        )
+        val r2 = size.width * 0.80f
+        val c2 = Offset(size.width * auroraX2, size.height * (1f - auroraY * 0.7f))
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(Brand.Mint.copy(alpha = 0.22f), Color.Transparent),
+                center = c2,
+                radius = r2,
+            ),
+            radius = r2,
+            center = c2,
         )
     }
 }

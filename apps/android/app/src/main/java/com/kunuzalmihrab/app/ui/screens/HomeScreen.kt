@@ -89,7 +89,9 @@ import com.kunuzalmihrab.app.notifications.PlaceProbe
 import com.kunuzalmihrab.app.prayer.PrayerCalculator
 import com.kunuzalmihrab.app.prayer.PrayerMethod
 import com.kunuzalmihrab.app.ui.AppGraph
+import com.kunuzalmihrab.app.ui.components.GoldShimmer
 import com.kunuzalmihrab.app.ui.components.Medallion
+import com.kunuzalmihrab.app.ui.components.Pressable
 import com.kunuzalmihrab.app.ui.components.QuranVerseText
 import com.kunuzalmihrab.app.ui.components.formatNumber
 import com.kunuzalmihrab.app.ui.components.number
@@ -416,20 +418,20 @@ private fun MedallionHero(modifier: Modifier = Modifier) {
     val spin by transition.animateFloat(
         initialValue = 0f,
         targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(26_000, easing = LinearEasing)),
+        animationSpec = infiniteRepeatable(tween(12_000, easing = LinearEasing)),
         label = "spin",
     )
     val counter by transition.animateFloat(
         initialValue = 360f,
         targetValue = 0f,
-        animationSpec = infiniteRepeatable(tween(15_000, easing = LinearEasing)),
+        animationSpec = infiniteRepeatable(tween(9_000, easing = LinearEasing)),
         label = "counter",
     )
     val pulse by transition.animateFloat(
-        initialValue = 0.86f,
-        targetValue = 1.14f,
+        initialValue = 0.80f,
+        targetValue = 1.20f,
         animationSpec = infiniteRepeatable(
-            animation = tween(2_400, easing = FastOutSlowInEasing),
+            animation = tween(1_500, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse,
         ),
         label = "pulse",
@@ -560,29 +562,32 @@ private fun DailyVerseCard(onOpen: (Int, Int) -> Unit) {
     val surahName by produceState(initialValue = "", pick) {
         value = withContext(Dispatchers.Default) { runCatching { AppGraph.quran.surah(pick.first)?.nameArabic.orEmpty() }.getOrDefault("") }
     }
-    Column(
+    val shape = RoundedCornerShape(22.dp)
+    Box(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(22.dp))
+            .clip(shape)
             .background(colors.surface.copy(alpha = 0.82f))
-            .border(1.dp, Brand.Gold.copy(alpha = 0.32f), RoundedCornerShape(22.dp))
-            .clickable { onOpen(pick.first, pick.second) }
-            .padding(16.dp),
+            .border(1.dp, Brand.Gold.copy(alpha = 0.32f), shape)
+            .clickable { onOpen(pick.first, pick.second) },
     ) {
-        Text("آية اليوم", style = MaterialTheme.typography.labelLarge, color = Brand.Gold)
-        Text(
-            text = ayah?.uthmani ?: "",
-            style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 34.sp),
-            color = colors.text,
-            textAlign = TextAlign.Start,
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-        )
-        Text(
-            text = "سورة $surahName · الآية ${number(pick.second)}",
-            style = MaterialTheme.typography.labelSmall,
-            color = colors.textMuted,
-            modifier = Modifier.padding(top = 8.dp),
-        )
+        GoldShimmer(Modifier.matchParentSize().clip(shape), periodMillis = 3_000, alpha = 0.34f)
+        Column(Modifier.padding(16.dp)) {
+            Text("آية اليوم", style = MaterialTheme.typography.labelLarge, color = Brand.Gold)
+            Text(
+                text = ayah?.uthmani ?: "",
+                style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 34.sp),
+                color = colors.text,
+                textAlign = TextAlign.Start,
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            )
+            Text(
+                text = "سورة $surahName · الآية ${number(pick.second)}",
+                style = MaterialTheme.typography.labelSmall,
+                color = colors.textMuted,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+        }
     }
 }
 
@@ -610,24 +615,28 @@ private fun HomeSections(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 row.forEach { section ->
-                    Column(
-                        Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(18.dp))
-                            .background(colors.surface.copy(alpha = 0.72f))
-                            .border(1.dp, Brand.Gold.copy(alpha = 0.22f), RoundedCornerShape(18.dp))
-                            .clickable(onClick = section.onClick)
-                            .padding(vertical = 14.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
+                    Pressable(
+                        modifier = Modifier.weight(1f),
+                        onClick = section.onClick,
                     ) {
-                        Icon(section.icon, contentDescription = section.label, tint = Brand.Gold, modifier = Modifier.size(24.dp))
-                        Text(
-                            section.label,
-                            style = MaterialTheme.typography.labelMedium,
-                            color = colors.text,
-                            maxLines = 1,
-                            modifier = Modifier.padding(top = 6.dp),
-                        )
+                        Column(
+                            Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(18.dp))
+                                .background(colors.surface.copy(alpha = 0.72f))
+                                .border(1.dp, Brand.Gold.copy(alpha = 0.22f), RoundedCornerShape(18.dp))
+                                .padding(vertical = 14.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Icon(section.icon, contentDescription = section.label, tint = Brand.Gold, modifier = Modifier.size(24.dp))
+                            Text(
+                                section.label,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = colors.text,
+                                maxLines = 1,
+                                modifier = Modifier.padding(top = 6.dp),
+                            )
+                        }
                     }
                 }
                 repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
