@@ -31,6 +31,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.kunuzalmihrab.app.R
 import com.kunuzalmihrab.app.data.books.BookCatalogue
 import com.kunuzalmihrab.app.data.books.BookRow
 import com.kunuzalmihrab.app.ui.AppGraph
