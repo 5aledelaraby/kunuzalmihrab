@@ -105,7 +105,7 @@ class AyahVideoPainter(
     fun draw(elapsedMs: Long, activeAyah: Int, totalMs: Long): Bitmap {
         ground()
         // The verse block is measured first, then placed so its middle sits on the rings' centre.
-        val blockHeight = lines.sumOf { it.size * 62f + 26f }
+        val blockHeight = lines.fold(0f) { total, block -> total + block.size * 62f + 26f }
         var y = (height * 0.40f - blockHeight / 2f + 48f).coerceAtLeast(140f)
         verses.forEachIndexed { index, verse ->
             val isActive = verse.ayah == activeAyah
