@@ -75,6 +75,7 @@ import com.kunuzalmihrab.app.ui.theme.QuranArabic
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
 import kotlin.coroutines.resume
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 
 private suspend fun connectMushaf(context: Context): MediaController =
