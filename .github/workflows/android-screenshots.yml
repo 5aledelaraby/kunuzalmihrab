@@ -54,24 +54,8 @@ jobs:
             # التسميع records the reader's own voice; granting here keeps the system dialog from
             # swallowing the taps the audit makes.
             adb shell pm grant com.kunuzalmihrab.app.beta android.permission.RECORD_AUDIO
-            # Tapping by text: the accessibility tree is the only reliable way to hit a control whose
-            # y has moved. When the text is not in the tree the step says so and carries on, instead
-            # of dying on empty arithmetic and taking the rest of the run with it.
-            tap_text() {
-              pattern="$1"; fallback_x="${2:-}"; fallback_y="${3:-}"
-              adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-              bounds=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 "$pattern" | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/')
-              echo "tap_text [$pattern] bounds=[$bounds]"
-              if [ -n "$bounds" ]; then
-                set -- $bounds
-                adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 ))
-              elif [ -n "$fallback_x" ]; then
-                echo "falling back to a coordinate tap at $fallback_x,$fallback_y"
-                adb shell input tap "$fallback_x" "$fallback_y"
-              else
-                echo "not found in the tree: $pattern"
-              fi
-            }
+            # Tapping a control by its own text. Each step guards the empty case and says so: an
+            # empty bounds string used to abort the whole capture with a shell arithmetic error.
             adb emu geo fix 108.4583 11.9404
             # Whether the emulator can reach the site at all, printed so a failed book download can be
             # told apart from a broken download path in the app.
@@ -299,20 +283,20 @@ jobs:
             sleep 6
             adb exec-out screencap -p > shots/08h-sections.png
             echo "sections listed:"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{3,44}"' | head -14
-            tap_text 'الحفظ والتسميع'
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'الحفظ والتسميع' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "memorisation tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: الحفظ والتسميع"; fi
             sleep 5
             adb exec-out screencap -p > shots/08i-memorisation-list.png
-            tap_text 'الفاتحة'
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'الفاتحة' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "surah row [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: الفاتحة"; fi
             sleep 5
             adb exec-out screencap -p > shots/08j-memorisation-session.png
-            tap_text 'علّمها محفوظة'
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'علّمها محفوظة' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "mark button [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: mark"; fi
             sleep 3
             adb exec-out screencap -p > shots/08k-memorised-mark.png
             adb shell input keyevent KEYCODE_BACK
             sleep 2
             adb shell input keyevent KEYCODE_BACK
             sleep 3
-            tap_text 'اختبر حفظك'
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'اختبر حفظك' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "quiz tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: quiz"; fi
             sleep 7
             adb exec-out screencap -p > shots/08l-quiz.png
             echo "quiz nodes:"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,44}"' | head -12
@@ -321,7 +305,7 @@ jobs:
             adb exec-out screencap -p > shots/08m-quiz-answered.png
             adb shell input keyevent KEYCODE_BACK
             sleep 3
-            tap_text 'القبلة'
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'القبلة' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "qibla tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: qibla"; fi
             sleep 6
             adb exec-out screencap -p > shots/08n-qibla.png
             echo "qibla nodes:"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{3,60}"' | head -8
