@@ -350,13 +350,16 @@ fun RadioScreen(onBack: () -> Unit) {
                 )
             }
             itemsIndexed(reciters, key = { _, entry -> entry.id }) { index, entry ->
+                // The count is formatted here, inside the composable, so the click handler below only
+                // carries a finished string.
+                val body = "${number(entry.surahCount)} سورة بترتيب عشوائي"
                 StaggeredItem(index) {
                     StationRow(
                         title = entry.name,
-                        body = "${number(entry.surahCount)} سورة بترتيب عشوائي",
+                        body = body,
                         selected = station?.title == entry.name,
                         onClick = {
-                            station = Station(entry.name, "${number(entry.surahCount)} سورة بترتيب عشوائي") { pickReciter(entry) }
+                            station = Station(entry.name, body) { pickReciter(entry) }
                             controller?.let { playNext(it) }
                         },
                     )
