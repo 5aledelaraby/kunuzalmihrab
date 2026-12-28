@@ -14,6 +14,7 @@ import com.kunuzalmihrab.app.data.local.MemoryDao
 import com.kunuzalmihrab.app.data.memory.MemorisationRepository
 import com.kunuzalmihrab.app.data.memory.QuizRepository
 import com.kunuzalmihrab.app.data.content.AdhkarRepository
+import com.kunuzalmihrab.app.data.content.AttributionRepository
 import com.kunuzalmihrab.app.data.content.QuranIndexRepository
 import com.kunuzalmihrab.app.data.content.ReciterDirectory
 import com.kunuzalmihrab.app.data.content.NamesRepository
@@ -48,4 +49,5 @@ object AppGraph : KoinComponent {
     val adhkar: AdhkarRepository by inject()
     val index: QuranIndexRepository by inject()
     val directory: ReciterDirectory by inject()
+    val attribution: AttributionRepository by inject()
 }
