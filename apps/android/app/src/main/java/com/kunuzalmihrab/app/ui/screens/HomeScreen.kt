@@ -61,6 +61,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
@@ -217,11 +218,10 @@ private fun HomeTopBar(place: String, hijri: String, goalDone: Int, goalTarget: 
                     color = colors.text,
                 )
                 Text(
-                    text = stringResource(R.string.home_goal_chip, number(goalDone), number(goalTarget)),
+                    text = stringResource(R.string.home_tagline),
                     style = MaterialTheme.typography.labelSmall,
-                    color = colors.accent,
+                    color = colors.textMuted,
                     maxLines = 1,
-                    softWrap = false,
                 )
             }
         }
@@ -633,12 +633,15 @@ private fun VerseCard(onOpenSurah: (Int, Int) -> Unit) {
         Spacer(Modifier.height(10.dp))
         Text(
             text = ayah.uthmani,
-            style = MaterialTheme.typography.bodyLarge.copy(
+            // Built from a bare TextStyle rather than copied from the body style: the body style
+            // carries letter spacing, and spacing between Quranic letters is what pulls the harakat
+            // off their letters and into each other.
+            style = TextStyle(
                 fontFamily = QuranArabic,
                 fontSize = 24.sp,
-                // The reader sets its line height at 2.3x the size; anything tighter stacks the
-                // harakat on top of each other, which is not a thing to do to Quran text.
                 lineHeight = 55.sp,
+                letterSpacing = 0.sp,
+                fontWeight = FontWeight.Normal,
             ),
             color = colors.quranText,
             textAlign = TextAlign.Center,
