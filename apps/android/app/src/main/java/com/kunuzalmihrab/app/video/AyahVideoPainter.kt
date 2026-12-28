@@ -1,0 +1,159 @@
+package com.kunuzalmihrab.app.video
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.RectF
+import android.graphics.Shader
+import android.graphics.Typeface
+import com.kunuzalmihrab.app.data.AyahRow
+import kotlin.math.min
+
+/**
+ * Draws one frame of فيديو الآيات: the verses on his مِحراب ground, the verse being recited in gold,
+ * and the surah and verse line under them. The site draws the same frame on a canvas in the browser;
+ * this is the same picture drawn on the phone, at 720×1280 as the site's portrait shape.
+ */
+class AyahVideoPainter(
+    private val verses: List<AyahRow>,
+    private val surahName: String,
+    private val quranTypeface: Typeface,
+) {
+    val width = 720
+    val height = 1280
+
+    private val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+    private val canvas = Canvas(bitmap)
+
+    private val body = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        typeface = quranTypeface
+        textAlign = Paint.Align.CENTER
+        textSize = 44f
+    }
+    private val current = Paint(body).apply { color = Color.parseColor("#E6C77D") }
+    private val quiet = Paint(body).apply { color = Color.parseColor("#F3EDE1") }
+    private val reference = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#E6C77D")
+        textAlign = Paint.Align.CENTER
+        textSize = 26f
+        typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
+    }
+    private val note = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#B9C7BF")
+        textAlign = Paint.Align.CENTER
+        textSize = 20f
+    }
+
+    // One line per verse: a verse is short enough to read, and a wrapped paragraph would make the
+    // highlight jump between lines for no reason.
+    private val lines: List<List<String>> = verses.map { verse ->
+        wrap(verse.uthmani)
+    }
+
+    private fun wrap(text: String): List<String> {
+        val words = text.split(' ').filter { it.isNotBlank() }
+        val out = mutableListOf<String>()
+        var line = StringBuilder()
+        for (word in words) {
+            val candidate = if (line.isEmpty()) word else "$line $word"
+            if (body.measureText(candidate) <= width - 120f || line.isEmpty()) {
+                line = StringBuilder(candidate)
+            } else {
+                out.add(line.toString())
+                line = StringBuilder(word)
+            }
+        }
+        if (line.isNotEmpty()) out.add(line.toString())
+        return out
+    }
+
+    /** The ground: his emerald with the gold ring the app uses everywhere, drawn once per frame. */
+    private fun ground() {
+        canvas.drawRect(
+            0f,
+            0f,
+            width.toFloat(),
+            height.toFloat(),
+            Paint().apply {
+                shader = LinearGradient(
+                    0f,
+                    0f,
+                    0f,
+                    height.toFloat(),
+                    Color.parseColor("#0B3B34"),
+                    Color.parseColor("#06231F"),
+                    Shader.TileMode.CLAMP,
+                )
+            },
+        )
+        val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 2f
+            color = Color.parseColor("#4DE6C77D")
+        }
+        canvas.drawCircle(width / 2f, height * 0.30f, width * 0.42f, ring)
+        canvas.drawCircle(width / 2f, height * 0.30f, width * 0.30f, ring)
+        canvas.drawRoundRect(
+            RectF(48f, height * 0.62f, width - 48f, height - 120f),
+            36f,
+            36f,
+            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#26FFFFFF") },
+        )
+    }
+
+    /**
+     * One frame at [elapsedMs] into the clip. [activeAyah] is the verse being recited, or 0 when the
+     * sound has not reached one yet.
+     */
+    fun draw(elapsedMs: Long, activeAyah: Int, totalMs: Long): Bitmap {
+        ground()
+        var y = height * 0.24f
+        verses.forEachIndexed { index, verse ->
+            val isActive = verse.ayah == activeAyah
+            val paint = if (isActive) current else quiet
+            lines[index].forEach { line ->
+                canvas.drawText(line, width / 2f, y, paint)
+                y += 62f
+            }
+            y += 26f
+        }
+        canvas.drawText(
+            "سورة $surahName — الآية ${arabic(verses.first().ayah)}",
+            width / 2f,
+            height - 84f,
+            reference,
+        )
+        canvas.drawText(
+            "كنوز المحراب · فيديو الآيات",
+            width / 2f,
+            height - 52f,
+            note,
+        )
+        // The clip's own progress: a hairline that fills as the recitation goes, so a shared clip shows
+        // where it has got to even with the sound off.
+        val fraction = if (totalMs > 0) (elapsedMs.toFloat() / totalMs).coerceIn(0f, 1f) else 0f
+        canvas.drawRect(0f, height - 6f, width * fraction, height.toFloat(), Paint().apply {
+            color = Color.parseColor("#E6C77D")
+        })
+        return bitmap
+    }
+
+    private fun arabic(value: Int): String =
+        value.toString().map { digit -> ('\u0660' + (digit - '0')) }.joinToString("")
+
+    /** The verse being recited at [elapsedMs], given each verse's window in the surah's file. */
+    fun activeAyah(elapsedMs: Long, windows: List<Pair<Int, LongRange>>): Int =
+        windows.firstOrNull { elapsedMs in it.second }?.first ?: 0
+
+    fun release() {
+        if (!bitmap.isRecycled) bitmap.recycle()
+    }
+
+    companion object {
+        fun clamp(bitmap: Bitmap, width: Int, height: Int): Bitmap =
+            if (bitmap.width == width && bitmap.height == height) bitmap
+            else Bitmap.createScaledBitmap(bitmap, width, height, true).also { min(it.width, it.height) }
+    }
+}

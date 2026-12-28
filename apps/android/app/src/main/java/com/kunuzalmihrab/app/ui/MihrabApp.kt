@@ -55,6 +55,7 @@ import com.kunuzalmihrab.app.ui.screens.ReciterScreen
 import com.kunuzalmihrab.app.ui.screens.DuaScreen
 import com.kunuzalmihrab.app.ui.screens.StoriesScreen
 import com.kunuzalmihrab.app.ui.screens.GuideScreen
+import com.kunuzalmihrab.app.ui.screens.AyahVideoScreen
 import com.kunuzalmihrab.app.ui.screens.EncyclopediaCategoryScreen
 import com.kunuzalmihrab.app.ui.screens.EncyclopediaScreen
 import com.kunuzalmihrab.app.ui.screens.EncyclopediaTopicScreen
@@ -155,6 +156,10 @@ data object RadioKey : NavKey
 /** السجدات. */
 @Serializable
 data object SajdahKey : NavKey
+
+/** فيديو الآيات. */
+@Serializable
+data object AyahVideoKey : NavKey
 
 /** الموسوعة. */
 @Serializable
@@ -283,6 +288,7 @@ private val navConfiguration = SavedStateConfiguration {
             subclass(RadioKey::class)
             subclass(SajdahKey::class)
             subclass(SourcesKey::class)
+            subclass(AyahVideoKey::class)
             subclass(EncyclopediaKey::class)
             subclass(EncyclopediaCategoryKey::class)
             subclass(EncyclopediaTopicKey::class)
@@ -468,6 +474,7 @@ fun MihrabApp(startLink: String? = null) {
                             onOpenMushaf = { backStack.add(MushafKey) },
                             onOpenHadith = { backStack.add(HadithKey) },
                             onOpenEncyclopedia = { backStack.add(EncyclopediaKey) },
+                            onOpenAyahVideo = { backStack.add(AyahVideoKey) },
                             onOpenQuran = { currentName = Destination.Quran.name },
                             onOpenLibrary = { currentName = Destination.Library.name },
                         )
@@ -514,6 +521,7 @@ fun MihrabApp(startLink: String? = null) {
                     }
                 }
                 entry<SourcesKey> { ScreenEnter { SourcesScreen(onBack = { goBack() }) } }
+                entry<AyahVideoKey> { ScreenEnter { AyahVideoScreen(onBack = { goBack() }) } }
                 entry<EncyclopediaKey> {
                     ScreenEnter {
                         EncyclopediaScreen(
