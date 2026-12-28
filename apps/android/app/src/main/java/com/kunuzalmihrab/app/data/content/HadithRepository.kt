@@ -2,7 +2,6 @@ package com.kunuzalmihrab.app.data.content
 
 import android.content.Context
 import android.util.Log
-import java.util.zip.GZIPInputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -75,11 +74,11 @@ class HadithRepository(private val context: Context) {
     private fun readLines(slug: String): List<String> {
         lines[slug]?.let { return it }
         val started = System.currentTimeMillis()
-        Log.i(TAG, "reading content/hadith-$slug.txt.gz")
+        Log.i(TAG, "reading content/hadith-$slug")
         val read = runCatching {
-            GZIPInputStream(context.assets.open("content/hadith-$slug.txt.gz"))
-                .bufferedReader()
-                .use { reader -> reader.readLines() }
+            val stream = AssetText.open(context, "content/hadith-$slug", TAG)
+                ?: error("no asset content/hadith-$slug.txt")
+            stream.bufferedReader().use { reader -> reader.readLines() }
                 .filter { it.isNotBlank() }
         }.getOrElse { error ->
             Log.i(TAG, "$slug unreadable: ${error.javaClass.simpleName} ${error.message}")

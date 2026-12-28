@@ -2,7 +2,6 @@ package com.kunuzalmihrab.app.data.content
 
 import android.content.Context
 import android.util.Log
-import java.util.zip.GZIPInputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -41,7 +40,8 @@ class TajweedText(private val context: Context) {
     private fun load(): Pair<List<String>, Map<String, Int>> {
         lines?.let { known -> positions?.let { index -> return known to index } }
         val body = runCatching {
-            GZIPInputStream(context.assets.open(ASSET)).bufferedReader().use { it.readText() }
+            val stream = AssetText.open(context, ASSET, TAG) ?: error("no asset $ASSET")
+            stream.bufferedReader().use { it.readText() }
         }.getOrElse { error ->
             Log.i(TAG, "asset unreadable: ${error.javaClass.simpleName} ${error.message}")
             ""
@@ -93,7 +93,7 @@ class TajweedText(private val context: Context) {
 
     companion object {
         private const val TAG = "mihrab.tajweed"
-        private const val ASSET = "content/quran_tajweed.txt.gz"
+        private const val ASSET = "content/quran_tajweed"
 
         /** His palette, class by class, as his own stylesheet draws it. */
         fun colour(rule: String, fallback: Int): Int = when (rule) {
