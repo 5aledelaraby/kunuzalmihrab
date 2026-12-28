@@ -11,6 +11,9 @@ sealed interface MihrabTarget {
     data class Book(val slug: String) : MihrabTarget
 
     data class Place(val name: String) : MihrabTarget
+
+    /** The search place, with the words already in the field: what the audit and a shared link use. */
+    data class Search(val query: String) : MihrabTarget
 }
 
 private val places = setOf("home", "quran", "search", "library", "more")
@@ -34,6 +37,9 @@ fun parseMihrabLink(link: String?): MihrabTarget? {
             val ayah = parameter("ayah")?.toIntOrNull()?.takeIf { it > 0 } ?: 0
             MihrabTarget.Surah(number, ayah)
         }
+        authority == "search" -> MihrabTarget.Search(
+            java.net.URLDecoder.decode(parameter("q") ?: "", "UTF-8"),
+        )
         authority == "book" -> {
             val slug = path.trim('/').substringBefore('/')
             if (slug.isEmpty()) null else MihrabTarget.Book(slug)

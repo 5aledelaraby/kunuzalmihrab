@@ -57,7 +57,11 @@ import kotlinx.coroutines.delay
  * an index over 595 books is the next round's work, so this says so instead of pretending.
  */
 @Composable
-fun SearchScreen(onOpenSurah: (Int, Int) -> Unit, onOpenBook: (String) -> Unit) {
+fun SearchScreen(
+    initialQuery: String = "",
+    onOpenSurah: (Int, Int) -> Unit,
+    onOpenBook: (String) -> Unit,
+) {
     val colors = mihrabColors
     val reader = AppGraph.reader
     val catalogue = AppGraph.books
@@ -67,6 +71,10 @@ fun SearchScreen(onOpenSurah: (Int, Int) -> Unit, onOpenBook: (String) -> Unit) 
     var books by remember { mutableStateOf<List<BookRow>>(emptyList()) }
     var ayahs by remember { mutableStateOf<List<AyahRow>>(emptyList()) }
     var busy by remember { mutableStateOf(false) }
+
+    LaunchedEffect(initialQuery) {
+        if (initialQuery.isNotBlank()) query = initialQuery
+    }
 
     LaunchedEffect(Unit) {
         surahs = reader.surahs()

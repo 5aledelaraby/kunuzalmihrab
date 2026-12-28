@@ -125,6 +125,7 @@ private val navConfiguration = SavedStateConfiguration {
 fun MihrabApp(startLink: String? = null) {
     var currentName by rememberSaveable { mutableStateOf(Destination.Home.name) }
     var showIntro by rememberSaveable { mutableStateOf(true) }
+    var searchSeed by rememberSaveable { mutableStateOf("") }
     val currentTab = Destination.valueOf(currentName)
     val stacks = Destination.entries.map { rememberNavBackStack(navConfiguration, it.key) }
     val backStack = stacks[currentTab.ordinal]
@@ -151,6 +152,10 @@ fun MihrabApp(startLink: String? = null) {
             is MihrabTarget.Book -> {
                 stacks[Destination.Library.ordinal].add(BookKey(target.slug))
                 currentName = Destination.Library.name
+            }
+            is MihrabTarget.Search -> {
+                searchSeed = target.query
+                currentName = Destination.Search.name
             }
             is MihrabTarget.Place -> currentName = when (target.name) {
                 "quran" -> Destination.Quran.name
@@ -229,6 +234,7 @@ fun MihrabApp(startLink: String? = null) {
                 entry<SearchKey> {
                     ScreenEnter {
                         SearchScreen(
+                            initialQuery = searchSeed,
                             onOpenSurah = { number, ayah -> backStack.add(SurahKey(number, ayah)) },
                             onOpenBook = { slug -> backStack.add(BookKey(slug)) },
                         )
