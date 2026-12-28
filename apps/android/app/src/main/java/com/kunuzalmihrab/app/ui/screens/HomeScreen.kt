@@ -817,7 +817,9 @@ private fun VerseCard(onOpenSurah: (Int, Int) -> Unit) {
             Box(Modifier.padding(top = 8.dp, end = 10.dp)) {
                 Medallion(text = number(ayah.ayah), size = 30.dp)
             }
-            QuranVerseText(text = ayah.uthmani, fontSp = 26, modifier = Modifier.weight(1f))
+            // The reader's own size, not a scaled-down copy: this Uthmani face breaks its marks below the
+            // size the reader uses, and a card is not worth broken Quran text.
+            QuranVerseText(text = ayah.uthmani, fontSp = 28, modifier = Modifier.weight(1f))
         }
         Spacer(Modifier.height(10.dp))
         Text(
@@ -960,7 +962,9 @@ private fun VerseCard(onOpenSurah: (Int, Int) -> Unit) {
             Box(Modifier.padding(top = 8.dp, end = 10.dp)) {
                 Medallion(text = number(ayah.ayah), size = 30.dp)
             }
-            QuranVerseText(text = ayah.uthmani, fontSp = 26, modifier = Modifier.weight(1f))
+            // The reader's own size, not a scaled-down copy: this Uthmani face breaks its marks below the
+            // size the reader uses, and a card is not worth broken Quran text.
+            QuranVerseText(text = ayah.uthmani, fontSp = 28, modifier = Modifier.weight(1f))
         }
         Spacer(Modifier.height(10.dp))
         Text(
