@@ -87,12 +87,14 @@ fun SectionsScreen(
     onOpenSajdah: () -> Unit,
     onOpenSources: () -> Unit,
     onOpenDuas: () -> Unit,
+    onOpenStories: () -> Unit,
     onOpenQuran: () -> Unit,
     onOpenLibrary: () -> Unit,
 ) {
     val colors = mihrabColors
     val sections = listOf(
         AppSection("إذاعة القرآن", "تلاوات متواصلة بلا توقف: سور وقرّاء", Icons.Outlined.Radio, onOpenRadio),
+        AppSection("قصص القرآن", "٣٤ قصة بآياتها وتفسيرها", Icons.Outlined.AutoStories, onOpenStories),
         AppSection("أدعية القرآن", "٣٤ دعاءً من الآيات، بأسمائه", Icons.Outlined.VolunteerActivism, onOpenDuas),
         AppSection("السجدات", "١٤ موضع سجدة بتفسيرها", Icons.Outlined.SelfImprovement, onOpenSajdah),
         AppSection("المصادر", "من أين جاء كل نص في الموقع", Icons.Outlined.LibraryBooks, onOpenSources),

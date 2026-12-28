@@ -16,6 +16,7 @@ import com.kunuzalmihrab.app.data.memory.QuizRepository
 import com.kunuzalmihrab.app.data.content.AdhkarRepository
 import com.kunuzalmihrab.app.data.content.AttributionRepository
 import com.kunuzalmihrab.app.data.content.DuasRepository
+import com.kunuzalmihrab.app.data.content.StoriesRepository
 import com.kunuzalmihrab.app.data.content.QuranIndexRepository
 import com.kunuzalmihrab.app.data.content.ReciterDirectory
 import com.kunuzalmihrab.app.data.content.NamesRepository
@@ -52,4 +53,5 @@ object AppGraph : KoinComponent {
     val directory: ReciterDirectory by inject()
     val attribution: AttributionRepository by inject()
     val duas: DuasRepository by inject()
+    val stories: StoriesRepository by inject()
 }
