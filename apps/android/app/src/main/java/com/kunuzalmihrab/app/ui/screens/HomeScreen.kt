@@ -147,6 +147,7 @@ fun HomeScreen(
     val next = slots.firstOrNull { it.at > now }
     val previous = slots.lastOrNull { it.at <= now }
 
+    val colors = mihrabColors
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val density = LocalDensity.current
         val screenHeight = maxHeight
