@@ -31,7 +31,7 @@ object ArabicSearch {
             .replace('ى', 'ي')
             .replace('ؤ', 'و')
             .replace('ئ', 'ي')
-            .replace('ء', "")
+            .replace("ء", "")
         return text.replace(Regex("\\s+"), " ").trim()
     }
 }
