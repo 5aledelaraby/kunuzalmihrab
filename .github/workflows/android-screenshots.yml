@@ -444,6 +444,22 @@ jobs:
             adb shell input keyevent KEYCODE_BACK
             sleep 3
 
+            # إذاعة القرآن: a station is chosen and the sound is proven from the log and the media
+            # session, not from the card looking right.
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'إذاعة القرآن' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "radio tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: إذاعة القرآن"; fi
+            sleep 6
+            adb exec-out screencap -p > shots/08ae-radio.png
+            echo "radio nodes:"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{3,50}"' | head -10
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'تلاوات منوّعة' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "mixed station [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: تلاوات منوّعة"; fi
+            sleep 10
+            adb exec-out screencap -p > shots/08af-radio-playing.png
+            echo "radio log:"; adb logcat -d | grep -E "mihrab.radio" | tail -4
+            echo "media session:"; adb shell dumpsys media_session 2>/dev/null | grep -E "state=PlaybackState|description=" | head -4
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
+            adb shell input keyevent KEYCODE_BACK
+            sleep 3
+
             adb shell input tap 108 2248
             sleep 4
             adb exec-out screencap -p > shots/09-more.png

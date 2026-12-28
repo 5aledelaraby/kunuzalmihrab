@@ -2,6 +2,7 @@ package com.kunuzalmihrab.app.ui.screens
 
 import android.content.ComponentName
 import android.content.Context
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -161,6 +162,9 @@ fun RadioScreen(onBack: () -> Unit) {
         }
         track = next
         note = null
+        // The station's own record: which file was chosen for which station, so "it plays" can be
+        // read from the log instead of guessed from a picture.
+        Log.i("mihrab.radio", "station=${station?.title} reciter=${next.reciterName} surah=${next.surah} url=${next.url}")
         player.setMediaItem(
             MediaItem.Builder()
                 .setUri(next.url)
