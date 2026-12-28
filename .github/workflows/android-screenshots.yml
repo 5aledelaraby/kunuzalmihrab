@@ -8,9 +8,13 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag holding the native APK
-        required: true
+        description: Release tag holding the native APK (used when run_id is empty)
+        required: false
         default: android-native-0.2.1-9
+      run_id:
+        description: Build run whose apk-* artifact holds the APK (takes precedence over tag)
+        required: false
+        default: ""
 
 jobs:
   shots:
@@ -21,7 +25,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p apk shots
-          gh release download "${{ inputs.tag }}" --repo "${{ github.repository }}" --pattern '*.apk' --dir apk
+          if [ -n "${{ inputs.run_id }}" ]; then
+            gh run download "${{ inputs.run_id }}" --repo "${{ github.repository }}" --pattern 'apk-*' --dir apk-run
+            find apk-run -name '*.apk' -exec cp {} apk/ \;
+          else
+            gh release download "${{ inputs.tag }}" --repo "${{ github.repository }}" --pattern '*.apk' --dir apk
+          fi
           ls -l apk
 
       - name: Enable KVM

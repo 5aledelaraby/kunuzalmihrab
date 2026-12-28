@@ -104,6 +104,17 @@ jobs:
           ls -l "$apk"
           du -h "$apk"
 
+      # The APK also travels as a run artifact. A release upload that stalls used to leave nothing to
+      # install, which is what the capture job needs; this keeps a built and signed APK reachable even
+      # when the release step is the thing that failed.
+      - name: Keep the APK as a run artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-${{ inputs.version_name }}-${{ github.run_number }}
+          path: ${{ env.APK }}
+          retention-days: 3
+          if-no-files-found: error
+
       - name: Publish the release
         if: inputs.publish == 'yes'
         env:
