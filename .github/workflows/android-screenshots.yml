@@ -288,6 +288,7 @@ jobs:
 
 
 
+
             # From here on every section is opened from a fresh hub, one self-contained line per step:
             # the runner runs each line in its own shell, so a helper function cannot survive, and a
             # missed tap used to leave the app somewhere else and make the rest of the audit pictures of
@@ -450,6 +451,19 @@ jobs:
             for attempt in 1 2 3; do b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'حديثاً' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); [ -n "$b" ] && break; adb shell input swipe 540 1700 540 900 300; sleep 2; done; echo "first collection [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo 'not found: first collection'; fi
             sleep 10; adb exec-out screencap -p > shots/08at-hadith-collection.png
             echo 'hadith page nodes:'; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,60}"' | head -10
+
+            # فيديو الآيات
+            adb shell am force-stop com.kunuzalmihrab.app.beta; sleep 2; adb shell am start -a android.intent.action.VIEW -d 'mihrab://sections' >/dev/null 2>&1; sleep 6
+            for attempt in 1 2 3; do b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'text="فيديو الآيات"' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); [ -n "$b" ] && break; adb shell input swipe 540 1700 540 900 300; sleep 2; done; echo "video tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo 'not found: video tile'; fi
+            sleep 6; adb exec-out screencap -p > shots/08ax-video-form.png
+            echo 'video form nodes:'; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,60}"' | head -10
+            for attempt in 1 2 3; do b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'text="أنشئ الفيديو"' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); [ -n "$b" ] && break; adb shell input swipe 540 1700 540 900 300; sleep 2; done; echo "render button [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo 'not found: render button'; fi
+            sleep 75
+            sleep 2; adb exec-out screencap -p > shots/08ay-video-ready.png
+            echo 'video result nodes:'; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,60}"' | head -10
+            echo 'video log:'; adb logcat -d | grep -E 'mihrab.video' | tail -4
+            adb root >/dev/null 2>&1; sleep 3; adb shell ls /data/data/com.kunuzalmihrab.app.beta/files/video 2>&1 | tail -3
+            adb pull /data/data/com.kunuzalmihrab.app.beta/files/video shots/video 2>&1 | tail -2; ls -l shots/video
 
             # الموسوعة
             adb shell am force-stop com.kunuzalmihrab.app.beta; sleep 2; adb shell am start -a android.intent.action.VIEW -d 'mihrab://sections' >/dev/null 2>&1; sleep 6
