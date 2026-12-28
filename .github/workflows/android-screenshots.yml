@@ -283,7 +283,7 @@ jobs:
             # this build does not read, so the app is stopped first and the link starts it fresh.
             adb shell am force-stop com.kunuzalmihrab.app.beta
             sleep 2
-            adb shell am start -a android.intent.action.VIEW -d 'mihrab://place/sections' 2>&1 | tail -1
+            adb shell am start -a android.intent.action.VIEW -d 'mihrab://sections' 2>&1 | tail -1
             sleep 6
             adb exec-out screencap -p > shots/08h-sections.png
             echo "sections listed:"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{3,44}"' | head -14
@@ -321,24 +321,24 @@ jobs:
             # The three sections added in 1.1.17, each opened from the hub by its own tile text.
             adb shell am force-stop com.kunuzalmihrab.app.beta
             sleep 2
-            adb shell am start -a android.intent.action.VIEW -d 'mihrab://place/sections' 2>&1 | tail -1
+            adb shell am start -a android.intent.action.VIEW -d 'mihrab://sections' 2>&1 | tail -1
             sleep 6
-            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'تعليم التجويد' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo tajweed tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: تعليم التجويد"; fi
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'تعليم التجويد' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "tajweed tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: تعليم التجويد"; fi
             sleep 6
             adb exec-out screencap -p > shots/08o-tajweed.png
-            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'ما هو التجويد' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo first lesson [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: ما هو التجويد"; fi
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'ما هو التجويد' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "first lesson [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: ما هو التجويد"; fi
             sleep 5
             adb exec-out screencap -p > shots/08o2-tajweed-lesson.png
             adb shell input keyevent KEYCODE_BACK
             sleep 2
             adb shell input keyevent KEYCODE_BACK
             sleep 3
-            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'ختمة القرآن' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo khatma tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: ختمة القرآن"; fi
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'ختمة القرآن' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "khatma tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: ختمة القرآن"; fi
             sleep 6
             adb exec-out screencap -p > shots/08p-khatma.png
             adb shell input keyevent KEYCODE_BACK
             sleep 3
-            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'التاريخ الهجري' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo hijri tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: التاريخ الهجري"; fi
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'التاريخ الهجري' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "hijri tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: التاريخ الهجري"; fi
             sleep 5
             adb exec-out screencap -p > shots/08q-hijri.png
             echo "hijri nodes:"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{3,50}"' | head -10
@@ -350,17 +350,17 @@ jobs:
             # أسماء الله الحسنى and الأذكار, both from the site's own pages.
             adb shell am force-stop com.kunuzalmihrab.app.beta
             sleep 2
-            adb shell am start -a android.intent.action.VIEW -d 'mihrab://place/sections' 2>&1 | tail -1
+            adb shell am start -a android.intent.action.VIEW -d 'mihrab://sections' 2>&1 | tail -1
             sleep 6
-            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'أسماء الله الحسنى' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo names tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: أسماء الله الحسنى"; fi
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'أسماء الله الحسنى' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "names tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: أسماء الله الحسنى"; fi
             sleep 6
             adb exec-out screencap -p > shots/08r-names.png
             adb shell input keyevent KEYCODE_BACK
             sleep 3
-            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'الأذكار' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo adhkar tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: الأذكار"; fi
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'الأذكار' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "adhkar tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: الأذكار"; fi
             sleep 5
             adb exec-out screencap -p > shots/08s-adhkar.png
-            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'أذكار الصباح' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo adhkar morning [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: أذكار الصباح"; fi
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'أذكار الصباح' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "adhkar morning [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: أذكار الصباح"; fi
             sleep 5
             adb exec-out screencap -p > shots/08t-adhkar-items.png
             adb shell input tap 540 900

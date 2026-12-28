@@ -239,15 +239,7 @@ fun HomeScreen(
                 ) {
                     Icon(Icons.Outlined.GridView, contentDescription = null, tint = Brand.Gold, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(12.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text("الأقسام", style = MaterialTheme.typography.titleSmall, color = colors.text)
-                        Text(
-                            "أقسام الموقع، واحدة واحدة",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = colors.textMuted,
-                            maxLines = 1,
-                        )
-                    }
+                    Text("الأقسام", style = MaterialTheme.typography.titleSmall, color = colors.text, modifier = Modifier.weight(1f))
                 }
             }
             Spacer(Modifier.height(12.dp))
