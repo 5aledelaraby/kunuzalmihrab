@@ -459,11 +459,13 @@ jobs:
             sleep 6; adb exec-out screencap -p > shots/08ax-video-form.png
             echo 'video form nodes:'; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,60}"' | head -10
             for attempt in 1 2 3 4 5 6; do b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'text="أنشئ الفيديو"' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); [ -n "$b" ] && break; adb shell input swipe 540 1900 540 500 300; sleep 2; done; echo "render button [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo 'not found: render button'; fi
-            sleep 75
+            for wait in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18; do adb logcat -d | grep -q 'mihrab.video: rendered' && break; sleep 20; done; echo 'video wait done'
+            echo 'video log:'; adb logcat -d | grep -E 'mihrab.video' | tail -8
             sleep 2; adb exec-out screencap -p > shots/08ay-video-ready.png
             echo 'video result nodes:'; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,60}"' | head -10
             echo 'video log:'; adb logcat -d | grep -E 'mihrab.video' | tail -4
             adb root >/dev/null 2>&1; sleep 3; adb shell ls /data/data/com.kunuzalmihrab.app.beta/files/video 2>&1 | tail -3
+            adb shell 'ls -l /data/data/com.kunuzalmihrab.app.beta/files/video'
             adb pull /data/data/com.kunuzalmihrab.app.beta/files/video shots/video 2>&1 | tail -2; ls -l shots/video
 
             # الموسوعة

@@ -121,6 +121,10 @@ class AyahVideoEncoder {
             encoder.start()
             val info = MediaCodec.BufferInfo()
             val frames = ((totalMs * frameRate) / 1000L).toInt().coerceAtLeast(1)
+            Log.i(
+                "mihrab.video",
+                "start ${request.outFile.name} ms=$totalMs frames=$frames ${width}x$height audio=${pcm.samples.size}",
+            )
 
             for (frame in 0 until frames) {
                 if (cancelled()) throw Cancelled()
@@ -161,6 +165,7 @@ class AyahVideoEncoder {
                     }
                 }
                 if (frame % 15 == 0) onProgress(0.15f + 0.80f * frame / frames)
+                if (frame % 300 == 0) Log.i("mihrab.video", "frame $frame/$frames")
             }
 
             // Flush the encoder.
