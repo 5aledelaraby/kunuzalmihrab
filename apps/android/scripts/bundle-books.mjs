@@ -107,75 +107,67 @@ rmSync(contentsDir, { recursive: true, force: true });
 mkdirSync(packDir, { recursive: true });
 mkdirSync(contentsDir, { recursive: true });
 
-/** The bytes of one pack: the segment's text files hold its packs one after another. */
-const buffers = new Map();
-function segmentFiles(id) {
-  const key = `files:${id}`;
-  if (!buffers.has(key)) {
-    const dir = join(from, `seg-${id}`);
-    const files = readdirSync(dir)
-      .filter((f) => /^text-\d+\.bin$/.test(f))
-      .sort((a, b) => Number(/\d+/.exec(a)?.[0]) - Number(/\d+/.exec(b)?.[0]));
-    buffers.set(key, { dir, files, offsets: null });
-  }
-  return buffers.get(key);
-}
+/**
+ * The packs are written one segment at a time, reading each of its text files exactly once and never
+ * holding more than one of them: a first version kept every slice in memory and the runner killed the
+ * job for it, which is why this loop is written the long way round.
+ */
+const firstIndexOf = (id) => starts.findIndex((value, index) => segmentOf[index] === id);
 
-function firstIndexOf(id) {
-  return starts.findIndex((s, i) => segmentOf[i] === id);
-}
-
-/** Reads one pack out of a segment's text files, which are the packs laid end to end. */
-function readPack(segment, index, size) {
-  const key = `pack:${segment.id}:${index}`;
-  const known = buffers.get(key);
-  if (known) return known;
-  const { dir, files } = segmentFiles(segment.id);
-  let offset = segment.packs.slice(0, index).reduce((n, s) => n + s, 0);
-  let bytes = null;
-  for (const file of files) {
-    const buf = readFileSync(join(dir, file));
-    if (offset >= buf.length) {
-      offset -= buf.length;
-      continue;
-    }
-    bytes = buf.subarray(offset, offset + size);
-    break;
-  }
-  if (!bytes) throw new Error(`data/books: no pack ${segment.id}/${index}`);
-  buffers.set(key, bytes);
-  return bytes;
+const wanted = new Map();
+for (const index of summary.packs) {
+  const id = segmentOf[index];
+  if (!wanted.has(id)) wanted.set(id, new Set());
+  wanted.get(id).add(index - firstIndexOf(id));
 }
 
 let written = 0;
-for (const index of summary.packs) {
-  const id = segmentOf[index];
-  const segment = manifest.segments.find((s) => s.id === id);
-  const withinSegment = index - firstIndexOf(id);
-  const bytes = readPack(segment, withinSegment, sizes[index]);
-  writeFileSync(join(packDir, `${index}.bin`), bytes);
-  written += bytes.length;
+for (const segment of manifest.segments) {
+  const wantedHere = wanted.get(segment.id);
+  if (!wantedHere || wantedHere.size === 0) continue;
+  const dir = join(from, `seg-${segment.id}`);
+  const files = readdirSync(dir)
+    .filter((f) => /^text-\d+\.bin$/.test(f))
+    .sort((a, b) => Number(/\d+/.exec(a)?.[0]) - Number(/\d+/.exec(b)?.[0]));
+  const first = firstIndexOf(segment.id);
+  let fileIndex = 0;
+  let buffer = readFileSync(join(dir, files[fileIndex]));
+  let at = 0;
+  for (const [i, size] of segment.packs.entries()) {
+    if (at === buffer.length) {
+      fileIndex += 1;
+      buffer = readFileSync(join(dir, files[fileIndex]));
+      at = 0;
+    }
+    if (wantedHere.has(i)) {
+      const bytes = buffer.subarray(at, at + size);
+      writeFileSync(join(packDir, `${first + i}.bin`), bytes);
+      written += bytes.length;
+    }
+    at += size;
+  }
 }
 
-const wanted = new Set(summary.shelves);
+/** The table of contents of every shelf the bundled books belong to. */
+const wantedShelves = new Set(summary.shelves);
 let shelfIndex = 0;
 for (const segment of manifest.segments) {
-  const first = shelfIndex;
-  const last = shelfIndex + segment.shelves.length;
-  if ([...wanted].some((s) => s >= first && s < last)) {
+  const firstShelf = shelfIndex;
+  const lastShelf = shelfIndex + segment.shelves.length;
+  if ([...wantedShelves].some((shelf) => shelf >= firstShelf && shelf < lastShelf)) {
     // A segment's contents.bin holds every shelf's table of contents end to end, in order.
     const all = readFileSync(join(from, `seg-${segment.id}`, "contents.bin"));
     let offset = 0;
-    let index = first;
+    let index = firstShelf;
     for (const size of segment.shelves) {
-      if (wanted.has(index)) {
+      if (wantedShelves.has(index)) {
         writeFileSync(join(contentsDir, `${index}.bin`), all.subarray(offset, offset + size));
       }
       offset += size;
       index += 1;
     }
   }
-  shelfIndex = last;
+  shelfIndex = lastShelf;
 }
 
 writeFileSync(join(assets, "bundled.json"), JSON.stringify(summary));
