@@ -152,9 +152,11 @@ class QuranStore(private val context: Context) {
      */
     fun randomAyah(minWords: Int = 6): AyahRow? =
         database.rawQuery(
-            "SELECT surah, ayah, uthmani, translation FROM ayahs WHERE length(uthmani) > ? " +
+            // The floor is inlined as a number: bound as a string, SQLite compares an INTEGER column
+            // with TEXT and every row fails the test, which is why the quiz found no question at all.
+            "SELECT surah, ayah, uthmani, translation FROM ayahs WHERE length(uthmani) > ${minWords * 4} " +
                 "ORDER BY RANDOM() LIMIT 1",
-            arrayOf((minWords * 4).toString()),
+            null,
         ).use { cursor ->
             if (!cursor.moveToFirst()) null
             else AyahRow(cursor.getInt(0), cursor.getInt(1), cursor.getString(2), cursor.getString(3))

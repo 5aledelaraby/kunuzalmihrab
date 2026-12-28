@@ -136,7 +136,7 @@ fun ReaderScreen(number: Int, startAyah: Int = 0, onBack: () -> Unit, onListen: 
             attempts += 1
         }
         listState.scrollToItem(index)
-        android.util.Log.i("mihrab.reader", "startAyah=$startAyah index=$index total=${listState.layoutInfo.totalItemsCount} first=${listState.firstVisibleItemIndex}")
+        android.util.Log.i("mihrab.reader", "surah=$number startAyah=$startAyah index=$index total=${listState.layoutInfo.totalItemsCount} first=${listState.firstVisibleItemIndex}")
     }
 
     LaunchedEffect(number, ayahs.size) {
