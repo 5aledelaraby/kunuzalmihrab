@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -150,6 +151,7 @@ fun MushafPageScreen(
     val colors = mihrabColors
     val context = LocalContext.current
     val listState = rememberLazyListState()
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
 
     var currentPage by remember { mutableIntStateOf(page) }
     var verses by remember { mutableStateOf(emptyList<AyahRow>()) }
@@ -224,10 +226,11 @@ fun MushafPageScreen(
         val voice = reciter ?: return
         val first = verses.firstOrNull() ?: return
         note = null
+        scope.launch {
         val windows = AppGraph.timing.windows(voice.id, first.surah)
         if (windows == null) {
             note = "توقيت الآيات غير متاح الآن، فالصفحة لا تعرف أي آية تُتلى."
-            return
+            return@launch
         }
         val local = AppGraph.downloads.file(voice.id, first.surah)
         player.setMediaItem(
@@ -244,6 +247,7 @@ fun MushafPageScreen(
         player.prepare()
         windows.firstOrNull { it.ayah == first.ayah }?.let { player.seekTo(it.startMs) }
         player.play()
+        }
     }
 
     Column(Modifier.fillMaxSize()) {
