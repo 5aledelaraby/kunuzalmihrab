@@ -2,6 +2,7 @@ package com.kunuzalmihrab.app.data.books
 
 import android.content.Context
 import android.util.Log
+import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
@@ -77,8 +78,35 @@ class BookDownloads(private val context: Context) {
 
     private fun contentsFile(shelf: Int): File = File(File(context.filesDir, "books/c"), "$shelf.bin")
 
+    /**
+     * The packs that ship inside the APK. The library's text is bundled at build time (see
+     * scripts/bundle-books.mjs), so a book whose packs are all here opens with no connection at all;
+     * anything outside the bundle still downloads exactly as it did before.
+     */
+    private val bundled: Set<Int> by lazy {
+        runCatching {
+            val body = context.assets.open("books/bundled.json").bufferedReader().use { it.readText() }
+            val array = JSONObject(body).optJSONArray("packs") ?: return@runCatching emptySet<Int>()
+            (0 until array.length()).map { array.optInt(it) }.toSet()
+        }.getOrDefault(emptySet())
+    }
+
+    fun isBundled(pack: Int): Boolean = bundled.contains(pack)
+
+    private fun hasAsset(path: String): Boolean =
+        runCatching { context.assets.open(path).close(); true }.getOrDefault(false)
+
+    private fun copyAsset(path: String, target: File) {
+        target.parentFile?.mkdirs()
+        context.assets.open(path).use { input ->
+            java.io.FileOutputStream(target).use { output -> input.copyTo(output) }
+        }
+    }
+
     fun isDownloaded(book: BookRow, packs: List<Int>): Boolean =
-        packs.isNotEmpty() && packs.all { packFile(it).exists() } && contentsFile(book.shelf).exists()
+        packs.isNotEmpty() &&
+            packs.all { packFile(it).exists() || isBundled(it) } &&
+            (contentsFile(book.shelf).exists() || hasAsset("books/c/" + book.shelf + ".bin"))
 
     fun packFile(pack: Int): File = File(File(context.filesDir, "books/t"), "$pack.bin")
 
@@ -87,7 +115,9 @@ class BookDownloads(private val context: Context) {
         val target = contentsFile(book.shelf)
         if (target.exists()) return@withContext target
         runCatching {
-            fetch("https://kunuzalmihrab.com/data/books/c/${book.shelf}.bin", target)
+            val asset = "books/c/" + book.shelf + ".bin"
+            if (hasAsset(asset)) copyAsset(asset, target)
+            else fetch("https://kunuzalmihrab.com/data/books/c/${book.shelf}.bin", target)
             target
         }.onFailure {
             Log.w(TAG, "contents failed for shelf ${book.shelf}: ${it.javaClass.simpleName}: ${it.message}")
@@ -102,7 +132,8 @@ class BookDownloads(private val context: Context) {
             for (pack in packs) {
                 val target = packFile(pack)
                 if (!target.exists()) {
-                    fetch("https://kunuzalmihrab.com/data/books/t/$pack.bin", target)
+                    if (isBundled(pack)) copyAsset("books/t/$pack.bin", target)
+                    else fetch("https://kunuzalmihrab.com/data/books/t/$pack.bin", target)
                 }
                 done += 1
                 bytes += target.length()

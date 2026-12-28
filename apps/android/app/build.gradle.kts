@@ -42,6 +42,12 @@ android {
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
     }
+
+    androidResources {
+        // The library's packs are gzip already; compressing them again in the APK only costs the
+        // build time and saves nothing.
+        noCompress += "bin"
+    }
 }
 
 kotlin {

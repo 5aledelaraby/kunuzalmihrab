@@ -25,6 +25,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -36,6 +37,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
 import com.kunuzalmihrab.app.R
+import com.kunuzalmihrab.app.ui.components.MihrabBackdrop
 import com.kunuzalmihrab.app.ui.components.OfflineBar
 import com.kunuzalmihrab.app.ui.components.rememberOnline
 import com.kunuzalmihrab.app.ui.screens.HomeScreen
@@ -162,7 +164,9 @@ fun MihrabApp(startLink: String? = null) {
     BackHandler(enabled = backStack.size > 1) { goBack() }
 
     Box(Modifier.fillMaxSize()) {
+    MihrabBackdrop()
     Scaffold(
+        containerColor = Color.Transparent,
         bottomBar = {
             Column {
                 // Reading, listening to downloaded audio and the books already on the phone all
@@ -206,7 +210,16 @@ fun MihrabApp(startLink: String? = null) {
             modifier = Modifier.padding(innerPadding),
             onBack = { goBack() },
             entryProvider = entryProvider {
-                entry<HomeKey> { HomeScreen(onOpenSurah = { number, ayah -> openSurah(number, ayah) }) }
+                entry<HomeKey> {
+                    HomeScreen(
+                        onOpenSurah = { number, ayah -> openSurah(number, ayah) },
+                        onOpenPlayer = { surah, name ->
+                            stacks[Destination.Quran.ordinal].add(PlayerKey(surah, name))
+                            currentName = Destination.Quran.name
+                        },
+                        onOpenMore = { currentName = Destination.More.name },
+                    )
+                }
                 entry<QuranKey> { QuranScreen(onOpenSurah = { number -> backStack.add(SurahKey(number)) }) }
                 entry<SearchKey> { SearchScreen() }
                 entry<LibraryKey> {

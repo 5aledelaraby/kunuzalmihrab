@@ -92,4 +92,31 @@
     <string name="player_repeat_from">من الآية</string>
     <string name="player_repeat_to">إلى الآية</string>
     <string name="player_repeat_unavailable">تعذّر تحميل توقيت الآيات. التكرار يحتاج اتصالًا مرة واحدة لكل سورة وقارئ.</string>
+
+    <string name="home_goal_chip">هدف اليوم %1$s من %2$s</string>
+    <string name="home_next_prayer">الصلاة القادمة · %1$s %2$s</string>
+    <string name="home_remaining">الوقت المتبقي</string>
+    <string name="home_swipe_up">اسحب لأعلى</string>
+    <string name="home_sheet_title">مواقيت الصلاة</string>
+    <string name="home_place_unset">لم يُحدَّد الموقع</string>
+    <string name="home_place_prompt">مواقيت الصلاة تحتاج موقعك</string>
+    <string name="home_place_prompt_body">حدّد موقعك مرة واحدة ليحسب التطبيق المواقيت على جهازك دون إنترنت.</string>
+    <string name="home_place_action">حدّد موقعك من الإعدادات</string>
+    <string name="home_verse_of_day">آية اليوم</string>
+    <string name="home_verse_source">سورة %1$s · الآية %2$s</string>
+    <string name="home_activity">النشاط</string>
+    <string name="home_continue">متابعة القراءة</string>
+    <string name="home_continue_at">%1$s · الآية %2$s</string>
+    <string name="home_continue_empty">ابدأ من الفاتحة</string>
+    <string name="home_listen">آخر استماع</string>
+    <string name="home_listen_at">%1$s · %2$s</string>
+    <string name="home_listen_empty">لم تستمع بعد</string>
+    <string name="home_goal">هدف اليوم</string>
+    <string name="prayer_fajr">الفجر</string>
+    <string name="prayer_sunrise">الشروق</string>
+    <string name="prayer_dhuhr">الظهر</string>
+    <string name="prayer_asr">العصر</string>
+    <string name="prayer_maghrib">المغرب</string>
+    <string name="prayer_isha">العشاء</string>
+    <string name="library_bundled">على جهازك</string>
 </resources>

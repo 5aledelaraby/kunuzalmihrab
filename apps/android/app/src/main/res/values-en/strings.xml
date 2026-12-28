@@ -83,4 +83,31 @@
     <string name="player_repeat_from">From verse</string>
     <string name="player_repeat_to">To verse</string>
     <string name="player_repeat_unavailable">Verse timings could not be loaded. Repeating needs a connection once per surah and reciter.</string>
+
+    <string name="home_goal_chip">Today's goal %1$s of %2$s</string>
+    <string name="home_next_prayer">Next prayer · %1$s %2$s</string>
+    <string name="home_remaining">Time remaining</string>
+    <string name="home_swipe_up">Swipe up</string>
+    <string name="home_sheet_title">Prayer times</string>
+    <string name="home_place_unset">No place set</string>
+    <string name="home_place_prompt">Prayer times need your place</string>
+    <string name="home_place_prompt_body">Set your place once and the app works the times out on the phone, with no connection.</string>
+    <string name="home_place_action">Set your place in settings</string>
+    <string name="home_verse_of_day">Verse of the day</string>
+    <string name="home_verse_source">%1$s · verse %2$s</string>
+    <string name="home_activity">Activity</string>
+    <string name="home_continue">Continue reading</string>
+    <string name="home_continue_at">%1$s · verse %2$s</string>
+    <string name="home_continue_empty">Start from Al-Fatiha</string>
+    <string name="home_listen">Last listened</string>
+    <string name="home_listen_at">%1$s · %2$s</string>
+    <string name="home_listen_empty">Nothing listened yet</string>
+    <string name="home_goal">Today's goal</string>
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="library_bundled">On your phone</string>
 </resources>

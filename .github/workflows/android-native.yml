@@ -44,6 +44,9 @@ jobs:
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       CERT_SHA256: "A8:B1:4D:30:6F:29:DB:CC:F3:9B:5A:6D:33:48:9D:03:61:F0:CF:EC:EE:56:AC:C5:6C:C1:86:06:58:26:8A:D8"
+      # How much of the library's text travels inside the APK, in MB. The app is kept well under
+      # 200 MB so the next round has room; the rest of the library still downloads on demand.
+      BUNDLE_BOOKS_MB: "155"
     steps:
       - uses: actions/checkout@v4
 
@@ -61,6 +64,12 @@ jobs:
           "$sdk/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" > /dev/null
           "$sdk/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.1.0" > /dev/null \
             || echo "::warning::build-tools 36.1.0 is not in this image; Gradle uses the build-tools it has"
+
+      - name: Bundle the library into the app
+        run: |
+          node apps/android/scripts/bundle-books.mjs --mb "$BUNDLE_BOOKS_MB"
+          du -sh apps/android/app/src/main/assets/books
+          du -sh apps/android/app/src/main/assets/books/t apps/android/app/src/main/assets/books/c
 
       - name: Build the release APK
         working-directory: apps/android

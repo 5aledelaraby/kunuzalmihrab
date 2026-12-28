@@ -28,6 +28,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.kunuzalmihrab.app.data.books.BookCatalogue
@@ -122,7 +123,13 @@ fun LibraryScreen(onOpenBook: (BookRow, Int) -> Unit = { _, _ -> }) {
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 items(shown, key = { it.slug }) { book ->
-                    BookLine(book) { onOpenBook(book, 0) }
+                    // A book whose packs ship inside the APK reads with no connection from the first
+                    // open; everything else is still a download, and the row says which it is.
+                    val bundled = remember(book.slug) {
+                        val packs = catalogue.packsFor(book)
+                        packs.isNotEmpty() && packs.all { AppGraph.bookDownloads.isBundled(it) }
+                    }
+                    BookLine(book, bundled) { onOpenBook(book, 0) }
                 }
             }
         }
@@ -130,7 +137,7 @@ fun LibraryScreen(onOpenBook: (BookRow, Int) -> Unit = { _, _ -> }) {
 }
 
 @Composable
-private fun BookLine(book: BookRow, onClick: () -> Unit) {
+private fun BookLine(book: BookRow, bundled: Boolean, onClick: () -> Unit) {
     val colors = mihrabColors
     Column(
         Modifier
@@ -152,6 +159,10 @@ private fun BookLine(book: BookRow, onClick: () -> Unit) {
             if (book.volumes > 1) {
                 if (isNotEmpty()) append(" · ")
                 append("${number(book.volumes)} مجلد")
+            }
+            if (bundled) {
+                if (isNotEmpty()) append(" · ")
+                append(stringResource(R.string.library_bundled))
             }
         }
         if (detail.isNotEmpty()) Text(
