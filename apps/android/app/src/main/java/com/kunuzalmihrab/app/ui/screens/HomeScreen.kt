@@ -6,6 +6,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
@@ -40,6 +41,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.KeyboardArrowUp
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material3.FilterChip
@@ -113,6 +115,7 @@ fun HomeScreen(
     onOpenSurah: (Int, Int) -> Unit,
     onOpenPlayer: (Int, String) -> Unit = { _, _ -> },
     onOpenMore: () -> Unit = {},
+    onOpenSections: () -> Unit = {},
 ) {
     val repository = AppGraph.dashboard
     val state by repository.state.collectAsStateWithLifecycle(initialValue = DashboardState())
@@ -219,6 +222,30 @@ fun HomeScreen(
                             if (listening != null) onOpenPlayer(listening.surah, listening.surahName)
                         },
                     )
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+            Reveal(shown, 460) {
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(Brand.Gold.copy(alpha = 0.10f))
+                        .border(1.dp, Brand.Gold.copy(alpha = 0.38f), RoundedCornerShape(18.dp))
+                        .clickable(onClick = onOpenSections)
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icons.Outlined.GridView, contentDescription = null, tint = Brand.Gold, modifier = Modifier.size(20.dp))
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("الأقسام", style = MaterialTheme.typography.titleSmall, color = colors.text)
+                        Text(
+                            "الحفظ والتسميع، والبحث، وأقسام الموقع واحدة واحدة",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colors.textMuted,
+                        )
+                    }
                 }
             }
             Spacer(Modifier.height(12.dp))

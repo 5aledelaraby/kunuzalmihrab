@@ -44,7 +44,9 @@ import com.kunuzalmihrab.app.ui.components.rememberOnline
 import com.kunuzalmihrab.app.ui.screens.HomeScreen
 import com.kunuzalmihrab.app.ui.screens.BookReaderScreen
 import com.kunuzalmihrab.app.ui.screens.LibraryScreen
+import com.kunuzalmihrab.app.ui.screens.MemorisationScreen
 import com.kunuzalmihrab.app.ui.screens.MoreScreen
+import com.kunuzalmihrab.app.ui.screens.SectionsScreen
 import com.kunuzalmihrab.app.ui.screens.QuranScreen
 import com.kunuzalmihrab.app.ui.screens.SearchScreen
 import com.kunuzalmihrab.app.ui.screens.PlayerScreen
@@ -71,6 +73,14 @@ data object LibraryKey : NavKey
 
 @Serializable
 data object MoreKey : NavKey
+
+/** The index of every section that works. */
+@Serializable
+data object SectionsKey : NavKey
+
+/** الحفظ والتسميع. */
+@Serializable
+data object MemorisationKey : NavKey
 
 /**
  * One surah, opened inside the Quran place. The number travels in the key, so the page restores; the
@@ -108,6 +118,8 @@ private val navConfiguration = SavedStateConfiguration {
             subclass(SearchKey::class)
             subclass(LibraryKey::class)
             subclass(MoreKey::class)
+            subclass(SectionsKey::class)
+            subclass(MemorisationKey::class)
             subclass(SurahKey::class)
             subclass(BookKey::class)
             subclass(PlayerKey::class)
@@ -225,6 +237,7 @@ fun MihrabApp(startLink: String? = null) {
                             currentName = Destination.Quran.name
                         },
                         onOpenMore = { currentName = Destination.More.name },
+                        onOpenSections = { backStack.add(SectionsKey) },
                     )
                     }
                 }
@@ -246,6 +259,28 @@ fun MihrabApp(startLink: String? = null) {
                     }
                 }
                 entry<MoreKey> { ScreenEnter { MoreScreen() } }
+                entry<SectionsKey> {
+                    ScreenEnter {
+                        SectionsScreen(
+                            onBack = { goBack() },
+                            onOpenSearch = { currentName = Destination.Search.name },
+                            onOpenMemorisation = { backStack.add(MemorisationKey) },
+                            onOpenQuran = { currentName = Destination.Quran.name },
+                            onOpenLibrary = { currentName = Destination.Library.name },
+                        )
+                    }
+                }
+                entry<MemorisationKey> {
+                    ScreenEnter {
+                        MemorisationScreen(
+                            onBack = { goBack() },
+                            onListen = { number, name ->
+                                stacks[Destination.Quran.ordinal].add(PlayerKey(number, name))
+                                currentName = Destination.Quran.name
+                            },
+                        )
+                    }
+                }
                 entry<SurahKey> { key ->
                     ReaderScreen(
                         number = key.number,

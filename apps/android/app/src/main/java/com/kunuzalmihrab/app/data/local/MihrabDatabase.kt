@@ -18,8 +18,10 @@ import androidx.room.RoomDatabase
         ListenMarkEntity::class,
         BookPositionEntity::class,
         BookMarkEntity::class,
+        MemorisedEntity::class,
+        RecitationEntity::class,
     ],
-    version = 6,
+    version = 7,
     exportSchema = true,
 )
 abstract class MihrabDatabase : RoomDatabase() {
@@ -31,4 +33,6 @@ abstract class MihrabDatabase : RoomDatabase() {
     abstract fun marks(): ReadMarkDao
 
     abstract fun bookMarks(): BookMarkDao
+
+    abstract fun memory(): MemoryDao
 }

@@ -10,6 +10,8 @@ import com.kunuzalmihrab.app.data.audio.ReciterCatalogue
 import com.kunuzalmihrab.app.data.QuranRepository
 import com.kunuzalmihrab.app.data.ReaderRepository
 import com.kunuzalmihrab.app.data.local.BookMarkDao
+import com.kunuzalmihrab.app.data.local.MemoryDao
+import com.kunuzalmihrab.app.data.memory.MemorisationRepository
 import com.kunuzalmihrab.app.data.local.BookmarkDao
 import com.kunuzalmihrab.app.data.prefs.SettingsRepository
 import org.koin.core.component.KoinComponent
@@ -32,4 +34,6 @@ object AppGraph : KoinComponent {
     val books: BookCatalogue by inject()
     val bookDownloads: BookDownloads by inject()
     val bookReader: BookReader by inject()
+    val memory: MemoryDao by inject()
+    val memorisation: MemorisationRepository by inject()
 }

@@ -14,6 +14,8 @@ import com.kunuzalmihrab.app.data.ReaderRepository
 import com.kunuzalmihrab.app.data.local.ReadMarkDao
 import com.kunuzalmihrab.app.data.local.BookMarkDao
 import com.kunuzalmihrab.app.data.local.BookmarkDao
+import com.kunuzalmihrab.app.data.local.MemoryDao
+import com.kunuzalmihrab.app.data.memory.MemorisationRepository
 import com.kunuzalmihrab.app.data.local.MihrabDatabase
 import com.kunuzalmihrab.app.data.local.ProgressDao
 import com.kunuzalmihrab.app.data.prefs.SettingsRepository
@@ -33,6 +35,7 @@ val appModule = module {
     single<BookMarkDao> { get<MihrabDatabase>().bookMarks() }
     single<ProgressDao> { get<MihrabDatabase>().progress() }
     single<ReadMarkDao> { get<MihrabDatabase>().marks() }
+    single<MemoryDao> { get<MihrabDatabase>().memory() }
     single { SettingsRepository(androidContext()) }
     single { DashboardRepository(progress = get(), bookmarks = get(), marks = get()) }
     single { QuranStore(androidContext()) }
@@ -44,4 +47,5 @@ val appModule = module {
     single { BookCatalogue(androidContext()) }
     single { BookDownloads(androidContext()) }
     single { BookReader() }
+    single { MemorisationRepository(androidContext(), get(), get()) }
 }
