@@ -17,6 +17,7 @@ import com.kunuzalmihrab.app.data.local.BookmarkDao
 import com.kunuzalmihrab.app.data.local.MemoryDao
 import com.kunuzalmihrab.app.data.memory.MemorisationRepository
 import com.kunuzalmihrab.app.data.memory.QuizRepository
+import com.kunuzalmihrab.app.data.content.TajweedRepository
 import com.kunuzalmihrab.app.data.local.MihrabDatabase
 import com.kunuzalmihrab.app.data.local.ProgressDao
 import com.kunuzalmihrab.app.data.prefs.SettingsRepository
@@ -50,4 +51,5 @@ val appModule = module {
     single { BookReader() }
     single { MemorisationRepository(androidContext(), get(), get()) }
     single { QuizRepository(get()) }
+    single { TajweedRepository(androidContext()) }
 }
