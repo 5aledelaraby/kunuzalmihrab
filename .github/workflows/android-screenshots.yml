@@ -244,7 +244,7 @@ jobs:
             # the search field and the author line landed, and a wrong y opens the wrong book.
             # العبودية is nineteen pages, small enough to download in seconds on the emulator.
             adb shell uiautomator dump /sdcard/ui.xml 2>&1 | tail -1
-            b=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'العبودية' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/'); echo "book row bounds: $b"; set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 ))
+            b=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'العبودية' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/'); echo "book row bounds: $b"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo 'not found: book row'; fi
             sleep 25
             adb exec-out screencap -p > shots/08b-book.png
             # Measured from the previous capture: the contents icon is the leftmost action at x=71,
