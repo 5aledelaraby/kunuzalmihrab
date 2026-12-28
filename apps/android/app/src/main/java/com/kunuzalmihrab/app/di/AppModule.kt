@@ -21,6 +21,7 @@ import com.kunuzalmihrab.app.data.content.AdhkarRepository
 import com.kunuzalmihrab.app.data.content.AttributionRepository
 import com.kunuzalmihrab.app.data.content.DuasRepository
 import com.kunuzalmihrab.app.data.content.StoriesRepository
+import com.kunuzalmihrab.app.data.content.TajweedText
 import com.kunuzalmihrab.app.data.content.GuidesRepository
 import com.kunuzalmihrab.app.data.content.EncyclopediaRepository
 import com.kunuzalmihrab.app.data.content.HadithRepository
@@ -72,6 +73,7 @@ val appModule = module {
     single { DuasRepository(androidContext()) }
     single { StoriesRepository(androidContext()) }
     single { TopicsRepository(androidContext()) }
+    single { TajweedText(androidContext()) }
     single { GuidesRepository(androidContext()) }
     single { PagesRepository(androidContext()) }
     single { HadithRepository(androidContext()) }
