@@ -102,6 +102,8 @@ import java.util.Date
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.Headphones
 
 /**
  * The home screen: one immersive emerald screen built around the next prayer, with a sheet that pulls
@@ -116,6 +118,7 @@ fun HomeScreen(
     onOpenPlayer: (Int, String) -> Unit = { _, _ -> },
     onOpenMore: () -> Unit = {},
     onOpenSections: () -> Unit = {},
+    onOpenQuran: () -> Unit = {},
 ) {
     val repository = AppGraph.dashboard
     val state by repository.state.collectAsStateWithLifecycle(initialValue = DashboardState())
@@ -199,31 +202,27 @@ fun HomeScreen(
                 }
             }
             Spacer(Modifier.weight(1f))
+            // The Quran is the first thing on the screen, not one tile among two: his users told him
+            // they could not find their way to a surah, so the way in is the biggest thing here and it
+            // offers both doors — read, or listen — without a hunt.
             Reveal(shown, 380) {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    GlassTile(
-                        modifier = Modifier.weight(1f),
-                        title = stringResource(R.string.home_continue),
-                        body = state.reading?.let {
-                            stringResource(R.string.home_continue_at, it.surahName, number(it.ayah))
-                        } ?: stringResource(R.string.home_continue_empty),
-                        onClick = {
-                            val reading = state.reading
-                            onOpenSurah(reading?.surah ?: 1, reading?.ayah ?: 1)
-                        },
-                    )
-                    GlassTile(
-                        modifier = Modifier.weight(1f),
-                        title = stringResource(R.string.home_listen),
-                        body = state.listening?.let {
-                            stringResource(R.string.home_listen_at, it.reciter, it.surahName)
-                        } ?: stringResource(R.string.home_listen_empty),
-                        onClick = {
-                            val listening = state.listening
-                            if (listening != null) onOpenPlayer(listening.surah, listening.surahName)
-                        },
-                    )
-                }
+                QuranHeroCard(
+                    readingName = state.reading?.surahName,
+                    readingAyah = state.reading?.ayah,
+                    listeningName = state.listening?.surahName,
+                    listeningReciter = state.listening?.reciter,
+                    onRead = { onOpenQuran() },
+                    onListen = {
+                        val reading = state.reading
+                        val listening = state.listening
+                        if (listening != null) onOpenPlayer(listening.surah, listening.surahName)
+                        else onOpenSurah(reading?.surah ?: 1, reading?.ayah ?: 1)
+                    },
+                    onContinue = {
+                        val reading = state.reading
+                        onOpenSurah(reading?.surah ?: 1, reading?.ayah ?: 1)
+                    },
+                )
             }
             Spacer(Modifier.height(10.dp))
             Reveal(shown, 460) {
@@ -535,6 +534,104 @@ private fun QuietPrayerLine(name: String, time: String, onOpen: () -> Unit) {
 
 /** A glass panel: translucent, lit at its edge, floating over the aurora. */
 @Composable
+/**
+ * The Quran on the home screen: the way in, made the loudest thing here. Two doors — read from where
+ * he stopped, or listen — and the whole card also opens the 114, so no tap is a dead end.
+ */
+@Composable
+private fun QuranHeroCard(
+    readingName: String?,
+    readingAyah: Int?,
+    listeningName: String?,
+    listeningReciter: String?,
+    onRead: () -> Unit,
+    onListen: () -> Unit,
+    onContinue: () -> Unit,
+) {
+    val colors = mihrabColors
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(26.dp))
+            .background(
+                Brush.linearGradient(
+                    listOf(Color(0xFF0B3B34), Color(0xFF12594E), Color(0xFF0B3B34)),
+                ),
+            )
+            .border(1.dp, Brand.Gold.copy(alpha = 0.45f), RoundedCornerShape(26.dp))
+            .clickable(onClick = onContinue)
+            .padding(horizontal = 18.dp, vertical = 16.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = "القرآن الكريم",
+                style = MaterialTheme.typography.titleLarge,
+                color = colors.onPrimary,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.weight(1f),
+            )
+            Icon(
+                imageVector = Icons.AutoMirrored.Outlined.MenuBook,
+                contentDescription = null,
+                tint = Brand.Gold,
+                modifier = Modifier.size(26.dp),
+            )
+        }
+        Text(
+            text = readingName?.let { "توقفت عند $it ${readingAyah?.let { ayah -> number(ayah) } ?: ""}" }
+                ?: "١١٤ سورة، اقرأ أو استمع",
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.onPrimary.copy(alpha = 0.75f),
+            modifier = Modifier.padding(top = 4.dp),
+        )
+        Row(
+            Modifier.fillMaxWidth().padding(top = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            HeroButton(
+                modifier = Modifier.weight(1f),
+                label = "اقرأ",
+                icon = Icons.AutoMirrored.Outlined.MenuBook,
+                onClick = onRead,
+            )
+            HeroButton(
+                modifier = Modifier.weight(1f),
+                label = listeningReciter?.let { "استمع · $it" } ?: "استمع",
+                icon = Icons.Outlined.Headphones,
+                onClick = onListen,
+            )
+        }
+    }
+}
+
+@Composable
+private fun HeroButton(
+    modifier: Modifier = Modifier,
+    label: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(50))
+            .background(Brand.Gold.copy(alpha = 0.18f))
+            .border(1.dp, Brand.Gold.copy(alpha = 0.55f), RoundedCornerShape(50))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 11.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, contentDescription = null, tint = Brand.Gold, modifier = Modifier.size(18.dp))
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge,
+            color = Brand.Gold,
+            modifier = Modifier.padding(start = 8.dp),
+            maxLines = 1,
+        )
+    }
+}
+
 private fun GlassTile(modifier: Modifier, title: String, body: String, onClick: () -> Unit) {
     Column(
         modifier

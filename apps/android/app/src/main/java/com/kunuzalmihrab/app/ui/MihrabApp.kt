@@ -426,6 +426,7 @@ fun MihrabApp(startLink: String? = null) {
                         },
                         onOpenMore = { currentName = Destination.More.name },
                         onOpenSections = { backStack.add(SectionsKey) },
+                        onOpenQuran = { currentName = Destination.Quran.name },
                     )
                     }
                 }
