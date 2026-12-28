@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
+import android.graphics.RadialGradient
 import android.graphics.Shader
 import android.graphics.Typeface
 import com.kunuzalmihrab.app.data.AyahRow
@@ -107,18 +108,64 @@ class AyahVideoPainter(
      */
     fun draw(elapsedMs: Long, activeAyah: Int, totalMs: Long, progress: Boolean = true): Bitmap {
         ground()
+        // A band of light crossing the frame and a slow push-in on the words. A clip that only moves
+        // a highlight from verse to verse reads as a picture with a cursor on it; the travelling
+        // light is what makes a shared clip read as a clip.
+        val push = 1f + 0.05f * (elapsedMs.toFloat() / totalMs.coerceAtLeast(1L).toFloat()).coerceIn(0f, 1f)
+        val phase = (elapsedMs % 4_200L).toFloat() / 4_200f
+        val bandX = (-0.3f + 1.6f * phase) * width
+        canvas.drawRect(
+            0f,
+            0f,
+            width.toFloat(),
+            height.toFloat(),
+            Paint().apply {
+                shader = LinearGradient(
+                    bandX - width * 0.30f, 0f,
+                    bandX + width * 0.30f, height * 0.55f,
+                    intArrayOf(Color.TRANSPARENT, Color.parseColor("#2EE6C77D"), Color.TRANSPARENT),
+                    floatArrayOf(0f, 0.5f, 1f),
+                    Shader.TileMode.CLAMP,
+                )
+            },
+        )
+        canvas.save()
+        canvas.scale(push, push, width / 2f, height * 0.40f)
         // The verse block is measured first, then placed so its middle sits on the rings' centre.
         val blockHeight = lines.fold(0f) { total, block -> total + block.size * 62f * s + 26f * s }
         var y = (height * 0.40f - blockHeight / 2f + 48f * s).coerceAtLeast(140f * s)
         verses.forEachIndexed { index, verse ->
             val isActive = verse.ayah == activeAyah
             val paint = if (isActive) current else quiet
+            if (isActive) {
+                // A gold halo breathing behind the verse being recited, so the eye is led even in a
+                // clip watched with the sound off.
+                val pulse = 0.5f + 0.5f * kotlin.math.sin(elapsedMs / 300.0).toFloat()
+                val glowCentre = y + lines[index].size * 62f * s / 2f
+                val radius = width * 0.42f
+                canvas.drawCircle(
+                    width / 2f,
+                    glowCentre,
+                    radius,
+                    Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                        shader = RadialGradient(
+                            width / 2f,
+                            glowCentre,
+                            radius,
+                            Color.argb((255 * (0.10f + 0.18f * pulse)).toInt(), 0xE6, 0xC7, 0x7D),
+                            Color.TRANSPARENT,
+                            Shader.TileMode.CLAMP,
+                        )
+                    },
+                )
+            }
             lines[index].forEach { line ->
                 canvas.drawText(line, width / 2f, y, paint)
                 y += 62f * s
             }
             y += 26f * s
         }
+        canvas.restore()
         // The caption follows the verse being recited, and names the whole span on the second line,
         // so a clip shared without sound still says what it holds.
         val shown = if (activeAyah > 0) activeAyah else verses.first().ayah
