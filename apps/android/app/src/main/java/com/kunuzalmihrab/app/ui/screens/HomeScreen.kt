@@ -134,7 +134,8 @@ fun HomeScreen(
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val density = LocalDensity.current
-        val collapsedDp = maxHeight * 0.46f
+        val screenHeight = maxHeight
+        val collapsedDp = screenHeight * 0.46f
         val collapsed = with(density) { collapsedDp.toPx() }
         var sheetPx by remember { mutableFloatStateOf(collapsed) }
         val sheetOffset by animateFloatAsState(
@@ -164,7 +165,7 @@ fun HomeScreen(
             }
             Spacer(Modifier.height(26.dp))
             SwipeOrb(onOpen = { sheetPx = 0f })
-            Spacer(Modifier.height(maxHeight - collapsedDp))
+            Spacer(Modifier.height(screenHeight - collapsedDp))
         }
 
         HomeSheet(
