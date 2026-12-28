@@ -55,6 +55,8 @@ import com.kunuzalmihrab.app.ui.screens.ReciterScreen
 import com.kunuzalmihrab.app.ui.screens.DuaScreen
 import com.kunuzalmihrab.app.ui.screens.StoriesScreen
 import com.kunuzalmihrab.app.ui.screens.GuideScreen
+import com.kunuzalmihrab.app.ui.screens.HadithCollectionScreen
+import com.kunuzalmihrab.app.ui.screens.HadithScreen
 import com.kunuzalmihrab.app.ui.screens.MushafPageScreen
 import com.kunuzalmihrab.app.ui.screens.MushafScreen
 import com.kunuzalmihrab.app.ui.screens.GuidesScreen
@@ -150,6 +152,14 @@ data object RadioKey : NavKey
 /** السجدات. */
 @Serializable
 data object SajdahKey : NavKey
+
+/** الأحاديث. */
+@Serializable
+data object HadithKey : NavKey
+
+/** One hadith collection. */
+@Serializable
+data class HadithCollectionKey(val slug: String) : NavKey
 
 /** المصحف صفحات. */
 @Serializable
@@ -258,6 +268,8 @@ private val navConfiguration = SavedStateConfiguration {
             subclass(RadioKey::class)
             subclass(SajdahKey::class)
             subclass(SourcesKey::class)
+            subclass(HadithKey::class)
+            subclass(HadithCollectionKey::class)
             subclass(MushafKey::class)
             subclass(MushafPageKey::class)
             subclass(GuidesKey::class)
@@ -436,6 +448,7 @@ fun MihrabApp(startLink: String? = null) {
                             onOpenTopics = { backStack.add(TopicsKey) },
                             onOpenGuides = { backStack.add(GuidesKey) },
                             onOpenMushaf = { backStack.add(MushafKey) },
+                            onOpenHadith = { backStack.add(HadithKey) },
                             onOpenQuran = { currentName = Destination.Quran.name },
                             onOpenLibrary = { currentName = Destination.Library.name },
                         )
@@ -482,6 +495,14 @@ fun MihrabApp(startLink: String? = null) {
                     }
                 }
                 entry<SourcesKey> { ScreenEnter { SourcesScreen(onBack = { goBack() }) } }
+                entry<HadithKey> {
+                    ScreenEnter {
+                        HadithScreen(onBack = { goBack() }, onOpenCollection = { backStack.add(HadithCollectionKey(it)) })
+                    }
+                }
+                entry<HadithCollectionKey> { key ->
+                    ScreenEnter { HadithCollectionScreen(slug = key.slug, onBack = { goBack() }) }
+                }
                 entry<MushafKey> {
                     ScreenEnter { MushafScreen(onBack = { goBack() }, onOpenPage = { backStack.add(MushafPageKey(it)) }) }
                 }

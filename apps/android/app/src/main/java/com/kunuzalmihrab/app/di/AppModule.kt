@@ -22,6 +22,7 @@ import com.kunuzalmihrab.app.data.content.AttributionRepository
 import com.kunuzalmihrab.app.data.content.DuasRepository
 import com.kunuzalmihrab.app.data.content.StoriesRepository
 import com.kunuzalmihrab.app.data.content.GuidesRepository
+import com.kunuzalmihrab.app.data.content.HadithRepository
 import com.kunuzalmihrab.app.data.content.PagesRepository
 import com.kunuzalmihrab.app.data.content.TopicsRepository
 import com.kunuzalmihrab.app.data.content.QuranIndexRepository
@@ -72,4 +73,5 @@ val appModule = module {
     single { TopicsRepository(androidContext()) }
     single { GuidesRepository(androidContext()) }
     single { PagesRepository(androidContext()) }
+    single { HadithRepository(androidContext()) }
 }
