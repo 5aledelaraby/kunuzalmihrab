@@ -127,6 +127,13 @@ jobs:
             adb shell input tap 506 341
             sleep 6
             adb exec-out screencap -p > shots/04c-player.png
+            # Opening the player is not playing. The play button is tapped, and the state is read back
+            # from the system's own media session: a timecode in a picture can be a still frame.
+            adb shell input tap 539 1127
+            sleep 12
+            adb exec-out screencap -p > shots/04c2-playing.png
+            echo "media session:"; adb shell dumpsys media_session | grep -E "com.kunuzalmihrab|state=PlaybackState|position=" | head -8
+            echo "player log:"; adb logcat -d | grep -iE "mihrab.audio|ExoPlaybackException|MediaCodec|AudioTrack" | tail -12
             # The player column scrolls, so a capture of its top proves nothing about what sits
             # below the fold. Scrolling to the bottom puts the sleep timer's own controls in frame.
             adb shell input swipe 540 1800 540 600 400
