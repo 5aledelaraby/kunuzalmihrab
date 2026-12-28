@@ -279,6 +279,10 @@ jobs:
 
             # الأقسام: the index of what actually works. Opened through the app's own link so the
             # audit does not depend on a tile's position on the home.
+            # A link sent to an activity that is already running is delivered to onNewIntent, which
+            # this build does not read, so the app is stopped first and the link starts it fresh.
+            adb shell am force-stop com.kunuzalmihrab.app.beta
+            sleep 2
             adb shell am start -a android.intent.action.VIEW -d 'mihrab://place/sections' 2>&1 | tail -1
             sleep 6
             adb exec-out screencap -p > shots/08h-sections.png
