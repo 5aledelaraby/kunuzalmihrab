@@ -259,6 +259,19 @@ jobs:
             adb exec-out screencap -p > shots/08e-deeplink.png
             adb shell am start -n com.kunuzalmihrab.app.beta/com.kunuzalmihrab.app.MainActivity 2>&1 | tail -1
             sleep 4
+            # البحث: adb cannot type Arabic, so the words arrive in the field through the app's own
+            # link. The query is قلوبهم, folded, which is ayah 2:7 and others.
+            adb shell am start -a android.intent.action.VIEW -d 'mihrab://search?q=%D9%82%D9%84%D9%88%D8%A8%D9%87%D9%85' 2>&1 | tail -2
+            sleep 7
+            adb exec-out screencap -p > shots/08f-search-ayahs.png
+            adb shell uiautomator dump /sdcard/ui.xml 2>&1 | tail -1
+            echo "search results:"; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,60}"' | head -14
+            b=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 '· الآية' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "first ayah result bounds: $b"; set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 ))
+            sleep 7
+            adb exec-out screencap -p > shots/08g-search-opens-reader.png
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
+
             adb shell input tap 108 2248
             sleep 4
             adb exec-out screencap -p > shots/09-more.png
