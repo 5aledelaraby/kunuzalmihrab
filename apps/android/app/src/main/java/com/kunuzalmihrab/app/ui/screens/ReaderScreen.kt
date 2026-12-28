@@ -77,6 +77,12 @@ import com.kunuzalmihrab.app.ui.components.arabicUi
 import com.kunuzalmihrab.app.ui.components.formatNumber
 import com.kunuzalmihrab.app.ui.components.number
 import kotlinx.coroutines.flow.distinctUntilChanged
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedTextField
+import com.kunuzalmihrab.app.data.SurahRow
 
 /**
  * The mushaf reader. Text, translation and tafsir al-Muyassar are inside the app, so nothing here
@@ -85,7 +91,13 @@ import kotlinx.coroutines.flow.distinctUntilChanged
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ReaderScreen(number: Int, startAyah: Int = 0, onBack: () -> Unit, onListen: (String) -> Unit = {}) {
+fun ReaderScreen(
+    number: Int,
+    startAyah: Int = 0,
+    onBack: () -> Unit,
+    onListen: (String) -> Unit = {},
+    onOpenSurah: (Int) -> Unit = {},
+) {
     val colors = mihrabColors
     val reader = AppGraph.reader
     val quran = AppGraph.quran
@@ -103,6 +115,14 @@ fun ReaderScreen(number: Int, startAyah: Int = 0, onBack: () -> Unit, onListen: 
     val showTranslation = settings.showTranslation
     var fontSp by rememberSaveable { mutableIntStateOf(28) }
     var openTafsir by rememberSaveable { mutableStateOf(-1) }
+    // The reader's own way out to another surah: the name in the header opens the 114, so a person
+    // who lands on الفاتحة is one tap from anywhere else instead of having to guess that the list
+    // lives on another tab.
+    var pickerOpen by remember { mutableStateOf(false) }
+    var pickerQuery by rememberSaveable { mutableStateOf("") }
+    val allSurahs by produceState(initialValue = emptyList<SurahRow>(), Unit) {
+        value = withContext(Dispatchers.Default) { reader.surahs() }
+    }
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
     val context = LocalContext.current
@@ -206,7 +226,23 @@ fun ReaderScreen(number: Int, startAyah: Int = 0, onBack: () -> Unit, onListen: 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(surah?.nameArabic.orEmpty()) },
+                title = {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable { pickerOpen = true }
+                            .padding(horizontal = 6.dp, vertical = 4.dp),
+                    ) {
+                        Text(surah?.nameArabic.orEmpty())
+                        Icon(
+                            imageVector = Icons.Outlined.ExpandMore,
+                            contentDescription = stringResource(R.string.reader_pick_surah),
+                            tint = Brand.Gold,
+                            modifier = Modifier.padding(start = 4.dp).size(22.dp),
+                        )
+                    }
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
@@ -287,6 +323,59 @@ fun ReaderScreen(number: Int, startAyah: Int = 0, onBack: () -> Unit, onListen: 
                             }
                         },
                     )
+                    }
+                }
+            }
+        }
+    }
+
+    if (pickerOpen) {
+        ModalBottomSheet(
+            onDismissRequest = { pickerOpen = false },
+            containerColor = colors.surface,
+        ) {
+            Text(
+                text = stringResource(R.string.reader_pick_surah),
+                style = MaterialTheme.typography.titleMedium,
+                color = colors.text,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+            )
+            OutlinedTextField(
+                value = pickerQuery,
+                onValueChange = { pickerQuery = it },
+                singleLine = true,
+                placeholder = { Text("ابحث عن سورة") },
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+            )
+            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 520.dp)) {
+                val shown = allSurahs.filter { row ->
+                    pickerQuery.isBlank() ||
+                        row.nameArabic.contains(pickerQuery) ||
+                        row.number.toString() == pickerQuery.trim()
+                }
+                items(shown, key = { it.number }) { row ->
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                pickerOpen = false
+                                pickerQuery = ""
+                                if (row.number != number) onOpenSurah(row.number)
+                            }
+                            .padding(horizontal = 20.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = number(row.number),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = Brand.Gold,
+                            modifier = Modifier.padding(end = 14.dp),
+                        )
+                        Text(
+                            text = row.nameArabic,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = if (row.number == number) Brand.Gold else colors.text,
+                        )
                     }
                 }
             }

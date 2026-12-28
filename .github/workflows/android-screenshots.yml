@@ -508,18 +508,28 @@ jobs:
             echo 'listening 2 nodes:'; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,60}"' | head -8
             echo 'reader log:'; adb logcat -d | grep -E 'mihrab.reader|mihrab.player' | tail -6
 
-            # the page turning with the recitation: page 51 ends at آل عمران ١٥, so it must move to 52
+            # the page turning with the recitation: page 50 ends at آل عمران ٩, so the page must move to 51
             adb shell am force-stop com.kunuzalmihrab.app.beta; sleep 2; adb shell am start -a android.intent.action.VIEW -d 'mihrab://sections' >/dev/null 2>&1; sleep 6
             for attempt in 1 2 3 4 5 6; do b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'text="المصحف صفحات"' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); [ -n "$b" ] && break; adb shell input swipe 540 1900 540 500 300; sleep 2; done; echo "text="المصحف صفحات" [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo 'not found: text="المصحف صفحات"'; fi
             sleep 6
-            for attempt in 1 2 3 4 5 6 7 8 9 10; do b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'text="٥١"' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); if [ -n "$b" ]; then set -- $b; if [ "$2" -gt 320 ] && [ "$4" -lt 1850 ]; then break; fi; fi; adb shell input swipe 540 1600 540 700 300; sleep 2; done; echo "page 51 [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo 'not found: page 51'; fi
+            for attempt in 1 2 3 4 5 6 7 8 9 10; do b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'text="٥٠"' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); if [ -n "$b" ]; then set -- $b; if [ "$2" -gt 320 ] && [ "$4" -lt 1850 ]; then break; fi; fi; adb shell input swipe 540 1600 540 700 300; sleep 2; done; echo "page 50 [$b]"; if [ -n "$b" ]; then set -- $b; sleep 2; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo 'not found: page 50'; fi
             sleep 6
             b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'content-desc="استمع من هنا"' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "listen button [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo 'not found: listen button'; fi
-            sleep 60; adb exec-out screencap -p > shots/08bd-mushaf-turn-1.png
+            sleep 90; adb exec-out screencap -p > shots/08bd-mushaf-turn-1.png
             echo 'turn 1 nodes:'; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,60}"' | head -8
-            sleep 75; adb exec-out screencap -p > shots/08be-mushaf-turn-2.png
+            sleep 300; adb exec-out screencap -p > shots/08be-mushaf-turn-2.png
             echo 'turn 2 nodes:'; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,60}"' | head -8
             echo 'reader turn log:'; adb logcat -d | grep -E 'mihrab.reader|mihrab.player' | tail -8
+
+            # من الفاتحة إلى سورة أخرى بلا رجوع: the surah name in the reader header opens the 114
+            adb shell am force-stop com.kunuzalmihrab.app.beta; sleep 2; adb shell am start -a android.intent.action.VIEW -d 'mihrab://surah/1' >/dev/null 2>&1; sleep 8
+            adb exec-out screencap -p > shots/08bh-reader-fatihah.png
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'text="الفاتحة"' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "surah title [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo 'not found: surah title'; fi
+            sleep 4; adb exec-out screencap -p > shots/08bi-surah-picker.png
+            echo 'picker nodes:'; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,30}"' | head -12
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'text="البقرة"' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "baqarah row [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo 'not found: baqarah row'; fi
+            sleep 8; adb exec-out screencap -p > shots/08bj-reader-baqarah.png
+            echo 'reader after pick:'; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,30}"' | head -8
 
             # كارت مشاركة الآية: the verse drawn as a picture and handed to the share sheet
             adb shell am force-stop com.kunuzalmihrab.app.beta; sleep 2; adb shell am start -a android.intent.action.VIEW -d 'mihrab://surah/1' >/dev/null 2>&1; sleep 8

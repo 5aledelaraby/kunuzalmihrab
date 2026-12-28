@@ -1,10 +1,10 @@
 package com.kunuzalmihrab.app.data.content
 
 import android.content.Context
+import android.util.Log
 import java.util.zip.GZIPInputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.json.JSONObject
 
 /** One run of letters and the rule it carries, or no rule at all. */
 data class TajweedSpan(val text: String, val rule: String)
@@ -12,19 +12,47 @@ data class TajweedSpan(val text: String, val rule: String)
 /**
  * المصحف الملوّن: the same text his reader colours, from Quran Foundation's own tajweed markup. The rules
  * are theirs and the colours are his; the app only draws them.
+ *
+ * The asset is one line per verse, `surah:ayah<TAB>markup`, in mushaf order. Reading it as lines and
+ * parsing a verse only when the page asks for it keeps this to a few megabytes: the first version
+ * parsed all 6,236 verses at once and the device never produced a single coloured run.
  */
 class TajweedText(private val context: Context) {
 
-    private var cache: Map<String, List<TajweedSpan>>? = null
+    private var lines: List<String>? = null
+    private var positions: Map<String, Int>? = null
+    private val cache = object : LinkedHashMap<String, List<TajweedSpan>>(64, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<TajweedSpan>>) = size > 128
+    }
 
     suspend fun spans(surah: Int, ayah: Int): List<TajweedSpan> = withContext(Dispatchers.IO) {
-        val all = cache ?: runCatching {
-            val stream = GZIPInputStream(context.assets.open("content/quran_tajweed.json.gz"))
-            val body = stream.bufferedReader().use { it.readText() }
-            val verses = JSONObject(body).getJSONObject("verses")
-            verses.keys().asSequence().associateWith { key -> parse(verses.getString(key)) }
-        }.getOrDefault(emptyMap()).also { cache = it }
-        all["$surah:$ayah"].orEmpty()
+        val key = "$surah:$ayah"
+        synchronized(cache) { cache[key] }?.let { return@withContext it }
+        val (all, index) = load()
+        val at = index[key] ?: run {
+            Log.i(TAG, "no markup for $key among ${all.size} verses")
+            return@withContext emptyList()
+        }
+        val parsed = parse(all[at].substringAfter('\t'))
+        synchronized(cache) { cache[key] = parsed }
+        parsed
+    }
+
+    private fun load(): Pair<List<String>, Map<String, Int>> {
+        lines?.let { known -> positions?.let { index -> return known to index } }
+        val body = runCatching {
+            GZIPInputStream(context.assets.open(ASSET)).bufferedReader().use { it.readText() }
+        }.getOrElse { error ->
+            Log.i(TAG, "asset unreadable: ${error.javaClass.simpleName} ${error.message}")
+            ""
+        }
+        val all = if (body.isEmpty()) emptyList() else body.split('\n').filter { it.isNotBlank() }
+        val index = HashMap<String, Int>(all.size * 2)
+        all.forEachIndexed { position, line -> index[line.substringBefore('\t')] = position }
+        Log.i(TAG, "loaded ${all.size} verses, ${body.length} characters")
+        lines = all
+        positions = index
+        return all to index
     }
 
     /** `<tajweed class=ghunnah>نَّ</tajweed>` becomes a run with its rule; the rest is plain text. */
@@ -64,6 +92,9 @@ class TajweedText(private val context: Context) {
     }
 
     companion object {
+        private const val TAG = "mihrab.tajweed"
+        private const val ASSET = "content/quran_tajweed.txt.gz"
+
         /** His palette, class by class, as his own stylesheet draws it. */
         fun colour(rule: String, fallback: Int): Int = when (rule) {
             "ham_wasl", "slnt", "laam_shamsiyah", "idgham_wo_ghunnah", "idgham_mutajanisayn",
@@ -85,7 +116,6 @@ class TajweedText(private val context: Context) {
             "مدّ متصل" to 0xFFDF3129.toInt(),
             "مدّ لازم" to 0xFF9C1C17.toInt(),
             "قلقلة" to 0xFF3797E4.toInt(),
-            "حرف لا يُنطق" to 0xFFA0A4AB.toInt(),
         )
     }
 }

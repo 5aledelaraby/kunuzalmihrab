@@ -147,7 +147,12 @@ fun AyahVideoScreen(onBack: () -> Unit) {
                 val request = VideoRequest(
                     surahName = chosen.nameArabic,
                     verses = selected,
-                    windows = windows.map { it.ayah to (it.startMs until it.endMs) },
+                    // The painter reads the clip's own clock, which starts at the first chosen verse,
+                    // so the verse windows are shifted to that origin. Without this the highlight runs
+                    // late by however far into the surah the first verse sits.
+                    windows = windows.map {
+                        it.ayah to ((it.startMs - from.startMs) until (it.endMs - from.startMs))
+                    },
                     audioFile = file,
                     startMs = from.startMs,
                     endMs = to.endMs,
