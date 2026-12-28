@@ -28,6 +28,7 @@ import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Headphones
+import androidx.compose.material.icons.outlined.Radio
 import androidx.compose.material.icons.outlined.RecordVoiceOver
 import androidx.compose.material.icons.outlined.FormatListNumbered
 import androidx.compose.material.icons.outlined.Layers
@@ -77,6 +78,7 @@ fun SectionsScreen(
     onOpenAdhkar: () -> Unit,
     onOpenAudioReview: () -> Unit,
     onOpenReciters: () -> Unit,
+    onOpenRadio: () -> Unit,
     onOpenFahras: () -> Unit,
     onOpenJuz: () -> Unit,
     onOpenQuran: () -> Unit,
@@ -84,6 +86,7 @@ fun SectionsScreen(
 ) {
     val colors = mihrabColors
     val sections = listOf(
+        AppSection("إذاعة القرآن", "تلاوات متواصلة بلا توقف: سور وقرّاء", Icons.Outlined.Radio, onOpenRadio),
         AppSection("القرّاء", "٢٤٧ قارئاً، وسور كل واحد منهم", Icons.Outlined.RecordVoiceOver, onOpenReciters),
         AppSection("فهرس السور", "١١٤ سورة بالآيات والنزول والجزء والصفحات", Icons.Outlined.FormatListNumbered, onOpenFahras),
         AppSection("الأجزاء", "٣٠ جزءاً ومن أي آية يبدأ كل جزء", Icons.Outlined.Layers, onOpenJuz),

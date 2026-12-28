@@ -52,6 +52,7 @@ import com.kunuzalmihrab.app.ui.screens.AdhkarScreen
 import com.kunuzalmihrab.app.ui.screens.FahrasScreen
 import com.kunuzalmihrab.app.ui.screens.JuzScreen
 import com.kunuzalmihrab.app.ui.screens.ReciterScreen
+import com.kunuzalmihrab.app.ui.screens.RadioScreen
 import com.kunuzalmihrab.app.ui.screens.RecitersScreen
 import com.kunuzalmihrab.app.ui.screens.AudioReviewScreen
 import com.kunuzalmihrab.app.ui.screens.HijriScreen
@@ -130,6 +131,10 @@ data object AudioReviewKey : NavKey
 @Serializable
 data object RecitersKey : NavKey
 
+/** إذاعة القرآن. */
+@Serializable
+data object RadioKey : NavKey
+
 /** فهرس السور. */
 @Serializable
 data object FahrasKey : NavKey
@@ -190,6 +195,7 @@ private val navConfiguration = SavedStateConfiguration {
             subclass(AudioReviewKey::class)
             subclass(RecitersKey::class)
             subclass(ReciterKey::class)
+            subclass(RadioKey::class)
             subclass(FahrasKey::class)
             subclass(JuzKey::class)
             subclass(SurahKey::class)
@@ -348,6 +354,7 @@ fun MihrabApp(startLink: String? = null) {
                             onOpenAdhkar = { backStack.add(AdhkarKey) },
                             onOpenAudioReview = { backStack.add(AudioReviewKey) },
                             onOpenReciters = { backStack.add(RecitersKey) },
+                            onOpenRadio = { backStack.add(RadioKey) },
                             onOpenFahras = { backStack.add(FahrasKey) },
                             onOpenJuz = { backStack.add(JuzKey) },
                             onOpenQuran = { currentName = Destination.Quran.name },
@@ -358,6 +365,7 @@ fun MihrabApp(startLink: String? = null) {
                 entry<QuizKey> { ScreenEnter { QuizScreen(onBack = { goBack() }) } }
                 entry<QiblaKey> { ScreenEnter { QiblaScreen(onBack = { goBack() }) } }
                 entry<AudioReviewKey> { ScreenEnter { AudioReviewScreen(onBack = { goBack() }) } }
+                entry<RadioKey> { ScreenEnter { RadioScreen(onBack = { goBack() }) } }
                 entry<RecitersKey> {
                     ScreenEnter { RecitersScreen(onBack = { goBack() }, onOpenReciter = { backStack.add(ReciterKey(it)) }) }
                 }
