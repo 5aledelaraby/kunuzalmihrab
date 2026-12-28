@@ -84,7 +84,7 @@
     <string name="player_repeat_to">To verse</string>
     <string name="player_repeat_unavailable">Verse timings could not be loaded. Repeating needs a connection once per surah and reciter.</string>
 
-    <string name="home_goal_chip">Today\'s goal %1$s of %2$s</string>
+    <string name="home_goal_chip">Today %1$s/%2$s</string>
     <string name="home_next_prayer">Next prayer · %1$s %2$s</string>
     <string name="home_remaining">Time remaining</string>
     <string name="home_swipe_up">Swipe up</string>

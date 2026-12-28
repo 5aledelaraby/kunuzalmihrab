@@ -93,7 +93,7 @@
     <string name="player_repeat_to">إلى الآية</string>
     <string name="player_repeat_unavailable">تعذّر تحميل توقيت الآيات. التكرار يحتاج اتصالًا مرة واحدة لكل سورة وقارئ.</string>
 
-    <string name="home_goal_chip">هدف اليوم %1$s من %2$s</string>
+    <string name="home_goal_chip">هدف اليوم %1$s/%2$s</string>
     <string name="home_next_prayer">الصلاة القادمة · %1$s %2$s</string>
     <string name="home_remaining">الوقت المتبقي</string>
     <string name="home_swipe_up">اسحب لأعلى</string>

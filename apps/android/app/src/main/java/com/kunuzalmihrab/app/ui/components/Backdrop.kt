@@ -48,9 +48,11 @@ fun MihrabBackdrop(modifier: Modifier = Modifier) {
                 colors = listOf(colors.surfaceAlt, colors.background, colors.surfaceAlt),
             ),
         )
-        val step = 86.dp.toPx()
+        val step = 108.dp.toPx()
         val stroke = 1.dp.toPx()
-        val ink = colors.primary.copy(alpha = 0.085f)
+        // Faint on purpose: it sits under book titles and verse text, and a pattern that competes
+        // with the words is worse than no pattern at all.
+        val ink = colors.primary.copy(alpha = 0.045f)
         var row = 0
         var y = -step
         while (y < size.height + step) {

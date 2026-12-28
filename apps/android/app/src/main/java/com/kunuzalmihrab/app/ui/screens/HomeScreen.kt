@@ -203,7 +203,7 @@ private fun HomeTopBar(place: String, hijri: String, goalDone: Int, goalTarget: 
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
             Image(
                 painter = painterResource(R.mipmap.ic_launcher),
                 contentDescription = null,
@@ -220,6 +220,8 @@ private fun HomeTopBar(place: String, hijri: String, goalDone: Int, goalTarget: 
                     text = stringResource(R.string.home_goal_chip, number(goalDone), number(goalTarget)),
                     style = MaterialTheme.typography.labelSmall,
                     color = colors.accent,
+                    maxLines = 1,
+                    softWrap = false,
                 )
             }
         }
@@ -423,9 +425,10 @@ private fun HomeSheet(
                 }
             }
         }
+        Box(Modifier.weight(1f)) {
         Column(
             Modifier
-                .weight(1f)
+                .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 18.dp),
         ) {
@@ -501,8 +504,22 @@ private fun HomeSheet(
                 text = stringResource(R.string.home_brand_line),
                 style = MaterialTheme.typography.labelSmall,
                 color = colors.textMuted,
-                modifier = Modifier.padding(bottom = 26.dp),
+                modifier = Modifier.padding(bottom = 104.dp),
             )
+        }
+        // The sheet's own bottom edge is the navigation bar: content fades into it rather than
+        // being cut through the middle of a line.
+        Box(
+            Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .height(30.dp)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color.Transparent, colors.surface),
+                    ),
+                ),
+        )
         }
     }
 }
@@ -619,7 +636,9 @@ private fun VerseCard(onOpenSurah: (Int, Int) -> Unit) {
             style = MaterialTheme.typography.bodyLarge.copy(
                 fontFamily = QuranArabic,
                 fontSize = 24.sp,
-                lineHeight = 44.sp,
+                // The reader sets its line height at 2.3x the size; anything tighter stacks the
+                // harakat on top of each other, which is not a thing to do to Quran text.
+                lineHeight = 55.sp,
             ),
             color = colors.quranText,
             textAlign = TextAlign.Center,
