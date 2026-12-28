@@ -127,8 +127,7 @@ fun LibraryScreen(onOpenBook: (BookRow, Int) -> Unit = { _, _ -> }) {
                     // A book whose packs ship inside the APK reads with no connection from the first
                     // open; everything else is still a download, and the row says which it is.
                     val bundled = remember(book.slug) {
-                        val packs = catalogue.packsFor(book)
-                        packs.isNotEmpty() && packs.all { AppGraph.bookDownloads.isBundled(it) }
+                        AppGraph.bookDownloads.isBundledBook(catalogue.packsFor(book))
                     }
                     BookLine(book, bundled) { onOpenBook(book, 0) }
                 }

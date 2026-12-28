@@ -633,18 +633,14 @@ private fun VerseCard(onOpenSurah: (Int, Int) -> Unit) {
         Spacer(Modifier.height(10.dp))
         Text(
             text = ayah.uthmani,
-            // Built from a bare TextStyle rather than copied from the body style: the body style
-            // carries letter spacing, and spacing between Quranic letters is what pulls the harakat
-            // off their letters and into each other.
-            style = TextStyle(
-                fontFamily = QuranArabic,
-                fontSize = 24.sp,
-                lineHeight = 55.sp,
-                letterSpacing = 0.sp,
-                fontWeight = FontWeight.Normal,
-            ),
+            // The reader's own way of setting Quran text, down to the call: fontFamily, size and
+            // line height as separate parameters, start aligned, nothing merged in from a body style.
+            // Copying the body style is what pulled the harakat off their letters.
             color = colors.quranText,
-            textAlign = TextAlign.Center,
+            fontFamily = QuranArabic,
+            fontSize = 28.sp,
+            lineHeight = 64.sp,
+            textAlign = TextAlign.Start,
         )
         Spacer(Modifier.height(10.dp))
         Text(

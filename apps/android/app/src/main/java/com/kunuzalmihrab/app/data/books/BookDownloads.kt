@@ -104,9 +104,10 @@ class BookDownloads(private val context: Context) {
     }
 
     fun isDownloaded(book: BookRow, packs: List<Int>): Boolean =
-        packs.isNotEmpty() &&
-            packs.all { packFile(it).exists() || isBundled(it) } &&
-            (contentsFile(book.shelf).exists() || hasAsset("books/c/" + book.shelf + ".bin"))
+        packs.isNotEmpty() && packs.all { packFile(it).exists() } && contentsFile(book.shelf).exists()
+
+    /** Whether this book's text ships inside the APK, so it opens with no connection at all. */
+    fun isBundledBook(packs: List<Int>): Boolean = packs.isNotEmpty() && packs.all { isBundled(it) }
 
     fun packFile(pack: Int): File = File(File(context.filesDir, "books/t"), "$pack.bin")
 
