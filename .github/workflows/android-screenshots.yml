@@ -392,6 +392,7 @@ jobs:
             echo "alarms:"; adb shell dumpsys alarm | grep -i -B1 -A3 kunuz | head -40
             # Anything that crashed leaves its stack here, which is the only way to see a crash that
             # the capture only shows as the launcher behind the app.
+            echo "quiz log:"; adb logcat -d | grep -E "mihrab.quiz|mihrab.reader" | tail -20
             echo "crashes:"; adb logcat -d -b crash | tail -60
 
             ls -l shots
