@@ -41,6 +41,9 @@ import com.kunuzalmihrab.app.ui.components.StaggeredItem
 import com.kunuzalmihrab.app.ui.components.number
 import com.kunuzalmihrab.app.ui.theme.Brand
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.runtime.mutableIntStateOf
 
 /** الأحاديث: his ten collections, each opening on its own hadiths. */
 @Composable
@@ -101,8 +104,9 @@ fun HadithCollectionScreen(slug: String, onBack: () -> Unit) {
     var title by remember { mutableStateOf("") }
     var hadiths by remember { mutableStateOf(emptyList<Hadith>()) }
     var loading by remember { mutableStateOf(true) }
+    var retry by remember { mutableIntStateOf(0) }
 
-    LaunchedEffect(slug) {
+    LaunchedEffect(slug, retry) {
         title = AppGraph.hadith.collection(slug)?.title.orEmpty()
         hadiths = AppGraph.hadith.hadiths(slug)
         loading = false
@@ -128,6 +132,31 @@ fun HadithCollectionScreen(slug: String, onBack: () -> Unit) {
         if (loading) {
             Row(Modifier.fillMaxWidth().padding(20.dp), horizontalArrangement = Arrangement.Center) {
                 CircularProgressIndicator(color = Brand.Gold)
+            }
+        }
+        if (!loading && hadiths.isEmpty()) {
+            // An empty screen with no reason is what made this section look broken to him, so it now
+            // says what happened and offers the one thing that can help.
+            Column(
+                Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(
+                    "تعذّر قراءة هذا الكتاب على هذا الجهاز.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = colors.text,
+                    textAlign = TextAlign.Center,
+                )
+                Text(
+                    "الملف داخل التطبيق ولم يُقرأ. جرّب مرة أخرى، وإن تكرر فأبلغنا باسم الكتاب.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.textMuted,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(top = 6.dp),
+                )
+                TextButton(onClick = { loading = true; retry = retry + 1 }) {
+                    Text("أعد المحاولة", color = Brand.Gold)
+                }
             }
         }
         LazyColumn(

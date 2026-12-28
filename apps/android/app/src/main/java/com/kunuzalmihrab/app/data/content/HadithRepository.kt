@@ -75,6 +75,7 @@ class HadithRepository(private val context: Context) {
     private fun readLines(slug: String): List<String> {
         lines[slug]?.let { return it }
         val started = System.currentTimeMillis()
+        Log.i(TAG, "reading content/hadith-$slug.txt.gz")
         val read = runCatching {
             GZIPInputStream(context.assets.open("content/hadith-$slug.txt.gz"))
                 .bufferedReader()
