@@ -52,6 +52,8 @@ import com.kunuzalmihrab.app.ui.screens.AdhkarScreen
 import com.kunuzalmihrab.app.ui.screens.FahrasScreen
 import com.kunuzalmihrab.app.ui.screens.JuzScreen
 import com.kunuzalmihrab.app.ui.screens.ReciterScreen
+import com.kunuzalmihrab.app.ui.screens.DuaScreen
+import com.kunuzalmihrab.app.ui.screens.DuasScreen
 import com.kunuzalmihrab.app.ui.screens.RadioScreen
 import com.kunuzalmihrab.app.ui.screens.SajdahScreen
 import com.kunuzalmihrab.app.ui.screens.SourcesScreen
@@ -141,6 +143,14 @@ data object RadioKey : NavKey
 @Serializable
 data object SajdahKey : NavKey
 
+/** أدعية القرآن. */
+@Serializable
+data object DuasKey : NavKey
+
+/** One du'a inside أدعية القرآن. */
+@Serializable
+data class DuaKey(val slug: String) : NavKey
+
 /** المصادر. */
 @Serializable
 data object SourcesKey : NavKey
@@ -208,6 +218,8 @@ private val navConfiguration = SavedStateConfiguration {
             subclass(RadioKey::class)
             subclass(SajdahKey::class)
             subclass(SourcesKey::class)
+            subclass(DuasKey::class)
+            subclass(DuaKey::class)
             subclass(FahrasKey::class)
             subclass(JuzKey::class)
             subclass(SurahKey::class)
@@ -371,6 +383,7 @@ fun MihrabApp(startLink: String? = null) {
                             onOpenJuz = { backStack.add(JuzKey) },
                             onOpenSajdah = { backStack.add(SajdahKey) },
                             onOpenSources = { backStack.add(SourcesKey) },
+                            onOpenDuas = { backStack.add(DuasKey) },
                             onOpenQuran = { currentName = Destination.Quran.name },
                             onOpenLibrary = { currentName = Destination.Library.name },
                         )
@@ -417,6 +430,21 @@ fun MihrabApp(startLink: String? = null) {
                     }
                 }
                 entry<SourcesKey> { ScreenEnter { SourcesScreen(onBack = { goBack() }) } }
+                entry<DuasKey> {
+                    ScreenEnter { DuasScreen(onBack = { goBack() }, onOpenDua = { backStack.add(DuaKey(it)) }) }
+                }
+                entry<DuaKey> { key ->
+                    ScreenEnter {
+                        DuaScreen(
+                            slug = key.slug,
+                            onBack = { goBack() },
+                            onOpenSurah = { number, ayah ->
+                                stacks[Destination.Quran.ordinal].add(SurahKey(number, ayah))
+                                currentName = Destination.Quran.name
+                            },
+                        )
+                    }
+                }
                 entry<JuzKey> {
                     ScreenEnter {
                         JuzScreen(

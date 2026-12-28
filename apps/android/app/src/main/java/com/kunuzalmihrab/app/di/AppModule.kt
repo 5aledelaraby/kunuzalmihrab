@@ -19,6 +19,7 @@ import com.kunuzalmihrab.app.data.memory.MemorisationRepository
 import com.kunuzalmihrab.app.data.memory.QuizRepository
 import com.kunuzalmihrab.app.data.content.AdhkarRepository
 import com.kunuzalmihrab.app.data.content.AttributionRepository
+import com.kunuzalmihrab.app.data.content.DuasRepository
 import com.kunuzalmihrab.app.data.content.QuranIndexRepository
 import com.kunuzalmihrab.app.data.content.ReciterDirectory
 import com.kunuzalmihrab.app.data.content.NamesRepository
@@ -62,4 +63,5 @@ val appModule = module {
     single { QuranIndexRepository(androidContext()) }
     single { ReciterDirectory(androidContext()) }
     single { AttributionRepository(androidContext()) }
+    single { DuasRepository(androidContext()) }
 }

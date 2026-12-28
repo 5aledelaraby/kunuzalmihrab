@@ -31,6 +31,7 @@ import androidx.compose.material.icons.outlined.Headphones
 import androidx.compose.material.icons.outlined.LibraryBooks
 import androidx.compose.material.icons.outlined.Radio
 import androidx.compose.material.icons.outlined.SelfImprovement
+import androidx.compose.material.icons.outlined.VolunteerActivism
 import androidx.compose.material.icons.outlined.RecordVoiceOver
 import androidx.compose.material.icons.outlined.FormatListNumbered
 import androidx.compose.material.icons.outlined.Layers
@@ -85,12 +86,14 @@ fun SectionsScreen(
     onOpenJuz: () -> Unit,
     onOpenSajdah: () -> Unit,
     onOpenSources: () -> Unit,
+    onOpenDuas: () -> Unit,
     onOpenQuran: () -> Unit,
     onOpenLibrary: () -> Unit,
 ) {
     val colors = mihrabColors
     val sections = listOf(
         AppSection("إذاعة القرآن", "تلاوات متواصلة بلا توقف: سور وقرّاء", Icons.Outlined.Radio, onOpenRadio),
+        AppSection("أدعية القرآن", "٣٤ دعاءً من الآيات، بأسمائه", Icons.Outlined.VolunteerActivism, onOpenDuas),
         AppSection("السجدات", "١٤ موضع سجدة بتفسيرها", Icons.Outlined.SelfImprovement, onOpenSajdah),
         AppSection("المصادر", "من أين جاء كل نص في الموقع", Icons.Outlined.LibraryBooks, onOpenSources),
         AppSection("القرّاء", "٢٤٧ قارئاً، وسور كل واحد منهم", Icons.Outlined.RecordVoiceOver, onOpenReciters),
