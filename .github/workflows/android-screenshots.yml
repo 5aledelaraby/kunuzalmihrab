@@ -458,7 +458,8 @@ jobs:
             sleep 6
             adb exec-out screencap -p > shots/08aa-fahras.png
             echo "fahras nodes:"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,60}"' | head -10
-            tap_pattern 'النزول'
+            # The row's own subtitle, not the sort chip: "النزول" is also a chip at the top.
+            tap_pattern 'مكية'
             sleep 7
             adb exec-out screencap -p > shots/08ab-fahras-opens-surah.png
 
