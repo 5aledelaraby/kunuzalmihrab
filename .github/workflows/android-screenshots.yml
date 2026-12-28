@@ -99,31 +99,25 @@ jobs:
             sleep 3
             adb exec-out screencap -p > shots/02c-sheet-activity.png
             # The motion is the point of this round and a still cannot show it, so the app is
-            # recorded walking through its places: cold start, the home's aurora and medallion, the
-            # sheet opening, the library's rows arriving, the reader opening, and back home.
+            # recorded walking through its places. The app is opened first and only then recorded, so
+            # the video starts on the app and not on the launcher.
             adb shell am force-stop com.kunuzalmihrab.app.beta
             sleep 2
-            adb shell screenrecord --time-limit 34 --bit-rate 6000000 --size 540x1200 /sdcard/home-motion.mp4 &
-            sleep 2
             adb shell am start -n com.kunuzalmihrab.app.beta/com.kunuzalmihrab.app.MainActivity 2>&1 | tail -1
-            sleep 8
-            adb shell uiautomator dump /sdcard/ui.xml 2>&1 | tail -1
-            # The sheet is opened by dragging its handle: the handle sits at the top of the
-            # peek, which is 42% down the screen, so this does not depend on the home's content.
+            sleep 12
+            adb shell screenrecord --time-limit 26 --bit-rate 6000000 --size 540x1200 /sdcard/home-motion.mp4 &
+            sleep 5
+            # the sheet up by its handle, then put back down by tapping the scrim above it
             adb shell input swipe 540 1440 540 700 300
             sleep 4
-            adb shell input swipe 540 300 540 1700 400
-            sleep 2
+            adb shell input tap 540 260
+            sleep 3
             adb shell input tap 324 2248
             sleep 5
             adb shell input tap 756 2248
-            sleep 4
+            sleep 3
             adb shell input tap 540 280
             sleep 5
-            adb shell input keyevent KEYCODE_BACK
-            sleep 2
-            adb shell input tap 972 2248
-            sleep 4
             wait || true
             adb pull /sdcard/home-motion.mp4 shots/home-motion.mp4 2>&1 | tail -1
             ls -l shots/home-motion.mp4

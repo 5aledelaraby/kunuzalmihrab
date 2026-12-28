@@ -87,6 +87,7 @@ import com.kunuzalmihrab.app.notifications.PlaceProbe
 import com.kunuzalmihrab.app.prayer.PrayerCalculator
 import com.kunuzalmihrab.app.prayer.PrayerMethod
 import com.kunuzalmihrab.app.ui.AppGraph
+import com.kunuzalmihrab.app.ui.components.Medallion
 import com.kunuzalmihrab.app.ui.components.formatNumber
 import com.kunuzalmihrab.app.ui.components.number
 import com.kunuzalmihrab.app.ui.theme.Brand
@@ -808,17 +809,24 @@ private fun VerseCard(onOpenSurah: (Int, Int) -> Unit) {
             color = colors.accent,
         )
         Spacer(Modifier.height(10.dp))
-        Text(
-            text = ayah.uthmani,
-            // The reader's own way of setting Quran text, down to the call: fontFamily, size and
-            // line height as separate parameters, start aligned, nothing merged in from a body style.
-            // Copying the body style is what pulled the harakat off their letters.
-            color = colors.quranText,
-            fontFamily = QuranArabic,
-            fontSize = 28.sp,
-            lineHeight = 64.sp,
-            textAlign = TextAlign.Start,
-        )
+        // Laid out exactly as the reader lays out a verse: a row, the ayah number medallion, and the
+        // text weighted to fill the rest. The reader renders this font correctly; anything else here
+        // put the harakat in a row of their own.
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+            Box(Modifier.padding(top = 8.dp, end = 10.dp)) {
+                Medallion(text = number(ayah.ayah), size = 30.dp)
+            }
+            Text(
+                text = ayah.uthmani,
+                color = colors.quranText,
+                fontFamily = QuranArabic,
+                fontSize = 30.sp,
+                lineHeight = 69.sp,
+                letterSpacing = 0.sp,
+                textAlign = TextAlign.Start,
+                modifier = Modifier.weight(1f),
+            )
+        }
         Spacer(Modifier.height(10.dp))
         Text(
             text = stringResource(R.string.home_verse_source, surahName, number(ayah.ayah)),
