@@ -347,6 +347,32 @@ jobs:
             adb shell input keyevent KEYCODE_BACK
             sleep 3
 
+            # أسماء الله الحسنى and الأذكار, both from the site's own pages.
+            adb shell am force-stop com.kunuzalmihrab.app.beta
+            sleep 2
+            adb shell am start -a android.intent.action.VIEW -d 'mihrab://place/sections' 2>&1 | tail -1
+            sleep 6
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'أسماء الله الحسنى' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo names tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: أسماء الله الحسنى"; fi
+            sleep 6
+            adb exec-out screencap -p > shots/08r-names.png
+            adb shell input keyevent KEYCODE_BACK
+            sleep 3
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'الأذكار' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo adhkar tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: الأذكار"; fi
+            sleep 5
+            adb exec-out screencap -p > shots/08s-adhkar.png
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'أذكار الصباح' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo adhkar morning [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: أذكار الصباح"; fi
+            sleep 5
+            adb exec-out screencap -p > shots/08t-adhkar-items.png
+            adb shell input tap 540 900
+            sleep 2
+            adb exec-out screencap -p > shots/08u-adhkar-counted.png
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
+            adb shell input keyevent KEYCODE_BACK
+            sleep 3
+
             adb shell input tap 108 2248
             sleep 4
             adb exec-out screencap -p > shots/09-more.png
