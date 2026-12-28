@@ -135,8 +135,18 @@ fun ReaderScreen(number: Int, startAyah: Int = 0, onBack: () -> Unit, onListen: 
             kotlinx.coroutines.delay(50)
             attempts += 1
         }
-        listState.scrollToItem(index)
-        android.util.Log.i("mihrab.reader", "surah=$number startAyah=$startAyah index=$index total=${listState.layoutInfo.totalItemsCount} first=${listState.firstVisibleItemIndex}")
+        // The capture showed the scroll being applied and the list then settling back on verse one
+        // (index=6, total=286, first=0). So the scroll is repeated until the list itself reports the
+        // verse as its first item: the check is the list's own answer, not another assumption about
+        // when its layout is ready.
+        var settled = 0
+        while (settled < 20) {
+            listState.scrollToItem(index)
+            if (listState.firstVisibleItemIndex == index) break
+            kotlinx.coroutines.delay(120)
+            settled += 1
+        }
+        android.util.Log.i("mihrab.reader", "surah=$number startAyah=$startAyah index=$index total=${listState.layoutInfo.totalItemsCount} first=${listState.firstVisibleItemIndex} tries=$settled")
     }
 
     LaunchedEffect(number, ayahs.size) {
