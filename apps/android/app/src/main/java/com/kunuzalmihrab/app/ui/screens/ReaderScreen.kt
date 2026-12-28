@@ -127,13 +127,14 @@ fun ReaderScreen(number: Int, startAyah: Int = 0, onBack: () -> Unit, onListen: 
         if (ayahs.isEmpty() || startAyah <= 1) return@LaunchedEffect
         val index = ayahs.indexOfFirst { it.ayah >= startAyah }
         if (index <= 0) return@LaunchedEffect
-        // The screen arrives through an entrance animation, so the list has no layout yet when this
-        // effect first runs; scrolling then is dropped and the reader opens at verse one. Waiting for
-        // two frames puts the scroll after the list exists, and the second pass catches a list that
-        // measured itself only once.
-        androidx.compose.runtime.withFrameNanos { }
-        listState.scrollToItem(index)
-        androidx.compose.runtime.withFrameNanos { }
+        // The screen arrives through an entrance animation, so at first the list has no layout and a
+        // scroll is dropped. Waiting for the list to report the item, then scrolling, is what makes
+        // the verse actually land; a single frame was not enough.
+        var attempts = 0
+        while (attempts < 40 && listState.layoutInfo.totalItemsCount <= index) {
+            kotlinx.coroutines.delay(50)
+            attempts += 1
+        }
         listState.scrollToItem(index)
     }
 
