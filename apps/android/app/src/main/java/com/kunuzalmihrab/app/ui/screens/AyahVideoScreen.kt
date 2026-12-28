@@ -70,6 +70,7 @@ import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.kunuzalmihrab.app.data.audio.preferredReciter
 
 /**
  * فيديو الآيات: choose the verses, the reciter and the shape, and the app renders an MP4 on the phone —

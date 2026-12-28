@@ -77,6 +77,7 @@ import kotlin.coroutines.resume
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
+import com.kunuzalmihrab.app.data.audio.preferredReciter
 
 private suspend fun connectMushaf(context: Context): MediaController =
     suspendCancellableCoroutine { continuation ->

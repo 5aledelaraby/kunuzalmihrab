@@ -60,6 +60,7 @@ import com.kunuzalmihrab.app.ui.theme.mihrabColors
 import java.io.File
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.kunuzalmihrab.app.data.audio.preferredReciter
 
 /**
  * مراجعة الصوت. The reader listens to one verse at a time from the reciter's own audio, following the
