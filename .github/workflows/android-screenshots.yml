@@ -531,6 +531,16 @@ jobs:
             sleep 8; adb exec-out screencap -p > shots/08bj-reader-baqarah.png
             echo 'reader after pick:'; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,30}"' | head -8
 
+            # القارئ في القارئ: the chip names the voice, opens the picker, and the voice changes
+            adb shell am force-stop com.kunuzalmihrab.app.beta; sleep 2; adb shell am start -a android.intent.action.VIEW -d 'mihrab://surah/1' >/dev/null 2>&1; sleep 8
+            adb exec-out screencap -p > shots/08bk-reader-look.png
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'content-desc="اختر القارئ"' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "reciter chip [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo 'not found: reciter chip'; fi
+            sleep 4; adb exec-out screencap -p > shots/08bl-reciter-picker.png
+            echo 'reciter nodes:'; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,40}"' | head -10
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'text="عبد الباسط عبد الصمد"' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "reciter row [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo 'not found: reciter row'; fi
+            sleep 4; adb exec-out screencap -p > shots/08bm-reciter-changed.png
+            echo 'after change:'; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,40}"' | head -8
+
             # كارت مشاركة الآية: the verse drawn as a picture and handed to the share sheet
             adb shell am force-stop com.kunuzalmihrab.app.beta; sleep 2; adb shell am start -a android.intent.action.VIEW -d 'mihrab://surah/1' >/dev/null 2>&1; sleep 8
             b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'content-desc="صورة الآية"' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "card button [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo 'not found: card button'; fi
