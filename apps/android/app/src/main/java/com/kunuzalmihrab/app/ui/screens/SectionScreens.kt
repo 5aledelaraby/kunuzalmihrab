@@ -372,12 +372,14 @@ fun MoreScreen() {
             color = colors.textMuted,
             textAlign = TextAlign.Center,
         )
+        // Resolved outside the semantics block: stringResource is composable and the block is not.
+        val translationLabel = stringResource(R.string.more_translation_title)
         Switch(
             checked = settings.showTranslation,
             onCheckedChange = { show -> scope.launch { repository.setShowTranslation(show) } },
             modifier = Modifier
                 .padding(top = 8.dp)
-                .semantics { contentDescription = stringResource(R.string.more_translation_title) },
+                .semantics { contentDescription = translationLabel },
         )
         Text(
             text = stringResource(R.string.more_language_title),
