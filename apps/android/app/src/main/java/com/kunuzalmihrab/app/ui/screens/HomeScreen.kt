@@ -543,8 +543,6 @@ private fun QuietPrayerLine(name: String, time: String, onOpen: () -> Unit) {
     }
 }
 
-/** A glass panel: translucent, lit at its edge, floating over the aurora. */
-@Composable
 /**
  * آية اليوم. One verse a day, taken from his own site's list of the verses people read most
  * (/ar/explore), stepped by the local date. The daily notification will read the same function, so the
@@ -750,6 +748,7 @@ private fun HeroButton(
     }
 }
 
+@Composable
 private fun GlassTile(modifier: Modifier, title: String, body: String, onClick: () -> Unit) {
     Column(
         modifier
