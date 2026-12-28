@@ -7,6 +7,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 
 /**
@@ -22,6 +23,9 @@ class ReaderRepository(
     suspend fun ayahs(surah: Int): List<AyahRow> =
         withContext(Dispatchers.IO) { runCatching { store.ayahs(surah) }.getOrDefault(emptyList()) }
 
+
+    /** The reader's saved place, for the khatma screen's count. */
+    fun observeReading(): Flow<ReadingPositionEntity?> = progress.observeReading()
 
     suspend fun surahs(): List<SurahRow> =
         withContext(Dispatchers.IO) { runCatching { store.surahs() }.getOrDefault(emptyList()) }

@@ -48,6 +48,7 @@ import com.kunuzalmihrab.app.ui.screens.MemorisationScreen
 import com.kunuzalmihrab.app.ui.screens.MoreScreen
 import com.kunuzalmihrab.app.ui.screens.SectionsScreen
 import com.kunuzalmihrab.app.ui.screens.QuranScreen
+import com.kunuzalmihrab.app.ui.screens.KhatmaScreen
 import com.kunuzalmihrab.app.ui.screens.QiblaScreen
 import com.kunuzalmihrab.app.ui.screens.QuizScreen
 import com.kunuzalmihrab.app.ui.screens.SearchScreen
@@ -92,6 +93,10 @@ data object QuizKey : NavKey
 @Serializable
 data object QiblaKey : NavKey
 
+/** ختمة القرآن. */
+@Serializable
+data object KhatmaKey : NavKey
+
 /**
  * One surah, opened inside the Quran place. The number travels in the key, so the page restores; the
  * verse travels with it when the dashboard sends the reader back to where they stopped, and is 0 when
@@ -132,6 +137,7 @@ private val navConfiguration = SavedStateConfiguration {
             subclass(MemorisationKey::class)
             subclass(QuizKey::class)
             subclass(QiblaKey::class)
+            subclass(KhatmaKey::class)
             subclass(SurahKey::class)
             subclass(BookKey::class)
             subclass(PlayerKey::class)
@@ -281,6 +287,7 @@ fun MihrabApp(startLink: String? = null) {
                             onOpenMemorisation = { backStack.add(MemorisationKey) },
                             onOpenQuiz = { backStack.add(QuizKey) },
                             onOpenQibla = { backStack.add(QiblaKey) },
+                            onOpenKhatma = { backStack.add(KhatmaKey) },
                             onOpenQuran = { currentName = Destination.Quran.name },
                             onOpenLibrary = { currentName = Destination.Library.name },
                         )
@@ -288,6 +295,14 @@ fun MihrabApp(startLink: String? = null) {
                 }
                 entry<QuizKey> { ScreenEnter { QuizScreen(onBack = { goBack() }) } }
                 entry<QiblaKey> { ScreenEnter { QiblaScreen(onBack = { goBack() }) } }
+                entry<KhatmaKey> {
+                    ScreenEnter {
+                        KhatmaScreen(
+                            onBack = { goBack() },
+                            onResume = { number, ayah -> openSurah(number, ayah) },
+                        )
+                    }
+                }
                 entry<MemorisationKey> {
                     ScreenEnter {
                         MemorisationScreen(
