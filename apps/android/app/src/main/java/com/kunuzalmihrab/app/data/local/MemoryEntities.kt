@@ -47,6 +47,18 @@ interface MemoryDao {
     @Query("DELETE FROM memorised WHERE surah = :surah AND ayah = :ayah")
     suspend fun unmark(surah: Int, ayah: Int)
 
+    @Query("SELECT * FROM reviewed WHERE surah = :surah")
+    fun observeReviewed(surah: Int): Flow<List<ReviewedEntity>>
+
+    @Upsert
+    suspend fun markReviewed(row: ReviewedEntity)
+
+    @Query("DELETE FROM reviewed WHERE surah = :surah AND ayah = :ayah")
+    suspend fun unmarkReviewed(surah: Int, ayah: Int)
+
+    @Query("SELECT surah, COUNT(*) AS count FROM reviewed GROUP BY surah")
+    fun observeReviewedCounts(): Flow<List<SurahCount>>
+
     @Query("SELECT * FROM recitations ORDER BY createdAt DESC")
     fun observeRecitations(): Flow<List<RecitationEntity>>
 
@@ -56,6 +68,17 @@ interface MemoryDao {
     @Query("DELETE FROM recitations WHERE id = :id")
     suspend fun deleteRecitation(id: Long)
 }
+
+/**
+ * One ayah the reader has reviewed by ear. Kept apart from what he has memorised: listening to a verse
+ * is not the same claim as having it by heart.
+ */
+@Entity(tableName = "reviewed", primaryKeys = ["surah", "ayah"])
+data class ReviewedEntity(
+    val surah: Int,
+    val ayah: Int,
+    val reviewedAt: Long = System.currentTimeMillis(),
+)
 
 /** How many ayat of one surah are marked. */
 data class SurahCount(val surah: Int, val count: Int)

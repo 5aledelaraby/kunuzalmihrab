@@ -20,8 +20,9 @@ import androidx.room.RoomDatabase
         BookMarkEntity::class,
         MemorisedEntity::class,
         RecitationEntity::class,
+        ReviewedEntity::class,
     ],
-    version = 7,
+    version = 8,
     exportSchema = true,
 )
 abstract class MihrabDatabase : RoomDatabase() {

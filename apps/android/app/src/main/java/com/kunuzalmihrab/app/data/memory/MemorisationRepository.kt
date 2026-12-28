@@ -6,6 +6,7 @@ import com.kunuzalmihrab.app.data.QuranStore
 import com.kunuzalmihrab.app.data.local.MemoryDao
 import com.kunuzalmihrab.app.data.local.MemorisedEntity
 import com.kunuzalmihrab.app.data.local.RecitationEntity
+import com.kunuzalmihrab.app.data.local.ReviewedEntity
 import com.kunuzalmihrab.app.data.local.SurahCount
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -31,6 +32,19 @@ class MemorisationRepository(
     fun counts(): Flow<List<SurahCount>> = dao.observeCounts()
 
     fun recitations(): Flow<List<RecitationEntity>> = dao.observeRecitations()
+
+    /** مراجعة الصوت: what has been reviewed by ear, kept apart from what is memorised. */
+    fun reviewed(surah: Int): Flow<List<ReviewedEntity>> = dao.observeReviewed(surah)
+
+    fun reviewedCounts(): Flow<List<SurahCount>> = dao.observeReviewedCounts()
+
+    suspend fun markReviewed(surah: Int, ayah: Int) = withContext(Dispatchers.IO) {
+        dao.markReviewed(ReviewedEntity(surah = surah, ayah = ayah))
+    }
+
+    suspend fun unmarkReviewed(surah: Int, ayah: Int) = withContext(Dispatchers.IO) {
+        dao.unmarkReviewed(surah, ayah)
+    }
 
     suspend fun mark(surah: Int, ayah: Int) = withContext(Dispatchers.IO) {
         dao.mark(MemorisedEntity(surah = surah, ayah = ayah))

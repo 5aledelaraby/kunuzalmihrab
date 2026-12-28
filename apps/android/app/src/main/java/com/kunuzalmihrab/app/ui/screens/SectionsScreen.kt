@@ -27,6 +27,7 @@ import androidx.compose.material.icons.outlined.Spa
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Explore
+import androidx.compose.material.icons.outlined.Headphones
 import androidx.compose.material.icons.outlined.LocalLibrary
 import androidx.compose.material.icons.outlined.Psychology
 import androidx.compose.material.icons.outlined.Quiz
@@ -71,11 +72,13 @@ fun SectionsScreen(
     onOpenTajweed: () -> Unit,
     onOpenNames: () -> Unit,
     onOpenAdhkar: () -> Unit,
+    onOpenAudioReview: () -> Unit,
     onOpenQuran: () -> Unit,
     onOpenLibrary: () -> Unit,
 ) {
     val colors = mihrabColors
     val sections = listOf(
+        AppSection("مراجعة الصوت", "اسمع الآية وتابعها وعلّم ما راجعته", Icons.Outlined.Headphones, onOpenAudioReview),
         AppSection("الحفظ والتسميع", "علّم ما حفظته، وسمّع نفسك بصوتك", Icons.Outlined.Psychology, onOpenMemorisation),
         AppSection("اختبر حفظك", "أسئلة من نص القرآن نفسه", Icons.Outlined.Quiz, onOpenQuiz),
         AppSection("الأذكار", "٢٥ باباً بعدّاد لكل ذكر", Icons.Outlined.Spa, onOpenAdhkar),
