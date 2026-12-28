@@ -51,6 +51,9 @@ jobs:
             # The app asks once for notification permission on its first start. Granting it here keeps
             # that system dialog from sitting over the app and swallowing the taps that follow.
             adb shell pm grant com.kunuzalmihrab.app.beta android.permission.POST_NOTIFICATIONS
+            # التسميع records the reader's own voice; granting here keeps the system dialog from
+            # swallowing the taps the audit makes.
+            adb shell pm grant com.kunuzalmihrab.app.beta android.permission.RECORD_AUDIO
             adb emu geo fix 108.4583 11.9404
             # Whether the emulator can reach the site at all, printed so a failed book download can be
             # told apart from a broken download path in the app.
@@ -269,6 +272,31 @@ jobs:
             b=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 '· الآية' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "first ayah result bounds: $b"; set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 ))
             sleep 7
             adb exec-out screencap -p > shots/08g-search-opens-reader.png
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
+
+            # الأقسام: the index of what actually works. The home tile is found by its own text.
+            adb shell am start -n com.kunuzalmihrab.app.beta/com.kunuzalmihrab.app.MainActivity 2>&1 | tail -1
+            sleep 5
+            adb shell uiautomator dump /sdcard/ui.xml 2>&1 | tail -1
+            b=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'text="الأقسام"' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "sections tile bounds: $b"; set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 ))
+            sleep 4
+            adb exec-out screencap -p > shots/08h-sections.png
+            adb shell uiautomator dump /sdcard/ui.xml 2>&1 | tail -1
+            echo "sections listed:"; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{3,40}"' | head -12
+            b=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'الحفظ والتسميع' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "memorisation tile bounds: $b"; set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 ))
+            sleep 4
+            adb exec-out screencap -p > shots/08i-memorisation-list.png
+            adb shell uiautomator dump /sdcard/ui.xml 2>&1 | tail -1
+            b=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'الفاتحة' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "surah row bounds: $b"; set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 ))
+            sleep 4
+            adb exec-out screencap -p > shots/08j-memorisation-session.png
+            adb shell uiautomator dump /sdcard/ui.xml 2>&1 | tail -1
+            b=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'علّمها محفوظة' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "mark button bounds: $b"; set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 ))
+            sleep 3
+            adb exec-out screencap -p > shots/08k-memorised-mark.png
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
             adb shell input keyevent KEYCODE_BACK
             sleep 2
 
