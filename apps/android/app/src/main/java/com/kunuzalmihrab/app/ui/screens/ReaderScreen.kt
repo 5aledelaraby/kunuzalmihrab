@@ -148,11 +148,15 @@ fun ReaderScreen(number: Int, startAyah: Int = 0, onBack: () -> Unit, onListen: 
         // (index=6, total=286, first=0). So the scroll is repeated until the list itself reports the
         // verse as its first item: the check is the list's own answer, not another assumption about
         // when its layout is ready.
+        // scrollToItem was applied and then dropped when the list laid itself out again (the capture
+        // read index=141 and first=21 after twenty attempts). requestScrollToItem is Compose's own
+        // answer to that: it asks for the position and the list honours it on the next layout, however
+        // many layouts the entrance and the data load cause.
         var settled = 0
-        while (settled < 20) {
-            listState.scrollToItem(index)
+        while (settled < 30) {
+            listState.requestScrollToItem(index)
+            kotlinx.coroutines.delay(80)
             if (listState.firstVisibleItemIndex == index) break
-            kotlinx.coroutines.delay(120)
             settled += 1
         }
         android.util.Log.i("mihrab.reader", "surah=$number startAyah=$startAyah index=$index total=${listState.layoutInfo.totalItemsCount} first=${listState.firstVisibleItemIndex} tries=$settled")
