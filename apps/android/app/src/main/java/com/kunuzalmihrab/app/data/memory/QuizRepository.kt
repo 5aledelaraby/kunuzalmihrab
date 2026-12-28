@@ -3,6 +3,7 @@ package com.kunuzalmihrab.app.data.memory
 import com.kunuzalmihrab.app.data.AyahRow
 import com.kunuzalmihrab.app.data.QuranStore
 import com.kunuzalmihrab.app.data.SurahRow
+import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.random.Random
@@ -31,7 +32,7 @@ class QuizRepository(private val store: QuranStore) {
                 "next" -> nextAyah()
                 else -> completeAyah()
             }
-        }.getOrNull()
+        }.onFailure { Log.e("mihrab.quiz", "question($kind) failed", it) }.getOrNull()
     }
 
     private fun surahs(): List<SurahRow> = store.surahs()

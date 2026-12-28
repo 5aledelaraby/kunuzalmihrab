@@ -163,7 +163,7 @@ fun TajweedScreen(onBack: () -> Unit) {
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                row.number.filter { it.isDigit() || it in '٠'..'٩' }.ifEmpty { "•" },
+                                "${index + 1}",
                                 style = MaterialTheme.typography.labelLarge,
                                 color = Brand.Gold,
                             )

@@ -226,7 +226,11 @@ fun QiblaScreen(onBack: () -> Unit) {
                         permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
                     }
                 }) {
-                    Text(if (locating) "جارٍ تحديد الموقع…" else "حدّد موقعي", color = Brand.Mint)
+                    Text(
+                        if (locating) "جارٍ تحديد الموقع…" else "حدّد موقعي",
+                        color = colors.text,
+                        fontWeight = FontWeight.SemiBold,
+                    )
                 }
             }
             Spacer(Modifier.height(10.dp))

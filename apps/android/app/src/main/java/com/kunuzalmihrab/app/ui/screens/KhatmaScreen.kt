@@ -156,7 +156,7 @@ fun KhatmaScreen(onBack: () -> Unit, onResume: (Int, Int) -> Unit) {
                             .padding(horizontal = 18.dp, vertical = 10.dp),
                     ) {
                         Text(
-                            "$option يوماً",
+                            "${formatNumber(option)} يوماً",
                             style = MaterialTheme.typography.labelLarge,
                             color = if (selected) Brand.Gold else colors.text,
                         )
@@ -176,7 +176,7 @@ fun KhatmaScreen(onBack: () -> Unit, onResume: (Int, Int) -> Unit) {
                     Text("وردك اليومي", style = MaterialTheme.typography.titleSmall, color = colors.text)
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        "${formatNumber(perDay)} آية في اليوم، على مدى $days يوماً، لإتمام ${formatNumber(remaining)} آية متبقية.",
+                        "${formatNumber(perDay)} آية في اليوم، على مدى ${formatNumber(days)} يوماً، لإتمام ${formatNumber(remaining)} آية متبقية.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = colors.textMuted,
                     )
