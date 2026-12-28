@@ -104,6 +104,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Headphones
+import androidx.compose.material.icons.outlined.AccessTime
+import androidx.compose.material.icons.outlined.Explore
+import androidx.compose.material.icons.outlined.Spa
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * The home screen: one immersive emerald screen built around the next prayer, with a sheet that pulls
@@ -119,6 +124,9 @@ fun HomeScreen(
     onOpenMore: () -> Unit = {},
     onOpenSections: () -> Unit = {},
     onOpenQuran: () -> Unit = {},
+    onOpenAdhkar: () -> Unit = {},
+    onOpenQibla: () -> Unit = {},
+    onOpenPrayer: () -> Unit = {},
 ) {
     val repository = AppGraph.dashboard
     val state by repository.state.collectAsStateWithLifecycle(initialValue = DashboardState())
@@ -205,25 +213,28 @@ fun HomeScreen(
             // The Quran is the first thing on the screen, not one tile among two: his users told him
             // they could not find their way to a surah, so the way in is the biggest thing here and it
             // offers both doors — read, or listen — without a hunt.
+            // آية اليوم: the same verse the daily notification carries, so the two never disagree.
+            Reveal(shown, 320) {
+                DailyVerseCard(
+                    onOpen = { surah, ayah -> onOpenSurah(surah, ayah) },
+                )
+            }
+            Spacer(Modifier.height(12.dp))
             Reveal(shown, 380) {
-                QuranHeroCard(
-                    readingName = state.reading?.surahName,
-                    readingAyah = state.reading?.ayah,
-                    listeningName = state.listening?.surahName,
-                    listeningReciter = state.listening?.reciter,
-                    onRead = { onOpenQuran() },
+                HomeSections(
+                    onOpenQuran = onOpenQuran,
                     onListen = {
-                        val reading = state.reading
                         val listening = state.listening
+                        val reading = state.reading
                         if (listening != null) onOpenPlayer(listening.surah, listening.surahName)
                         else onOpenSurah(reading?.surah ?: 1, reading?.ayah ?: 1)
                     },
-                    onContinue = {
-                        val reading = state.reading
-                        onOpenSurah(reading?.surah ?: 1, reading?.ayah ?: 1)
-                    },
+                    onOpenAdhkar = onOpenAdhkar,
+                    onOpenQibla = onOpenQibla,
+                    onOpenPrayer = { sheetPx = 0f },
                 )
             }
+
             Spacer(Modifier.height(10.dp))
             Reveal(shown, 460) {
                 Row(
@@ -534,6 +545,113 @@ private fun QuietPrayerLine(name: String, time: String, onOpen: () -> Unit) {
 
 /** A glass panel: translucent, lit at its edge, floating over the aurora. */
 @Composable
+/**
+ * آية اليوم. One verse a day, taken from his own site's list of the verses people read most
+ * (/ar/explore), stepped by the local date. The daily notification will read the same function, so the
+ * card and the notification can never show different verses.
+ */
+@Composable
+private fun DailyVerseCard(onOpen: (Int, Int) -> Unit) {
+    val colors = mihrabColors
+    val pick = remember { DailyVerse.today() }
+    val ayah by produceState<AyahRow?>(initialValue = null, pick) {
+        value = withContext(Dispatchers.Default) {
+            runCatching { AppGraph.reader.ayahs(pick.first).firstOrNull { it.ayah == pick.second } }.getOrNull()
+        }
+    }
+    val surahName by produceState(initialValue = "", pick) {
+        value = withContext(Dispatchers.Default) { runCatching { AppGraph.quran.surah(pick.first)?.nameArabic.orEmpty() }.getOrDefault("") }
+    }
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(22.dp))
+            .background(colors.surface.copy(alpha = 0.82f))
+            .border(1.dp, Brand.Gold.copy(alpha = 0.32f), RoundedCornerShape(22.dp))
+            .clickable { onOpen(pick.first, pick.second) }
+            .padding(16.dp),
+    ) {
+        Text("آية اليوم", style = MaterialTheme.typography.labelLarge, color = Brand.Gold)
+        Text(
+            text = ayah?.uthmani ?: "",
+            style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 34.sp),
+            color = colors.text,
+            textAlign = TextAlign.Start,
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+        )
+        Text(
+            text = "سورة $surahName · الآية ${number(pick.second)}",
+            style = MaterialTheme.typography.labelSmall,
+            color = colors.textMuted,
+            modifier = Modifier.padding(top = 8.dp),
+        )
+    }
+}
+
+/** The five the home leads with, in his order. Swapping one is one line in [homeSections]. */
+@Composable
+private fun HomeSections(
+    onOpenQuran: () -> Unit,
+    onListen: () -> Unit,
+    onOpenAdhkar: () -> Unit,
+    onOpenQibla: () -> Unit,
+    onOpenPrayer: () -> Unit,
+) {
+    val colors = mihrabColors
+    val sections = listOf(
+        HomeSection("القرآن", Icons.AutoMirrored.Outlined.MenuBook, onOpenQuran),
+        HomeSection("الاستماع", Icons.Outlined.Headphones, onListen),
+        HomeSection("الأذكار", Icons.Outlined.Spa, onOpenAdhkar),
+        HomeSection("القبلة", Icons.Outlined.Explore, onOpenQibla),
+        HomeSection("مواقيت الصلاة", Icons.Outlined.AccessTime, onOpenPrayer),
+    )
+    Column(Modifier.fillMaxWidth()) {
+        sections.chunked(3).forEach { row ->
+            Row(
+                Modifier.fillMaxWidth().padding(bottom = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                row.forEach { section ->
+                    Column(
+                        Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(colors.surface.copy(alpha = 0.72f))
+                            .border(1.dp, Brand.Gold.copy(alpha = 0.22f), RoundedCornerShape(18.dp))
+                            .clickable(onClick = section.onClick)
+                            .padding(vertical = 14.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Icon(section.icon, contentDescription = section.label, tint = Brand.Gold, modifier = Modifier.size(24.dp))
+                        Text(
+                            section.label,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = colors.text,
+                            maxLines = 1,
+                            modifier = Modifier.padding(top = 6.dp),
+                        )
+                    }
+                }
+                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+    }
+}
+
+private data class HomeSection(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val onClick: () -> Unit)
+
+/** His site's own most-read verses (/ar/explore), one per day, by the local date. */
+object DailyVerse {
+    private val picks = listOf(
+        2 to 255, 2 to 285, 18 to 1, 36 to 1, 67 to 1, 55 to 1,
+        56 to 1, 73 to 1, 1 to 1, 112 to 1, 113 to 1, 114 to 1,
+    )
+    fun today(now: Long = System.currentTimeMillis()): Pair<Int, Int> {
+        val day = now / 86_400_000L
+        return picks[((day % picks.size) + picks.size).toInt() % picks.size]
+    }
+}
+
 /**
  * The Quran on the home screen: the way in, made the loudest thing here. Two doors — read from where
  * he stopped, or listen — and the whole card also opens the 114, so no tap is a dead end.
