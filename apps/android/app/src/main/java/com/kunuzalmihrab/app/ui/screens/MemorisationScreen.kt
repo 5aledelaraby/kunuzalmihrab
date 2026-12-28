@@ -226,7 +226,7 @@ private fun MemorisationSession(surah: SurahRow, onBack: () -> Unit, onListen: (
                         )
                     }
                     if (show) {
-                        QuranVerseText(ayah.uthmani, fontSize = 28.sp)
+                        QuranVerseText(ayah.uthmani, fontSp = 28)
                     } else {
                         Box(
                             Modifier.fillMaxWidth().height(64.dp),
