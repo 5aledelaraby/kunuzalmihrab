@@ -50,6 +50,7 @@ import com.kunuzalmihrab.app.ui.screens.SectionsScreen
 import com.kunuzalmihrab.app.ui.screens.QuranScreen
 import com.kunuzalmihrab.app.ui.screens.HijriScreen
 import com.kunuzalmihrab.app.ui.screens.KhatmaScreen
+import com.kunuzalmihrab.app.ui.screens.NamesScreen
 import com.kunuzalmihrab.app.ui.screens.TajweedScreen
 import com.kunuzalmihrab.app.ui.screens.QiblaScreen
 import com.kunuzalmihrab.app.ui.screens.QuizScreen
@@ -107,6 +108,10 @@ data object HijriKey : NavKey
 @Serializable
 data object TajweedKey : NavKey
 
+/** أسماء الله الحسنى. */
+@Serializable
+data object NamesKey : NavKey
+
 /**
  * One surah, opened inside the Quran place. The number travels in the key, so the page restores; the
  * verse travels with it when the dashboard sends the reader back to where they stopped, and is 0 when
@@ -150,6 +155,7 @@ private val navConfiguration = SavedStateConfiguration {
             subclass(KhatmaKey::class)
             subclass(HijriKey::class)
             subclass(TajweedKey::class)
+            subclass(NamesKey::class)
             subclass(SurahKey::class)
             subclass(BookKey::class)
             subclass(PlayerKey::class)
@@ -302,6 +308,7 @@ fun MihrabApp(startLink: String? = null) {
                             onOpenKhatma = { backStack.add(KhatmaKey) },
                             onOpenHijri = { backStack.add(HijriKey) },
                             onOpenTajweed = { backStack.add(TajweedKey) },
+                            onOpenNames = { backStack.add(NamesKey) },
                             onOpenQuran = { currentName = Destination.Quran.name },
                             onOpenLibrary = { currentName = Destination.Library.name },
                         )
@@ -309,6 +316,7 @@ fun MihrabApp(startLink: String? = null) {
                 }
                 entry<QuizKey> { ScreenEnter { QuizScreen(onBack = { goBack() }) } }
                 entry<QiblaKey> { ScreenEnter { QiblaScreen(onBack = { goBack() }) } }
+                entry<NamesKey> { ScreenEnter { NamesScreen(onBack = { goBack() }) } }
                 entry<TajweedKey> { ScreenEnter { TajweedScreen(onBack = { goBack() }) } }
                 entry<HijriKey> { ScreenEnter { HijriScreen(onBack = { goBack() }) } }
                 entry<KhatmaKey> {
