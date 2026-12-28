@@ -111,6 +111,27 @@ class QuranStore(private val context: Context) {
             }
         }
 
+    /**
+     * Ayahs whose text contains [query] once both are folded by [ArabicSearch]. The folded text is a
+     * column of the bundled file, so this is one scan of 6,236 short rows and not a parse.
+     */
+    fun searchAyahs(query: String, limit: Int = 40): List<AyahRow> {
+        val folded = ArabicSearch.normalize(query)
+        if (folded.isEmpty()) return emptyList()
+        return database.rawQuery(
+            "SELECT a.surah, a.ayah, a.uthmani, a.translation FROM ayah_search s " +
+                "JOIN ayahs a ON a.surah = s.surah AND a.ayah = s.ayah " +
+                "WHERE s.norm LIKE ? ORDER BY a.surah, a.ayah LIMIT ?",
+            arrayOf("%$folded%", limit.toString()),
+        ).use { cursor ->
+            buildList {
+                while (cursor.moveToNext()) {
+                    add(AyahRow(cursor.getInt(0), cursor.getInt(1), cursor.getString(2), cursor.getString(3)))
+                }
+            }
+        }
+    }
+
     fun tafsir(surah: Int, ayah: Int): String? =
         database.rawQuery(
             "SELECT body FROM tafsir WHERE surah = ? AND ayah = ?",
@@ -149,6 +170,6 @@ class QuranStore(private val context: Context) {
 
     private companion object {
         /** Bump this whenever quran.db in assets changes, so an installed app picks the new file up. */
-        const val BUNDLE_VERSION = "1"
+        const val BUNDLE_VERSION = "2"
     }
 }

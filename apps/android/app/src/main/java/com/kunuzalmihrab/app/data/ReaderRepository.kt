@@ -22,6 +22,14 @@ class ReaderRepository(
     suspend fun ayahs(surah: Int): List<AyahRow> =
         withContext(Dispatchers.IO) { runCatching { store.ayahs(surah) }.getOrDefault(emptyList()) }
 
+
+    suspend fun surahs(): List<SurahRow> =
+        withContext(Dispatchers.IO) { runCatching { store.surahs() }.getOrDefault(emptyList()) }
+
+    /** The Quran, searched by its own text. Folding and matching live in [ArabicSearch]. */
+    suspend fun searchAyahs(query: String, limit: Int = 40): List<AyahRow> =
+        withContext(Dispatchers.IO) { runCatching { store.searchAyahs(query, limit) }.getOrDefault(emptyList()) }
+
     suspend fun tafsir(surah: Int, ayah: Int): String? =
         withContext(Dispatchers.IO) { runCatching { store.tafsir(surah, ayah) }.getOrNull() }
 

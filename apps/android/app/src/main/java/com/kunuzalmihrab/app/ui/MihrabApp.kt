@@ -226,7 +226,14 @@ fun MihrabApp(startLink: String? = null) {
                 entry<QuranKey> {
                     ScreenEnter { QuranScreen(onOpenSurah = { number -> backStack.add(SurahKey(number)) }) }
                 }
-                entry<SearchKey> { ScreenEnter { SearchScreen() } }
+                entry<SearchKey> {
+                    ScreenEnter {
+                        SearchScreen(
+                            onOpenSurah = { number, ayah -> backStack.add(SurahKey(number, ayah)) },
+                            onOpenBook = { slug -> backStack.add(BookKey(slug)) },
+                        )
+                    }
+                }
                 entry<LibraryKey> {
                     ScreenEnter {
                         LibraryScreen(onOpenBook = { book, page -> backStack.add(BookKey(book.slug, page)) })

@@ -281,25 +281,33 @@ private fun Reveal(shown: Boolean, delayMs: Int, content: @Composable () -> Unit
 @Composable
 private fun HomeAurora(modifier: Modifier = Modifier) {
     val transition = rememberInfiniteTransition(label = "aurora")
+    // Three clocks, deliberately out of step with each other so the field never repeats visibly:
+    // the glows orbit, they swell, and a sheen crosses the whole screen.
     val drift by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(26_000, easing = LinearEasing)),
+        animationSpec = infiniteRepeatable(tween(11_000, easing = LinearEasing)),
         label = "drift",
     )
     val breathe by transition.animateFloat(
-        initialValue = 0.55f,
+        initialValue = 0.62f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
-            animation = tween(6_800, easing = FastOutSlowInEasing),
+            animation = tween(3_200, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse,
         ),
         label = "breathe",
     )
+    val sweep by transition.animateFloat(
+        initialValue = -0.35f,
+        targetValue = 1.35f,
+        animationSpec = infiniteRepeatable(tween(5_400, easing = LinearEasing)),
+        label = "sweep",
+    )
     Canvas(modifier) {
         drawRect(
             Brush.verticalGradient(
-                listOf(Color(0xFF05271E), Color(0xFF03170F), Color(0xFF01100B)),
+                listOf(Color(0xFF074033), Color(0xFF031C13), Color(0xFF010D09)),
             ),
         )
         val width = size.width
@@ -316,19 +324,54 @@ private fun HomeAurora(modifier: Modifier = Modifier) {
                 center = centre,
             )
         }
+        // Four bodies of light, each on its own path, at roughly twice the strength of the last
+        // round: the point is that he sees it move without looking for it.
         glow(
-            Offset(width * (0.5f + 0.24f * kotlin.math.cos(angle)), height * (0.30f + 0.05f * kotlin.math.sin(angle))),
-            width * 0.95f,
+            Offset(width * (0.5f + 0.30f * kotlin.math.cos(angle)), height * (0.28f + 0.09f * kotlin.math.sin(angle))),
+            width * 1.20f,
             Brand.EmeraldGlow,
-            0.34f * breathe,
+            0.62f * breathe,
         )
         glow(
-            Offset(width * (0.5f - 0.28f * kotlin.math.sin(angle)), height * (0.66f + 0.04f * kotlin.math.cos(angle))),
-            width * 0.85f,
-            Brand.InkSoft,
+            Offset(width * (0.5f - 0.36f * kotlin.math.sin(angle)), height * (0.60f + 0.08f * kotlin.math.cos(angle))),
+            width * 1.05f,
+            Brand.Mint,
             0.30f * breathe,
         )
-        glow(Offset(width * 0.5f, height * 0.14f), width * 0.6f, Brand.Gold, 0.10f * breathe)
+        glow(
+            Offset(width * (0.5f + 0.24f * kotlin.math.cos(angle * 1.7f)), height * 0.90f),
+            width * 0.95f,
+            Brand.InkSoft,
+            0.60f * breathe,
+        )
+        glow(
+            Offset(width * (0.5f + 0.10f * kotlin.math.sin(angle * 2.3f)), height * (0.10f + 0.03f * kotlin.math.cos(angle))),
+            width * 0.80f,
+            Brand.Gold,
+            0.24f * breathe,
+        )
+        // A band of light crossing the screen: the one effect that is unmistakable in a still.
+        val sheenX = width * sweep
+        drawRect(
+            Brush.linearGradient(
+                listOf(Color.Transparent, Brand.Mint.copy(alpha = 0.13f), Color.Transparent),
+                start = Offset(sheenX - width * 0.5f, 0f),
+                end = Offset(sheenX + width * 0.5f, height * 0.6f),
+            ),
+        )
+        // Drifting dust: 54 points, each on its own phase, rising slowly. Cheap to draw and it is
+        // what makes the ground read as alive rather than as a gradient.
+        for (i in 0 until 54) {
+            val px = ((i * 7919) % 1000) / 1000f
+            val py = ((i * 6271) % 1000) / 1000f
+            val phase = (i * 0.37f) % 1f
+            val twinkle = 0.5f + 0.5f * kotlin.math.sin(angle * 3f + phase * 6.2831853f)
+            drawCircle(
+                color = Brand.Mint.copy(alpha = 0.08f + 0.30f * twinkle),
+                radius = 1.0.dp.toPx() + 1.6.dp.toPx() * twinkle,
+                center = Offset(px * width, (py * height + drift * height * 0.10f) % height),
+            )
+        }
     }
 }
 
@@ -342,14 +385,20 @@ private fun MedallionHero(modifier: Modifier = Modifier) {
     val spin by transition.animateFloat(
         initialValue = 0f,
         targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(120_000, easing = LinearEasing)),
+        animationSpec = infiniteRepeatable(tween(26_000, easing = LinearEasing)),
         label = "spin",
     )
+    val counter by transition.animateFloat(
+        initialValue = 360f,
+        targetValue = 0f,
+        animationSpec = infiniteRepeatable(tween(15_000, easing = LinearEasing)),
+        label = "counter",
+    )
     val pulse by transition.animateFloat(
-        initialValue = 0.92f,
-        targetValue = 1.06f,
+        initialValue = 0.86f,
+        targetValue = 1.14f,
         animationSpec = infiniteRepeatable(
-            animation = tween(5_400, easing = FastOutSlowInEasing),
+            animation = tween(2_400, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse,
         ),
         label = "pulse",
@@ -390,6 +439,44 @@ private fun MedallionHero(modifier: Modifier = Modifier) {
                 }
                 path.close()
                 drawPath(path, Brand.Gold.copy(alpha = 0.60f), style = Stroke(1.4.dp.toPx()))
+            }
+            // A second ring turning the other way, and a spark riding it: the two opposite
+            // directions are what makes the medallion read as machinery rather than as a picture.
+            rotate(counter) {
+                drawCircle(
+                    Brand.Mint.copy(alpha = 0.34f),
+                    radius = radius * 0.70f,
+                    center = centre,
+                    style = Stroke(1.dp.toPx()),
+                )
+                for (step in 0 until 12) {
+                    val a = (Math.PI * 2 * step / 12).toFloat()
+                    val inner = radius * 0.72f
+                    val outer = radius * 0.78f
+                    drawLine(
+                        color = Brand.Mint.copy(alpha = 0.22f),
+                        start = Offset(centre.x + inner * kotlin.math.cos(a), centre.y + inner * kotlin.math.sin(a)),
+                        end = Offset(centre.x + outer * kotlin.math.cos(a), centre.y + outer * kotlin.math.sin(a)),
+                        strokeWidth = 1.dp.toPx(),
+                    )
+                }
+            }
+            rotate(spin) {
+                val a = 0f
+                drawCircle(
+                    color = Brand.Gold,
+                    radius = 3.dp.toPx(),
+                    center = Offset(centre.x + radius * 0.80f * kotlin.math.cos(a), centre.y + radius * 0.80f * kotlin.math.sin(a)),
+                )
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        listOf(Brand.Gold.copy(alpha = 0.55f), Color.Transparent),
+                        center = Offset(centre.x + radius * 0.80f, centre.y),
+                        radius = 14.dp.toPx(),
+                    ),
+                    radius = 14.dp.toPx(),
+                    center = Offset(centre.x + radius * 0.80f, centre.y),
+                )
             }
         }
         Image(

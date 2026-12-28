@@ -33,13 +33,21 @@ fun MihrabBackdrop(modifier: Modifier = Modifier) {
     val colors = mihrabColors
     val transition = rememberInfiniteTransition(label = "backdrop")
     val glow by transition.animateFloat(
-        initialValue = 0.10f,
-        targetValue = 0.22f,
+        initialValue = 0.20f,
+        targetValue = 0.46f,
         animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 9_000, easing = FastOutSlowInEasing),
+            animation = tween(durationMillis = 4_200, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse,
         ),
         label = "glow",
+    )
+    // A band of light crossing every screen in the app, on its own slower clock. It is what keeps
+    // the ground under a list or a page from ever looking like a flat fill.
+    val sweep by transition.animateFloat(
+        initialValue = -0.4f,
+        targetValue = 1.4f,
+        animationSpec = infiniteRepeatable(tween(durationMillis = 7_000, easing = androidx.compose.animation.core.LinearEasing)),
+        label = "sweep",
     )
 
     Canvas(modifier.fillMaxSize()) {
@@ -79,16 +87,34 @@ fun MihrabBackdrop(modifier: Modifier = Modifier) {
             .fillMaxSize()
             .graphicsLayer { alpha = glow },
     ) {
-        val centre = Offset(size.width * 0.5f, size.height * 0.32f)
-        val radius = size.width * 0.92f
+        val centre = Offset(size.width * 0.5f, size.height * 0.30f)
+        val radius = size.width * 1.05f
         drawCircle(
             brush = Brush.radialGradient(
-                colors = listOf(colors.primary.copy(alpha = 0.55f), Color.Transparent),
+                colors = listOf(colors.primary.copy(alpha = 0.62f), Color.Transparent),
                 center = centre,
                 radius = radius,
             ),
             radius = radius,
             center = centre,
+        )
+        val low = Offset(size.width * 0.5f, size.height * 0.92f)
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(colors.primary.copy(alpha = 0.30f), Color.Transparent),
+                center = low,
+                radius = size.width * 0.85f,
+            ),
+            radius = size.width * 0.85f,
+            center = low,
+        )
+        val x = size.width * sweep
+        drawRect(
+            Brush.linearGradient(
+                listOf(Color.Transparent, colors.primary.copy(alpha = 0.10f), Color.Transparent),
+                start = Offset(x - size.width * 0.45f, 0f),
+                end = Offset(x + size.width * 0.45f, size.height),
+            ),
         )
     }
 }

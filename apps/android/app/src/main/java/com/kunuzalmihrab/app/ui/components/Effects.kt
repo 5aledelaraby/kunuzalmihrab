@@ -59,7 +59,8 @@ fun StaggeredItem(index: Int, content: @Composable () -> Unit) {
     AnimatedVisibility(
         visible = shown,
         enter = fadeIn(tween(360, easing = Motion.Gentle)) +
-            slideInVertically(tween(440, easing = Motion.Emphasis)) { it / 3 },
+            slideInVertically(tween(440, easing = Motion.Emphasis)) { it / 3 } +
+            androidx.compose.animation.scaleIn(tween(440, easing = Motion.Emphasis), initialScale = 0.92f),
     ) {
         content()
     }

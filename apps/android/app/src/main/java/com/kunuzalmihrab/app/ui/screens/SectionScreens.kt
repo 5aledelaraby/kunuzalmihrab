@@ -121,11 +121,6 @@ private fun Section(icon: ImageVector, title: String, body: String, comingSoon: 
 }
 
 @Composable
-fun SearchScreen() {
-    Section(Icons.Outlined.Search, stringResource(R.string.nav_search), stringResource(R.string.section_search))
-}
-
-@Composable
 fun MoreScreen() {
     val colors = mihrabColors
     val repository: SettingsRepository = AppGraph.settings
