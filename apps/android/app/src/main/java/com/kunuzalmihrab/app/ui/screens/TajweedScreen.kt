@@ -39,6 +39,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.kunuzalmihrab.app.data.content.TajweedLesson
+import com.kunuzalmihrab.app.ui.components.number
 import com.kunuzalmihrab.app.ui.AppGraph
 import com.kunuzalmihrab.app.ui.components.StaggeredItem
 import com.kunuzalmihrab.app.ui.theme.Brand
@@ -136,7 +137,7 @@ fun TajweedScreen(onBack: () -> Unit) {
             }
             Column(Modifier.weight(1f)) {
                 Text("تعليم التجويد", style = MaterialTheme.typography.titleLarge, color = colors.text, fontWeight = FontWeight.SemiBold)
-                Text("${lessons.size} دروس من الموقع نفسه", style = MaterialTheme.typography.bodySmall, color = colors.textMuted)
+                Text("${number(lessons.size)} دروس من الموقع نفسه", style = MaterialTheme.typography.bodySmall, color = colors.textMuted)
             }
         }
         LazyColumn(
@@ -163,7 +164,7 @@ fun TajweedScreen(onBack: () -> Unit) {
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                "${index + 1}",
+                                number(index + 1),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = Brand.Gold,
                             )

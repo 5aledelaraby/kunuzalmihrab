@@ -62,6 +62,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kunuzalmihrab.app.data.AyahRow
 import com.kunuzalmihrab.app.data.SurahRow
+import com.kunuzalmihrab.app.ui.components.number
 import com.kunuzalmihrab.app.ui.AppGraph
 import com.kunuzalmihrab.app.ui.components.QuranVerseText
 import com.kunuzalmihrab.app.ui.components.StaggeredItem
@@ -126,7 +127,7 @@ fun MemorisationScreen(onBack: () -> Unit, onListen: (Int, String) -> Unit) {
                             Column(Modifier.weight(1f)) {
                                 Text(row.nameArabic, style = MaterialTheme.typography.titleMedium, color = colors.text)
                                 Text(
-                                    if (done == 0) "${row.versesCount} آية" else "حفظت $done من ${row.versesCount}",
+                                    if (done == 0) "${number(row.versesCount)} آية" else "حفظت ${number(done)} من ${number(row.versesCount)}",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = if (done == 0) colors.textMuted else Brand.Gold,
                                 )
@@ -166,7 +167,7 @@ private fun MemorisationSession(surah: SurahRow, onBack: () -> Unit, onListen: (
     Column(Modifier.fillMaxSize()) {
         SectionHeader(
             title = surah.nameArabic,
-            subtitle = "حفظت ${markedSet.size} من ${surah.versesCount} آية",
+            subtitle = "حفظت ${number(markedSet.size)} من ${number(surah.versesCount)} آية",
             onBack = onBack,
         )
         Row(
@@ -219,7 +220,7 @@ private fun MemorisationSession(surah: SurahRow, onBack: () -> Unit, onListen: (
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            "الآية ${ayah.ayah}",
+                            "الآية ${number(ayah.ayah)}",
                             style = MaterialTheme.typography.labelLarge,
                             color = colors.textMuted,
                             modifier = Modifier.weight(1f),

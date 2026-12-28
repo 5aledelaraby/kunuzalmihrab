@@ -102,7 +102,7 @@ fun SectionsScreen(
             Column(Modifier.weight(1f)) {
                 Text("الأقسام", style = MaterialTheme.typography.titleLarge, color = colors.text, fontWeight = FontWeight.SemiBold)
                 Text(
-                    "${sections.size} أقسام تعمل الآن، والباقي يُبنى واحداً واحداً",
+                    "${number(sections.size)} أقسام تعمل الآن، والباقي يُبنى واحداً واحداً",
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.textMuted,
                 )

@@ -43,6 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kunuzalmihrab.app.data.memory.QuizQuestion
+import com.kunuzalmihrab.app.ui.components.number
 import com.kunuzalmihrab.app.ui.AppGraph
 import com.kunuzalmihrab.app.ui.components.QuranVerseText
 import com.kunuzalmihrab.app.ui.theme.Brand
@@ -91,7 +92,7 @@ fun QuizScreen(onBack: () -> Unit) {
             Column(Modifier.weight(1f)) {
                 Text("اختبر حفظك", style = MaterialTheme.typography.titleLarge, color = colors.text, fontWeight = FontWeight.SemiBold)
                 Text(
-                    "صحّحت $score من $asked",
+                    "صحّحت ${number(score)} من ${number(asked)}",
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.textMuted,
                 )

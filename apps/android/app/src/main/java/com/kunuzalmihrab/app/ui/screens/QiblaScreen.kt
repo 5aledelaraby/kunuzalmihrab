@@ -55,6 +55,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kunuzalmihrab.app.data.prefs.AppSettings
 import com.kunuzalmihrab.app.notifications.PlaceProbe
+import com.kunuzalmihrab.app.ui.components.number
 import com.kunuzalmihrab.app.ui.AppGraph
 import com.kunuzalmihrab.app.ui.theme.Brand
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
@@ -199,7 +200,7 @@ fun QiblaScreen(onBack: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                if (bearing != null) "القبلة على ${bearing.toInt()}° من الشمال" else "حدّد موقعك ليعمل الاتجاه",
+                if (bearing != null) "القبلة على ${number(bearing.toInt())}° من الشمال" else "حدّد موقعك ليعمل الاتجاه",
                 style = MaterialTheme.typography.titleMedium,
                 color = Brand.Gold,
                 textAlign = TextAlign.Center,

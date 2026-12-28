@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kunuzalmihrab.app.data.SurahRow
 import com.kunuzalmihrab.app.data.local.ReadingPositionEntity
+import com.kunuzalmihrab.app.ui.components.number
 import com.kunuzalmihrab.app.ui.AppGraph
 import com.kunuzalmihrab.app.ui.theme.Brand
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
@@ -120,13 +121,13 @@ fun KhatmaScreen(onBack: () -> Unit, onResume: (Int, Int) -> Unit) {
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    "${(fraction * 100).toInt()}%",
+                    "${number((fraction * 100).toInt())}%",
                     style = MaterialTheme.typography.displaySmall,
                     color = colors.text,
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
-                    "${formatNumber(read)} من ${formatNumber(total)} آية",
+                    "${number(read)} من ${number(total)} آية",
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.textMuted,
                 )
@@ -135,7 +136,7 @@ fun KhatmaScreen(onBack: () -> Unit, onResume: (Int, Int) -> Unit) {
 
         Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 14.dp)) {
             Text(
-                reading?.let { "وصلت إلى ${it.surahName} · الآية ${it.ayah}" } ?: "لم تبدأ بعد. افتح المصحف ليُحفظ موضعك.",
+                reading?.let { "وصلت إلى ${it.surahName} · الآية ${number(it.ayah)}" } ?: "لم تبدأ بعد. افتح المصحف ليُحفظ موضعك.",
                 style = MaterialTheme.typography.titleMedium,
                 color = Brand.Gold,
                 textAlign = TextAlign.Center,
@@ -156,7 +157,7 @@ fun KhatmaScreen(onBack: () -> Unit, onResume: (Int, Int) -> Unit) {
                             .padding(horizontal = 18.dp, vertical = 10.dp),
                     ) {
                         Text(
-                            "${formatNumber(option)} يوماً",
+                            "${number(option)} يوماً",
                             style = MaterialTheme.typography.labelLarge,
                             color = if (selected) Brand.Gold else colors.text,
                         )
@@ -176,7 +177,7 @@ fun KhatmaScreen(onBack: () -> Unit, onResume: (Int, Int) -> Unit) {
                     Text("وردك اليومي", style = MaterialTheme.typography.titleSmall, color = colors.text)
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        "${formatNumber(perDay)} آية في اليوم، على مدى ${formatNumber(days)} يوماً، لإتمام ${formatNumber(remaining)} آية متبقية.",
+                        "${number(perDay)} آية في اليوم، على مدى ${number(days)} يوماً، لإتمام ${number(remaining)} آية متبقية.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = colors.textMuted,
                     )

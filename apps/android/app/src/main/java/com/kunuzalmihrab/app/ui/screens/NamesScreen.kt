@@ -33,6 +33,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.kunuzalmihrab.app.data.content.DivineName
+import com.kunuzalmihrab.app.ui.components.number
 import com.kunuzalmihrab.app.ui.AppGraph
 import com.kunuzalmihrab.app.ui.components.StaggeredItem
 import com.kunuzalmihrab.app.ui.theme.Brand
@@ -56,7 +57,7 @@ fun NamesScreen(onBack: () -> Unit) {
             }
             Column(Modifier.weight(1f)) {
                 Text("أسماء الله الحسنى", style = MaterialTheme.typography.titleLarge, color = colors.text, fontWeight = FontWeight.SemiBold)
-                Text("${names.size} اسماً، بالمعنى والنطق، من الموقع", style = MaterialTheme.typography.bodySmall, color = colors.textMuted)
+                Text("${number(names.size)} اسماً، بالمعنى والنطق، من الموقع", style = MaterialTheme.typography.bodySmall, color = colors.textMuted)
             }
         }
         LazyColumn(
@@ -75,7 +76,7 @@ fun NamesScreen(onBack: () -> Unit) {
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            row.number.toString(),
+                            number(row.number),
                             style = MaterialTheme.typography.labelMedium,
                             color = colors.textMuted,
                             modifier = Modifier.width(26.dp),

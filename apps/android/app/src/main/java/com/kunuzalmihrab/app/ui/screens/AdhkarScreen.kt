@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kunuzalmihrab.app.data.content.Dhikr
 import com.kunuzalmihrab.app.data.content.DhikrCategory
+import com.kunuzalmihrab.app.ui.components.number
 import com.kunuzalmihrab.app.ui.AppGraph
 import com.kunuzalmihrab.app.ui.components.StaggeredItem
 import com.kunuzalmihrab.app.ui.theme.Brand
@@ -73,7 +74,7 @@ fun AdhkarScreen(onBack: () -> Unit) {
                 }
                 Column(Modifier.weight(1f)) {
                     Text(category.title, style = MaterialTheme.typography.titleLarge, color = colors.text, fontWeight = FontWeight.SemiBold)
-                    Text("${category.items.size} ذكراً · اضغط الذكر لتعدّه", style = MaterialTheme.typography.bodySmall, color = colors.textMuted)
+                    Text("${number(category.items.size)} ذكراً · اضغط الذكر لتعدّه", style = MaterialTheme.typography.bodySmall, color = colors.textMuted)
                 }
             }
             LazyColumn(
@@ -115,7 +116,7 @@ fun AdhkarScreen(onBack: () -> Unit) {
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
-                                    "${done}/${dhikr.count}",
+                                    "${number(done)}/${number(dhikr.count)}",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = if (finished) Brand.Gold else colors.textMuted,
                                 )
@@ -138,7 +139,7 @@ fun AdhkarScreen(onBack: () -> Unit) {
             }
             Column(Modifier.weight(1f)) {
                 Text("الأذكار", style = MaterialTheme.typography.titleLarge, color = colors.text, fontWeight = FontWeight.SemiBold)
-                Text("${categories.size} باباً من أبواب الذكر، من الموقع", style = MaterialTheme.typography.bodySmall, color = colors.textMuted)
+                Text("${number(categories.size)} باباً من أبواب الذكر، من الموقع", style = MaterialTheme.typography.bodySmall, color = colors.textMuted)
             }
         }
         LazyColumn(
@@ -158,7 +159,7 @@ fun AdhkarScreen(onBack: () -> Unit) {
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(row.title, style = MaterialTheme.typography.titleSmall, color = colors.text, modifier = Modifier.weight(1f))
-                        Text("${row.items.size}", style = MaterialTheme.typography.labelMedium, color = colors.textMuted)
+                        Text(number(row.items.size), style = MaterialTheme.typography.labelMedium, color = colors.textMuted)
                         Spacer(Modifier.width(6.dp))
                     }
                 }

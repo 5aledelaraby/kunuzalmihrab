@@ -44,6 +44,7 @@ import com.kunuzalmihrab.app.data.ArabicSearch
 import com.kunuzalmihrab.app.data.AyahRow
 import com.kunuzalmihrab.app.data.SurahRow
 import com.kunuzalmihrab.app.data.books.BookRow
+import com.kunuzalmihrab.app.ui.components.number
 import com.kunuzalmihrab.app.ui.AppGraph
 import com.kunuzalmihrab.app.ui.components.GlassPanel
 import com.kunuzalmihrab.app.ui.components.StaggeredItem
@@ -157,7 +158,7 @@ fun SearchScreen(
                                 Column(Modifier.fillMaxWidth()) {
                                     Text(row.nameArabic, style = MaterialTheme.typography.titleMedium, color = colors.text)
                                     Text(
-                                        "${row.number} · ${row.versesCount} آية · صفحة ${row.pageStart}",
+                                        "${number(row.number)} · ${number(row.versesCount)} آية · صفحة ${number(row.pageStart)}",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = colors.textMuted,
                                     )
@@ -167,13 +168,13 @@ fun SearchScreen(
                     }
                 }
                 if (ayahs.isNotEmpty()) {
-                    item { SectionLabel("الآيات · ${ayahs.size}") }
+                    item { SectionLabel("الآيات · ${number(ayahs.size)}") }
                     itemsIndexed(ayahs, key = { _, row -> "a${row.surah}-${row.ayah}" }) { index, row ->
                         StaggeredItem(index) {
                             RowCard(onClick = { onOpenSurah(row.surah, row.ayah) }) {
                                 Column(Modifier.fillMaxWidth()) {
                                     Text(
-                                        "${surahNames[row.surah] ?: "سورة ${row.surah}"} · الآية ${row.ayah}",
+                                        "${surahNames[row.surah] ?: "سورة ${number(row.surah)}"} · الآية ${number(row.ayah)}",
                                         style = MaterialTheme.typography.labelLarge,
                                         color = colors.primary,
                                     )
@@ -191,7 +192,7 @@ fun SearchScreen(
                     }
                 }
                 if (bookHits.isNotEmpty()) {
-                    item { SectionLabel("الكتب · ${bookHits.size}") }
+                    item { SectionLabel("الكتب · ${number(bookHits.size)}") }
                     itemsIndexed(bookHits, key = { _, row -> "b${row.slug}" }) { index, row ->
                         StaggeredItem(index) {
                             RowCard(onClick = { onOpenBook(row.slug) }) {
