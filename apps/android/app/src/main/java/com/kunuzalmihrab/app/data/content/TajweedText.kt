@@ -55,7 +55,12 @@ class TajweedText(private val context: Context) {
             spans.add(TajweedSpan(markup.substring(textStart, end), match.groupValues[1]))
             index = end + close.length
         }
+        // Quran Foundation's markup also carries its own verse-number span and, in places, other tags.
+        // They are dropped here: the app draws its own number, and a tag left in the text would be
+        // read out as letters.
         return spans
+            .map { span -> span.copy(text = span.text.replace(Regex("<[^>]*>"), "")) }
+            .filter { span -> span.text.isNotEmpty() }
     }
 
     companion object {

@@ -5,7 +5,6 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
-import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
 import com.kunuzalmihrab.app.data.AyahRow
@@ -93,14 +92,10 @@ class AyahVideoPainter(
             strokeWidth = 2f
             color = Color.parseColor("#4DE6C77D")
         }
-        canvas.drawCircle(width / 2f, height * 0.30f, width * 0.42f, ring)
-        canvas.drawCircle(width / 2f, height * 0.30f, width * 0.30f, ring)
-        canvas.drawRoundRect(
-            RectF(48f, height * 0.62f, width - 48f, height - 120f),
-            36f,
-            36f,
-            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#26FFFFFF") },
-        )
+        // The rings sit behind the verses, and the verse block is centred inside them, so nothing
+        // in the frame is an empty panel: the picture is the words and the ground they stand on.
+        canvas.drawCircle(width / 2f, height * 0.40f, width * 0.44f, ring)
+        canvas.drawCircle(width / 2f, height * 0.40f, width * 0.32f, ring)
     }
 
     /**
@@ -109,7 +104,9 @@ class AyahVideoPainter(
      */
     fun draw(elapsedMs: Long, activeAyah: Int, totalMs: Long): Bitmap {
         ground()
-        var y = height * 0.24f
+        // The verse block is measured first, then placed so its middle sits on the rings' centre.
+        val blockHeight = lines.sumOf { it.size * 62f + 26f }
+        var y = (height * 0.40f - blockHeight / 2f + 48f).coerceAtLeast(140f)
         verses.forEachIndexed { index, verse ->
             val isActive = verse.ayah == activeAyah
             val paint = if (isActive) current else quiet
@@ -119,16 +116,30 @@ class AyahVideoPainter(
             }
             y += 26f
         }
+        // The caption follows the verse being recited, and names the whole span on the second line,
+        // so a clip shared without sound still says what it holds.
+        val shown = if (activeAyah > 0) activeAyah else verses.first().ayah
+        val span = if (verses.size > 1) {
+            "الآيات ${arabic(verses.first().ayah)}–${arabic(verses.last().ayah)}"
+        } else {
+            "الآية ${arabic(verses.first().ayah)}"
+        }
         canvas.drawText(
-            "سورة $surahName — الآية ${arabic(verses.first().ayah)}",
+            "سورة $surahName — الآية ${arabic(shown)}",
             width / 2f,
-            height - 84f,
+            height - 104f,
             reference,
+        )
+        canvas.drawText(
+            span,
+            width / 2f,
+            height - 66f,
+            note,
         )
         canvas.drawText(
             "كنوز المحراب · فيديو الآيات",
             width / 2f,
-            height - 52f,
+            height - 30f,
             note,
         )
         // The clip's own progress: a hairline that fills as the recitation goes, so a shared clip shows

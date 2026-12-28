@@ -184,18 +184,18 @@ fun MushafPageScreen(
         verses = refs.groupBy({ it.first }, { it.second }).flatMap { (surah, wanted) ->
             AppGraph.reader.ayahs(surah).filter { it.ayah in wanted }
         }
-        if (coloured) {
-            spans = verses.associate { verse ->
-                verse.ayah to AppGraph.tajweedText.spans(verse.surah, verse.ayah)
-            }
+        // Read once as soon as the page opens, so tapping المصحف الملوّن paints the colours at once
+        // instead of showing the page plain while a three-megabyte asset is parsed.
+        spans = verses.associate { verse ->
+            verse.ayah to AppGraph.tajweedText.spans(verse.surah, verse.ayah)
         }
     }
 
     LaunchedEffect(coloured, verses) {
-        if (coloured) {
-            spans = verses.associate { verse ->
-                verse.ayah to AppGraph.tajweedText.spans(verse.surah, verse.ayah)
-            }
+        // Read once as soon as the page opens, so tapping المصحف الملوّن paints the colours at once
+        // instead of showing the page plain while a three-megabyte asset is parsed.
+        spans = verses.associate { verse ->
+            verse.ayah to AppGraph.tajweedText.spans(verse.surah, verse.ayah)
         }
     }
 
@@ -361,13 +361,12 @@ fun MushafPageScreen(
                         .clickable { onOpenSurah(verse.surah, verse.ayah) }
                         .padding(horizontal = 8.dp, vertical = 6.dp),
                 ) {
-                    if (coloured) {
-                        ColouredVerse(
-                            spans = spans[verse.ayah].orEmpty(),
-                            fallback = colors.text,
-                            active = isActive,
-                        )
+                    val verseSpans = spans[verse.ayah].orEmpty()
+                    if (coloured && verseSpans.isNotEmpty()) {
+                        ColouredVerse(spans = verseSpans, fallback = colors.text, active = isActive)
                     } else {
+                        // Until the tajweed runs are in memory, or if a verse has none, the page shows
+                        // the verse itself rather than a blank line where the words should be.
                         QuranVerseText(verse.uthmani, fontSp = 28)
                     }
                     Spacer(Modifier.height(2.dp))
