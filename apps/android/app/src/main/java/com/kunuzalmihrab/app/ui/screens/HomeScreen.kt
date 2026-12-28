@@ -145,7 +145,7 @@ fun HomeScreen(
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val density = LocalDensity.current
         val screenHeight = maxHeight
-        val collapsedDp = screenHeight * 0.42f
+        val collapsedDp = screenHeight * 0.58f
         val collapsed = with(density) { collapsedDp.toPx() }
         var sheetPx by remember { mutableFloatStateOf(collapsed) }
         val sheetOffset by animateFloatAsState(
@@ -352,10 +352,10 @@ private fun MedallionHero(modifier: Modifier = Modifier) {
         ),
         label = "pulse",
     )
-    Box(modifier.fillMaxWidth().height(232.dp), contentAlignment = Alignment.Center) {
+    Box(modifier.fillMaxWidth().height(184.dp), contentAlignment = Alignment.Center) {
         Canvas(
             Modifier
-                .size(232.dp)
+                .size(184.dp)
                 .graphicsLayer {
                     scaleX = pulse
                     scaleY = pulse
@@ -393,7 +393,7 @@ private fun MedallionHero(modifier: Modifier = Modifier) {
         Image(
             painter = painterResource(R.mipmap.ic_launcher),
             contentDescription = null,
-            modifier = Modifier.size(88.dp).clip(CircleShape),
+            modifier = Modifier.size(72.dp).clip(CircleShape),
         )
     }
 }
@@ -504,8 +504,8 @@ private fun SwipeOrb(onOpen: () -> Unit) {
         animationSpec = infiniteRepeatable(tween(2_400, easing = Motion.Gentle), RepeatMode.Reverse),
         label = "pulse",
     )
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxWidth().height(96.dp)) {
-        Canvas(Modifier.size(96.dp)) {
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxWidth().height(76.dp)) {
+        Canvas(Modifier.size(76.dp)) {
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
