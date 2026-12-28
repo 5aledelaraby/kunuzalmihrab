@@ -188,6 +188,13 @@ jobs:
             # before the last captures rather than assumed to still be in front.
             adb shell am start -n com.kunuzalmihrab.app.beta/com.kunuzalmihrab.app.MainActivity 2>&1 | tail -2
             sleep 8
+            # The icon shortcuts open the app through these links, so the link itself is what is
+            # proven here: a link that opens the wrong surah would make the shortcut wrong too.
+            adb shell am start -a android.intent.action.VIEW -d mihrab://surah/2 2>&1 | tail -2
+            sleep 7
+            adb exec-out screencap -p > shots/08e-deeplink.png
+            adb shell am start -n com.kunuzalmihrab.app.beta/com.kunuzalmihrab.app.MainActivity 2>&1 | tail -1
+            sleep 4
             adb shell input tap 108 2248
             sleep 4
             adb exec-out screencap -p > shots/09-more.png
