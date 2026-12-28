@@ -242,9 +242,10 @@ fun HomeScreen(
                     Column(Modifier.weight(1f)) {
                         Text("الأقسام", style = MaterialTheme.typography.titleSmall, color = colors.text)
                         Text(
-                            "الحفظ والتسميع، والبحث، وأقسام الموقع واحدة واحدة",
+                            "أقسام الموقع، واحدة واحدة",
                             style = MaterialTheme.typography.bodySmall,
                             color = colors.textMuted,
+                            maxLines = 1,
                         )
                     }
                 }

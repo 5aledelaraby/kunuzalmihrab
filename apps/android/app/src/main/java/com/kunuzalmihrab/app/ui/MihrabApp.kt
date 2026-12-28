@@ -181,7 +181,9 @@ fun MihrabApp(startLink: String? = null) {
                 searchSeed = target.query
                 currentName = Destination.Search.name
             }
-            is MihrabTarget.Place -> currentName = when (target.name) {
+            is MihrabTarget.Place -> if (target.name == "sections") {
+                backStack.add(SectionsKey)
+            } else currentName = when (target.name) {
                 "quran" -> Destination.Quran.name
                 "search" -> Destination.Search.name
                 "library" -> Destination.Library.name

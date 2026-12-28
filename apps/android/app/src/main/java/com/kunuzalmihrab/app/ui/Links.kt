@@ -16,7 +16,7 @@ sealed interface MihrabTarget {
     data class Search(val query: String) : MihrabTarget
 }
 
-private val places = setOf("home", "quran", "search", "library", "more")
+private val places = setOf("home", "quran", "search", "library", "more", "sections")
 
 fun parseMihrabLink(link: String?): MihrabTarget? {
     val trimmed = link?.trim().orEmpty()
