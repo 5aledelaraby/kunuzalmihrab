@@ -147,7 +147,7 @@ private fun ReviewSession(surah: SurahRow, onBack: () -> Unit) {
 
     LaunchedEffect(surah.number) {
         ayahs = repository.ayahs(surah.number)
-        val reciter = AppGraph.reciters.reciters().firstOrNull()
+        val reciter = AppGraph.reciters.reciters().preferredReciter()
         if (reciter != null) {
             reciterId = reciter.id
             windows = AppGraph.timing.windows(reciter.id, surah.number)

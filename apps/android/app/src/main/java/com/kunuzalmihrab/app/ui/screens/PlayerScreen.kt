@@ -93,6 +93,7 @@ import kotlin.coroutines.resume
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
+import com.kunuzalmihrab.app.data.audio.preferredReciter
 
 private suspend fun connect(context: Context): MediaController =
     suspendCancellableCoroutine { continuation ->
@@ -138,7 +139,7 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit, startReciter
         val quick = AppGraph.reciters.reciters()
         val chosen = if (startReciterId > 0) AppGraph.directory.reciter(startReciterId)?.asReciter() else null
         reciters = if (chosen != null && quick.none { it.id == chosen.id }) listOf(chosen) + quick else quick
-        reciterId = chosen?.id ?: quick.firstOrNull()?.id ?: 51
+        reciterId = chosen?.id ?: quick.preferredReciter()?.id ?: 51
         controller = connect(context)
         controller?.addListener(object : Player.Listener {
             override fun onIsPlayingChanged(isPlaying: Boolean) {

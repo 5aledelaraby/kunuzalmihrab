@@ -167,7 +167,7 @@ fun MushafPageScreen(
 
     LaunchedEffect(Unit) {
         names = AppGraph.quran.surahs().associate { it.number to it.nameArabic }
-        reciter = AppGraph.reciters.reciters().firstOrNull()
+        reciter = AppGraph.reciters.reciters().preferredReciter()
         controller = connectMushaf(context).also { player ->
             player.addListener(object : Player.Listener {
                 override fun onIsPlayingChanged(isPlaying: Boolean) {

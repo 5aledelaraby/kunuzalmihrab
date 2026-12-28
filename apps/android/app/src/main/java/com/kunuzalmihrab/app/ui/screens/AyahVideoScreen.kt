@@ -102,7 +102,7 @@ fun AyahVideoScreen(onBack: () -> Unit) {
     LaunchedEffect(Unit) {
         surahs = AppGraph.quran.surahs()
         reciters = AppGraph.reciters.reciters()
-        reciter = reciters.firstOrNull()
+        reciter = reciters.preferredReciter()
         surah = surahs.firstOrNull()
     }
     LaunchedEffect(surah) {

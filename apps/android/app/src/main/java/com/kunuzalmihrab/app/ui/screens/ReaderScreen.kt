@@ -83,6 +83,12 @@ import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import com.kunuzalmihrab.app.data.SurahRow
+import com.kunuzalmihrab.app.data.audio.Reciter
+import com.kunuzalmihrab.app.data.audio.preferredReciter
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.core.tween
 
 /**
  * The mushaf reader. Text, translation and tafsir al-Muyassar are inside the app, so nothing here
@@ -95,7 +101,7 @@ fun ReaderScreen(
     number: Int,
     startAyah: Int = 0,
     onBack: () -> Unit,
-    onListen: (String) -> Unit = {},
+    onListen: (String, Int) -> Unit = { _, _ -> },
     onOpenSurah: (Int) -> Unit = {},
 ) {
     val colors = mihrabColors
@@ -113,15 +119,31 @@ fun ReaderScreen(
     }
     val settings by AppGraph.settings.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
     val showTranslation = settings.showTranslation
-    var fontSp by rememberSaveable { mutableIntStateOf(28) }
+    var fontSp by rememberSaveable { mutableIntStateOf(26) }
     var openTafsir by rememberSaveable { mutableStateOf(-1) }
     // The reader's own way out to another surah: the name in the header opens the 114, so a person
     // who lands on الفاتحة is one tap from anywhere else instead of having to guess that the list
     // lives on another tab.
     var pickerOpen by remember { mutableStateOf(false) }
+    // The voice, in the reader itself: his site's player bar names the reciter and lets you change him,
+    // so the reader does too, and the app opens on مشاري العفاسي as he asked.
+    var reciter by remember { mutableStateOf<Reciter?>(null) }
+    var reciterPickerOpen by remember { mutableStateOf(false) }
+    var allReciters by remember { mutableStateOf(emptyList<Reciter>()) }
+    LaunchedEffect(Unit) {
+        allReciters = AppGraph.reciters.reciters()
+        if (reciter == null) reciter = allReciters.preferredReciter()
+    }
     var pickerQuery by rememberSaveable { mutableStateOf("") }
     val allSurahs by produceState(initialValue = emptyList<SurahRow>(), Unit) {
         value = withContext(Dispatchers.Default) { reader.surahs() }
+    }
+    // The page the surah starts on, as his site prints it under the surah name.
+    var pageNumber by remember { mutableIntStateOf(0) }
+    LaunchedEffect(number) {
+        pageNumber = runCatching {
+            AppGraph.pages.pages().entries.firstOrNull { (_, refs) -> refs.any { it.first == number } }?.key ?: 0
+        }.getOrDefault(0)
     }
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
@@ -224,61 +246,138 @@ fun ReaderScreen(
     }
 
     Scaffold(
+        containerColor = SiteReader.bg,
         topBar = {
-            TopAppBar(
-                title = {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
-                            .clickable { pickerOpen = true }
-                            .padding(horizontal = 6.dp, vertical = 4.dp),
-                    ) {
-                        Text(surah?.nameArabic.orEmpty())
-                        Icon(
-                            imageVector = Icons.Outlined.ExpandMore,
-                            contentDescription = stringResource(R.string.reader_pick_surah),
-                            tint = Brand.Gold,
-                            modifier = Modifier.padding(start = 4.dp).size(22.dp),
-                        )
-                    }
-                },
-                navigationIcon = {
+            // His site's reader bar: the surah as a pill that opens the list, the page under it, and
+            // the controls at the end. Same places, same colours, same weights as kunuzalmihrab.com.
+            Column(Modifier.fillMaxWidth().background(SiteReader.bg).statusBarsPadding()) {
+                Row(
+                    Modifier.fillMaxWidth().padding(start = 4.dp, end = 8.dp, top = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
                             contentDescription = stringResource(R.string.back),
+                            tint = SiteReader.primary,
                         )
                     }
-                },
-                actions = {
-                    IconButton(onClick = { onListen(surah?.nameArabic.orEmpty()) }) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(SiteReader.surface)
+                            .border(1.dp, SiteReader.primary.copy(alpha = 0.35f), RoundedCornerShape(50))
+                            .clickable { pickerOpen = true }
+                            .padding(horizontal = 14.dp, vertical = 8.dp),
+                    ) {
+                        Text(
+                            text = "${number(surah?.number ?: number)} . ${surah?.nameArabic.orEmpty()}".trim(),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = SiteReader.primary,
+                        )
+                        Icon(
+                            imageVector = Icons.Outlined.ExpandMore,
+                            contentDescription = stringResource(R.string.reader_pick_surah),
+                            tint = SiteReader.primary,
+                            modifier = Modifier.padding(start = 6.dp).size(20.dp),
+                        )
+                    }
+                    Spacer(Modifier.weight(1f))
+                    IconButton(onClick = { onListen(surah?.nameArabic.orEmpty(), reciter?.id ?: 0) }) {
                         Icon(
                             imageVector = Icons.Outlined.Headphones,
                             contentDescription = stringResource(R.string.player_open),
-                            tint = colors.primary,
+                            tint = SiteReader.primary,
                         )
                     }
                     IconButton(onClick = { scope.launch { AppGraph.settings.setShowTranslation(!showTranslation) } }) {
                         Icon(
                             imageVector = Icons.Outlined.Translate,
                             contentDescription = stringResource(R.string.reader_translation),
-                            tint = if (showTranslation) colors.primary else colors.textMuted,
+                            tint = if (showTranslation) SiteReader.primary else SiteReader.muted,
                         )
                     }
+                }
+                Row(
+                    Modifier.fillMaxWidth().padding(start = 22.dp, end = 12.dp, bottom = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = if (pageNumber > 0) "صفحة ${number(pageNumber)}" else "",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = SiteReader.muted,
+                    )
+                    Spacer(Modifier.weight(1f))
                     TextButton(onClick = { if (fontSp > 20) fontSp -= 2 }) {
-                        Text(stringResource(R.string.reader_smaller), color = colors.primary)
+                        Text(stringResource(R.string.reader_smaller), color = SiteReader.primary)
                     }
                     TextButton(onClick = { if (fontSp < 44) fontSp += 2 }) {
-                        Text(stringResource(R.string.reader_larger), color = colors.primary)
+                        Text(stringResource(R.string.reader_larger), color = SiteReader.primary)
                     }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = colors.background,
-                    titleContentColor = colors.text,
-                    navigationIconContentColor = colors.primary,
-                ),
-            )
+                }
+                HorizontalDivider(thickness = 1.dp, color = SiteReader.border)
+                // The voice chip: an avatar, his name, the rewaya, and a chevron that says it opens.
+                var chipIn by remember { mutableStateOf(false) }
+                LaunchedEffect(Unit) { chipIn = true }
+                AnimatedVisibility(
+                    visible = chipIn,
+                    enter = fadeIn(tween(220)) + slideInVertically(tween(260)) { -it / 2 },
+                ) {
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(SiteReader.surface)
+                                .border(1.dp, SiteReader.border, RoundedCornerShape(50))
+                                .clickable { reciterPickerOpen = true }
+                                .padding(start = 6.dp, end = 10.dp, top = 4.dp, bottom = 4.dp),
+                        ) {
+                            ReciterAvatar(reciter)
+                            Column(Modifier.padding(start = 10.dp)) {
+                                Text(
+                                    text = reciter?.nameAr ?: "اختر القارئ",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = SiteReader.primary,
+                                )
+                                Text(
+                                    text = reciter?.riwayahAr.orEmpty(),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = SiteReader.muted,
+                                )
+                            }
+                            Icon(
+                                imageVector = Icons.Outlined.ExpandMore,
+                                contentDescription = "اختر القارئ",
+                                tint = SiteReader.primary,
+                                modifier = Modifier.padding(start = 8.dp).size(20.dp),
+                            )
+                        }
+                        Spacer(Modifier.weight(1f))
+                        Box(
+                            Modifier
+                                .size(40.dp)
+                                .clip(CircleShape)
+                                .background(SiteReader.primary)
+                                .clickable { onListen(surah?.nameArabic.orEmpty(), reciter?.id ?: 0) },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.PlayArrow,
+                                contentDescription = stringResource(R.string.player_open),
+                                tint = Color.White,
+                                modifier = Modifier.size(22.dp),
+                            )
+                        }
+                    }
+                }
+            }
         },
     ) { innerPadding ->
         if (ayahs.isEmpty()) {
@@ -323,6 +422,48 @@ fun ReaderScreen(
                             }
                         },
                     )
+                    }
+                }
+            }
+        }
+    }
+
+    if (reciterPickerOpen) {
+        ModalBottomSheet(
+            onDismissRequest = { reciterPickerOpen = false },
+            containerColor = SiteReader.bg,
+        ) {
+            Text(
+                text = "القارئ",
+                style = MaterialTheme.typography.titleMedium,
+                color = SiteReader.text,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+            )
+            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 520.dp)) {
+                items(allReciters, key = { it.id }) { voice ->
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                reciter = voice
+                                reciterPickerOpen = false
+                            }
+                            .padding(horizontal = 20.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        ReciterAvatar(voice)
+                        Column(Modifier.padding(start = 12.dp)) {
+                            Text(
+                                text = voice.nameAr,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = if (voice.id == reciter?.id) SiteReader.primary else SiteReader.text,
+                            )
+                            Text(
+                                text = voice.riwayahAr,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = SiteReader.muted,
+                            )
+                        }
                     }
                 }
             }
@@ -398,75 +539,148 @@ private fun AyahRow(
     onToggleTafsir: () -> Unit,
     onToggleBookmark: () -> Unit,
 ) {
-    val colors = mihrabColors
     val tafsirText by produceState<String?>(initialValue = null, ayah.ayah, tafsirOpen) {
         if (tafsirOpen) value = withContext(Dispatchers.Default) { reader.tafsir(surah, ayah.ayah) }
     }
+    val digits = arabicUi()
 
-    Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp)) {
-        Row(verticalAlignment = Alignment.Top) {
-            Box(Modifier.padding(top = 6.dp, end = 10.dp)) {
-                Medallion(text = number(ayah.ayah), size = 32.dp)
-            }
-            QuranVerseText(text = ayah.uthmani, fontSp = fontSp, modifier = Modifier.weight(1f))
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+        // His site puts the verse's own bar above the words: the reference, then the actions, then the
+        // verse with its number inside the line. This is that order, not an arrangement of my own.
+        Row(
+            Modifier.fillMaxWidth().padding(top = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "${formatNumber(surah, digits)}:${formatNumber(ayah.ayah, digits)}",
+                style = MaterialTheme.typography.labelSmall,
+                color = SiteReader.muted,
+            )
+            Spacer(Modifier.size(4.dp))
+            VerseAction(
+                icon = if (bookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                label = stringResource(R.string.reader_bookmark),
+                active = bookmarked,
+                onClick = onToggleBookmark,
+            )
+            VerseAction(
+                icon = Icons.Outlined.Notes,
+                label = stringResource(R.string.reader_tafsir),
+                active = tafsirOpen,
+                onClick = onToggleTafsir,
+            )
+            VerseAction(
+                icon = Icons.Outlined.Share,
+                label = stringResource(R.string.reader_share),
+                onClick = onShare,
+            )
+            VerseAction(
+                icon = Icons.Outlined.Image,
+                label = stringResource(R.string.reader_card),
+                onClick = onCard,
+            )
         }
+        Text(
+            text = buildAnnotatedString {
+                append(ayah.uthmani.trim())
+                append(" ")
+                withStyle(SpanStyle(color = SiteReader.marker, fontSize = (fontSp * 0.75f).sp)) {
+                    append("\uFD3F${formatNumber(ayah.ayah, digits)}\uFD3E")
+                }
+            },
+            fontFamily = QuranArabic,
+            fontSize = fontSp.sp,
+            lineHeight = (fontSp * 2.3f).sp,
+            color = SiteReader.quranText,
+            textAlign = TextAlign.Start,
+            modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+        )
         if (showTranslation && !ayah.translation.isNullOrBlank()) {
-            // The translation is English inside an Arabic screen: it keeps its own left-to-right
-            // direction, or its punctuation jumps to the wrong end of the line.
+            // The English translation keeps its own direction inside an Arabic screen.
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Text(
                     text = ayah.translation.orEmpty(),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = colors.textMuted,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = SiteReader.muted,
                     textAlign = TextAlign.Start,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 42.dp, end = 18.dp, top = 6.dp),
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
                 )
             }
         }
         if (tafsirOpen) {
             Text(
+                text = "التفسير الميسّر",
+                style = MaterialTheme.typography.labelSmall,
+                color = SiteReader.primary,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+            Text(
                 text = tafsirText ?: stringResource(R.string.reader_loading),
-                style = MaterialTheme.typography.bodyLarge,
-                color = colors.text,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 10.dp, start = 42.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(colors.surface)
-                    .padding(14.dp),
+                style = MaterialTheme.typography.bodySmall.copy(lineHeight = 27.sp),
+                color = SiteReader.text.copy(alpha = 0.82f),
+                modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
             )
         }
-        Row(modifier = Modifier.padding(start = 34.dp)) {
-            IconButton(onClick = onToggleBookmark) {
-                Icon(
-                    imageVector = if (bookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
-                    contentDescription = stringResource(R.string.reader_bookmark),
-                    tint = if (bookmarked) Brand.Gold else colors.textMuted,
-                )
-            }
-            IconButton(onClick = onToggleTafsir) {
-                Icon(
-                    imageVector = Icons.Outlined.Notes,
-                    contentDescription = stringResource(R.string.reader_tafsir),
-                    tint = if (tafsirOpen) colors.primary else colors.textMuted,
-                )
-            }
-            IconButton(onClick = onShare) {
-                Icon(
-                    imageVector = Icons.Outlined.Share,
-                    contentDescription = stringResource(R.string.reader_share),
-                    tint = colors.textMuted,
-                )
-            }
-            IconButton(onClick = onCard) {
-                Icon(
-                    imageVector = Icons.Outlined.Image,
-                    contentDescription = stringResource(R.string.reader_card),
-                    tint = colors.textMuted,
-                )
-            }
-        }
+        HorizontalDivider(
+            thickness = 0.7.dp,
+            color = SiteReader.border,
+            modifier = Modifier.padding(top = 12.dp),
+        )
     }
+}
+
+/**
+ * The reciter's face. His site carries no reciter photographs (checked the reader, the surah page and
+ * /ar/reciters: the only image there is the brand card), so the app draws his initial in the site's
+ * green instead of inventing a portrait, and it is one tap from the picker.
+ */
+@Composable
+private fun ReciterAvatar(reciter: Reciter?) {
+    Box(
+        Modifier
+            .size(34.dp)
+            .clip(CircleShape)
+            .background(SiteReader.primary.copy(alpha = 0.12f))
+            .border(1.dp, SiteReader.primary.copy(alpha = 0.35f), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = reciter?.nameAr?.trim()?.firstOrNull()?.toString() ?: "ق",
+            style = MaterialTheme.typography.labelLarge,
+            color = SiteReader.primary,
+        )
+    }
+}
+
+/** One round action in the verse's bar, the size his site uses (2.5rem, muted until it is on). */
+@Composable
+private fun VerseAction(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    label: String,
+    active: Boolean = false,
+    onClick: () -> Unit,
+) {
+    Box(
+        modifier = Modifier.size(40.dp).clip(CircleShape).clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = label,
+            tint = if (active) SiteReader.primary else SiteReader.muted,
+            modifier = Modifier.size(20.dp),
+        )
+    }
+}
+
+/** His site's own reader colours, read from its stylesheet, so this screen is that page. */
+private object SiteReader {
+    val bg = Color(0xFFFAFBFA)
+    val surface = Color(0xFFF3F7F6)
+    val border = Color(0xFFD5E0DD)
+    val primary = Color(0xFF08665C)
+    val text = Color(0xFF1F2A28)
+    val muted = Color(0xFF52605D)
+    val quranText = Color(0xFF000000)
+    val marker = Color(0xFF9A5F00)
 }

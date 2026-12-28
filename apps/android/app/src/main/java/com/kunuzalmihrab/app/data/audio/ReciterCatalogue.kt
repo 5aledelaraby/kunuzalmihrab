@@ -20,6 +20,12 @@ data class Reciter(
 }
 
 /** The catalogue ships in the APK: ten reciters, one file, read once. */
+/** مشاري العفاسي: the voice the app opens with, as he asked. */
+const val PREFERRED_RECITER_ID = 123
+
+fun List<Reciter>.preferredReciter(): Reciter? =
+    firstOrNull { it.id == PREFERRED_RECITER_ID } ?: firstOrNull()
+
 class ReciterCatalogue(private val context: Context) {
 
     private var loaded: List<Reciter>? = null

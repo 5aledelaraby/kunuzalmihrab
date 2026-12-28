@@ -663,7 +663,7 @@ fun MihrabApp(startLink: String? = null) {
                         number = key.number,
                         startAyah = key.ayah,
                         onBack = { goBack() },
-                        onListen = { name -> backStack.add(PlayerKey(key.number, name)) },
+                        onListen = { name, reciterId -> backStack.add(PlayerKey(key.number, name, reciterId)) },
                         onOpenSurah = { chosen -> openSurah(chosen) },
                     )
                 }
