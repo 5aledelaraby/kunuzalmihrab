@@ -55,6 +55,9 @@ import com.kunuzalmihrab.app.ui.screens.ReciterScreen
 import com.kunuzalmihrab.app.ui.screens.DuaScreen
 import com.kunuzalmihrab.app.ui.screens.StoriesScreen
 import com.kunuzalmihrab.app.ui.screens.GuideScreen
+import com.kunuzalmihrab.app.ui.screens.EncyclopediaCategoryScreen
+import com.kunuzalmihrab.app.ui.screens.EncyclopediaScreen
+import com.kunuzalmihrab.app.ui.screens.EncyclopediaTopicScreen
 import com.kunuzalmihrab.app.ui.screens.HadithCollectionScreen
 import com.kunuzalmihrab.app.ui.screens.HadithScreen
 import com.kunuzalmihrab.app.ui.screens.MushafPageScreen
@@ -152,6 +155,18 @@ data object RadioKey : NavKey
 /** السجدات. */
 @Serializable
 data object SajdahKey : NavKey
+
+/** الموسوعة. */
+@Serializable
+data object EncyclopediaKey : NavKey
+
+/** One category of the encyclopedia. */
+@Serializable
+data class EncyclopediaCategoryKey(val id: String) : NavKey
+
+/** One encyclopedia topic. */
+@Serializable
+data class EncyclopediaTopicKey(val slug: String) : NavKey
 
 /** الأحاديث. */
 @Serializable
@@ -268,6 +283,9 @@ private val navConfiguration = SavedStateConfiguration {
             subclass(RadioKey::class)
             subclass(SajdahKey::class)
             subclass(SourcesKey::class)
+            subclass(EncyclopediaKey::class)
+            subclass(EncyclopediaCategoryKey::class)
+            subclass(EncyclopediaTopicKey::class)
             subclass(HadithKey::class)
             subclass(HadithCollectionKey::class)
             subclass(MushafKey::class)
@@ -449,6 +467,7 @@ fun MihrabApp(startLink: String? = null) {
                             onOpenGuides = { backStack.add(GuidesKey) },
                             onOpenMushaf = { backStack.add(MushafKey) },
                             onOpenHadith = { backStack.add(HadithKey) },
+                            onOpenEncyclopedia = { backStack.add(EncyclopediaKey) },
                             onOpenQuran = { currentName = Destination.Quran.name },
                             onOpenLibrary = { currentName = Destination.Library.name },
                         )
@@ -495,6 +514,34 @@ fun MihrabApp(startLink: String? = null) {
                     }
                 }
                 entry<SourcesKey> { ScreenEnter { SourcesScreen(onBack = { goBack() }) } }
+                entry<EncyclopediaKey> {
+                    ScreenEnter {
+                        EncyclopediaScreen(
+                            onBack = { goBack() },
+                            onOpenCategory = { backStack.add(EncyclopediaCategoryKey(it)) },
+                        )
+                    }
+                }
+                entry<EncyclopediaCategoryKey> { key ->
+                    ScreenEnter {
+                        EncyclopediaCategoryScreen(
+                            id = key.id,
+                            onBack = { goBack() },
+                            onOpenTopic = { backStack.add(EncyclopediaTopicKey(it)) },
+                        )
+                    }
+                }
+                entry<EncyclopediaTopicKey> { key ->
+                    ScreenEnter {
+                        EncyclopediaTopicScreen(
+                            slug = key.slug,
+                            onBack = { goBack() },
+                            onOpenQuranTopic = { backStack.add(TopicKey(it)) },
+                            onOpenHadith = { backStack.add(HadithCollectionKey(it)) },
+                            onOpenBook = { backStack.add(BookKey(it)) },
+                        )
+                    }
+                }
                 entry<HadithKey> {
                     ScreenEnter {
                         HadithScreen(onBack = { goBack() }, onOpenCollection = { backStack.add(HadithCollectionKey(it)) })

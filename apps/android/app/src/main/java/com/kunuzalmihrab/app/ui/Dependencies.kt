@@ -18,6 +18,7 @@ import com.kunuzalmihrab.app.data.content.AttributionRepository
 import com.kunuzalmihrab.app.data.content.DuasRepository
 import com.kunuzalmihrab.app.data.content.StoriesRepository
 import com.kunuzalmihrab.app.data.content.GuidesRepository
+import com.kunuzalmihrab.app.data.content.EncyclopediaRepository
 import com.kunuzalmihrab.app.data.content.HadithRepository
 import com.kunuzalmihrab.app.data.content.PagesRepository
 import com.kunuzalmihrab.app.data.content.TopicsRepository
@@ -62,4 +63,5 @@ object AppGraph : KoinComponent {
     val guides: GuidesRepository by inject()
     val pages: PagesRepository by inject()
     val hadith: HadithRepository by inject()
+    val encyclopedia: EncyclopediaRepository by inject()
 }
