@@ -13,6 +13,7 @@ import com.kunuzalmihrab.app.data.local.BookMarkDao
 import com.kunuzalmihrab.app.data.local.MemoryDao
 import com.kunuzalmihrab.app.data.memory.MemorisationRepository
 import com.kunuzalmihrab.app.data.memory.QuizRepository
+import com.kunuzalmihrab.app.data.content.AdhkarRepository
 import com.kunuzalmihrab.app.data.content.NamesRepository
 import com.kunuzalmihrab.app.data.content.TajweedRepository
 import com.kunuzalmihrab.app.data.local.BookmarkDao
@@ -42,4 +43,5 @@ object AppGraph : KoinComponent {
     val quiz: QuizRepository by inject()
     val tajweed: TajweedRepository by inject()
     val names: NamesRepository by inject()
+    val adhkar: AdhkarRepository by inject()
 }

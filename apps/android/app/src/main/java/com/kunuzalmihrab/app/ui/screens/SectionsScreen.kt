@@ -23,6 +23,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Spa
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Explore
@@ -68,6 +69,7 @@ fun SectionsScreen(
     onOpenHijri: () -> Unit,
     onOpenTajweed: () -> Unit,
     onOpenNames: () -> Unit,
+    onOpenAdhkar: () -> Unit,
     onOpenQuran: () -> Unit,
     onOpenLibrary: () -> Unit,
 ) {
@@ -75,6 +77,7 @@ fun SectionsScreen(
     val sections = listOf(
         AppSection("الحفظ والتسميع", "علّم ما حفظته، وسمّع نفسك بصوتك", Icons.Outlined.Psychology, onOpenMemorisation),
         AppSection("اختبر حفظك", "أسئلة من نص القرآن نفسه", Icons.Outlined.Quiz, onOpenQuiz),
+        AppSection("الأذكار", "٢٥ باباً بعدّاد لكل ذكر", Icons.Outlined.Spa, onOpenAdhkar),
         AppSection("أسماء الله الحسنى", "٩٩ اسماً بمعانيها ونطقها", Icons.Outlined.AutoAwesome, onOpenNames),
         AppSection("تعليم التجويد", "١٢ درساً من الموقع، بأمثلتها", Icons.Outlined.School, onOpenTajweed),
         AppSection("التاريخ الهجري", "اليوم والشهر الهجري وتقويمه", Icons.Outlined.CalendarMonth, onOpenHijri),
