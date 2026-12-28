@@ -111,7 +111,7 @@ private suspend fun connect(context: Context): MediaController =
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
+fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit, startReciterId: Int = 0) {
     val colors = mihrabColors
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -133,8 +133,12 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit) {
     var timingFailed by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        reciters = AppGraph.reciters.reciters()
-        reciters.firstOrNull()?.let { reciterId = it.id }
+        // A reciter chosen in دليل القرّاء may not be one of the ten the player keeps to hand, so he
+        // is added in front of them and the surah plays in his voice, not the first chip's.
+        val quick = AppGraph.reciters.reciters()
+        val chosen = if (startReciterId > 0) AppGraph.directory.reciter(startReciterId)?.asReciter() else null
+        reciters = if (chosen != null && quick.none { it.id == chosen.id }) listOf(chosen) + quick else quick
+        reciterId = chosen?.id ?: quick.firstOrNull()?.id ?: 51
         controller = connect(context)
         controller?.addListener(object : Player.Listener {
             override fun onIsPlayingChanged(isPlaying: Boolean) {

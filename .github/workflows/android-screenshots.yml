@@ -385,6 +385,60 @@ jobs:
             sleep 8
             adb exec-out screencap -p > shots/08w-audio-review-session.png
             echo "review log:"; adb logcat -d | grep -E "mihrab.timing|mihrab.audio" | tail -6
+            # The verse itself: the play control is found by its own label, and the file's clock is
+            # read from the log a moment later, so "it plays" is a number and not a picture.
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+            b=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'content-desc="استمع للآية"' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "play verse [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: play verse"; fi
+            sleep 9
+            adb exec-out screencap -p > shots/08w2-audio-review-playing.png
+            echo "audio log:"; adb logcat -d | grep -E "mihrab.audio" | tail -6
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
+            adb shell input keyevent KEYCODE_BACK
+            sleep 3
+
+            # دليل القرّاء, فهرس السور and الأجزاء: each opened from the hub, then driven one step in.
+            adb shell am force-stop com.kunuzalmihrab.app.beta
+            sleep 2
+            adb shell am start -a android.intent.action.VIEW -d 'mihrab://sections' 2>&1 | tail -1
+            sleep 6
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'القرّاء' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "reciters tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: القرّاء"; fi
+            sleep 6
+            adb exec-out screencap -p > shots/08x-reciters.png
+            echo "reciters nodes:"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,44}"' | head -12
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 '·' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "first reciter [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: first reciter"; fi
+            sleep 6
+            adb exec-out screencap -p > shots/08y-reciter-surahs.png
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'آية' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "first surah [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: first surah"; fi
+            sleep 7
+            adb exec-out screencap -p > shots/08z-reciter-player.png
+            echo "player nodes:"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,44}"' | head -10
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
+            adb shell input keyevent KEYCODE_BACK
+            sleep 3
+
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'فهرس السور' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "fahras tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: فهرس السور"; fi
+            sleep 6
+            adb exec-out screencap -p > shots/08aa-fahras.png
+            echo "fahras nodes:"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{2,60}"' | head -10
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'النزول' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "fahras row [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: fahras row"; fi
+            sleep 7
+            adb exec-out screencap -p > shots/08ab-fahras-opens-surah.png
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
+            adb shell input keyevent KEYCODE_BACK
+            sleep 3
+
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'الأجزاء' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "juz tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: الأجزاء"; fi
+            sleep 6
+            adb exec-out screencap -p > shots/08ac-juz.png
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'الجزء ٢' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "juz 2 [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo "not found: الجزء ٢"; fi
+            sleep 8
+            adb exec-out screencap -p > shots/08ad-juz-opens-ayah.png
+            echo "juz reader log:"; adb logcat -d | grep -E "mihrab.reader" | tail -4
             adb shell input keyevent KEYCODE_BACK
             sleep 2
             adb shell input keyevent KEYCODE_BACK

@@ -49,6 +49,10 @@ import com.kunuzalmihrab.app.ui.screens.MoreScreen
 import com.kunuzalmihrab.app.ui.screens.SectionsScreen
 import com.kunuzalmihrab.app.ui.screens.QuranScreen
 import com.kunuzalmihrab.app.ui.screens.AdhkarScreen
+import com.kunuzalmihrab.app.ui.screens.FahrasScreen
+import com.kunuzalmihrab.app.ui.screens.JuzScreen
+import com.kunuzalmihrab.app.ui.screens.ReciterScreen
+import com.kunuzalmihrab.app.ui.screens.RecitersScreen
 import com.kunuzalmihrab.app.ui.screens.AudioReviewScreen
 import com.kunuzalmihrab.app.ui.screens.HijriScreen
 import com.kunuzalmihrab.app.ui.screens.KhatmaScreen
@@ -122,6 +126,22 @@ data object AdhkarKey : NavKey
 @Serializable
 data object AudioReviewKey : NavKey
 
+/** دليل القرّاء. */
+@Serializable
+data object RecitersKey : NavKey
+
+/** فهرس السور. */
+@Serializable
+data object FahrasKey : NavKey
+
+/** الأجزاء. */
+@Serializable
+data object JuzKey : NavKey
+
+/** One reciter's page inside دليل القرّاء. */
+@Serializable
+data class ReciterKey(val id: Int) : NavKey
+
 /**
  * One surah, opened inside the Quran place. The number travels in the key, so the page restores; the
  * verse travels with it when the dashboard sends the reader back to where they stopped, and is 0 when
@@ -136,7 +156,7 @@ data class BookKey(val slug: String, val page: Int = 0) : NavKey
 
 /** Listening to one surah, opened from the reader. */
 @Serializable
-data class PlayerKey(val surah: Int, val surahName: String) : NavKey
+data class PlayerKey(val surah: Int, val surahName: String, val reciterId: Int = 0) : NavKey
 
 enum class Destination(val key: NavKey, val labelRes: Int, val icon: ImageVector) {
     Home(HomeKey, R.string.nav_home, Icons.Outlined.Home),
@@ -168,6 +188,10 @@ private val navConfiguration = SavedStateConfiguration {
             subclass(NamesKey::class)
             subclass(AdhkarKey::class)
             subclass(AudioReviewKey::class)
+            subclass(RecitersKey::class)
+            subclass(ReciterKey::class)
+            subclass(FahrasKey::class)
+            subclass(JuzKey::class)
             subclass(SurahKey::class)
             subclass(BookKey::class)
             subclass(PlayerKey::class)
@@ -323,6 +347,9 @@ fun MihrabApp(startLink: String? = null) {
                             onOpenNames = { backStack.add(NamesKey) },
                             onOpenAdhkar = { backStack.add(AdhkarKey) },
                             onOpenAudioReview = { backStack.add(AudioReviewKey) },
+                            onOpenReciters = { backStack.add(RecitersKey) },
+                            onOpenFahras = { backStack.add(FahrasKey) },
+                            onOpenJuz = { backStack.add(JuzKey) },
                             onOpenQuran = { currentName = Destination.Quran.name },
                             onOpenLibrary = { currentName = Destination.Library.name },
                         )
@@ -331,6 +358,42 @@ fun MihrabApp(startLink: String? = null) {
                 entry<QuizKey> { ScreenEnter { QuizScreen(onBack = { goBack() }) } }
                 entry<QiblaKey> { ScreenEnter { QiblaScreen(onBack = { goBack() }) } }
                 entry<AudioReviewKey> { ScreenEnter { AudioReviewScreen(onBack = { goBack() }) } }
+                entry<RecitersKey> {
+                    ScreenEnter { RecitersScreen(onBack = { goBack() }, onOpenReciter = { backStack.add(ReciterKey(it)) }) }
+                }
+                entry<ReciterKey> { key ->
+                    ScreenEnter {
+                        ReciterScreen(
+                            id = key.id,
+                            onBack = { goBack() },
+                            onOpenPlayer = { surah, name, reciterId ->
+                                backStack.add(PlayerKey(surah, name, reciterId))
+                            },
+                        )
+                    }
+                }
+                entry<FahrasKey> {
+                    ScreenEnter {
+                        FahrasScreen(
+                            onBack = { goBack() },
+                            onOpenSurah = { number, ayah ->
+                                stacks[Destination.Quran.ordinal].add(SurahKey(number, ayah))
+                                currentName = Destination.Quran.name
+                            },
+                        )
+                    }
+                }
+                entry<JuzKey> {
+                    ScreenEnter {
+                        JuzScreen(
+                            onBack = { goBack() },
+                            onOpenSurah = { number, ayah ->
+                                stacks[Destination.Quran.ordinal].add(SurahKey(number, ayah))
+                                currentName = Destination.Quran.name
+                            },
+                        )
+                    }
+                }
                 entry<AdhkarKey> { ScreenEnter { AdhkarScreen(onBack = { goBack() }) } }
                 entry<NamesKey> { ScreenEnter { NamesScreen(onBack = { goBack() }) } }
                 entry<TajweedKey> { ScreenEnter { TajweedScreen(onBack = { goBack() }) } }
@@ -369,7 +432,12 @@ fun MihrabApp(startLink: String? = null) {
                 }
                 entry<PlayerKey> { key ->
                     ScreenEnter {
-                        PlayerScreen(surah = key.surah, surahName = key.surahName, onBack = { goBack() })
+                        PlayerScreen(
+                            surah = key.surah,
+                            surahName = key.surahName,
+                            onBack = { goBack() },
+                            startReciterId = key.reciterId,
+                        )
                     }
                 }
             },

@@ -1,6 +1,7 @@
 package com.kunuzalmihrab.app.ui.screens
 
 import android.media.MediaPlayer
+import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -193,11 +194,22 @@ private fun ReviewSession(surah: SurahRow, onBack: () -> Unit) {
             }.onSuccess {
                 player = created
                 playingAyah = ayah.ayah
+                // The one honest check that the verse is really sounding: the file's own clock moves
+                // after the seek. A screen that only looks right is not proof of playback.
+                Log.i(
+                    "mihrab.audio",
+                    "start surah=${surah.number} ayah=${ayah.ayah} from=${window.startMs} to=${window.endMs} dur=${created.duration}",
+                )
                 scope.launch {
+                    delay(1600)
+                    if (player === created) {
+                        Log.i("mihrab.audio", "sounding ayah=${ayah.ayah} pos=${created.currentPosition} dur=${created.duration}")
+                    }
                     while (player === created && created.currentPosition < window.endMs) {
                         delay(150)
                     }
                     if (player === created) {
+                        Log.i("mihrab.audio", "finished ayah=${ayah.ayah} pos=${created.currentPosition}")
                         stop()
                         repository.markReviewed(surah.number, ayah.ayah)
                     }

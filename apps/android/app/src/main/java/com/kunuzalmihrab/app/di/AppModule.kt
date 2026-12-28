@@ -18,6 +18,8 @@ import com.kunuzalmihrab.app.data.local.MemoryDao
 import com.kunuzalmihrab.app.data.memory.MemorisationRepository
 import com.kunuzalmihrab.app.data.memory.QuizRepository
 import com.kunuzalmihrab.app.data.content.AdhkarRepository
+import com.kunuzalmihrab.app.data.content.QuranIndexRepository
+import com.kunuzalmihrab.app.data.content.ReciterDirectory
 import com.kunuzalmihrab.app.data.content.NamesRepository
 import com.kunuzalmihrab.app.data.content.TajweedRepository
 import com.kunuzalmihrab.app.data.local.MihrabDatabase
@@ -56,4 +58,6 @@ val appModule = module {
     single { TajweedRepository(androidContext()) }
     single { NamesRepository(androidContext()) }
     single { AdhkarRepository(androidContext()) }
+    single { QuranIndexRepository(androidContext()) }
+    single { ReciterDirectory(androidContext()) }
 }

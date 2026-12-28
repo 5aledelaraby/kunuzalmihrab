@@ -28,6 +28,9 @@ import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Headphones
+import androidx.compose.material.icons.outlined.RecordVoiceOver
+import androidx.compose.material.icons.outlined.FormatListNumbered
+import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material.icons.outlined.LocalLibrary
 import androidx.compose.material.icons.outlined.Psychology
 import androidx.compose.material.icons.outlined.Quiz
@@ -73,11 +76,17 @@ fun SectionsScreen(
     onOpenNames: () -> Unit,
     onOpenAdhkar: () -> Unit,
     onOpenAudioReview: () -> Unit,
+    onOpenReciters: () -> Unit,
+    onOpenFahras: () -> Unit,
+    onOpenJuz: () -> Unit,
     onOpenQuran: () -> Unit,
     onOpenLibrary: () -> Unit,
 ) {
     val colors = mihrabColors
     val sections = listOf(
+        AppSection("القرّاء", "٢٤٧ قارئاً، وسور كل واحد منهم", Icons.Outlined.RecordVoiceOver, onOpenReciters),
+        AppSection("فهرس السور", "١١٤ سورة بالآيات والنزول والجزء والصفحات", Icons.Outlined.FormatListNumbered, onOpenFahras),
+        AppSection("الأجزاء", "٣٠ جزءاً ومن أي آية يبدأ كل جزء", Icons.Outlined.Layers, onOpenJuz),
         AppSection("مراجعة الصوت", "اسمع الآية وتابعها وعلّم ما راجعته", Icons.Outlined.Headphones, onOpenAudioReview),
         AppSection("الحفظ والتسميع", "علّم ما حفظته، وسمّع نفسك بصوتك", Icons.Outlined.Psychology, onOpenMemorisation),
         AppSection("اختبر حفظك", "أسئلة من نص القرآن نفسه", Icons.Outlined.Quiz, onOpenQuiz),
