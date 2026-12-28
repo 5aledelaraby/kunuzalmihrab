@@ -88,6 +88,7 @@ import com.kunuzalmihrab.app.prayer.PrayerCalculator
 import com.kunuzalmihrab.app.prayer.PrayerMethod
 import com.kunuzalmihrab.app.ui.AppGraph
 import com.kunuzalmihrab.app.ui.components.Medallion
+import com.kunuzalmihrab.app.ui.components.QuranVerseText
 import com.kunuzalmihrab.app.ui.components.formatNumber
 import com.kunuzalmihrab.app.ui.components.number
 import com.kunuzalmihrab.app.ui.theme.Brand
@@ -816,16 +817,7 @@ private fun VerseCard(onOpenSurah: (Int, Int) -> Unit) {
             Box(Modifier.padding(top = 8.dp, end = 10.dp)) {
                 Medallion(text = number(ayah.ayah), size = 30.dp)
             }
-            Text(
-                text = ayah.uthmani,
-                color = colors.quranText,
-                fontFamily = QuranArabic,
-                fontSize = 30.sp,
-                lineHeight = 69.sp,
-                letterSpacing = 0.sp,
-                textAlign = TextAlign.Start,
-                modifier = Modifier.weight(1f),
-            )
+            QuranVerseText(text = ayah.uthmani, fontSp = 26, modifier = Modifier.weight(1f))
         }
         Spacer(Modifier.height(10.dp))
         Text(
@@ -883,7 +875,7 @@ private fun GoalCard(state: DashboardState, onSetGoal: (String, Int) -> Unit) {
             // The chips scroll rather than wrap: a label that breaks in the middle of a word reads
             // as a mistake, and four of them do not fit one line on a phone this narrow.
             Row(
-                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                modifier = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 2.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 options.forEach { (kind, target, label) ->

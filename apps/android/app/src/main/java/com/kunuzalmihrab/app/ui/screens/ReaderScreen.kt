@@ -69,6 +69,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.kunuzalmihrab.app.ui.AppGraph
 import com.kunuzalmihrab.app.ui.components.Medallion
+import com.kunuzalmihrab.app.ui.components.QuranVerseText
 import com.kunuzalmihrab.app.ui.components.StaggeredItem
 import com.kunuzalmihrab.app.ui.components.arabicUi
 import com.kunuzalmihrab.app.ui.components.formatNumber
@@ -258,15 +259,7 @@ private fun AyahRow(
             Box(Modifier.padding(top = 6.dp, end = 10.dp)) {
                 Medallion(text = number(ayah.ayah), size = 32.dp)
             }
-            Text(
-                text = ayah.uthmani,
-                color = colors.quranText,
-                fontFamily = QuranArabic,
-                fontSize = fontSp.sp,
-                lineHeight = (fontSp * 2.3f).sp,
-                textAlign = TextAlign.Start,
-                modifier = Modifier.weight(1f),
-            )
+            QuranVerseText(text = ayah.uthmani, fontSp = fontSp, modifier = Modifier.weight(1f))
         }
         if (showTranslation && !ayah.translation.isNullOrBlank()) {
             // The translation is English inside an Arabic screen: it keeps its own left-to-right
