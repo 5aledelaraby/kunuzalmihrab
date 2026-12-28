@@ -1,6 +1,5 @@
 package com.kunuzalmihrab.app.ui
 
-import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -141,25 +140,22 @@ fun MihrabApp(startLink: String? = null) {
     }
 
     // A link from the icon's shortcuts, or any mihrab:// link: the shell reads it once and moves to
-    // the place it names. An unreadable link is ignored rather than landing somewhere arbitrary.
+    // the place it names. The rules live in Links.kt so they can be tested without a phone.
     LaunchedEffect(startLink) {
-        val uri = startLink?.let { runCatching { Uri.parse(it) }.getOrNull() } ?: return@LaunchedEffect
-        if (uri.scheme != "mihrab") return@LaunchedEffect
-        when (uri.host) {
-            "surah" -> {
-                val number = uri.pathSegments.firstOrNull()?.toIntOrNull() ?: return@LaunchedEffect
-                val ayah = uri.getQueryParameter("ayah")?.toIntOrNull() ?: 0
-                openSurah(number, ayah)
-            }
-            "book" -> {
-                val slug = uri.pathSegments.firstOrNull() ?: return@LaunchedEffect
-                stacks[Destination.Library.ordinal].add(BookKey(slug))
+        when (val target = parseMihrabLink(startLink)) {
+            null -> Unit
+            is MihrabTarget.Surah -> openSurah(target.number, target.ayah)
+            is MihrabTarget.Book -> {
+                stacks[Destination.Library.ordinal].add(BookKey(target.slug))
                 currentName = Destination.Library.name
             }
-            "quran" -> currentName = Destination.Quran.name
-            "library" -> currentName = Destination.Library.name
-            "more" -> currentName = Destination.More.name
-            else -> Unit
+            is MihrabTarget.Place -> currentName = when (target.name) {
+                "quran" -> Destination.Quran.name
+                "search" -> Destination.Search.name
+                "library" -> Destination.Library.name
+                "more" -> Destination.More.name
+                else -> Destination.Home.name
+            }
         }
     }
 
