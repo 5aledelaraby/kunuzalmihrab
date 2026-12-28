@@ -83,13 +83,19 @@ jobs:
             adb shell input tap 334 1360
             sleep 2
             adb exec-out screencap -p > shots/02-home.png
-            # Airplane mode is the only way to show the offline strip on an emulator that is always
-            # connected: it is a real loss of connection, which is what the strip is for.
-            adb shell cmd connectivity airplane-mode enable
-            sleep 5
+            # The offline strip needs a connection that is really gone. Airplane mode alone leaves
+            # the emulator's wifi up, which is why the previous attempt captured an unchanged
+            # screen, so the radio and the wifi are both cut, and the connectivity state is printed
+            # either side so the picture can be read against it.
+            adb shell svc wifi disable
+            adb shell svc data disable
+            sleep 8
+            echo "connectivity offline:"; adb shell dumpsys connectivity | grep -E "Active default network|NetworkAgentInfo" | head -4
             adb exec-out screencap -p > shots/02b-offline.png
-            adb shell cmd connectivity airplane-mode disable
-            sleep 5
+            adb shell svc wifi enable
+            adb shell svc data enable
+            sleep 8
+            echo "connectivity back:"; adb shell dumpsys connectivity | grep -E "Active default network|NetworkAgentInfo" | head -4
 
             # Pixel 6 profile is 1080x2400 and the bottom bar's icon line is y=2248. The values are
             # written out because this runner gives every script line its own shell, so variables
