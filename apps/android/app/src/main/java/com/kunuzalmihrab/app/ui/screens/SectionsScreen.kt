@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.LocalLibrary
 import androidx.compose.material.icons.outlined.Psychology
 import androidx.compose.material.icons.outlined.Quiz
@@ -59,6 +60,7 @@ fun SectionsScreen(
     onOpenSearch: () -> Unit,
     onOpenMemorisation: () -> Unit,
     onOpenQuiz: () -> Unit,
+    onOpenQibla: () -> Unit,
     onOpenQuran: () -> Unit,
     onOpenLibrary: () -> Unit,
 ) {
@@ -66,6 +68,7 @@ fun SectionsScreen(
     val sections = listOf(
         AppSection("الحفظ والتسميع", "علّم ما حفظته، وسمّع نفسك بصوتك", Icons.Outlined.Psychology, onOpenMemorisation),
         AppSection("اختبر حفظك", "أسئلة من نص القرآن نفسه", Icons.Outlined.Quiz, onOpenQuiz),
+        AppSection("القبلة", "اتجاه الكعبة من موقعك، بلا إنترنت", Icons.Outlined.Explore, onOpenQibla),
         AppSection("البحث", "نص القرآن، والسور، وعناوين الكتب", Icons.Outlined.Search, onOpenSearch),
         AppSection("المصحف", "السور والتفسير والاستماع", Icons.AutoMirrored.Outlined.MenuBook, onOpenQuran),
         AppSection("المكتبة", "٥٩٥ كتاباً، ٥٢٤ منها على جهازك", Icons.Outlined.LocalLibrary, onOpenLibrary),

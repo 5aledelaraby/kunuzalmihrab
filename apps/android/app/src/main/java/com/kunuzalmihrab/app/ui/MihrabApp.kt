@@ -48,6 +48,7 @@ import com.kunuzalmihrab.app.ui.screens.MemorisationScreen
 import com.kunuzalmihrab.app.ui.screens.MoreScreen
 import com.kunuzalmihrab.app.ui.screens.SectionsScreen
 import com.kunuzalmihrab.app.ui.screens.QuranScreen
+import com.kunuzalmihrab.app.ui.screens.QiblaScreen
 import com.kunuzalmihrab.app.ui.screens.QuizScreen
 import com.kunuzalmihrab.app.ui.screens.SearchScreen
 import com.kunuzalmihrab.app.ui.screens.PlayerScreen
@@ -86,6 +87,10 @@ data object MemorisationKey : NavKey
 /** اختبر حفظك. */
 @Serializable
 data object QuizKey : NavKey
+
+/** القبلة. */
+@Serializable
+data object QiblaKey : NavKey
 
 /**
  * One surah, opened inside the Quran place. The number travels in the key, so the page restores; the
@@ -126,6 +131,7 @@ private val navConfiguration = SavedStateConfiguration {
             subclass(SectionsKey::class)
             subclass(MemorisationKey::class)
             subclass(QuizKey::class)
+            subclass(QiblaKey::class)
             subclass(SurahKey::class)
             subclass(BookKey::class)
             subclass(PlayerKey::class)
@@ -272,12 +278,14 @@ fun MihrabApp(startLink: String? = null) {
                             onOpenSearch = { currentName = Destination.Search.name },
                             onOpenMemorisation = { backStack.add(MemorisationKey) },
                             onOpenQuiz = { backStack.add(QuizKey) },
+                            onOpenQibla = { backStack.add(QiblaKey) },
                             onOpenQuran = { currentName = Destination.Quran.name },
                             onOpenLibrary = { currentName = Destination.Library.name },
                         )
                     }
                 }
                 entry<QuizKey> { ScreenEnter { QuizScreen(onBack = { goBack() }) } }
+                entry<QiblaKey> { ScreenEnter { QiblaScreen(onBack = { goBack() }) } }
                 entry<MemorisationKey> {
                     ScreenEnter {
                         MemorisationScreen(
