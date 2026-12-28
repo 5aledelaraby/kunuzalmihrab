@@ -96,6 +96,24 @@ jobs:
             adb shell input swipe 540 1900 540 700 400
             sleep 3
             adb exec-out screencap -p > shots/02c-sheet-activity.png
+            # The motion is the point of this round and a still cannot show it, so the home is
+            # recorded: cold start (the staggered entrance), the aurora and the medallion while it
+            # idles, then the sheet pulled up and put back down. Eighteen seconds, half-size, so the
+            # file is small enough to send.
+            adb shell am force-stop com.kunuzalmihrab.app.beta
+            sleep 2
+            adb shell screenrecord --time-limit 18 --bit-rate 6000000 --size 540x1200 /sdcard/home-motion.mp4 &
+            sleep 2
+            adb shell am start -n com.kunuzalmihrab.app.beta/com.kunuzalmihrab.app.MainActivity 2>&1 | tail -1
+            sleep 6
+            adb shell uiautomator dump /sdcard/ui.xml 2>&1 | tail -1
+            b=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'اسحب لأعلى' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/'); echo "orb bounds: $b"; set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 ))
+            sleep 5
+            adb shell input swipe 540 300 540 1700 400
+            sleep 4
+            wait || true
+            adb pull /sdcard/home-motion.mp4 shots/home-motion.mp4 2>&1 | tail -1
+            ls -l shots/home-motion.mp4
             # Back to the screen a reader actually sees, from a cold start: a swipe that begins at
             # the top of an expanded sheet drags the notification shade down instead, which is what
             # spoiled the previous run's offline captures.

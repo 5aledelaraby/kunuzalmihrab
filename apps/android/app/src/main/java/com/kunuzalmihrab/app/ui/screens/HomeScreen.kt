@@ -1,5 +1,14 @@
 package com.kunuzalmihrab.app.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -103,23 +112,22 @@ fun HomeScreen(
     onOpenPlayer: (Int, String) -> Unit = { _, _ -> },
     onOpenMore: () -> Unit = {},
 ) {
-    val colors = mihrabColors
     val repository = AppGraph.dashboard
     val state by repository.state.collectAsStateWithLifecycle(initialValue = DashboardState())
     val settings by AppGraph.settings.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
     val scope = rememberCoroutineScope()
 
+    // The countdown is no longer the screen, so the clock can tick once a minute: only the prayer
+    // line reads it, and a per-second tick would repaint the whole home for nothing.
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) {
         while (true) {
             now = System.currentTimeMillis()
-            delay(1_000L)
+            delay(30_000L)
         }
     }
 
     val hasPlace = settings.latitude != 0.0 || settings.longitude != 0.0
-    // The countdown is the screen, so the place it counts to is asked for here rather than left for
-    // the settings page: once, silently, and only when the phone has already allowed location.
     val context = LocalContext.current
     val placeName = stringResource(R.string.home_place_current)
     LaunchedEffect(hasPlace) {
@@ -137,7 +145,7 @@ fun HomeScreen(
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val density = LocalDensity.current
         val screenHeight = maxHeight
-        val collapsedDp = screenHeight * 0.46f
+        val collapsedDp = screenHeight * 0.42f
         val collapsed = with(density) { collapsedDp.toPx() }
         var sheetPx by remember { mutableFloatStateOf(collapsed) }
         val sheetOffset by animateFloatAsState(
@@ -145,29 +153,88 @@ fun HomeScreen(
             animationSpec = tween(Motion.Screen, easing = Motion.Emphasis),
             label = "sheet",
         )
+        // 0 while the sheet is down, 1 when it is fully up: it drives the scrim, the blur and how far
+        // the medallion drifts, so the sheet opening is one movement rather than a panel appearing.
+        val open = (1f - sheetOffset / collapsed.coerceAtLeast(1f)).coerceIn(0f, 1f)
 
-        Column(Modifier.fillMaxSize().padding(horizontal = 22.dp)) {
+        HomeAurora(Modifier.fillMaxSize())
+
+        var shown by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) { shown = true }
+
+        Column(
+            Modifier
+                .fillMaxSize()
+                .padding(horizontal = 22.dp),
+        ) {
             Spacer(Modifier.height(22.dp))
-            HomeTopBar(
-                place = settings.placeName.ifBlank { stringResource(R.string.home_place_unset) },
-                hijri = remember { hijriToday() },
-                goalDone = if (state.goal.kind == "verses") state.versesToday else state.minutesToday,
-                goalTarget = state.goal.target,
-            )
-            Spacer(Modifier.weight(1f))
-            if (hasPlace && next != null) {
-                NextPrayerBlock(
-                    name = stringResource(next.labelRes),
-                    time = clockTime(next.at),
-                    countdown = countdown(next.at - now),
-                    onOpen = { sheetPx = 0f },
+            Reveal(shown, 0) {
+                HomeTopBar(
+                    place = settings.placeName.ifBlank { stringResource(R.string.home_place_unset) },
+                    hijri = remember { hijriToday() },
+                    goalDone = if (state.goal.kind == "verses") state.versesToday else state.minutesToday,
+                    goalTarget = state.goal.target,
                 )
-            } else {
-                PlacePrompt(onOpen = onOpenMore)
             }
-            Spacer(Modifier.height(26.dp))
-            SwipeOrb(onOpen = { sheetPx = 0f })
+            Spacer(Modifier.weight(0.7f))
+            Reveal(shown, 140) {
+                MedallionHero(
+                    modifier = Modifier.graphicsLayer { translationY = -sheetOffset * 0.10f },
+                )
+            }
+            Spacer(Modifier.height(16.dp))
+            if (hasPlace && next != null) {
+                Reveal(shown, 260) {
+                    QuietPrayerLine(
+                        name = stringResource(next.labelRes),
+                        time = clockTime(next.at),
+                        onOpen = { sheetPx = 0f },
+                    )
+                }
+            }
+            Spacer(Modifier.weight(1f))
+            Reveal(shown, 380) {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    GlassTile(
+                        modifier = Modifier.weight(1f),
+                        title = stringResource(R.string.home_continue),
+                        body = state.reading?.let {
+                            stringResource(R.string.home_continue_at, it.surahName, number(it.ayah))
+                        } ?: stringResource(R.string.home_continue_empty),
+                        onClick = {
+                            val reading = state.reading
+                            onOpenSurah(reading?.surah ?: 1, reading?.ayah ?: 1)
+                        },
+                    )
+                    GlassTile(
+                        modifier = Modifier.weight(1f),
+                        title = stringResource(R.string.home_listen),
+                        body = state.listening?.let {
+                            stringResource(R.string.home_listen_at, it.reciter, it.surahName)
+                        } ?: stringResource(R.string.home_listen_empty),
+                        onClick = {
+                            val listening = state.listening
+                            if (listening != null) onOpenPlayer(listening.surah, listening.surahName)
+                        },
+                    )
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            Reveal(shown, 500) { SwipeOrb(onOpen = { sheetPx = 0f }) }
             Spacer(Modifier.height(screenHeight - collapsedDp))
+        }
+
+        // The scrim that gives the sheet its depth. Tapping it puts the sheet back down.
+        if (open > 0.01f) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.34f * open))
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                    ) { sheetPx = collapsed },
+            )
         }
 
         HomeSheet(
@@ -185,20 +252,204 @@ fun HomeScreen(
             onOpenSurah = onOpenSurah,
             onOpenPlayer = onOpenPlayer,
             onOpenMore = onOpenMore,
-            onDrag = { delta ->
-                sheetPx = (sheetPx + delta).coerceIn(0f, collapsed)
-            },
-            onDragEnd = {
-                sheetPx = if (sheetPx < collapsed * 0.55f) 0f else collapsed
-            },
+            onDrag = { delta -> sheetPx = (sheetPx + delta).coerceIn(0f, collapsed) },
+            onDragEnd = { sheetPx = if (sheetPx < collapsed * 0.55f) 0f else collapsed },
             onSetGoal = { kind, target -> scope.launch { repository.setGoal(kind, target) } },
+        )
+    }
+}
+
+/** One piece of the home, laid in after the one before it. */
+@Composable
+private fun Reveal(shown: Boolean, delayMs: Int, content: @Composable () -> Unit) {
+    AnimatedVisibility(
+        visible = shown,
+        enter = fadeIn(tween(520, delayMs, easing = Motion.Gentle)) +
+            slideInVertically(tween(620, delayMs, easing = Motion.Emphasis)) { it / 5 },
+    ) {
+        content()
+    }
+}
+
+/**
+ * The moving ground of the home: deep emerald, two emerald glows drifting round each other and one
+ * gold light above them, all breathing. It is drawn every frame on purpose: a still gradient is what
+ * he said he had already seen.
+ */
+@Composable
+private fun HomeAurora(modifier: Modifier = Modifier) {
+    val transition = rememberInfiniteTransition(label = "aurora")
+    val drift by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(26_000, easing = LinearEasing)),
+        label = "drift",
+    )
+    val breathe by transition.animateFloat(
+        initialValue = 0.55f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(6_800, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "breathe",
+    )
+    Canvas(modifier) {
+        drawRect(
+            Brush.verticalGradient(
+                listOf(Color(0xFF05271E), Color(0xFF03170F), Color(0xFF01100B)),
+            ),
+        )
+        val width = size.width
+        val height = size.height
+        val angle = drift * 6.2831853f
+        fun glow(centre: Offset, radius: Float, colour: Color, alpha: Float) {
+            drawCircle(
+                brush = Brush.radialGradient(
+                    listOf(colour.copy(alpha = alpha), Color.Transparent),
+                    center = centre,
+                    radius = radius,
+                ),
+                radius = radius,
+                center = centre,
+            )
+        }
+        glow(
+            Offset(width * (0.5f + 0.24f * kotlin.math.cos(angle)), height * (0.30f + 0.05f * kotlin.math.sin(angle))),
+            width * 0.95f,
+            Brand.EmeraldGlow,
+            0.34f * breathe,
+        )
+        glow(
+            Offset(width * (0.5f - 0.28f * kotlin.math.sin(angle)), height * (0.66f + 0.04f * kotlin.math.cos(angle))),
+            width * 0.85f,
+            Brand.InkSoft,
+            0.30f * breathe,
+        )
+        glow(Offset(width * 0.5f, height * 0.14f), width * 0.6f, Brand.Gold, 0.10f * breathe)
+    }
+}
+
+/**
+ * The centre of the home. Not a clock and not a card: a drawn eight-pointed ring turning slowly
+ * inside a breathing glow, with the mark at its heart.
+ */
+@Composable
+private fun MedallionHero(modifier: Modifier = Modifier) {
+    val transition = rememberInfiniteTransition(label = "hero")
+    val spin by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec = infiniteRepeatable(tween(120_000, easing = LinearEasing)),
+        label = "spin",
+    )
+    val pulse by transition.animateFloat(
+        initialValue = 0.92f,
+        targetValue = 1.06f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(5_400, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "pulse",
+    )
+    Box(modifier.fillMaxWidth().height(232.dp), contentAlignment = Alignment.Center) {
+        Canvas(
+            Modifier
+                .size(232.dp)
+                .graphicsLayer {
+                    scaleX = pulse
+                    scaleY = pulse
+                },
+        ) {
+            val centre = center
+            val radius = size.minDimension / 2f
+            drawCircle(
+                brush = Brush.radialGradient(
+                    listOf(Brand.EmeraldGlow.copy(alpha = 0.30f), Color.Transparent),
+                    center = centre,
+                    radius = radius,
+                ),
+                radius = radius,
+                center = centre,
+            )
+            drawCircle(Brand.GoldSoft.copy(alpha = 0.30f), radius = radius * 0.94f, center = centre, style = Stroke(1.dp.toPx()))
+            drawCircle(Brand.Mint.copy(alpha = 0.16f), radius = radius * 0.62f, center = centre, style = Stroke(1.dp.toPx()))
+            rotate(spin) {
+                val path = Path()
+                val points = 8
+                val outer = radius * 0.80f
+                val inner = radius * 0.44f
+                for (index in 0 until points * 2) {
+                    val r = if (index % 2 == 0) outer else inner
+                    val a = (Math.PI * index / points).toFloat()
+                    val x = centre.x + r * kotlin.math.cos(a)
+                    val y = centre.y + r * kotlin.math.sin(a)
+                    if (index == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                }
+                path.close()
+                drawPath(path, Brand.Gold.copy(alpha = 0.60f), style = Stroke(1.4.dp.toPx()))
+            }
+        }
+        Image(
+            painter = painterResource(R.mipmap.ic_launcher),
+            contentDescription = null,
+            modifier = Modifier.size(88.dp).clip(CircleShape),
+        )
+    }
+}
+
+/** The next prayer, as one quiet line under the medallion: not the screen, just information. */
+@Composable
+private fun QuietPrayerLine(name: String, time: String, onOpen: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onOpen),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier
+                .size(6.dp)
+                .clip(CircleShape)
+                .background(Brand.Gold),
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = stringResource(R.string.home_next_prayer_quiet, name, time),
+            style = MaterialTheme.typography.labelLarge,
+            color = Brand.Mint.copy(alpha = 0.85f),
+        )
+    }
+}
+
+/** A glass panel: translucent, lit at its edge, floating over the aurora. */
+@Composable
+private fun GlassTile(modifier: Modifier, title: String, body: String, onClick: () -> Unit) {
+    Column(
+        modifier
+            .clip(RoundedCornerShape(22.dp))
+            .background(Color.White.copy(alpha = 0.07f))
+            .border(1.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(22.dp))
+            .clickable(onClick = onClick)
+            .padding(16.dp),
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.labelSmall,
+            color = Brand.GoldSoft,
+        )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = body,
+            style = MaterialTheme.typography.titleMedium,
+            color = Color(0xFFEAF6F0),
         )
     }
 }
 
 @Composable
 private fun HomeTopBar(place: String, hijri: String, goalDone: Int, goalTarget: Int) {
-    val colors = mihrabColors
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -208,20 +459,21 @@ private fun HomeTopBar(place: String, hijri: String, goalDone: Int, goalTarget: 
             Image(
                 painter = painterResource(R.mipmap.ic_launcher),
                 contentDescription = null,
-                modifier = Modifier.size(42.dp).clip(CircleShape),
+                modifier = Modifier.size(40.dp).clip(CircleShape),
             )
             Spacer(Modifier.width(10.dp))
             Column {
                 Text(
                     text = stringResource(R.string.home_title),
                     style = MaterialTheme.typography.titleMedium,
-                    color = colors.text,
+                    color = Color(0xFFEAF6F0),
                 )
                 Text(
-                    text = stringResource(R.string.home_tagline),
+                    text = stringResource(R.string.home_goal_chip, number(goalDone), number(goalTarget)),
                     style = MaterialTheme.typography.labelSmall,
-                    color = colors.textMuted,
+                    color = Brand.GoldSoft,
                     maxLines = 1,
+                    softWrap = false,
                 )
             }
         }
@@ -229,93 +481,22 @@ private fun HomeTopBar(place: String, hijri: String, goalDone: Int, goalTarget: 
             Text(
                 text = place,
                 style = MaterialTheme.typography.labelLarge,
-                color = colors.text,
+                color = Color(0xFFEAF6F0),
             )
             if (hijri.isNotEmpty()) {
                 Text(
                     text = hijri,
                     style = MaterialTheme.typography.labelSmall,
-                    color = colors.textMuted,
+                    color = Brand.Mint.copy(alpha = 0.75f),
                 )
             }
         }
     }
 }
 
-@Composable
-private fun NextPrayerBlock(name: String, time: String, countdown: String, onOpen: () -> Unit) {
-    val colors = mihrabColors
-    Column(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onOpen),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            text = stringResource(R.string.home_next_prayer, name, time),
-            style = MaterialTheme.typography.titleMedium,
-            color = colors.textMuted,
-        )
-        Spacer(Modifier.height(10.dp))
-        Text(
-            text = countdown,
-            style = MaterialTheme.typography.displaySmall.copy(
-                fontSize = 54.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.sp,
-            ),
-            color = colors.text,
-        )
-        Spacer(Modifier.height(14.dp))
-        Box(
-            Modifier
-                .width(72.dp)
-                .height(3.dp)
-                .clip(RoundedCornerShape(2.dp))
-                .background(Brand.Gold),
-        )
-        Spacer(Modifier.height(12.dp))
-        Text(
-            text = stringResource(R.string.home_remaining),
-            style = MaterialTheme.typography.labelSmall,
-            color = colors.textMuted,
-        )
-    }
-}
-
-@Composable
-private fun PlacePrompt(onOpen: () -> Unit) {
-    val colors = mihrabColors
-    Column(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onOpen),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            text = stringResource(R.string.home_place_prompt),
-            style = MaterialTheme.typography.titleLarge,
-            color = colors.text,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(8.dp))
-        Text(
-            text = stringResource(R.string.home_place_prompt_body),
-            style = MaterialTheme.typography.bodyMedium,
-            color = colors.textMuted,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(14.dp))
-        Box(
-            Modifier
-                .width(72.dp)
-                .height(3.dp)
-                .clip(RoundedCornerShape(2.dp))
-                .background(Brand.Gold),
-        )
-    }
-}
-
 /** The orb that says the sheet is there to be pulled, breathing so it reads as a control. */
 @Composable
 private fun SwipeOrb(onOpen: () -> Unit) {
-    val colors = mihrabColors
     val transition = rememberInfiniteTransition(label = "orb")
     val pulse by transition.animateFloat(
         initialValue = 0f,
@@ -323,21 +504,21 @@ private fun SwipeOrb(onOpen: () -> Unit) {
         animationSpec = infiniteRepeatable(tween(2_400, easing = Motion.Gentle), RepeatMode.Reverse),
         label = "pulse",
     )
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxWidth().height(118.dp)) {
-        Canvas(Modifier.size(118.dp)) {
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxWidth().height(96.dp)) {
+        Canvas(Modifier.size(96.dp)) {
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        colors.primary.copy(alpha = 0.20f + 0.12f * pulse),
+                        Brand.Mint.copy(alpha = 0.16f + 0.12f * pulse),
                         Color.Transparent,
                     ),
                 ),
                 radius = size.minDimension / 2f,
             )
             drawCircle(
-                color = colors.primary.copy(alpha = 0.30f + 0.25f * pulse),
+                color = Brand.Mint.copy(alpha = 0.28f + 0.22f * pulse),
                 radius = size.minDimension / 2.6f,
-                style = Stroke(width = 1.5.dp.toPx()),
+                style = Stroke(width = 1.2.dp.toPx()),
             )
         }
         Column(
@@ -347,22 +528,18 @@ private fun SwipeOrb(onOpen: () -> Unit) {
             Icon(
                 imageVector = Icons.Outlined.KeyboardArrowUp,
                 contentDescription = null,
-                tint = colors.primary,
-                modifier = Modifier.size(26.dp),
+                tint = Brand.Mint,
+                modifier = Modifier.size(22.dp),
             )
             Text(
                 text = stringResource(R.string.home_swipe_up),
                 style = MaterialTheme.typography.labelSmall,
-                color = colors.primary,
+                color = Brand.Mint,
             )
         }
     }
 }
 
-/**
- * The sheet that pulls up over the countdown: the day's six times, the verse of the day, and what the
- * reader did last. It is the same screen, not a new page: nothing navigates when it opens.
- */
 @Composable
 private fun HomeSheet(
     modifier: Modifier,
