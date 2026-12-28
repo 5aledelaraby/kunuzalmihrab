@@ -96,8 +96,13 @@ jobs:
             adb shell input swipe 540 1900 540 700 400
             sleep 3
             adb exec-out screencap -p > shots/02c-sheet-activity.png
-            adb shell input swipe 540 150 540 1600 300
-            sleep 3
+            # Back to the screen a reader actually sees, from a cold start: a swipe that begins at
+            # the top of an expanded sheet drags the notification shade down instead, which is what
+            # spoiled the previous run's offline captures.
+            adb shell am force-stop com.kunuzalmihrab.app.beta
+            sleep 2
+            adb shell am start -n com.kunuzalmihrab.app.beta/com.kunuzalmihrab.app.MainActivity 2>&1 | tail -1
+            sleep 14
             # The offline strip needs a connection that is really gone. Airplane mode alone leaves
             # the emulator's wifi up, which is why the previous attempt captured an unchanged
             # screen, so the radio and the wifi are both cut, and the connectivity state is printed
@@ -114,7 +119,7 @@ jobs:
             adb shell am start -a android.intent.action.VIEW -d mihrab://book/ubudiyya 2>&1 | tail -2
             sleep 14
             adb exec-out screencap -p > shots/02d-book-offline.png
-            echo "offline book log:"; adb logcat -d | grep -E "mihrab.books" | tail -6
+            echo "offline book log:"; adb logcat -d | grep -E "mihrab.books|mihrab.timing" | tail -8
             adb shell input keyevent KEYCODE_BACK
             sleep 2
             adb shell am start -n com.kunuzalmihrab.app.beta/com.kunuzalmihrab.app.MainActivity 2>&1 | tail -1
