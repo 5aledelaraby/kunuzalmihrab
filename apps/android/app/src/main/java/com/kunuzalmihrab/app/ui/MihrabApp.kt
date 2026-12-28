@@ -55,6 +55,8 @@ import com.kunuzalmihrab.app.ui.screens.ReciterScreen
 import com.kunuzalmihrab.app.ui.screens.DuaScreen
 import com.kunuzalmihrab.app.ui.screens.StoriesScreen
 import com.kunuzalmihrab.app.ui.screens.GuideScreen
+import com.kunuzalmihrab.app.ui.screens.MushafPageScreen
+import com.kunuzalmihrab.app.ui.screens.MushafScreen
 import com.kunuzalmihrab.app.ui.screens.GuidesScreen
 import com.kunuzalmihrab.app.ui.screens.TopicsScreen
 import com.kunuzalmihrab.app.ui.screens.TopicScreen
@@ -148,6 +150,14 @@ data object RadioKey : NavKey
 /** السجدات. */
 @Serializable
 data object SajdahKey : NavKey
+
+/** المصحف صفحات. */
+@Serializable
+data object MushafKey : NavKey
+
+/** One mushaf page. */
+@Serializable
+data class MushafPageKey(val page: Int) : NavKey
 
 /** الأدلة والمقالات. */
 @Serializable
@@ -248,6 +258,8 @@ private val navConfiguration = SavedStateConfiguration {
             subclass(RadioKey::class)
             subclass(SajdahKey::class)
             subclass(SourcesKey::class)
+            subclass(MushafKey::class)
+            subclass(MushafPageKey::class)
             subclass(GuidesKey::class)
             subclass(GuideKey::class)
             subclass(TopicsKey::class)
@@ -423,6 +435,7 @@ fun MihrabApp(startLink: String? = null) {
                             onOpenStories = { backStack.add(StoriesKey) },
                             onOpenTopics = { backStack.add(TopicsKey) },
                             onOpenGuides = { backStack.add(GuidesKey) },
+                            onOpenMushaf = { backStack.add(MushafKey) },
                             onOpenQuran = { currentName = Destination.Quran.name },
                             onOpenLibrary = { currentName = Destination.Library.name },
                         )
@@ -469,6 +482,21 @@ fun MihrabApp(startLink: String? = null) {
                     }
                 }
                 entry<SourcesKey> { ScreenEnter { SourcesScreen(onBack = { goBack() }) } }
+                entry<MushafKey> {
+                    ScreenEnter { MushafScreen(onBack = { goBack() }, onOpenPage = { backStack.add(MushafPageKey(it)) }) }
+                }
+                entry<MushafPageKey> { key ->
+                    ScreenEnter {
+                        MushafPageScreen(
+                            page = key.page,
+                            onBack = { goBack() },
+                            onOpenSurah = { number, ayah ->
+                                stacks[Destination.Quran.ordinal].add(SurahKey(number, ayah))
+                                currentName = Destination.Quran.name
+                            },
+                        )
+                    }
+                }
                 entry<GuidesKey> {
                     ScreenEnter { GuidesScreen(onBack = { goBack() }, onOpenGuide = { backStack.add(GuideKey(it)) }) }
                 }
