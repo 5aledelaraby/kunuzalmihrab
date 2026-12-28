@@ -132,6 +132,34 @@ class QuranStore(private val context: Context) {
         }
     }
 
+    /** One ayah by its address, for the quiz's "next verse" questions. */
+    fun ayah(surah: Int, ayah: Int): AyahRow? =
+        database.rawQuery(
+            "SELECT surah, ayah, uthmani, translation FROM ayahs WHERE surah = ? AND ayah = ?",
+            arrayOf(surah.toString(), ayah.toString()),
+        ).use { cursor ->
+            if (!cursor.moveToFirst()) null
+            else AyahRow(cursor.getInt(0), cursor.getInt(1), cursor.getString(2), cursor.getString(3))
+        }
+
+    fun ayahCount(surah: Int): Int =
+        database.rawQuery("SELECT versesCount FROM surahs WHERE number = ?", arrayOf(surah.toString()))
+            .use { cursor -> if (cursor.moveToFirst()) cursor.getInt(0) else 0 }
+
+    /**
+     * A random ayah from the whole Quran, with a floor on its length so a question built from it has
+     * something to hide. The database does the picking, so no row is favoured by a bug in the app.
+     */
+    fun randomAyah(minWords: Int = 6): AyahRow? =
+        database.rawQuery(
+            "SELECT surah, ayah, uthmani, translation FROM ayahs WHERE length(uthmani) > ? " +
+                "ORDER BY RANDOM() LIMIT 1",
+            arrayOf((minWords * 4).toString()),
+        ).use { cursor ->
+            if (!cursor.moveToFirst()) null
+            else AyahRow(cursor.getInt(0), cursor.getInt(1), cursor.getString(2), cursor.getString(3))
+        }
+
     fun tafsir(surah: Int, ayah: Int): String? =
         database.rawQuery(
             "SELECT body FROM tafsir WHERE surah = ? AND ayah = ?",

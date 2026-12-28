@@ -24,6 +24,7 @@ import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.LocalLibrary
 import androidx.compose.material.icons.outlined.Psychology
+import androidx.compose.material.icons.outlined.Quiz
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -57,12 +58,14 @@ fun SectionsScreen(
     onBack: () -> Unit,
     onOpenSearch: () -> Unit,
     onOpenMemorisation: () -> Unit,
+    onOpenQuiz: () -> Unit,
     onOpenQuran: () -> Unit,
     onOpenLibrary: () -> Unit,
 ) {
     val colors = mihrabColors
     val sections = listOf(
         AppSection("الحفظ والتسميع", "علّم ما حفظته، وسمّع نفسك بصوتك", Icons.Outlined.Psychology, onOpenMemorisation),
+        AppSection("اختبر حفظك", "أسئلة من نص القرآن نفسه", Icons.Outlined.Quiz, onOpenQuiz),
         AppSection("البحث", "نص القرآن، والسور، وعناوين الكتب", Icons.Outlined.Search, onOpenSearch),
         AppSection("المصحف", "السور والتفسير والاستماع", Icons.AutoMirrored.Outlined.MenuBook, onOpenQuran),
         AppSection("المكتبة", "٥٩٥ كتاباً، ٥٢٤ منها على جهازك", Icons.Outlined.LocalLibrary, onOpenLibrary),
