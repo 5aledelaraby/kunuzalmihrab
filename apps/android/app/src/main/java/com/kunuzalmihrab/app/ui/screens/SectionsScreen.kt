@@ -100,7 +100,7 @@ fun SectionsScreen(
     val colors = mihrabColors
     val sections = listOf(
         AppSection("إذاعة القرآن", "تلاوات متواصلة بلا توقف: سور وقرّاء", Icons.Outlined.Radio, onOpenRadio),
-        AppSection("المصحف", "٦٠٤ صفحة بآياتها", Icons.AutoMirrored.Outlined.MenuBook, onOpenMushaf),
+        AppSection("المصحف صفحات", "٦٠٤ صفحة بآياتها", Icons.AutoMirrored.Outlined.MenuBook, onOpenMushaf),
         AppSection("الأدلة والمقالات", "٦ مقالات تشرح الأقسام", Icons.Outlined.Article, onOpenGuides),
         AppSection("مواضيع القرآن", "٢١١ موضوعاً بآياته", Icons.Outlined.Category, onOpenTopics),
         AppSection("قصص القرآن", "٣٤ قصة بآياتها وتفسيرها", Icons.Outlined.AutoStories, onOpenStories),

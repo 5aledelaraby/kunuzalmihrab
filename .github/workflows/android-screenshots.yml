@@ -535,6 +535,17 @@ jobs:
             sleep 6
             adb exec-out screencap -p > shots/08ap-guide-article.png
 
+            # المصحف صفحات: the 604 pages, and one page opened on its own verses.
+            open_hub
+            tap_pattern 'text="المصحف صفحات"'
+            sleep 6
+            adb exec-out screencap -p > shots/08aq-mushaf-pages.png
+            echo "mushaf nodes:"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{1,30}"' | head -10
+            tap_pattern 'text="٥٠"'
+            sleep 7
+            adb exec-out screencap -p > shots/08ar-mushaf-page-50.png
+            echo "mushaf page nodes:"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -oE 'text="[^"]{1,30}"' | head -8
+
             adb shell am force-stop com.kunuzalmihrab.app.beta
             sleep 2
             adb shell am start -n com.kunuzalmihrab.app.beta/com.kunuzalmihrab.app.MainActivity >/dev/null 2>&1
