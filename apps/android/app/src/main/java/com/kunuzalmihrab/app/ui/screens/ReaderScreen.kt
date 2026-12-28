@@ -124,9 +124,18 @@ fun ReaderScreen(number: Int, startAyah: Int = 0, onBack: () -> Unit, onListen: 
 
     // Coming back from the dashboard lands on the verse it offered, not at the top of the surah.
     LaunchedEffect(number, ayahs.size, startAyah) {
-        if (ayahs.isEmpty() || startAyah <= 1) return@LaunchedEffect
+        // The capture could not tell a jump that failed from a jump that never ran, so the entry and
+        // each early exit are written down: the next run answers it instead of guessing.
+        android.util.Log.i("mihrab.reader", "jump surah=$number startAyah=$startAyah ayahs=${ayahs.size}")
+        if (ayahs.isEmpty() || startAyah <= 1) {
+            android.util.Log.i("mihrab.reader", "jump skipped ayahs=${ayahs.size} startAyah=$startAyah")
+            return@LaunchedEffect
+        }
         val index = ayahs.indexOfFirst { it.ayah >= startAyah }
-        if (index <= 0) return@LaunchedEffect
+        if (index <= 0) {
+            android.util.Log.i("mihrab.reader", "jump skipped index=$index startAyah=$startAyah")
+            return@LaunchedEffect
+        }
         // The screen arrives through an entrance animation, so at first the list has no layout and a
         // scroll is dropped. Waiting for the list to report the item, then scrolling, is what makes
         // the verse actually land; a single frame was not enough.
