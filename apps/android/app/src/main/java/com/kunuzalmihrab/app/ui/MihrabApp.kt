@@ -54,6 +54,8 @@ import com.kunuzalmihrab.app.ui.screens.JuzScreen
 import com.kunuzalmihrab.app.ui.screens.ReciterScreen
 import com.kunuzalmihrab.app.ui.screens.DuaScreen
 import com.kunuzalmihrab.app.ui.screens.StoriesScreen
+import com.kunuzalmihrab.app.ui.screens.GuideScreen
+import com.kunuzalmihrab.app.ui.screens.GuidesScreen
 import com.kunuzalmihrab.app.ui.screens.TopicsScreen
 import com.kunuzalmihrab.app.ui.screens.TopicScreen
 import com.kunuzalmihrab.app.ui.screens.StoryScreen
@@ -147,6 +149,14 @@ data object RadioKey : NavKey
 @Serializable
 data object SajdahKey : NavKey
 
+/** الأدلة والمقالات. */
+@Serializable
+data object GuidesKey : NavKey
+
+/** One guide inside الأدلة والمقالات. */
+@Serializable
+data class GuideKey(val slug: String) : NavKey
+
 /** مواضيع القرآن. */
 @Serializable
 data object TopicsKey : NavKey
@@ -238,6 +248,8 @@ private val navConfiguration = SavedStateConfiguration {
             subclass(RadioKey::class)
             subclass(SajdahKey::class)
             subclass(SourcesKey::class)
+            subclass(GuidesKey::class)
+            subclass(GuideKey::class)
             subclass(TopicsKey::class)
             subclass(TopicKey::class)
             subclass(StoriesKey::class)
@@ -410,6 +422,7 @@ fun MihrabApp(startLink: String? = null) {
                             onOpenDuas = { backStack.add(DuasKey) },
                             onOpenStories = { backStack.add(StoriesKey) },
                             onOpenTopics = { backStack.add(TopicsKey) },
+                            onOpenGuides = { backStack.add(GuidesKey) },
                             onOpenQuran = { currentName = Destination.Quran.name },
                             onOpenLibrary = { currentName = Destination.Library.name },
                         )
@@ -456,6 +469,12 @@ fun MihrabApp(startLink: String? = null) {
                     }
                 }
                 entry<SourcesKey> { ScreenEnter { SourcesScreen(onBack = { goBack() }) } }
+                entry<GuidesKey> {
+                    ScreenEnter { GuidesScreen(onBack = { goBack() }, onOpenGuide = { backStack.add(GuideKey(it)) }) }
+                }
+                entry<GuideKey> { key ->
+                    ScreenEnter { GuideScreen(slug = key.slug, onBack = { goBack() }) }
+                }
                 entry<TopicsKey> {
                     ScreenEnter { TopicsScreen(onBack = { goBack() }, onOpenTopic = { backStack.add(TopicKey(it)) }) }
                 }
