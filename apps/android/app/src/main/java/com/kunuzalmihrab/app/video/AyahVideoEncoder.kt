@@ -73,12 +73,26 @@ class AyahVideoEncoder {
                     else -> a.ptsUs < v.ptsUs
                 }
                 if (!takeVideo && !takeAudio) return
-                if (takeVideo) {
+                val video = v
+                val audio = a
+                if (takeVideo && video != null) {
                     videoSamples.removeAt(0)
-                    if (muxerStarted) muxer.writeSampleData(videoTrack, ByteBuffer.wrap(v.data), bufferInfo(v.ptsUs, v.flags, v.data.size))
-                } else {
+                    if (muxerStarted) {
+                        muxer.writeSampleData(
+                            videoTrack,
+                            ByteBuffer.wrap(video.data),
+                            bufferInfo(video.ptsUs, video.flags, video.data.size),
+                        )
+                    }
+                } else if (audio != null) {
                     audioSamples.removeAt(0)
-                    if (muxerStarted) muxer.writeSampleData(audioTrack, ByteBuffer.wrap(a.data), bufferInfo(a.ptsUs, a.flags, a.data.size))
+                    if (muxerStarted) {
+                        muxer.writeSampleData(
+                            audioTrack,
+                            ByteBuffer.wrap(audio.data),
+                            bufferInfo(audio.ptsUs, audio.flags, audio.data.size),
+                        )
+                    }
                 }
             }
         }
