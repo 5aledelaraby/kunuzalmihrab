@@ -56,6 +56,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -71,6 +72,7 @@ import com.kunuzalmihrab.app.data.AyahRow
 import com.kunuzalmihrab.app.data.DashboardState
 import com.kunuzalmihrab.app.data.local.ReadingPositionEntity
 import com.kunuzalmihrab.app.data.prefs.AppSettings
+import com.kunuzalmihrab.app.notifications.PlaceProbe
 import com.kunuzalmihrab.app.prayer.PrayerCalculator
 import com.kunuzalmihrab.app.prayer.PrayerMethod
 import com.kunuzalmihrab.app.ui.AppGraph
@@ -114,6 +116,16 @@ fun HomeScreen(
     }
 
     val hasPlace = settings.latitude != 0.0 || settings.longitude != 0.0
+    // The countdown is the screen, so the place it counts to is asked for here rather than left for
+    // the settings page: once, silently, and only when the phone has already allowed location.
+    val context = LocalContext.current
+    val placeName = stringResource(R.string.home_place_current)
+    LaunchedEffect(hasPlace) {
+        if (!hasPlace && PlaceProbe.hasPermission(context)) {
+            val fix = PlaceProbe.fix(context)
+            if (fix != null) AppGraph.settings.setPlace(fix.first, fix.second, placeName)
+        }
+    }
     val slots = remember(settings.latitude, settings.longitude, settings.prayerMethod, now / 60_000L) {
         prayerSlots(settings, now)
     }
