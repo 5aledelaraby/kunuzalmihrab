@@ -91,7 +91,7 @@ fun KhatmaScreen(onBack: () -> Unit, onResume: (Int, Int) -> Unit) {
                 val inset = stroke / 2f
                 val arcSize = Size(size.width - stroke, size.height - stroke)
                 drawArc(
-                    color = mihrabColors.surface,
+                    color = colors.surface,
                     startAngle = -90f,
                     sweepAngle = 360f,
                     useCenter = false,
