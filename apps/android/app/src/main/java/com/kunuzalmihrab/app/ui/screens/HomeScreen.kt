@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -617,8 +618,8 @@ private fun VerseCard(onOpenSurah: (Int, Int) -> Unit) {
             text = ayah.uthmani,
             style = MaterialTheme.typography.bodyLarge.copy(
                 fontFamily = QuranArabic,
-                fontSize = 22.sp,
-                lineHeight = 40.sp,
+                fontSize = 24.sp,
+                lineHeight = 44.sp,
             ),
             color = colors.quranText,
             textAlign = TextAlign.Center,
@@ -676,12 +677,24 @@ private fun GoalCard(state: DashboardState, onSetGoal: (String, Int) -> Unit) {
                 color = colors.textMuted,
             )
             Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            // The chips scroll rather than wrap: a label that breaks in the middle of a word reads
+            // as a mistake, and four of them do not fit one line on a phone this narrow.
+            Row(
+                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
                 options.forEach { (kind, target, label) ->
                     FilterChip(
                         selected = goal.kind == kind && goal.target == target,
                         onClick = { onSetGoal(kind, target) },
-                        label = { Text(stringResource(label), style = MaterialTheme.typography.labelSmall) },
+                        label = {
+                            Text(
+                                text = stringResource(label),
+                                style = MaterialTheme.typography.labelSmall,
+                                maxLines = 1,
+                                softWrap = false,
+                            )
+                        },
                     )
                 }
             }
