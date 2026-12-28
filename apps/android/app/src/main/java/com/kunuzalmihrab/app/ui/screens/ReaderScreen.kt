@@ -126,7 +126,15 @@ fun ReaderScreen(number: Int, startAyah: Int = 0, onBack: () -> Unit, onListen: 
     LaunchedEffect(number, ayahs.size, startAyah) {
         if (ayahs.isEmpty() || startAyah <= 1) return@LaunchedEffect
         val index = ayahs.indexOfFirst { it.ayah >= startAyah }
-        if (index > 0) listState.scrollToItem(index)
+        if (index <= 0) return@LaunchedEffect
+        // The screen arrives through an entrance animation, so the list has no layout yet when this
+        // effect first runs; scrolling then is dropped and the reader opens at verse one. Waiting for
+        // two frames puts the scroll after the list exists, and the second pass catches a list that
+        // measured itself only once.
+        androidx.compose.runtime.withFrameNanos { }
+        listState.scrollToItem(index)
+        androidx.compose.runtime.withFrameNanos { }
+        listState.scrollToItem(index)
     }
 
     LaunchedEffect(number, ayahs.size) {
