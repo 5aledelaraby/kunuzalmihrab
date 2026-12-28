@@ -20,6 +20,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Headphones
+import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Notes
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Translate
@@ -61,6 +62,7 @@ import com.kunuzalmihrab.app.data.local.BookmarkDao
 import com.kunuzalmihrab.app.data.local.BookmarkEntity
 import com.kunuzalmihrab.app.data.ReaderRepository
 import com.kunuzalmihrab.app.data.prefs.AppSettings
+import com.kunuzalmihrab.app.video.AyahCardRenderer
 import com.kunuzalmihrab.app.ui.theme.Brand
 import com.kunuzalmihrab.app.ui.theme.QuranArabic
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
@@ -109,6 +111,29 @@ fun ReaderScreen(number: Int, startAyah: Int = 0, onBack: () -> Unit, onListen: 
     // The verse leaves the app as its own text, its own name, and a link to the same verse on the
     // site, so whoever receives it can read it there. The number in the link stays in Western
     // digits because it is a URL, not a reading of the verse.
+    // The verse as a picture: the same drawing as فيديو الآيات, drawn on the phone, saved to his
+    // pictures and handed to the share sheet. Nothing is uploaded anywhere.
+    fun shareCard(ayah: AyahRow) {
+        val name = surah?.nameArabic.orEmpty()
+        scope.launch {
+            val file = withContext(Dispatchers.IO) {
+                runCatching { AyahCardRenderer.render(context, ayah, name) }.getOrNull()
+            }
+            if (file == null) {
+                android.widget.Toast.makeText(context, "تعذّر رسم صورة الآية.", android.widget.Toast.LENGTH_SHORT).show()
+                return@launch
+            }
+            withContext(Dispatchers.IO) { AyahCardRenderer.saveToGallery(context, file) }
+            val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.files", file)
+            val send = Intent(Intent.ACTION_SEND).apply {
+                type = "image/png"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            context.startActivity(Intent.createChooser(send, "شارك صورة الآية"))
+        }
+    }
+
     fun shareAyah(ayah: AyahRow) {
         val name = surah?.nameArabic.orEmpty()
         val reference = "سورة " + name + " — الآية " + formatNumber(ayah.ayah, arabicDigits)
@@ -251,6 +276,7 @@ fun ReaderScreen(number: Int, startAyah: Int = 0, onBack: () -> Unit, onListen: 
                         onToggleTafsir = { openTafsir = if (openTafsir == ayah.ayah) -1 else ayah.ayah },
                         surahName = surah?.nameArabic.orEmpty(),
                         onShare = { shareAyah(ayah) },
+                        onCard = { shareCard(ayah) },
                         onToggleBookmark = {
                             scope.launch {
                                 if (bookmarks.any { it.ayah == ayah.ayah }) {
@@ -279,6 +305,7 @@ private fun AyahRow(
     tafsirOpen: Boolean,
     surahName: String,
     onShare: () -> Unit,
+    onCard: () -> Unit,
     onToggleTafsir: () -> Unit,
     onToggleBookmark: () -> Unit,
 ) {
@@ -341,6 +368,13 @@ private fun AyahRow(
                 Icon(
                     imageVector = Icons.Outlined.Share,
                     contentDescription = stringResource(R.string.reader_share),
+                    tint = colors.textMuted,
+                )
+            }
+            IconButton(onClick = onCard) {
+                Icon(
+                    imageVector = Icons.Outlined.Image,
+                    contentDescription = stringResource(R.string.reader_card),
                     tint = colors.textMuted,
                 )
             }

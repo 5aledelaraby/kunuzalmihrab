@@ -19,9 +19,12 @@ class AyahVideoPainter(
     private val verses: List<AyahRow>,
     private val surahName: String,
     private val quranTypeface: Typeface,
+    val width: Int = 720,
+    val height: Int = 1280,
 ) {
-    val width = 720
-    val height = 1280
+    // The picture is designed at 720×1280; a bigger frame (the share card is 1080×1920) scales every
+    // measure with it, so the words keep the same weight against the frame at any size.
+    private val s = width / 720f
 
     private val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
     private val canvas = Canvas(bitmap)
@@ -29,20 +32,20 @@ class AyahVideoPainter(
     private val body = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         typeface = quranTypeface
         textAlign = Paint.Align.CENTER
-        textSize = 44f
+        textSize = 44f * s
     }
     private val current = Paint(body).apply { color = Color.parseColor("#E6C77D") }
     private val quiet = Paint(body).apply { color = Color.parseColor("#F3EDE1") }
     private val reference = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.parseColor("#E6C77D")
         textAlign = Paint.Align.CENTER
-        textSize = 26f
+        textSize = 26f * s
         typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
     }
     private val note = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.parseColor("#B9C7BF")
         textAlign = Paint.Align.CENTER
-        textSize = 20f
+        textSize = 20f * s
     }
 
     // One line per verse: a verse is short enough to read, and a wrapped paragraph would make the
@@ -57,7 +60,7 @@ class AyahVideoPainter(
         var line = StringBuilder()
         for (word in words) {
             val candidate = if (line.isEmpty()) word else "$line $word"
-            if (body.measureText(candidate) <= width - 120f || line.isEmpty()) {
+            if (body.measureText(candidate) <= width - 120f * s || line.isEmpty()) {
                 line = StringBuilder(candidate)
             } else {
                 out.add(line.toString())
@@ -102,19 +105,19 @@ class AyahVideoPainter(
      * One frame at [elapsedMs] into the clip. [activeAyah] is the verse being recited, or 0 when the
      * sound has not reached one yet.
      */
-    fun draw(elapsedMs: Long, activeAyah: Int, totalMs: Long): Bitmap {
+    fun draw(elapsedMs: Long, activeAyah: Int, totalMs: Long, progress: Boolean = true): Bitmap {
         ground()
         // The verse block is measured first, then placed so its middle sits on the rings' centre.
-        val blockHeight = lines.fold(0f) { total, block -> total + block.size * 62f + 26f }
-        var y = (height * 0.40f - blockHeight / 2f + 48f).coerceAtLeast(140f)
+        val blockHeight = lines.fold(0f) { total, block -> total + block.size * 62f * s + 26f * s }
+        var y = (height * 0.40f - blockHeight / 2f + 48f * s).coerceAtLeast(140f * s)
         verses.forEachIndexed { index, verse ->
             val isActive = verse.ayah == activeAyah
             val paint = if (isActive) current else quiet
             lines[index].forEach { line ->
                 canvas.drawText(line, width / 2f, y, paint)
-                y += 62f
+                y += 62f * s
             }
-            y += 26f
+            y += 26f * s
         }
         // The caption follows the verse being recited, and names the whole span on the second line,
         // so a clip shared without sound still says what it holds.
@@ -127,27 +130,29 @@ class AyahVideoPainter(
         canvas.drawText(
             "سورة $surahName — الآية ${arabic(shown)}",
             width / 2f,
-            height - 104f,
+            height - 104f * s,
             reference,
         )
         canvas.drawText(
             span,
             width / 2f,
-            height - 66f,
+            height - 66f * s,
             note,
         )
         canvas.drawText(
             "كنوز المحراب · فيديو الآيات",
             width / 2f,
-            height - 30f,
+            height - 30f * s,
             note,
         )
         // The clip's own progress: a hairline that fills as the recitation goes, so a shared clip shows
         // where it has got to even with the sound off.
-        val fraction = if (totalMs > 0) (elapsedMs.toFloat() / totalMs).coerceIn(0f, 1f) else 0f
-        canvas.drawRect(0f, height - 6f, width * fraction, height.toFloat(), Paint().apply {
-            color = Color.parseColor("#E6C77D")
-        })
+        if (progress) {
+            val fraction = if (totalMs > 0) (elapsedMs.toFloat() / totalMs).coerceIn(0f, 1f) else 0f
+            canvas.drawRect(0f, height - 6f * s, width * fraction, height.toFloat(), Paint().apply {
+                color = Color.parseColor("#E6C77D")
+            })
+        }
         return bitmap
     }
 
