@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Search
@@ -35,6 +36,8 @@ import com.kunuzalmihrab.app.R
 import com.kunuzalmihrab.app.data.books.BookCatalogue
 import com.kunuzalmihrab.app.data.books.BookRow
 import com.kunuzalmihrab.app.ui.AppGraph
+import com.kunuzalmihrab.app.ui.components.GlassPanel
+import com.kunuzalmihrab.app.ui.components.StaggeredItem
 import com.kunuzalmihrab.app.ui.components.number
 import com.kunuzalmihrab.app.ui.theme.mihrabColors
 
@@ -123,13 +126,17 @@ fun LibraryScreen(onOpenBook: (BookRow, Int) -> Unit = { _, _ -> }) {
                 contentPadding = PaddingValues(bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                items(shown, key = { it.slug }) { book ->
+                itemsIndexed(shown, key = { _, book -> book.slug }) { index, book ->
                     // A book whose packs ship inside the APK reads with no connection from the first
                     // open; everything else is still a download, and the row says which it is.
                     val bundled = remember(book.slug) {
                         AppGraph.bookDownloads.isBundledBook(catalogue.packsFor(book))
                     }
-                    BookLine(book, bundled) { onOpenBook(book, 0) }
+                    StaggeredItem(index) {
+                        GlassPanel(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
+                            BookLine(book, bundled) { onOpenBook(book, 0) }
+                        }
+                    }
                 }
             }
         }
@@ -143,7 +150,7 @@ private fun BookLine(book: BookRow, bundled: Boolean, onClick: () -> Unit) {
         Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(vertical = 10.dp),
+            .padding(horizontal = 14.dp, vertical = 12.dp),
     ) {
         Text(
             text = book.titleAr,

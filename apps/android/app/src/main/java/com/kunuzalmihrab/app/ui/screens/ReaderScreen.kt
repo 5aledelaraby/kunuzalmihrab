@@ -69,6 +69,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.kunuzalmihrab.app.ui.AppGraph
 import com.kunuzalmihrab.app.ui.components.Medallion
+import com.kunuzalmihrab.app.ui.components.StaggeredItem
 import com.kunuzalmihrab.app.ui.components.arabicUi
 import com.kunuzalmihrab.app.ui.components.formatNumber
 import com.kunuzalmihrab.app.ui.components.number
@@ -202,6 +203,9 @@ fun ReaderScreen(number: Int, startAyah: Int = 0, onBack: () -> Unit, onListen: 
                 contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp),
             ) {
                 items(ayahs, key = { "${it.surah}:${it.ayah}" }) { ayah ->
+                    // The verses settle in one after another as the surah opens. The text itself is
+                    // never animated: only the row's arrival.
+                    StaggeredItem(ayah.ayah) {
                     AyahRow(
                         surah = number,
                         ayah = ayah,
@@ -223,6 +227,7 @@ fun ReaderScreen(number: Int, startAyah: Int = 0, onBack: () -> Unit, onListen: 
                             }
                         },
                     )
+                    }
                 }
             }
         }

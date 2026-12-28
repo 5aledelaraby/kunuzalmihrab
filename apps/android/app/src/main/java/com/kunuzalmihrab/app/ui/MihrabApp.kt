@@ -38,6 +38,7 @@ import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
 import com.kunuzalmihrab.app.R
 import com.kunuzalmihrab.app.ui.components.MihrabBackdrop
+import com.kunuzalmihrab.app.ui.components.ScreenEnter
 import com.kunuzalmihrab.app.ui.components.OfflineBar
 import com.kunuzalmihrab.app.ui.components.rememberOnline
 import com.kunuzalmihrab.app.ui.screens.HomeScreen
@@ -211,6 +212,7 @@ fun MihrabApp(startLink: String? = null) {
             onBack = { goBack() },
             entryProvider = entryProvider {
                 entry<HomeKey> {
+                    ScreenEnter {
                     HomeScreen(
                         onOpenSurah = { number, ayah -> openSurah(number, ayah) },
                         onOpenPlayer = { surah, name ->
@@ -219,13 +221,18 @@ fun MihrabApp(startLink: String? = null) {
                         },
                         onOpenMore = { currentName = Destination.More.name },
                     )
+                    }
                 }
-                entry<QuranKey> { QuranScreen(onOpenSurah = { number -> backStack.add(SurahKey(number)) }) }
-                entry<SearchKey> { SearchScreen() }
+                entry<QuranKey> {
+                    ScreenEnter { QuranScreen(onOpenSurah = { number -> backStack.add(SurahKey(number)) }) }
+                }
+                entry<SearchKey> { ScreenEnter { SearchScreen() } }
                 entry<LibraryKey> {
-                    LibraryScreen(onOpenBook = { book, page -> backStack.add(BookKey(book.slug, page)) })
+                    ScreenEnter {
+                        LibraryScreen(onOpenBook = { book, page -> backStack.add(BookKey(book.slug, page)) })
+                    }
                 }
-                entry<MoreKey> { MoreScreen() }
+                entry<MoreKey> { ScreenEnter { MoreScreen() } }
                 entry<SurahKey> { key ->
                     ReaderScreen(
                         number = key.number,
@@ -235,10 +242,14 @@ fun MihrabApp(startLink: String? = null) {
                     )
                 }
                 entry<BookKey> { key ->
-                    BookReaderScreen(slug = key.slug, startPage = key.page, onBack = { goBack() })
+                    ScreenEnter {
+                        BookReaderScreen(slug = key.slug, startPage = key.page, onBack = { goBack() })
+                    }
                 }
                 entry<PlayerKey> { key ->
-                    PlayerScreen(surah = key.surah, surahName = key.surahName, onBack = { goBack() })
+                    ScreenEnter {
+                        PlayerScreen(surah = key.surah, surahName = key.surahName, onBack = { goBack() })
+                    }
                 }
             },
         )
