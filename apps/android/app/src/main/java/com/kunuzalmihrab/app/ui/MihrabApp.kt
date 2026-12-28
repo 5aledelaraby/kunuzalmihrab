@@ -48,6 +48,7 @@ import com.kunuzalmihrab.app.ui.screens.MemorisationScreen
 import com.kunuzalmihrab.app.ui.screens.MoreScreen
 import com.kunuzalmihrab.app.ui.screens.SectionsScreen
 import com.kunuzalmihrab.app.ui.screens.QuranScreen
+import com.kunuzalmihrab.app.ui.screens.HijriScreen
 import com.kunuzalmihrab.app.ui.screens.KhatmaScreen
 import com.kunuzalmihrab.app.ui.screens.QiblaScreen
 import com.kunuzalmihrab.app.ui.screens.QuizScreen
@@ -97,6 +98,10 @@ data object QiblaKey : NavKey
 @Serializable
 data object KhatmaKey : NavKey
 
+/** التاريخ الهجري. */
+@Serializable
+data object HijriKey : NavKey
+
 /**
  * One surah, opened inside the Quran place. The number travels in the key, so the page restores; the
  * verse travels with it when the dashboard sends the reader back to where they stopped, and is 0 when
@@ -138,6 +143,7 @@ private val navConfiguration = SavedStateConfiguration {
             subclass(QuizKey::class)
             subclass(QiblaKey::class)
             subclass(KhatmaKey::class)
+            subclass(HijriKey::class)
             subclass(SurahKey::class)
             subclass(BookKey::class)
             subclass(PlayerKey::class)
@@ -288,6 +294,7 @@ fun MihrabApp(startLink: String? = null) {
                             onOpenQuiz = { backStack.add(QuizKey) },
                             onOpenQibla = { backStack.add(QiblaKey) },
                             onOpenKhatma = { backStack.add(KhatmaKey) },
+                            onOpenHijri = { backStack.add(HijriKey) },
                             onOpenQuran = { currentName = Destination.Quran.name },
                             onOpenLibrary = { currentName = Destination.Library.name },
                         )
@@ -295,6 +302,7 @@ fun MihrabApp(startLink: String? = null) {
                 }
                 entry<QuizKey> { ScreenEnter { QuizScreen(onBack = { goBack() }) } }
                 entry<QiblaKey> { ScreenEnter { QiblaScreen(onBack = { goBack() }) } }
+                entry<HijriKey> { ScreenEnter { HijriScreen(onBack = { goBack() }) } }
                 entry<KhatmaKey> {
                     ScreenEnter {
                         KhatmaScreen(
