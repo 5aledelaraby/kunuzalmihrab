@@ -19,7 +19,9 @@ data class AppSettings(
     val theme: ThemeName = ThemeName.Light,
     val language: String = "ar",
     /** Whether the translation shows under each ayah. Remembered, because it is a reading habit. */
-    val showTranslation: Boolean = true,
+    // Off by default: his site's Arabic reader shows the Arabic only, and the toggle stays in the
+    // reader's own bar for anyone who wants the English under the verse.
+    val showTranslation: Boolean = false,
     /** Prayer reminders, off until they are asked for. */
     val prayerReminders: Boolean = false,
     /** How many minutes before the prayer the reminder arrives. */
@@ -42,7 +44,7 @@ class SettingsRepository(private val context: Context) {
         AppSettings(
             theme = prefs[THEME]?.let { name -> ThemeName.entries.firstOrNull { it.name == name } } ?: ThemeName.Light,
             language = prefs[LANGUAGE] ?: "ar",
-            showTranslation = prefs[SHOW_TRANSLATION] ?: true,
+            showTranslation = prefs[SHOW_TRANSLATION] ?: false,
             prayerReminders = prefs[PRAYER_REMINDERS] ?: false,
             prayerLeadMinutes = prefs[PRAYER_LEAD] ?: 10,
             prayerMethod = prefs[PRAYER_METHOD] ?: "MuslimWorldLeague",
