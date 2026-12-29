@@ -13,7 +13,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.kunuzalmihrab.app.MainActivity
 import com.kunuzalmihrab.app.R
-import com.kunuzalmihrab.app.data.AppGraph
+import com.kunuzalmihrab.app.ui.AppGraph
 import com.kunuzalmihrab.app.ui.screens.DailyVerse
 import java.util.Calendar
 import kotlinx.coroutines.CoroutineScope

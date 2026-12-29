@@ -103,7 +103,7 @@ class SettingsRepository(private val context: Context) {
     }
 
     suspend fun setDailyVerse(on: Boolean) {
-        dataStore.edit { it[DAILY_VERSE] = on }
+        context.dataStore.edit { it[DAILY_VERSE] = on }
     }
 
     private companion object {
