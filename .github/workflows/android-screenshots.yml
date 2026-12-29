@@ -640,7 +640,10 @@ jobs:
             adb shell input tap 867 348; sleep 5
             adb shell input swipe 540 1900 540 500 1000; sleep 1
             adb shell input swipe 540 500 540 1900 1000; sleep 2
-            wait || true
+            # Every line here gets its own shell, so `wait` cannot wait for the screenrecord that a
+            # different line started: the last take was pulled while it was still being written and
+            # arrived without a moov atom. Give it longer than its own time limit instead.
+            sleep 32
             adb pull /sdcard/motion.mp4 shots/motion.mp4 2>&1 | tail -1
             ls -l shots/motion.mp4
             echo 'walk log:'; adb logcat -d | grep -E 'mihrab.reader|mihrab.player|mihrab.tajweed' | tail -8
