@@ -49,6 +49,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -205,6 +206,7 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit, startReciter
         val loaded = windows ?: AppGraph.timing.windows(reciterId, surah).also { windows = it }
         val window = loaded?.firstOrNull { it.ayah == startAyah } ?: return@LaunchedEffect
         player.seekTo(window.startMs)
+        Log.i("mihrab.player", "verse seek surah=$surah ayah=$startAyah -> ${window.startMs} ms")
     }
 
     val repeatWindow: AyahWindow? = remember(windows, repeat, verseAyah, fromAyah, toAyah) {
@@ -337,6 +339,15 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit, startReciter
                         style = MaterialTheme.typography.bodyMedium,
                         color = colors.textMuted,
                     )
+                    // Where listening starts, when the reader sent him here from a verse: the player
+                    // should say the verse, not leave him to guess whether the tap worked.
+                    if (startAyah > 0) {
+                        Text(
+                            text = "يبدأ من الآية ${number(startAyah)}",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = colors.primary,
+                        )
+                    }
                     Spacer(Modifier.height(16.dp))
                     Box(contentAlignment = Alignment.Center) {
                         Box(
