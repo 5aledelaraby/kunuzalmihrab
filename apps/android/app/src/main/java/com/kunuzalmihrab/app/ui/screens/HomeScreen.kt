@@ -200,14 +200,14 @@ fun HomeScreen(
                 )
             }
             Spacer(Modifier.weight(0.7f))
-            Reveal(shown, 140) {
+            Reveal(shown, 200) {
                 MedallionHero(
                     modifier = Modifier.graphicsLayer { translationY = -sheetOffset * 0.10f },
                 )
             }
             Spacer(Modifier.height(16.dp))
             if (hasPlace && next != null) {
-                Reveal(shown, 260) {
+                Reveal(shown, 660) {
                     QuietPrayerLine(
                         name = stringResource(next.labelRes),
                         time = clockTime(next.at),
@@ -220,13 +220,13 @@ fun HomeScreen(
             // they could not find their way to a surah, so the way in is the biggest thing here and it
             // offers both doors — read, or listen — without a hunt.
             // آية اليوم: the same verse the daily notification carries, so the two never disagree.
-            Reveal(shown, 320) {
+            Reveal(shown, 520) {
                 DailyVerseCard(
                     onOpen = { surah, ayah -> onOpenSurah(surah, ayah) },
                 )
             }
             Spacer(Modifier.height(12.dp))
-            Reveal(shown, 380) {
+            Reveal(shown, 660) {
                 HomeSections(
                     onOpenQuran = onOpenQuran,
                     onListen = {
@@ -242,7 +242,7 @@ fun HomeScreen(
             }
 
             Spacer(Modifier.height(10.dp))
-            Reveal(shown, 460) {
+            Reveal(shown, 800) {
                 Row(
                     Modifier
                         .fillMaxWidth()
@@ -259,7 +259,7 @@ fun HomeScreen(
                 }
             }
             Spacer(Modifier.height(12.dp))
-            Reveal(shown, 500) { SwipeOrb(onOpen = { sheetPx = 0f }) }
+            Reveal(shown, 900) { SwipeOrb(onOpen = { sheetPx = 0f }) }
             Spacer(Modifier.height(screenHeight - collapsedDp))
         }
 
@@ -304,7 +304,7 @@ private fun Reveal(shown: Boolean, delayMs: Int, content: @Composable () -> Unit
     AnimatedVisibility(
         visible = shown,
         enter = fadeIn(tween(520, delayMs, easing = Motion.Gentle)) +
-            slideInVertically(tween(620, delayMs, easing = Motion.Emphasis)) { it / 5 },
+            slideInVertically(tween(700, delayMs, easing = Motion.Emphasis)) { it / 2 },
     ) {
         content()
     }

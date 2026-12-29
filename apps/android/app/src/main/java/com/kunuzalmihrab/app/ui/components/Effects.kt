@@ -71,14 +71,14 @@ fun ScreenEnter(modifier: Modifier = Modifier, content: @Composable () -> Unit) 
 fun StaggeredItem(index: Int, content: @Composable () -> Unit) {
     var shown by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        delay((index % 10) * 45L)
+        delay((index % 10) * 80L)
         shown = true
     }
     AnimatedVisibility(
         visible = shown,
-        enter = fadeIn(tween(360, easing = Motion.Gentle)) +
-            slideInVertically(tween(440, easing = Motion.Emphasis)) { it / 3 } +
-            androidx.compose.animation.scaleIn(tween(440, easing = Motion.Emphasis), initialScale = 0.92f),
+        enter = fadeIn(tween(420, easing = Motion.Gentle)) +
+            slideInVertically(tween(560, easing = Motion.Emphasis)) { it / 2 } +
+            androidx.compose.animation.scaleIn(tween(560, easing = Motion.Emphasis), initialScale = 0.90f),
     ) {
         content()
     }
