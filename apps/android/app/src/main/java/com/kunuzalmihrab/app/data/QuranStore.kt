@@ -132,6 +132,27 @@ class QuranStore(private val context: Context) {
         }
     }
 
+    /**
+     * Ayahs whose English translation contains [query]. His site carries the translation under the
+     * verse, so a reader who remembers an English phrase should find it; the Arabic column cannot
+     * answer that, which is why البحث في الترجمة is its own pass over the same 6,236 rows.
+     */
+    fun searchTranslations(query: String, limit: Int = 40): List<AyahRow> {
+        val needle = query.trim()
+        if (needle.length < 2) return emptyList()
+        return database.rawQuery(
+            "SELECT surah, ayah, uthmani, translation FROM ayahs " +
+                "WHERE translation LIKE ? ORDER BY surah, ayah LIMIT ?",
+            arrayOf("%$needle%", limit.toString()),
+        ).use { cursor ->
+            buildList {
+                while (cursor.moveToNext()) {
+                    add(AyahRow(cursor.getInt(0), cursor.getInt(1), cursor.getString(2), cursor.getString(3)))
+                }
+            }
+        }
+    }
+
     /** One ayah by its address, for the quiz's "next verse" questions. */
     fun ayah(surah: Int, ayah: Int): AyahRow? =
         database.rawQuery(

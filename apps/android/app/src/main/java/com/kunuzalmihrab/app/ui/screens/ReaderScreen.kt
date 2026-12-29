@@ -77,6 +77,12 @@ import com.kunuzalmihrab.app.ui.components.arabicUi
 import com.kunuzalmihrab.app.ui.components.formatNumber
 import com.kunuzalmihrab.app.ui.components.number
 import kotlinx.coroutines.flow.distinctUntilChanged
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material.icons.outlined.ExpandMore
@@ -679,8 +685,22 @@ private fun VerseAction(
     active: Boolean = false,
     onClick: () -> Unit,
 ) {
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.84f else 1f,
+        animationSpec = spring(dampingRatio = 0.36f, stiffness = 1_200f),
+        label = "versePress",
+    )
     Box(
-        modifier = Modifier.size(40.dp).clip(CircleShape).clickable(onClick = onClick),
+        modifier = Modifier
+            .size(40.dp)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .clip(CircleShape)
+            .clickable(interactionSource = interaction, indication = LocalIndication.current, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(

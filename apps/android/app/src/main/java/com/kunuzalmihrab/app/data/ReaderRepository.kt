@@ -34,6 +34,9 @@ class ReaderRepository(
     suspend fun searchAyahs(query: String, limit: Int = 40): List<AyahRow> =
         withContext(Dispatchers.IO) { runCatching { store.searchAyahs(query, limit) }.getOrDefault(emptyList()) }
 
+    suspend fun searchTranslations(query: String, limit: Int = 40): List<AyahRow> =
+        withContext(Dispatchers.IO) { runCatching { store.searchTranslations(query, limit) }.getOrDefault(emptyList()) }
+
     suspend fun tafsir(surah: Int, ayah: Int): String? =
         withContext(Dispatchers.IO) { runCatching { store.tafsir(surah, ayah) }.getOrNull() }
 

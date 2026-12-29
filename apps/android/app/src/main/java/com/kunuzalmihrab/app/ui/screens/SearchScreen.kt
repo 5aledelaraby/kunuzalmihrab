@@ -20,6 +20,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -84,15 +85,21 @@ fun SearchScreen(
 
     val folded = remember(query) { ArabicSearch.normalize(query.trim()) }
 
-    LaunchedEffect(folded) {
-        if (folded.length < 2) {
+    var inTranslation by remember { mutableStateOf(false) }
+    LaunchedEffect(folded, inTranslation, query) {
+        if (folded.length < 2 && (!inTranslation || query.trim().length < 2)) {
             ayahs = emptyList()
             busy = false
             return@LaunchedEffect
         }
         busy = true
         delay(180)
-        ayahs = reader.searchAyahs(folded, 40)
+        val arabic = if (folded.length >= 2) reader.searchAyahs(folded, 40) else emptyList()
+        // البحث في الترجمة: the same screen answers an English phrase when the chip is on, and the
+        // Arabic hits stay first so the toggle never buries the Quran text.
+        val english = if (inTranslation) reader.searchTranslations(query.trim(), 40) else emptyList()
+        ayahs = (arabic + english.filter { hit -> arabic.none { it.surah == hit.surah && it.ayah == hit.ayah } })
+            .take(40)
         busy = false
     }
 
@@ -130,6 +137,16 @@ fun SearchScreen(
             shape = RoundedCornerShape(18.dp),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         )
+        Row(
+            Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            FilterChip(
+                selected = inTranslation,
+                onClick = { inTranslation = !inTranslation },
+                label = { Text("في الترجمة") },
+            )
+        }
 
         when {
             folded.isEmpty() -> Hint(
@@ -143,7 +160,7 @@ fun SearchScreen(
             }
             surahHits.isEmpty() && ayahs.isEmpty() && bookHits.isEmpty() -> Hint(
                 title = "لا نتائج",
-                body = "لم أجد «$query» في القرآن ولا في السور ولا في عناوين الكتب.",
+                body = "لم أجد «$query» في القرآن ولا في السور ولا في عناوين الكتب. جرّب «في الترجمة» للبحث بالإنجليزية.",
             )
             else -> LazyColumn(
                 modifier = Modifier.fillMaxSize(),
