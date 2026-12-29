@@ -589,25 +589,28 @@ jobs:
             echo "quiz log:"; adb logcat -d | grep -E "mihrab.quiz|mihrab.reader" | tail -20
             echo "crashes:"; adb logcat -d -b crash | tail -60
 
-            # الحركة: a recording of the app being used, because a still cannot show motion and the
-            # number that matters is the frame-to-frame change over a real walk through the app.
+            # الحركة: a recording of the app being used the way he uses it — tapping through the five
+            # places, not sitting on one screen. A still screen is still; the number that matters is
+            # how much the picture changes when a thumb is actually working.
             adb shell am force-stop com.kunuzalmihrab.app.beta; sleep 2
             adb shell am start -n com.kunuzalmihrab.app.beta/com.kunuzalmihrab.app.MainActivity >/dev/null 2>&1; sleep 10
-            adb shell screenrecord --time-limit 45 --bit-rate 8000000 --size 540x1200 /sdcard/motion.mp4 &
+            adb shell screenrecord --time-limit 50 --bit-rate 8000000 --size 540x1200 /sdcard/motion.mp4 &
+            sleep 3
+            # the five places, each one tapped and left again: eight transitions in the recording
+            for tile in "القرآن" "الاستماع" "الأذكار" "القبلة"; do
+              b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep "text=\"$tile\"" | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/' | sort -k2 -n | head -1)
+              echo "motion tile $tile [$b]"
+              if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); sleep 3; adb shell input keyevent 4; sleep 2; fi
+            done
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep 'text="القرآن"' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/' | sort -k2 -n | head -1)
+            if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); sleep 3; fi
+            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'text="[^"]*البقرة"' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/')
+            echo "motion baqarah row [$b]"
+            if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); fi
             sleep 4
-            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep 'text="القرآن"' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/' | sort -k2 -n | head -1); echo "motion quran tile [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo 'not found: motion quran tile'; fi
-            sleep 4
-            b=$(adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -m1 'text="[^"]*البقرة"' | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1 \2 \3 \4/'); echo "motion baqarah row [$b]"; if [ -n "$b" ]; then set -- $b; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); else echo 'not found: motion baqarah row'; fi
-            sleep 5
-            adb shell input swipe 540 1700 540 500 260; sleep 1
-            adb shell input swipe 540 1700 540 500 260; sleep 1
-            adb shell input swipe 540 1700 540 500 260; sleep 2
-            adb shell input tap 800 218; sleep 4
-            adb shell input keyevent 4; sleep 2
-            adb shell input keyevent 4; sleep 3
-            adb shell input swipe 540 1500 540 700 260; sleep 2
-            adb shell input tap 324 2248; sleep 3
-            adb shell input tap 756 2248; sleep 3
+            adb shell input swipe 540 1900 540 400 200; sleep 2
+            adb shell input swipe 540 1900 540 400 200; sleep 2
+            adb shell input swipe 540 1900 540 400 200; sleep 2
             wait || true
             adb pull /sdcard/motion.mp4 shots/motion.mp4 2>&1 | tail -1
             ls -l shots/motion.mp4
