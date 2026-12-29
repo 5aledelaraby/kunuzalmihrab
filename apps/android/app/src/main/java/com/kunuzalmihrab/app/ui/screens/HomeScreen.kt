@@ -164,7 +164,11 @@ fun HomeScreen(
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val density = LocalDensity.current
         val screenHeight = maxHeight
-        val collapsedDp = screenHeight * 0.58f
+        // Closed means gone, not a peek. At 58% the sheet's own prayer list sat over the five tiles
+        // on every cold launch, so the first tap on القرآن landed on the sheet instead of the way in —
+        // which is exactly the complaint his users made about not reaching a surah. The ways to the
+        // prayer times are the quiet line above the verse and the مواقيت الصلاة tile.
+        val collapsedDp = screenHeight
         val collapsed = with(density) { collapsedDp.toPx() }
         var sheetPx by remember { mutableFloatStateOf(collapsed) }
         val sheetOffset by animateFloatAsState(
