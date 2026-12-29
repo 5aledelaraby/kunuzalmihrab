@@ -93,6 +93,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
@@ -111,6 +112,8 @@ fun ReaderScreen(
     startAyah: Int = 0,
     onBack: () -> Unit,
     onListen: (String, Int) -> Unit = { _, _ -> },
+    // استمع من هنا: the verse's own play button opens the player on that verse.
+    onPlayVerse: (String, Int) -> Unit = { _, _ -> },
     onOpenSurah: (Int) -> Unit = {},
 ) {
     val colors = mihrabColors
@@ -421,6 +424,7 @@ fun ReaderScreen(
                         surahName = surah?.nameArabic.orEmpty(),
                         onShare = { shareAyah(ayah) },
                         onCard = { shareCard(ayah) },
+                        onPlayVerse = { onPlayVerse(surah?.nameArabic.orEmpty(), ayah.ayah) },
                         onToggleBookmark = {
                             scope.launch {
                                 if (bookmarks.any { it.ayah == ayah.ayah }) {
@@ -547,6 +551,7 @@ private fun AyahRow(
     onCard: () -> Unit,
     onToggleTafsir: () -> Unit,
     onToggleBookmark: () -> Unit,
+    onPlayVerse: () -> Unit,
 ) {
     val tafsirText by produceState<String?>(initialValue = null, ayah.ayah, tafsirOpen) {
         if (tafsirOpen) value = withContext(Dispatchers.Default) { reader.tafsir(surah, ayah.ayah) }
@@ -566,6 +571,11 @@ private fun AyahRow(
                 color = SiteReader.muted,
             )
             Spacer(Modifier.size(4.dp))
+            VerseAction(
+                icon = Icons.Outlined.PlayArrow,
+                label = "استمع من هنا",
+                onClick = onPlayVerse,
+            )
             VerseAction(
                 icon = if (bookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
                 label = stringResource(R.string.reader_bookmark),

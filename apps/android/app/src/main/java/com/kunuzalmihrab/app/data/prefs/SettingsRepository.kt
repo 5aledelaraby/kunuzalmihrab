@@ -34,6 +34,8 @@ data class AppSettings(
     val placeName: String = "",
     /** Morning and evening adhkar, off until they are asked for. */
     val adhkarReminders: Boolean = false,
+    /** إشعار آية اليوم, off until it is asked for. */
+    val dailyVerse: Boolean = false,
 )
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "mihrab_settings")
@@ -52,6 +54,7 @@ class SettingsRepository(private val context: Context) {
             longitude = prefs[LONGITUDE] ?: 0.0,
             placeName = prefs[PLACE] ?: "",
             adhkarReminders = prefs[ADHKAR] ?: false,
+            dailyVerse = prefs[DAILY_VERSE] ?: false,
         )
     }
 
@@ -99,6 +102,10 @@ class SettingsRepository(private val context: Context) {
         context.dataStore.edit { it[ADHKAR] = on }
     }
 
+    suspend fun setDailyVerse(on: Boolean) {
+        dataStore.edit { it[DAILY_VERSE] = on }
+    }
+
     private companion object {
         const val PREFS = "mihrab_language"
         const val PREF_LANGUAGE = "language"
@@ -112,5 +119,6 @@ class SettingsRepository(private val context: Context) {
         val LONGITUDE = doublePreferencesKey("longitude")
         val PLACE = stringPreferencesKey("place_name")
         val ADHKAR = booleanPreferencesKey("adhkar_reminders")
+        val DAILY_VERSE = booleanPreferencesKey("daily_verse")
     }
 }

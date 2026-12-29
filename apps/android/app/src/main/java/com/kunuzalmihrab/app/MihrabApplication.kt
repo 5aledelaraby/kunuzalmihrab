@@ -1,6 +1,7 @@
 package com.kunuzalmihrab.app
 
 import android.app.Application
+import com.kunuzalmihrab.app.notifications.DailyVerseReminder
 import com.kunuzalmihrab.app.notifications.PrayerReminders
 import com.kunuzalmihrab.app.ui.AppGraph
 import kotlinx.coroutines.CoroutineScope
@@ -28,6 +29,12 @@ class MihrabApplication : Application() {
                 val settings = AppGraph.settings.current()
                 PrayerReminders.ensureChannels(this@MihrabApplication)
                 PrayerReminders.schedule(this@MihrabApplication, settings)
+                DailyVerseReminder.ensureChannel(this@MihrabApplication)
+                if (settings.dailyVerse) {
+                    DailyVerseReminder.schedule(this@MihrabApplication)
+                } else {
+                    DailyVerseReminder.cancel(this@MihrabApplication)
+                }
             }
         }
     }

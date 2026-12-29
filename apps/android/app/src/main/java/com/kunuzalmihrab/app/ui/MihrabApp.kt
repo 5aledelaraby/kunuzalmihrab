@@ -251,7 +251,7 @@ data class BookKey(val slug: String, val page: Int = 0) : NavKey
 
 /** Listening to one surah, opened from the reader. */
 @Serializable
-data class PlayerKey(val surah: Int, val surahName: String, val reciterId: Int = 0) : NavKey
+data class PlayerKey(val surah: Int, val surahName: String, val reciterId: Int = 0, val startAyah: Int = 0) : NavKey
 
 enum class Destination(val key: NavKey, val labelRes: Int, val icon: ImageVector) {
     Home(HomeKey, R.string.nav_home, Icons.Outlined.Home),
@@ -667,6 +667,10 @@ fun MihrabApp(startLink: String? = null) {
                         startAyah = key.ayah,
                         onBack = { goBack() },
                         onListen = { name, reciterId -> backStack.add(PlayerKey(key.number, name, reciterId)) },
+                        // استمع من هنا on a verse: the player opens on that verse and starts there.
+                        onPlayVerse = { name, ayah ->
+                            backStack.add(PlayerKey(key.number, name, 0, ayah))
+                        },
                         onOpenSurah = { chosen -> openSurah(chosen) },
                     )
                 }
@@ -682,6 +686,7 @@ fun MihrabApp(startLink: String? = null) {
                             surahName = key.surahName,
                             onBack = { goBack() },
                             startReciterId = key.reciterId,
+                            startAyah = key.startAyah,
                         )
                     }
                 }

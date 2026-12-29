@@ -55,6 +55,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.LaunchedEffect
 import com.kunuzalmihrab.app.notifications.PlaceProbe
+import com.kunuzalmihrab.app.notifications.DailyVerseReminder
 import com.kunuzalmihrab.app.notifications.PrayerReminders
 import com.kunuzalmihrab.app.prayer.PrayerMethod
 
@@ -131,6 +132,14 @@ fun MoreScreen() {
     val downloads: BookDownloads = AppGraph.bookDownloads
     val library by downloads.library.collectAsStateWithLifecycle(initialValue = BookDownloads.LibraryState())
     val context = LocalContext.current
+    val notificationsPermission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted) {
+            DailyVerseReminder.ensureChannel(context)
+            DailyVerseReminder.schedule(context)
+        }
+    }
     val locationPermission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { granted ->
@@ -167,6 +176,81 @@ fun MoreScreen() {
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 12.dp),
         )
+        // إشعار آية اليوم: the same verse the home card shows, one notification a day, and one
+        // switch that turns every reminder in the app off.
+        Text(
+            text = "آية اليوم",
+            style = MaterialTheme.typography.titleMedium,
+            color = colors.text,
+            modifier = Modifier.padding(top = 26.dp),
+        )
+        Text(
+            text = "آية واحدة كل يوم في السابعة صباحاً، وهي نفسها التي تظهر في الرئيسية.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.textMuted,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 6.dp),
+        )
+        Switch(
+            checked = settings.dailyVerse,
+            onCheckedChange = { on ->
+                scope.launch {
+                    repository.setDailyVerse(on)
+                    DailyVerseReminder.ensureChannel(context)
+                    if (on) {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
+                            android.content.pm.PackageManager.PERMISSION_GRANTED
+                        ) {
+                            notificationsPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        }
+                        DailyVerseReminder.schedule(context)
+                    } else {
+                        DailyVerseReminder.cancel(context)
+                    }
+                }
+            },
+            modifier = Modifier
+                .padding(top = 8.dp)
+                .semantics { contentDescription = "إشعار آية اليوم" },
+        )
+        // ما هو مجدول: what the app will actually fire, said plainly, so a reminder that is not
+        // there is visible before it fails to arrive.
+        Text(
+            text = "المجدول الآن",
+            style = MaterialTheme.typography.titleSmall,
+            color = colors.text,
+            modifier = Modifier.padding(top = 18.dp),
+        )
+        Text(
+            text = when {
+                settings.prayerReminders && settings.dailyVerse -> "تنبيهات الصلاة وآية اليوم"
+                settings.prayerReminders -> "تنبيهات الصلاة فقط"
+                settings.dailyVerse -> "آية اليوم فقط"
+                else -> "لا شيء. التنبيهات مغلقة كلها."
+            },
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.textMuted,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+        if (settings.prayerReminders) {
+            Text(
+                text = if (settings.prayerLeadMinutes == 0) "كل صلاة عند وقتها"
+                else "كل صلاة قبل وقتها بـ${number(settings.prayerLeadMinutes)} دقيقة",
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.textMuted,
+                modifier = Modifier.padding(top = 2.dp),
+            )
+        }
+        if (settings.dailyVerse) {
+            Text(
+                text = "آية اليوم كل يوم في ٧:٠٠ ص",
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.textMuted,
+                modifier = Modifier.padding(top = 2.dp),
+            )
+        }
+
         Text(
             text = "تنبيهات الصلاة",
             style = MaterialTheme.typography.titleMedium,

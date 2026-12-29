@@ -112,7 +112,7 @@ private suspend fun connect(context: Context): MediaController =
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit, startReciterId: Int = 0) {
+fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit, startReciterId: Int = 0, startAyah: Int = 0) {
     val colors = mihrabColors
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -128,7 +128,8 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit, startReciter
     var repeat by remember { mutableStateOf(AyahRepeat.OFF) }
     var verseCount by remember { mutableIntStateOf(0) }
     var verseAyah by remember { mutableIntStateOf(1) }
-    var fromAyah by remember { mutableIntStateOf(1) }
+    // A verse tapped in the reader opens the player on that verse, so listening starts where he was reading.
+    var fromAyah by remember { mutableIntStateOf(if (startAyah > 0) startAyah else 1) }
     var toAyah by remember { mutableIntStateOf(1) }
     var windows by remember { mutableStateOf<List<AyahWindow>?>(null) }
     var timingFailed by remember { mutableStateOf(false) }
@@ -193,6 +194,17 @@ fun PlayerScreen(surah: Int, surahName: String, onBack: () -> Unit, startReciter
         val loaded = AppGraph.timing.windows(reciterId, surah)
         windows = loaded
         timingFailed = loaded == null
+    }
+
+    // A verse asked for by the reader: fetch its window and put the sound on it as soon as the
+    // controller is ready. Without this the player opens at the start of the surah and the verse he
+    // tapped is minutes away.
+    LaunchedEffect(startAyah, reciterId, surah, controller) {
+        if (startAyah <= 0) return@LaunchedEffect
+        val player = controller ?: return@LaunchedEffect
+        val loaded = windows ?: AppGraph.timing.windows(reciterId, surah).also { windows = it }
+        val window = loaded?.firstOrNull { it.ayah == startAyah } ?: return@LaunchedEffect
+        player.seekTo(window.startMs)
     }
 
     val repeatWindow: AyahWindow? = remember(windows, repeat, verseAyah, fromAyah, toAyah) {

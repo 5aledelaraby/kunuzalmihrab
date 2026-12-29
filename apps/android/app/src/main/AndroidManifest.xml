@@ -58,6 +58,14 @@
         </receiver>
 
         <receiver
+            android:name=".notifications.DailyVerseReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.kunuzalmihrab.app.DAILY_VERSE" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
             android:name=".notifications.BootReceiver"
             android:enabled="true"
             android:exported="true">
