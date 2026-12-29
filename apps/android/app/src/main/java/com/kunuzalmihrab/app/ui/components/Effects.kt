@@ -59,9 +59,9 @@ fun ScreenEnter(modifier: Modifier = Modifier, content: @Composable () -> Unit) 
     AnimatedVisibility(
         visible = shown,
         modifier = modifier,
-        enter = fadeIn(tween(200, easing = Motion.Gentle)) +
-            slideInVertically(tween(300, easing = Motion.Emphasis)) { it / 9 } +
-            androidx.compose.animation.scaleIn(tween(300, easing = Motion.Emphasis), initialScale = 0.90f),
+        enter = fadeIn(tween(180, easing = Motion.Gentle)) +
+            slideInVertically(tween(380, easing = Motion.Emphasis)) { it / 4 } +
+            androidx.compose.animation.scaleIn(tween(380, easing = Motion.Emphasis), initialScale = 0.86f),
     ) {
         content()
     }

@@ -45,10 +45,25 @@ fun MihrabBackdrop(modifier: Modifier = Modifier) {
     // A band of light crossing every screen in the app, on its own slower clock. It is what keeps
     // the ground under a list or a page from ever looking like a flat fill.
     val sweep by transition.animateFloat(
-        initialValue = -0.4f,
-        targetValue = 1.4f,
-        animationSpec = infiniteRepeatable(tween(durationMillis = 4_200, easing = androidx.compose.animation.core.LinearEasing)),
+        initialValue = -0.5f,
+        targetValue = 1.5f,
+        animationSpec = infiniteRepeatable(tween(durationMillis = 1_900, easing = androidx.compose.animation.core.LinearEasing)),
         label = "sweep",
+    )
+    // Two more bands, narrower and on their own clocks, one of them travelling the other way. Measured
+    // against his reference: a slow wash across the screen changes it by less than one level per
+    // frame, which is invisible. Light has to cross the glass at speed to be seen at all.
+    val sweep2 by transition.animateFloat(
+        initialValue = 1.5f,
+        targetValue = -0.5f,
+        animationSpec = infiniteRepeatable(tween(durationMillis = 2_600, easing = androidx.compose.animation.core.LinearEasing)),
+        label = "sweep2",
+    )
+    val sweep3 by transition.animateFloat(
+        initialValue = -0.6f,
+        targetValue = 1.6f,
+        animationSpec = infiniteRepeatable(tween(durationMillis = 3_400, easing = androidx.compose.animation.core.LinearEasing)),
+        label = "sweep3",
     )
     // Two large washes crossing the ground on their own clocks. They are what keeps a still screen
     // moving: a thin line turning is invisible at arm's length, a field of colour travelling across
@@ -136,9 +151,29 @@ fun MihrabBackdrop(modifier: Modifier = Modifier) {
         val x = size.width * sweep
         drawRect(
             Brush.linearGradient(
-                listOf(Color.Transparent, colors.primary.copy(alpha = 0.16f), Color.Transparent),
-                start = Offset(x - size.width * 0.45f, 0f),
-                end = Offset(x + size.width * 0.45f, size.height),
+                listOf(Color.Transparent, Brand.GoldSoft.copy(alpha = 0.34f), Color.Transparent),
+                start = Offset(x - size.width * 0.15f, 0f),
+                end = Offset(x + size.width * 0.15f, size.height),
+            ),
+        )
+    }
+
+    // The two faster bands on their own layer, drawn over the glow so they keep their weight.
+    Canvas(Modifier.fillMaxSize()) {
+        val x2 = size.width * sweep2
+        drawRect(
+            Brush.linearGradient(
+                listOf(Color.Transparent, Brand.Mint.copy(alpha = 0.26f), Color.Transparent),
+                start = Offset(x2 + size.width * 0.18f, size.height),
+                end = Offset(x2 - size.width * 0.18f, 0f),
+            ),
+        )
+        val x3 = size.width * sweep3
+        drawRect(
+            Brush.linearGradient(
+                listOf(Color.Transparent, Brand.Gold.copy(alpha = 0.22f), Color.Transparent),
+                start = Offset(x3 - size.width * 0.11f, size.height * 0.15f),
+                end = Offset(x3 + size.width * 0.11f, size.height * 0.85f),
             ),
         )
     }
