@@ -5,10 +5,11 @@
  *  - «تدبّرات»: verified QuranReflect reflections in the page's language;
  *  - «القراءات»: the differences between the ten readers in the ayah (Qira'at matrix), each
  *    reading with the readers and transmitters who read it (button only where there are any).
- * Counts are read for the ayahs on the page, 30 at a time (the API's limit). Everything is shown as
- * plain text.
+ * Counts are read for the ayahs on the page, 30 at a time (the API's limit), in one request for the
+ * four kinds, and only once the reader has moved on the page: programs that open every page without
+ * reading it made most of these requests. Everything is shown as plain text.
  */
-import { htmlToBlocks, qget, renderBlocks } from "../lib/qcom";
+import { QCOM, htmlToBlocks, qget, renderBlocks } from "../lib/qcom";
 import { hint } from "../lib/qid";
 import { uiNumber } from "../lib/ui-text";
 import { isArabic as ar, tr } from "./ayah-tools-text";
@@ -73,19 +74,39 @@ const reflectQuery = (surah: number | string, from: number | string, to: number 
 
 /** Only reflections by verified QuranReflect authors are shown (the service's own verified filter
  * does not narrow the feed, so it is checked here too), in the page's language. */
-const trusted = (p: Post) =>
+const trusted = (p: Omit<Post, "body">) =>
   (p.verified === true || p.author?.verified === true) &&
   (p.languageId === undefined || p.languageId === reflectLang());
+
+/** What GET /qf/ayah-counts answers (apps/api/src/qf-proxy.ts); a part that could not be read is null. */
+interface Counts {
+  answers: Record<string, { total: number }> | null;
+  hadith: Record<string, number> | null;
+  qiraat: Record<string, number> | null;
+  reflections: { data?: Omit<Post, "body">[]; pages?: number } | null;
+}
+const asked = new Map<string, Promise<Counts>>();
+function countsOf(surah: number, ayahs: number[]): Promise<Counts> {
+  const path = `/ayah-counts?surah=${surah}&from=${ayahs[0]}&to=${ayahs[ayahs.length - 1]}&lang=${lang()}`;
+  let p = asked.get(path);
+  if (!p) {
+    // With a part missing the answer is a 502 that still carries the others.
+    p = fetch(`${QCOM}${path}`).then((r) => {
+      if (!r.ok) asked.delete(path);
+      return r.json() as Promise<Counts>;
+    });
+    p.catch(() => asked.delete(path));
+    asked.set(path, p);
+  }
+  return p;
+}
 
 /**
  * The ayahs of a range that may have reflections, from one request for the whole range. The
  * service returns at most 10 posts a request: when the range has more than that, every ayah of the
  * range gets the button (opening it says so if an ayah has none).
  */
-async function reflectedAyahs(surah: number, ayahs: number[]): Promise<Set<number>> {
-  const r = await qget<{ data?: Post[]; pages?: number }>(
-    reflectQuery(surah, ayahs[0]!, ayahs[ayahs.length - 1]!, 10),
-  ).catch(() => ({ data: [] as Post[], pages: 0 }));
+function reflectedAyahs(r: NonNullable<Counts["reflections"]>, surah: number, ayahs: number[]): Set<number> {
   if ((r.pages ?? 0) > 1) return new Set(ayahs);
   const found = new Set<number>();
   for (const p of (r.data ?? []).filter(trusted))
@@ -96,19 +117,9 @@ async function reflectedAyahs(surah: number, ayahs: number[]): Promise<Set<numbe
 }
 
 async function loadChunk(surah: number, ayahs: number[]) {
-  const range = `from=${surah}:${ayahs[0]}&to=${surah}:${ayahs[ayahs.length - 1]}`;
-  const [qa, hadith, qiraat, reflect] = await Promise.all([
-    qget<Record<string, { total: number }>>(`/answers/count_within_range?${range}&language=${lang()}`).catch(
-      () => ({}) as Record<string, { total: number }>,
-    ),
-    qget<Record<string, number>>(`/hadith_references/count_within_range?${range}`).catch(
-      () => ({}) as Record<string, number>,
-    ),
-    qget<Record<string, number>>(`/qiraat/matrix/count_within_range?${range}`).catch(
-      () => ({}) as Record<string, number>,
-    ),
-    reflectedAyahs(surah, ayahs),
-  ]);
+  const c = await countsOf(surah, ayahs).catch(() => null);
+  const [qa, hadith, qiraat] = [c?.answers ?? {}, c?.hadith ?? {}, c?.qiraat ?? {}];
+  const reflect = reflectedAyahs(c?.reflections ?? {}, surah, ayahs);
   for (const a of ayahs) {
     const key = `${surah}:${a}`;
     if ((qa[key]?.total ?? 0) > 0) addButton(key, "qa", qa[key]!.total);
@@ -443,4 +454,18 @@ document.addEventListener("click", (e) => {
   const btn = (e.target as Element | null)?.closest<HTMLButtonElement>("[data-extra]");
   if (btn) void toggle(btn);
 });
-document.addEventListener("astro:page-load", counts);
+
+/** True once the reader has touched, scrolled or pressed something in this visit. */
+let moved = navigator.userActivation?.hasBeenActive ?? false;
+if (!moved) {
+  const signs = ["scroll", "pointerdown", "pointermove", "touchstart", "keydown", "focusin"] as const;
+  const go = () => {
+    for (const s of signs) removeEventListener(s, go);
+    moved = true;
+    counts();
+  };
+  for (const s of signs) addEventListener(s, go, { passive: true });
+}
+document.addEventListener("astro:page-load", () => {
+  if (moved) counts();
+});

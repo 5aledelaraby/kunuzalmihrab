@@ -7,3 +7,7 @@ pnpm-lock.yaml
 **/*.astro
 **/test-results/
 **/playwright-report/
+
+# The Android app's data files, written by scripts
+apps/android/app/src/main/assets/
+apps/android/app/src/test/resources/

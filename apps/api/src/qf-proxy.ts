@@ -11,6 +11,10 @@
  * "qiraat.read"); these have no public fallback. QuranReflect reflections (GET /qf/quran-reflect/v1/posts/feed)
  * are served by the gateway's /quran-reflect/ path, not the Content API, with the "post.read" scope
  * (granted 2026-12-18); they have no public fallback either.
+ *
+ * GET /qf/ayah-counts answers what the page asks for under every 30 ayahs in one request instead of
+ * four: every request that reaches this Worker counts towards the free plan's 100,000 a day, cached
+ * or not, while the requests the Worker makes itself do not.
  */
 import { appToken, refuseToken, type Service, type TokenEnv } from "./qf-tokens";
 
@@ -68,9 +72,73 @@ const json = (body: unknown, status: number) =>
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
   });
 
+const AYAH_COUNTS = "/qf/ayah-counts";
+/** The service counts a range of at most 30 ayahs of one surah. */
+const MAX_RANGE = 30;
+
+interface ReflectPost {
+  verified?: boolean;
+  languageId?: number;
+  author?: { verified?: boolean };
+  references?: { chapterId: number; from: number; to?: number }[];
+}
+
+/**
+ * GET /qf/ayah-counts?surah=2&from=1&to=30&lang=ar → {answers, hadith, qiraat, reflections}: which
+ * ayahs have questions, hadith, readings and reflections. Each part is read (and kept at the edge)
+ * like the address of its own it replaces; a part that cannot be read is null, and then the whole
+ * answer is a 502, which no cache keeps (the page still shows the parts that came).
+ */
+async function ayahCounts(url: URL, env: QfEnv, ctx: ExecutionContext): Promise<Response> {
+  const num = (k: string) =>
+    /^\d{1,3}$/.test(url.searchParams.get(k) ?? "") ? Number(url.searchParams.get(k)) : 0;
+  const [surah, from, to] = [num("surah"), num("from"), num("to")];
+  const lang = url.searchParams.get("lang") === "ar" ? "ar" : "en";
+  if (surah < 1 || surah > 114 || from < 1 || to < from || to - from >= MAX_RANGE)
+    return json({ error: "range needed" }, 400);
+  const range = `from=${surah}:${from}&to=${surah}:${to}`;
+  const part = async <T>(path: string): Promise<T | null> => {
+    try {
+      const res = await handleQf(new Request(`https://kunuzalmihrab.com/qf/${path}`), env, ctx);
+      return res.ok ? ((await res.json()) as T) : null;
+    } catch {
+      return null;
+    }
+  };
+  const [answers, hadith, qiraat, feed] = await Promise.all([
+    part<unknown>(`answers/count_within_range?${range}&language=${lang}`),
+    part<unknown>(`hadith_references/count_within_range?${range}`),
+    part<unknown>(`qiraat/matrix/count_within_range?${range}`),
+    part<{ data?: ReflectPost[]; pages?: number }>(
+      // QuranReflect language ids (not the Content API's): Arabic 1, English 2.
+      `quran-reflect/v1/posts/feed?tab=popular&languages=${lang === "ar" ? 1 : 2}&limit=10&filter[verifiedOnly]=true` +
+        `&filter[references][0][chapterId]=${surah}&filter[references][0][from]=${from}&filter[references][0][to]=${to}`,
+    ),
+  ]);
+  // Only what the page needs to place the buttons: not the posts' text.
+  const reflections = feed && {
+    pages: feed.pages ?? 0,
+    data: (feed.data ?? []).map((p) => ({
+      verified: p.verified === true || p.author?.verified === true,
+      languageId: p.languageId,
+      references: (p.references ?? []).map((r) => ({ chapterId: r.chapterId, from: r.from, to: r.to })),
+    })),
+  };
+  const body = { answers, hadith, qiraat, reflections };
+  if (!answers || !hadith || !qiraat || !reflections) return json(body, 502);
+  return new Response(JSON.stringify(body), {
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "public, max-age=86400",
+      "x-robots-tag": "noindex",
+    },
+  });
+}
+
 export async function handleQf(request: Request, env: QfEnv, ctx: ExecutionContext): Promise<Response> {
   if (request.method !== "GET") return json({ error: "method not allowed" }, 405);
   const url = new URL(request.url);
+  if (url.pathname === AYAH_COUNTS) return ayahCounts(url, env, ctx);
   const path = url.pathname.slice("/qf/".length);
   if (!ALLOWED.some((r) => r.test(path))) return json({ error: "not found" }, 404);
   const service = serviceOf(path);

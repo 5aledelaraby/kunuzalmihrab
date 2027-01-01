@@ -1,0 +1,33 @@
+name: Tell search engines (daily)
+
+# Bing, Yandex and the other IndexNow engines are told about the site once a day, and only on a day
+# when something changed. It used to run after every deploy, and sent all 12,600 addresses each time:
+# that invites the engines to open every page again, and what their browsers ask for while reading a
+# page counts towards Cloudflare's free 100,000 requests a day.
+
+on:
+  schedule:
+    - cron: "40 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Send the addresses when main changed since yesterday
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ -z "$(git log --since='25 hours ago' --format=%h -- apps packages data)" ]; then
+            echo "Nothing changed on the site since yesterday."
+            exit 0
+          fi
+          node apps/website/scripts/indexnow.mjs

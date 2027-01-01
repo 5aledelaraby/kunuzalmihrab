@@ -67,6 +67,18 @@ async function signedIn(page: Page, scopes = ["note", "post", "comment", "user"]
 async function fakeContent(page: Page) {
   await page.route("**/qf/**", (r) => {
     const u = new URL(r.request().url());
+    if (u.pathname === "/qf/ayah-counts")
+      return r.fulfill({
+        json: {
+          answers: {},
+          hadith: {},
+          qiraat: {},
+          reflections: {
+            pages: 1,
+            data: [{ verified: true, languageId: 1, references: [{ chapterId: 1, from: 2, to: 2 }] }],
+          },
+        },
+      });
     if (u.pathname.includes("quran-reflect"))
       return r.fulfill({
         json: {
@@ -119,10 +131,26 @@ test.describe("Quran ID notes and reflections", () => {
     );
   });
 
+  test("what is under the ayahs is asked for once, and only after the reader moves", async ({ page }) => {
+    await fakeContent(page);
+    const asked: string[] = [];
+    page.on("request", (r) => {
+      const { pathname } = new URL(r.url());
+      if (/ayah-counts|count_within_range|posts\/feed/.test(pathname)) asked.push(pathname);
+    });
+    await page.goto("/ar/quran/1");
+    await page.waitForTimeout(1500);
+    expect(asked).toEqual([]);
+    await page.mouse.move(40, 40);
+    await expect(page.locator('#v1-2 [data-extra="reflect"]')).toBeVisible();
+    expect(asked).toEqual(["/qf/ayah-counts"]);
+  });
+
   test("a signed-in visitor can like and comment on a reflection", async ({ page }) => {
     const sent = await signedIn(page);
     await fakeContent(page);
     await page.goto("/ar/quran/1");
+    await page.mouse.move(40, 40);
     await page.locator('#v1-2 [data-extra="reflect"]').click();
     const box = page.locator('#v1-2 .extra-box[data-kind="reflect"]');
     await expect(box).toContainText("تدبّر في الحمد");

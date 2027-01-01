@@ -173,3 +173,67 @@ describe("Quran Foundation tokens", () => {
     expect(asked).toHaveLength(1);
   });
 });
+
+describe("the counts under the ayahs", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const creds = { QF_CLIENT_ID: "id", QF_CLIENT_SECRET: "secret" };
+  const path = "/qf/ayah-counts?surah=2&from=1&to=30&lang=ar";
+  /** The four services; those named in `down` do not answer. */
+  const services = (down: string[] = []) => {
+    const seen: string[] = [];
+    resetQfTokens();
+    vi.stubGlobal("caches", { default: { match: async () => undefined, put: async () => {} } });
+    vi.stubGlobal("fetch", async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("/oauth2/token")) return Response.json({ access_token: "t", expires_in: 3600 });
+      seen.push(url);
+      if (down.some((d) => url.includes(d))) return new Response("no", { status: 500 });
+      if (url.includes("answers/")) return Response.json({ "2:1": { total: 4 } });
+      if (url.includes("hadith_references/")) return Response.json({ "2:2": 1 });
+      if (url.includes("qiraat/")) return Response.json({ "2:3": 2 });
+      return Response.json({
+        pages: 1,
+        data: [
+          {
+            body: "long text",
+            languageId: 1,
+            author: { verified: true },
+            references: [{ chapterId: 2, from: 5, to: 6 }],
+          },
+        ],
+      });
+    });
+    return seen;
+  };
+  const get = () => handleQf(new Request(`https://kunuzalmihrab.com${path}`), creds, ctx);
+
+  it("gives the four kinds in one answer, without the posts' text", async () => {
+    const seen = services();
+    const res = await get();
+    expect(res.status).toBe(200);
+    expect(res.headers.get("cache-control")).toBe("public, max-age=86400");
+    expect(seen).toHaveLength(4);
+    expect(await res.json()).toEqual({
+      answers: { "2:1": { total: 4 } },
+      hadith: { "2:2": 1 },
+      qiraat: { "2:3": 2 },
+      reflections: {
+        pages: 1,
+        data: [{ verified: true, languageId: 1, references: [{ chapterId: 2, from: 5, to: 6 }] }],
+      },
+    });
+  });
+  it("still gives the other kinds when one is down, and is not kept", async () => {
+    services(["qiraat/"]);
+    const res = await get();
+    expect(res.status).toBe(502);
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(await res.json()).toMatchObject({ hadith: { "2:2": 1 }, qiraat: null });
+  });
+  it("refuses a range the services would refuse", async () => {
+    const seen = services();
+    for (const q of ["surah=2&from=1&to=31", "surah=115&from=1&to=2", "surah=2&from=5&to=4", "surah=2", ""])
+      expect((await call(`/qf/ayah-counts?${q}`)).status).toBe(400);
+    expect(seen).toHaveLength(0);
+  });
+});
