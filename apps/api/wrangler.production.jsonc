@@ -14,7 +14,9 @@
   // No *.workers.dev address and no preview links: they would be extra, indexable copies of the site.
   "workers_dev": false,
   "preview_urls": false,
-  "observability": { "enabled": true },
+  // A quarter of the requests are logged: with all of them, the free plan's daily log space (0.5 GB for
+  // the whole account) ran out almost every day, and nothing was logged for the rest of the day.
+  "observability": { "enabled": true, "head_sampling_rate": 0.25 },
   "assets": {
     "directory": "../website/dist",
     "binding": "ASSETS",
@@ -42,15 +44,12 @@
       // Sign-in with Quran ID and the signed-in user's sync (src/quran-id.ts).
       "/auth/quran/*",
       "/qf-user/*",
-      // Pages made only in Arabic and English: other languages are sent to the English page.
+      // Pages made only in Arabic and English: other languages are sent to the English page. Every
+      // request to an address on this list counts towards the free plan's 100,000 a day, so pages that
+      // exist in every language (the juz pages, the memorization articles, the guides) stay off it.
       "/*/quran/page/*",
-      "/*/quran/juz",
-      "/*/quran/juz/*",
       "/*/quran/hizb/*",
       "/*/reciters/*",
-      "/*/hifz/*",
-      "/*/guides",
-      "/*/guides/*",
       "/*/library",
       "/*/encyclopedia",
       "/*/sources",

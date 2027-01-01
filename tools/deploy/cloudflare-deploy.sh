@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Deploy command for Cloudflare Workers Builds (see cloudflare-build.sh): the database (migrate,
-# seed only when empty), the Worker, a check of the live site, and IndexNow.
+# seed only when empty), the Worker, and a check of the live site. Search engines are told
+# once a day, not here (.github/workflows/indexnow.yml).
 set -euo pipefail
 cd "$(dirname "$0")/../../apps/api"
 SITE=https://kunuzalmihrab.com
@@ -24,4 +25,3 @@ done
 curl -fsS "$SITE/ar/quran/1" | grep -q "ٱلْحَمْدُ" || fail "surah page has no Quran text"
 curl -fsS "$SITE/v1/health" | grep -q '"ok"' || fail "API health check failed"
 echo "live site checks passed"
-node ../website/scripts/indexnow.mjs || echo "IndexNow did not accept the update; it is retried on the next deploy"

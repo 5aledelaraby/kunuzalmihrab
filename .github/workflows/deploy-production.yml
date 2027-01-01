@@ -191,6 +191,3 @@ jobs:
         # the first clean run on a GitHub runner took 285s of a 300s budget, which is no margin.
         timeout-minutes: 25
         run: python3 tools/verify/crawl.py "$SITE" || { sleep 60; python3 tools/verify/crawl.py "$SITE"; }
-
-      - name: Tell search engines about the update (IndexNow)
-        run: node apps/website/scripts/indexnow.mjs || echo "::warning::IndexNow did not accept the update; it will be retried on the next deploy"
