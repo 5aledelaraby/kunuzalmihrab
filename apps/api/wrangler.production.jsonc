@@ -1,10 +1,11 @@
 {
   // Production: https://kunuzalmihrab.com (www redirects to it). One Worker serves the website
-  // and the API under /v1 (src/site.ts). Deployed only by .github/workflows/deploy-production.yml.
+  // and the API under /v1 (src/site.ts). Published by Cloudflare Workers Builds after every merge to
+  // main (tools/deploy/), or by hand with .github/workflows/deploy-production.yml.
   // Owner decision 2026-12-09: licence-pending content is shown without scholarly review
   // (ALLOW_UNVERIFIED_LICENSES + PUBLISH_PENDING_IN_PRODUCTION). Set both to "false" to go back
   // to verified-and-reviewed only.
-  // The database id is filled in by the deploy workflow.
+  // The database id is filled in during the deploy.
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "kunuz-al-mihrab",
   "main": "src/site.ts",

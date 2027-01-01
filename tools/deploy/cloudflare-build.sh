@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build command for Cloudflare Workers Builds (Settings > Builds of the kunuz-al-mihrab Worker,
-# root directory apps/api). Same steps as .github/workflows/deploy-production.yml, which needs
-# GitHub Actions minutes; the full checks (pnpm check, browser tests) run before each push.
+# root directory apps/api). It runs by itself for every commit of main. The full checks (pnpm check,
+# browser tests) run on GitHub for each pull request, and this build doesn't wait for them.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 fail() { echo "BUILD CHECK FAILED: $1"; exit 1; }

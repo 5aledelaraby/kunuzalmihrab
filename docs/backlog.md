@@ -1,5 +1,7 @@
 # Implementation backlog
 
+> **Plan of 9 December 2026, kept as a record.** The site is live since then, and most of what stands here as next or blocked was built in December: the domain and Cloudflare, CI, radio, tafsir, hadith, adhkar, prayer times and qibla, the Hijri date, memorization. What is waiting now: [STATUS.md](../STATUS.md).
+
 Ordered by priority. Each item lists its definition of done.
 
 ## Owner decisions (from the Addendum V2 audit)

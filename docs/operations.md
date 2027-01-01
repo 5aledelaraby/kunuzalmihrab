@@ -4,6 +4,7 @@
 
 ```bash
 pnpm install
+bash scripts/fetch-private-data.sh     # the licensed files, from the private repository
 pnpm data:verify                       # integrity gate on data/
 pnpm db:seed:generate                  # data/ → packages/database/seed/*.sql
 pnpm --filter @mihrab/api db:local:reset   # migrations + seed into local D1
@@ -17,7 +18,7 @@ pnpm --filter @mihrab/website build && pnpm --filter @mihrab/website preview   #
 ```bash
 pnpm data:import            # Quran + reciters from providers (fails closed)
 pnpm data:verify
-git diff --stat data/       # review what changed before committing
+git diff --stat data/       # tracked files only: the licensed ones are ignored here and live in kunuzalmihrab-data
 pnpm db:seed:generate
 ```
 
@@ -36,34 +37,26 @@ A data refresh is a content change: review the diff, keep review items, and get 
 | `MIHRAB_ALLOW_UNVERIFIED`       | website build | `false` to hide pending sources outside production                                  |
 | `SITE_URL`, `PUBLIC_API_URL`    | website build | canonical site URL; API base URL                                                    |
 
-## Domain: kunuzalmihrab.com
+## Domain and publishing
 
-Bought by the owner on 2026-12-09. Addresses (configured in the `wrangler.jsonc` files; active only
-after an approved deploy):
+A merge to `main` publishes the site through Cloudflare: [AGENTS.md](../AGENTS.md#how-a-change-goes-live). Addresses: [DOMAIN_CONFIGURATION.md](DOMAIN_CONFIGURATION.md). What runs in Cloudflare: [cloudflare.md](cloudflare.md).
 
-| Address                                 | Serves                                                     |
-| --------------------------------------- | ---------------------------------------------------------- |
-| `https://kunuzalmihrab.com`             | website, production (canonical)                            |
-| `https://www.kunuzalmihrab.com`         | redirect (301) to the apex — Cloudflare redirect rule      |
-| `https://api.kunuzalmihrab.com`         | API, production                                            |
-| `https://staging.kunuzalmihrab.com`     | website, staging (noindex; protect with Cloudflare Access) |
-| `https://staging-api.kunuzalmihrab.com` | API, staging (one level deep so Universal SSL covers it)   |
-
-Production website build:
+To build the site locally the way production does:
 
 ```sh
-MIHRAB_ENV=production SITE_URL=https://kunuzalmihrab.com PUBLIC_API_URL=https://api.kunuzalmihrab.com \
+bash scripts/fetch-private-data.sh && pnpm db:seed:generate
+MIHRAB_ENV=production MIHRAB_PUBLISH_PENDING=true SITE_URL=https://kunuzalmihrab.com PUBLIC_API_URL=https://kunuzalmihrab.com \
   pnpm --filter @mihrab/website build
 ```
 
-The build shows Quran text only for editions the production API lists as published (fails closed).
-
 Owner checklist for the domain (no deploy needed): auto-renew on, registrar lock on, two-factor
-authentication on the registrar and Cloudflare accounts, WHOIS privacy, add the zone to Cloudflare
-(change nameservers if bought elsewhere). Until email is set up, publish "no mail" records so nobody
-can send mail as the domain: `TXT @ "v=spf1 -all"` and `TXT _dmarc "v=DMARC1; p=reject"`.
+authentication on the registrar and Cloudflare accounts, WHOIS privacy. Until email is set up, publish
+"no mail" records so nobody can send mail as the domain: `TXT @ "v=spf1 -all"` and
+`TXT _dmarc "v=DMARC1; p=reject"`.
 
 ## Private preview (staging.kunuzalmihrab.com)
+
+> Designed in December 2026 and never set up: neither the address nor its Worker and database exist in Cloudflare.
 
 Shows everything, licence-pending content included, to the owner only. One Worker serves the
 site and the API (`/v1`) on one hostname (`apps/api/wrangler.preview.jsonc`), deployed by the
@@ -83,14 +76,11 @@ Owner setup, once:
    `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 5. GitHub → Actions → Deploy private preview → Run workflow.
 
-The preview database holds Quran Foundation content: it falls under the same one-week limit
-(R17) and must be emptied or re-obtained through Content Sync by 2026-12-16.
-
 ## Backups and restore (to set up with the Cloudflare account)
 
 - D1 Time Travel for point-in-time restore; test a restore to a scratch database quarterly.
 - Nightly `wrangler d1 export` to R2, 30-day retention.
-- `data/` in git is the source of truth for imported reference data; the database can be rebuilt from it.
+- `data/` here and in the private `kunuzalmihrab-data` is the source of truth for imported reference data; the database can be rebuilt from it.
 
 ## Incident basics
 

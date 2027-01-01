@@ -1,5 +1,7 @@
 # MIHRAB Reels Studio: master plan
 
+> **Old plan (December 2026), kept as a record.** The Reels are made and posted by the repository [Kunuz-almihrab-reels](https://github.com/5aledelaraby/Kunuz-almihrab-reels), and its README is the one that holds. Nothing on this page is a task.
+
 Status: **Phase A (research and audit) complete, 2026-12-19. Nothing here is deployed or published.**
 Owner approval is required before any public video is published or any production setting is changed.
 

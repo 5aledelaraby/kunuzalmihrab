@@ -1,5 +1,7 @@
 # Collaboration with ChatGPT
 
+> **Old plan (December 2026), kept as a record.** The Reels are made and posted by the repository [Kunuz-almihrab-reels](https://github.com/5aledelaraby/Kunuz-almihrab-reels), and its README is the one that holds. Nothing on this page is a task.
+
 How it works: Claude writes a precise request; the owner gives it to ChatGPT; the owner brings the result back (upload or path); Claude inspects, integrates and tests it. Claude does not assume any asset exists until it has been received and checked.
 
 ## 1. Rules for every asset

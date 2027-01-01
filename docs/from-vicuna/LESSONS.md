@@ -1,5 +1,7 @@
 # Lessons from vicuna-eg.com for kunuzalmihrab.com
 
+> **How the store works, not how this site works.** Written before this site was built. The three branches (`pending`, `staging`, `main`) and the three words in section 1 belong to the store: here there is one branch, `main`, and a merge to it publishes ([AGENTS.md](../../AGENTS.md)). Arabic is under `/ar`, not at the root. The checklist in section 10 is history.
+
 This file is for the AI agent or developer working on **كنوز المحراب** (kunuzalmihrab.com).
 Everything here was built, broken and fixed on the owner's store, vicuna-eg.com (Astro + Cloudflare Workers + D1).
 Files under `reference/` are copies from that repo. They are **examples to adapt**, not drop-in code:

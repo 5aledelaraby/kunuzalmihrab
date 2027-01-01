@@ -1,5 +1,7 @@
 # Quran text source: Content Sync or Tanzil (2026-12-09)
 
+> **State on 26 December 2026.** The owner has not chosen between the two, so the plan below is not under way. The site runs on the current text by his decision of 9 December. On 24 December the data files left this public repository for a private one (#58). As the page itself says, removing any copy needs his approval.
+
 Facts from the published pages on the dates read; not legal advice. The decision is the owner's,
 after scholarly review of the text.
 

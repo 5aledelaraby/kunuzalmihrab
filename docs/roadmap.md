@@ -1,5 +1,7 @@
 # Roadmap
 
+> **Plan of 9 December 2026, kept as a record.** The site is live since then, and most of what stands here as next or blocked was built in December: radio, tafsir, hadith, books, the encyclopedia, memorization, adhkar, prayer times. What is waiting now: [STATUS.md](../STATUS.md).
+
 | Phase                  | Scope (brief §18)                                                                                 | Status                                                      |
 | ---------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | 0 Foundation           | Monorepo, strict TS, lint/format, tests, tokens, database foundation, CI, docs, security baseline | ✅ done (CI workflow written, not yet run on a CI service)  |
@@ -13,7 +15,7 @@
 
 ## Addendum V2 (foundation strengthening) — done 2026-12-09
 
-Knowledge Core, provenance, governance, sacred text integrity, hadith model, ingestion platform, knowledge graph, search upgrades, API governance, data quality gates, security/DR documentation. See [addendum-v2-audit.md](addendum-v2-audit.md) and [status.md](status.md).
+Knowledge Core, provenance, governance, sacred text integrity, hadith model, ingestion platform, knowledge graph, search upgrades, API governance, data quality gates, security/DR documentation. See [addendum-v2-audit.md](addendum-v2-audit.md) and [review/2026-12-09-status.md](review/2026-12-09-status.md).
 
 ## Next three steps (proposed order)
 

@@ -1,5 +1,7 @@
 # Architecture
 
+> **Old plan (December 2026), kept as a record.** The Reels are made and posted by the repository [Kunuz-almihrab-reels](https://github.com/5aledelaraby/Kunuz-almihrab-reels), and its README is the one that holds. Nothing on this page is a task.
+
 Principle: reuse what MIHRAB already has (Cloudflare Worker, KV, D1, Quran Foundation client, timing proxy, canonical text, Facebook publisher) and add only what video needs. No parallel platform.
 
 ## 1. Pipeline and boundaries
